@@ -140,3 +140,4 @@ core/internal/qtruntimeembed/lib
 core/build/
 /build/
 __pycache__/
+proofs/.lake/
