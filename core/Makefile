@@ -74,6 +74,9 @@ sync-shell:
 	@rm -rf $(EMBED_DIR)
 	@mkdir -p $(EMBED_DIR)
 	@tar -C $(SHELL_SRC) --exclude=.qmlls.ini --exclude-from=../scripts/shell-test-excludes.txt -chf - . | tar -C $(EMBED_DIR) -xf -
+ifeq ($(abspath $(SHELL_SRC)),$(abspath ../quickshell))
+	@python3 ../scripts/build.py --embed $(EMBED_DIR)
+endif
 	@rm -rf $(EMBED_DIR)/.git* $(EMBED_DIR)/.github
 	@rm -rf $(EMBED_DIR)/tests
 	@find $(EMBED_DIR) -type d \( -name .claude -o -name .vscode \) -prune -exec rm -rf {} +

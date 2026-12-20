@@ -138,3 +138,5 @@ core/internal/qtruntimeembed/lib
 
 # in-tree dux-qt-runtime cmake build
 core/build/
+/build/
+__pycache__/

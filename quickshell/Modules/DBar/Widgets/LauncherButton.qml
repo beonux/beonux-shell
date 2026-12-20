@@ -22,14 +22,14 @@ BasePill {
 
             LauncherLogo {
                 anchors.centerIn: parent
-                mode: root.opt("launcherLogoMode")
-                size: Theme.barIconSize(root.barThickness, root.opt("launcherLogoSizeOffset"), root.barConfig?.maximizeWidgetIcons, root.barConfig?.iconScale)
+                mode: "custom"
+                size: 16
                 appsIconSize: Theme.barIconSize(root.barThickness, -4, root.barConfig?.maximizeWidgetIcons, root.barConfig?.iconScale)
                 appsIconColor: Theme.widgetIconColor
-                colorOverride: root.opt("launcherLogoColorOverride")
+                colorOverride: "surface"
                 brightness: root.opt("launcherLogoBrightness")
                 contrast: root.opt("launcherLogoContrast")
-                customPath: root.opt("launcherLogoCustomPath")
+                customPath: "/usr/share/icons/beonux/16/places/start-here-symbolic.svg"
             }
         }
     }

@@ -1,5 +1,13 @@
 # Contributing
 
+Use one signed and signed-off feature branch per version, starting with `feat/v0.0.2` after 0.0.1. Run `make fetch`, `make check` and `make test-qml` before opening one PR to main.
+
+## Reconciling upstream
+
+Keep a remote named `upstream` pointing at https://github.com/duxlabs-dev/dux-shell.git. Fetch its default branch and compare against `upstream.lock`. Review protocol, UI, packaging and both submodule changes before merging on the feature branch. Keep fixes destined for Dux in separate commits on a clean upstream checkout.
+
+Update the lock only after integrating the revision. The three shared widget changes in `overlay/shell.patch` apply to a staged copy. Reconcile conflicts against the new DCommon revision. Compare `build/review.json` before and after, check the current icon tree against `icons.lock` and run the [session checklist](DEVELOPMENT.md). The scheduled freshness check reports drift without merging unreviewed changes.
+
 Contributions are welcome and encouraged.
 
 To contribute fork this repository, make your changes, and open a pull request.
@@ -9,7 +17,7 @@ To contribute fork this repository, make your changes, and open a pull request.
 Clone with submodules — the shared widget library ([dux-qml-common](https://github.com/duxlabs-dev/dux-qml-common)) is vendored at `dux-qml-common/` and symlinked into `quickshell/DCommon`:
 
 ```bash
-git clone --recurse-submodules https://github.com/duxlabs-dev/dux-shell.git
+git clone --recurse-submodules https://github.com/sebastienrousseau/beonux-shell.git
 # or, in an existing clone:
 git submodule update --init
 ```

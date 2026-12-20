@@ -38,8 +38,8 @@ build:
 dev:
 	@$(MAKE) -C $(CORE_DIR) dev
 
-run: dev
-	@$(BUILD_DIR)/$(BINARY_NAME) run -c $(CURDIR)/$(SHELL_DIR)
+run: dev beonux-shell
+	@$(BUILD_DIR)/$(BINARY_NAME) run -c $(CURDIR)/build/shell
 
 clean:
 	@echo "Cleaning build artifacts..."
@@ -213,3 +213,23 @@ help:
 	@echo "  sudo make install              - Build and install DMS"
 	@echo "  sudo make uninstall            - Remove DMS"
 	@echo "  systemctl --user enable --now dms  - Enable and start service"
+
+
+ICONS ?= build/icons
+.PHONY: beonux-shell fetch check latest
+beonux-shell:
+	python3 scripts/build.py
+
+fetch:
+	git submodule update --init --recursive
+	sh scripts/fetch.sh
+
+check: beonux-shell
+	python3 tests/check.py "$(ICONS)"
+	QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software $(or $(QMLTESTRUNNER),qmltestrunner) -input tests
+
+latest:
+	@set -e; for pair in duxlabs-dev/dux-shell:upstream sebastienrousseau/beonux-icons:icons; do \
+		head=$$(git ls-remote "https://github.com/$${pair%:*}.git" HEAD); \
+		echo "$$pair $$head"; test "$${head%%[[:space:]]*}" = "$$(cat "$${pair#*:}.lock")"; \
+	done

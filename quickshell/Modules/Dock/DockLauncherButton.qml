@@ -70,14 +70,14 @@ Item {
 
             LauncherLogo {
                 anchors.centerIn: parent
-                mode: root.options.launcherLogoMode
-                size: actualIconSize + root.options.launcherLogoSizeOffset
+                mode: "custom"
+                size: Math.round(actualIconSize * 0.62) + root.options.launcherLogoSizeOffset
                 appsIconSize: actualIconSize - 4
                 appsIconColor: Theme.widgetIconColor
                 colorOverride: root.options.launcherLogoColorOverride
                 brightness: root.options.launcherLogoBrightness
                 contrast: root.options.launcherLogoContrast
-                customPath: root.options.launcherLogoCustomPath
+                customPath: "/usr/share/icons/beonux/scalable/places/start-here.svg"
                 loadScale: root.iconLoadScale
             }
         }

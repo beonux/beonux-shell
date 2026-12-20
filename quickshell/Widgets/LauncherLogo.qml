@@ -111,7 +111,7 @@ Item {
         mipmap: true
         asynchronous: true
         source: (root.resolvedMode === "os" && !root.colorize)
-            ? ("file://" + Theme.shellDir + "/assets/" + (Theme.isLightMode ? "beonux-symbol-black.svg" : "beonux-symbol-white.svg"))
+            ? ("file://" + Theme.shellDir + "/assets/" + (Theme.isLightMode ? "beonux-symbol-black.svg" : "duxlogo.svg"))
             : ""
         backer.sourceSize: root.logoSourceSize(beonuxOsLogo.source)
     }

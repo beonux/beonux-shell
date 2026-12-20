@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=DMS Notepad
+Name=beonux Notes
 GenericName=Text Editor
-Comment=Quick notes and text files in Dux Modular Shell
+Comment=Quick notes and text files in beonux
 Exec=dms ipc call notepad openFile %f
-Icon=dev.duxlabs.shell
+Icon=start-here
 Terminal=false
 NoDisplay=true
 Categories=Utility;TextEditor;

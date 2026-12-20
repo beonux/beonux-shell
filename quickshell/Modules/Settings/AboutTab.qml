@@ -114,7 +114,7 @@ Item {
     }
 
     function versionText() {
-        return ShellVersionService.shellVersion ? `beonux ${ShellVersionService.shellVersion}` : "beonux 0.0.1";
+        return ShellVersionService.shellVersion ? `beonux ${ShellVersionService.shellVersion}` : "beonux 0.0.2";
     }
 
     component LogoImage: Image {

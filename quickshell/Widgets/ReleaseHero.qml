@@ -11,7 +11,7 @@ DShapeHero {
     readonly property string version: {
         const semver = ShellVersionService.semverVersion.replace(/^v/, "");
         const base = semver.match(/^\d+\.\d+\.\d+/);
-        return base ? base[0] : semver || "0.0.1";
+        return base ? base[0] : semver || "0.0.2";
     }
     readonly property real titleBaseSize: Theme.fontSizeDisplayLarge * 0.8
     readonly property real lockupWidth: availableWidth - bear.width - Theme.spacingL
@@ -84,12 +84,15 @@ DShapeHero {
             }
         }
 
-        TeddyBear {
+        Image {
             id: bear
             height: root.titleBaseSize * 3
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            smokeColor: root.contentColor
+            width: height
+            source: "file:///usr/share/icons/beonux/scalable/places/start-here.svg"
+            sourceSize: Qt.size(width, height)
+            fillMode: Image.PreserveAspectFit
         }
     }
 }

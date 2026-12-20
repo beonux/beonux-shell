@@ -1,3 +1,11 @@
+# beonux shell 0.0.2 (unreleased)
+
+- Switch between Dusk and Porcelain and adjust contrast, motion and transparency.
+- Use the compact bar, floating dock and beonux symbol mappings.
+- Verify icon names and track revisions of Dux and beonux-icons.
+
+## Upstream notes
+
 This file is more of a quick reference so I know what to account for before next releases.
 
 # Next

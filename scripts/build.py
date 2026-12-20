@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+"""Assemble a standalone shell without changing the upstream worktree."""
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OVERLAY = ROOT / "overlay"
+BUILD = ROOT / "build"
+
+
+def assemble(shell, *, inventory_enabled=True):
+    if (shell / "DCommon").is_symlink():
+        raise SystemExit("Assemble a copy first to keep the shared submodule clean")
+    subprocess.run(["git", "apply", "--no-index", "--whitespace=error",
+                    OVERLAY / "shell.patch"], cwd=shell, check=True)
+    symbols = json.loads((OVERLAY / "symbols.json").read_text())
+    (shell / "DCommon/Widgets/Symbols.js").write_text(
+        ".pragma library\nvar symbols = " + json.dumps(symbols) + ";\n"
+        'function path(name) { return Object.prototype.hasOwnProperty.call(symbols, name)'
+        ' ? "file:///usr/share/icons/beonux/" + symbols[name] : ""; }\n'
+    )
+    subprocess.run([sys.executable, "-B", "translations/extract_settings_index.py"],
+                   cwd=shell, check=True)
+    if not inventory_enabled:
+        return
+    inventory = {}
+    glyph = re.compile(r'\b(?:iconName|icon|name):\s*"([a-z][a-z0-9_]+)"')
+    for path in sorted(shell.rglob("*.qml")):
+        text = path.read_text()
+        inventory[str(path.relative_to(shell))] = {
+            "candidates": sorted(set(glyph.findall(text)) - symbols.keys()),
+            "colours": sorted(set(re.findall(r'"(#[0-9a-fA-F]{6,8})"', text))),
+            "branding": [i for i, line in enumerate(text.splitlines(), 1)
+                         if re.search(r'\b(DMS|Dux|Dank\w*)\b', line)],
+        }
+    BUILD.mkdir(exist_ok=True)
+    (BUILD / "review.json").write_text(json.dumps(inventory, indent=2) + "\n")
+    print(f"{len(inventory)} QML files scanned, {len(symbols)} symbol mappings")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--embed", type=Path)
+    args = parser.parse_args()
+    if args.embed:
+        assemble(args.embed.resolve(), inventory_enabled=False)
+        return
+    BUILD.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
+        stage = Path(tmp)
+        if not (ROOT / "quickshell/DCommon/Widgets/DIcon.qml").is_file():
+            raise SystemExit("Missing DCommon. Run make fetch first.")
+        shutil.copytree(ROOT / "quickshell", stage / "shell")
+        assemble(stage / "shell")
+        output = BUILD / "shell"
+        if output.exists():
+            output.rename(stage / "previous")
+        (stage / "shell").rename(output)
+
+
+if __name__ == "__main__":
+    main()

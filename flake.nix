@@ -83,6 +83,7 @@
       qmlPkgs =
         pkgs: with pkgs.kdePackages; [
           qtdeclarative
+          qt5compat
           qtsvg
           kirigami.unwrapped
           sonnet
@@ -159,6 +160,7 @@
                 tar -C ${dank-qml-common} --mode=u+w --exclude-from=${rootSrc}/scripts/shell-test-excludes.txt -cf - DCommon \
                   | tar -C $out/share/quickshell/dms -xf -
 
+                PATH="${pkgs.git}/bin:$PATH" ${pkgs.python3}/bin/python3 ${rootSrc}/scripts/build.py --embed $out/share/quickshell/dms
                 echo "${version}" > $out/share/quickshell/dms/VERSION
 
                 # Install desktop file and icon
