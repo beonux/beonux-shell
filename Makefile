@@ -230,9 +230,10 @@ check: beonux-shell
 	QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software $(or $(QMLTESTRUNNER),qmltestrunner) -input tests
 
 latest:
-	@set -e; for pair in duxlabs-dev/dux-shell:upstream beonux/beonux-icons:icons; do \
-		head=$$(git ls-remote "https://github.com/$${pair%:*}.git" HEAD); \
-		echo "$$pair $$head"; test "$${head%%[[:space:]]*}" = "$$(cat "$${pair#*:}.lock")"; \
+	@set -e; for entry in duxlabs-dev/dux-shell:HEAD:upstream beonux/beonux-icons:refs/heads/feat/v0.0.1:icons; do \
+		repo="$${entry%%:*}"; rest="$${entry#*:}"; ref="$${rest%%:*}"; lock="$${rest#*:}"; \
+		head=$$(git ls-remote "https://github.com/$$repo.git" "$$ref"); \
+		echo "$$repo:$$lock $$head"; test "$${head%%[[:space:]]*}" = "$$(cat "$$lock.lock")"; \
 	done
 
 .PHONY: verify-upstream
@@ -271,3 +272,7 @@ lean:
 .PHONY: telemetry
 telemetry:
 	@python3 scripts/observability.py
+
+.PHONY: sbom
+sbom:
+	@python3 scripts/sbom.py --verify

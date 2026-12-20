@@ -58,7 +58,7 @@ for pkg in "${PACKAGES[@]}"; do
             osc co "$PROJECT/$pkg" 2>&1 | tail -1
         fi
 
-        cd "$PROJECT/$pkg"
+        cd "$PROJECT/$pkg" || exit 1
 
         ALL_RESULTS=$(osc results 2>&1)
 
