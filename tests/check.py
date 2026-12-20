@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+"""Check the generated shell against the exact Linux theme file names."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+icons = Path(sys.argv.pop(1))
+shell = Path("build/shell")
+
+
+class ShellTests(unittest.TestCase):
+    def test_image_presets(self):
+        settings = json.loads(Path("dms/settings.json").read_text())
+        session = json.loads(Path("dms/session.json").read_text())
+        themes = json.loads(Path("theme/tokens.json").read_text())
+        for mode, name in (("dark", "dms-theme.json"), ("light", "dms-theme-light.json")):
+            palette = json.loads((Path("theme") / name).read_text())
+            self.assertEqual(palette["primary"], themes[mode]["accent"])
+            self.assertEqual(settings["iconTheme" + mode.title()], themes["icon_themes"][mode])
+        self.assertEqual(set(session["dockPins"]), {dock["id"] for dock in settings["dockConfigs"]})
+        service = Path("systemd/dms.service.d/beonux.conf").read_text().splitlines()
+        version = (shell / "VERSION").read_text().strip()
+        self.assertIn("Environment=BEONUX_VERSION=" + version, service)
+
+    def test_icons(self):
+        tree = subprocess.check_output(
+            ["git", "-C", icons, "ls-tree", "-r", "--name-only", "HEAD"], text=True
+        ).splitlines()
+        revision = subprocess.check_output(["git", "-C", icons, "rev-parse", "HEAD"], text=True)
+        self.assertEqual(revision.strip(), Path("icons.lock").read_text().strip())
+        paths = set(tree)
+        for path in json.loads(Path("overlay/symbols.json").read_text()).values():
+            self.assertIn("themes/beonux/" + path, paths)
+        self.assertIn("themes/beonux-dark/index.theme", paths)
+
+    def test_shell_logo(self):
+        url = "https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg"
+        self.assertIn(f'<img src="{url}"', Path("README.md").read_text())
+        logo = (shell / "assets/beonux.svg").read_bytes()
+        self.assertEqual(hashlib.sha256(logo).hexdigest(),
+                         "b4b3af510f2f7d32d265eaafbcef98d428865bb471c480fb4dcebe0ee604fea6")
+        self.assertEqual(Path("assets/dev.duxlabs.shell.svg").read_bytes(), logo)
+        shape = (shell / "DCommon/Widgets/DLogoShape.js").read_text()
+        curves = json.loads(shape.split("var cubics = ")[1].strip().rstrip(";"))
+        self.assertEqual(curves[0][:2], [320.07 / 1024, 276.72 / 1024])
+        self.assertTrue(all(len(c) == 8 and min(c) >= 0 and max(c) <= 1 for c in curves))
+        for widget in ("DBar/Widgets/LauncherButton.qml", "Dock/DockLauncherButton.qml"):
+            self.assertIn('mode: "beonux"', (shell / "Modules" / widget).read_text())
+
+    def test_contrast(self):
+        def luminance(rgb):
+            values = [int(rgb[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in values]
+            return sum(v * w for v, w in zip(linear, (.2126, .7152, .0722)))
+
+        tokens = json.loads((shell / "Common/Beonux.js").read_text().split("var tokens = ")[1].strip().rstrip(";"))
+        for mode in ("dark", "light"):
+            for ink in ("text_primary", "text_secondary", "accent"):
+                for base in ("surface_page", "surface_card", "surface_raised"):
+                    lo, hi = sorted(luminance(tokens[mode][k]) for k in (ink, base))
+                    self.assertGreaterEqual((hi + .05) / (lo + .05), 4.5, (mode, ink, base))
+
+    def test_settings(self):
+        index = json.loads((shell / "translations/settings_search_index.json").read_text())
+        sections = {item["section"] for item in index}
+        self.assertTrue({"ceramicPreferences", "themeColor"} <= sections)
+        self.assertNotIn("materialSeedHue", sections)
+        self.assertFalse((shell / "DCommon").is_symlink())
+
+    def test_qml(self):
+        patch = Path("overlay/shell.patch").read_text().splitlines()
+        files = [shell / line[6:] for line in patch if line.startswith("+++ b/") and line.endswith(".qml")]
+        for path in files + [shell / "Modules/Settings" / name for name in ("Finish.qml", "ThemeColorsTab.qml")]:
+            subprocess.run(["qmlformat", path], stdout=subprocess.DEVNULL, check=True)
+
+
+if __name__ == "__main__":
+    unittest.main()
