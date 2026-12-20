@@ -7,7 +7,7 @@
 <h1 align="center">beonux shell</h1>
 
 <p align="center">
-  A desktop shell for Linux and niri that puts workspaces in a floating bar, pinned apps in a dock and everyday controls one click away.
+  Give every window room. Scroll between apps on Linux with niri, keep your favourites in the dock and switch from the deep tones of Dusk to the soft light of Porcelain.
 </p>
 
 <p align="center">
@@ -105,7 +105,9 @@ Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIM
 
 ## Quick Start
 
-Open a terminal in a disposable niri session with no other shell running. From the checkout, run
+**On a Beonux desktop**, start with two windows. Press **Super + Return** for Kitty, then **Super + E** for your files in Yazi. Niri adds a column alongside the first. Use **Super + H** and **Super + L** to move between them. Your terminal stays the size you left it. These shortcuts come from [Beonux Settings](https://github.com/beonux/beonux-settings/tree/feat/v0.0.1). On most PC keyboards, Super is the Windows key.
+
+**Trying the shell from source?** Open a terminal in a disposable niri session with no other shell running. From the checkout, run
 
 ```sh
 ./core/bin/dms run
@@ -125,6 +127,8 @@ niri arranges windows. beonux draws the controls around them. A reviewed snapsho
 | [Design tokens](quickshell/Common/Beonux.js) | Colours and accessibility defaults | Tune both palettes together |
 | [Icons](https://github.com/beonux/beonux-icons) | App artwork and symbolic controls | Match the icon theme to the desktop |
 | [Dux backend](core/) | Services and interprocess communication (IPC) | Bind a shortcut to a panel |
+
+For the whole desktop, start with the [live USB guide](https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md). The [system image](https://github.com/beonux/beonux-src/tree/feat/v0.0.1) supplies the CachyOS kernel and read-only system files. [Beonux Upgrade](https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1) provides diagnostics. Installing this shell on another distribution leaves its kernel and update system in place.
 
 ### Repository Structure
 
