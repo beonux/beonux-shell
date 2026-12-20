@@ -24,9 +24,9 @@ Singleton {
 
     readonly property string stateDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.GenericCacheLocation).toString()) + "/dms"
     readonly property bool envDisableMatugen: Quickshell.env("DMS_DISABLE_MATUGEN") === "1" || Quickshell.env("DMS_DISABLE_MATUGEN") === "true"
-    readonly property string defaultFontFamily: "Google Sans Flex"
-    readonly property string defaultMonoFontFamily: "Fira Code"
-    readonly property string defaultDisplayFontFamily: "DM Serif Display"
+    readonly property string defaultFontFamily: "Inter"
+    readonly property string defaultMonoFontFamily: "JetBrains Mono"
+    readonly property string defaultDisplayFontFamily: "beonux Display"
 
     readonly property real popupDistance: {
         if (typeof SettingsData === "undefined")
@@ -1288,7 +1288,7 @@ Singleton {
     property real fontSizeXXLarge: Math.round(fontScale * 28)
     property real fontSizeDisplay: Math.round(fontScale * 36)
     property real fontSizeDisplayLarge: Math.round(fontScale * 57)
-    property real barHeight: 48
+    property real barHeight: 36
     property real iconSize: 24
     property real iconSizeSmall: 16
     property real iconSizeLarge: 32
@@ -1355,8 +1355,8 @@ Singleton {
     readonly property real buttonMinWidth: 58
     readonly property real pressScale: 0.98
     readonly property real iconEnterScale: 0.6
-    readonly property real osdHeight: 60
-    readonly property real osdLevelWidth: 264
+    readonly property real osdHeight: 36
+    readonly property real osdLevelWidth: 220
     readonly property real osdLevelVerticalHeight: 352
     readonly property real osdMediaWidth: 308
     readonly property real dialogMaxWidth: 560
@@ -1381,7 +1381,7 @@ Singleton {
     readonly property int launcherMaxVisibleRows: 8
     readonly property real launcherWidthMicro: 500
     readonly property real launcherWidthDefault: 620
-    readonly property real launcherWidthWide: 720
+    readonly property real launcherWidthWide: 640
     readonly property real launcherWidthLarge: 860
     readonly property real launcherHeightDefault: 600
     readonly property real launcherScreenMargin: 100

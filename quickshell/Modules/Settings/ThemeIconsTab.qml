@@ -25,18 +25,18 @@ Item {
     readonly property bool offersIconFinishStrength: pickedSelfBuiltIcons && IconFolders.offers(iconFolderProbe, "finish-strength")
     readonly property var iconFinishes: IconFolders.offers(iconFolderProbe, "highlight") ? IconFolders.finishes() : ["flat", "shaded"]
     readonly property var iconFinishLabels: ({
-            "flat": I18n.tr("Flat", "Dux Icons tile finish option, plain tiles"),
-            "shaded": I18n.tr("Shaded", "Dux Icons tile finish option, tiles shaded from lighter at the top to darker at the bottom"),
-            "highlight": I18n.tr("Highlight", "Dux Icons tile finish option, a thin lit rim just inside each tile edge"),
-            "both": I18n.tr("Shaded + highlight", "Dux Icons tile finish option, shaded tiles with a lit rim")
+            "flat": I18n.tr("Flat", "Beonux Icons tile finish option, plain tiles"),
+            "shaded": I18n.tr("Shaded", "Beonux Icons tile finish option, tiles shaded from lighter at the top to darker at the bottom"),
+            "highlight": I18n.tr("Highlight", "Beonux Icons tile finish option, a thin lit rim just inside each tile edge"),
+            "both": I18n.tr("Shaded + highlight", "Beonux Icons tile finish option, shaded tiles with a lit rim")
         })
     readonly property var iconAppStyles: IconFolders.appStyles(iconFolderProbe)
     readonly property var iconAppStyleLabels: ({
-            "color": I18n.tr("Color", "Dux Icons app icon style option, each app keeps its own colors"),
-            "tinted": I18n.tr("Tinted", "Dux Icons app icon style option, each app's own icon repainted in two tones of its tile color"),
-            "themed": I18n.tr("Themed", "Dux Icons app icon style option, every app icon is drawn in tones of the theme color"),
-            "monochrome": I18n.tr("Monochrome", "Dux Icons app icon style option, every app icon is drawn in near-gray tones"),
-            "glass": I18n.tr("Glass", "Dux Icons app icon style option, every app icon is a frosted glyph on a see-through tinted glass tile")
+            "color": I18n.tr("Color", "Beonux Icons app icon style option, each app keeps its own colors"),
+            "tinted": I18n.tr("Tinted", "Beonux Icons app icon style option, each app's own icon repainted in two tones of its tile color"),
+            "themed": I18n.tr("Themed", "Beonux Icons app icon style option, every app icon is drawn in tones of the theme color"),
+            "monochrome": I18n.tr("Monochrome", "Beonux Icons app icon style option, every app icon is drawn in near-gray tones"),
+            "glass": I18n.tr("Glass", "Beonux Icons app icon style option, every app icon is a frosted glyph on a see-through tinted glass tile")
         })
     property string iconFolderProbeTheme: ""
     property var iconFolderProbe: null
@@ -56,7 +56,7 @@ Item {
             "icon": "light_mode"
         }
     ]
-    // A generation of Dux Icons is a new directory, so its preview files move with every rebuild.
+    // A generation of Beonux Icons is a new directory, so its preview files move with every rebuild.
     readonly property string iconGeneration: SettingsData.iconFolderState?.applied ?? ""
     property bool libraryStale: false
     onIconGenerationChanged: {
@@ -178,7 +178,7 @@ Item {
                 tab: "theme"
                 tags: ["icon", "shape", "tile", "base", "plate", "badge", "circle", "squircle", "rounded", "square", "hexagon", "cookie", "clover", "dux"]
                 settingKey: "iconShape"
-                text: I18n.tr("Icon shape", "Dux Icons setting, the outline of the tile behind every icon")
+                text: I18n.tr("Icon shape", "Beonux Icons setting, the outline of the tile behind every icon")
                 options: root.iconShapeLabels
                 optionValues: IconFolders.shapes()
                 optionImages: root.iconShapeImages
@@ -191,7 +191,7 @@ Item {
                 tab: "theme"
                 tags: ["icon", "app", "style", "color", "colour", "tinted", "duotone", "themed", "monochrome", "mono", "gray", "grey", "tint", "clear", "glass", "translucent", "dux", "dynamic"]
                 settingKey: "iconAppStyle"
-                text: I18n.tr("App icon style", "Dux Icons setting, how app icons are colored")
+                text: I18n.tr("App icon style", "Beonux Icons setting, how app icons are colored")
                 options: root.iconAppStyles.map(style => root.iconAppStyleLabels[style])
                 optionValues: root.iconAppStyles
                 currentValue: SettingsData.iconAppStyle
@@ -203,8 +203,8 @@ Item {
                 tab: "theme"
                 tags: ["icon", "finish", "gradient", "shade", "shaded", "shading", "highlight", "rim", "edge", "shine", "flat", "tile", "base", "plate", "badge", "dux"]
                 settingKey: "iconFinish"
-                text: I18n.tr("Tile finish", "Dux Icons setting, how each icon tile is shaded and lit")
-                description: SettingsData.iconAppStyle === "glass" ? I18n.tr("Glass app tiles keep their own sheen and rim", "Dux Icons tile finish description when the Glass app style is picked") : ""
+                text: I18n.tr("Tile finish", "Beonux Icons setting, how each icon tile is shaded and lit")
+                description: SettingsData.iconAppStyle === "glass" ? I18n.tr("Glass app tiles keep their own sheen and rim", "Beonux Icons tile finish description when the Glass app style is picked") : ""
                 options: root.iconFinishes.map(finish => root.iconFinishLabels[finish])
                 optionValues: root.iconFinishes
                 currentValue: SettingsData.iconFinish
@@ -217,7 +217,7 @@ Item {
                 tab: "theme"
                 tags: ["icon", "finish", "strength", "shade", "highlight", "glass", "frost", "frosted", "clear", "liquid", "transparency", "opacity", "dux"]
                 settingKey: "iconFinishStrength"
-                text: I18n.tr("Finish strength", "Dux Icons setting, how strong the tile shading and highlight are")
+                text: I18n.tr("Finish strength", "Beonux Icons setting, how strong the tile shading and highlight are")
                 sliderText: I18n.tr("Strength")
                 checked: SettingsData.iconFinishStrength >= 0
                 value: Math.max(0, SettingsData.iconFinishStrength)
@@ -271,8 +271,8 @@ Item {
                 tab: "theme"
                 tags: ["icon", "tile", "base", "plate", "badge", "color", "colour", "app", "theme", "edge", "match", "ring", "dux"]
                 settingKey: "iconTileColor"
-                text: I18n.tr("Tile color", "Dux Icons setting, where the color of the tile behind each app icon comes from")
-                options: [I18n.tr("Theme", "Dux Icons tile color option, tiles take the theme colors"), I18n.tr("App color", "Dux Icons tile color option, each tile takes a color from its app's icon"), I18n.tr("Edge Match", "Dux Icons tile color option, each tile takes the color of the app icon's own background, and the icon grows to fill it without touching the edge"), I18n.tr("Ring", "Dux Icons tile color option, a neutral tile with a ring in the app's color")]
+                text: I18n.tr("Tile color", "Beonux Icons setting, where the color of the tile behind each app icon comes from")
+                options: [I18n.tr("Theme", "Beonux Icons tile color option, tiles take the theme colors"), I18n.tr("App color", "Beonux Icons tile color option, each tile takes a color from its app's icon"), I18n.tr("Edge Match", "Beonux Icons tile color option, each tile takes the color of the app icon's own background, and the icon grows to fill it without touching the edge"), I18n.tr("Ring", "Beonux Icons tile color option, a neutral tile with a ring in the app's color")]
                 optionValues: ["theme", "app", "edge", "ring"]
                 currentValue: SettingsData.iconTileColor
                 onValueChanged: value => SettingsData.set("iconTileColor", value)
@@ -283,8 +283,8 @@ Item {
                 tab: "theme"
                 tags: ["icon", "tile", "base", "plate", "badge", "color", "colour", "app", "source", "common", "dux"]
                 settingKey: "iconColorSource"
-                text: I18n.tr("App color", "Dux Icons setting, how the tile color is picked from an app's icon")
-                options: [I18n.tr("Best match", "Dux Icons app color source option, picks the color the way the wallpaper's theme color is picked"), I18n.tr("Most common", "Dux Icons app color source option, picks the color that covers most of the icon")]
+                text: I18n.tr("App color", "Beonux Icons setting, how the tile color is picked from an app's icon")
+                options: [I18n.tr("Best match", "Beonux Icons app color source option, picks the color the way the wallpaper's theme color is picked"), I18n.tr("Most common", "Beonux Icons app color source option, picks the color that covers most of the icon")]
                 optionValues: ["score", "common"]
                 currentValue: SettingsData.iconColorSource
                 onValueChanged: value => SettingsData.set("iconColorSource", value)
@@ -295,8 +295,8 @@ Item {
                 tab: "theme"
                 tags: ["icon", "tile", "base", "plate", "badge", "style", "vivid", "muted", "tonal", "app", "dux"]
                 settingKey: "iconTileStyle"
-                text: I18n.tr("Tile style", "Dux Icons setting, how strong the app's own color is on its tile")
-                options: [I18n.tr("Tonal", "Dux Icons tile style option, a soft tone of the app's color"), I18n.tr("Vivid", "Dux Icons tile style option, the app's color as strong as in its icon"), I18n.tr("Muted", "Dux Icons tile style option, a near-gray tint of the app's color", true)]
+                text: I18n.tr("Tile style", "Beonux Icons setting, how strong the app's own color is on its tile")
+                options: [I18n.tr("Tonal", "Beonux Icons tile style option, a soft tone of the app's color"), I18n.tr("Vivid", "Beonux Icons tile style option, the app's color as strong as in its icon"), I18n.tr("Muted", "Beonux Icons tile style option, a near-gray tint of the app's color", true)]
                 optionValues: ["tonal", "content", "neutral"]
                 currentValue: SettingsData.iconTileStyle
                 onValueChanged: value => SettingsData.set("iconTileStyle", value)
@@ -307,8 +307,8 @@ Item {
                 tab: "theme"
                 tags: ["icon", "file", "files", "folder", "folders", "mime", "type", "color", "colour", "tile", "standard", "base", "papirus", "dux"]
                 settingKey: "iconFileStyle"
-                text: I18n.tr("Files & folders", "Dux Icons setting, how file and folder icons are drawn")
-                options: [I18n.tr("Standard", "Dux Icons files and folders option, files and folders sit on the theme tile like every other icon"), I18n.tr("Color", "Dux Icons files and folders option, colored folders and a color for each file type, like Papirus")]
+                text: I18n.tr("Files & folders", "Beonux Icons setting, how file and folder icons are drawn")
+                options: [I18n.tr("Standard", "Beonux Icons files and folders option, files and folders sit on the theme tile like every other icon"), I18n.tr("Color", "Beonux Icons files and folders option, colored folders and a color for each file type, like Papirus")]
                 optionValues: ["standard", "color"]
                 currentValue: SettingsData.iconFileStyle
                 onValueChanged: value => SettingsData.set("iconFileStyle", value)

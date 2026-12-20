@@ -41,7 +41,7 @@ function isSelf(name) {
 
 // What a picker shows for a theme; the stored value stays the directory name.
 function label(name) {
-    return name === SELF ? "Dux Icons" : name;
+    return name === SELF ? "Beonux Icons" : name;
 }
 
 function generates(picked, recolor) {

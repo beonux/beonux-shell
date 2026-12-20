@@ -695,7 +695,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         case "reboot":
             return {
                 "icon": "restart_alt",
-                "label": I18n.tr("Reboot", "verb, power menu action"),
+                "label": I18n.tr("Restart", "verb, power menu action"),
                 "key": "R"
             };
         case "softreboot":
@@ -713,13 +713,13 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         case "logout":
             return {
                 "icon": "logout",
-                "label": I18n.tr("Log out"),
+                "label": I18n.tr("Sign out"),
                 "key": "X"
             };
         case "poweroff":
             return {
                 "icon": "power_settings_new",
-                "label": I18n.tr("Power off"),
+                "label": I18n.tr("Shut down"),
                 "key": "P"
             };
         case "lock":
@@ -731,7 +731,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         case "suspend":
             return {
                 "icon": "bedtime",
-                "label": I18n.tr("Suspend", "verb, power menu action"),
+                "label": I18n.tr("Sleep", "verb, power menu action"),
                 "key": "S"
             };
         case "hibernate":

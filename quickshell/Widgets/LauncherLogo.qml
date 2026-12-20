@@ -91,7 +91,7 @@ Item {
     }
 
     SystemLogo {
-        visible: root.resolvedMode === "os"
+        visible: root.resolvedMode === "os" && root.colorize
         anchors.centerIn: parent
         width: root.size
         height: root.size
@@ -102,15 +102,32 @@ Item {
     }
 
     IconImage {
-        id: dankLogo
-        visible: root.resolvedMode === "dank"
+        id: beonuxOsLogo
+        visible: root.resolvedMode === "os" && !root.colorize
         anchors.centerIn: parent
-        width: root.size
-        height: root.size
+        width: Math.round(root.size * 0.62)
+        height: Math.round(root.size * 0.62)
         smooth: true
         mipmap: true
         asynchronous: true
-        source: root.resolvedMode === "dank" ? "file://" + Theme.shellDir + "/assets/duxlogo.svg" : ""
+        source: (root.resolvedMode === "os" && !root.colorize)
+            ? ("file://" + Theme.shellDir + "/assets/" + (Theme.isLightMode ? "beonux-symbol-black.svg" : "beonux-symbol-white.svg"))
+            : ""
+        backer.sourceSize: root.logoSourceSize(beonuxOsLogo.source)
+    }
+
+    IconImage {
+        id: dankLogo
+        visible: root.resolvedMode === "dank"
+        anchors.centerIn: parent
+        width: Math.round(root.size * 0.62)
+        height: Math.round(root.size * 0.62)
+        smooth: true
+        mipmap: true
+        asynchronous: true
+        source: root.resolvedMode === "dank"
+            ? ("file://" + Theme.shellDir + "/assets/" + (!root.colorize && Theme.isLightMode ? "beonux-symbol-black.svg" : "duxlogo.svg"))
+            : ""
         backer.sourceSize: root.logoSourceSize(dankLogo.source)
         layer.enabled: root.colorize
         layer.textureSize: root.layerTextureSize

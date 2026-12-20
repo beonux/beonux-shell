@@ -1187,15 +1187,15 @@ var LOCAL_SPEC = {
         def: "auto"
     },
     iconThemeDark: {
-        def: "System Default",
+        def: "beonux-dark",
         onChange: "applyStoredIconTheme"
     },
     iconThemeLight: {
-        def: "System Default",
+        def: "beonux",
         onChange: "applyStoredIconTheme"
     },
     iconThemePerMode: {
-        def: false,
+        def: true,
         onChange: "applyStoredIconTheme"
     },
     iconFolderRecolor: {
@@ -1675,10 +1675,10 @@ var LOCAL_SPEC = {
         def: false
     },
     notificationTimeoutLow: {
-        def: 5000
+        def: 6000
     },
     notificationTimeoutNormal: {
-        def: 5000
+        def: 6000
     },
     notificationTimeoutCritical: {
         def: 0
@@ -1742,7 +1742,7 @@ var LOCAL_SPEC = {
         def: false
     },
     osdPosition: {
-        def: 5
+        def: 4
     },
     osdPositionOverrides: {
         def: {}

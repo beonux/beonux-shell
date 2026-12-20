@@ -6,7 +6,7 @@ import qs.Common
 
 Singleton {
     // Dense floor: the 36px row preview needs the room
-    readonly property real rowHeight: Math.max(Theme.listItemHeight + Theme.densityStepM, Theme.buttonHeightS + Theme.spacingXS)
+    readonly property real rowHeight: 44
     readonly property real rowPadding: Theme.spacingL + Theme.densityStepS
     readonly property real rowGap: Theme.groupedListGap + Math.max(0, Theme.densityStepXS)
     readonly property real tileSize: Theme.launcherTileSize
@@ -31,7 +31,7 @@ Singleton {
     readonly property real sectionBand: sectionHeight + resultsGap
     readonly property real headerButtonSize: Math.min(Theme.buttonHeightXS, sectionHeight)
     readonly property real headerInset: (headerButtonSize - Theme.iconSizeSmall) / 2
-    readonly property real iconSize: Theme.avatarSize + Theme.densityStepS
+    readonly property real iconSize: 28
     readonly property real gridIconSize: Theme.iconSizeLarge + Theme.spacingL
     readonly property real iconsIconSize: Theme.iconSizeLarge + Theme.spacingXL + Theme.densityStepS
     readonly property real iconsCellHeight: tileGap + iconsIconSize + Theme.spacingS + tileLabelBaseline + tileContentPad * 2
@@ -47,7 +47,7 @@ Singleton {
     readonly property int selectionDuration: Theme.shorterDuration
     readonly property real screenMargin: Theme.launcherScreenMargin
     readonly property real spotlightWidth: Theme.launcherWidthWide
-    readonly property real spotlightTopFraction: 0.33
+    readonly property real spotlightTopFraction: 0.28
     readonly property real spotlightInset: Theme.spacingM
 
     readonly property real folderAnchorGap: Theme.spacingS
