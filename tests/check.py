@@ -12,7 +12,9 @@ shell = Path("build/shell")
 
 
 class ShellTests(unittest.TestCase):
+    """Class `ShellTests`."""
     def test_image_presets(self):
+        """Function `test_image_presets`."""
         settings = json.loads(Path("dms/settings.json").read_text())
         session = json.loads(Path("dms/session.json").read_text())
         themes = json.loads(Path("theme/tokens.json").read_text())
@@ -26,6 +28,7 @@ class ShellTests(unittest.TestCase):
         self.assertIn("Environment=BEONUX_VERSION=" + version, service)
 
     def test_icons(self):
+        """Function `test_icons`."""
         tree = subprocess.check_output(
             ["git", "-C", icons, "ls-tree", "-r", "--name-only", "HEAD"], text=True
         ).splitlines()
@@ -37,6 +40,7 @@ class ShellTests(unittest.TestCase):
         self.assertIn("themes/beonux-dark/index.theme", paths)
 
     def test_shell_logo(self):
+        """Function `test_shell_logo`."""
         url = "https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg"
         self.assertIn(f'<img src="{url}"', Path("README.md").read_text())
         logo = (shell / "assets/beonux.svg").read_bytes()
@@ -51,7 +55,9 @@ class ShellTests(unittest.TestCase):
             self.assertIn('mode: "beonux"', (shell / "Modules" / widget).read_text())
 
     def test_contrast(self):
+        """Function `test_contrast`."""
         def luminance(rgb):
+            """Function `luminance`."""
             values = [int(rgb[i:i + 2], 16) / 255 for i in (1, 3, 5)]
             linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in values]
             return sum(v * w for v, w in zip(linear, (.2126, .7152, .0722)))
@@ -64,6 +70,7 @@ class ShellTests(unittest.TestCase):
                     self.assertGreaterEqual((hi + .05) / (lo + .05), 4.5, (mode, ink, base))
 
     def test_settings(self):
+        """Function `test_settings`."""
         index = json.loads((shell / "translations/settings_search_index.json").read_text())
         sections = {item["section"] for item in index}
         self.assertTrue({"ceramicPreferences", "themeColor"} <= sections)
@@ -71,6 +78,7 @@ class ShellTests(unittest.TestCase):
         self.assertFalse((shell / "DCommon").is_symlink())
 
     def test_qml(self):
+        """Function `test_qml`."""
         patch = Path("overlay/shell.patch").read_text().splitlines()
         files = [shell / line[6:] for line in patch if line.startswith("+++ b/") and line.endswith(".qml")]
         for path in files + [shell / "Modules/Settings" / name for name in ("Finish.qml", "ThemeColorsTab.qml")]:

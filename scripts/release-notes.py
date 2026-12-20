@@ -78,6 +78,7 @@ SUITE_REPOS = [
 
 
 def run(cmd, **kw):
+    """Function `run`."""
     return subprocess.run(cmd, check=True, capture_output=True, text=True, **kw).stdout
 
 
@@ -150,6 +151,7 @@ FIX_CUE_RE = re.compile(
 
 
 def categorize(labels, subject):
+    """Function `categorize`."""
     for key in CATEGORIES:
         if key in labels:
             return key
@@ -225,6 +227,7 @@ def build_entries(repo, rng, use_api=True):
 
 
 def ref_is_tag(ref):
+    """Function `ref_is_tag`."""
     try:
         run(["git", "rev-parse", "--verify", "--quiet", f"refs/tags/{ref}"])
         return True
@@ -285,12 +288,14 @@ def pr_ref(e, style):
 
 
 def author_md(e):
+    """Function `author_md`."""
     if e["login"]:
         return f"@{e['login']}"
     return e["author_name"]
 
 
 def format_sections(entries, escape=lambda t: t):
+    """Function `format_sections`."""
     out = []
     for key, heading in CATEGORIES.items():
         group = [e for e in entries if e["category"] == key]
@@ -305,6 +310,7 @@ def format_sections(entries, escape=lambda t: t):
 
 
 def format_github(repo, entries, rng, bare=False):
+    """Function `format_github`."""
     prev = rng.split("..")[0]
     tag = rng.split("..")[1] if ".." in rng else "HEAD"
     out = [] if bare else ["## What's Changed", ""]
@@ -316,12 +322,14 @@ def format_github(repo, entries, rng, bare=False):
 
 def mdx_safe(text):
     # titles land in MDX: escape JSX/expression/table chars
+    """Function `mdx_safe`."""
     return (text.replace("{", "&#123;").replace("<", "&lt;")
             .replace("|", "\\|"))
 
 
 # Same sections as the GitHub body the release feed parses, so docs and shell never disagree.
 def format_changelog(repo, entries, rng):
+    """Function `format_changelog`."""
     tag = rng.split("..")[1] if ".." in rng else "HEAD"
     date = run(["git", "log", "-1", "--format=%cs", tag]).strip()
     out = [f"## {tag}", "", f"**Released**: {date}", ""]
@@ -350,11 +358,14 @@ def clean_title(title):
 
 
 def format_blog(repo, entries, rng, exclude=frozenset()):
+    """Function `format_blog`."""
     def is_excluded(e):
+        """Function `is_excluded`."""
         return ((e["login"] or "").lower() in exclude
                 or e["author_name"].lower() in exclude)
 
     def table(group):
+        """Function `table`."""
         rows = {}
         for e in group:
             name = e["login"] or e["author_name"]
@@ -374,6 +385,7 @@ def format_blog(repo, entries, rng, exclude=frozenset()):
         return "\n".join(lines)
 
     def fix_item(e):
+        """Function `fix_item`."""
         title = mdx_safe(clean_title(e["title"])).rstrip(".")
         ref = pr_ref(e, "md")
         if not is_excluded(e) and e["author_url"]:
@@ -424,10 +436,12 @@ CONTRIBUTORS_FEED = "https://api.duxlabs.dev/contributors"
 
 
 def repo_root():
+    """Function `repo_root`."""
     return Path(run(["git", "rev-parse", "--show-toplevel"]).strip())
 
 
 def range_ends(rng):
+    """Function `range_ends`."""
     base, _, head = rng.partition("..")
     return base, head.lstrip(".") or "HEAD"
 
@@ -475,6 +489,7 @@ def translation_activity(rng):
             continue
 
         def load(rev, f):
+            """Function `load`."""
             try:
                 return json.loads(run(["git", "show", f"{rev}:{path}/{f}"], cwd=cwd))
             except (subprocess.CalledProcessError, json.JSONDecodeError):
@@ -503,6 +518,7 @@ def language_names(url):
 
 
 def format_translators(rng):
+    """Function `format_translators`."""
     activity = translation_activity(rng)
     if not activity:
         return f"<!-- no translation changes in {rng} -->"
@@ -524,6 +540,7 @@ def format_translators(rng):
 
 
 def format_checklist(entries):
+    """Function `format_checklist`."""
     out = []
     for e in entries:
         ref = pr_ref(e, "plain")
@@ -532,6 +549,7 @@ def format_checklist(entries):
 
 
 def main():
+    """Function `main`."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("range", help="git range, e.g. v1.4.6..v1.5.0")
     ap.add_argument("--format", choices=["github", "changelog", "blog", "checklist", "translators"], default="github")
@@ -597,6 +615,7 @@ def main():
 
 
 def write_output(args, text):
+    """Function `write_output`."""
     out_target = args.output or (f"~/Documents/dms-v{args.version}-changelog.md" if args.version else None)
     if out_target:
         out_path = Path(out_target).expanduser()

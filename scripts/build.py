@@ -40,6 +40,7 @@ def logo_shape(svg):
 
 
 def assemble(shell, *, inventory_enabled=True):
+    """Function `assemble`."""
     if (shell / "DCommon").is_symlink():
         raise SystemExit("Assemble a copy first to keep the shared submodule clean")
     subprocess.run(["git", "apply", "--no-index", "--whitespace=error",
@@ -71,6 +72,7 @@ def assemble(shell, *, inventory_enabled=True):
 
 
 def main():
+    """Function `main`."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--embed", type=Path)
     args = parser.parse_args()

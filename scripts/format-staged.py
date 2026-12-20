@@ -34,6 +34,7 @@ FORMATTED_SUFFIXES = (".qml", ".js")
 
 
 def git(*args, cwd=None):
+    """Function `git`."""
     return subprocess.run(
         ["git", *args],
         cwd=cwd,
@@ -44,20 +45,24 @@ def git(*args, cwd=None):
 
 
 def repo_root():
+    """Function `repo_root`."""
     return Path(git("rev-parse", "--show-toplevel").strip())
 
 
 def staged_files(root):
+    """Function `staged_files`."""
     out = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", cwd=root)
     return [root / line for line in out.splitlines() if line.endswith(FORMATTED_SUFFIXES)]
 
 
 def has_unstaged_changes(root, file):
+    """Function `has_unstaged_changes`."""
     rel = str(file.relative_to(root))
     return git("diff", "--name-only", "--", rel, cwd=root).strip() != ""
 
 
 def find_qmlls():
+    """Function `find_qmlls`."""
     for name in QMLLS_CANDIDATES:
         path = shutil.which(name)
         if path:
@@ -66,6 +71,7 @@ def find_qmlls():
 
 
 def find_qmlformat():
+    """Function `find_qmlformat`."""
     for candidate in QMLFORMAT_CANDIDATES:
         path = candidate if "/" in candidate and Path(candidate).is_file() else shutil.which(candidate)
         if path:
@@ -88,6 +94,7 @@ def truncated(original, new_text):
 
 
 def find_qmllint():
+    """Function `find_qmllint`."""
     for candidate in QMLLINT_CANDIDATES:
         path = candidate if "/" in candidate and Path(candidate).is_file() else shutil.which(candidate)
         if not path:
@@ -134,6 +141,7 @@ def lint_unused_imports(qmllint, file):
 
 
 class LspClient:
+    """Class `LspClient`."""
     def __init__(self, command):
         self.proc = subprocess.Popen(
             command,
@@ -194,6 +202,7 @@ class LspClient:
                 self._responses.put(msg)
 
     def request(self, method, params):
+        """Function `request`."""
         req_id = self._next_id
         self._next_id += 1
         self._send({"jsonrpc": "2.0", "id": req_id, "method": method, "params": params})
@@ -211,9 +220,11 @@ class LspClient:
             return msg.get("result")
 
     def notify(self, method, params):
+        """Function `notify`."""
         self._send({"jsonrpc": "2.0", "method": method, "params": params})
 
     def shutdown(self):
+        """Function `shutdown`."""
         try:
             self.request("shutdown", None)
             self.notify("exit", None)
@@ -236,6 +247,7 @@ def apply_edits(text, edits):
         line_starts.append(line_starts[-1] + len(line))
 
     def offset(pos):
+        """Function `offset`."""
         line = pos["line"]
         if line >= len(line_starts):
             return len(text)
@@ -255,6 +267,7 @@ def apply_edits(text, edits):
 
 def start_client(qmlls, root):
     # quickshell's .qmlls.ini buildDir symlinks back into the tree, and qmlls then formats aliased files to nothing
+    """Function `start_client`."""
     client = LspClient([qmlls, "--ignore-settings"])
     client.request("initialize", {
         "processId": os.getpid(),
@@ -272,6 +285,7 @@ def start_client(qmlls, root):
 
 
 def format_js_files(qmlformat, root, files):
+    """Function `format_js_files`."""
     changed = 0
     skipped = 0
     for file in files:
@@ -298,6 +312,7 @@ def format_js_files(qmlformat, root, files):
 
 
 def main():
+    """Function `main`."""
     root = repo_root()
     files = staged_files(root)
     if not files:

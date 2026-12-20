@@ -7,6 +7,7 @@ import time
 
 
 def assemble():
+    """Function `assemble`."""
     start = time.perf_counter()
     subprocess.run(["make", "beonux-shell"], check=True, stdout=subprocess.DEVNULL)
     return time.perf_counter() - start
