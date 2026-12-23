@@ -1,0 +1,108 @@
+name: Go CI
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "core/**"
+      - ".github/workflows/go-ci.yml"
+  pull_request:
+    branches: [master, main, "stable-*"]
+    paths:
+      - "core/**"
+      - ".github/workflows/go-ci.yml"
+
+concurrency:
+  group: go-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      - name: Install flatpak
+        run: sudo apt-get update && sudo apt-get install -y flatpak
+
+      - name: Cache flatpak runtime
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.local/share/flatpak
+          key: flatpak-org.freedesktop.Platform-24.08
+
+      - name: Install a flatpak for tests
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak info org.freedesktop.Platform//24.08 >/dev/null 2>&1 || \
+            flatpak install --user -y org.freedesktop.Platform//24.08
+
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: ./core/go.mod
+          cache-dependency-path: ./core/go.sum
+
+      - name: Test
+        run: go test -race -v ./...
+
+      - name: Build dms
+        run: go build -v ./cmd/dms
+
+      - name: Build dms (embedded shell, no runtime)
+        run: QTRUNTIME=0 make build
+
+      - name: Build dms (embedded runtime, placeholder library)
+        run: |
+          mkdir -p internal/qtruntimeembed/lib
+          touch internal/qtruntimeembed/lib/libdux-qt-runtime.so.0 internal/qtruntimeembed/lib/.dankrev
+          go build -v -tags 'withshell withqtruntime' ./cmd/dms
+
+      - name: Build dms (distropkg)
+        run: go build -v -tags 'distro_binary withshell' ./cmd/dms
+
+      - name: Build duxinstall
+        run: go build -v ./cmd/duxinstall
+
+  build-freebsd:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core
+    env:
+      # purego's fake cgo needs this to compile without cgo on freebsd
+      GOFLAGS: -gcflags=github.com/ebitengine/purego/internal/fakecgo=-std
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: ./core/go.mod
+          cache-dependency-path: ./core/go.sum
+
+      - name: Build all packages
+        env:
+          GOOS: freebsd
+          CGO_ENABLED: 0
+        run: go build -v ./...
+
+      - name: Build dms (distropkg, embedded shell)
+        run: |
+          make sync-shell
+          GOOS=freebsd CGO_ENABLED=0 go build -v -tags 'distro_binary withshell' ./cmd/dms
