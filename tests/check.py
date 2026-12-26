@@ -55,6 +55,11 @@ class ShellTests(unittest.TestCase):
         for path in shell.rglob("*.qml"):
             self.assertNotRegex(path.read_text(), r"Google Sans|DM Serif|gochiHand|notableFont|JetBrains|Nerd Font|Material Symbols Rounded")
 
+    def test_effects_come_with_qt(self):
+        """The image has no Qt5Compat package; one import of it stops the whole shell."""
+        users = [str(path) for path in shell.rglob("*.qml") if "Qt5Compat" in path.read_text()]
+        self.assertEqual(users, [])
+
     def test_shell_logo(self):
         """Function `test_shell_logo`."""
         url = "https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg"

@@ -97,7 +97,7 @@ For the complete artwork, use the [beonux icon themes](https://github.com/beonux
 
 - Run a Linux Wayland session with [niri](https://github.com/niri-wm/niri). Install the [Beonux fonts](https://github.com/beonux/beonux-fonts).
 - Build with Git, Make, Python 3.10+, [Go 1.27.3+](core/go.mod), CMake, Ninja and the [pinned Qt runtime dependencies](https://github.com/duxlabs-dev/dux-qt-runtime/blob/f87837a7af6e4307d8e806c6887276d23563dd79/BUILD.md).
-- Provide Qt 6.8+ with Quick Controls, SVG, Qt Test and Qt5Compat GraphicalEffects. Put `qmlformat` and `qmltestrunner` on your path.
+- Provide Qt 6.8+ with Quick Controls, SVG and Qt Test. Put `qmlformat` and `qmltestrunner` on your path.
 
 Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIME=0` if the matching runtime is already installed.
 
