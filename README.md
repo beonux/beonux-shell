@@ -95,7 +95,7 @@ For the complete artwork, use the [beonux icon themes](https://github.com/beonux
 
 ## Requirements
 
-- Run a Linux Wayland session with [niri](https://github.com/niri-wm/niri). Install Inter, Inter Display and JetBrains Mono.
+- Run a Linux Wayland session with [niri](https://github.com/niri-wm/niri). Install the [Beonux fonts](https://github.com/beonux/beonux-fonts).
 - Build with Git, Make, Python 3.10+, [Go 1.27.3+](core/go.mod), CMake, Ninja and the [pinned Qt runtime dependencies](https://github.com/duxlabs-dev/dux-qt-runtime/blob/f87837a7af6e4307d8e806c6887276d23563dd79/BUILD.md).
 - Provide Qt 6.8+ with Quick Controls, SVG, Qt Test and Qt5Compat GraphicalEffects. Put `qmlformat` and `qmltestrunner` on your path.
 
@@ -144,6 +144,7 @@ Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, o
 | Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
 | Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
 | Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
+| Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
 | Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
 | Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
 | Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |

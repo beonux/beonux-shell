@@ -250,3 +250,7 @@ Using an LLM to help write code is fine. Submitting its output unread is not.
 ## Pull request
 
 Include screenshots/video if applicable in your pull request if applicable, to visualize what your change is affecting.
+
+## Typography
+
+Bind editorial headings to the display role in Theme. Keep user font preferences, reading text and the vector wordmark separate. [Beonux typography standard](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).

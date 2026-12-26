@@ -39,6 +39,15 @@ class ShellTests(unittest.TestCase):
             self.assertIn("themes/beonux/" + path, paths)
         self.assertIn("themes/beonux-dark/index.theme", paths)
 
+    def test_text_fonts(self):
+        """The built shell carries Beonux text fonts and no other typeface."""
+        fonts = {path.parent.name for path in shell.rglob("*.ttf")}
+        self.assertEqual({"beonux-sans", "beonux-sans-mono"} - fonts, set())
+        # Icon glyphs still come from these two until every symbol has a Beonux drawing.
+        self.assertEqual(fonts - {"beonux-sans", "beonux-sans-mono"}, {"nerd-fonts", "variablefont"})
+        for path in shell.rglob("*.qml"):
+            self.assertNotRegex(path.read_text(), r"Google Sans|DM Serif|gochiHand|notableFont|JetBrains")
+
     def test_shell_logo(self):
         """Function `test_shell_logo`."""
         url = "https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg"
