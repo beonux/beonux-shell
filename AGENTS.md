@@ -1,5 +1,7 @@
 # Beonux Shell Agent Instructions
 
+Until the January 1, 2027 launch merge to `origin/main`, keep all release work on `feat/v0.0.1`. Do not increment the release version or merge the launch PR before then.
+
 Follows `sebastienrousseau/standards`:
 - First version is `0.0.1`, incremented by `0.0.1` (`0.0.999` -> `0.1.0`).
 - All work lands on `feat/v<next-version>` (one PR to `main`).

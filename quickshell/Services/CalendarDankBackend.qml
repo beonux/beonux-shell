@@ -118,6 +118,12 @@ Item {
         }
     }
 
+    function retry() {
+        if (!enabled || connected || discoverProcess.running)
+            return;
+        discoverProcess.running = true;
+    }
+
     function launch() {
         switch (launchKind) {
         case "dcal":

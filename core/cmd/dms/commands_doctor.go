@@ -2341,31 +2341,17 @@ func formatResultsPlain(results []checkResult) string {
 }
 
 const (
-	defaultDoctorFontFamily     = "Google Sans Flex"
-	defaultDoctorMonoFontFamily = "Fira Code"
-	defaultDoctorDisplayFamily  = "DM Serif Display"
+	defaultDoctorFontFamily     = "Beonux Sans"
+	defaultDoctorMonoFontFamily = "Beonux Sans Mono"
+	defaultDoctorDisplayFamily  = defaultDoctorFontFamily
 )
 
 var bundledFontRelPaths = map[string][]string{
-	"google sans flex": {
-		"DCommon/assets/fonts/google-sans-flex/GoogleSansFlex.ttf",
+	"beonux sans": {
+		"assets/fonts/beonux-sans/beonux-sans.ttf",
 	},
-	"fira code": {
-		"DCommon/assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf",
-		"assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf",
-	},
-	"firacode nerd font": {
-		"DCommon/assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf",
-		"assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf",
-	},
-	"dm serif display": {
-		"DCommon/assets/fonts/dm-serif-display/DMSerifDisplay-Regular.ttf",
-	},
-	"notable": {
-		"DCommon/assets/fonts/notable/Notable-Regular.ttf",
-	},
-	"gochi hand": {
-		"DCommon/assets/fonts/gochi-hand/GochiHand-Regular.ttf",
+	"beonux sans mono": {
+		"assets/fonts/beonux-sans-mono/BeonuxSansMono-Regular.ttf",
 	},
 }
 

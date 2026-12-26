@@ -32,10 +32,11 @@ var tokens = {
   "name": "Beonux Ceramic & Beonux Symbols",
   "version": "2.0.0",
   "typography": {
-    "display": "Inter Display",
-    "ui_sans": "Inter",
-    "mono": "JetBrains Mono",
-    "display_tracking_em": -0.025,
+    "brand": "Beonux Sans",
+    "display": "Beonux Sans",
+    "ui_sans": "Beonux Sans",
+    "mono": "Beonux Sans Mono",
+    "display_tracking_em": -0.02,
     "ui_size_pt": 10.5,
     "mono_size_pt": 12.5
   },

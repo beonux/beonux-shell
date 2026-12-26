@@ -26,9 +26,18 @@ Singleton {
 
     readonly property string stateDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.GenericCacheLocation).toString()) + "/dms"
     readonly property bool envDisableMatugen: Quickshell.env("DMS_DISABLE_MATUGEN") === "1" || Quickshell.env("DMS_DISABLE_MATUGEN") === "true"
-    readonly property string defaultFontFamily: "Inter"
-    readonly property string defaultMonoFontFamily: "JetBrains Mono"
-    readonly property string defaultDisplayFontFamily: "beonux Display"
+    readonly property string defaultFontFamily: "Beonux Sans"
+    readonly property string defaultMonoFontFamily: "Beonux Sans Mono"
+    readonly property string defaultDisplayFontFamily: defaultFontFamily
+    readonly property FontLoader systemFace: FontLoader {
+        source: Qt.resolvedUrl("../assets/fonts/beonux-sans/beonux-sans.ttf")
+    }
+    readonly property FontLoader italicFace: FontLoader {
+        source: Qt.resolvedUrl("../assets/fonts/beonux-sans/beonux-sans-italic.ttf")
+    }
+    readonly property FontLoader monoFace: FontLoader {
+        source: Qt.resolvedUrl("../assets/fonts/beonux-sans-mono/BeonuxSansMono-Regular.ttf")
+    }
 
     readonly property real popupDistance: {
         if (typeof SettingsData === "undefined")
@@ -414,6 +423,9 @@ Singleton {
     readonly property color hostRecessSurface: lightSurfaces ? Tonal.dropTone(hostSurface, Tonal.LIGHT_RECESS_DROP) : hostSurface
     readonly property color tooltipSurface: typeof SettingsData === "undefined" ? inverseSurface : surfaceRoleColor(SettingsData.tooltipSurfaceColor, SettingsData.tooltipSurfaceCustomColor, inverseSurface)
     readonly property color tooltipText: Contrast.readableOn(tooltipSurface, [inverseOnSurface, surfaceText, (isLightColor(tooltipSurface) ? contrastDark : contrastLight)])
+    // A MacBook camera housing is black glass on every theme, so a surface meant to blend with it is too.
+    readonly property color notchSurface: "#000000"
+    readonly property color notchSurfaceText: Contrast.readableOn(notchSurface, [surfaceText, inverseOnSurface, contrastLight])
     readonly property real containerSaturation: typeof SettingsData === "undefined" ? 1 : SettingsData.containerSaturation / 100
     readonly property real containerTint: (currentThemeData.containerTint ?? Tonal.defaultTint(surfaceContainer)) * containerSaturation
     // softContainer steps below its base on light surfaces, and the dim host is the lowest role there
@@ -1193,7 +1205,12 @@ Singleton {
     }
     // Focus rings draw outside the window, so the border eats into the gap and widens the corner.
     readonly property real windowCornerLimit: compositorOuterGap < 0 ? Infinity : CornerClearance.limit(compositorOuterGap - compositorBorderSize, windowRadius + compositorBorderSize)
-    readonly property real frameRadius: typeof SettingsData === "undefined" ? 0 : Math.min(SettingsData.frameRounding, windowCornerLimit)
+    readonly property real frameRadius: {
+        if (typeof SettingsData === "undefined")
+            return 0;
+        const rounding = SettingsData.frameRounding;
+        return Math.min(rounding >= 0 ? rounding : windowRadius, windowCornerLimit);
+    }
 
     function scaledRadius(radius, limit) {
         return Shape.scaledRadius(radius, limit, shapeScale, fixedRadius);
@@ -1235,10 +1252,10 @@ Singleton {
     readonly property real groupedListInnerRadius: innerRadius("xs")
     readonly property real groupedListOuterRadius: cornerRadiusL
 
-    property string fontFamily: typeof SettingsData !== "undefined" ? resolvedFontFamily(SettingsData.fontFamily) : DCommon.Fonts.sans
+    property string fontFamily: typeof SettingsData !== "undefined" ? resolvedFontFamily(SettingsData.fontFamily) : resolvedFontFamily(defaultFontFamily)
 
     property string monoFontFamily: typeof SettingsData !== "undefined" ? resolvedMonoFontFamily(SettingsData.monoFontFamily) : DCommon.Fonts.mono
-    property string displayFontFamily: typeof SettingsData !== "undefined" ? resolvedDisplayFontFamily(SettingsData.displayFontFamily) : DCommon.Fonts.display
+    property string displayFontFamily: typeof SettingsData !== "undefined" ? resolvedDisplayFontFamily(SettingsData.displayFontFamily) : resolvedDisplayFontFamily(defaultDisplayFontFamily)
     readonly property string passwordMaskCharacter: DCommon.Style.passwordMaskCharacter
 
     readonly property var fontChoices: [
@@ -1256,8 +1273,8 @@ Singleton {
             })))
 
     function resolvedFontFamily(family) {
-        if (family === defaultFontFamily)
-            return DCommon.Fonts.sans;
+        if (!family || family === defaultFontFamily)
+            return systemFace.name || defaultFontFamily;
         return family;
     }
 
@@ -1268,8 +1285,8 @@ Singleton {
     }
 
     function resolvedDisplayFontFamily(family) {
-        if (family === defaultDisplayFontFamily)
-            return DCommon.Fonts.display;
+        if (!family || family === defaultDisplayFontFamily)
+            return resolvedFontFamily(defaultFontFamily);
         return family;
     }
 
@@ -1836,7 +1853,7 @@ Singleton {
         }
     }
 
-    function setDesiredTheme(kind, value, isLight, iconTheme, matugenType, stockColors) {
+    function setDesiredTheme(kind, value, isLight, iconTheme, matugenType, stockColors, terminalColors) {
         if (!matugenAvailable) {
             log.warn("matugen not available or disabled - cannot set system theme");
             return;
@@ -1850,7 +1867,8 @@ Singleton {
                 isLight,
                 iconTheme,
                 matugenType,
-                stockColors
+                stockColors,
+                terminalColors
             };
             return;
         }
@@ -1874,6 +1892,9 @@ Singleton {
         if (stockColors) {
             args.push("--stock-colors", JSON.stringify(stockColors));
         }
+        if (terminalColors) {
+            args.push("--terminal-colors", JSON.stringify(terminalColors));
+        }
         if (typeof SettingsData !== "undefined" && SettingsData.syncModeWithPortal) {
             args.push("--sync-mode-with-portal");
         }
@@ -1887,8 +1908,8 @@ Singleton {
         if (typeof SettingsData !== "undefined" && SettingsData.matugenBrowserProfiles) {
             args.push("--browser-profiles");
         }
-        if (typeof SettingsData !== "undefined" && SettingsData.terminalOpacity < 100) {
-            args.push("--terminal-opacity", SettingsData.terminalOpacity.toString());
+        if (typeof SettingsData !== "undefined" && SettingsData.terminalOpacityEnabled) {
+            args.push("--terminal-opacity", SettingsData.terminalOpacityEffective.toString());
         }
         if (typeof SettingsData !== "undefined" && SettingsData.terminalPalette !== "default") {
             args.push("--terminal-palette", SettingsData.terminalPalette);
@@ -2073,55 +2094,15 @@ Singleton {
             const selectedMatugenType = SettingsData.matugenScheme || "scheme-tonal-spot";
             const source = wallpaperImagePath || SettingsData.matugenSeedColor || materialWallpaperSeed;
             const kind = source.startsWith("#") ? "hex" : "image";
-            setDesiredTheme(kind, source, isLight, iconTheme, selectedMatugenType, null);
+            setDesiredTheme(kind, source, isLight, iconTheme, selectedMatugenType, null, null);
             return;
         }
 
         let darkTheme, lightTheme;
         if (currentTheme === "custom") {
-            if (customThemeRawData && (customThemeRawData.dark || customThemeRawData.light)) {
-                darkTheme = customThemeRawData.dark || customThemeRawData.light;
-                lightTheme = customThemeRawData.light || customThemeRawData.dark;
-
-                if (customThemeRawData.variants) {
-                    const themeId = customThemeRawData.id || "";
-
-                    if (customThemeRawData.variants.type === "multi" && customThemeRawData.variants.flavors && customThemeRawData.variants.accents) {
-                        const defaults = customThemeRawData.variants.defaults || {};
-                        const darkDefaults = defaults.dark || {};
-                        const lightDefaults = defaults.light || defaults.dark || {};
-                        const storedDark = typeof SettingsData !== "undefined" ? SettingsData.getRegistryThemeMultiVariant(themeId, darkDefaults, "dark") : darkDefaults;
-                        const storedLight = typeof SettingsData !== "undefined" ? SettingsData.getRegistryThemeMultiVariant(themeId, lightDefaults, "light") : lightDefaults;
-                        const darkFlavorId = storedDark.flavor || darkDefaults.flavor || "";
-                        const lightFlavorId = storedLight.flavor || lightDefaults.flavor || "";
-                        const darkAccentId = storedDark.accent || darkDefaults.accent || "";
-                        const lightAccentId = storedLight.accent || lightDefaults.accent || "";
-                        const darkFlavor = findVariant(customThemeRawData.variants.flavors, darkFlavorId);
-                        const lightFlavor = findVariant(customThemeRawData.variants.flavors, lightFlavorId);
-                        const darkAccent = findAccent(customThemeRawData.variants.accents, darkAccentId);
-                        const lightAccent = findAccent(customThemeRawData.variants.accents, lightAccentId);
-                        if (darkFlavor) {
-                            darkTheme = mergeColors(darkTheme, darkFlavor.dark || {});
-                            if (darkAccent)
-                                darkTheme = mergeColors(darkTheme, darkAccent[darkFlavor.id] || {});
-                        }
-                        if (lightFlavor) {
-                            lightTheme = mergeColors(lightTheme, lightFlavor.light || {});
-                            if (lightAccent)
-                                lightTheme = mergeColors(lightTheme, lightAccent[lightFlavor.id] || {});
-                        }
-                    } else if (customThemeRawData.variants.options) {
-                        const selectedVariantId = typeof SettingsData !== "undefined" ? SettingsData.getRegistryThemeVariant(themeId, customThemeRawData.variants.default) : customThemeRawData.variants.default;
-                        const variant = findVariant(customThemeRawData.variants.options, selectedVariantId);
-                        if (variant) {
-                            darkTheme = mergeColors(darkTheme, variant.dark || {});
-                            lightTheme = mergeColors(lightTheme, variant.light || {});
-                        }
-                    }
-                }
-            } else {
-                darkTheme = customThemeData;
-                lightTheme = customThemeData;
+            if (customThemeRawData) {
+                darkTheme = resolveCustomTheme(customThemeRawData, "dark");
+                lightTheme = resolveCustomTheme(customThemeRawData, "light");
             }
         } else {
             darkTheme = StockThemes.getThemeByName(currentTheme, false);
@@ -2135,7 +2116,16 @@ Singleton {
 
         const stockColors = buildMatugenColorsFromTheme(darkTheme, lightTheme);
         const themeData = isLight ? lightTheme : darkTheme;
-        setDesiredTheme("hex", themeData.primary, isLight, iconTheme, themeData.matugen_type, stockColors);
+        setDesiredTheme("hex", themeData.primary, isLight, iconTheme, themeData.matugen_type, stockColors, terminalColorsFromTheme(darkTheme, lightTheme));
+    }
+
+    function terminalColorsFromTheme(darkTheme, lightTheme) {
+        if (!darkTheme.terminalColors && !lightTheme.terminalColors)
+            return null;
+        return {
+            "dark": darkTheme.terminalColors,
+            "light": lightTheme.terminalColors
+        };
     }
 
     function buildMatugenColorsFromTheme(darkTheme, lightTheme) {
@@ -2489,7 +2479,7 @@ Singleton {
             const req = pendingThemeRequest;
             pendingThemeRequest = null;
             log.info("Processing queued theme request");
-            setDesiredTheme(req.kind, req.value, req.isLight, req.iconTheme, req.matugenType, req.stockColors);
+            setDesiredTheme(req.kind, req.value, req.isLight, req.iconTheme, req.matugenType, req.stockColors, req.terminalColors);
         }
     }
 

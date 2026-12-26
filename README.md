@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/beonux/beonux-shell/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-shell/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
-  <a href="https://github.com/beonux/beonux-shell/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-shell/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-development-4466bb?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-shell"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-shell?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
@@ -95,9 +95,9 @@ For the complete artwork, use the [beonux icon themes](https://github.com/beonux
 
 ## Requirements
 
-- Run a Linux Wayland session with [niri](https://github.com/niri-wm/niri). Install Inter, Inter Display and JetBrains Mono.
+- Run a Linux Wayland session with [niri](https://github.com/niri-wm/niri). Install the [Beonux fonts](https://github.com/beonux/beonux-fonts).
 - Build with Git, Make, Python 3.10+, [Go 1.27.3+](core/go.mod), CMake, Ninja and the [pinned Qt runtime dependencies](https://github.com/duxlabs-dev/dux-qt-runtime/blob/f87837a7af6e4307d8e806c6887276d23563dd79/BUILD.md).
-- Provide Qt 6.8+ with Quick Controls, SVG, Qt Test and Qt5Compat GraphicalEffects. Put `qmlformat` and `qmltestrunner` on your path.
+- Provide Qt 6.8+ with Quick Controls, SVG and Qt Test. Put `qmlformat` and `qmltestrunner` on your path.
 
 Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIME=0` if the matching runtime is already installed.
 
@@ -105,7 +105,7 @@ Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIM
 
 ## Quick Start
 
-**On a Beonux desktop**, start with two windows. Press **Super + Return** for Kitty, then **Super + E** for your files in Yazi. Niri adds a column alongside the first. Use **Super + H** and **Super + L** to move between them. Your terminal stays the size you left it. These shortcuts come from [Beonux Settings](https://github.com/beonux/beonux-settings/tree/feat/v0.0.1). On most PC keyboards, Super is the Windows key.
+**On a Beonux desktop**, start with two windows. Press **Super + Return** for Kitty, then **Super + E** for your files in Yazi. Niri adds a column alongside the first. Use **Super + H** and **Super + L** to move between them. Your terminal stays the size you left it. These shortcuts come from [Beonux Settings](https://github.com/beonux/beonux-settings/tree/main). On most PC keyboards, Super is the Windows key.
 
 **Trying the shell from source?** Open a terminal in a disposable niri session with no other shell running. From the checkout, run
 
@@ -128,7 +128,29 @@ niri arranges windows. beonux draws the controls around them. A reviewed snapsho
 | [Icons](https://github.com/beonux/beonux-icons) | App artwork and symbolic controls | Match the icon theme to the desktop |
 | [Dux backend](core/) | Services and interprocess communication (IPC) | Bind a shortcut to a panel |
 
-For the whole desktop, start with the [live USB guide](https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md). The [system image](https://github.com/beonux/beonux-src/tree/feat/v0.0.1) supplies the CachyOS kernel and read-only system files. [Beonux Upgrade](https://github.com/beonux/beonux-upgrade/tree/feat/v0.0.1) provides diagnostics. Installing this shell on another distribution leaves its kernel and update system in place.
+For the whole desktop, start with the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md). The [system image](https://github.com/beonux/beonux-core/tree/main) supplies the CachyOS kernel and read-only system files. [Beonux Upgrade](https://github.com/beonux/beonux-upgrade/tree/main) provides diagnostics. Installing this shell on another distribution leaves its kernel and update system in place.
+
+### Find your way around Beonux
+
+Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+
+| Area | Repository | What you’ll find |
+| --- | --- | --- |
+| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
+| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
+| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
+| Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
+| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
+| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
+| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
+| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
+| Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
+| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
+| System | [beonux-decisions](https://github.com/beonux/beonux-decisions) | Read the yes-or-no rules for updates and rollback, and their proofs. |
+| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
+| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
+| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
+| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
 
 ### Repository Structure
 
