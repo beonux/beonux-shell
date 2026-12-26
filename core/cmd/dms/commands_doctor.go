@@ -2347,14 +2347,6 @@ const (
 )
 
 var bundledFontRelPaths = map[string][]string{
-	"fira code": {
-		"DCommon/assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf",
-		"assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf",
-	},
-	"firacode nerd font": {
-		"DCommon/assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf",
-		"assets/fonts/nerd-fonts/FiraCodeNerdFont-Regular.ttf",
-	},
 	"beonux sans": {
 		"assets/fonts/beonux-sans/beonux-sans.ttf",
 	},

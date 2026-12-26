@@ -2,6 +2,8 @@
 
 - Switch between Dusk and Porcelain and adjust contrast, motion and transparency.
 - Use the compact bar, floating dock and beonux symbol mappings.
+- Call this release Prodigy.
+- Take every icon from beonux-icons, with no icon font.
 - Verify icon names and track revisions of Dux and beonux-icons.
 
 ## Upstream notes

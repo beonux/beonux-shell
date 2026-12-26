@@ -39,14 +39,21 @@ class ShellTests(unittest.TestCase):
             self.assertIn("themes/beonux/" + path, paths)
         self.assertIn("themes/beonux-dark/index.theme", paths)
 
+    def test_every_icon_has_a_drawing(self):
+        """Names left without a Beonux drawing are view states and compositors, never icons."""
+        review = json.loads(Path("build/review.json").read_text())
+        states = {"center", "editor", "hidden", "hidden_horizontal", "hidden_vertical", "left", "right"}
+        compositors = {"hyprland", "kwin", "labwc", "mango", "miracle", "niri", "sway", "umbriel"}
+        drawn_by_the_shell = {"gpu"}
+        left = {name for entry in review.values() for name in entry["candidates"]}
+        self.assertEqual(left - states - compositors - drawn_by_the_shell, set())
+
     def test_text_fonts(self):
         """The built shell carries Beonux text fonts and no other typeface."""
         fonts = {path.parent.name for path in shell.rglob("*.ttf")}
-        self.assertEqual({"beonux-sans", "beonux-sans-mono"} - fonts, set())
-        # Icon glyphs still come from these two until every symbol has a Beonux drawing.
-        self.assertEqual(fonts - {"beonux-sans", "beonux-sans-mono"}, {"nerd-fonts", "variablefont"})
+        self.assertEqual(fonts, {"beonux-sans", "beonux-sans-mono"})
         for path in shell.rglob("*.qml"):
-            self.assertNotRegex(path.read_text(), r"Google Sans|DM Serif|gochiHand|notableFont|JetBrains")
+            self.assertNotRegex(path.read_text(), r"Google Sans|DM Serif|gochiHand|notableFont|JetBrains|Nerd Font|Material Symbols Rounded")
 
     def test_shell_logo(self):
         """Function `test_shell_logo`."""

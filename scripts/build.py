@@ -13,8 +13,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 OVERLAY = ROOT / "overlay"
 BUILD = ROOT / "build"
-# Beonux text is set in Beonux Sans, so these upstream typefaces stay out of the build.
-UNUSED_FONTS = ("google-sans-flex", "dm-serif-display", "notable", "gochi-hand")
+# Text is set in Beonux Sans and icons are Beonux drawings, so no upstream typeface is built in.
 
 
 def logo_shape(svg):
@@ -47,8 +46,7 @@ def assemble(shell, *, inventory_enabled=True):
         raise SystemExit("Assemble a copy first to keep the shared submodule clean")
     subprocess.run(["git", "apply", "--no-index", "--whitespace=error",
                     OVERLAY / "shell.patch"], cwd=shell, check=True)
-    for name in UNUSED_FONTS:
-        shutil.rmtree(shell / "DCommon/assets/fonts" / name)
+    shutil.rmtree(shell / "DCommon/assets/fonts")
     (shell / "DCommon/Widgets/DLogoShape.js").write_text(logo_shape(shell / "assets/beonux.svg"))
     symbols = json.loads((OVERLAY / "symbols.json").read_text())
     (shell / "DCommon/Widgets/Symbols.js").write_text(
