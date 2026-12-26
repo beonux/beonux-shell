@@ -122,7 +122,8 @@
 +    property bool smoothTransform: false
 +    // Accepted from plugins written for the icon font; the drawings have one weight.
      property bool filled: false
-     property real fill: filled ? 1.0 : 0.0
+-    property real fill: filled || name === "battery_charging_full" ? 1.0 : 0.0
++    property real fill: filled ? 1.0 : 0.0
 -    property int grade: Style.isLightMode ? 0 : -25
 -    property int weight: filled ? 500 : 400
 -    property bool smoothTransform: false
