@@ -2288,7 +2288,7 @@ const COMPOSITOR_ACTIONS = {
     hyprland: HYPRLAND_ACTIONS
 };
 
-const CATEGORY_ORDER = ["DMS", "Execute", "Workspace", "Tags", "Window", "Move/Resize", "Focus", "Move", "Layout", "Groups", "Monitor", "Scratchpad", "Screenshot", "Screen sharing", "System", "Pass-through", "Overview", "Alt-Tab", "Other"];
+const CATEGORY_ORDER = ["beonux", "Execute", "Workspace", "Tags", "Window", "Move/Resize", "Focus", "Move", "Layout", "Groups", "Monitor", "Scratchpad", "Screenshot", "Screen sharing", "System", "Pass-through", "Overview", "Alt-Tab", "Other"];
 
 // niri 26.04 has these actions without the focus property.
 const NIRI_FOCUS_NEXT_ARGS = {

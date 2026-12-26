@@ -20,9 +20,11 @@ function palette(light, contrast) {
     };
 }
 
-function label(value) {
+// source is the English text. Translators often write Dux for DMS; Dux Calendar and the like are other apps.
+function label(value, source) {
     if (typeof value !== "string") return value;
-    return value.replace(/\b(?:Dux Modular Shell|Dank Material Shell|DankMaterialShell|DMS|Dux Shell)\b/g, "beonux")
+    const own = /\bDMS\b/.test(source ?? value) ? value.replace(/\bDux\b(?! Modular Shell| Shell)/g, "beonux") : value;
+    return own.replace(/\b(?:Dux Modular Shell|Dank Material Shell|DankMaterialShell|DMS|Dux Shell)\b/g, "beonux")
         .replace(/\b(?:DankBar|DBar)\b/g, "Bar")
         .replace(/\b(?:DankDash|DDash)\b/g, "Overview")
         .replace(/\bControl Center\b/g, "Control centre");

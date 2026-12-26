@@ -7,7 +7,7 @@ The comparison uses the [reviewed Dux revision](https://github.com/duxlabs-dev/d
 | What goes in the centre of the bar? | Empty by default | Music, clock and weather |
 | Where is the clock? | Right edge | Centre |
 | How do I change colour? | Select Dusk or Porcelain | Choose a stock, dynamic or custom theme |
-| Which icons appear? | beonux by mode, with 107 mapped Symbols and a glyph fallback | System theme by default |
+| Which icons appear? | beonux by mode, with 563 mapped symbols and no icon font | System theme by default |
 | How large are dock icons? | 44 px at comfortable density | 42 px at comfortable density |
 | Can I reuse existing bindings? | Uses the Dux IPC targets | Provides the Dux IPC targets |
 

@@ -76,7 +76,7 @@ func init() {
 	f.Bool("help", false, "Show help")
 	f.StringVarP(&notifyUrgency, "urgency", "u", "", "Urgency level: low, normal, critical")
 	f.IntVarP(&notifyTimeout, "expire-time", "t", -1, "Timeout in milliseconds (0 never expires, -1 server default)")
-	f.StringVarP(&notifyAppName, "app-name", "a", "DMS", "Application name")
+	f.StringVarP(&notifyAppName, "app-name", "a", "beonux", "Application name")
 	f.StringVarP(&notifyIcon, "icon", "i", "", "Icon name or path")
 	f.StringVarP(&notifyAppIcon, "app-icon", "n", "", "Application icon name or path; --icon then becomes the image")
 	f.StringVar(&notifyCategory, "category", "", "Notification category, comma separated (-c is taken by the global --config)")

@@ -9,19 +9,14 @@ import (
 
 	"github.com/duxlabs-dev/dux-shell/core/internal/log"
 	"github.com/duxlabs-dev/dux-shell/core/internal/netfetch"
-	"github.com/duxlabs-dev/dux-shell/core/internal/site"
 	"github.com/duxlabs-dev/dux-shell/core/internal/utils"
 )
 
-const (
-	releasesURL      = site.API + "/dms/releases"
-	releasesTimeout  = 10 * time.Second
-	releasesMinAge   = time.Hour
-	releasesMaxBytes = 1 << 20
-)
+const releasesMinAge = time.Hour
 
-var releasesFetch = func(ctx context.Context, etag string) (netfetch.Conditional, error) {
-	return netfetch.BytesConditional(ctx, releasesURL, etag, netfetch.Options{Timeout: releasesTimeout, MaxBytes: releasesMaxBytes})
+// Dux's feed lists Dux releases, and beonux has no feed yet: answer "none" without a request.
+var releasesFetch = func(context.Context, string) (netfetch.Conditional, error) {
+	return netfetch.Conditional{Body: []byte(`{"releases":[]}`)}, nil
 }
 
 func cacheDir() string {

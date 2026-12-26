@@ -303,7 +303,7 @@ Column {
 
         SettingsCard {
             tab: "wallpaper"
-            tags: ["material", "shape", "preset", "dank", "bloom", "orbit", "garden", "petal", "dune", "built-in", "create", "creator", "import", "restore"]
+            tags: ["material", "shape", "preset", "dank", "bloom", "orbit", "garden", "petal", "dune", "built-in", "import", "restore"]
             settingKey: "materialPresets"
 
             SettingsRow {
@@ -319,7 +319,7 @@ Column {
 
                     MaterialWallpaperCarousel {
                         id: carousel
-                        width: parent.width - stripLine.tileWidth - stripLine.gap
+                        width: parent.width
                         preferredItemWidth: stripLine.tileWidth
                         spacing: stripLine.gap
                         preset: root.materialWallpaper ? root.materialPreset : ""
@@ -328,18 +328,6 @@ Column {
                         onSelected: preset => SessionData.setMaterialWallpaperPreset(root.materialTarget, preset)
                         onImportRequested: root.openLayoutBrowser()
                         onRestoreRequested: SessionData.restoreMaterialWallpaperProfiles()
-                    }
-
-                    SettingsActionTile {
-                        anchors.right: parent.right
-                        width: stripLine.tileWidth
-                        height: carousel.height
-                        radius: carousel.itemRadius
-                        iconName: "brush"
-                        iconColor: Theme.surfaceText
-                        text: I18n.tr("Create")
-                        labelSize: Theme.fontSizeMedium
-                        onActivated: Qt.openUrlExternally(Site.wallpaperCreator)
                     }
                 }
             }

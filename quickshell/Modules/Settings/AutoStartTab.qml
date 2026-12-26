@@ -33,7 +33,7 @@ Item {
                 return "";
             return autostartStatus.via === "uwsm" ? "uwsm" : autostartStatus.via ? "systemd (" + autostartStatus.via + ")" : "systemd";
         case "dms":
-            return "DMS";
+            return "beonux";
         default:
             return "";
         }
@@ -398,8 +398,8 @@ Item {
             visible: root.targetInactive
             iconName: "menu_book"
             title: I18n.tr("Docs")
-            subtitle: Site.domain
-            url: Site.docs + "/dms/autostart#how-entries-start"
+            subtitle: "github.com"
+            url: Site.docs
         }
 
             SettingsCard {

@@ -365,16 +365,7 @@ Item {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                let url = Site.docs + "/dms/keybinds-ipc";
-                                if (CompositorService.isNiri)
-                                    url = Site.docs + "/dms/compositors#dms-keybindings";
-                                else if (CompositorService.isHyprland)
-                                    url = Site.docs + "/dms/compositors#dms-keybindings-1";
-                                else if (CompositorService.isMango)
-                                    url = Site.docs + "/dms/compositors#dms-keybindings-2";
-                                Qt.openUrlExternally(url);
-                            }
+                            onClicked: Qt.openUrlExternally(Site.docs)
                         }
                     }
                 }
@@ -519,10 +510,10 @@ Item {
 
                     GreeterQuickLink {
                         width: (parent.width - Theme.spacingS) / 2
-                        iconName: "palette"
-                        title: I18n.tr("Themes", "greeter themes link")
+                        iconName: "public"
+                        title: Site.domain
                         isExternal: true
-                        onClicked: Qt.openUrlExternally(Site.web + "/plugins?tab=themes")
+                        onClicked: Qt.openUrlExternally(Site.web)
                     }
                 }
             }

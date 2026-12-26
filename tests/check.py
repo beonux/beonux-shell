@@ -60,6 +60,20 @@ class ShellTests(unittest.TestCase):
         users = [str(path) for path in shell.rglob("*.qml") if "Qt5Compat" in path.read_text()]
         self.assertEqual(users, [])
 
+    def test_links_are_ours(self):
+        """Pages on Dux's site do not exist on ours, so no link adds a path to our addresses."""
+        for path in shell.rglob("*.qml"):
+            if "PLUGINS" in path.parts:
+                continue
+            text = path.read_text()
+            self.assertNotRegex(text, r"Site\.(web|docs|plugins) \+ \"/", str(path))
+            self.assertNotIn("sebastienrousseau/beonux", text, str(path))
+
+    def test_whats_new_is_about_beonux(self):
+        """The window for our release must not announce a Dux release."""
+        for path in (shell / "Modals/Changelog").glob("Changelog[CH]*.qml"):
+            self.assertNotRegex(path.read_text(), r"\b(DMS|Dux|dux|quickshell|v2-2)\b", str(path))
+
     def test_shell_logo(self):
         """Function `test_shell_logo`."""
         url = "https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg"

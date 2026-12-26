@@ -28,7 +28,7 @@ Item {
                 SettingsRow {
                     visible: root.feedMissing
                     iconName: "auto_awesome"
-                    title: I18n.tr("beonux-shell 0.0.1 — Dusk")
+                    title: `beonux ${ShellVersionService.semverVersion} · ${ShellVersionService.shellCodename}`
                     subtitle: I18n.tr("Choose Dusk or Porcelain, adjust contrast and transparency, and switch workspaces from the compact bar.")
 
                     DButton {

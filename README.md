@@ -183,7 +183,7 @@ To change a panel, start in [Modules](quickshell/Modules/). To update a shared c
 | Navigation | Numbered workspaces, app search and pinned apps | Included |
 | Appearance | Dusk, Porcelain and separate wallpapers | Included |
 | Accessibility | Increase contrast, reduce transparency and reduce motion | Independently selectable |
-| Symbols | 107 mapped names | Original glyph fallback |
+| Symbols | 563 mapped names | Beonux drawings, with no icon font |
 | Device controls | Audio, Wi-Fi and Bluetooth | Depend on host services |
 
 ---

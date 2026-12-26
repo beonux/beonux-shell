@@ -524,14 +524,6 @@ Item {
 
                     DButton {
                         variant: "tonal"
-                        text: I18n.tr("Create")
-                        iconName: "open_in_new"
-                        tooltipText: Site.wallpaperCreator
-                        onClicked: Qt.openUrlExternally(Site.wallpaperCreator)
-                    }
-
-                    DButton {
-                        variant: "tonal"
                         text: I18n.tr("Import")
                         iconName: "add_photo_alternate"
                         onClicked: root.openLayoutBrowser()

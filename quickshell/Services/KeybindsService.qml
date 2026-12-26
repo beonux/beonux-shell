@@ -488,7 +488,7 @@ Singleton {
                 const bind = binds[i];
                 if (currentProvider === "hyprland" && bind.action && bind.action.startsWith("exec "))
                     bind.action = "spawn " + bind.action.slice(5);
-                const targetCat = Actions.isDmsAction(bind.action) ? "DMS" : cat;
+                const targetCat = Actions.isDmsAction(bind.action) ? "beonux" : cat;
                 if (!processed[targetCat])
                     processed[targetCat] = [];
                 processed[targetCat].push(bind);

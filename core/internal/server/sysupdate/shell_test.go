@@ -135,6 +135,20 @@ func stubFeed(t *testing.T, res netfetch.Conditional, err error) *int {
 	return &calls
 }
 
+// Dux's feed lists Dux releases, which the shell would show as its own.
+func TestDefaultReleasesNeedNoServer(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	res, err := releasesFetch(ctx, "")
+	if err != nil {
+		t.Fatalf("the default feed used the network: %v", err)
+	}
+	var feed ReleasesFeed
+	if err := json.Unmarshal(res.Body, &feed); err != nil || feed.Latest != nil || len(feed.Releases) != 0 {
+		t.Errorf("default feed = %+v, %v; want no releases", feed, err)
+	}
+}
+
 func TestRefreshReleasesFetchesAndCaches(t *testing.T) {
 	m := newTestManager(t)
 	body, _ := json.Marshal(ReleasesFeed{

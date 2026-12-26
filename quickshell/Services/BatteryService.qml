@@ -560,7 +560,7 @@ Singleton {
         if (notificationType === 1) {
             const dbusUrgency = urgency === "critical" ? "critical" : (urgency === "warning" ? "normal" : "low");
 
-            Quickshell.execDetached(["notify-send", "-u", dbusUrgency, "-a", "DMS", "-i", icon, title, message]);
+            Quickshell.execDetached(["notify-send", "-u", dbusUrgency, "-a", "beonux", "-i", icon, title, message]);
         } else if (urgency === "critical") {
             ToastService.showError(title, message, "", icon);
         } else if (urgency === "warning") {

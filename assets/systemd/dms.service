@@ -1,5 +1,5 @@
 [Unit]
-Description=Dux Modular Shell (DMS)
+Description=beonux shell
 PartOf=graphical-session.target
 After=graphical-session.target
 Requisite=graphical-session.target

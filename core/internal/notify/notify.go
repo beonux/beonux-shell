@@ -16,7 +16,7 @@ import (
 const (
 	AppID = "dev.duxlabs.shell"
 
-	appName = "DMS"
+	appName = "beonux"
 
 	notifyDest      = "org.freedesktop.Notifications"
 	notifyPath      = "/org/freedesktop/Notifications"

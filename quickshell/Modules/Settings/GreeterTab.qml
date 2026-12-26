@@ -438,7 +438,7 @@ Item {
 
                 SettingsRow {
                     body: StyledText {
-                        text: I18n.tr("Installation and PAM setup are documented in the %1.", "%1 is a link to the greeter docs").arg("<a href=\"" + Site.docs + "/dms-greeter/installation\" style=\"text-decoration:none; color:" + Theme.primary + ";\">" + I18n.tr("Dux Greeter docs", "link text") + "</a>")
+                        text: I18n.tr("Installation and PAM setup are documented in the %1.", "%1 is a link to the greeter docs").arg("<a href=\"" + Site.docs + "\" style=\"text-decoration:none; color:" + Theme.primary + ";\">" + I18n.tr("Docs") + "</a>")
                         textFormat: Text.RichText
                         font.pixelSize: Theme.fontSizeSmall
                         color: Theme.surfaceVariantText

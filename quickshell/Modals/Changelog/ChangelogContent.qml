@@ -12,158 +12,84 @@ Column {
 
     readonly property var features: [
         {
-            "icon": "memory",
-            "shape": "softBurst",
-            "hoverShape": "flower",
-            "accent": "purple",
-            "heading": "dux-qt-runtime",
-            "description": I18n.tr("Starts up to 3x faster than 2.1 and uses up to 40% less memory and 35% less GPU memory.", "release highlight description"),
-            "target": Site.web + "/blog/v2-2-release#dux-qt-runtime"
-        },
-        {
-            "icon": "tune",
-            "shape": "cookie9",
-            "hoverShape": "sunny",
-            "accent": "blue",
-            "heading": I18n.tr("Control Center"),
-            "description": I18n.tr("Multiple pages, improved editor, new Airplane Mode and screenshot tiles.", "release highlight description"),
-            "target": Site.web + "/blog/v2-2-release#control-center"
-        },
-        {
-            "icon": "switch_account",
-            "shape": "clover4",
-            "hoverShape": "cookie4",
-            "accent": "green",
-            "heading": I18n.tr("Profiles"),
-            "description": I18n.tr("Save and switch settings profiles. Try out a new rice and go back anytime, or share it with others.", "release highlight description"),
-            "target": "profiles"
-        },
-        {
-            "icon": "lan",
-            "shape": "sunny",
-            "hoverShape": "softBurst",
-            "accent": "pink",
-            "heading": I18n.tr("Network"),
-            "description": I18n.tr("Manage all your NetworkManager connections from Settings, including enterprise networks and VPNs.", "release highlight description"),
-            "target": "network_connections"
-        },
-        {
             "icon": "palette",
             "shape": "flower",
             "hoverShape": "sunny",
-            "accent": "green",
-            "heading": I18n.tr("Appearance"),
-            "description": I18n.tr("Install and preview cursor themes, see fonts as you pick them, and theme KDE apps outside Plasma.", "release highlight description"),
-            "target": "personalization"
+            "accent": "purple",
+            "heading": I18n.tr("Dusk and Porcelain"),
+            "description": I18n.tr("Choose deep tones or soft light. Each has its own wallpaper.", "release highlight description"),
+            "target": "theme"
         },
         {
-            "icon": "draw",
+            "icon": "contrast",
+            "shape": "cookie9",
+            "hoverShape": "sunny",
+            "accent": "blue",
+            "heading": I18n.tr("Accessibility"),
+            "description": I18n.tr("Increase contrast, reduce transparency or reduce motion, each on its own.", "release highlight description"),
+            "target": "accessibility"
+        },
+        {
+            "icon": "view_column",
+            "shape": "clover4",
+            "hoverShape": "cookie4",
+            "accent": "green",
+            "heading": I18n.tr("Workspaces"),
+            "description": I18n.tr("Scroll between apps with niri and pick a numbered workspace from the bar.", "release highlight description"),
+            "target": "dankbar_settings"
+        },
+        {
+            "icon": "apps",
+            "shape": "softBurst",
+            "hoverShape": "flower",
+            "accent": "pink",
+            "heading": I18n.tr("Launcher"),
+            "description": I18n.tr("Type part of an app's name and press Enter to open it.", "release highlight description"),
+            "target": "launcher"
+        },
+        {
+            "icon": "tune",
             "shape": "cookie6",
             "hoverShape": "gem",
             "accent": "orange",
-            "heading": I18n.tr("Annotation", "release highlight title"),
-            "description": I18n.tr("Draw on screenshots or on your screen directly, with arrow, text and pixelation tools.", "release highlight description"),
-            "target": "screenshot"
+            "heading": I18n.tr("Control Center"),
+            "description": I18n.tr("Adjust the volume, silence notifications or switch to light mode in one place.", "release highlight description"),
+            "target": "dankbar_widgets"
         },
         {
-            "icon": "folder_special",
-            "shape": "clover8",
-            "hoverShape": "puffy",
-            "accent": "yellow",
-            "heading": "Dux Files",
-            "description": I18n.tr("A new window layout with tabs, navigation controls, and a status bar.", "release highlight description"),
-            "target": Site.docs + "/dfiles"
-        },
-        {
-            "icon": "edit_note",
-            "shape": "gem",
-            "hoverShape": "cookie6",
-            "accent": "orange",
-            "heading": "Dux Edit",
-            "description": I18n.tr("Edit text and Markdown with tabs, preview, spellcheck, and crash recovery.", "release highlight description"),
-            "target": Site.docs + "/dedit"
-        },
-        {
-            "icon": "interests",
+            "icon": "dock_to_bottom",
             "shape": "puffy",
             "hoverShape": "clover8",
             "accent": "teal",
-            "heading": "Dux Icons",
-            "description": I18n.tr("Match app, folder, and file icons to your Material colors.", "release highlight description"),
-            "target": Site.docs + "/dicons"
+            "heading": I18n.tr("Dock"),
+            "description": I18n.tr("Keep your favourite apps at the bottom of the screen.", "release highlight description"),
+            "target": "dock_general"
         }
     ]
 
     readonly property var additions: [
         {
-            "icon": "folder_open",
+            "icon": "interests",
             "accent": "teal",
-            "title": I18n.tr("Launcher"),
-            "subtitle": I18n.tr("Group apps in folders. Browse the icons view and see thumbnails for media files.", "release highlight description"),
-            "target": "launcher"
+            "title": I18n.tr("Icons"),
+            "subtitle": I18n.tr("Every icon is a beonux drawing, with a set for Dusk and one for Porcelain.", "release highlight description"),
+            "target": "theme_icons"
         },
         {
-            "icon": "monitor_heart",
-            "accent": "pink",
-            "title": I18n.tr("System Monitor"),
-            "subtitle": I18n.tr("CPU, memory, and more in one bar widget and dash card. Pause processes or change their priority.", "release highlight description"),
-            "target": "system_monitor"
-        },
-        {
-            "icon": "lock",
+            "icon": "text_fields",
             "accent": "purple",
-            "title": I18n.tr("Lock screen"),
-            "subtitle": I18n.tr("Fade in and out of the lock screen. Show blurred wallpaper on inactive monitors.", "release highlight description"),
-            "target": "lock_screen"
+            "title": I18n.tr("Fonts"),
+            "subtitle": I18n.tr("Beonux Sans for reading, Beonux Sans Mono for the terminal.", "release highlight description"),
+            "target": "theme_fonts"
         },
         {
-            "icon": "animation",
-            "accent": "teal",
-            "title": I18n.tr("Compositors", "release highlight title"),
-            "subtitle": I18n.tr("Choose animation styles for niri, Hyprland, or mangowm. Use a scratchpad on niri.", "release highlight description"),
-            "target": "compositor_animations"
-        },
-        {
-            "icon": "schedule",
-            "accent": "orange",
-            "title": I18n.tr("Clock"),
-            "subtitle": I18n.tr("Show a second time zone beside the clock, or more time zones on hover.", "release highlight description"),
-            "target": "date_time"
-        },
-        {
-            "icon": "extension",
-            "accent": "pink",
-            "title": I18n.tr("Plugins"),
-            "subtitle": I18n.tr("Reset a plugin's settings, or disable all plugins and restore them later.", "release highlight description"),
-            "target": "plugins"
-        },
-        {
-            "icon": "timer",
+            "icon": "keyboard",
             "accent": "blue",
-            "title": I18n.tr("Live activities"),
-            "subtitle": I18n.tr("Plugins can now show timers, progress and more in the island. We plan to use this more in future releases.", "release highlight description"),
-            "target": Site.docs + "/dms/island#live-activities"
-        },
-        {
-            "icon": "deployed_code",
-            "accent": "green",
-            "title": I18n.tr("New distributions", "release highlight title"),
-            "subtitle": I18n.tr("Install DMS on Linux Mint and AerynOS with the Dux installer.", "release highlight description"),
-            "target": Site.docs + "/duxinstall"
+            "title": I18n.tr("Keyboard shortcuts"),
+            "subtitle": I18n.tr("See the shortcuts, or set your own.", "release highlight description"),
+            "target": "keybinds"
         }
     ]
-
-    function open(target) {
-        if (target.startsWith("https://")) {
-            Qt.openUrlExternally(target);
-            return;
-        }
-        if (target === "system_monitor") {
-            PopoutService.showProcessListModal();
-            return;
-        }
-        PopoutService.openSettingsWithTab(target);
-    }
 
     spacing: Theme.spacingL
 
@@ -202,13 +128,13 @@ Column {
                 accent: modelData.accent
                 heading: modelData.heading
                 description: modelData.description
-                onClicked: root.open(modelData.target)
+                onClicked: PopoutService.openSettingsWithTab(modelData.target)
             }
         }
     }
 
     SettingsCard {
-        title: I18n.tr("More in %1", "changelog card title, %1 is a version").arg(ChangelogService.currentVersion)
+        title: I18n.tr("More in %1", "changelog card title, %1 is a version").arg(ShellVersionService.semverVersion.replace(/^v/, ""))
 
         Repeater {
             model: root.additions
@@ -223,9 +149,9 @@ Column {
                 title: modelData.title
                 subtitle: modelData.subtitle
                 resetKeys: []
-                clickable: modelData.target !== ""
-                showChevron: clickable
-                onClicked: root.open(modelData.target)
+                clickable: true
+                showChevron: true
+                onClicked: PopoutService.openSettingsWithTab(modelData.target)
 
                 leading: Rectangle {
                     width: SettingsMetrics.navIconSize

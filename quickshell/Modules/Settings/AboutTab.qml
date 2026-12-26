@@ -17,9 +17,9 @@ Item {
 
     readonly property string assetsDir: "file://" + Theme.shellDir + "/assets/"
     readonly property string githubUrl: "https://github.com/beonux/beonux-shell"
-    readonly property string kofiUrl: "https://github.com/sebastienrousseau/beonux"
-    readonly property string discordUrl: "https://github.com/sebastienrousseau/beonux/discussions"
-    readonly property string redditUrl: "https://github.com/sebastienrousseau/beonux/issues"
+    readonly property string projectUrl: "https://github.com/beonux"
+    readonly property string issuesUrl: "https://github.com/beonux/beonux-shell/issues"
+    readonly property string upstreamUrl: "https://github.com/duxlabs-dev/dux-shell"
 
     property var beonuxStatusRows: []
 
@@ -35,7 +35,10 @@ Item {
                     const val = data.slice(idx + 1).trim();
                     if (key && val) {
                         const next = root.beonuxStatusRows.slice();
-                        next.push({ label: key, value: val });
+                        next.push({
+                            label: key,
+                            value: val
+                        });
                         root.beonuxStatusRows = next;
                     }
                 }
@@ -131,8 +134,8 @@ Item {
                 anchors.left: parent.left
                 text: I18n.tr("Beonux GitHub")
                 iconName: "code"
-                tooltipText: root.host(root.kofiUrl)
-                onClicked: Qt.openUrlExternally(root.kofiUrl)
+                tooltipText: root.host(root.projectUrl)
+                onClicked: Qt.openUrlExternally(root.projectUrl)
             }
         }
 
@@ -140,7 +143,7 @@ Item {
             SettingsCard {
                 SettingsRow {
                     body: StyledText {
-                        text: I18n.tr('Beonux is an immutable, verified CachyOS + niri workstation designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.').arg(`<a href="${Site.docs}" style="text-decoration:none; color:${Theme.primary};">beonux-shell</a>`).arg(`<a href="https://github.com/niri-wm/niri" style="text-decoration:none; color:${Theme.primary};">niri</a>`)
+                        text: I18n.tr('Beonux is an immutable, verified CachyOS + niri workstation designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.').arg(`<a href="${root.githubUrl}" style="text-decoration:none; color:${Theme.primary};">beonux-shell</a>`).arg(`<a href="https://github.com/niri-wm/niri" style="text-decoration:none; color:${Theme.primary};">niri</a>`)
                         textFormat: Text.RichText
                         font.pixelSize: Theme.fontSizeMedium
                         linkColor: Theme.primary
@@ -179,6 +182,13 @@ Item {
                     subtitle: root.host(root.githubUrl)
                     url: root.githubUrl
                 }
+
+                SettingsLinkRow {
+                    iconName: "favorite"
+                    title: I18n.tr("Based on %1", "about page credit, %1 is the upstream project").arg("Dux Modular Shell")
+                    subtitle: root.host(root.upstreamUrl)
+                    url: root.upstreamUrl
+                }
             }
         }
 
@@ -197,16 +207,9 @@ Item {
                 }
 
                 SettingsLinkRow {
-                    title: "Beonux Discussions"
-                    subtitle: root.host(root.discordUrl)
-                    url: root.discordUrl
-                    iconName: "forum"
-                }
-
-                SettingsLinkRow {
                     title: "Beonux Issues"
-                    subtitle: root.host(root.redditUrl)
-                    url: root.redditUrl
+                    subtitle: root.host(root.issuesUrl)
+                    url: root.issuesUrl
                     iconName: "bug_report"
                 }
 

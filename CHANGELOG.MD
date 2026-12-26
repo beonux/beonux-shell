@@ -5,6 +5,9 @@
 - Call this release Prodigy.
 - Take every icon from beonux-icons, with no icon font.
 - Verify icon names and track revisions of Dux and beonux-icons.
+- Say beonux in every language, and credit Dux Modular Shell on the About page.
+- Describe this release in What's New, and stop fetching the Dux release list.
+- Point every link at a page that exists.
 
 ## Upstream notes
 
