@@ -128,7 +128,7 @@ niri arranges windows. beonux draws the controls around them. A reviewed snapsho
 | [Icons](https://github.com/beonux/beonux-icons) | App artwork and symbolic controls | Match the icon theme to the desktop |
 | [Dux backend](core/) | Services and interprocess communication (IPC) | Bind a shortcut to a panel |
 
-For the whole desktop, start with the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md). The [system image](https://github.com/beonux/beonux-src/tree/main) supplies the CachyOS kernel and read-only system files. [Beonux Upgrade](https://github.com/beonux/beonux-upgrade/tree/main) provides diagnostics. Installing this shell on another distribution leaves its kernel and update system in place.
+For the whole desktop, start with the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md). The [system image](https://github.com/beonux/beonux-core/tree/main) supplies the CachyOS kernel and read-only system files. [Beonux Upgrade](https://github.com/beonux/beonux-upgrade/tree/main) provides diagnostics. Installing this shell on another distribution leaves its kernel and update system in place.
 
 ### Find your way around Beonux
 
@@ -139,13 +139,14 @@ Start with the [Beonux website](https://beonux.github.io/) for a desktop tour, o
 | Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
 | Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
 | Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
-| Install | [beonux-src](https://github.com/beonux/beonux-src) | Inspect the CachyOS image, CPU profiles and verified system files. |
+| Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
 | Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
 | Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
 | Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
 | Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
 | Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
 | Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
+| System | [beonux-decisions](https://github.com/beonux/beonux-decisions) | Read the yes-or-no rules for updates and rollback, and their proofs. |
 | Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
 | Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
 | Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |

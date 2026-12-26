@@ -253,4 +253,4 @@ Include screenshots/video if applicable in your pull request if applicable, to v
 
 ## Typography
 
-Bind editorial headings to the display role in Theme. Keep user font preferences, reading text and the vector wordmark separate. [Beonux typography standard](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).
+Bind editorial headings to the display role in Theme. Keep user font preferences, reading text and the vector wordmark separate. [Beonux typography standard](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).
