@@ -35,7 +35,7 @@ ClippingRectangle {
     DSVGIcon {
         anchors.centerIn: parent
         size: Math.round(parent.height * 0.45)
-        source: Theme.shellDir + "/assets/beonux.svg"
+        source: Theme.symbolPath
         visible: !spinner.running && preview.status !== Image.Ready
     }
 

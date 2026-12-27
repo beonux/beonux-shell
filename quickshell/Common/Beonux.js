@@ -39,12 +39,20 @@ function label(value, source, context) {
         .replace(/\bControl Center\b/g, "Control centre");
 }
 
+// The brand lettering draws these letters. A title with any other is set in the text font as a whole,
+// so that no title mixes two fonts.
+var LETTERING = /^[\x20-\x7E\u00A0\u00AB\u00B7\u00BB\u00C0\u00C1\u00C2\u00C4\u00C7\u00C8\u00C9\u00CA\u00CB\u00CC\u00CD\u00CE\u00CF\u00D2\u00D3\u00D4\u00D6\u00D7\u00D9\u00DA\u00DB\u00DC\u00DD\u00E0\u00E1\u00E2\u00E4\u00E7\u00E8\u00E9\u00EA\u00EB\u00EC\u00ED\u00EE\u00EF\u00F2\u00F3\u00F4\u00F6\u00F9\u00FA\u00FB\u00FC\u00FD\u00FF\u0131\u0152\u0153\u0178\u0300\u0301\u0302\u0308\u0327\u2013\u2014\u2018\u2019\u201C\u201D\u2026\u202F\u2190\u2191\u2192\u2193\u2713\u2715\uE000]*$/;
+
+function hasLettering(text) {
+    return LETTERING.test(text);
+}
+
 var tokens = {
   "name": "Beonux Ceramic & Beonux Symbols",
   "version": "2.0.0",
   "typography": {
     "brand": "Beonux Sans",
-    "display": "Beonux Sans",
+    "display": "Beonux Edition",
     "ui_sans": "Beonux Sans",
     "mono": "Beonux Sans Mono",
     "display_tracking_em": -0.02,

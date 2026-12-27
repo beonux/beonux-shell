@@ -208,17 +208,6 @@ Singleton {
     onBuiltInPluginsChanged: invalidateLauncherCache(false)
 
     readonly property var builtInPlugins: ({
-            "dms_settings": {
-                id: "dms_settings",
-                name: I18n.tr("Settings", "settings window title"),
-                icon: _builtInIcon("settings"),
-                cornerIcon: "settings",
-                comment: I18n.tr("Change how Beonux looks and works"),
-                action: "ipc:settings",
-                categories: ["Settings", "System"],
-                defaultTrigger: "",
-                isLauncher: false
-            },
             "dms_notepad": {
                 id: "dms_notepad",
                 name: I18n.tr("Notepad", "Notepad"),
@@ -477,19 +466,19 @@ Singleton {
         if (pluginId !== "dms_settings_search")
             return [];
 
-        const results = SettingsSearchService.searchForLauncher(query);
+        const results = SystemSettings.search(query);
         const items = [];
         for (let i = 0; i < results.length; i++) {
             const r = results[i];
             items.push({
-                name: r.label,
+                name: r.title,
                 type: "setting",
                 section: "settings",
-                icon: "material:" + r.icon,
-                comment: r.description || r.category,
-                action: r.page ? "settings_page:" + r.page : "settings_nav:" + r.tabIndex + ":" + r.section,
+                icon: "material:settings",
+                comment: r.about,
+                action: "settings_page:" + r.page,
                 categories: ["Settings"],
-                keywords: r.keywords || [],
+                keywords: r.words.split(" "),
                 source: I18n.tr("Settings", "settings window title"),
                 badgeLabel: I18n.tr("Setting"),
                 isCore: true,
@@ -506,14 +495,6 @@ Singleton {
 
         const parts = item.action.split(":");
         switch (parts[0]) {
-        case "settings_nav":
-            {
-                const tabIndex = parseInt(parts[1]);
-                const section = parts.slice(2).join(":");
-                SettingsSearchService.navigateToSection(section, true);
-                PopoutService.openSettingsWithTabIndex(tabIndex);
-                return true;
-            }
         case "settings_page":
             PopoutService.openSettingsWithTab(parts.slice(1).join(":"));
             return true;
@@ -559,9 +540,6 @@ Singleton {
             return false;
 
         switch (parts[1]) {
-        case "settings":
-            PopoutService.focusOrToggleSettings();
-            return true;
         case "notepad":
             PopoutService.toggleNotepad();
             return true;

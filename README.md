@@ -113,7 +113,7 @@ Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIM
 ./core/bin/dms run
 ```
 
-Select **b** at the left of the bar to find an app. Choose a numbered workspace to switch tasks. Open **Settings → Appearance → Theme & colors** to try Porcelain. Existing Dux profiles can override the initial layout.
+Select **b** at the left of the bar to find an app. Choose a numbered workspace to switch tasks. Open **System Settings → Appearance** to try the light theme, Porcelain. Existing Dux profiles can override the initial layout.
 
 ---
 
@@ -256,7 +256,7 @@ The supplied profile pairs each palette with its own wallpaper. The bar, workspa
 
 | Setting | Where to change it |
 | :--- | :--- |
-| Bar, dock and launcher | Settings or `$XDG_CONFIG_HOME/dms/settings.json` |
+| Bar, dock and launcher | [System Settings](https://github.com/beonux/beonux-settings) or `$XDG_CONFIG_HOME/dms/settings.json` |
 | Active mode, wallpaper and pins | `$XDG_STATE_HOME/dms/session.json` |
 | Shell directory for a packaged image | Set `DMS_SHELL_DIR=/usr/share/beonux/shell` on the service |
 

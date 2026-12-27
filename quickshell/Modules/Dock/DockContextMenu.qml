@@ -15,7 +15,6 @@ DockContextMenuBase {
     property var dockApps: null
     readonly property bool appPinned: appData?.isPinned === true || (!dockApps?.barHosted && dockApps?.isPinnedApp(appData?.appId) === true)
     readonly property bool isDmsWindow: Paths.isDmsAppId(appData?.appId)
-    readonly property var settingsJumpGroups: visible && appData?.appId === "dms_settings" ? buildSettingsJumpGroups() : []
     property bool foldersExpanded: false
     readonly property var folderActions: visible && !hidePin && dockApps && !dockApps.barHosted && appData?.appId ? buildFolderActions(appData.appId) : []
 
@@ -58,21 +57,6 @@ DockContextMenuBase {
             },
             add: folder => strip.addAppToFolder(folder.id, appId)
         }));
-    }
-
-    function buildSettingsJumpGroups() {
-        const groups = [[]];
-        for (const item of SettingsTabs.structure) {
-            if (item.separator) {
-                if (groups[groups.length - 1].length > 0)
-                    groups.push([]);
-                continue;
-            }
-            const entry = SettingsTabs.page(item.id);
-            if (SettingsTabs.isVisible(entry))
-                groups[groups.length - 1].push(entry);
-        }
-        return groups.filter(group => group.length > 0);
     }
 
     Repeater {
@@ -169,42 +153,6 @@ DockContextMenuBase {
                 root.close();
             }
         }
-    }
-
-    Repeater {
-        model: root.settingsJumpGroups
-
-        Column {
-            id: jumpGroup
-
-            required property var modelData
-            required property int index
-
-            width: parent.width
-
-            DMenuDivider {
-                visible: jumpGroup.index > 0
-            }
-
-            Repeater {
-                model: jumpGroup.modelData
-
-                DMenuItem {
-                    required property var modelData
-
-                    text: modelData.text
-                    iconName: modelData.icon
-                    onClicked: {
-                        PopoutService.openSettingsWithTab(modelData.id);
-                        root.close();
-                    }
-                }
-            }
-        }
-    }
-
-    DMenuDivider {
-        visible: root.settingsJumpGroups.length > 0 && !root.hidePin
     }
 
     DMenuDivider {

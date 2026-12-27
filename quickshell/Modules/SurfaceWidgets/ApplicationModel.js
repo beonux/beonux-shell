@@ -1,7 +1,18 @@
 .pragma library
 
+const shellIds = ["org.quickshell", "dev.duxlabs.shell", "com.danklinux.dms"];
+
+// Not an app: the windows of the desktop that open, save and print for an app, and those of the shell that
+// no app of it has opened, such as the welcome.
+function isHelper(toplevel, coreApps) {
+    const appId = toplevel?.appId ?? "";
+    if (shellIds.includes(appId))
+        return !coreApps.some(app => app.name === toplevel.title);
+    return appId.startsWith("xdg-desktop-portal");
+}
+
 function windowIdentity(toplevel, appId, coreApps) {
-    const core = ["org.quickshell", "dev.duxlabs.shell", "com.danklinux.dms"].includes(toplevel.appId)
+    const core = shellIds.includes(toplevel.appId)
         ? coreApps.find(app => app.name === toplevel.title) ?? null : null;
     return { appId: core?.builtInPluginId ?? appId, coreAppData: core, isCoreApp: core !== null };
 }

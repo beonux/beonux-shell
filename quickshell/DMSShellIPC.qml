@@ -8,6 +8,7 @@ import qs.Common
 import qs.Modules.DDash
 import qs.Services
 import qs.Modules.Settings.DisplayConfig
+import "Common/SettingsValues.js" as SettingsValues
 
 Item {
     id: root
@@ -112,67 +113,6 @@ Item {
         });
 
         return `DEFAULTAPP_LAUNCH_REQUESTED: ${appName}`;
-    }
-
-    // What System Settings shows beside the settings, but the settings file does not hold.
-    // Without a speaker or a microphone there is no value, and nothing is written.
-    readonly property var liveSettings: ({
-            "appearance": {
-                read: () => Theme.isLightMode ? "light" : "dark",
-                write: value => {
-                    if (!["light", "dark"].includes(value))
-                        return false;
-                    Theme.setLightMode(value === "light", true, true);
-                    return true;
-                }
-            },
-            "doNotDisturb": {
-                read: () => SessionData.doNotDisturb,
-                write: value => {
-                    if (!["true", "false"].includes(value))
-                        return false;
-                    SessionData.setDoNotDisturb(value === "true");
-                    return true;
-                }
-            },
-            "volume": {
-                read: () => AudioService.sink?.audio ? AudioService.sinkVolumePercent : undefined,
-                write: value => AudioService.setVolume(parseInt(value)).startsWith("Volume set")
-            },
-            "microphone": {
-                read: () => AudioService.source?.audio ? Math.round(AudioService.source.audio.volume * 100) : undefined,
-                write: value => !isNaN(parseInt(value)) && AudioService.setMicVolume(parseInt(value)).startsWith("Microphone volume set")
-            },
-            "dockHides": {
-                read: () => {
-                    const dock = SettingsData.dockConfigs[0];
-                    return !dock ? undefined : dock.autoHide ? "always" : dock.smartAutoHide ? "covered" : "never";
-                },
-                write: value => ["never", "covered", "always"].includes(value) && root.changeDock({
-                        autoHide: value === "always",
-                        smartAutoHide: value === "covered"
-                    })
-            },
-            "dockIconSize": {
-                read: () => SettingsData.dockConfigs[0]?.iconSize,
-                write: value => ["34", "44", "55"].includes(value) && root.changeDock({
-                        iconSize: Number(value)
-                    })
-            },
-            "dockShowsOpenApps": {
-                read: () => SettingsData.dockConfigs[0]?.showRunningApps,
-                write: value => ["true", "false"].includes(value) && root.changeDock({
-                        showRunningApps: value === "true"
-                    })
-            }
-        })
-
-    function changeDock(updates) {
-        const dock = SettingsData.dockConfigs[0];
-        if (!dock)
-            return false;
-        SettingsData.updateDockConfig(dock.id, updates);
-        return true;
     }
 
     function parseIdleInhibitMinutes(duration) {
@@ -1142,47 +1082,25 @@ Item {
         function openWith(tab: string): string {
             if (!tab)
                 return "SETTINGS_OPEN_FAILED: No tab specified";
-            if (!SettingsTabs.resolvePage(tab))
-                return `SETTINGS_OPEN_FAILED: Unknown tab ${tab}`;
             PopoutService.openSettingsWithTab(tab);
             return `SETTINGS_OPEN_SUCCESS: ${tab}`;
         }
 
-        function close(): string {
-            PopoutService.closeSettings();
-            return "SETTINGS_CLOSE_SUCCESS";
-        }
-
+        // People's own shortcuts may use these. The app comes to the front, and its window closes it.
         function toggle(): string {
-            PopoutService.toggleSettings();
-            return "SETTINGS_TOGGLE_SUCCESS";
+            return open();
         }
 
         function toggleWith(tab: string): string {
-            if (!tab)
-                return "SETTINGS_TOGGLE_FAILED: No tab specified";
-            if (!SettingsTabs.resolvePage(tab))
-                return `SETTINGS_TOGGLE_FAILED: Unknown tab ${tab}`;
-            PopoutService.toggleSettingsWithTab(tab);
-            return `SETTINGS_TOGGLE_SUCCESS: ${tab}`;
+            return openWith(tab);
         }
 
         function focusOrToggle(): string {
-            PopoutService.focusOrToggleSettings();
-            return "SETTINGS_FOCUS_OR_TOGGLE_SUCCESS";
+            return open();
         }
 
         function focusOrToggleWith(tab: string): string {
-            if (!tab)
-                return "SETTINGS_FOCUS_OR_TOGGLE_FAILED: No tab specified";
-            if (!SettingsTabs.resolvePage(tab))
-                return `SETTINGS_FOCUS_OR_TOGGLE_FAILED: Unknown tab ${tab}`;
-            PopoutService.focusOrToggleSettingsWithTab(tab);
-            return `SETTINGS_FOCUS_OR_TOGGLE_SUCCESS: ${tab}`;
-        }
-
-        function tabs(): string {
-            return SettingsTabs.listPageIds().join("\n");
+            return openWith(tab);
         }
 
         function get(key: string): string {
@@ -1191,10 +1109,7 @@ Item {
 
         // System Settings reads a page at once. dump leaves out what is still at its default.
         function values(keys: string): string {
-            const names = keys.split(",");
-            const kept = names.filter(key => SettingsData.hasSetting(key)).map(key => [key, SettingsData[key]]);
-            const live = names.filter(key => root.liveSettings.hasOwnProperty(key)).map(key => [key, root.liveSettings[key].read()]);
-            return JSON.stringify(Object.fromEntries(kept.concat(live)));
+            return JSON.stringify(SettingsValues.collect(keys.split(","), key => SettingsData.hasSetting(key), SettingsData, LiveSettings.table));
         }
 
         function dump(): string {
@@ -1210,8 +1125,8 @@ Item {
                 return "SETTINGS_SET_DISABLED";
             if (SettingsData.isManaged(key))
                 return "SETTINGS_SET_MANAGED";
-            if (root.liveSettings.hasOwnProperty(key))
-                return root.liveSettings[key].write(value) ? "SETTINGS_SET_SUCCESS" : "SETTINGS_SET_FAILURE";
+            if (LiveSettings.table.hasOwnProperty(key))
+                return LiveSettings.table[key].write(value) ? "SETTINGS_SET_SUCCESS" : "SETTINGS_SET_FAILURE";
             if (!SettingsData.hasSetting(key)) {
                 log.warn("Cannot set property, not found:", key);
                 return "SETTINGS_INVALID_KEY";
@@ -1261,16 +1176,7 @@ Item {
 
     IpcHandler {
         function browse(type: string) {
-            const modal = PopoutService.settingsModal;
-            if (modal) {
-                if (type === "wallpaper") {
-                    modal.openWallpaperBrowser(false);
-                } else if (type === "profile") {
-                    modal.openProfileBrowser(false);
-                }
-            } else {
-                PopoutService.openSettings();
-            }
+            PopoutService.openSettingsWithTab(type === "wallpaper" ? "wallpaper" : "users");
         }
 
         target: "file"

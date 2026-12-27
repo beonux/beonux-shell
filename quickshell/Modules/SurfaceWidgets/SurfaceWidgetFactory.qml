@@ -406,7 +406,7 @@ Item {
                 if (action === "none")
                     return;
                 if (action === "settings") {
-                    PopoutService.focusOrToggleSettingsWithTab("date_time");
+                    PopoutService.openSettingsWithTab("date_time");
                     return;
                 }
                 if (action === "command") {

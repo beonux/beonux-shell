@@ -185,7 +185,7 @@ var LOCAL_SPEC = {
     },
     dockPins: {
         def: {
-            dock: ["dms_notepad", "dms_sysmon", "dms_colorpicker", "dms_qr_generator", "dms_settings"]
+            dock: ["dms_notepad", "dms_sysmon", "dms_colorpicker", "dms_qr_generator", "org.beonux.Settings"]
         }
     },
     barPinnedApps: {

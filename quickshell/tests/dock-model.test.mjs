@@ -56,3 +56,13 @@ test("foldered apps map to their folder so their windows join the folder button"
     assert.equal(running.windowCount, 1);
     assert.equal(model.folderItem("folder:f", folder).isRunning, false);
 });
+
+test("the windows of the desktop that open, save and print are not apps", () => {
+    const names = ["xdg-desktop-portal-gnome", "xdg-desktop-portal-gtk", "org.gnome.Nautilus", "kitty", ""];
+    assert.deepEqual(names.filter(appId => !model.isHelper({ appId }, [])), ["org.gnome.Nautilus", "kitty", ""]);
+    assert.equal(model.isHelper(null, []), false);
+    const strip = readFileSync(new URL("../Modules/SurfaceWidgets/ApplicationStrip.qml", import.meta.url), "utf8");
+    assert.match(strip, /readonly property var visibleWindows: .*\.filter\(window => !ApplicationModel\.isHelper\(window, AppSearchService\.coreApps \|\| \[\]\)\)/);
+    const own = title => model.isHelper({ appId: "dev.duxlabs.shell", title }, [{ name: "System Monitor" }]);
+    assert.deepEqual([own("Welcome"), own("System Monitor")], [true, false]);
+});

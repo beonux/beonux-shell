@@ -192,7 +192,7 @@ Item {
     function openWidgetSettings(section, index, definition) {
         BarWidgetService.stopBarEdit();
         if (definition.pluginId) {
-            PopoutService.openSettingsWithTab(SettingsTabs.pluginPrefix + definition.pluginId);
+            PopoutService.openSettingsWithTab("plugins");
             return;
         }
         SettingsUiState.selectedDockId = "";

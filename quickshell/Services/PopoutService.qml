@@ -34,8 +34,6 @@ Singleton {
 
     property var desktopContextMenu: null
     property var desktopContextMenuLoader: null
-    property var settingsModal: null
-    property var settingsModalLoader: null
     property var clipboardHistoryModal: null
     property var clipboardHistoryModalLoader: null
     property var dankLauncherV2Modal: null
@@ -183,7 +181,6 @@ Singleton {
         action();
     }
 
-    onSettingsModalLoaderChanged: _loaderRegistered("settingsModalLoader")
     onSpotlightBarModalLoaderChanged: _loaderRegistered("spotlightBarModalLoader")
     onPowerProfileModalLoaderChanged: _loaderRegistered("powerProfileModalLoader")
     onSystemUpdateModalLoaderChanged: _loaderRegistered("systemUpdateModalLoader")
@@ -218,8 +215,7 @@ Singleton {
             "inputMethod": () => _unloadPopoutNow("inputMethodPopout", "inputMethodPopoutLoader"),
             "systemUpdate": () => _unloadPopoutNow("systemUpdatePopout", "systemUpdateLoader"),
             "layout": () => _unloadPopoutNow("layoutPopout", "layoutPopoutLoader"),
-            "clipboardHistory": () => _unloadPopoutNow("clipboardHistoryPopout", "clipboardHistoryPopoutLoader"),
-            "settings": () => unloadSettingsNow()
+            "clipboardHistory": () => _unloadPopoutNow("clipboardHistoryPopout", "clipboardHistoryPopoutLoader")
         })
 
     property var _prewarmed: ({})
@@ -501,7 +497,6 @@ Singleton {
         const target = screen ?? Quickshell.screens.find(candidate => candidate.name === CompositorService.getFocusedScreenName()) ?? Quickshell.screens[0];
         if (!target || (!dankDashPopout && !dankDashPopoutLoader))
             return;
-        closeSettings();
         _dankDashPendingTab = tab;
         _dankDashPendingScreen = target;
         _dankDashHasPosition = false;
@@ -593,265 +588,21 @@ Singleton {
         }
     }
 
-    property bool _settingsWantsOpen: false
-    property bool _settingsWantsToggle: false
-
-    property string _settingsPendingTab: ""
-    property int _settingsPendingTabIndex: -1
-    property string settingsKeptPage: ""
-
-    property double _settingsShownAt: 0
-
-    function _settingsWindowDead() {
-        if (!settingsModal?.visible)
-            return false;
-        // toplevel registration is async; a freshly shown window looks dead
-        if (Date.now() - _settingsShownAt < 2000)
-            return false;
-        const settingsTitle = I18n.tr("Settings", "settings window title");
-        for (const toplevel of ToplevelManager.toplevels.values) {
-            if (toplevel.title === "Settings" || toplevel.title === settingsTitle)
-                return false;
-        }
-        return true;
-    }
-
-    function _rebuildDeadSettings() {
-        settingsModal.visible = false;
-        settingsModal = null;
-        settingsModalLoader.active = false;
-        _settingsWantsOpen = true;
-        _settingsWantsToggle = false;
-        Qt.callLater(() => {
-            if (settingsModalLoader)
-                settingsModalLoader.activeAsync = true;
-        });
-    }
-
+    // Every way to the settings leads to the System Settings app.
     function openSettings() {
-        if (settingsModal) {
-            if (_settingsWindowDead()) {
-                _rebuildDeadSettings();
-                return;
-            }
-            settingsModal.show();
-        } else {
-            _settingsWantsOpen = true;
-            _settingsWantsToggle = false;
-            _loadSettings();
-        }
+        SystemSettings.open("");
     }
 
-    function _loadSettings() {
-        _withLoader("settingsModalLoader", () => settingsModalLoader.activeAsync = true);
+    function openSettingsWithTab(tabName: string) {
+        SystemSettings.open(tabName);
     }
 
-    property var _settingsReturnOrigin: null
-    property var _settingsReturnReopen: null
-
-    Connections {
-        target: root.settingsModal
-        function onClosingModal() {
-            root._restoreSettingsOrigin();
-        }
-        function onVisibleChanged() {
-            if (root.settingsModal?.visible)
-                root._settingsShownAt = Date.now();
-        }
+    function openConnectionEditor() {
+        SystemSettings.open("network");
     }
 
-    function _restoreSettingsOrigin() {
-        const origin = _settingsReturnOrigin;
-        const reopen = _settingsReturnReopen;
-        _settingsReturnOrigin = null;
-        _settingsReturnReopen = null;
-        if (!origin || !reopen)
-            return;
-        reopen();
-    }
-
-    function openSettingsWithTab(tabName: string, returnOrigin, reopen) {
-        _settingsReturnOrigin = returnOrigin ?? null;
-        _settingsReturnReopen = reopen ?? null;
-        if (settingsModal) {
-            if (_settingsWindowDead()) {
-                _settingsPendingTab = tabName;
-                _rebuildDeadSettings();
-                return;
-            }
-            settingsModal.showWithTabName(tabName);
-            return;
-        }
-        _settingsPendingTab = tabName;
-        _settingsWantsOpen = true;
-        _settingsWantsToggle = false;
-        _loadSettings();
-    }
-
-    function openConnectionEditor(uuid: string, title: string) {
-        SettingsUiState.selectConnection(uuid, title, "");
-        openSettingsWithTab("network_connection");
-    }
-
-    function openSettingsWithTabIndex(tabIndex: int) {
-        if (settingsModal) {
-            if (_settingsWindowDead()) {
-                _settingsPendingTabIndex = tabIndex;
-                _rebuildDeadSettings();
-                return;
-            }
-            settingsModal.showWithTab(tabIndex);
-            return;
-        }
-        _settingsPendingTabIndex = tabIndex;
-        _settingsWantsOpen = true;
-        _settingsWantsToggle = false;
-        _loadSettings();
-    }
-
-    // origin picks the clicked instance when a surface holds several.
-    function openBarWidgetSettings(widgetId, barId, origin) {
-        const inBars = !barId && SettingsData.locateBarWidget(widgetId, barId);
-        const dock = SettingsData.getDockConfig(barId) ?? (!barId && !inBars ? SettingsData.dockConfigs.find(config => (config.widgets ?? []).some(entry => entry.widgetId === widgetId)) ?? null : null);
-        if (dock) {
-            const item = dock.widgets.find(entry => entry.widgetId === widgetId && entry.id === origin?.occurrenceId) ?? dock.widgets.find(entry => entry.widgetId === widgetId);
-            if (!item) {
-                openSettingsWithTab("dock_widgets");
-                return;
-            }
-            const widget = BarWidgetCatalog.get(widgetId);
-            SettingsUiState.dockHubSelection = dock.id;
-            SettingsUiState.selectedDockId = dock.id;
-            SettingsUiState.selectedDockWidgetId = item.id;
-            SettingsUiState.selectedWidgetTitle = widget?.text ?? widgetId;
-            SettingsUiState.selectedWidgetDescription = widget?.description ?? "";
-            SettingsUiState.selectedWidgetIcon = widget?.icon ?? "widgets";
-            openSettingsWithTab("bar_widget");
-            return;
-        }
-        const slotted = !!origin && origin.barId === barId && !origin.surface?.islandController;
-        const list = slotted ? SettingsData.barSectionWidgets(SettingsData.getBarConfig(barId), origin.section) : [];
-        const entry = list[origin?.occurrenceOrder];
-        const exact = entry && (typeof entry === "string" ? entry : entry.id) === widgetId;
-        const where = exact ? {
-            "barId": barId,
-            "section": origin.section,
-            "index": origin.occurrenceOrder
-        } : SettingsData.locateBarWidget(widgetId, barId);
-        if (!where) {
-            openSettingsWithTab("dankbar_widgets");
-            return;
-        }
-        SettingsUiState.selectBarWidget(widgetId, where);
-        openSettingsWithTab("bar_widget");
-    }
-
-    function closeSettings() {
-        delete _waitingForLoader["settingsModalLoader"];
-        _settingsWantsOpen = false;
-        _settingsWantsToggle = false;
-        _settingsPendingTab = "";
-        _settingsPendingTabIndex = -1;
-        settingsModal?.hide();
-    }
-
-    function toggleSettings() {
-        if (settingsModal) {
-            settingsModal.toggle();
-        } else {
-            _settingsWantsToggle = true;
-            _settingsWantsOpen = false;
-            _loadSettings();
-        }
-    }
-
-    function toggleSettingsWithTab(tabName: string) {
-        if (settingsModal) {
-            settingsModal.setPageName(tabName);
-            settingsModal.toggle();
-            return;
-        }
-        _settingsPendingTab = tabName;
-        _settingsWantsToggle = true;
-        _settingsWantsOpen = false;
-        _loadSettings();
-    }
-
-    function focusOrToggleSettings() {
-        if (settingsModal?.visible) {
-            const settingsTitle = I18n.tr("Settings", "settings window title");
-            for (const toplevel of ToplevelManager.toplevels.values) {
-                if (toplevel.title !== "Settings" && toplevel.title !== settingsTitle)
-                    continue;
-                if (toplevel.activated) {
-                    settingsModal.hide();
-                    return;
-                }
-                CompositorService.activateToplevel(toplevel);
-                return;
-            }
-        }
-        openSettings();
-    }
-
-    function focusOrToggleSettingsWithTab(tabName: string) {
-        if (settingsModal?.visible) {
-            const settingsTitle = I18n.tr("Settings", "settings window title");
-            for (const toplevel of ToplevelManager.toplevels.values) {
-                if (toplevel.title !== "Settings" && toplevel.title !== settingsTitle)
-                    continue;
-                if (toplevel.activated) {
-                    settingsModal.hide();
-                    return;
-                }
-                settingsModal.setPageName(tabName);
-                CompositorService.activateToplevel(toplevel);
-                return;
-            }
-        }
-        openSettingsWithTab(tabName);
-    }
-
-    function unloadSettingsNow() {
-        if (!settingsModalLoader)
-            return;
-        if (settingsModal && settingsModal.visible)
-            return;
-        delete _pendingUnloads["settings"];
-        settingsModal = null;
-        settingsModalLoader.active = false;
-    }
-
-    function _onSettingsModalLoaded() {
-        // A page asked for by name comes after this and wins.
-        if (settingsKeptPage) {
-            settingsModal?.setPage(settingsKeptPage);
-            settingsKeptPage = "";
-        }
-        if (_settingsWantsOpen) {
-            _settingsWantsOpen = false;
-            if (_settingsPendingTabIndex >= 0) {
-                settingsModal?.showWithTab(_settingsPendingTabIndex);
-                _settingsPendingTabIndex = -1;
-            } else if (_settingsPendingTab) {
-                settingsModal?.showWithTabName(_settingsPendingTab);
-                _settingsPendingTab = "";
-            } else {
-                settingsModal?.show();
-            }
-            return;
-        }
-        if (_settingsWantsToggle) {
-            _settingsWantsToggle = false;
-            if (_settingsPendingTabIndex >= 0) {
-                settingsModal?.setTabIndex(_settingsPendingTabIndex);
-                _settingsPendingTabIndex = -1;
-            } else if (_settingsPendingTab) {
-                settingsModal?.setPageName(_settingsPendingTab);
-                _settingsPendingTab = "";
-            }
-            settingsModal?.toggle();
-        }
+    function openBarWidgetSettings(widgetId, barId) {
+        SystemSettings.open(SettingsData.getDockConfig(barId) ? "dock" : "bar");
     }
 
     function clipboardModal() {

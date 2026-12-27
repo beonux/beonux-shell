@@ -109,7 +109,7 @@ FocusScope {
     function openSettings() {
         const host = surfaceHost;
         requestClose(false);
-        PopoutService.openSettingsWithTab("clipboard", host, () => host?.show());
+        PopoutService.openSettingsWithTab("clipboard");
     }
 
     function pasteSelected() {

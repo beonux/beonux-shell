@@ -51,7 +51,7 @@ FocusScope {
             transientSurfaceTracker: root.modal.transientSurfaceTracker
             onSettingsRequested: {
                 root.modal.close();
-                PopoutService.openSettingsWithTab("notifications", root.modal, () => root.modal.open());
+                PopoutService.openSettingsWithTab("notifications");
             }
         }
     }

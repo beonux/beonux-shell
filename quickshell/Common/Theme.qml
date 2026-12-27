@@ -28,7 +28,7 @@ Singleton {
     readonly property bool envDisableMatugen: Quickshell.env("DMS_DISABLE_MATUGEN") === "1" || Quickshell.env("DMS_DISABLE_MATUGEN") === "true"
     readonly property string defaultFontFamily: "Beonux Sans"
     readonly property string defaultMonoFontFamily: "Beonux Sans Mono"
-    readonly property string defaultDisplayFontFamily: defaultFontFamily
+    readonly property string defaultDisplayFontFamily: "Beonux Edition"
     readonly property FontLoader systemFace: FontLoader {
         source: Qt.resolvedUrl("../assets/fonts/beonux-sans/beonux-sans.ttf")
     }
@@ -62,6 +62,8 @@ Singleton {
     readonly property string homeDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.HomeLocation))
     readonly property string configDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation))
     readonly property string shellDir: Paths.strip(Qt.resolvedUrl(".").toString()).replace("/Common/", "")
+    // Our symbol, as the brand kit gives it: black on light, white on dark, and never on a tile or in a circle.
+    readonly property string symbolPath: shellDir + "/assets/beonux-symbol-" + (isLightMode ? "black" : "white") + ".svg"
     readonly property string wallpaperSourceScreen: {
         const screens = Quickshell.screens;
         const target = SettingsData.matugenTargetMonitor;
@@ -1285,9 +1287,12 @@ Singleton {
     }
 
     function resolvedDisplayFontFamily(family) {
-        if (!family || family === defaultDisplayFontFamily)
-            return resolvedFontFamily(defaultFontFamily);
-        return family;
+        return family || defaultDisplayFontFamily;
+    }
+
+    // The font of a large title: the brand lettering, or the text font when a letter is missing there.
+    function titleFontFamily(text) {
+        return displayFontFamily === defaultDisplayFontFamily && !Beonux.hasLettering(text) ? fontFamily : displayFontFamily;
     }
 
     property int fontWeight: typeof SettingsData !== "undefined" ? SettingsData.fontWeight : Font.Normal

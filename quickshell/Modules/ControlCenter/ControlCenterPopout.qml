@@ -125,7 +125,7 @@ DPopout {
             root.requestedWindow = "";
             switch (requested) {
             case "settings":
-                PopoutService.focusOrToggleSettings();
+                PopoutService.openSettings();
                 break;
             case "accounts":
                 PopoutService.openSettingsWithTab("user_accounts");

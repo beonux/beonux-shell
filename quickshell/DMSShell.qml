@@ -698,41 +698,6 @@ Item {
     }
 
     LazyLoader {
-        id: settingsModalLoader
-
-        property bool wasShown: false
-
-        active: false
-        source: "Modals/Settings/SettingsModal.qml"
-        readonly property var loadedModal: item
-        onItemChanged: wasShown = false
-
-        Component.onCompleted: {
-            PopoutService.settingsModalLoader = settingsModalLoader;
-        }
-
-        onActiveChanged: {
-            if (active && item) {
-                PopoutService.settingsModal = item;
-                PopoutService._onSettingsModalLoaded();
-            }
-        }
-    }
-
-    Connections {
-        target: settingsModalLoader.item
-
-        function onVisibleChanged() {
-            if (settingsModalLoader.loadedModal.visible) {
-                settingsModalLoader.wasShown = true;
-                return;
-            }
-            if (settingsModalLoader.wasShown)
-                Qt.callLater(() => PopoutService.unloadSettingsNow());
-        }
-    }
-
-    LazyLoader {
         id: appDrawerLoader
 
         active: false
@@ -1350,14 +1315,6 @@ Item {
                 shellIpc.openDash("profiles", "");
             else if (!shellIpc.toggleDash("profiles", ""))
                 PopoutService.toggleProfilePicker();
-        }
-
-        // The user closed Settings to set up the screen, so bring back the profile being edited.
-        function onScreenshotEnded(id) {
-            if (PopoutService.settingsModal?.shouldBeVisible ?? false)
-                return;
-            ConfigProfileService.selectForSettings(id, false);
-            PopoutService.openSettingsWithTab("profile_edit");
         }
     }
 

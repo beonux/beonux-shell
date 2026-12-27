@@ -160,10 +160,17 @@ class ShellTests(unittest.TestCase):
         """Function `test_shell_logo`."""
         url = "https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg"
         self.assertIn(f'<img src="{url}"', Path("README.md").read_text())
-        logo = (shell / "assets/beonux.svg").read_bytes()
-        self.assertEqual(hashlib.sha256(logo).hexdigest(),
-                         "b4b3af510f2f7d32d265eaafbcef98d428865bb471c480fb4dcebe0ee604fea6")
-        self.assertEqual(Path("assets/dev.duxlabs.shell.svg").read_bytes(), logo)
+        # The files of the brand kit, unchanged. The symbol never sits on a tile or in a circle.
+        for name, digest in (("black", "558db545a82c8a7769105fede5d21432c466228133bf027a38b1292d695f4fe8"),
+                             ("white", "36eb13b6910dd57e71ecc4f8774f18a9c0ffaba0b30a50106d07989d59ae8df6")):
+            logo = (shell / f"assets/beonux-symbol-{name}.svg").read_bytes()
+            self.assertEqual(hashlib.sha256(logo).hexdigest(), digest)
+            self.assertNotRegex(logo, b"<(circle|rect)")
+        self.assertFalse((shell / "assets/beonux.svg").exists())
+        for path in shell.rglob("*.qml"):
+            self.assertNotIn("assets/beonux.svg", path.read_text(), path)
+        person = (shell / "DCommon/Widgets/DCircularImage.qml").read_text()
+        self.assertIn('color: showsSymbol ? "transparent"', person)
         shape = (shell / "DCommon/Widgets/DLogoShape.js").read_text()
         curves = json.loads(shape.split("var cubics = ")[1].strip().rstrip(";"))
         self.assertEqual(curves[0][:2], [320.07 / 1024, 276.72 / 1024])
@@ -192,18 +199,17 @@ class ShellTests(unittest.TestCase):
                     self.assertGreaterEqual((hi + .05) / (lo + .05), 4.5, (mode, ink, base))
 
     def test_settings(self):
-        """Function `test_settings`."""
-        index = json.loads((shell / "translations/settings_search_index.json").read_text())
-        sections = {item["section"] for item in index}
-        self.assertTrue({"ceramicPreferences", "themeColor"} <= sections)
-        self.assertNotIn("materialSeedHue", sections)
+        """The settings window of upstream is not installed: System Settings is an app of its own."""
+        self.assertFalse((shell / "Modals/Settings/SettingsModal.qml").exists())
+        self.assertFalse((shell / "Services/SettingsSearchService.qml").exists())
+        self.assertIn('"beonux-system-settings"', (shell / "Services/SystemSettings.qml").read_text())
         self.assertFalse((shell / "DCommon").is_symlink())
 
     def test_qml(self):
         """Function `test_qml`."""
         patch = Path("overlay/shell.patch").read_text().splitlines()
         files = [shell / line[6:] for line in patch if line.startswith("+++ b/") and line.endswith(".qml")]
-        for path in files + [shell / "Modules/Settings" / name for name in ("Finish.qml", "ThemeColorsTab.qml")]:
+        for path in files + [shell / "Modules/Settings" / name for name in ("Finish.qml",)]:
             subprocess.run(["qmlformat", path], stdout=subprocess.DEVNULL, check=True)
 
 

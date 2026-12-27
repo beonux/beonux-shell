@@ -150,7 +150,7 @@ Item {
                     title: I18n.tr("Plugin settings")
                     clickable: true
                     onClicked: {
-                        PopoutService.openSettingsWithTab(SettingsTabs.pluginPrefix + root.widgetId.replace("plugin_", ""));
+                        PopoutService.openSettingsWithTab("plugins");
                         root.close();
                     }
                 }

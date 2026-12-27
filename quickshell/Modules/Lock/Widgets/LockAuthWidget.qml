@@ -321,6 +321,7 @@ Item {
                     return PortalService.profileImage;
                 }
                 fallbackIcon: "material:person"
+                darkGround: Theme.lockScreenContentColor.hslLightness > 0.5
             }
 
             DIcon {
@@ -357,6 +358,7 @@ Item {
                     return PortalService.profileImage;
                 }
                 fallbackIcon: "material:person"
+                darkGround: Theme.lockScreenContentColor.hslLightness > 0.5
                 visible: root.showProfileImage && !root.ring
             }
 

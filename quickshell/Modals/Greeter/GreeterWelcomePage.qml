@@ -48,17 +48,18 @@ Item {
 
                 Image {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    width: 89
                     height: 89
-                    // Drawn at twice its size, so that the thin ring stays smooth on every screen.
+                    fillMode: Image.PreserveAspectFit
+                    // Drawn at twice its size, so that it stays smooth on every screen.
                     sourceSize.height: Math.ceil(height * Screen.devicePixelRatio * 2)
                     mipmap: true
-                    source: "file://" + Theme.shellDir + "/assets/beonux.svg"
+                    source: "file://" + Theme.symbolPath
                 }
 
                 StyledText {
                     width: parent.width
                     text: I18n.tr("Welcome to %1", "greeter welcome page title, %1 is the product name").arg("Beonux")
+                    font.family: Theme.titleFontFamily(text)
                     font.pixelSize: Theme.fontSizeXXLarge
                     font.weight: Theme.fontWeightBold
                     color: Theme.surfaceText

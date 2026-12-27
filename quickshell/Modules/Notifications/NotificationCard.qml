@@ -207,7 +207,7 @@ Rectangle {
         AppIconRenderer {
             anchors.fill: parent
             visible: !appImage.visible
-            iconValue: root.dmsIcon ? "svg:" + Theme.shellDir + "/assets/beonux.svg" : IconThemeService.bareIconValue(NotificationService.notificationFallbackIcon(root.notificationData?.image || "", root.appIcon))
+            iconValue: root.dmsIcon ? "svg:" + Theme.symbolPath : IconThemeService.bareIconValue(NotificationService.notificationFallbackIcon(root.notificationData?.image || "", root.appIcon))
             iconSize: NotificationMetrics.appIconSize
             iconColor: Theme.onSurfaceVariant
             colorOverride: "transparent"

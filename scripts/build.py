@@ -76,6 +76,33 @@ def replace_numbers(path, values):
     path.write_text(text)
 
 
+def drop_old_settings(shell):
+    """Leave out what only the settings window of upstream used. System Settings is an app of its own.
+
+    The files stay in the repository, so that an update of upstream still applies.
+    """
+    code = {path: path.read_text() for path in shell.rglob("*") if path.suffix in {".qml", ".js"}}
+    old = {path for path in code if path.relative_to(shell).parts[1:2] == ("Settings",)
+           and path.relative_to(shell).parts[0] in {"Modals", "Modules"}}
+    names = {path.stem: path for path in old}
+    if "SettingsModal" not in names:
+        raise SystemExit("The settings window of upstream has moved")
+    word = re.compile(r"\b[A-Z]\w+\b")
+    used, todo = set(), [path for path in code if path not in old]
+    while todo:
+        found = {names[name] for name in word.findall(code[todo.pop()]) if name in names} - used
+        used |= found
+        todo += found
+    if names["SettingsModal"] in used:
+        raise SystemExit("Something still opens the settings window of upstream")
+    for path in old - used:
+        path.unlink()
+    # These served its search and its list of pages.
+    (shell / "Services/SettingsSearchService.qml").unlink()
+    (shell / "translations/settings_search_index.json").unlink()
+    print(f"{len(old - used)} of {len(old)} files of the old settings window left out")
+
+
 def assemble(shell, *, inventory_enabled=True):
     """Function `assemble`."""
     if (shell / "DCommon").is_symlink():
@@ -85,7 +112,8 @@ def assemble(shell, *, inventory_enabled=True):
     shutil.rmtree(shell / "DCommon/assets/fonts")
     # Examples for people who write plugins. Nothing loads them; they stay in the repository.
     shutil.rmtree(shell / "PLUGINS")
-    (shell / "DCommon/Widgets/DLogoShape.js").write_text(logo_shape(shell / "assets/beonux.svg"))
+    drop_old_settings(shell)
+    (shell / "DCommon/Widgets/DLogoShape.js").write_text(logo_shape(OVERLAY / "logo-shape.svg"))
     start_in_london(shell / "DCommon/Common/settings/SharedSessionSpec.js")
     golden_sizes(shell / "DCommon/Common")
     symbols = json.loads((OVERLAY / "symbols.json").read_text())
@@ -94,8 +122,6 @@ def assemble(shell, *, inventory_enabled=True):
         'function path(name) { return Object.prototype.hasOwnProperty.call(symbols, name)'
         ' ? "file:///usr/share/icons/beonux/" + symbols[name] : ""; }\n'
     )
-    subprocess.run([sys.executable, "-B", "translations/extract_settings_index.py"],
-                   cwd=shell, check=True)
     if not inventory_enabled:
         return
     inventory = {}

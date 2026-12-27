@@ -211,7 +211,6 @@ Item {
 
     function openFolderSettings() {
         PopoutService.closeDankDash();
-        SettingsSearchService.navigateToSection("wallpaperFolderList");
         PopoutService.openSettingsWithTab("wallpaper_folders");
     }
 

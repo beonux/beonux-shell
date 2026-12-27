@@ -98,8 +98,8 @@ DShapeHero {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             width: height
-            source: Qt.resolvedUrl("../assets/beonux.svg")
-            sourceSize: Qt.size(width, height)
+            source: "file://" + Theme.symbolPath
+            sourceSize.height: Math.ceil(height * Screen.devicePixelRatio)
             fillMode: Image.PreserveAspectFit
         }
     }

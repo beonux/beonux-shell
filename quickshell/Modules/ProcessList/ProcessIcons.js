@@ -6,8 +6,7 @@
 const PROGRAM_ICONS = [
     {
         programs: ["dms", "dsearch"],
-        icons: ["dev.duxlabs.shell"],
-        logo: "beonux.svg"
+        icons: ["dev.duxlabs.shell"]
     },
     {
         programs: ["hyprland", "start-hyprland"],

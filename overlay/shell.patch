@@ -97,7 +97,7 @@
      },
      displayFontFamily: {
 -        def: "DM Serif Display"
-+        def: "Beonux Sans"
++        def: "Beonux Edition"
      },
      fontWeight: {
          def: 400
@@ -613,3 +613,49 @@
              if (distroId === "aerynos") {
                  // The triangle fills its canvas edge to edge, so its centre sits below the canvas centre.
                  root.visualCenterDrop = 0.144;
+--- a/DCommon/Widgets/DCircularImage.qml
++++ b/DCommon/Widgets/DCircularImage.qml
+@@ -15,6 +15,9 @@
+     property real ringWidth: 0
+     property color ringColor: Style.surfaceVariant
+     property bool hasImage: imageSource !== ""
++    // Beonux: a person without a picture gets our symbol. It never sits on a tile or in a circle.
++    readonly property bool showsSymbol: imageSource === "" && fallbackIcon === "material:person"
++    property bool darkGround: !Style.isLightMode
+     readonly property string sourceExtension: {
+         const name = imageSource.split("?")[0].split("/").pop();
+         const dot = name.lastIndexOf(".");
+@@ -133,7 +136,7 @@
+     }
+ 
+     radius: width / 2
+-    color: Style.primaryHover
++    color: showsSymbol ? "transparent" : Style.primaryHover
+     border.color: "transparent"
+     border.width: 0
+ 
+@@ -207,11 +210,23 @@
+         fragmentShader: Qt.resolvedUrl("../Shaders/qsb/circular_image.frag.qsb")
+     }
+ 
++    // With the clear space of the brand kit around it.
++    Image {
++        anchors.centerIn: parent
++        visible: root.showsSymbol
++        height: Math.round(root.height * 0.618)
++        width: height
++        fillMode: Image.PreserveAspectFit
++        mipmap: true
++        sourceSize.height: Math.ceil(height * Screen.devicePixelRatio)
++        source: visible ? "file:///usr/share/icons/" + (root.darkGround ? "beonux-dark" : "beonux") + "/scalable/places/start-here.svg" : ""
++    }
++
+     AppIconRenderer {
+         anchors.centerIn: parent
+         width: Math.round(parent.width * 0.75)
+         height: width
+-        visible: (root.imageSource === "" || root.activeImage.status === Image.Error || root.activeImage.status === Image.Null) && root.fallbackIcon !== ""
++        visible: (root.imageSource === "" || root.activeImage.status === Image.Error || root.activeImage.status === Image.Null) && root.fallbackIcon !== "" && !root.showsSymbol
+         iconValue: root.fallbackIcon
+         iconSize: width
+         iconColor: Style.surfaceVariantText

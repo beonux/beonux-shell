@@ -42,7 +42,6 @@ DockContextMenuBase {
         iconName: "settings"
         text: I18n.tr("Settings")
         onClicked: {
-            SettingsSearchService.navigateToSection("dockTrash");
             PopoutService.openSettingsWithTab("dock_widgets");
             root.close();
         }

@@ -22,10 +22,6 @@ DModal {
     allowStacking: true
 
     function show(overlayLayer = false) {
-        if (PopoutService.settingsModal?.hostsColorPicker) {
-            PopoutService.settingsModal.pickColor(root);
-            return;
-        }
         useOverlayLayer = overlayLayer;
         open();
         contentLoader?.item?.setColor(selectedColor);

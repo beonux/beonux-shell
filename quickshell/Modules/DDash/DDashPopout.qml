@@ -141,7 +141,7 @@ DPopout {
             return;
         dashVisible = false;
         instantClose();
-        PopoutService.focusOrToggleSettings();
+        PopoutService.openSettings();
     }
 
     function closeDetail() {

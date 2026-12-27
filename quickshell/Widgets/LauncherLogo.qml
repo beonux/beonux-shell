@@ -106,11 +106,12 @@ Item {
         id: beonuxLogo
         visible: root.resolvedMode === "beonux" || root.resolvedMode === "dank" || (root.resolvedMode === "os" && !root.colorize)
         anchors.centerIn: parent
-        width: root.size
-        height: root.size
+        // In the dock it leaves the clear space of the brand kit. In the bar it is as high as the other symbols.
+        width: root.size > 34 ? Math.round(root.size * 0.618) : root.size
+        height: width
         smooth: true
         mipmap: true
-        source: visible ? "file://" + Theme.shellDir + "/assets/beonux.svg" : ""
+        source: visible ? "file://" + Theme.symbolPath : ""
         backer.sourceSize: root.logoSourceSize(beonuxLogo.source)
     }
 

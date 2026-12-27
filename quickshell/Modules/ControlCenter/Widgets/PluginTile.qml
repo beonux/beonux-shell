@@ -31,7 +31,7 @@ CcTile {
             if (isBuiltin)
                 return;
             PopoutService.closeControlCenter();
-            PopoutService.openSettingsWithTab(pluginMeta ? (SettingsTabs.pluginPrefix + pluginId) : "plugins");
+            PopoutService.openSettingsWithTab("plugins");
             return;
         }
         if ((compact || !toggle) && hasDetail) {

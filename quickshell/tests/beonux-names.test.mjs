@@ -36,3 +36,11 @@ test("no translated text about the shell shows its upstream name", () => {
                     assert.doesNotMatch(Beonux.label(text, term), /\b(DMS|Dux|DankBar|DankDash)\b/, `${locale}: ${term}`);
     }
 });
+
+test("a title is set in the brand lettering only when that has every letter", () => {
+    assert.equal(Beonux.tokens.typography.display, "Beonux Edition");
+    for (const title of ["Welcome to Beonux", "Bienvenue à Beonux", "Un cœur à l’œuvre", "0.0.1"])
+        assert.equal(Beonux.hasLettering(title), true, title);
+    for (const title of ["Señal", "Größe", "Добро пожаловать", "欢迎使用 Beonux"])
+        assert.equal(Beonux.hasLettering(title), false, title);
+});
