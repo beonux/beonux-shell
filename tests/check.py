@@ -273,6 +273,17 @@ class ShellTests(unittest.TestCase):
                     lo, hi = sorted(luminance(tokens[mode][k]) for k in (ink, base))
                     self.assertGreaterEqual((hi + .05) / (lo + .05), 7, (mode, ink, base))
 
+        for mode in ("", "-light"):
+            theme = json.loads(Path(f"theme/dms-theme{mode}.json").read_text())
+            for ink in ("surfaceText", "surfaceVariantText", "primary"):
+                for base in (k for k in theme if k.startswith("surfaceContainer") or k in ("surface", "background")):
+                    lo, hi = sorted(luminance(theme[k]) for k in (ink, base))
+                    self.assertGreaterEqual((hi + .05) / (lo + .05), 7, (mode, ink, base))
+        # Text that is only less important is no fainter: a share of the ink fell to 3.9 on light surfaces.
+        for file in (shell / "Common/Theme.qml", shell / "DCommon/Common/Style.qml"):
+            for name in ("surfaceTextSecondary", "surfaceTextMedium"):
+                self.assertNotRegex(file.read_text(), rf"property color {name}:.*withAlpha", (file, name))
+
     def test_settings(self):
         """The settings window of upstream is not installed: System Settings is an app of its own."""
         self.assertFalse((shell / "Modals/Settings/SettingsModal.qml").exists())

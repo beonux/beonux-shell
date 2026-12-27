@@ -25,6 +25,9 @@
 - Let `settings values` and `settings set` also know the sound devices, the night light, the place for the weather, the pointer size, wallpapers that change by themselves and apps whose notifications are silenced.
 - Set text from 21 px on in the large drawing of Beonux Sans, as other apps do. It was drawn with the small one, and too wide.
 - Set the large titles in Beonux Display.
+- List apps by name at each start. The launcher had another order every time.
+- Give the hint in search fields, other quiet text and the days of the next month a contrast of 7:1. They had down to 2.2.
+- Show a note where no music plays. The drawing of a cat came out as loose strokes.
 - Give a person without a picture our bare symbol, on the lock screen and in the panels.
 - Show our symbol bare, as the brand kit gives it, in the dock, the welcome, What's New and notifications. It sat in a black circle.
 - Refuse, in the tests, JavaScript that the engine of Qt lacks. `settings values` used such a function and never answered.

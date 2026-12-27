@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Common
 import qs.Services
+import "../Common/AppOrder.js" as AppOrder
 import "../Common/BuiltInIcons.js" as BuiltInIcons
 import "../Common/SearchMatch.js" as SearchMatch
 
@@ -53,7 +54,7 @@ Singleton {
     ]
 
     function refreshApplications() {
-        applications = DesktopEntries.applications.values;
+        applications = AppOrder.byName(DesktopEntries.applications.values);
         _cachedCategories = null;
         _cachedVisibleApps = null;
         _searchIndex = null;

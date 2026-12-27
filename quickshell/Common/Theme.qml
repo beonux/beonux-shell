@@ -722,8 +722,8 @@ Singleton {
         }
     }
     property color surfaceTextLight: withAlpha(surfaceText, 0.06)
-    property color surfaceTextSecondary: withAlpha(surfaceText, 0.6)
-    property color surfaceTextMedium: withAlpha(surfaceText, 0.7)
+    property color surfaceTextSecondary: surfaceVariantText
+    property color surfaceTextMedium: surfaceVariantText
 
     property color outlineButton: withAlpha(outline, 0.5)
     property color outlineLight: withAlpha(outline, Math.min(1, layerOutlineOpacity * 0.625))
