@@ -40,6 +40,16 @@ def logo_shape(svg):
     return ".pragma library\nvar cubics = " + json.dumps(curves) + ";\n"
 
 
+def start_in_london(spec):
+    """Beonux was made in London, so the weather starts there. The defaults are upstream's."""
+    text = spec.read_text()
+    for old, new in (("New York, NY", "London"), ("40.7128,-74.0060", "51.5074,-0.1278")):
+        if text.count(f'def: "{old}"') != 1:
+            raise SystemExit(f"{spec.name} no longer starts the weather at {old}")
+        text = text.replace(f'def: "{old}"', f'def: "{new}"')
+    spec.write_text(text)
+
+
 def assemble(shell, *, inventory_enabled=True):
     """Function `assemble`."""
     if (shell / "DCommon").is_symlink():
@@ -48,6 +58,7 @@ def assemble(shell, *, inventory_enabled=True):
                     OVERLAY / "shell.patch"], cwd=shell, check=True)
     shutil.rmtree(shell / "DCommon/assets/fonts")
     (shell / "DCommon/Widgets/DLogoShape.js").write_text(logo_shape(shell / "assets/beonux.svg"))
+    start_in_london(shell / "DCommon/Common/settings/SharedSessionSpec.js")
     symbols = json.loads((OVERLAY / "symbols.json").read_text())
     (shell / "DCommon/Widgets/Symbols.js").write_text(
         ".pragma library\nvar symbols = " + json.dumps(symbols) + ";\n"

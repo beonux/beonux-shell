@@ -48,6 +48,13 @@ class ShellTests(unittest.TestCase):
         left = {name for entry in review.values() for name in entry["candidates"]}
         self.assertEqual(left - states - compositors - drawn_by_the_shell, set())
 
+    def test_weather_starts_in_london(self):
+        """The defaults come from the shared submodule, which starts in New York."""
+        spec = (shell / "DCommon/Common/settings/SharedSessionSpec.js").read_text()
+        self.assertIn('def: "London"', spec)
+        self.assertIn('def: "51.5074,-0.1278"', spec)
+        self.assertNotIn("New York", spec)
+
     def test_text_fonts(self):
         """The built shell carries Beonux text fonts and no other typeface."""
         fonts = {path.parent.name for path in shell.rglob("*.ttf")}
