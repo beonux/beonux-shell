@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif" alt="The Dusk desktop opens the app launcher, control centre and appearance settings, then switches to Porcelain" width="100%" />
+  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="The Dusk desktop opens the app launcher, control centre and appearance settings, then switches to Porcelain" width="100%" />
 </p>
 
 <p align="center">
@@ -224,7 +224,7 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 The active workspace lights up beside the launcher. The clock and status indicators sit on the right, leaving the centre clear. Pin frequent apps to the dock at the bottom.
 
-<a href="https://cloudcdn.pro/beonux-shell/v1/images/desktop-0.0.1.webp"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-0.0.1.webp" alt="Dusk desktop with workspace one selected in the floating bar and four apps pinned to the dock" width="100%" /></a>
+<a href="https://cloudcdn.pro/beonux-shell/v1/images/desktop-0.0.1.webp"><img src="https://cloudcdn.pro/beonux-shell/v1/images/desktop-1600-0.0.1.webp" alt="Dusk desktop with workspace one selected in the floating bar and four apps pinned to the dock" width="100%" /></a>
 
 #### Find an app or change a setting
 

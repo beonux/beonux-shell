@@ -35,7 +35,9 @@ with Path(".github/demo.gif").open("rb") as file:
 for view in ("desktop", "launcher", "control", "appearance", "porcelain", "light"):
     path = Path(f"docs/images/{view}-0.0.1.webp")
     url = media + path.name
-    if f'<a href="{url}"><img src="{url}"' not in readme:
+    # GitHub does not show the 6 MB desktop file, so its thumbnail is a small copy.
+    thumbnail = media + "desktop-1600-0.0.1.webp" if view == "desktop" else url
+    if f'<a href="{url}"><img src="{thumbnail}"' not in readme:
         raise SystemExit(f"Missing full-size screenshot link for {path}")
     with path.open("rb") as file:
         header = file.read(25)
@@ -45,6 +47,6 @@ for view in ("desktop", "launcher", "control", "appearance", "porcelain", "light
     size = int.from_bytes(header[21:25], "little")
     if (1 + (size & 0x3fff), 1 + ((size >> 14) & 0x3fff)) != (5120, 2880):
         raise SystemExit(f"Expected a 5120 × 2880 screenshot for {path}")
-if f'<img src="{media}demo-0.0.1.gif"' not in readme.split("## Contents")[0]:
+if f'<img src="{media}demo-1200-0.0.1.webp"' not in readme.split("## Contents")[0]:
     raise SystemExit("The versioned CloudCDN demo belongs above Contents")
 print("README headings, links, CloudCDN URLs and media dimensions passed")
