@@ -19,6 +19,10 @@ func needsReboot(p Package) bool {
 	if p.Uninstall || p.Repo == RepoFlatpak || p.Repo == RepoAUR || p.Repo == RepoHomebrew {
 		return false
 	}
+	// A beonux update is a whole system in the other slot.
+	if p.Backend == "beonux" {
+		return true
+	}
 	name := strings.ToLower(p.Name)
 	// linux-pam is a userspace library, not a kernel.
 	return !strings.HasPrefix(name, "linux-pam") && rebootPackageRe().MatchString(name)

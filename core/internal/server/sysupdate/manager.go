@@ -1,7 +1,6 @@
 package sysupdate
 
 import (
-	"bufio"
 	"context"
 	"errors"
 	"fmt"
@@ -786,27 +785,19 @@ func cloneState(s State) State {
 }
 
 func readOSRelease() (id, pretty string) {
-	f, err := os.Open("/etc/os-release")
+	return osReleaseValue("ID"), osReleaseValue("PRETTY_NAME")
+}
+
+// osReleaseValue returns one setting of /etc/os-release, or "" when it is not there.
+func osReleaseValue(key string) string {
+	data, err := os.ReadFile("/etc/os-release")
 	if err != nil {
-		return "", ""
+		return ""
 	}
-	defer f.Close()
-	scanner := bufio.NewScanner(f)
-	for scanner.Scan() {
-		k, v, ok := strings.Cut(scanner.Text(), "=")
-		if !ok {
-			continue
-		}
-		v = strings.Trim(v, "\"")
-		switch k {
-		case "ID":
-			id = v
-		case "PRETTY_NAME":
-			pretty = v
+	for line := range strings.Lines(string(data)) {
+		if k, v, ok := strings.Cut(strings.TrimSpace(line), "="); ok && k == key {
+			return strings.Trim(v, "\"")
 		}
 	}
-	if err := scanner.Err(); err != nil {
-		log.Debugf("[sysupdate] read os-release: %v", err)
-	}
-	return id, pretty
+	return ""
 }

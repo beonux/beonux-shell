@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"syscall"
 
@@ -164,7 +165,8 @@ func archHelperUpgradeArgv(id string, opts UpgradeOptions) []string {
 
 func pacmanRepoUpdates(ctx context.Context) (string, error) {
 	if commandExists("checkupdates") {
-		return capturePermissive(ctx, "checkupdates")
+		// checkupdates exits with 2 when there is nothing new and with 1 when it failed.
+		return captureAllowing(ctx, []int{2}, "checkupdates")
 	}
 	if commandExists("fakeroot") {
 		out, err := pacmanCheckViaFakeroot(ctx)
@@ -272,16 +274,18 @@ func pacmanPrivateDB() (string, error) {
 }
 
 func capturePermissive(ctx context.Context, argv ...string) (string, error) {
+	return captureAllowing(ctx, []int{1, 2}, argv...)
+}
+
+// captureAllowing returns the output, also when the command ends with one of the given exit codes.
+func captureAllowing(ctx context.Context, codes []int, argv ...string) (string, error) {
 	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
 	out, err := cmd.Output()
 	if err == nil {
 		return string(out), nil
 	}
-	if exitErr, ok := errors.AsType[*exec.ExitError](err); ok {
-		switch exitErr.ExitCode() {
-		case 1, 2:
-			return string(out), nil
-		}
+	if exitErr, ok := errors.AsType[*exec.ExitError](err); ok && slices.Contains(codes, exitErr.ExitCode()) {
+		return string(out), nil
 	}
 	return "", err
 }
