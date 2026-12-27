@@ -2,6 +2,10 @@ package sysupdate
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -95,5 +99,83 @@ func TestBeonuxUpgradeTriesTheUpdateOnce(t *testing.T) {
 	got, _ := os.ReadFile(record)
 	if want := "--try-once --dry-run\n--try-once\n"; string(got) != want {
 		t.Errorf("called with %q, want %q", got, want)
+	}
+}
+
+func TestReleaseSource(t *testing.T) {
+	dir := t.TempDir()
+	body := "[Source]\nType=url-file\nPath=https://example.org/latest\n[Target]\nPath=/EFI/Linux\n"
+	if err := os.WriteFile(filepath.Join(dir, "90-uki.transfer"), []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := releaseSource(dir); got != "https://example.org/latest" {
+		t.Errorf("got %q", got)
+	}
+	if got := releaseSource(t.TempDir()); got != "" {
+		t.Errorf("without files got %q", got)
+	}
+}
+
+func TestExplainFailedCheck(t *testing.T) {
+	answer := http.StatusNotFound
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/SHA256SUMS" {
+			t.Errorf("asked for %s", r.URL.Path)
+		}
+		w.Header().Set("Location", "/elsewhere")
+		w.WriteHeader(answer)
+	}))
+	check := func() error { return explainFailedCheck(context.Background(), server.URL, "Protocol error") }
+
+	if err := check(); !errors.Is(err, errNoRelease) {
+		t.Errorf("no release: %v", err)
+	}
+	for _, answer = range []int{http.StatusFound, http.StatusInternalServerError} {
+		if err := check(); errors.Is(err, errNoRelease) || errors.Is(err, errOffline) || !strings.Contains(err.Error(), "Protocol error") {
+			t.Errorf("%d: %v", answer, err)
+		}
+	}
+	server.Close()
+	if err := check(); !errors.Is(err, errOffline) {
+		t.Errorf("unreachable: %v", err)
+	}
+}
+
+type answeringBackend struct {
+	fakeBackend
+	err error
+}
+
+func (b answeringBackend) CheckUpdates(context.Context) ([]Package, error) { return nil, b.err }
+
+func TestRefreshTellsNoReleaseFromFailure(t *testing.T) {
+	tests := []struct {
+		err       error
+		noRelease bool
+		code      ErrorCode
+	}{
+		{errNoRelease, true, ErrCodeNone},
+		{fmt.Errorf("%w: refused", errOffline), false, ErrCodeOffline},
+		{errors.New("broken"), false, ErrCodeCheckFailed},
+		{nil, false, ErrCodeNone},
+	}
+	for _, tt := range tests {
+		m := newTestManager(t)
+		m.selection = Selection{Overlay: []Backend{answeringBackend{err: tt.err}}}
+		m.runRefresh(context.Background(), true)
+		state := m.GetState()
+		code := ErrCodeNone
+		if state.Error != nil {
+			code = state.Error.Code
+		}
+		if state.NoRelease != tt.noRelease || code != tt.code {
+			t.Errorf("%v: noRelease %v, code %q", tt.err, state.NoRelease, code)
+		}
+		if worked := state.LastSuccessUnix == state.LastCheckUnix; worked != (tt.code == ErrCodeNone) {
+			t.Errorf("%v: counted as a check that worked: %v", tt.err, worked)
+		}
+		if loadPersisted().NoRelease != tt.noRelease {
+			t.Errorf("%v: not remembered after a restart", tt.err)
+		}
 	}
 }

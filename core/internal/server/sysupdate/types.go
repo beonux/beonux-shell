@@ -28,6 +28,8 @@ const (
 	ErrCodeBackendFailed  ErrorCode = "backend-failed"
 	ErrCodeTimeout        ErrorCode = "timeout"
 	ErrCodeInvalidRequest ErrorCode = "invalid-request"
+	ErrCodeCheckFailed    ErrorCode = "check-failed"
+	ErrCodeOffline        ErrorCode = "offline"
 )
 
 type Package struct {
@@ -100,6 +102,7 @@ type State struct {
 	LastCheckUnix    int64         `json:"lastCheckUnix,omitempty"`
 	LastSuccessUnix  int64         `json:"lastSuccessUnix,omitempty"`
 	NextCheckUnix    int64         `json:"nextCheckUnix,omitempty"`
+	NoRelease        bool          `json:"noRelease,omitempty"`
 	OperationID      string        `json:"operationId,omitempty"`
 	OperationStarted int64         `json:"operationStartedUnix,omitempty"`
 	RecentLog        []string      `json:"recentLog,omitempty"`

@@ -5,8 +5,19 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
+	"time"
+)
+
+const sysupdateDir = "/usr/lib/sysupdate.d"
+
+var (
+	errNoRelease = errors.New("no version has been released yet")
+	errOffline   = errors.New("the update server could not be reached")
 )
 
 func init() {
@@ -36,7 +47,7 @@ func (beonuxBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
 		if exit, ok := errors.AsType[*exec.ExitError](err); ok {
 			reason = strings.TrimSpace(string(exit.Stderr))
 		}
-		return nil, fmt.Errorf("the list of beonux versions could not be read (%s)", reason)
+		return nil, explainFailedCheck(ctx, releaseSource(sysupdateDir), reason)
 	}
 	var reply struct {
 		Data []string `json:"data"`
@@ -55,6 +66,50 @@ func (beonuxBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
 		ToVersion:   reply.Data[0],
 		NeedsReboot: true,
 	}}, nil
+}
+
+// releaseSource is the address the image takes its versions from.
+func releaseSource(dir string) string {
+	files, _ := filepath.Glob(filepath.Join(dir, "*.transfer"))
+	for _, file := range files {
+		body, err := os.ReadFile(file)
+		if err != nil {
+			continue
+		}
+		for line := range strings.Lines(string(body)) {
+			if url, ok := strings.CutPrefix(strings.TrimSpace(line), "Path=http"); ok {
+				return "http" + url
+			}
+		}
+	}
+	return ""
+}
+
+// explainFailedCheck asks the source itself, because systemd-sysupdated gives one
+// error for everything. GitHub redirects to the newest release and answers 404
+// without a redirect when there is none.
+func explainFailedCheck(ctx context.Context, source, reason string) error {
+	failed := fmt.Errorf("the list of beonux versions could not be read (%s)", reason)
+	if source == "" {
+		return failed
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodHead, source+"/SHA256SUMS", nil)
+	if err != nil {
+		return failed
+	}
+	client := &http.Client{
+		Timeout:       20 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("%w: %v", errOffline, err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode == http.StatusNotFound {
+		return errNoRelease
+	}
+	return failed
 }
 
 func (b beonuxBackend) Upgrade(ctx context.Context, opts UpgradeOptions, onLine func(string)) error {

@@ -312,8 +312,8 @@ Singleton {
 
     property string wifiDeviceOverride: ""
 
-    property string weatherLocation: "New York, NY"
-    property string weatherCoordinates: "40.7128,-74.0060"
+    property string weatherLocation: "London"
+    property string weatherCoordinates: "51.5074,-0.1278"
 
     property var hiddenApps: []
     property var appOverrides: ({})

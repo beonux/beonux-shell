@@ -45,6 +45,8 @@ Singleton {
     property var recentLog: []
     property int intervalSeconds: 86400
     property int lastCheckUnix: 0
+    property int lastSuccessUnix: 0
+    property bool noRelease: false
     property int nextCheckUnix: 0
 
     property string shellInstallMethod: "unknown"
@@ -257,6 +259,8 @@ Singleton {
         _stateSeeded = true;
         lastCheckUnix = checked;
         nextCheckUnix = data.nextCheckUnix || 0;
+        lastSuccessUnix = data.lastSuccessUnix || 0;
+        noRelease = data.noRelease === true;
 
         const shell = data.shell || {};
         shellInstallMethod = shell.installMethod || "unknown";
@@ -301,6 +305,35 @@ Singleton {
         if (freshCheck)
             _maybeNotify();
     }
+
+    // What to say when no update is waiting. "Up to date" only after a check that worked.
+    function idleStatus() {
+        if (checkFailed || lastSuccessUnix < lastCheckUnix)
+            return {
+                "title": I18n.tr("Can't check for updates"),
+                "hint": errorCode === "offline" ? I18n.tr("Check your internet connection and try again.") : I18n.tr("Try again later."),
+                "icon": "cloud_off"
+            };
+        if (lastCheckUnix === 0)
+            return {
+                "title": I18n.tr("Not checked yet"),
+                "hint": I18n.tr("Check now to see if there is something new."),
+                "icon": "update"
+            };
+        if (noRelease)
+            return {
+                "title": I18n.tr("No updates yet"),
+                "hint": I18n.tr("The first update has not been released. You will see it here."),
+                "icon": "check_circle"
+            };
+        return {
+            "title": I18n.tr("Up to date"),
+            "hint": "",
+            "icon": "check_circle"
+        };
+    }
+
+    readonly property bool checkFailed: errorCode === "offline" || errorCode === "check-failed"
 
     function _packageMatchesIgnore(pkgName, ignored) {
         const split = s => {

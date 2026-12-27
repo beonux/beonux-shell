@@ -113,6 +113,7 @@ func (m *Manager) applyReleases(feed ReleasesFeed) {
 type persistedState struct {
 	LastCheckUnix   int64     `json:"lastCheckUnix"`
 	LastSuccessUnix int64     `json:"lastSuccessUnix"`
+	NoRelease       bool      `json:"noRelease,omitempty"`
 	Packages        []Package `json:"packages,omitempty"`
 	// Survives shell restarts, not the reboot itself.
 	RebootBootID   string   `json:"rebootBootId,omitempty"`

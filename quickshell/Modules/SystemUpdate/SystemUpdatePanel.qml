@@ -108,12 +108,14 @@ FocusScope {
                             return I18n.tr("Upgrading...", "system update popout status while packages upgrade");
                         case SystemUpdateService.isChecking:
                             return I18n.tr("Checking...");
+                        case SystemUpdateService.checkFailed:
+                            return SystemUpdateService.idleStatus().title;
                         case SystemUpdateService.hasError:
                             return I18n.tr("Error");
                         case !SystemUpdateService.helperAvailable:
                             return I18n.tr("No supported package manager found.");
                         case SystemUpdateService.updateCount === 0:
-                            return I18n.tr("Up to date");
+                            return SystemUpdateService.idleStatus().title;
                         case SystemUpdateService.updateCount === 1:
                             return I18n.tr("%1 update", "singular, %1 is 1, available system update count").arg(SystemUpdateService.updateCount);
                         default:
@@ -284,6 +286,8 @@ FocusScope {
                             switch (true) {
                             case SystemUpdateService.isUpgrading:
                                 return I18n.tr("Running in terminal");
+                            case SystemUpdateService.checkFailed:
+                                return SystemUpdateService.idleStatus().hint;
                             case SystemUpdateService.hasError:
                                 const message = I18n.tr("Failed: %1", "system update error status, %1 is the error message").arg(SystemUpdateService.errorMessage);
                                 return SystemUpdateService.errorHint ? message + "\n\n" + SystemUpdateService.errorHint : message;
@@ -292,7 +296,7 @@ FocusScope {
                             case SystemUpdateService.isChecking:
                                 return I18n.tr("Checking for updates...");
                             default:
-                                return I18n.tr("Your system is up to date!");
+                                return SystemUpdateService.idleStatus().hint || I18n.tr("Your system is up to date!");
                             }
                         }
                         font.pixelSize: Theme.fontSizeMedium

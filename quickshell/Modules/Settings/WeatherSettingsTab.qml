@@ -91,7 +91,7 @@ Item {
                 body: DLocationSearch {
                     width: parent.width
                     currentLocation: SettingsData.weatherLocation
-                    placeholderText: I18n.tr("New York, NY")
+                    placeholderText: I18n.tr("London")
                     onLocationSelected: (displayName, coordinates) => SettingsData.setWeatherLocation(displayName, coordinates)
                 }
             }

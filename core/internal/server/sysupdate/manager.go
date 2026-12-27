@@ -76,6 +76,7 @@ func NewManager(runningVersion string) (*Manager, error) {
 		Count:           CountUpdates(persisted.Packages),
 		LastCheckUnix:   persisted.LastCheckUnix,
 		LastSuccessUnix: persisted.LastSuccessUnix,
+		NoRelease:       persisted.NoRelease,
 		Shell:           unprobedShell(runningVersion),
 	}
 	if persisted.RebootBootID != "" && persisted.RebootBootID == bootID() {
@@ -402,9 +403,14 @@ func (m *Manager) runRefresh(parent context.Context, manual bool) {
 	prev := m.state.Packages
 	next := make([]Package, 0, len(prev))
 	var firstErr error
+	noRelease := false
 	for i, r := range results {
 		// Excluded while the check ran.
 		if m.excluded[backends[i].Repo()] {
+			continue
+		}
+		if errors.Is(r.err, errNoRelease) {
+			noRelease = true
 			continue
 		}
 		if r.err != nil {
@@ -424,6 +430,7 @@ func (m *Manager) runRefresh(parent context.Context, manual bool) {
 	markRebootPackages(next)
 	m.state.Packages = next
 	m.state.Count = CountUpdates(next)
+	m.state.NoRelease = noRelease
 	m.state.NextCheckUnix = now + int64(m.state.IntervalSeconds)
 	m.state.Shell.UpdatePackage = findShellPackage(next, m.state.Shell.PackageName)
 	// An upgrade outside DMS changes the installed version only the probe knows.
@@ -435,7 +442,7 @@ func (m *Manager) runRefresh(parent context.Context, manual bool) {
 		m.state.LastSuccessUnix = now
 	case manual:
 		m.state.Phase = PhaseError
-		m.state.Error = &ErrorInfo{Code: ErrCodeBackendFailed, Message: firstErr.Error()}
+		m.state.Error = &ErrorInfo{Code: checkErrorCode(firstErr), Message: firstErr.Error()}
 	default:
 		// Background checks fail silently and retry sooner; only manual refreshes surface errors.
 		m.state.Phase = PhaseIdle
@@ -451,6 +458,13 @@ func (m *Manager) runRefresh(parent context.Context, manual bool) {
 	}
 	m.wake()
 	m.markDirty()
+}
+
+func checkErrorCode(err error) ErrorCode {
+	if errors.Is(err, errOffline) {
+		return ErrCodeOffline
+	}
+	return ErrCodeCheckFailed
 }
 
 func (m *Manager) runUpgrade(ctx context.Context, opts UpgradeOptions) {
@@ -654,7 +668,7 @@ func (m *Manager) finishSuccessfulUpgrade(clearPackages bool, installed []Packag
 }
 
 func (m *Manager) persistedLocked() persistedState {
-	p := persistedState{LastCheckUnix: m.state.LastCheckUnix, LastSuccessUnix: m.state.LastSuccessUnix, Packages: m.state.Packages}
+	p := persistedState{LastCheckUnix: m.state.LastCheckUnix, LastSuccessUnix: m.state.LastSuccessUnix, NoRelease: m.state.NoRelease, Packages: m.state.Packages}
 	if m.state.Reboot.Recommended {
 		p.RebootBootID = bootID()
 		p.RebootPackages = m.state.Reboot.Packages

@@ -169,6 +169,8 @@ Item {
             return I18n.tr("Upgrading...", "system update popout status while packages upgrade");
         case SystemUpdateService.isChecking:
             return I18n.tr("Checking for updates...");
+        case SystemUpdateService.checkFailed:
+            return SystemUpdateService.idleStatus().title;
         case SystemUpdateService.hasError:
             return I18n.tr("Failed: %1", "system update error status, %1 is the error message").arg(SystemUpdateService.errorMessage);
         case !SystemUpdateService.helperAvailable:
@@ -181,7 +183,7 @@ Item {
         case root.systemCount > 0:
             return root.countText(root.systemCount);
         default:
-            return I18n.tr("Up to date");
+            return SystemUpdateService.idleStatus().title;
         }
     }
 
@@ -192,6 +194,8 @@ Item {
             return I18n.tr("Reboot recommended", "chip shown after a kernel or systemd upgrade") + " · " + SystemUpdateService.rebootPackages.join(", ");
         if (SystemUpdateService.restartPending)
             return I18n.tr("Requires restart");
+        if (!root.busy && !root.anythingToInstall && SystemUpdateService.idleStatus().hint)
+            return SystemUpdateService.idleStatus().hint;
         return root.lastCheckedText();
     }
 
@@ -875,8 +879,8 @@ Item {
 
             SettingsRow {
                 visible: root.systemCount === 0
-                title: I18n.tr("Up to date")
-                iconName: "check_circle"
+                title: SystemUpdateService.idleStatus().title
+                iconName: SystemUpdateService.idleStatus().icon
             }
         }
 
