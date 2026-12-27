@@ -18,7 +18,7 @@ jobs:
       - name: Install Qt Quick tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-declarative-dev-tools qml6-module-qttest qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-templates qml6-module-qtquick-window qml6-module-qtqml-workerscript fonts-inter
+          sudo apt-get install -y qt6-declarative-dev-tools qml6-module-qttest qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-templates qml6-module-qtquick-window qml6-module-qtqml-workerscript fonts-inter lua5.4
           echo /usr/lib/qt6/bin >> "$GITHUB_PATH"
       - run: make fetch
       - run: make verify-upstream
