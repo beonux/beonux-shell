@@ -15,6 +15,7 @@ TestCase {
         id: preview
         width: 180
         tones: Beonux.palette(false, false)
+        textSize: Beonux.tokens.sizes.text_px.body
         onClicked: checked = !checked
     }
 

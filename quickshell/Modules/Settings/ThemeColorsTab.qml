@@ -18,14 +18,15 @@ Item {
 
             Row {
                 width: parent.width
-                spacing: 12
+                spacing: Theme.spacingM
                 Repeater {
                     model: [false, true]
 
                     Finish {
                         required property bool modelData
-                        width: Math.max(0, (parent.width - 12) / 2)
+                        width: Math.max(0, (parent.width - Theme.spacingM) / 2)
                         tones: Beonux.palette(modelData, Theme.strongContrast)
+                        textSize: Theme.fontSizeMedium
                         checked: Theme.isLightMode === modelData
                         onClicked: Theme.setLightMode(modelData, true, !Theme.reduceMotion)
                     }

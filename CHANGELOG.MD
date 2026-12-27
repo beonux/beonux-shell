@@ -12,6 +12,8 @@
 - Take every text size and space from the golden steps in the Beonux tokens.
 - Keep all text, white on the accent and status colours at 7:1 contrast or more.
 - Give our own windows a name people understand and an icon on the Beonux tile.
+- Leave the example plugins out of the built shell. They stay in the repository.
+- Let every text size follow the size a person chose, also the letters and counts in the bar.
 
 ## Upstream notes
 

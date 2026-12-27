@@ -45,7 +45,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.systemModel.displayValue
                 color: Theme.primary
-                font.pixelSize: 28
+                font.pixelSize: Theme.fontSizeXXLarge
                 font.weight: Theme.fontWeightMedium
             }
         }

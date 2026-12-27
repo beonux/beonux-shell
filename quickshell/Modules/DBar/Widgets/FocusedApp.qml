@@ -185,7 +185,7 @@ BasePill {
                     const appName = Paths.getAppName(activeWindow.appId, activeDesktopEntry);
                     return appName.charAt(0).toUpperCase();
                 }
-                font.pixelSize: 10
+                font.pixelSize: Theme.fontSizeXSmall
                 color: root.contentColor
             }
 

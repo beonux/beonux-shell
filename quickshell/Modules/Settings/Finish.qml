@@ -7,13 +7,14 @@ AbstractButton {
     id: root
 
     required property var tones
+    required property real textSize
     implicitHeight: 172
     text: tones.name
     Accessible.role: Accessible.RadioButton
     Accessible.checked: checked
 
     background: Rectangle {
-        radius: 24
+        radius: 21
         color: root.tones.background
         border.color: root.activeFocus || root.checked || root.hovered ? root.tones.primary : root.tones.outline
         border.width: root.activeFocus ? 3 : root.checked ? 2 : 1
@@ -22,17 +23,17 @@ AbstractButton {
     contentItem: Item {
         Rectangle {
             anchors.fill: parent
-            anchors.margins: 12
-            anchors.bottomMargin: 48
-            radius: 12
+            anchors.margins: 8
+            anchors.bottomMargin: 55
+            radius: 13
             color: root.tones.surface
             clip: true
 
             Rectangle {
                 anchors.centerIn: parent
                 width: parent.width * 0.7
-                height: 54
-                radius: 14
+                height: 55
+                radius: 13
                 color: root.tones.surfaceVariant
 
                 Column {
@@ -42,13 +43,13 @@ AbstractButton {
 
                     Rectangle {
                         width: parent.width * 0.6
-                        height: 6
+                        height: 5
                         radius: 3
                         color: root.tones.primary
                     }
                     Rectangle {
                         width: parent.width
-                        height: 4
+                        height: 3
                         radius: 2
                         color: root.tones.surfaceVariantText
                     }
@@ -57,11 +58,11 @@ AbstractButton {
         }
         Text {
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: 14
+            anchors.bottomMargin: 21
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.text
             font.family: "Beonux Sans"
-            font.pixelSize: 15
+            font.pixelSize: root.textSize
             font.weight: Font.DemiBold
             color: root.tones.surfaceText
         }
@@ -69,10 +70,10 @@ AbstractButton {
             visible: root.checked
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            anchors.margins: 18
-            width: 10
-            height: 10
-            radius: 5
+            anchors.margins: 21
+            width: 13
+            height: 13
+            radius: width / 2
             color: root.tones.primary
         }
     }

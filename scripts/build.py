@@ -83,6 +83,8 @@ def assemble(shell, *, inventory_enabled=True):
     subprocess.run(["git", "apply", "--no-index", "--whitespace=error",
                     OVERLAY / "shell.patch"], cwd=shell, check=True)
     shutil.rmtree(shell / "DCommon/assets/fonts")
+    # Examples for people who write plugins. Nothing loads them; they stay in the repository.
+    shutil.rmtree(shell / "PLUGINS")
     (shell / "DCommon/Widgets/DLogoShape.js").write_text(logo_shape(shell / "assets/beonux.svg"))
     start_in_london(shell / "DCommon/Common/settings/SharedSessionSpec.js")
     golden_sizes(shell / "DCommon/Common")

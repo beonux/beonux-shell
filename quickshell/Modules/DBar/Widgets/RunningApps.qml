@@ -415,7 +415,7 @@ BasePill {
                         const appName = Paths.getAppName(effectiveAppId, desktopEntry);
                         return appName.charAt(0).toUpperCase();
                     }
-                    font.pixelSize: 10
+                    font.pixelSize: Theme.fontSizeXSmall
                     color: isFocused ? Theme.onSelectedContainer : Theme.widgetTextColor
                     opacity: delegateItem.isMinimized ? 0.4 : 1
                 }
@@ -425,17 +425,18 @@ BasePill {
                     anchors.bottom: parent.bottom
                     anchors.rightMargin: root.compactMode ? -2 : 2
                     anchors.bottomMargin: -2
-                    width: 14
-                    height: 14
+                    width: Math.max(height, countText.implicitWidth + Theme.spacingXS)
+                    height: Math.max(13, countText.implicitHeight)
                     radius: Theme.fullRadius(width, height)
                     color: Theme.primary
                     visible: isGrouped && windowCount > 1
                     z: 10
 
                     StyledText {
+                        id: countText
                         anchors.centerIn: parent
                         text: windowCount > 9 ? "9+" : windowCount
-                        font.pixelSize: 9
+                        font.pixelSize: Theme.fontSizeXSmall
                         color: Theme.onPrimary
                     }
                 }

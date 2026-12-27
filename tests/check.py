@@ -71,6 +71,16 @@ class ShellTests(unittest.TestCase):
         shape = (shell / "DCommon/Common/Shape.js").read_text().split("}", 1)[0]
         self.assertLessEqual(set(map(int, re.findall(r": (\d+)", shape))), scale)
 
+    def test_no_text_size_is_written_by_hand(self):
+        """A number after font.pixelSize ignores the golden steps and the text size a person chose."""
+        found = [f"{path.relative_to(shell)}: {size}" for path in sorted(shell.rglob("*.qml"))
+                 for size in re.findall(r"font\.pixelSize: *([\d.]+)", path.read_text())]
+        self.assertEqual(found, [])
+
+    def test_no_examples_are_shipped(self):
+        """The example plugins are for developers; nothing loads them."""
+        self.assertFalse((shell / "PLUGINS").exists())
+
     def test_tokens_are_embedded_whole(self):
         """The shell reads the tokens from a script, which must hold the same values as the file."""
         script = (shell / "Common/Beonux.js").read_text().split("var tokens = ", 1)[1].rstrip().removesuffix(";")
@@ -91,8 +101,6 @@ class ShellTests(unittest.TestCase):
     def test_links_are_ours(self):
         """Pages on Dux's site do not exist on ours, so no link adds a path to our addresses."""
         for path in shell.rglob("*.qml"):
-            if "PLUGINS" in path.parts:
-                continue
             text = path.read_text()
             self.assertNotRegex(text, r"Site\.(web|docs|plugins) \+ \"/", str(path))
             self.assertNotIn("sebastienrousseau/beonux", text, str(path))
