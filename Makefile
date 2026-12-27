@@ -225,6 +225,7 @@ fetch:
 	sh scripts/fetch.sh
 
 check: beonux-shell
+	@python3 scripts/check-diagrams.py
 	python3 scripts/check-readme.py
 	python3 tests/check.py "$(ICONS)"
 	python3 quickshell/tests/run-qml.py logic
