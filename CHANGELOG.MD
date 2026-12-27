@@ -19,6 +19,7 @@
 - Keep the buttons of What's New below its text.
 - Open a short welcome at the first sign-in, in place of What's New and of the tour with four pages. What's New now follows each update.
 - Give clear nights, fog, snow and storms their weather symbols, which showed a plug.
+- Bring in two Dux Shell fixes: the power profile of a laptop is set even when its service starts late, and wallpaper pages glide into place on a touchpad.
 - Name the place on the weather page of a new account, and leave out a country that is not known.
 - Add `settings values`, which gives System Settings the values of several settings at once. It and `settings set` also know light or dark, Do Not Disturb, the volume, the microphone and the dock. `plugins describe` gives the plugins with their names.
 
