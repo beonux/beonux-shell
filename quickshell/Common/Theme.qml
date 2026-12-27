@@ -1300,22 +1300,23 @@ Singleton {
 
     property real fontScale: typeof SettingsData !== "undefined" ? SettingsData.fontScale : 1.0
 
-    property real spacingXXS: 2
-    property real spacingXS: 4
-    property real spacingS: 8
-    property real spacingM: 12
-    property real spacingL: 16
-    property real spacingXL: 24
+    // Beonux: text and spaces are steps of the golden ratio (theme/tokens.json, sizes).
+    property real spacingXXS: Beonux.tokens.sizes.space_px.xxs
+    property real spacingXS: Beonux.tokens.sizes.space_px.xs
+    property real spacingS: Beonux.tokens.sizes.space_px.s
+    property real spacingM: Beonux.tokens.sizes.space_px.m
+    property real spacingL: Beonux.tokens.sizes.space_px.l
+    property real spacingXL: Beonux.tokens.sizes.space_px.xl
     readonly property real windowInset: spacingM
-    property real fontSizeXSmall: Math.round(fontScale * 10)
-    property real fontSizeSmall: Math.round(fontScale * 12)
-    property real fontSizeMedium: Math.round(fontScale * 14)
-    property real fontSizeLarge: Math.round(fontScale * 16)
-    property real fontSizeXLarge: Math.round(fontScale * 20)
-    property real fontSizeXXLarge: Math.round(fontScale * 28)
-    property real fontSizeDisplay: Math.round(fontScale * 36)
-    property real fontSizeDisplayLarge: Math.round(fontScale * 57)
-    property real barHeight: 42
+    property real fontSizeXSmall: Math.round(fontScale * Beonux.tokens.sizes.text_px.label)
+    property real fontSizeSmall: Math.round(fontScale * Beonux.tokens.sizes.text_px.small)
+    property real fontSizeMedium: Math.round(fontScale * Beonux.tokens.sizes.text_px.body)
+    property real fontSizeLarge: Math.round(fontScale * Beonux.tokens.sizes.text_px.large)
+    property real fontSizeXLarge: Math.round(fontScale * Beonux.tokens.sizes.text_px.title)
+    property real fontSizeXXLarge: Math.round(fontScale * Beonux.tokens.sizes.text_px.heading)
+    property real fontSizeDisplay: Math.round(fontScale * Beonux.tokens.sizes.text_px.display)
+    property real fontSizeDisplayLarge: Math.round(fontScale * Beonux.tokens.sizes.text_px.hero)
+    property real barHeight: 41
     property real iconSize: 24
     property real iconSizeSmall: 16
     property real iconSizeLarge: 32

@@ -261,7 +261,7 @@ Singleton {
     // translation slot. Lookup ignores it -- a real context exists as a bucket
     // in the export, a comment-only context does not.
     function tr(term, context, isRealContext) {
-        return Beonux.label(translated(term, context), term);
+        return Beonux.label(translated(term, context), term, context);
     }
 
     function translated(term, context) {

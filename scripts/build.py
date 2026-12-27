@@ -50,6 +50,32 @@ def start_in_london(spec):
     spec.write_text(text)
 
 
+def golden_sizes(common):
+    """Give the shared widgets our sizes, each a step of the golden ratio. The defaults are upstream's."""
+    sizes = json.loads((ROOT / "theme/tokens.json").read_text())["sizes"]
+    text, space = sizes["text_px"], sizes["space_px"]
+    style = {f"spacing{key.upper()}": value for key, value in space.items()}
+    style |= {"fontSizeXSmall": text["label"], "fontSizeSmall": text["small"], "fontSizeMedium": text["body"],
+              "fontSizeLarge": text["large"], "fontSizeXLarge": text["title"], "fontSizeXXLarge": text["heading"],
+              "fontSizeDisplay": text["display"], "fontSizeDisplayLarge": text["hero"]}
+    corners = {"xxs": 2, "xs": 5, "s": 8, "m": 13, "l": 13, "lIncreased": 21,
+               "xl": 34, "xlIncreased": 34, "xxl": 55}
+    replace_numbers(common / "Style.qml", {rf"(property real {name}: theme\?\.{name} \?\? )\d+$": value
+                                           for name, value in style.items()})
+    replace_numbers(common / "Shape.js", {rf"(^    {name}: )\d+(?=,?$)": value for name, value in corners.items()}
+                    | {r"(^var maxFixedRadius = )\d+(?=;$)": 34})
+
+
+def replace_numbers(path, values):
+    """Replace the number after each pattern. Stop when upstream has moved one."""
+    text = path.read_text()
+    for pattern, value in values.items():
+        text, found = re.subn(pattern, rf"\g<1>{value}", text, flags=re.MULTILINE)
+        if found != 1:
+            raise SystemExit(f"{path.name}: expected one match for {pattern}, found {found}")
+    path.write_text(text)
+
+
 def assemble(shell, *, inventory_enabled=True):
     """Function `assemble`."""
     if (shell / "DCommon").is_symlink():
@@ -59,6 +85,7 @@ def assemble(shell, *, inventory_enabled=True):
     shutil.rmtree(shell / "DCommon/assets/fonts")
     (shell / "DCommon/Widgets/DLogoShape.js").write_text(logo_shape(shell / "assets/beonux.svg"))
     start_in_london(shell / "DCommon/Common/settings/SharedSessionSpec.js")
+    golden_sizes(shell / "DCommon/Common")
     symbols = json.loads((OVERLAY / "symbols.json").read_text())
     (shell / "DCommon/Widgets/Symbols.js").write_text(
         ".pragma library\nvar symbols = " + json.dumps(symbols) + ";\n"

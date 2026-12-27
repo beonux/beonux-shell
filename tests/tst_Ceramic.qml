@@ -36,7 +36,7 @@ TestCase {
     }
 
     function test_labels() {
-        compare(Beonux.label("DMS Settings %1"), "beonux Settings %1")
+        compare(Beonux.label("DMS Settings %1"), "Beonux Settings %1")
         compare(Beonux.label("DMS_SHELL_DIR"), "DMS_SHELL_DIR")
         compare(Beonux.label("dms ipc call"), "dms ipc call")
         compare(Beonux.label("Control Center"), "Control centre")

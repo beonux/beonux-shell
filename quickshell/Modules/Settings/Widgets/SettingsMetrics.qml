@@ -9,8 +9,8 @@ DSettings.SettingsTokens {
     readonly property real splitBreakpoint: sidebarWidth + windowMinWidth
     readonly property real mediaMaxWidth: 720
     readonly property real lockPreviewMaxWidth: 1080
-    readonly property real windowWidth: 1100
-    readonly property real windowHeight: 940
+    readonly property real windowWidth: 1165
+    readonly property real windowHeight: 720
     readonly property real windowMinWidth: 500
     readonly property real windowMinHeight: 400
     readonly property real formDialogWidth: 640

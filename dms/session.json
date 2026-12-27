@@ -9,10 +9,10 @@
   "wallpaperTransitionDuration": 250,
   "dockPins": {
     "dock": [
-      "yazi",
+      "org.gnome.Nautilus",
       "kitty",
-      "com.google.Chrome",
-      "beonux-ctl"
+      "io.github.kolunmi.Bazaar",
+      "dms_settings"
     ]
   }
 }

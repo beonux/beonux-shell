@@ -6,9 +6,22 @@ import { loadScript } from "./qml-script.mjs";
 const Beonux = loadScript(new URL("../Common/Beonux.js", import.meta.url));
 const folder = new URL("../translations/poexports/", import.meta.url);
 
-test("a translation that shortens DMS to Dux still says beonux", () => {
-    assert.equal(Beonux.label("Dux Ayarları", "DMS Settings"), "beonux Ayarları");
-    assert.equal(Beonux.label("Dux %1 已可用", "DMS %1 available"), "beonux %1 已可用");
+test("a translation that shortens DMS to Dux still says Beonux", () => {
+    assert.equal(Beonux.label("Dux Ayarları", "DMS Settings"), "Beonux Ayarları");
+    assert.equal(Beonux.label("Dux %1 已可用", "DMS %1 available"), "Beonux %1 已可用");
+});
+
+test("English without a translation is British, and code in it is left alone", () => {
+    assert.equal(Beonux.label("Color Picker", "Color Picker"), "Colour Picker");
+    assert.equal(Beonux.label("Centered gray colors", "Centered gray colors"), "Centred grey colours");
+    assert.equal(Beonux.label("<font color=red>", "<font color=red>"), "<font color=red>");
+    assert.equal(Beonux.label("Selector de color", "Color Picker"), "Selector de color");
+});
+
+test("our settings app is called System Settings, and translations keep their own word", () => {
+    assert.equal(Beonux.label("Settings", "Settings", "settings window title"), "System Settings");
+    assert.equal(Beonux.label("Settings", "Settings"), "Settings");
+    assert.equal(Beonux.label("Einstellungen", "Settings", "settings window title"), "Einstellungen");
 });
 
 test("separate Dux apps keep their own names", () => {

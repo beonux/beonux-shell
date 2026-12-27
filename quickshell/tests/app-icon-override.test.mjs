@@ -13,12 +13,13 @@ function paths(appOverrides, themeless = []) {
         log: { warn() {} },
         iconResolver: null,
         desktopIconResolver: null,
+        dmsAppIds: ["org.quickshell", "dev.duxlabs.shell", "com.danklinux.dms"],
         IconUrl: iconUrl,
         Quickshell: { iconPath: (name, check) => check === true && !themeless.includes(name) ? "image://icon/" + name : "" },
         SettingsData: { appIdSubstitutions: [] },
         SessionData: { getAppOverride: id => (id && Object.hasOwn(appOverrides, id) ? appOverrides[id] : null) }
     });
-    const methods = ["stringify", "strip", "expandTilde", "toFileUrl", "moddedAppId", "themedIconPath", "resolveIconPath", "appIconOverrideValue", "appIconRendererValue", "iconValueUrl", "getAppIcon"];
+    const methods = ["stringify", "strip", "expandTilde", "toFileUrl", "moddedAppId", "themedIconPath", "resolveIconPath", "appIconOverrideValue", "appIconRendererValue", "iconValueUrl", "isDmsAppId", "getAppIcon"];
     const found = [];
     for (const match of source.matchAll(/^    function (\w+)\(([^)]*)\)(?:: \w+)? \{\n[\s\S]*?^    \}/gm)) {
         if (!methods.includes(match[1]))
@@ -30,6 +31,10 @@ function paths(appOverrides, themeless = []) {
     assert.deepEqual(found.sort(), [...methods].sort());
     return context;
 }
+
+test("our own windows wear our tile, never a letter", () => {
+    assert.equal(paths({}).getAppIcon("dev.duxlabs.shell", null), "image://icon/beonux-welcome");
+});
 
 test("an app's launcher icon override reaches every getAppIcon caller, keyed as the launcher keys it", () => {
     const entry = { id: "org.mozilla.firefox", icon: "firefox" };

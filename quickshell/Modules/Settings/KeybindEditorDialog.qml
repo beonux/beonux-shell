@@ -220,7 +220,7 @@ DDialog {
     function typeLabel(type) {
         switch (type) {
         case "dms":
-            return "beonux";
+            return "Beonux";
         case "compositor":
             return I18n.tr("Compositor");
         case "spawn":

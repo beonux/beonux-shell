@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=beonux Notes
+Name=Beonux Notes
 GenericName=Text Editor
-Comment=Quick notes and text files in beonux
+Comment=Quick notes and text files in Beonux
 Exec=dms ipc call notepad openFile %f
 Icon=start-here
 Terminal=false

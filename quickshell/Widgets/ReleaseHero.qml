@@ -23,7 +23,7 @@ DShapeHero {
 
     StyledTextMetrics {
         id: titleMetrics
-        text: "beonux"
+        text: "Beonux"
         font.family: Theme.displayFontFamily
         font.pixelSize: root.titleBaseSize
         font.weight: Theme.fontWeightBold
@@ -56,7 +56,7 @@ DShapeHero {
                 LayoutMirroring.enabled: false
 
                 StyledText {
-                    text: "beonux"
+                    text: "Beonux"
                     font.family: Theme.displayFontFamily
                     font.pixelSize: root.titleSize
                     font.weight: Theme.fontWeightBold

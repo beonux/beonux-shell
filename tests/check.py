@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import unittest
@@ -21,7 +22,8 @@ class ShellTests(unittest.TestCase):
         for mode, name in (("dark", "dms-theme.json"), ("light", "dms-theme-light.json")):
             palette = json.loads((Path("theme") / name).read_text())
             self.assertEqual(palette["primary"], themes[mode]["accent"])
-            self.assertEqual(settings["iconTheme" + mode.title()], themes["icon_themes"][mode])
+            icon_theme = {"dark": "dark", "light": "default"}[mode]
+            self.assertEqual(settings["iconTheme" + mode.title()], themes["icon_themes"][icon_theme])
         self.assertEqual(set(session["dockPins"]), {dock["id"] for dock in settings["dockConfigs"]})
         service = Path("systemd/dms.service.d/beonux.conf").read_text().splitlines()
         version = (shell / "VERSION").read_text().strip()
@@ -54,6 +56,25 @@ class ShellTests(unittest.TestCase):
         self.assertIn('def: "London"', spec)
         self.assertIn('def: "51.5074,-0.1278"', spec)
         self.assertNotIn("New York", spec)
+
+    def test_sizes_are_golden(self):
+        """The shell and the shared widgets take their text and spaces from the tokens, on the golden scale."""
+        scale = {2, 3, 5, 8, 11, 13, 18, 21, 29, 34, 47, 55, 76, 89}
+        sizes = json.loads(Path("theme/tokens.json").read_text())["sizes"]
+        wanted = sorted([*sizes["text_px"].values(), *sizes["space_px"].values()])
+        self.assertLessEqual(set(wanted), scale)
+        style = (shell / "DCommon/Common/Style.qml").read_text()
+        found = re.findall(r"property real (?:fontSize|spacing)\w*: theme\?\.\w+ \?\? ([\d.]+)$", style, re.M)
+        self.assertEqual(sorted(map(int, found)), wanted)
+        theme = (shell / "Common/Theme.qml").read_text()
+        self.assertNotRegex(theme, r"property real spacing\w+: \d|property real fontSize\w+: Math.round\(fontScale \* \d")
+        shape = (shell / "DCommon/Common/Shape.js").read_text().split("}", 1)[0]
+        self.assertLessEqual(set(map(int, re.findall(r": (\d+)", shape))), scale)
+
+    def test_tokens_are_embedded_whole(self):
+        """The shell reads the tokens from a script, which must hold the same values as the file."""
+        script = (shell / "Common/Beonux.js").read_text().split("var tokens = ", 1)[1].rstrip().removesuffix(";")
+        self.assertEqual(json.loads(script), json.loads(Path("theme/tokens.json").read_text()))
 
     def test_text_fonts(self):
         """The built shell carries Beonux text fonts and no other typeface."""

@@ -167,9 +167,9 @@ Singleton {
     }
 
     function getAppIcon(appId: string, desktopEntry: var): string {
-        if (appId === "org.quickshell") {
-            return Qt.resolvedUrl("../assets/beonux.svg");
-        }
+        // Our own windows that are not apps in the launcher, such as What's New.
+        if (isDmsAppId(appId))
+            return themedIconPath("beonux-welcome") || Qt.resolvedUrl("../assets/beonux.svg");
 
         const override = iconValueUrl(appIconOverrideValue(appId, desktopEntry));
         if (override)

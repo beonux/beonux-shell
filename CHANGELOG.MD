@@ -9,6 +9,9 @@
 - Describe this release in What's New, and stop fetching the Dux release list.
 - Point every link at a page that exists.
 - Move the BeonuxAI plugin to [beonux-ai](https://github.com/beonux/beonux-ai).
+- Take every text size and space from the golden steps in the Beonux tokens.
+- Keep all text, white on the accent and status colours at 7:1 contrast or more.
+- Give our own windows a name people understand and an icon on the Beonux tile.
 
 ## Upstream notes
 

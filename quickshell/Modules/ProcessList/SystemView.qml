@@ -189,7 +189,7 @@ Item {
 
     readonly property var sections: [
         {
-            "title": "beonux",
+            "title": "Beonux",
             "icon": "deployed_code",
             "rows": dmsRows
         },

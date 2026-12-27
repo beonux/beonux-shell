@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=beonux shell
+Name=Beonux Shell
 GenericName=Desktop Shell
-Comment=Desktop controls and workspaces for beonux
+Comment=Desktop controls and workspaces for Beonux
 Exec=dms run
 Icon=start-here
 Terminal=false

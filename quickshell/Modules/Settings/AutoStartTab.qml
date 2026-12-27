@@ -33,7 +33,7 @@ Item {
                 return "";
             return autostartStatus.via === "uwsm" ? "uwsm" : autostartStatus.via ? "systemd (" + autostartStatus.via + ")" : "systemd";
         case "dms":
-            return "beonux";
+            return "Beonux";
         default:
             return "";
         }
