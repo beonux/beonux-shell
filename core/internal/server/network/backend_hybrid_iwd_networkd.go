@@ -1,7 +1,10 @@
 package network
 
 import (
+	"errors"
 	"fmt"
+
+	"github.com/duxlabs-dev/dux-shell/core/internal/log"
 )
 
 type HybridIwdNetworkdBackend struct {
@@ -18,13 +21,27 @@ func NewHybridIwdNetworkdBackend(w *IWDBackend, n *SystemdNetworkdBackend) (*Hyb
 }
 
 func (b *HybridIwdNetworkdBackend) Initialize() error {
-	if err := b.wifi.Initialize(); err != nil {
-		return fmt.Errorf("iwd init: %w", err)
+	if err := wifiStartError(b.wifi.Initialize()); err != nil {
+		return err
 	}
 	if err := b.l3.Initialize(); err != nil {
 		return fmt.Errorf("networkd init: %w", err)
 	}
 	return nil
+}
+
+// wifiStartError keeps the wired network available when the computer has no
+// Wi-Fi device. The iwd signals report a device that appears later.
+func wifiStartError(err error) error {
+	switch {
+	case err == nil:
+		return nil
+	case errors.Is(err, errNoWiFiDevice):
+		log.Info("No WiFi device found; continuing with the wired network")
+		return nil
+	default:
+		return fmt.Errorf("iwd init: %w", err)
+	}
 }
 
 func (b *HybridIwdNetworkdBackend) Close() {

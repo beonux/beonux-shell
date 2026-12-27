@@ -1,6 +1,7 @@
 package network
 
 import (
+	"errors"
 	"fmt"
 	"sync"
 	"time"
@@ -20,6 +21,9 @@ const (
 	dbusObjectManager        = "org.freedesktop.DBus.ObjectManager"
 	dbusPropertiesInterface  = "org.freedesktop.DBus.Properties"
 )
+
+// errNoWiFiDevice means iwd runs but has no Wi-Fi hardware to use.
+var errNoWiFiDevice = errors.New("no WiFi device found")
 
 type connectAttempt struct {
 	ssid           string
@@ -162,7 +166,10 @@ func (b *IWDBackend) applyManagedObjects(objects map[dbus.ObjectPath]map[string]
 	}
 
 	if b.devicePath == "" {
-		return fmt.Errorf("no WiFi device found")
+		b.stateMutex.Lock()
+		b.state.WiFiEnabled = false
+		b.stateMutex.Unlock()
+		return errNoWiFiDevice
 	}
 	if b.stationPath == "" {
 		b.stateMutex.Lock()

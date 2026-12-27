@@ -1,8 +1,11 @@
 package network
 
 import (
+	"errors"
+	"fmt"
 	"testing"
 
+	"github.com/godbus/dbus/v5"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -85,4 +88,43 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_WiFiNoIP(t *testing.T) {
 	assert.Equal(t, StatusDisconnected, state.NetworkStatus)
 	assert.True(t, state.WiFiConnected)
 	assert.Empty(t, state.WiFiIP)
+}
+
+// A computer on a cable, with iwd running and no Wi-Fi hardware, still has a
+// network to show.
+func TestHybridIwdNetworkdBackend_StartsWithoutWiFiDevice(t *testing.T) {
+	wifi, _ := NewIWDBackend()
+	l3, _ := NewSystemdNetworkdBackend()
+	hybrid, _ := NewHybridIwdNetworkdBackend(wifi, l3)
+
+	err := wifi.applyManagedObjects(map[dbus.ObjectPath]map[string]map[string]dbus.Variant{
+		"/net/connman/iwd": {},
+	})
+	assert.NoError(t, wifiStartError(fmt.Errorf("failed to discover iwd devices: %w", err)))
+
+	l3.state.EthernetConnected = true
+	l3.state.EthernetIP = "192.168.1.50"
+	l3.state.EthernetDevice = "enp1s0"
+
+	state, err := hybrid.GetCurrentState()
+	assert.NoError(t, err)
+	assert.Equal(t, StatusEthernet, state.NetworkStatus)
+	assert.Equal(t, "enp1s0", state.EthernetDevice)
+	assert.False(t, state.WiFiEnabled)
+
+	// The Wi-Fi device can appear later, such as a USB adapter.
+	_, changed := wifi.setDevice("/net/connman/iwd/0/1", map[string]dbus.Variant{
+		"Name":    dbus.MakeVariant("wlan0"),
+		"Powered": dbus.MakeVariant(true),
+	})
+	assert.True(t, changed)
+	state, err = hybrid.GetCurrentState()
+	assert.NoError(t, err)
+	assert.Equal(t, "wlan0", state.WiFiDevice)
+	assert.True(t, state.WiFiEnabled)
+}
+
+func TestHybridIwdNetworkdBackend_ReportsOtherWiFiErrors(t *testing.T) {
+	assert.NoError(t, wifiStartError(nil))
+	assert.ErrorContains(t, wifiStartError(errors.New("bus is gone")), "iwd init: bus is gone")
 }

@@ -316,7 +316,12 @@ func TestIWDBackend_ApplyManagedObjects_NoDevice(t *testing.T) {
 		},
 	})
 
-	assert.ErrorContains(t, err, "no WiFi device found")
+	assert.ErrorIs(t, err, errNoWiFiDevice)
+
+	state, err := backend.GetCurrentState()
+	assert.NoError(t, err)
+	assert.False(t, state.WiFiEnabled)
+	assert.Empty(t, state.WiFiDevices)
 }
 
 func TestIWDSavedWiFiProfilesFromManagedObjects(t *testing.T) {
