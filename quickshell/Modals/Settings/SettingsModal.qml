@@ -11,6 +11,7 @@ import qs.Widgets
 import qs.Modules.Settings.Widgets
 import "../../Common/WallpaperFormats.js" as WallpaperFormats
 import "../../DCommon/Common/WindowLayout.js" as WindowLayout
+import "../../Common/Beonux.js" as Beonux
 
 DFloatingWindow {
     id: settingsModal
@@ -80,6 +81,12 @@ DFloatingWindow {
     function hide() {
         shouldBeVisible = false;
         visible = false;
+    }
+
+    // The yellow button: a hidden window is unloaded, so the service keeps the page for the next opening.
+    function putAway() {
+        PopoutService.settingsKeptPage = currentPage;
+        hide();
     }
 
     function toggle() {
@@ -506,8 +513,8 @@ DFloatingWindow {
                     anchors.leftMargin: settingsModal.isCompactMode ? (settingsModal.menuReveal - 1) * body.width : 0
                     width: settingsModal.isCompactMode ? parent.width : sidebar.implicitWidth
                     parentModal: settingsModal
-                    topInset: titleBar.fullWidth ? 0 : SettingsMetrics.paneMargin
-                    windowDragControls: settingsModal.chromeLayout !== "integrated" ? windowControls : null
+                    topInset: titleBar.fullWidth ? 0 : titleBar.besideSidebar ? titleBar.height : SettingsMetrics.paneMargin
+                    windowDragControls: titleBar.besideSidebar || settingsModal.chromeLayout !== "integrated" ? windowControls : null
                     windowDoubleClickMaximizes: !settingsModal.closesOnEscape
                     visible: !settingsModal.isCompactMode || settingsModal.menuReveal > 0
                     currentPage: settingsModal.currentPage
@@ -552,31 +559,55 @@ DFloatingWindow {
                         parentModal: settingsModal
                         currentPage: settingsModal.currentPage
                         dialogHost: dialogOverlay
-                        windowButtonsReserve: titleBar.ownsPageHeader ? titleBar.buttonsReserve : 0
-                        windowDragControls: titleBar.ownsPageHeader || settingsModal.chromeLayout !== "integrated" ? windowControls : null
+                        windowDragControls: titleBar.besideSidebar || settingsModal.chromeLayout !== "integrated" ? windowControls : null
                         windowDoubleClickMaximizes: !settingsModal.closesOnEscape
                     }
                 }
             }
         }
 
-        DWindowHeader {
+        Item {
             id: titleBar
 
-            readonly property bool shown: settingsModal.chromeLayout === "integrated"
-            readonly property bool integrated: !settingsModal.isCompactMode
-            readonly property bool ownsPageHeader: shown && integrated && !compositorDecorated
-            readonly property bool fullWidth: shown && !integrated
+            readonly property bool shown: settingsModal.chromeLayout === "integrated" && windowControls.ownDecorations
+            readonly property bool besideSidebar: shown && !settingsModal.isCompactMode
+            readonly property bool fullWidth: shown && settingsModal.isCompactMode
 
-            // Match the page header row height so the buttons center with its title
-            buttonsOnly: integrated
-            anchors.right: parent.right
-            y: integrated ? readOnlyBanner.height : 0
-            width: integrated ? implicitWidth : parent.width
-            height: integrated ? SettingsMetrics.pageHeaderHeight : implicitHeight
-            visible: fullWidth || ownsPageHeader
-            controls: windowControls
-            onCloseRequested: settingsModal.hide()
+            anchors.left: parent.left
+            y: fullWidth ? 0 : readOnlyBanner.height
+            width: fullWidth ? parent.width : sidebar.width
+            height: lights.height + SettingsMetrics.paneMargin * 2
+            visible: shown
+
+            MouseArea {
+                anchors.fill: parent
+                onPressed: windowControls.tryStartMove()
+                onDoubleClicked: windowControls.tryToggleMaximize()
+            }
+
+            WindowLights {
+                id: lights
+
+                // The light set is for text, and too dark for a button.
+                readonly property var semantics: Beonux.tokens.color_policy.fixed_semantics
+
+                anchors.left: parent.left
+                anchors.leftMargin: SettingsMetrics.paneMargin
+                anchors.verticalCenter: parent.verticalCenter
+                closeColor: semantics.danger.dark
+                hideColor: semantics.warning.dark
+                maximizeColor: semantics.success.dark
+                inactiveColor: Theme.outlineMedium
+                focusColor: Theme.primary
+                closeText: I18n.tr("Close")
+                hideText: I18n.tr("Hide")
+                maximizeText: maximized ? I18n.tr("Restore") : I18n.tr("Maximize")
+                maximized: settingsModal.maximized
+                windowActive: contentFocusScope.Window.window?.active ?? false
+                onCloseRequested: settingsModal.hide()
+                onHideRequested: settingsModal.putAway()
+                onMaximizeRequested: windowControls.tryToggleMaximize()
+            }
         }
 
         Item {

@@ -14,7 +14,6 @@ FocusScope {
     property string currentPage: ""
     property var parentModal: null
     property Item dialogHost: null
-    property real windowButtonsReserve: 0
     property FloatingWindowControls windowDragControls: null
     property bool windowDoubleClickMaximizes: true
 
@@ -725,7 +724,6 @@ FocusScope {
 
                             anchors.left: backSlot.right
                             anchors.right: parent.right
-                            anchors.rightMargin: Math.max(0, root.windowButtonsReserve - (host.width - pageHeader.width) / 2)
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: Theme.spacingXS
                             visible: host.pageTitle !== ""

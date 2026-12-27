@@ -598,6 +598,7 @@ Singleton {
 
     property string _settingsPendingTab: ""
     property int _settingsPendingTabIndex: -1
+    property string settingsKeptPage: ""
 
     property double _settingsShownAt: 0
 
@@ -822,6 +823,11 @@ Singleton {
     }
 
     function _onSettingsModalLoaded() {
+        // A page asked for by name comes after this and wins.
+        if (settingsKeptPage) {
+            settingsModal?.setPage(settingsKeptPage);
+            settingsKeptPage = "";
+        }
         if (_settingsWantsOpen) {
             _settingsWantsOpen = false;
             if (_settingsPendingTabIndex >= 0) {
