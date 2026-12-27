@@ -227,6 +227,7 @@ fetch:
 check: beonux-shell
 	python3 scripts/check-readme.py
 	python3 tests/check.py "$(ICONS)"
+	python3 quickshell/tests/run-qml.py logic
 	QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software $(or $(QMLTESTRUNNER),qmltestrunner) -input tests
 
 latest:

@@ -11,6 +11,7 @@ import "../Common/SettingsPages.js" as SettingsPages
 Singleton {
     id: root
 
+    readonly property var log: Log.scoped("SystemSettings")
     readonly property string app: "beonux-system-settings"
     property var catalogue: []
 
@@ -32,7 +33,7 @@ Singleton {
                 try {
                     root.catalogue = JSON.parse(this.text);
                 } catch (e) {
-                    console.warn("System Settings gave no list of its settings");
+                    root.log.warn("System Settings gave no list of its settings");
                 }
             }
         }
