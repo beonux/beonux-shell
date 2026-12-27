@@ -138,6 +138,24 @@ class ShellTests(unittest.TestCase):
         for path in (shell / "Modals/Changelog").glob("Changelog[CH]*.qml"):
             self.assertNotRegex(path.read_text(), r"\b(DMS|Dux|dux|quickshell|v2-2)\b", str(path))
 
+    def test_a_new_account_is_welcomed(self):
+        """Every new account gets a settings file from us, so that file is no sign of an earlier sign-in."""
+        first = (shell / "Services/FirstLaunchService.qml").read_text()
+        self.assertNotIn("settings.json", first)
+        self.assertIn("root._finishCheck(error === FileViewError.FileNotFound)", first)
+        window = (shell / "Modals/Greeter/GreeterModal.qml").read_text()
+        self.assertIn("onClosed: finish()", window)
+        welcome = (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text()
+        self.assertIn('.arg("Beonux")', welcome)
+        self.assertNotRegex(window + welcome, r"\b(DMS|Dux|Wayland|quickshell)\b")
+
+    def test_whats_new_follows_every_update(self):
+        """Versions go up by 0.0.1, so the first two numbers alone would never announce one."""
+        news = (shell / "Services/ChangelogService.qml").read_text()
+        pattern = re.search(r"v\.match\(/(.*?)/\)", news)[1]
+        self.assertEqual([re.match(pattern, version)[0] for version in ("0.0.1", "0.0.2-3")], ["0.0.1", "0.0.2"])
+        self.assertIn("!FirstLaunchService.isFirstLaunch && !markerSeen", news)
+
     def test_shell_logo(self):
         """Function `test_shell_logo`."""
         url = "https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg"

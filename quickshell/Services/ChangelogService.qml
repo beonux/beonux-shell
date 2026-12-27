@@ -8,15 +8,15 @@ import Quickshell.Io
 import qs.Common
 import qs.Services
 
-// Welcome page, once per release line: hand-authored ChangelogContent (flip changelogEnabled
-// once it's written for the line) with the feed's notes chained underneath.
+// What's New, once after each update: hand-authored ChangelogContent (flip changelogEnabled
+// once it's written for the version) with the feed's notes chained underneath.
 Singleton {
     id: root
 
-    // Point releases don't re-trigger it.
+    // Every version of Beonux is a release, so 0.0.2 is news after 0.0.1.
     readonly property string currentVersion: {
         const v = ShellVersionService.semverVersion.replace(/^v/, "");
-        const m = v.match(/^\d+\.\d+/);
+        const m = v.match(/^\d+\.\d+\.\d+/);
         return m ? m[0] : "";
     }
     readonly property bool changelogEnabled: true
@@ -47,7 +47,7 @@ Singleton {
         loadRelease();
     }
 
-    // Never blocks the welcome page: the daemon may not be up yet.
+    // Never blocks the window: the daemon may not be up yet.
     function loadRelease() {
         if (!SystemUpdateService.sysupdateAvailable) {
             releasePending = true;

@@ -127,7 +127,7 @@ Item {
                 minH: 2,
                 maxW: 4,
                 maxH: 3,
-                options: [DashRegistry.toneOption("primary"), DashRegistry.toggle("city", I18n.tr("Show city"), false)]
+                options: [DashRegistry.toneOption("primary"), DashRegistry.toggle("city", I18n.tr("Show city"), true)]
             },
             {
                 id: "readings",

@@ -114,6 +114,67 @@ Item {
         return `DEFAULTAPP_LAUNCH_REQUESTED: ${appName}`;
     }
 
+    // What System Settings shows beside the settings, but the settings file does not hold.
+    // Without a speaker or a microphone there is no value, and nothing is written.
+    readonly property var liveSettings: ({
+            "appearance": {
+                read: () => Theme.isLightMode ? "light" : "dark",
+                write: value => {
+                    if (!["light", "dark"].includes(value))
+                        return false;
+                    Theme.setLightMode(value === "light", true, true);
+                    return true;
+                }
+            },
+            "doNotDisturb": {
+                read: () => SessionData.doNotDisturb,
+                write: value => {
+                    if (!["true", "false"].includes(value))
+                        return false;
+                    SessionData.setDoNotDisturb(value === "true");
+                    return true;
+                }
+            },
+            "volume": {
+                read: () => AudioService.sink?.audio ? AudioService.sinkVolumePercent : undefined,
+                write: value => AudioService.setVolume(parseInt(value)).startsWith("Volume set")
+            },
+            "microphone": {
+                read: () => AudioService.source?.audio ? Math.round(AudioService.source.audio.volume * 100) : undefined,
+                write: value => !isNaN(parseInt(value)) && AudioService.setMicVolume(parseInt(value)).startsWith("Microphone volume set")
+            },
+            "dockHides": {
+                read: () => {
+                    const dock = SettingsData.dockConfigs[0];
+                    return !dock ? undefined : dock.autoHide ? "always" : dock.smartAutoHide ? "covered" : "never";
+                },
+                write: value => ["never", "covered", "always"].includes(value) && root.changeDock({
+                        autoHide: value === "always",
+                        smartAutoHide: value === "covered"
+                    })
+            },
+            "dockIconSize": {
+                read: () => SettingsData.dockConfigs[0]?.iconSize,
+                write: value => ["34", "44", "55"].includes(value) && root.changeDock({
+                        iconSize: Number(value)
+                    })
+            },
+            "dockShowsOpenApps": {
+                read: () => SettingsData.dockConfigs[0]?.showRunningApps,
+                write: value => ["true", "false"].includes(value) && root.changeDock({
+                        showRunningApps: value === "true"
+                    })
+            }
+        })
+
+    function changeDock(updates) {
+        const dock = SettingsData.dockConfigs[0];
+        if (!dock)
+            return false;
+        SettingsData.updateDockConfig(dock.id, updates);
+        return true;
+    }
+
     function parseIdleInhibitMinutes(duration) {
         if (duration === undefined || duration === null)
             return -1;
@@ -1130,8 +1191,10 @@ Item {
 
         // System Settings reads a page at once. dump leaves out what is still at its default.
         function values(keys: string): string {
-            const known = keys.split(",").filter(key => SettingsData.hasSetting(key));
-            return JSON.stringify(Object.fromEntries(known.map(key => [key, SettingsData[key]])));
+            const names = keys.split(",");
+            const kept = names.filter(key => SettingsData.hasSetting(key)).map(key => [key, SettingsData[key]]);
+            const live = names.filter(key => root.liveSettings.hasOwnProperty(key)).map(key => [key, root.liveSettings[key].read()]);
+            return JSON.stringify(Object.fromEntries(kept.concat(live)));
         }
 
         function dump(): string {
@@ -1147,6 +1210,8 @@ Item {
                 return "SETTINGS_SET_DISABLED";
             if (SettingsData.isManaged(key))
                 return "SETTINGS_SET_MANAGED";
+            if (root.liveSettings.hasOwnProperty(key))
+                return root.liveSettings[key].write(value) ? "SETTINGS_SET_SUCCESS" : "SETTINGS_SET_FAILURE";
             if (!SettingsData.hasSetting(key)) {
                 log.warn("Cannot set property, not found:", key);
                 return "SETTINGS_INVALID_KEY";
@@ -1440,6 +1505,16 @@ Item {
 
             const success = PluginService.togglePlugin(pluginId);
             return success ? `PLUGIN_TOGGLE_SUCCESS: ${pluginId}` : `PLUGIN_TOGGLE_FAILED: ${pluginId}`;
+        }
+
+        // For System Settings, which shows what each one is for.
+        function describe(): string {
+            return JSON.stringify(PluginService.getAvailablePlugins().map(p => ({
+                        id: p.id,
+                        name: p.name || p.id,
+                        description: p.description || "",
+                        loaded: p.loaded === true
+                    })));
         }
 
         function list(): string {
@@ -1759,12 +1834,6 @@ Item {
         function doctor(): string {
             FirstLaunchService.showDoctor();
             return "WELCOME_DOCTOR_SUCCESS";
-        }
-
-        function page(pageNum: string): string {
-            const num = parseInt(pageNum) || 0;
-            FirstLaunchService.showGreeter(num);
-            return `WELCOME_PAGE_SUCCESS: ${num}`;
         }
 
         target: "welcome"

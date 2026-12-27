@@ -13,7 +13,6 @@ Singleton {
     readonly property var log: Log.scoped("FirstLaunchService")
 
     readonly property string configDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation)) + "/dms"
-    readonly property string settingsPath: configDir + "/settings.json"
     readonly property string firstLaunchMarkerPath: configDir + "/.firstlaunch"
 
     property bool isFirstLaunch: false
@@ -66,29 +65,12 @@ Singleton {
         greeterDismissed = true;
     }
 
+    // Settings are no sign of an earlier sign-in: beonux-first-login gives them to every new account.
     FileView {
         id: markerProbe
         path: ""
         printErrors: false
         onLoaded: root._finishCheck(false)
-        onLoadFailed: error => {
-            if (error !== FileViewError.FileNotFound) {
-                root._finishCheck(false);
-                return;
-            }
-            settingsProbe.path = root.settingsPath;
-        }
-    }
-
-    FileView {
-        id: settingsProbe
-        path: ""
-        printErrors: false
-        onLoaded: {
-            log.info("Existing user detected, silently creating marker");
-            touchMarkerProcess.running = true;
-            root._finishCheck(false);
-        }
         onLoadFailed: error => root._finishCheck(error === FileViewError.FileNotFound)
     }
 

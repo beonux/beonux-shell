@@ -788,7 +788,7 @@ Singleton {
                 formatTime: root.formatTime,
                 formatDay: root.formatForecastDay,
                 city: root.location?.city || I18n.tr("Unknown"),
-                country: root.location?.country || I18n.tr("Unknown"),
+                country: root.location?.country ?? "",
                 latitude: root._weatherCoords?.latitude,
                 longitude: root._weatherCoords?.longitude
             });

@@ -17,9 +17,10 @@
 - Make the bar 34 high, and keep the window What's New between the bar and the dock.
 - Write our name as Beonux in all text, and draw every symbol in the bar in one colour.
 - Keep the buttons of What's New below its text.
+- Open a short welcome at the first sign-in, in place of What's New and of the tour with four pages. What's New now follows each update.
 - Give clear nights, fog, snow and storms their weather symbols, which showed a plug.
-- Name the place on the weather page.
-- Add `settings values`, which gives System Settings the values of several settings at once.
+- Name the place on the weather page of a new account, and leave out a country that is not known.
+- Add `settings values`, which gives System Settings the values of several settings at once. It and `settings set` also know light or dark, Do Not Disturb, the volume, the microphone and the dock. `plugins describe` gives the plugins with their names.
 
 ## Upstream notes
 

@@ -68,7 +68,7 @@ test("the settings IPC switch refuses set and keeps get", () => {
     const handlers = settingsIpcHandlers();
     for (const disableSettingsIpcSet of [false, true]) {
         const SettingsData = { lockBeforeSuspend: false, hasSetting: key => key in SPEC, set(key, value) { this[key] = value; return true; }, isManaged: () => false };
-        const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet }, SettingsData, log: { warn() {} } });
+        const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet }, SettingsData, root: { liveSettings: {} }, log: { warn() {} } });
         for (const handler of handlers)
             vm.runInContext(handler, context);
         assert.equal(context.set("lockBeforeSuspend", "true"), disableSettingsIpcSet ? "SETTINGS_SET_DISABLED" : "SETTINGS_SET_SUCCESS");
@@ -181,7 +181,7 @@ test("settings IPC set refuses a managed key, also with the settings IPC switch 
     const managed = new Set(["lockBeforeSuspend"]);
     for (const disableSettingsIpcSet of [false, true]) {
         const SettingsData = { lockBeforeSuspend: true, lockAtStartup: false, hasSetting: key => key in SPEC, set(key, value) { this[key] = value; return true; }, isManaged: key => managed.has(key) };
-        const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet }, SettingsData, log: { warn() {} } });
+        const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet }, SettingsData, root: { liveSettings: {} }, log: { warn() {} } });
         for (const handler of handlers)
             vm.runInContext(handler, context);
         assert.equal(context.set("lockBeforeSuspend", "false"), disableSettingsIpcSet ? "SETTINGS_SET_DISABLED" : "SETTINGS_SET_MANAGED");
@@ -205,7 +205,7 @@ test("settings IPC set runs the change hook with the previous value, saves, and 
         lockAtStartup: false,
         isReadOnly: false
     }, ["isManaged", "hasSetting", "set"]);
-    const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet: false }, SettingsData, log: { warn() {} } });
+    const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet: false }, SettingsData, root: { liveSettings: {} }, log: { warn() {} } });
     for (const handler of settingsIpcHandlers())
         vm.runInContext(handler, context);
     assert.equal(context.set("matugenScheme", "scheme-fidelity"), "SETTINGS_SET_SUCCESS");
@@ -230,7 +230,7 @@ test("settings set refuses an unknown density, from IPC too, without saving or m
         _hooks: { applyDensityPresets: (root, key, previous) => moves.push([previous, root.density]) },
         density: "comfortable"
     }, ["isManaged", "hasSetting", "set"]);
-    const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet: false }, SettingsData, log: { warn() {} } });
+    const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet: false }, SettingsData, root: { liveSettings: {} }, log: { warn() {} } });
     for (const handler of settingsIpcHandlers())
         vm.runInContext(handler, context);
     for (const value of ["Compact", "tiny", ""])
@@ -249,7 +249,7 @@ test("settings set refuses an unknown interface style, from IPC too, without sav
         _hooks: {},
         interfaceStyle: "expressive"
     }, ["isManaged", "hasSetting", "set"]);
-    const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet: false }, SettingsData, log: { warn() {} } });
+    const context = vm.createContext({ AdminPolicy: { disableSettingsIpcSet: false }, SettingsData, root: { liveSettings: {} }, log: { warn() {} } });
     for (const handler of settingsIpcHandlers())
         vm.runInContext(handler, context);
     for (const value of ["Classic", "flat", ""])
