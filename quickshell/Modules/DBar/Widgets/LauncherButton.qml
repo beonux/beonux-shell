@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Modules.Plugins
 import qs.Services
+import qs.DCommon.Widgets
 import qs.Widgets
 
 BasePill {
@@ -16,10 +17,12 @@ BasePill {
             implicitWidth: root.contentThickness
             implicitHeight: root.contentThickness
 
-            LauncherLogo {
+            // The b alone. In the round logo it fills under half the height, too small to read in the bar.
+            DIcon {
                 anchors.centerIn: parent
-                mode: "beonux"
-                size: Math.min(26, root.contentThickness)
+                name: "beonux"
+                size: Math.round(root.widgetThickness * 0.68)
+                color: Theme.widgetTextColor
             }
         }
     }

@@ -66,6 +66,7 @@
   "battery_unknown": "symbolic/status/battery-missing-symbolic.svg",
   "bedtime": "symbolic/status/weather-clear-night-symbolic.svg",
   "bedtime_off": "symbolic/status/night-light-disabled-symbolic.svg",
+  "beonux": "symbolic/places/start-here-symbolic.svg",
   "block": "symbolic/actions/blocked-symbolic.svg",
   "bluetooth": "symbolic/status/bluetooth-symbolic.svg",
   "bluetooth_connected": "symbolic/status/bluetooth-active-symbolic.svg",

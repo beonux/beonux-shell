@@ -86,8 +86,13 @@ class ShellTests(unittest.TestCase):
         curves = json.loads(shape.split("var cubics = ")[1].strip().rstrip(";"))
         self.assertEqual(curves[0][:2], [320.07 / 1024, 276.72 / 1024])
         self.assertTrue(all(len(c) == 8 and min(c) >= 0 and max(c) <= 1 for c in curves))
-        for widget in ("DBar/Widgets/LauncherButton.qml", "Dock/DockLauncherButton.qml"):
-            self.assertIn('mode: "beonux"', (shell / "Modules" / widget).read_text())
+        self.assertIn('mode: "beonux"', (shell / "Modules/Dock/DockLauncherButton.qml").read_text())
+        # The bar is too low for the round logo, so it shows the b alone, in the colour of its text.
+        button = (shell / "Modules/DBar/Widgets/LauncherButton.qml").read_text()
+        self.assertIn('name: "beonux"', button)
+        self.assertNotIn("LauncherLogo", button)
+        symbols = json.loads(Path("overlay/symbols.json").read_text())
+        self.assertEqual(symbols["beonux"], "symbolic/places/start-here-symbolic.svg")
 
     def test_contrast(self):
         """Function `test_contrast`."""
