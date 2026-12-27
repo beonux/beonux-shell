@@ -6,7 +6,7 @@
   "secondary": "#A9AEEA",
   "surface": "#161523",
   "surfaceText": "#F1F0F8",
-  "surfaceVariant": "#1F2036",
+  "surfaceVariant": "#1D1E33",
   "surfaceVariantText": "#B4B4CE",
   "surfaceTint": "#9CA2FF",
   "background": "#0D0D18",
@@ -15,6 +15,6 @@
   "surfaceContainerLowest": "#0D0D18",
   "surfaceContainerLow": "#16172A",
   "surfaceContainer": "#191A2C",
-  "surfaceContainerHigh": "#1F2036",
+  "surfaceContainerHigh": "#1D1E33",
   "surfaceContainerHighest": "#241F36"
 }

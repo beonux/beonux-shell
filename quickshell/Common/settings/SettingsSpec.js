@@ -4,7 +4,17 @@
 .import "DockConfig.js" as DockConfig
 
 function lockWidgetDefaults() {
-    return Shared.lockWidgetDefaults();
+    return stillClock(Shared.lockWidgetDefaults());
+}
+
+// The clock stays in one place. Following the calmest part of the
+// wallpaper is a choice in the settings.
+function stillClock(widgets) {
+    return widgets.map(widget => widget.widgetType !== "desktopClock" ? widget : Object.assign({}, widget, {
+        config: Object.assign({}, widget.config, {
+            autoPosition: false
+        })
+    }));
 }
 
 function greeterWidgetsFromLock(lockInstances, previous) {
@@ -2146,6 +2156,10 @@ var LOCAL_SPEC = {
 };
 
 var SPEC = Util.mergeSpec(Shared.SPEC, LOCAL_SPEC);
+for (const key of ["lockScreenWidgetInstances", "greeterWidgetInstances"])
+    SPEC[key] = Object.assign({}, SPEC[key], {
+        def: stillClock(SPEC[key].def)
+    });
 
 function getValidKeys() {
     return Object.keys(SPEC).filter(function (k) {

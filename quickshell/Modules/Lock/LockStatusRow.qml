@@ -215,7 +215,7 @@ Row {
                         anchors.centerIn: parent
                         name: parent.playing ? "pause" : "play_arrow"
                         size: Theme.iconSizeSmall
-                        color: parent.playing ? Theme.screenOffColor : root.contentColor
+                        color: parent.playing ? Theme.lockScreenScrimColor : root.contentColor
                     }
 
                     MouseArea {

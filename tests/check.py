@@ -222,6 +222,7 @@ class ShellTests(unittest.TestCase):
         welcome = (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text()
         self.assertIn('.arg("Beonux")', welcome)
         self.assertNotRegex(window + welcome, r"\b(DMS|Dux|Wayland|quickshell)\b")
+        self.assertEqual(re.findall(r"ChromeService\.install\(\)", welcome), ["ChromeService.install()"])
 
     def test_whats_new_follows_every_update(self):
         """Versions go up by 0.0.1, so the first two numbers alone would never announce one."""
@@ -267,10 +268,10 @@ class ShellTests(unittest.TestCase):
 
         tokens = json.loads((shell / "Common/Beonux.js").read_text().split("var tokens = ")[1].strip().rstrip(";"))
         for mode in ("dark", "light"):
-            for ink in ("text_primary", "text_secondary", "accent"):
+            for ink in ("text_primary", "text_secondary", "text_tertiary", "accent"):
                 for base in ("surface_page", "surface_card", "surface_raised"):
                     lo, hi = sorted(luminance(tokens[mode][k]) for k in (ink, base))
-                    self.assertGreaterEqual((hi + .05) / (lo + .05), 4.5, (mode, ink, base))
+                    self.assertGreaterEqual((hi + .05) / (lo + .05), 7, (mode, ink, base))
 
     def test_settings(self):
         """The settings window of upstream is not installed: System Settings is an app of its own."""
@@ -307,6 +308,14 @@ class ShellTests(unittest.TestCase):
         files = [shell / line[6:] for line in patch if line.startswith("+++ b/") and line.endswith(".qml")]
         for path in files + [shell / "Modules/Settings" / name for name in ("Finish.qml",)]:
             subprocess.run(["qmlformat", path], stdout=subprocess.DEVNULL, check=True)
+
+    def test_bar_blur(self):
+        """Test the bar asks for blur by the colour it is painted with."""
+        body = Path("quickshell/Modules/DBar/DBarBody.qml").read_text()
+        rule = next(line for line in body.splitlines() if "bool barHasTransparency:" in line)
+        self.assertIn("_bgColor.a > 0", rule)
+        self.assertIn("_bgColor.a < 1", rule)
+        self.assertNotIn("_backgroundAlpha", rule)
 
 
 if __name__ == "__main__":

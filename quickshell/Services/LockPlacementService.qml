@@ -69,7 +69,7 @@ Singleton {
             if (!WallpaperPosition.isDefault(pos.x, pos.y, pos.scale))
                 positionParam = pos;
         }
-        return JSON.stringify([1, source, width, height, fill, positionParam, backdrop ? SessionData.getMonitorMaterialWallpaper(screenName) : null, backdrop ? Theme.wallpaperPalette() : null, Theme.lockScreenBlur, Theme.lockScreenBlurMax, Theme.lockScreenScrimAlpha, Theme.screenOffColor.toString(), SettingsData.effectiveWallpaperBackgroundColor.toString()]);
+        return JSON.stringify([1, source, width, height, fill, positionParam, backdrop ? SessionData.getMonitorMaterialWallpaper(screenName) : null, backdrop ? Theme.wallpaperPalette() : null, Theme.lockScreenBlur, Theme.lockScreenBlurMax, Theme.lockScreenScrimAlpha, Theme.lockScreenScrimColor.toString(), SettingsData.effectiveWallpaperBackgroundColor.toString()]);
     }
 
     function sampleFor(screenName, key) {

@@ -20,7 +20,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.screenOffColor
+        color: Theme.lockScreenScrimColor
         opacity: root.scrimAlpha
     }
 

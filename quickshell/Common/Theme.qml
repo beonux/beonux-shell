@@ -2,6 +2,7 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import "Beonux.js" as Beonux
+import "LockVeil.js" as LockVeil
 import QtCore as Core
 import QtCore
 import QtQuick
@@ -1367,8 +1368,11 @@ Singleton {
             return primary;
         }
     }
-    readonly property color lockScreenContentColor: "#ffffff"
-    readonly property real lockScreenScrimAlpha: SettingsData.lockScreenScrimOpacity / 100
+    // The lock and sign-in screens are light in the light mode: dark ink on a light veil.
+    readonly property color lockScreenContentColor: isLightMode ? surfaceText : "#ffffff"
+    readonly property color lockScreenScrimColor: isLightMode ? background : screenOffColor
+    readonly property var lockScreenPictures: SettingsData.lockScreenWallpaperPath !== "" ? [SettingsData.lockScreenWallpaperPath] : Quickshell.screens.map(screen => SessionData.getMonitorWallpaper(screen.name) || "")
+    readonly property real lockScreenScrimAlpha: LockVeil.strength(isLightMode, lockScreenPictures, SettingsData.lockScreenScrimOpacity / 100)
     readonly property real lockScreenBlur: SettingsData.lockScreenBlurStrength / 100
     readonly property int lockScreenBlurMax: 32
     readonly property color screenOffColor: "#000000"

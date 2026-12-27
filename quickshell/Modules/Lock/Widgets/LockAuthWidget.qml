@@ -113,10 +113,6 @@ Item {
         return "";
     }
 
-    function authFeedbackIsHint() {
-        return pam && (pam.u2fState === "waiting" || pam.u2fState === "insert") && (!pam.u2fPending || dots || ring);
-    }
-
     function canStartSecurityKeyUnlock() {
         return !demoMode && pam && pam.u2f && pam.u2f.available && SettingsData.enableU2f && SettingsData.u2fMode === "or" && !pam.inputBusy && !pam.u2f.active && !pam.u2fPending && !unlocking;
     }
@@ -936,7 +932,7 @@ Item {
                             return root.pam.authPromptText;
                         return I18n.tr("Password", "lock screen password field placeholder") + "…";
                     }
-                    color: root.contained ? Theme.outline : Theme.withAlpha(root.plainColor, Theme.pendingOpacity)
+                    color: root.contained ? Theme.surfaceText : root.plainColor
                     font.pixelSize: Theme.fontSizeMedium
                     elide: Text.ElideRight
                     wrapMode: Text.NoWrap
@@ -1221,7 +1217,7 @@ Item {
             width: parent.width
             visible: text.length > 0
             text: root.currentAuthFeedbackText()
-            color: root.authFeedbackIsHint() ? Theme.outline : Theme.error
+            color: root.plainColor
             font.pixelSize: Theme.fontSizeSmall
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
@@ -1254,7 +1250,7 @@ Item {
             StyledText {
                 text: I18n.tr("Caps Lock is on")
                 font.pixelSize: Theme.fontSizeSmall
-                color: Theme.error
+                color: root.plainColor
                 anchors.verticalCenter: parent.verticalCenter
             }
 

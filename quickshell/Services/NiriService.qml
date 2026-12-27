@@ -117,6 +117,7 @@ Singleton {
         configFeatures = reportedFeatures();
         fetchOutputs();
         generateNiriInputConfig();
+        generateNiriColorConfig();
     }
 
     Connections {
@@ -125,6 +126,10 @@ Singleton {
 
         function onScreenTransitionNeeded() {
             root.doScreenTransition();
+        }
+
+        function onCeramicChanged() {
+            root.generateNiriColorConfig();
         }
 
         function onThemeGenerationStarting() {
@@ -196,6 +201,7 @@ Singleton {
             if (!CompositorService.isNiri)
                 return;
             generateNiriInputConfig();
+            generateNiriColorConfig();
             generateNiriLayoutConfig();
         }
     }
@@ -269,6 +275,21 @@ Singleton {
 
         onExited: exitCode => {
             root.reportConfigWrite("wpblur", blurrulePath, exitCode, blurruleWriteOutput.text);
+        }
+    }
+
+    Process {
+        id: writeColorProcess
+        property string colorContent: ""
+        property string colorPath: ""
+
+        stdout: StdioCollector {
+            id: colorWriteOutput
+        }
+
+        onExited: exitCode => {
+            root.reportConfigWrite("colours", colorPath, exitCode, colorWriteOutput.text);
+            root.generateNiriColorConfig(); // the mode may have changed meanwhile
         }
     }
 
@@ -1774,6 +1795,20 @@ window-rule {
                 }
             }
         });
+    }
+
+    // The ring and the shadow of windows follow light and dark. The colours are Beonux tokens.
+    function generateNiriColorConfig() {
+        if (!CompositorService.isNiri || writeColorProcess.running)
+            return;
+        const content = ["// Written by Beonux at every change between light and dark. Do not edit.", "layout {", `    focus-ring { active-color "${Theme.ceramic.window_ring}"; }`, `    shadow { color "${Theme.ceramic.window_shadow}"; }`, "}"].join("\n");
+        if (content === writeColorProcess.colorContent)
+            return;
+        const path = Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation)) + "/niri/dms/colors.kdl";
+        writeColorProcess.colorContent = content;
+        writeColorProcess.colorPath = path;
+        writeColorProcess.command = ["sh", "-c", replaceFileCommand(path, content)];
+        writeColorProcess.running = true;
     }
 
     function generateNiriInputConfig() {

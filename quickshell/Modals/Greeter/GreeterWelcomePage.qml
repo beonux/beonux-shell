@@ -3,10 +3,20 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
 import qs.DCommon.Widgets
+import qs.Services
 import qs.Widgets
 
 Item {
     id: root
+
+    readonly property var chromeAbout: ({
+            "": I18n.tr("Chrome comes from Flathub and needs 1.9 GB.", "welcome window, about the button that installs Chrome"),
+            "installing": I18n.tr("This can take a few minutes.", "welcome window, while Chrome is installed"),
+            "ready": I18n.tr("Chrome is ready.", "welcome window, after Chrome was installed"),
+            "offline": I18n.tr("Connect to the internet, then try again.", "welcome window, Chrome could not be downloaded"),
+            "full": I18n.tr("Chrome needs 2.5 GB of free space.", "welcome window, the disk is too full for Chrome"),
+            "failed": I18n.tr("Chrome could not be installed. Try again.", "welcome window, Chrome could not be installed")
+        })
 
     readonly property var tips: [
         {
@@ -38,7 +48,7 @@ Item {
             // In the middle, or from the top when large text needs more room.
             y: Math.max(0, (root.height - height) / 2)
             width: parent.width - Theme.spacingXL * 2
-            spacing: Theme.spacingXL
+            spacing: Theme.spacingL
             LayoutMirroring.enabled: I18n.isRtl
             LayoutMirroring.childrenInherit: true
 
@@ -109,6 +119,53 @@ Item {
                             wrapMode: Text.WordWrap
                         }
                     }
+                }
+            }
+
+            Row {
+                width: parent.width
+                spacing: Theme.spacingM
+
+                DIcon {
+                    id: web
+                    anchors.verticalCenter: parent.verticalCenter
+                    name: "web"
+                    size: 34
+                    color: Theme.primary
+                }
+
+                Column {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width - web.width - chrome.width - parent.spacing * 2
+                    spacing: 2
+
+                    StyledText {
+                        width: parent.width
+                        text: I18n.tr("Browse the web", "welcome window tip title")
+                        font.pixelSize: Theme.fontSizeMedium
+                        font.weight: Theme.fontWeightMedium
+                        color: Theme.surfaceText
+                        wrapMode: Text.WordWrap
+                    }
+
+                    StyledText {
+                        width: parent.width
+                        text: root.chromeAbout[ChromeService.state] ?? root.chromeAbout[""]
+                        font.pixelSize: Theme.fontSizeMedium
+                        color: Theme.surfaceVariantText
+                        wrapMode: Text.WordWrap
+                    }
+                }
+
+                DButton {
+                    id: chrome
+                    anchors.verticalCenter: parent.verticalCenter
+                    variant: "tonal"
+                    busy: ChromeService.state === "installing"
+                    enabled: !busy
+                    text: ChromeService.state === "ready" ? I18n.tr("Open Chrome") : I18n.tr("Install Chrome")
+                    reserveText: I18n.tr("Install Chrome")
+                    onClicked: ChromeService.state === "ready" ? ChromeService.open() : ChromeService.install()
                 }
             }
 

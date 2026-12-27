@@ -98,7 +98,7 @@ var tokens = {
     "wallpaper": "/usr/share/beonux/wallpapers/beonux-dark.png",
     "surface_page": "#0D0D18",
     "surface_card": "#16172A",
-    "surface_raised": "#1F2036",
+    "surface_raised": "#1D1E33",
     "surface_glass": "rgba(22, 21, 35, 0.70)",
     "surface_elevated": "rgba(30, 32, 54, 0.78)",
     "glass_dock": "rgba(20, 19, 32, 0.62)",
@@ -109,7 +109,9 @@ var tokens = {
     "text_tertiary": "#B4B4CE",
     "edge": "#7E80A8",
     "accent": "#9CA2FF",
-    "accent_fill": "#4448C1"
+    "accent_fill": "#4448C1",
+    "window_ring": "#9CA2FF99",
+    "window_shadow": "#04040C73"
   },
   "light": {
     "name": "Porcelain",
@@ -127,6 +129,8 @@ var tokens = {
     "text_tertiary": "#564B43",
     "edge": "#85776B",
     "accent": "#3E429A",
-    "accent_fill": "#3E429A"
+    "accent_fill": "#3E429A",
+    "window_ring": "#3E429A99",
+    "window_shadow": "#4A3A2E47"
   }
 };
