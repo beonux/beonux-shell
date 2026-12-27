@@ -37,7 +37,7 @@ function live(parts = true) {
             setMicVolume: n => (!parts ? "No audio source available" : `Microphone volume set to ${tell("microphone")(n)}`)
         },
         SettingsData: {
-            dockConfigs: parts ? [{ id: "dock", autoHide: false, smartAutoHide: true, iconSize: 44, showRunningApps: true }] : [], updateDockConfig: (id, updates) => tell("dock")(updates),
+            dockConfigs: parts ? [{ id: "dock", autoHide: false, smartAutoHide: true, iconSize: 39, showRunningApps: true }] : [], updateDockConfig: (id, updates) => tell("dock")(updates),
             cursorSettings: { size: 24 }, setCursorSize: tell("pointer"), useAutoLocation: false, set: tell("set"),
             notificationRules: [{ field: "desktopEntry", pattern: "chat" }, { field: "appName", pattern: "Chat" }, { field: "desktopEntry", pattern: "mail" }],
             isAppMuted: (name, id) => muted.has(id || name), addMuteRuleForApp: tell("mute"), removeMuteRuleForApp: tell("allow")
@@ -57,7 +57,7 @@ test("the values are the ones in use", () => {
     const { settings } = live();
     const read = Object.fromEntries(Object.entries(settings).map(([key, entry]) => [key, entry.read()]));
     assert.deepEqual(read, {
-        appearance: "dark", doNotDisturb: false, volume: 43, microphone: 43, dockHides: "covered", dockIconSize: 44, dockShowsOpenApps: true,
+        appearance: "dark", doNotDisturb: false, volume: 43, microphone: 43, dockHides: "covered", dockIconSize: 39, dockShowsOpenApps: true,
         nightLight: "never", nightWarmth: 4500, weatherPlace: "London", increaseContrast: false, pointerSize: 24, pictureChanges: 0, pictureFolder: "",
         speaker: [{ id: "hdmi", name: "HDMI", used: true }, { id: "headset", name: "HEADSET", used: false }],
         recorder: [{ id: "mic", name: "MIC", used: true }], powerMode: 1, quietApps: ["chat"]

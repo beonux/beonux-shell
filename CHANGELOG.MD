@@ -30,6 +30,8 @@
 - Refuse, in the tests, JavaScript that the engine of Qt lacks. `settings values` used such a function and never answered.
 - Open the System Settings app of [beonux-settings](https://github.com/beonux/beonux-settings) wherever the shell opened its own settings. The launcher takes its list of settings from that app. The old window stays in the repository for updates of Dux, and the built shell leaves it out.
 - Keep windows that are no app, such as the welcome and the one for printing, out of the dock.
+- Draw bold text with the real Bold of our fonts. Qt had added a second bold to it.
+- Lock the screen before sleep and after a time without use, warn when the battery gets low, and show the Beonux symbol in the bar without a patch behind it.
 
 ## Upstream notes
 

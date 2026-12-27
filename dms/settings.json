@@ -29,6 +29,10 @@
     { "id": "brightnessSlider", "enabled": true, "w": 4, "h": 1, "small": true },
     { "id": "volumeSlider", "enabled": true, "w": 4, "h": 1, "small": true }
   ],
+  "lockBeforeSuspend": true,
+  "batteryLockTimeout": 300,
+  "acLockTimeout": 900,
+  "batteryNotifyLow": true,
   "wallpaperFillMode": "Fill",
   "lockScreenWallpaperFillMode": "Fill",
   "dmsWindowsFloatingSeeded": [

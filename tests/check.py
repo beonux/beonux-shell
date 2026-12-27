@@ -124,11 +124,40 @@ class ShellTests(unittest.TestCase):
         shape = (shell / "DCommon/Common/Shape.js").read_text().split("}", 1)[0]
         self.assertLessEqual(set(map(int, re.findall(r": (\d+)", shape))), scale)
 
+    def test_bold_text_is_the_real_bold(self):
+        """From 700 on Qt adds a bold of its own to that of a variable font: 31% more ink, and the x closes."""
+        for path in ("Common/Theme.qml", "DCommon/Common/Style.qml"):
+            self.assertIn("Math.min(699, weight + fontWeight", (shell / path).read_text(), path)
+        found = [f"{path.relative_to(shell)}: {weight}" for path in sorted(shell.rglob("*.qml"))
+                 for weight in re.findall(r"font\.(?:weight: *(?:Font\.(?:Bold|ExtraBold|Black)|[7-9]\d\d)|bold: *true)",
+                                          path.read_text())]
+        self.assertEqual(found, [])
+
     def test_no_text_size_is_written_by_hand(self):
         """A number after font.pixelSize ignores the golden steps and the text size a person chose."""
         found = [f"{path.relative_to(shell)}: {size}" for path in sorted(shell.rglob("*.qml"))
                  for size in re.findall(r"font\.pixelSize: *([\d.]+)", path.read_text())]
         self.assertEqual(found, [])
+
+    def test_a_new_account_is_safe_and_told_in_time(self):
+        """A computer that wakes or stands alone asks for the password, and warns before the battery is nearly empty."""
+        settings = json.loads(Path("dms/settings.json").read_text())
+        self.assertEqual({key: settings.get(key) for key in
+                          ("lockBeforeSuspend", "batteryLockTimeout", "acLockTimeout", "batteryNotifyLow")},
+                         {"lockBeforeSuspend": True, "batteryLockTimeout": 300, "acLockTimeout": 900,
+                          "batteryNotifyLow": True})
+
+    def test_the_dock_has_a_size_that_settings_offers(self):
+        """System Settings says "Other" for a size it does not know."""
+        dock = json.loads(Path("dms/settings.json").read_text())["dockConfigs"][0]
+        live = (shell / "Services/LiveSettings.qml").read_text()
+        sizes = re.search(r"write: value => \[([^]]*)\][^\n]*\n\s*iconSize:", live)[1]
+        self.assertIn(dock["iconSize"], json.loads(f"[{sizes}]".replace('"', "")))
+
+    def test_the_symbol_stands_bare_in_the_bar(self):
+        """It is never on a tile or in a circle, and other items of the bar have a patch behind them."""
+        button = (shell / "Modules/DBar/Widgets/LauncherButton.qml").read_text()
+        self.assertRegex(button, r"(?m)^    widgetBackground: false$")
 
     def test_the_bar_is_a_golden_step(self):
         """The bar follows from its padding through two formulas; CI measured 38 where 34 was meant."""

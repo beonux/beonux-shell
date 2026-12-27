@@ -66,6 +66,24 @@ def golden_sizes(common):
                     | {r"(^var maxFixedRadius = )\d+(?=;$)": 34})
 
 
+def real_bold(shell):
+    """Draw bold text with the bold of our fonts.
+
+    From 700 on Qt adds a bold of its own when the file says it is Regular, and a variable font always says that.
+    699 is the same weight without it.
+    """
+    for path in (shell / "Common/Theme.qml", shell / "DCommon/Common/Style.qml"):
+        text, found = re.subn(r"Math\.min\(Font\.Black, (?=weight \+ fontWeight)", "Math.min(699, ", path.read_text())
+        if found != 1:
+            raise SystemExit(f"{path.name} no longer limits the weight of text")
+        path.write_text(text)
+    for path in shell.rglob("*.qml"):
+        text = path.read_text()
+        changed = re.sub(r"(font\.weight: *)Font\.(?:Bold|ExtraBold|Black)\b", r"\g<1>699", text)
+        if changed != text:
+            path.write_text(changed)
+
+
 def replace_numbers(path, values):
     """Replace the number after each pattern. Stop when upstream has moved one."""
     text = path.read_text()
@@ -116,6 +134,7 @@ def assemble(shell, *, inventory_enabled=True):
     (shell / "DCommon/Widgets/DLogoShape.js").write_text(logo_shape(OVERLAY / "logo-shape.svg"))
     start_in_london(shell / "DCommon/Common/settings/SharedSessionSpec.js")
     golden_sizes(shell / "DCommon/Common")
+    real_bold(shell)
     symbols = json.loads((OVERLAY / "symbols.json").read_text())
     (shell / "DCommon/Widgets/Symbols.js").write_text(
         ".pragma library\nvar symbols = " + json.dumps(symbols) + ";\n"

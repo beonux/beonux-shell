@@ -49,7 +49,7 @@ Singleton {
             },
             "dockIconSize": {
                 read: () => SettingsData.dockConfigs[0]?.iconSize,
-                write: value => ["34", "44", "55"].includes(value) && root.changeDock({
+                write: value => ["29", "39", "55"].includes(value) && root.changeDock({
                         iconSize: Number(value)
                     })
             },

@@ -12,6 +12,9 @@ BasePill {
     property var hyprlandOverviewLoader: null
     property var widgetData: null
 
+    // The symbol stands bare, without the patch that other items have.
+    widgetBackground: false
+
     content: Component {
         Item {
             implicitWidth: root.contentThickness
