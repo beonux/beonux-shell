@@ -14,6 +14,12 @@
 - Give our own windows a name people understand and an icon on the Beonux tile.
 - Leave the example plugins out of the built shell. They stay in the repository.
 - Let every text size follow the size a person chose, also the letters and counts in the bar.
+- Make the bar 34 high, and keep the window What's New between the bar and the dock.
+- Write our name as Beonux in all text, and draw every symbol in the bar in one colour.
+- Keep the buttons of What's New below its text.
+- Give clear nights, fog, snow and storms their weather symbols, which showed a plug.
+- Name the place on the weather page.
+- Add `settings values`, which gives System Settings the values of several settings at once.
 
 ## Upstream notes
 

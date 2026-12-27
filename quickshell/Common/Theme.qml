@@ -2415,9 +2415,10 @@ Singleton {
     }
 
     function barWidgetThickness(innerPadding, dpr) {
-        return snapEven(Math.max(20, 24 + innerPadding * 0.6), dpr);
+        return snapEven(Math.max(20, 21 + innerPadding * 0.6), dpr);
     }
 
+    // 34 with the padding of 5 that Beonux starts with, a golden step.
     function barThickness(innerPadding, dpr) {
         return snapEven(Math.max(barWidgetThickness(innerPadding, dpr) + innerPadding + 4, barHeight - 4 - (8 - innerPadding)), dpr);
     }

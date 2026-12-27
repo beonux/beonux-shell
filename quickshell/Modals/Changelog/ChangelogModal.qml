@@ -7,8 +7,9 @@ import qs.Widgets
 DFloatingWindow {
     id: root
 
-    readonly property int modalWidth: widthWithin(720, 80)
-    readonly property int modalHeight: heightWithin(760, 80)
+    readonly property int modalWidth: widthWithin(987, 89)
+    // Golden, and inside the bar and the dock: 55 and 13 on each side.
+    readonly property int modalHeight: heightWithin(610, 136)
 
     signal changelogDismissed
 
@@ -66,33 +67,16 @@ DFloatingWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: headerRow.bottom
-            anchors.bottom: parent.bottom
+            anchors.bottom: fabBar.top
+            anchors.bottomMargin: Theme.windowInset
             clip: true
-            contentHeight: mainColumn.height + fabBar.height + Theme.windowInset * 2
+            contentHeight: mainColumn.height
             contentWidth: width
 
             ChangelogContent {
                 id: mainColumn
                 x: Theme.windowInset
                 width: parent.width - Theme.windowInset * 2
-            }
-        }
-
-        Rectangle {
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            height: fabBar.height + Theme.windowInset * 2
-            z: 1
-            gradient: Gradient {
-                GradientStop {
-                    position: 0
-                    color: Theme.withAlpha(root.surfaceColor, 0)
-                }
-                GradientStop {
-                    position: 1
-                    color: root.surfaceColor
-                }
             }
         }
 
@@ -113,24 +97,13 @@ DFloatingWindow {
                 buttonHeight: Theme.buttonHeightM
                 variant: "tonal"
                 onClicked: PopoutService.openSettingsWithTab("updater_changelog")
-
-                Loader {
-                    anchors.fill: parent
-                    z: -1
-                    active: Theme.elevationEnabled
-                    sourceComponent: ElevationShadow {
-                        level: Theme.elevationLevel3
-                        targetColor: notesButton.color
-                        targetRadius: notesButton.radius
-                    }
-                }
             }
 
-            DFab {
+            DButton {
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.tr("Close")
                 iconName: "check"
-                colorRole: "primary"
+                buttonHeight: Theme.buttonHeightM
                 onClicked: root.dismiss()
             }
         }

@@ -72,7 +72,7 @@ Column {
             "icon": "interests",
             "accent": "teal",
             "title": I18n.tr("Icons"),
-            "subtitle": I18n.tr("Every icon is a beonux drawing, with a set for Dusk and one for Porcelain.", "release highlight description"),
+            "subtitle": I18n.tr("Every icon is a Beonux drawing, with a set for Dusk and one for Porcelain.", "release highlight description"),
             "target": "theme_icons"
         },
         {

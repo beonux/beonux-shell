@@ -1128,6 +1128,12 @@ Item {
             return JSON.stringify(SettingsData?.[key]);
         }
 
+        // System Settings reads a page at once. dump leaves out what is still at its default.
+        function values(keys: string): string {
+            const known = keys.split(",").filter(key => SettingsData.hasSetting(key));
+            return JSON.stringify(Object.fromEntries(known.map(key => [key, SettingsData[key]])));
+        }
+
         function dump(): string {
             return SettingsData.getCurrentSettingsJson();
         }

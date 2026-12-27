@@ -50,6 +50,14 @@ class ShellTests(unittest.TestCase):
         left = {name for entry in review.values() for name in entry["candidates"]}
         self.assertEqual(left - states - compositors - drawn_by_the_shell, set())
 
+    def test_all_weather_has_a_drawing(self):
+        """These names come from a table, so the review above does not see them. A missing one shows a plug."""
+        service = (shell / "Services/WeatherService.qml").read_text()
+        start = service.index("weatherIcons: ({")
+        names = set(re.findall(r'"\d+": "(\w+)"', service[start:service.index("function getWeatherIcon")]))
+        self.assertGreater(len(names), 8)
+        self.assertEqual(names - json.loads(Path("overlay/symbols.json").read_text()).keys(), set())
+
     def test_weather_starts_in_london(self):
         """The defaults come from the shared submodule, which starts in New York."""
         spec = (shell / "DCommon/Common/settings/SharedSessionSpec.js").read_text()
@@ -75,6 +83,26 @@ class ShellTests(unittest.TestCase):
         """A number after font.pixelSize ignores the golden steps and the text size a person chose."""
         found = [f"{path.relative_to(shell)}: {size}" for path in sorted(shell.rglob("*.qml"))
                  for size in re.findall(r"font\.pixelSize: *([\d.]+)", path.read_text())]
+        self.assertEqual(found, [])
+
+    def test_the_bar_is_a_golden_step(self):
+        """The bar follows from its padding through two formulas; CI measured 38 where 34 was meant."""
+        theme = (shell / "Common/Theme.qml").read_text()
+        inner = json.loads(Path("dms/settings.json").read_text())["barConfigs"][0]["innerPadding"]
+        height = int(re.search(r"property real barHeight: (\d+)", theme)[1])
+        base = int(re.search(r"Math\.max\(20, (\d+) \+ innerPadding \* 0\.6\)", theme)[1])
+
+        def even(value):
+            """The way snapEven rounds at scale 1: halves go up."""
+            return 2 * int(value / 2 + 0.5)
+        widget = even(max(20, base + inner * 0.6))
+        self.assertEqual(even(max(widget + inner + 4, height - 4 - (8 - inner))), 34)
+
+    def test_our_name_is_written_as_on_the_website(self):
+        """Text that a person reads says Beonux. Lower case is for commands, packages and addresses."""
+        found = [f"{path.relative_to(shell)}: {text}" for path in sorted(shell.rglob("*.qml"))
+                 for text in re.findall(r'I18n\.tr\("([^"]*)"', path.read_text())
+                 if re.search(r"(?<![\w./-])beonux(?![\w./-])", text)]
         self.assertEqual(found, [])
 
     def test_no_examples_are_shipped(self):

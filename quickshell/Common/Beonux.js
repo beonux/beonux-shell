@@ -23,6 +23,7 @@ function palette(light, contrast) {
 // Text without a translation is upstream's American English. A colon or equals sign marks code, not prose.
 function inBritish(text, context) {
     if (context === "settings window title") return "System Settings";
+    if (text === "nav") return "Choose";
     return text.replace(/\b([Cc])olor(s|ed|ful)?\b(?!\s*[:=])/g, "$1olour$2").replace(/\b([Gg])ray\b/g, "$1rey")
         .replace(/\b([Cc])enter(s|ed)?\b(?!\s*[:=])/g, (_, c, end) => c + (end === "ed" ? "entred" : "entre" + (end ?? "")));
 }

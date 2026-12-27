@@ -150,25 +150,20 @@ BasePill {
             return Theme.widgetActiveIconColor;
         if (NetworkService.isConnecting && !NetworkService.ethernetConnected)
             return Theme.widgetActiveIconColor;
-        return NetworkService.networkStatus !== "disconnected" ? Theme.widgetActiveIconColor : Theme.widgetIconColor;
+        return Theme.widgetIconColor;
     }
 
+    // One colour for every symbol, as on macOS. Only what needs attention stands out.
     function groupIconColor(id) {
         switch (id) {
         case "screenSharing":
             return NiriService.hasActiveCast ? Theme.widgetActiveIconColor : Theme.widgetIconColor;
         case "network":
             return getNetworkIconColor();
-        case "vpn":
-            return NetworkService.vpnConnected ? Theme.widgetActiveIconColor : Theme.widgetIconColor;
         case "bluetooth":
-            return (BluetoothService.connected || BluetoothService.connecting) ? Theme.widgetActiveIconColor : Theme.widgetIconColor;
+            return BluetoothService.connecting ? Theme.widgetActiveIconColor : Theme.widgetIconColor;
         case "battery":
             return getBatteryIconColor();
-        case "printer":
-        case "idleInhibitor":
-        case "doNotDisturb":
-            return Theme.widgetActiveIconColor;
         default:
             return Theme.widgetIconColor;
         }

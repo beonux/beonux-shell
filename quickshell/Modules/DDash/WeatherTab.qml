@@ -291,7 +291,7 @@ Item {
     Component {
         id: conditions
         WeatherHero {
-            showCity: widgetOptions.city === true
+            showCity: widgetOptions.city !== false
             showSunTimes: true
         }
     }
