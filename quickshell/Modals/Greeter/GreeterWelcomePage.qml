@@ -59,7 +59,7 @@ Item {
                 StyledText {
                     width: parent.width
                     text: I18n.tr("Welcome to %1", "greeter welcome page title, %1 is the product name").arg("Beonux")
-                    font.family: Theme.titleFontFamily(text)
+                    font.family: Theme.displayFontFamily
                     font.pixelSize: Theme.fontSizeXXLarge
                     font.weight: Theme.fontWeightBold
                     color: Theme.surfaceText

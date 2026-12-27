@@ -1,6 +1,6 @@
 --- a/DCommon/Common/Fonts.qml
 +++ b/DCommon/Common/Fonts.qml
-@@ -5,14 +5,10 @@ import QtQuick
+@@ -5,17 +5,25 @@
  import Quickshell
 
  Singleton {
@@ -19,7 +19,22 @@
      readonly property string system: Qt.application.font.family
      readonly property string systemMono: "monospace"
 
-@@ -47,7 +43,7 @@ Singleton {
++    // Beonux Sans is drawn once for reading and once for large text. Other toolkits choose by size, and Qt on
++    // Linux does not. Two more drawings are enough, as each one is another copy of the font in memory.
++    readonly property var readingAxes: ({})
++    readonly property var titleAxes: ({ "opsz": 21 })
++    readonly property var largeAxes: ({ "opsz": 32 })
++
++    function opticalAxes(family, pixelSize) {
++        if (family !== sans || pixelSize < 21)
++            return readingAxes;
++        return pixelSize < 29 ? titleAxes : largeAxes;
++    }
++
+     function widestDigit(font) {
+         metrics.font = font;
+         let widest = "0";
+@@ -47,7 +55,7 @@
 
      function selectableFamilies(defaultFamily) {
          const bundled = bundledFamilies.filter(f => f !== defaultFamily);
@@ -28,7 +43,7 @@
          installed.sort();
          return bundled.concat(installed);
      }
-@@ -55,42 +51,4 @@ Singleton {
+@@ -55,42 +63,4 @@
      FontMetrics {
          id: metrics
      }
@@ -97,7 +112,7 @@
      },
      displayFontFamily: {
 -        def: "DM Serif Display"
-+        def: "Beonux Edition"
++        def: "Beonux Display"
      },
      fontWeight: {
          def: 400
@@ -627,17 +642,17 @@
          const dot = name.lastIndexOf(".");
 @@ -133,7 +136,7 @@
      }
- 
+
      radius: width / 2
 -    color: Style.primaryHover
 +    color: showsSymbol ? "transparent" : Style.primaryHover
      border.color: "transparent"
      border.width: 0
- 
+
 @@ -207,11 +210,23 @@
          fragmentShader: Qt.resolvedUrl("../Shaders/qsb/circular_image.frag.qsb")
      }
- 
+
 +    // With the clear space of the brand kit around it.
 +    Image {
 +        anchors.centerIn: parent
@@ -659,3 +674,45 @@
          iconValue: root.fallbackIcon
          iconSize: width
          iconColor: Style.surfaceVariantText
+--- a/DCommon/Widgets/StyledText.qml
++++ b/DCommon/Widgets/StyledText.qml
+@@ -2,6 +2,8 @@
+ import qs.DCommon.Common
+
+ Text {
++    id: root
++
+     property bool isMonospace: false
+     property string fontToken: isMonospace ? "mono" : "ui"
+
+@@ -39,6 +41,10 @@
+     font.pixelSize: Appearance.fontSize.normal
+     font.family: resolvedFontFamily
+     font.weight: Style.fontWeightFor(fontToken)
++    // Set from the change and not by a binding, which would loop: every part of a font reports the same change.
++    property var opticalAxes: Fonts.readingAxes
++    onFontChanged: root.opticalAxes = Fonts.opticalAxes(root.font.family, root.font.pixelSize)
++    font.variableAxes: opticalAxes
+     textFormat: Text.PlainText
+     wrapMode: Text.WordWrap
+     elide: Text.ElideRight
+--- a/DCommon/Widgets/StyledTextMetrics.qml
++++ b/DCommon/Widgets/StyledTextMetrics.qml
+@@ -2,6 +2,8 @@
+ import qs.DCommon.Common
+
+ TextMetrics {
++    id: root
++
+     property bool isMonospace: false
+     property string fontToken: isMonospace ? "mono" : "ui"
+
+@@ -10,4 +12,8 @@
+     font.pixelSize: Appearance.fontSize.normal
+     font.family: resolvedFontFamily
+     font.weight: Style.fontWeightFor(fontToken)
++    // Set from the change and not by a binding, which would loop: every part of a font reports the same change.
++    property var opticalAxes: Fonts.readingAxes
++    onFontChanged: root.opticalAxes = Fonts.opticalAxes(root.font.family, root.font.pixelSize)
++    font.variableAxes: opticalAxes
+ }

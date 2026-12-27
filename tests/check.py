@@ -2,14 +2,59 @@
 """Check the generated shell against the exact Linux theme file names."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 icons = Path(sys.argv.pop(1))
 shell = Path("build/shell")
+
+
+OPTICAL_STYLE = """pragma Singleton
+import QtQuick
+QtObject {
+    enum TextRenderType { Native, Qt, Curve }
+    enum TextRenderQuality { Default, Low, Normal, High, VeryHigh }
+    property int textRenderType: 0
+    property int textRenderQuality: 0
+    property color surfaceText: "black"
+    property bool reduceMotion: true
+    property var expressiveDurations: ({ expressiveSlowEffects: 0 })
+    property var expressiveCurves: ({ expressiveSlowEffects: [0, 0, 1, 1, 1, 1] })
+    function fontFor(token) { return token === "mono" ? "Beonux Sans Mono" : "Beonux Sans" }
+    function fontWeightFor(token) { return 400 }
+    function isUiFontToken(token) { return token === "ui" }
+}
+"""
+OPTICAL_TEST = """import QtQuick
+import QtTest
+TestCase {
+    name: "Optical"
+    property int size: 13
+    StyledText { id: shown; font.pixelSize: size }
+    StyledText { id: title; font.pixelSize: 29; font.weight: 700 }
+    StyledText { id: code; font.pixelSize: 29; isMonospace: true }
+    StyledText { id: other; font.pixelSize: 29; font.family: "Beonux Edition" }
+    StyledText { id: chosen; font.pixelSize: 29; font.variableAxes: ({ "wdth": 90 }) }
+    StyledTextMetrics { id: measured; font.pixelSize: 29 }
+    function test_axes() {
+        for (const step of [[13, undefined], [18, undefined], [21, 21], [29, 32], [55, 32], [13, undefined]]) {
+            size = step[0];
+            compare(shown.font.variableAxes.opsz, step[1], "at " + step[0]);
+        }
+        compare(title.font.variableAxes.opsz, 32);
+        compare(measured.font.variableAxes.opsz, 32);
+        compare(code.font.variableAxes.opsz, undefined);
+        compare(other.font.variableAxes.opsz, undefined);
+        compare(chosen.font.variableAxes.wdth, 90);
+    }
+}
+"""
 
 
 class ShellTests(unittest.TestCase):
@@ -204,6 +249,28 @@ class ShellTests(unittest.TestCase):
         self.assertFalse((shell / "Services/SettingsSearchService.qml").exists())
         self.assertIn('"beonux-system-settings"', (shell / "Services/SystemSettings.qml").read_text())
         self.assertFalse((shell / "DCommon").is_symlink())
+
+    def test_text_takes_the_drawing_for_its_size(self):
+        """Large text uses the large drawing of Beonux Sans, also after a change, and other fonts are left alone."""
+        with tempfile.TemporaryDirectory() as folder:
+            common = Path(folder) / "qs/DCommon/Common"
+            common.mkdir(parents=True)
+            fonts = (shell / "DCommon/Common/Fonts.qml").read_text()
+            fonts = fonts.replace("import Quickshell\n", "").replace("\nSingleton {", "\nItem {")
+            (common / "Fonts.qml").write_text(fonts)
+            (common / "Style.qml").write_text(OPTICAL_STYLE)
+            (common / "Appearance.qml").write_text(
+                "pragma Singleton\nimport QtQuick\nQtObject { property var fontSize: ({ normal: 13 }) }\n")
+            (common / "qmldir").write_text("module qs.DCommon.Common\n" + "".join(
+                f"singleton {name} 1.0 {name}.qml\n" for name in ("Fonts", "Style", "Appearance")))
+            for name in ("StyledText.qml", "StyledTextMetrics.qml"):
+                shutil.copy(shell / "DCommon/Widgets" / name, folder)
+            (Path(folder) / "tst_Optical.qml").write_text(OPTICAL_TEST)
+            done = subprocess.run([os.environ.get("QMLTESTRUNNER", "qmltestrunner"), "-import", folder, "-input", folder],
+                                  env={**os.environ, "QT_QPA_PLATFORM": "offscreen", "QT_QUICK_BACKEND": "software"},
+                                  capture_output=True, text=True, check=False)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertNotIn("Binding loop", done.stdout + done.stderr)
 
     def test_qml(self):
         """Function `test_qml`."""

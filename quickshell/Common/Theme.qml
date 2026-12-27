@@ -28,7 +28,7 @@ Singleton {
     readonly property bool envDisableMatugen: Quickshell.env("DMS_DISABLE_MATUGEN") === "1" || Quickshell.env("DMS_DISABLE_MATUGEN") === "true"
     readonly property string defaultFontFamily: "Beonux Sans"
     readonly property string defaultMonoFontFamily: "Beonux Sans Mono"
-    readonly property string defaultDisplayFontFamily: "Beonux Edition"
+    readonly property string defaultDisplayFontFamily: "Beonux Display"
     readonly property FontLoader systemFace: FontLoader {
         source: Qt.resolvedUrl("../assets/fonts/beonux-sans/beonux-sans.ttf")
     }
@@ -1288,11 +1288,6 @@ Singleton {
 
     function resolvedDisplayFontFamily(family) {
         return family || defaultDisplayFontFamily;
-    }
-
-    // The font of a large title: the brand lettering, or the text font when a letter is missing there.
-    function titleFontFamily(text) {
-        return displayFontFamily === defaultDisplayFontFamily && !Beonux.hasLettering(text) ? fontFamily : displayFontFamily;
     }
 
     property int fontWeight: typeof SettingsData !== "undefined" ? SettingsData.fontWeight : Font.Normal

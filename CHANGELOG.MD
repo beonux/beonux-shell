@@ -23,7 +23,8 @@
 - Name the place on the weather page of a new account, and leave out a country that is not known.
 - Add `settings values`, which gives System Settings the values of several settings at once. It and `settings set` also know light or dark, Do Not Disturb, the volume, the microphone and the dock. `plugins describe` gives the plugins with their names.
 - Let `settings values` and `settings set` also know the sound devices, the night light, the place for the weather, the pointer size, wallpapers that change by themselves and apps whose notifications are silenced.
-- Set the large titles in the brand lettering, Beonux Edition. A title with a letter it lacks stays in Beonux Sans.
+- Set text from 21 px on in the large drawing of Beonux Sans, as other apps do. It was drawn with the small one, and too wide.
+- Set the large titles in Beonux Display.
 - Give a person without a picture our bare symbol, on the lock screen and in the panels.
 - Show our symbol bare, as the brand kit gives it, in the dock, the welcome, What's New and notifications. It sat in a black circle.
 - Refuse, in the tests, JavaScript that the engine of Qt lacks. `settings values` used such a function and never answered.
