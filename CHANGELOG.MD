@@ -8,6 +8,7 @@
 - Say beonux in every language, and credit Dux Modular Shell on the About page.
 - Describe this release in What's New, and stop fetching the Dux release list.
 - Point every link at a page that exists.
+- Move the BeonuxAI plugin to [beonux-ai](https://github.com/beonux/beonux-ai).
 
 ## Upstream notes
 
