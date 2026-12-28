@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Effects
 import Quickshell
 import qs.Modals.Common
 import qs.Modals.FileBrowser
@@ -187,12 +186,14 @@ DModal {
                     }
                 }
 
-                Item {
+                Rectangle {
                     id: qrContainer
+                    color: "#ffffff"
+                    radius: Theme.cornerRadius
                     height: Math.min(parent.height - parent.spacing - modalTitle.height - textInput.height - parent.spacing * 4, 260)
                     width: height
                     anchors.horizontalCenter: parent.horizontalCenter
-                    opacity: 1
+                    opacity: 0
 
                     Behavior on opacity {
                         NumberAnimation {
@@ -205,24 +206,16 @@ DModal {
                     Image {
                         id: qrCodeImg
                         anchors.fill: parent
-                        source: root.themedQrCodePath
+                        source: root.normalQrCodePath
                         fillMode: Image.PreserveAspectFit
                         asynchronous: true
                         cache: false
-                        visible: false
 
                         onSourceChanged: qrContainer.opacity = 0
                         onStatusChanged: {
                             if (status === Image.Ready)
                                 qrContainer.opacity = 1;
                         }
-                    }
-
-                    MultiEffect {
-                        source: qrCodeImg
-                        anchors.fill: qrCodeImg
-                        colorization: 1.0
-                        colorizationColor: Theme.primary
                     }
                 }
 
