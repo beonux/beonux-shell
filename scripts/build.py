@@ -127,6 +127,10 @@ def assemble(shell, *, inventory_enabled=True):
     subprocess.run(["git", "apply", "--no-index", "--whitespace=error",
                     OVERLAY / "shell.patch"], cwd=shell, check=True)
     shutil.rmtree(shell / "DCommon/assets/fonts")
+    # The lock screen has the same keyboard as the desktop, in the person's own layout.
+    shutil.copy(OVERLAY / "Keyboard.qml", shell / "DCommon/Session/Keyboard.qml")
+    for key in ("CustomButtonKeyboard.qml", "ExpressiveKeyboardKey.qml"):
+        (shell / "DCommon/Session" / key).unlink()
     # Examples for people who write plugins. Nothing loads them; they stay in the repository.
     shutil.rmtree(shell / "PLUGINS")
     drop_old_settings(shell)

@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The lock screen has the keyboard of the desktop: the person's own layout, with accents.
 - Switch between Dusk and Porcelain and adjust contrast, motion and transparency.
 - Use the compact bar, floating dock and beonux symbol mappings.
 - Call this release Prodigy.

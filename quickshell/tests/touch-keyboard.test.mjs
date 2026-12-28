@@ -88,3 +88,36 @@ test("the launcher and a question stand above the keyboard", () => {
     assert.match(read("../Modals/Common/DModalHost.qml"), /NiriService\.heightAbove\(effectiveScreen\)/);
     assert.equal(read("../Modals/DLauncherV2/SpotlightLauncherContent.qml").match(/parentModal\?\.freeHeight/g).length, 2);
 });
+
+test("in a field the keys write, and an accent waits for its letter", () => {
+    const at = (code, says, waits = []) => ({ name: "", code, says, waits });
+    const type = (...keys) => {
+        let [text, waiting] = ["", ""];
+        for (const [key, held = {}] of keys) {
+            const now = Keys.write(key, { shift: 0, third: false, ctrl: false, ...held }, waiting);
+            waiting = now.waiting;
+            text += now.text + (now.asks ? `<${now.asks}>` : "");
+        }
+        return text;
+    };
+    const hat = at(26, ["^", "¨", "", ""], [true, true, false, false]);
+    const letter = at(18, ["e", "E", "€", ""]);
+    const [back, enter, space] = [[14, "Backspace"], [28, "Enter"], [57, "Space"]].map(([code, name]) => ({ name, code, says: null }));
+    assert.equal(type([letter], [letter, { shift: 1 }], [letter, { third: true }]), "eE€");
+    assert.equal(type([hat], [letter], [hat, { shift: 1 }], [letter, { shift: 1 }]), "êË");
+    assert.equal(type([hat], [at(45, ["x", "X", "", ""])]), "^x", "no such letter");
+    assert.equal(type([hat], [space], [space], [hat], [hat]), "^ ^^");
+    assert.equal(type([hat], [back], [back], [hat], [enter]), "<backspace>^<accept>");
+    assert.equal(type([letter, { shift: 1, third: true }]), "", "a key that says nothing");
+    assert.equal(type([hat], [{ name: "Tab", code: 15, says: null }], [letter]), "ê");
+});
+
+test("a field has no keys for moving about, and its letters stay in place", () => {
+    const names = rows => rows.flat().filter(key => !key.gone).map(key => key.name);
+    for (const layouts of [1, 2]) {
+        const rows = plain(Keys.rows(told(layouts), true));
+        assert.deepEqual(rows.map(row => row.reduce((sum, key) => sum + key.share, 0)), [15, 15, 15, 15, 15]);
+        assert.deepEqual(["Tab", "Esc", "Ctrl", "Left"].filter(name => names(rows).includes(name)), []);
+        assert.equal(names(rows).includes("Next layout"), layouts > 1);
+    }
+});

@@ -90,41 +90,6 @@ Scope {
         sourceComponent: PanelWindow {
             id: board
 
-            property var rows: []
-            property var held: Keys.nothing
-            readonly property int space: Keys.gap
-            readonly property int row: Keys.height(width)
-            readonly property real unit: (width - space) / Keys.wide
-
-            function touch(key) {
-                if (key.name === "Hide keyboard") {
-                    root.open = false;
-                } else if (key.name === "Next layout") {
-                    way.send({
-                        "Action": {
-                            "SwitchLayout": {
-                                "layout": "Next"
-                            }
-                        }
-                    });
-                    way.send("\"BeonuxKeys\"");
-                } else {
-                    const now = Keys.hold(held, key.name);
-                    if (now)
-                        held = now;
-                    else
-                        type(key);
-                }
-            }
-
-            function type(key) {
-                const request = Keys.request(key, held);
-                if (!request)
-                    return;
-                way.send(request);
-                held = Keys.after(held);
-            }
-
             screen: root.glass
             color: Theme.surfaceContainer
             WlrLayershell.namespace: "beonux:keyboard"
@@ -137,97 +102,16 @@ Scope {
             }
             implicitHeight: Keys.full(width)
 
-            DCommon.DSocket {
-                id: way
+            TouchBoard {
+                id: keys
+                anchors.fill: parent
                 path: NiriService.socketPath
-                connected: true
-                onConnectionStateChanged: send("\"BeonuxKeys\"")
-                parser: SplitParser {
-                    onRead: line => {
-                        const told = JSON.parse(line).Ok?.BeonuxKeys;
-                        if (told)
-                            board.rows = Keys.rows(told);
-                    }
+                onTyped: (key, held) => {
+                    const request = Keys.request(key, held);
+                    if (request)
+                        send(request);
                 }
-            }
-
-            Column {
-                x: board.space
-                y: board.space
-                spacing: board.space
-
-                Repeater {
-                    model: board.rows
-
-                    delegate: Row {
-                        id: line
-                        required property var modelData
-                        spacing: board.space
-
-                        Repeater {
-                            model: line.modelData
-
-                            delegate: Rectangle {
-                                id: key
-                                required property var modelData
-                                readonly property bool down: finger.isDown
-                                readonly property bool on: Keys.isHeld(board.held, modelData.name)
-                                readonly property string says: Keys.says(modelData, board.held)
-                                readonly property color ink: down || on ? Theme.primaryText : Theme.surfaceText
-
-                                width: modelData.share * board.unit - board.space
-                                height: board.row
-                                radius: Theme.spacingS
-                                color: down || on ? Theme.primary : Theme.surfaceContainerHighest
-                                // Shift that stays has an edge, not only a colour.
-                                border.width: modelData.name === "Shift" && board.held.shift === 2 ? 3 : 0
-                                border.color: Theme.surfaceText
-                                Accessible.role: Accessible.Button
-                                Accessible.name: modelData.name ? I18n.tr(modelData.name, "key") : says
-                                Accessible.onPressAction: board.touch(modelData)
-
-                                DIcon {
-                                    anchors.centerIn: parent
-                                    visible: key.modelData.icon !== ""
-                                    name: key.modelData.icon
-                                    size: Theme.iconSize
-                                    color: key.ink
-                                }
-                                StyledText {
-                                    anchors.centerIn: parent
-                                    visible: key.modelData.icon === "" && key.modelData.name !== "Space"
-                                    text: key.modelData.name === "Shift" ? I18n.tr("Shift", "key") : key.says
-                                    font.pixelSize: key.modelData.name ? Theme.fontSizeMedium : Theme.fontSizeXLarge
-                                    color: key.ink
-                                }
-                                // Each key has its own finger, so two thumbs can type.
-                                MultiPointTouchArea {
-                                    id: finger
-                                    property bool isDown: false
-                                    anchors.fill: parent
-                                    maximumTouchPoints: 1
-                                    onPressed: {
-                                        isDown = true;
-                                        board.touch(key.modelData);
-                                    }
-                                    onReleased: isDown = false
-                                    onCanceled: isDown = false
-                                }
-                                Timer {
-                                    interval: again ? 50 : 400
-                                    property bool again: false
-                                    running: key.down && Keys.repeats(key.modelData)
-                                    repeat: true
-                                    onRunningChanged: again = false
-                                    onTriggered: {
-                                        again = true;
-                                        board.type(key.modelData);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                onHidden: root.open = false
             }
         }
     }

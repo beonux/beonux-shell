@@ -15,24 +15,31 @@ function signs(says, from, to) {
     const row = [];
     for (let code = from; code <= to; code++) {
         if (says[code])
-            row.push({ name: "", code, share: 1, icon: "", says: says[code] });
+            row.push({ name: "", code, share: 1, icon: "", says: says[code].says, waits: says[code].waits || [] });
     }
     return row;
 }
 
-// The five rows, from what the window manager told. The next layout has a key only when there is one.
-function rows(told) {
+// Room without a key, so that the letters stay where they are.
+function room(share) {
+    return Object.assign(named("", 0, share), { gone: true });
+}
+
+// The five rows, from what the window manager told. The next layout has a key only when there is one. For one
+// field, as a password, there are no keys for moving about.
+function rows(told, field) {
     const says = {};
     for (const key of told.keys)
-        says[key.code] = key.says;
+        says[key.code] = key;
     const other = told.layouts > 1 ? [named("Next layout", 0, 1.25, "language")] : [];
+    const wideSpace = 8 - (other.length ? 1.25 : 0);
     return [
         [...signs(says, 41, 41), ...signs(says, 2, 13), named("Backspace", back, 2, "backspace")],
-        [named("Tab", tab, 1.5), ...signs(says, 16, 27), named("Enter", enter, 1.5, "keyboard_return")],
-        [named("Esc", escape, 1.5), ...signs(says, 30, 40), ...signs(says, 43, 43), named("AltGr", 0, 1.5)],
+        [field ? room(1.5) : named("Tab", tab, 1.5), ...signs(says, 16, 27), named("Enter", enter, 1.5, "keyboard_return")],
+        [field ? room(1.5) : named("Esc", escape, 1.5), ...signs(says, 30, 40), ...signs(says, 43, 43), named("AltGr", 0, 1.5)],
         [named("Shift", 0, 2), ...signs(says, 86, 86), ...signs(says, 44, 53), named("Shift", 0, 2)],
-        [named("Hide keyboard", 0, 1.5, "keyboard_hide"), named("Ctrl", 0, 1.5), ...other,
-            named("Space", space, 8 - (other.length ? 1.25 : 0)),
+        field ? [named("Hide keyboard", 0, 1.5, "keyboard_hide"), room(1.5), ...other, named("Space", space, wideSpace), room(4)]
+            : [named("Hide keyboard", 0, 1.5, "keyboard_hide"), named("Ctrl", 0, 1.5), ...other, named("Space", space, wideSpace),
             named("Left", left, 1, "arrow_back"), named("Up", up, 1, "arrow_upward"),
             named("Down", down, 1, "arrow_downward"), named("Right", right, 1, "arrow_forward")]
     ];
@@ -70,6 +77,30 @@ function request(key, held) {
     if (key.says && !says(key, held))
         return null;
     return { Action: { TypeKey: { code: key.code, level: level(held), ctrl: held.ctrl } } };
+}
+
+const marks = { "`": "\u0300", "´": "\u0301", "^": "\u0302", "~": "\u0303", "¯": "\u0304", "˘": "\u0306", "˙": "\u0307",
+    "¨": "\u0308", "˚": "\u030a", "˝": "\u030b", "ˇ": "\u030c", "¸": "\u0327", "˛": "\u0328" };
+
+// The letter with the accent that waited for it, or both one after the other when there is no such letter.
+function joined(accent, sign) {
+    const letter = (sign + (marks[accent] || "")).normalize("NFC");
+    return !accent || letter.length === 1 ? letter : accent + sign;
+}
+
+// What a key does in a field that has no real keyboard: the text it writes, what it asks for, and the accent
+// that waits for the next letter.
+function write(key, held, waiting) {
+    if (key.code === back)
+        return { text: "", asks: waiting ? "" : "backspace", waiting: "" };
+    if (key.code === enter)
+        return { text: waiting, asks: "accept", waiting: "" };
+    if (key.code === space)
+        return { text: waiting || " ", asks: "", waiting: "" };
+    const sign = key.says ? says(key, held) : "";
+    if (sign && !waiting && key.waits[level(held)])
+        return { text: "", asks: "", waiting: sign };
+    return { text: sign ? joined(waiting, sign) : "", asks: "", waiting: sign ? "" : waiting };
 }
 
 // What is still held after a key was typed.
