@@ -251,6 +251,16 @@ class ShellTests(unittest.TestCase):
         clock = (shell / "Modals/Greeter/GreeterClock.qml").read_text()
         self.assertEqual(re.findall(r"ClockPlaceService\.choose\(.*\)", clock), ["ClockPlaceService.choose(zone)"])
         service = (shell / "Services/ClockPlaceService.qml").read_text()
+        # The bar shows the new time at once, not at the next full minute.
+        self.assertRegex(service, r"Date\.timeZoneUpdated\(\);\n\s+SessionService\.zoneMoved\(\);")
+        self.assertRegex((shell / "Widgets/ClockContent.qml").read_text(), r"function onZoneMoved\(\) \{\n\s+root\.restartClock\(\);")
+        # The bar must not load the service of the question only to hear that.
+        self.assertNotIn("ClockPlaceService", (shell / "Widgets/ClockContent.qml").read_text())
+        # The weather follows a second answer too, and Enter takes the best match of a menu that starts empty.
+        self.assertIn("SessionData.weatherLocation === ourWeather", service)
+        menu = (shell / "DCommon/Widgets/DDropdown.qml").read_text()
+        self.assertEqual(menu.count("Pressed: take()"), 2)
+        self.assertRegex(menu, r"root\.resetTypeaheadQuery\(\);\n\s+root\.resetSearch\(\);")
         self.assertIn('["timedatectl", "set-timezone", chosen]', service)
         self.assertNotRegex(service, "https?://|curl")
 

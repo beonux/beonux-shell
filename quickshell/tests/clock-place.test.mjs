@@ -13,9 +13,9 @@ test("a zone reads as a city and its region", () => {
 });
 
 test("only places are offered, by the name of the city", () => {
-    const answer = "Europe/Paris\nEST\nEtc/GMT+1\nUTC\nAfrica/Cairo\nEurope/Amsterdam\n";
-    assert.deepEqual([...Place.placesIn(answer)], ["Europe/Amsterdam", "Africa/Cairo", "Europe/Paris"]);
-    assert.deepEqual([...Place.placesIn("")], []);
+    const answer = "Europe/Paris\nEST\nEtc/GMT+1\nUTC\nBrazil/Acre\nAmerica/Sao_Paulo\nAmerica/New_York\n";
+    assert.deepEqual([...Place.placesIn(answer, table)], ["America/New_York", "Europe/Paris", "America/Sao_Paulo"]);
+    assert.deepEqual([...Place.placesIn("", table)], []);
 });
 
 test("the place of a zone comes from the list of the system", () => {

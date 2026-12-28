@@ -242,11 +242,18 @@ Item {
         precision: SettingsData.showSeconds ? SystemClock.Seconds : SystemClock.Minutes
     }
 
+    function restartClock() {
+        systemClock.enabled = false;
+        systemClock.enabled = Qt.binding(() => root.live);
+    }
+
     Connections {
         target: SessionService
         function onSessionResumed() {
-            systemClock.enabled = false;
-            systemClock.enabled = Qt.binding(() => root.live);
+            root.restartClock();
+        }
+        function onZoneMoved() {
+            root.restartClock();
         }
     }
 }

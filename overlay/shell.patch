@@ -738,3 +738,62 @@
                          if (cell.weekend)
                              return root.weekendColor;
                          return Style.surfaceText;
+--- a/DCommon/Widgets/DDropdown.qml
++++ b/DCommon/Widgets/DDropdown.qml
+@@ -235,6 +235,16 @@
+         root.currentValue = option;
+         root.closeDropdownMenu();
+         root.valueChanged(option);
++    }
++
++    // The best match is chosen while a person types, so Enter takes it.
++    function searchFor(text) {
++        if (text === root.searchQuery)
++            return;
++        if (!root.fzfFinder)
++            root.initFinder();
++        root.searchQuery = text;
++        root.selectedIndex = text.length > 0 && root.filteredOptions.length > 0 ? 0 : -1;
+     }
+ 
+     function selectCurrent() {
+@@ -329,6 +339,7 @@
+         }
+ 
+         root.resetTypeaheadQuery();
++        root.resetSearch();
+ 
+         closeTimer.stop();
+         root.menuClosing = false;
+@@ -762,8 +773,13 @@
+                                     onTextChanged: searchDebounce.restart()
+                                     Keys.onDownPressed: root.selectNext()
+                                     Keys.onUpPressed: root.selectPrevious()
+-                                    Keys.onReturnPressed: root.selectCurrent()
+-                                    Keys.onEnterPressed: root.selectCurrent()
++                                    // Enter can come before the pause after the last letter is over.
++                                    function take() {
++                                        root.searchFor(text);
++                                        root.selectCurrent();
++                                    }
++                                    Keys.onReturnPressed: take()
++                                    Keys.onEnterPressed: take()
+                                     Keys.onEscapePressed: event => {
+                                         root.closeDropdownMenu();
+                                         event.accepted = true;
+@@ -788,14 +804,7 @@
+                                     Timer {
+                                         id: searchDebounce
+                                         interval: Timing.debounceFast
+-                                        onTriggered: {
+-                                            if (searchField.text === root.searchQuery)
+-                                                return;
+-                                            if (!root.fzfFinder)
+-                                                root.initFinder();
+-                                            root.searchQuery = searchField.text;
+-                                            root.selectedIndex = -1;
+-                                        }
++                                        onTriggered: root.searchFor(searchField.text)
+                                     }
+                                 }
+                             }

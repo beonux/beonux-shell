@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Common
+import qs.Services
 import "../Common/ClockPlace.js" as ClockPlace
 
 // The time zone of this computer, for the question of the first start. Nothing is looked up on the internet.
@@ -17,6 +18,8 @@ Singleton {
     property string zone: ""
     property var places: []
     property bool failed: false
+    // The city that the weather has from here and not from a person.
+    property string ourWeather: ClockPlace.firstWeather
 
     function choose(chosen: string) {
         if (setter.running || !places.includes(chosen))
@@ -29,14 +32,17 @@ Singleton {
     // The weather starts with London. It follows the clock as long as nobody has given it a place.
     function moveWeather(chosen: string) {
         const point = ClockPlace.pointOf(chosen, table.text());
-        if (point && !SettingsData.useAutoLocation && SessionData.weatherLocation === ClockPlace.firstWeather)
-            SessionData.setWeatherLocation(ClockPlace.cityOf(chosen), point);
+        if (point && !SettingsData.useAutoLocation && SessionData.weatherLocation === ourWeather) {
+            ourWeather = ClockPlace.cityOf(chosen);
+            SessionData.setWeatherLocation(ourWeather, point);
+        }
     }
 
     FileView {
         id: table
         path: "/usr/share/zoneinfo/zone.tab"
         printErrors: false
+        blockLoading: true
     }
 
     Process {
@@ -54,7 +60,7 @@ Singleton {
         running: true
         command: ["timedatectl", "list-timezones"]
         stdout: StdioCollector {
-            onStreamFinished: root.places = ClockPlace.placesIn(this.text)
+            onStreamFinished: root.places = ClockPlace.placesIn(this.text, table.text())
         }
     }
 
@@ -76,6 +82,7 @@ Singleton {
             root.zone = chosen;
             // QML keeps the old zone until it is told.
             Date.timeZoneUpdated();
+            SessionService.zoneMoved();
             root.moveWeather(chosen);
         }
     }

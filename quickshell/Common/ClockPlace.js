@@ -18,9 +18,11 @@ function cityOf(zone) {
     return nameOf(zone).split(",")[0];
 }
 
-// Every place in the answer of `timedatectl list-timezones`. A zone without a region, such as EST, is no place.
-function placesIn(answer) {
-    return answer.split("\n").map(line => line.trim()).filter(zone => zone.includes("/") && !zone.startsWith("Etc/")).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+// Every place in the answer of `timedatectl list-timezones`. The answer also has old names, such as Brazil/Acre, and
+// zones that are no place, such as EST. The list of the system, zone.tab, has each place once.
+function placesIn(answer, table) {
+    const known = new Set(table.split("\n").map(row => row.split("\t")[2]));
+    return answer.split("\n").map(line => line.trim()).filter(zone => known.has(zone)).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
 }
 
 // Degrees from `+4852` or `-0740023`: two or three digits, then minutes, then maybe seconds.
