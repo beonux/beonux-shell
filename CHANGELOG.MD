@@ -1,5 +1,8 @@
 # beonux shell 0.0.1 (unreleased)
 
+- A panel goes up when the keyboard on the screen would cover the field that a person types in, such as the new task of the calendar.
+- After the first touch, the rows of every menu and the filters of the launcher are at least 44 pixels high and wide. The keyboard button leaves while a panel is open.
+- The launcher puts the name that was typed first, also when it is a page of System Settings.
 - Asking for updates of apps loads 1.9 MB from Flathub. It loaded 55.6 MB on each day without an update.
 - The keyboard on the screen opens by itself when a finger goes into a field for text, and closes when the field is left.
 - The lock screen has the keyboard of the desktop: the person's own layout, with accents.

@@ -94,6 +94,18 @@ function score(item, query, frecencyData) {
 // From this score on the words that were typed start a word of the item: 3000 and the lowest bonus. One that
 // only holds them somewhere has 500, and with every bonus no more than 3500.
 const sureScore = 3600;
+// The words are the whole name, or start a word of it, whatever else speaks for the item.
+const exactScore = 10000;
+const startScore = 3000;
+
+// How well the name fits: 2 is the name itself, 1 a word of it, 0 less. The search of the settings gives its
+// results a score of its own, which says nothing about that.
+function fits(item, preparedQuery, itemScore) {
+    const named = SearchMatch.textScore(preparedName(item), preparedQuery);
+    if (named >= exactScore)
+        return 2;
+    return named >= startScore || itemScore >= sureScore ? 1 : 0;
+}
 
 function scoreItems(items, query, getFrecencyFn) {
     var scored = [];
@@ -114,7 +126,7 @@ function scoreItems(items, query, getFrecencyFn) {
             scored.push({
                 item: item,
                 score: itemScore,
-                sure: !!query && itemScore >= sureScore,
+                sure: query ? fits(item, preparedQuery, itemScore) : 0,
                 order: scored.length
             });
         }
@@ -142,7 +154,7 @@ function groupBySection(scoredItems, sectionOrder, sortAlphabetically, maxPerSec
             icon: sectionOrder[i].icon,
             priority: sectionOrder[i].priority,
             items: [],
-            sure: false,
+            sure: 0,
             collapsed: false,
             flatStartIndex: 0
         };
@@ -156,7 +168,7 @@ function groupBySection(scoredItems, sectionOrder, sortAlphabetically, maxPerSec
             section = sections["apps"];
         if (section && section.items.length < limit) {
             section.items.push(item);
-            section.sure = section.sure || !!scoredItem.sure;
+            section.sure = Math.max(section.sure, scoredItem.sure || 0);
         }
     }
 
@@ -172,8 +184,8 @@ function groupBySection(scoredItems, sectionOrder, sortAlphabetically, maxPerSec
         }
     }
 
-    // "son" is the page Son, and not first the app that has these letters inside Visionneur.
-    return result.filter(section => section.sure).concat(result.filter(section => !section.sure));
+    // "son" is the page Son, and not first an app that has these letters somewhere. Groups that fit as well stay in order.
+    return result.sort((a, b) => b.sure - a.sure);
 }
 
 function flattenSections(sections) {

@@ -99,6 +99,11 @@
 
      readonly property color outlineButton: theme?.outlineButton ?? withAlpha(outline, 0.5)
      readonly property real layerOutlineOpacity: theme?.layerOutlineOpacity ?? 0
+@@ -266,3 +266,3 @@ Singleton {
+     readonly property real menuItemIconSize: densityLevel < -1 ? iconSizeSmall : iconSizeMedium
+-    readonly property real menuRowHeight: Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS
++    readonly property real menuRowHeight: Math.max(Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS, theme?.smallestTarget ?? 0)
+     readonly property real menuPadding: spacingS + densityLevel * spacingXXS
 @@ -297,7 +297,7 @@ Singleton {
      readonly property real fontSizeXXLarge: theme?.fontSizeXXLarge ?? 28
      readonly property real fontSizeDisplay: theme?.fontSizeDisplay ?? 36
@@ -797,3 +802,19 @@
                                      }
                                  }
                              }
+--- a/DCommon/Widgets/DFilterChips.qml
++++ b/DCommon/Widgets/DFilterChips.qml
+@@ -98,5 +98,5 @@ Flow {
+             readonly property real leadingPadding: hasLeadingIcon ? root.chipPadding * 0.5 : root.chipPadding
+ 
+-            width: contentRow.implicitWidth + leadingPadding + root.chipPadding
++            width: Math.max(contentRow.implicitWidth + leadingPadding + root.chipPadding, Style.theme?.smallestTarget ?? 0)
+             height: root.chipHeight
+             radius: root.chipRadius
+@@ -137,5 +137,5 @@ Flow {
+                 id: contentRow
+                 anchors.left: parent.left
+-                anchors.leftMargin: chip.leadingPadding
++                anchors.leftMargin: chip.leadingPadding + (chip.width - implicitWidth - chip.leadingPadding - root.chipPadding) / 2
+                 anchors.verticalCenter: parent.verticalCenter
+                 spacing: Style.spacingS

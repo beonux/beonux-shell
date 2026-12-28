@@ -1249,7 +1249,25 @@ Item {
         return Theme.snap(connected ? _connectedAlignedY(overTop, overBottom, height) : _standaloneAlignedY(overTop, overBottom, height), dpr);
     }
 
-    readonly property real alignedY: alignedYFor(topOverflow + sideTopOverflow, bottomOverflow + sideBottomOverflow)
+    readonly property real alignedY: Theme.snap(alignedYFor(topOverflow + sideTopOverflow, bottomOverflow + sideBottomOverflow) - keyboardLift, dpr)
+
+    // How far the body goes up so that no keyboard on the screen covers the field that hears it.
+    property real keyboardLift: 0
+    readonly property real _freeHeight: screen ? NiriService.heightAbove(screen) : screenHeight
+    readonly property Item _typingField: focusHelper.Window.activeFocusItem
+
+    on_FreeHeightChanged: _liftAboveKeyboard()
+    on_TypingFieldChanged: _liftAboveKeyboard()
+
+    function _liftAboveKeyboard() {
+        const field = _typingField;
+        if (_freeHeight >= screenHeight || field?.cursorRectangle === undefined) {
+            keyboardLift = 0;
+            return;
+        }
+        const low = field.mapToItem(contentContainer, 0, field.height).y + alignedYFor(topOverflow + sideTopOverflow, bottomOverflow + sideBottomOverflow);
+        keyboardLift = Math.max(0, low + Theme.spacingL - _freeHeight);
+    }
 
     function _maxBodyWidthFor(startGap, endGap, anchorX) {
         switch (effectiveBarPosition) {

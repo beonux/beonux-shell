@@ -48,6 +48,17 @@ Scope {
         }
     }
 
+    // The panel that is open on this screen, or null.
+    property var panel: null
+
+    Connections {
+        target: PopoutManager
+
+        function onPopoutChanged() {
+            root.panel = PopoutManager.getActivePopout(root.glass);
+        }
+    }
+
     onOpenChanged: forField = forField && open
 
     Binding {
@@ -68,7 +79,8 @@ Scope {
     }
 
     Loader {
-        active: root.allowed && !root.open && root.touched !== ""
+        // A panel may reach under it, and opens the keyboard itself when a finger goes into its field.
+        active: root.allowed && !root.open && root.touched !== "" && !root.panel?.shouldBeVisible
 
         sourceComponent: PanelWindow {
             screen: root.glass

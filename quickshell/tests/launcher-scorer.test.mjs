@@ -49,6 +49,10 @@ test("a group with the word itself comes before one that only has its letters in
         Array.from(scorer.groupBySection(scorer.scoreItems(items, query, used), order, false, 50), group => group.id);
     assert.deepEqual(groups([viewer, sound], "son"), ["settings", "apps"]);
     assert.deepEqual(groups([viewer, { ...sound, name: "Le son" }], "son", null), ["settings", "apps"]);
-    assert.deepEqual(groups([{ ...viewer, name: "Sonate" }, sound], "son"), ["apps", "settings"]);
+    assert.deepEqual(groups([{ ...viewer, name: "Sonate" }, { ...sound, name: "Le son" }], "son"), ["apps", "settings"], "both start a word");
+    const papers = { ...viewer, name: "Papiers", keywords: ["son"] };
+    assert.deepEqual(groups([papers, sound], "son", null), ["settings", "apps"], "the name itself comes before a word that describes");
+    assert.deepEqual(groups([{ ...viewer, name: "Sonate" }, { ...sound, _preScored: 900 }], "son"), ["settings", "apps"], "found by the search of the settings");
+    assert.deepEqual(groups([viewer, { ...sound, name: "Le son", _preScored: 900 }], "son", null), ["settings", "apps"]);
     assert.deepEqual(groups([viewer, sound], ""), ["apps", "settings"], "nothing is typed");
 });
