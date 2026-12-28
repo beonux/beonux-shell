@@ -1155,7 +1155,8 @@ Singleton {
     readonly property real notificationCardPadding: spacingM
     readonly property real notificationCardPaddingCompact: spacingS
 
-    readonly property real stateLayerHover: 0.08
+    // At 0.08 the quiet text of a row under the pointer fell to 6.9:1.
+    readonly property real stateLayerHover: 0.04
     readonly property real stateLayerFocus: 0.1
     readonly property real stateLayerPressed: 0.1
     readonly property real stateLayerDrag: 0.16

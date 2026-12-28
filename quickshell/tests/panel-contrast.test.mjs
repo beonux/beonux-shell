@@ -46,3 +46,13 @@ test("the text of an error or a warning is 7:1, also in its box for details", ()
             }
     }
 });
+
+test("the quiet text of a row stays 7:1 under the pointer", () => {
+    const strength = Number(theme.match(/stateLayerHover: ([\d.]+)/)[1]);
+    for (const isLight of [true, false]) {
+        const { surface, surfaceText, surfaceVariantText } = Beonux.palette(isLight, false);
+        const part = (colour, i) => parseInt(colour.slice(i, i + 2), 16);
+        const row = "#" + [1, 3, 5].map(i => Math.round(part(surface, i) * (1 - strength) + part(surfaceText, i) * strength).toString(16).padStart(2, "0")).join("");
+        assert.ok(contrast(surfaceVariantText, row) >= 7, `${row}: ${contrast(surfaceVariantText, row)}`);
+    }
+});
