@@ -1540,7 +1540,7 @@ Item {
             spacing: Theme.spacingM
 
             // Nothing was found, and files were not looked at: a person can allow that from here.
-            readonly property bool offersFiles: !root.controller?.activePluginId && Found.offers(root.controller?.searchMode ?? "all", root.controller?.searchQuery ?? "", DSearchService.dsearchAvailable, DSearchService.filesAllowed)
+            readonly property bool offersFiles: !DSearchService.slow && !root.controller?.activePluginId && Found.offers(root.controller?.searchMode ?? "all", root.controller?.searchQuery ?? "", DSearchService.dsearchAvailable, DSearchService.filesAllowed)
 
             DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -1583,6 +1583,8 @@ Item {
                 function getEmptyText() {
                     if (root.controller?.activePluginName)
                         return I18n.tr("No results found");
+                    if (DSearchService.slow)
+                        return I18n.tr("Searching. The first time takes a little longer.");
                     if (emptyColumn.offersFiles)
                         return I18n.tr("Nothing found. Beonux does not look in your files yet.");
                     var mode = root.controller?.searchMode ?? "all";

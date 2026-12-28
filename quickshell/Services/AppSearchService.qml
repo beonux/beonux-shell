@@ -272,7 +272,7 @@ Singleton {
                 comment: I18n.tr("Make a QR code from text or a link"),
                 action: "ipc:qr-generator",
                 categories: ["Utility"],
-                defaultTrigger: "qrg",
+                defaultTrigger: "qr",
                 isLauncher: true,
                 viewMode: "list",
                 viewModeEnforced: true

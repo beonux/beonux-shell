@@ -390,6 +390,10 @@ Item {
                     return false;
                 }
 
+                function windowOwner(toplevel) {
+                    return ApplicationModel.ownerId(Paths.moddedAppId(toplevel.appId || "unknown"), DesktopEntries.applications.values);
+                }
+
                 function getCoreAppData(appId) {
                     if (typeof AppSearchService === "undefined")
                         return null;
@@ -437,7 +441,7 @@ Item {
                     }
 
                     sortedToplevels.forEach((toplevel, index) => {
-                        const identity = ApplicationModel.windowIdentity(toplevel, Paths.moddedAppId(toplevel.appId || "unknown"), AppSearchService.coreApps || []);
+                        const identity = ApplicationModel.windowIdentity(toplevel, windowOwner(toplevel), AppSearchService.coreApps || []);
                         const appId = identity.appId;
                         const coreAppData = identity.coreAppData;
                         const folderKey = folderOwners.get(appId);
@@ -531,7 +535,7 @@ Item {
 
                     sortedToplevels.forEach((toplevel, index) => {
                         const uniqueKey = CompositorService.windowKey(toplevel);
-                        const identity = ApplicationModel.windowIdentity(toplevel, Paths.moddedAppId(toplevel.appId || "unknown"), AppSearchService.coreApps || []);
+                        const identity = ApplicationModel.windowIdentity(toplevel, windowOwner(toplevel), AppSearchService.coreApps || []);
                         const finalAppId = identity.appId;
                         const coreAppData = identity.coreAppData;
                         const isCoreApp = identity.isCoreApp;

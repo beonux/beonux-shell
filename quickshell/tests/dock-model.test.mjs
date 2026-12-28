@@ -57,6 +57,15 @@ test("foldered apps map to their folder so their windows join the folder button"
     assert.equal(model.folderItem("folder:f", folder).isRunning, false);
 });
 
+test("a window goes to the app whose entry names it", () => {
+    const entries = [{ id: "com.google.Chrome", startupClass: "Google-chrome" }, { id: "kitty", startupClass: "kitty" },
+        { id: "one", startupClass: "same" }, { id: "two", startupClass: "same" }, { id: "bare" }];
+    const owner = id => model.ownerId(id, entries);
+    assert.deepEqual(["google-chrome", "kitty", "bare"].map(owner), ["com.google.Chrome", "kitty", "bare"]);
+    assert.deepEqual(["same", "unknown", ""].map(owner), ["same", "unknown", ""], "two apps claim it, or none");
+    assert.equal(model.ownerId("kitty", null), "kitty");
+});
+
 test("the windows of the desktop that open, save and print are not apps", () => {
     const names = ["xdg-desktop-portal-gnome", "xdg-desktop-portal-gtk", "org.gnome.Nautilus", "kitty", ""];
     assert.deepEqual(names.filter(appId => !model.isHelper({ appId }, [])), ["org.gnome.Nautilus", "kitty", ""]);

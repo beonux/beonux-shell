@@ -16,9 +16,19 @@ Singleton {
 
     property bool dsearchAvailable: false
     property bool filesAllowed: false
+    // The first search reads every file, and a person should know why it takes long.
+    readonly property bool slow: _busy && _late
+    property bool _late: false
     property bool _checked: false
     property bool _busy: false
     property var _next: null
+
+    Timer {
+        interval: 610
+        running: root._busy
+        onRunningChanged: root._late = false
+        onTriggered: root._late = true
+    }
 
     Process {
         id: checkProcess

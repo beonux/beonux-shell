@@ -38,6 +38,16 @@ DFloatingWindow {
     // However it is closed, it has been seen.
     onClosed: finish()
 
+    // It lies above the other windows, so it goes when a person has opened one.
+    Connections {
+        target: FirstLaunchService
+        enabled: root.visible && !root.checking
+
+        function onAppOpened() {
+            root.finish();
+        }
+    }
+
     FocusScope {
         anchors.fill: parent
         focus: true

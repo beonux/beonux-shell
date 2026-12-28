@@ -45,3 +45,25 @@ test("a search that found nothing offers to look in files, where a person search
     const list = readFileSync(new URL("../Modals/DLauncherV2/ResultsList.qml", import.meta.url), "utf8");
     assert.match(list, /visible: emptyColumn\.offersFiles[\s\S]{0,200}SystemSettings\.open\("ai"\)/);
 });
+
+test("a long search says so, and does not say that files are left out", () => {
+    const service = readFileSync(new URL("../Services/DSearchService.qml", import.meta.url), "utf8");
+    assert.match(service, /slow: _busy && _late/);
+    const list = readFileSync(new URL("../Modals/DLauncherV2/ResultsList.qml", import.meta.url), "utf8");
+    assert.match(list, /offersFiles: !DSearchService\.slow && /);
+    assert.match(list, /if \(DSearchService\.slow\)\s+return I18n\.tr\("Searching\. The first time takes a little longer\."\)/);
+});
+
+test("a QR code is made when asked, and not from every word", () => {
+    const { SPEC } = loadScript(new URL("../Common/settings/SettingsSpec.js", import.meta.url));
+    assert.equal(SPEC.launcherPluginVisibility.def.dms_qr_generator.allowWithoutTrigger, false);
+    const service = readFileSync(new URL("../Services/AppSearchService.qml", import.meta.url), "utf8");
+    assert.equal(service.slice(service.indexOf('"dms_qr_generator": {')).match(/defaultTrigger: "(.*)"/)[1], "qr");
+});
+
+test("the welcome goes when a person opens an app", () => {
+    const welcome = readFileSync(new URL("../Modals/Greeter/GreeterModal.qml", import.meta.url), "utf8");
+    assert.match(welcome, /enabled: root\.visible && !root\.checking\s+function onAppOpened\(\)/);
+    const service = readFileSync(new URL("../Services/FirstLaunchService.qml", import.meta.url), "utf8");
+    assert.match(service, /onObjectInsertedPost\(toplevel\) \{\s+if \(toplevel\.appId && !Paths\.isDmsAppId\(toplevel\.appId\)\)\s+root\.appOpened\(\)/);
+});

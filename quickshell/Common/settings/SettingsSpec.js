@@ -2096,8 +2096,13 @@ var LOCAL_SPEC = {
     screenshotScrollInterval: {
         def: 45
     },
+    // A QR code can be made of any word, so it would answer every search.
     launcherPluginVisibility: {
-        def: {}
+        def: {
+            dms_qr_generator: {
+                allowWithoutTrigger: false
+            }
+        }
     },
     launcherPluginOrder: {
         def: []
