@@ -706,11 +706,20 @@ FocusScope {
                     return root.parentModal.isClosing ? 0 : 1;
                 }
 
+                PluginAnswer {
+                    id: pluginAnswer
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    controller: root.controller
+                    most: parent.height / 1.618
+                }
+
                 ResultsList {
                     id: resultsList
                     focusReturnTarget: searchField
                     keyForwardTargets: [root]
                     anchors.fill: parent
+                    anchors.topMargin: pluginAnswer.height
                     resizing: actionPanel.animating
                     controller: root.controller
                     leadingSectionHeaderAtBottom: contentHolder.inverted

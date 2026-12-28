@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The launcher asks Beonux AI what it does not find, with Enter or a button.
 - The panel of the clock stays between the bar and the dock, and scrolls. It covered the bar on a small screen.
 - 75 texts that were still in English on a French computer are in French, such as the page about the quality of the air.
 - A panel goes up when the keyboard on the screen would cover the field that a person types in, such as the new task of the calendar.

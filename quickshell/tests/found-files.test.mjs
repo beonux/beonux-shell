@@ -46,6 +46,26 @@ test("a search that found nothing offers to look in files, where a person search
     assert.match(list, /visible: emptyColumn\.offersFiles[\s\S]{0,200}SystemSettings\.open\("ai"\)/);
 });
 
+test("what the launcher does not find is asked with Enter or a touch", () => {
+    for (const [mode, query, trigger, asked] of [
+        ["all", " how do i lock ", "?", "? how do i lock"],
+        ["all", "? how", "?", ""],
+        ["all", "x", "?", ""],
+        ["apps", "how do i lock", "?", ""],
+        ["all", "how do i lock", null, ""]
+    ])
+        assert.equal(Found.question(mode, query, trigger), asked, `${mode} ${query}`);
+    const controller = readFileSync(new URL("../Modals/DLauncherV2/Controller.qml", import.meta.url), "utf8");
+    assert.match(controller, /else if \(!isSearching && !isFileSearching\) \{\s+askAssistant\(\);/);
+    const list = readFileSync(new URL("../Modals/DLauncherV2/ResultsList.qml", import.meta.url), "utf8");
+    for (const name of ["LauncherContent", "SpotlightLauncherContent"])
+        assert.match(readFileSync(new URL(`../Modals/DLauncherV2/${name}.qml`, import.meta.url), "utf8"), /PluginAnswer \{[\s\S]+ResultsList \{[\s\S]{0,450}pluginAnswer\.height/, "an answer stands there in full");
+    assert.match(list, /pluginInstances\[root\.controller\.activePluginId\]\?\.waiting \|\| /);
+    const { SPEC } = loadScript(new URL("../Common/settings/SettingsSpec.js", import.meta.url));
+    assert.equal(SPEC.launcherPluginVisibility.def.beonuxAI.allowWithoutTrigger, false, "a model is not asked about every word");
+    assert.match(list, /question[\s\S]{0,200}onClicked: root\.controller\.askAssistant\(\)/);
+});
+
 test("a long search says so, and does not say that files are left out", () => {
     const service = readFileSync(new URL("../Services/DSearchService.qml", import.meta.url), "utf8");
     assert.match(service, /slow: _busy && _late/);

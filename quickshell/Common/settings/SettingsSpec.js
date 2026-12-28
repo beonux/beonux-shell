@@ -2101,6 +2101,10 @@ var LOCAL_SPEC = {
         def: {
             dms_qr_generator: {
                 allowWithoutTrigger: false
+            },
+            // It may ask a model, which is too much for each word that is typed.
+            beonuxAI: {
+                allowWithoutTrigger: false
             }
         }
     },

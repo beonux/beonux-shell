@@ -1582,7 +1582,7 @@ Item {
 
                 function getEmptyText() {
                     if (root.controller?.activePluginName)
-                        return I18n.tr("No results found");
+                        return PluginService.pluginInstances[root.controller.activePluginId]?.waiting || I18n.tr("No results found");
                     if (DSearchService.slow)
                         return I18n.tr("Searching. The first time takes a little longer.");
                     if (emptyColumn.offersFiles)
@@ -1615,6 +1615,13 @@ Item {
                         return I18n.tr("No results found");
                     }
                 }
+            }
+
+            DButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: !root.controller?.isSearching && !root.controller?.isFileSearching && !!root.controller?.question
+                text: I18n.tr("Ask Beonux AI", "button that asks the assistant what the launcher did not find")
+                onClicked: root.controller.askAssistant()
             }
 
             DButton {

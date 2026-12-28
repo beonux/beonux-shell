@@ -12,6 +12,7 @@ import "NavigationHelpers.js" as Nav
 import "ItemTransformers.js" as Transform
 import "LiveSections.js" as Live
 import "../../Common/settings/LauncherFolders.js" as FolderModel
+import "../../Common/FoundFiles.js" as Found
 import qs.Modals.DLauncherV2.Components
 
 Item {
@@ -3018,10 +3019,20 @@ Item {
                     return;
                 _sendDmenuFreeText(searchQuery);
                 itemExecuted();
+            } else if (!isSearching && !isFileSearching) {
+                askAssistant();
             }
             return;
         }
         executeItem(selectedItem, true, newInstance);
+    }
+
+    // What a person typed that nothing here is called, as a question to Beonux AI.
+    readonly property string question: activePluginId ? "" : Found.question(searchMode, searchQuery, PluginService.getPluginTrigger("beonuxAI"))
+
+    function askAssistant() {
+        if (question)
+            searchQueryRequested(question);
     }
 
     function acceptDmenuCustomText() {

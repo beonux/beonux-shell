@@ -27,6 +27,12 @@ function read(text, exitCode) {
     }
 }
 
+// The search that asks Beonux AI what found nothing, or nothing to ask. "trigger" is what a question starts with.
+function question(mode, query, trigger) {
+    const asked = query.trim();
+    return trigger && mode === "all" && asked.length > 1 && !asked.startsWith(trigger) ? `${trigger} ${asked}` : "";
+}
+
 // Whether an empty search should offer to look in files too. A word of one letter is not looked for.
 function offers(mode, query, available, allowed) {
     return available && !allowed && (mode === "all" || mode === "files") && query.trim().length > 1;
