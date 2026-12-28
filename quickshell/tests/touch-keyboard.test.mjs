@@ -77,3 +77,14 @@ test("from the first finger on, nothing that is pressed is smaller than 44", () 
     assert.match(read("../Modals/DLauncherV2/Components/LauncherMetrics.qml"), /modeChipHeight: Math\.max\(.*, Theme\.smallestTarget\)/);
     assert.match(read("../Modules/TouchKeyboard/TouchKeyboard.qml"), /Theme\.fingersUsed = Theme\.fingersUsed \|\| touched !== ""/);
 });
+
+test("the launcher and a question stand above the keyboard", () => {
+    const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
+    assert.equal(Keys.full(1024), 5 * 50 + 6);
+    assert.equal(Keys.full(1920), 5 * 61 + 6);
+    const launcher = read("../Modals/DLauncherV2/DLauncherV2ModalHost.qml");
+    assert.match(launcher, /spotlightY\(freeHeight,/);
+    assert.match(launcher, /freeHeight: effectiveScreen \? NiriService\.heightAbove\(effectiveScreen\)/);
+    assert.match(read("../Modals/Common/DModalHost.qml"), /NiriService\.heightAbove\(effectiveScreen\)/);
+    assert.equal(read("../Modals/DLauncherV2/SpotlightLauncherContent.qml").match(/parentModal\?\.freeHeight/g).length, 2);
+});

@@ -50,6 +50,12 @@ Singleton {
 
     // The screen that shows a keyboard now; empty when none does.
     property string keyboardOutput: ""
+    property real keyboardHeight: 0
+
+    // How high the part of this screen is that no keyboard covers.
+    function heightAbove(screen) {
+        return screen.height - (screen.name === keyboardOutput ? keyboardHeight : 0);
+    }
 
     property bool touchpadEnabled: true
     property bool _touchpadStateInitialized: false

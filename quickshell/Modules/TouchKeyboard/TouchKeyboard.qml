@@ -28,6 +28,12 @@ Scope {
         value: root.allowed && root.open ? root.glass.name : ""
     }
 
+    Binding {
+        target: NiriService
+        property: "keyboardHeight"
+        value: root.allowed && root.open ? Keys.full(root.glass.width) : 0
+    }
+
     onTouchedChanged: {
         glass = Quickshell.screens.find(s => s.name === touched) ?? glass;
         Theme.fingersUsed = Theme.fingersUsed || touched !== "";
@@ -86,7 +92,7 @@ Scope {
 
             property var rows: []
             property var held: Keys.nothing
-            readonly property int space: 6
+            readonly property int space: Keys.gap
             readonly property int row: Keys.height(width)
             readonly property real unit: (width - space) / Keys.wide
 
@@ -129,7 +135,7 @@ Scope {
                 right: true
                 bottom: true
             }
-            implicitHeight: 5 * (row + space) + space
+            implicitHeight: Keys.full(width)
 
             DCommon.DSocket {
                 id: way

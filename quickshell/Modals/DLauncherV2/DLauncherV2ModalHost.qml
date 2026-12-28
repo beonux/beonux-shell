@@ -160,6 +160,7 @@ Item {
     readonly property var effectiveScreen: contentWindow.screen
     readonly property real screenWidth: effectiveScreen?.width ?? Theme.mediumBreakpoint * 2
     readonly property real screenHeight: effectiveScreen?.height ?? Theme.mediumBreakpoint
+    readonly property real freeHeight: effectiveScreen ? NiriService.heightAbove(effectiveScreen) : screenHeight
     readonly property real dpr: effectiveScreen ? CompositorService.getScreenScale(effectiveScreen) : 1
     readonly property bool useBackgroundDarken: !connected && !FrameTransitionState.effectiveFrameEnabled && SettingsData.modalDarkenBackground
     readonly property bool usesOverlayLayer: useBackgroundDarken || SettingsData.launcherUseOverlayLayer || triggerUsesOverlayLayer
@@ -177,7 +178,7 @@ Item {
     readonly property int baseHeight: LauncherMetrics.sizeHeight(_dmenuSizeOverride || SettingsData.dankLauncherV2Size, paintedBorderWidth, !_dmenuActive && LauncherMetrics.footerShown(SettingsData.dankLauncherV2Size))
     readonly property real _contentImplicitH: launcherContentLoader.item?.implicitHeight ?? LauncherMetrics.pillHeight
     readonly property int modalWidth: Math.min(spotlight ? (_dmenuSizeOverride ? LauncherMetrics.sizeWidth(_dmenuSizeOverride) : LauncherMetrics.spotlightWidth) : baseWidth, screenWidth - LauncherMetrics.screenMargin)
-    readonly property int modalHeight: spotlight ? _contentImplicitH : Math.min(baseHeight, screenHeight - LauncherMetrics.screenMargin)
+    readonly property int modalHeight: spotlight ? _contentImplicitH : Math.min(baseHeight, freeHeight - LauncherMetrics.screenMargin)
 
     readonly property string preferredConnectedBarSide: SettingsData.launcherEmergeSide(effectiveScreen)
 
@@ -251,8 +252,8 @@ Item {
         if (frameOwnsConnectedChrome)
             return _connectedModalPos.y;
         if (!spotlight)
-            return (screenHeight - modalHeight) / 2;
-        return LauncherMetrics.spotlightY(screenHeight, _frameEdgeInset("top"), _frameEdgeInset("bottom"));
+            return (freeHeight - modalHeight) / 2;
+        return LauncherMetrics.spotlightY(freeHeight, _frameEdgeInset("top"), _frameEdgeInset("bottom"));
     }
 
     readonly property bool connectedSurfaceOverride: frameOwnsConnectedChrome

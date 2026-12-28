@@ -82,6 +82,13 @@ function repeats(key) {
     return key.says !== null || [back, space, left, up, right, down].includes(key.code);
 }
 
+const gap = 6;
+
+// The whole keyboard, five rows of keys.
+function full(width) {
+    return 5 * (height(width) + gap) + gap;
+}
+
 // A key is as wide as the screen lets it be, and lower by the golden ratio, but a finger always finds it.
 function height(width) {
     return Math.max(44, Math.min(55, Math.round(width / wide / 1.618)));
