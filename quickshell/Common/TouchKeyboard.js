@@ -110,7 +110,7 @@ function after(held) {
 
 // These go on while the finger stays, as on any keyboard.
 function repeats(key) {
-    return key.says !== null || [back, space, left, up, right, down].includes(key.code);
+    return [back, left, up, right, down].includes(key.code);
 }
 
 const gap = 6;

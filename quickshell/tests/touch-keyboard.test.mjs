@@ -45,11 +45,11 @@ test("Shift is for one key, or for all until it is touched again", () => {
     assert.equal(Keys.hold(once, "Tab"), null);
 });
 
-test("signs and arrows go on, Enter and Escape do not", () => {
+test("only what goes back or along goes on: a busy computer writes no letter twice", () => {
     const all = Keys.rows(told(1)).flat();
     const goes = name => Keys.repeats(all.find(key => key.name === name));
-    assert.deepEqual(["Backspace", "Left", "Enter", "Esc", "Tab"].map(goes), [true, true, false, false, false]);
-    assert.ok(Keys.repeats(all[0]));
+    assert.deepEqual(["Backspace", "Left", "Space", "Enter", "Esc", "Tab"].map(goes), [true, true, false, false, false, false]);
+    assert.ok(!Keys.repeats(all[0]));
 });
 
 test("a finger finds every key on a screen from 750 wide", () => {

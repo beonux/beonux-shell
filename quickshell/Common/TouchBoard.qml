@@ -146,7 +146,8 @@ Item {
                             onRunningChanged: again = false
                             onTriggered: {
                                 again = true;
-                                board.type(key.modelData);
+                                // The finger may have left while the computer was busy.
+                                Qt.callLater(() => key.down && board.type(key.modelData));
                             }
                         }
                     }
