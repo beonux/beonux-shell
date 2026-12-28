@@ -38,3 +38,17 @@ test("prepared name retention is bounded for both many short names and long name
     assert.notEqual(scorer.preparedName(first), prepared);
     assert.deepEqual(results(scorer, [first], "first"), [["first", 10000, 0]]);
 });
+
+test("a group with the word itself comes before one that only has its letters inside", () => {
+    const scorer = loadScript(scorerUrl);
+    const order = [{ id: "apps" }, { id: "settings" }];
+    const viewer = { ...item("Visionneur de documents"), type: "app", section: "apps" };
+    const sound = { ...item("Son"), type: "setting", section: "settings" };
+    const often = () => ({ usageCount: 1000 });
+    const groups = (items, query, used = often) =>
+        Array.from(scorer.groupBySection(scorer.scoreItems(items, query, used), order, false, 50), group => group.id);
+    assert.deepEqual(groups([viewer, sound], "son"), ["settings", "apps"]);
+    assert.deepEqual(groups([viewer, { ...sound, name: "Le son" }], "son", null), ["settings", "apps"]);
+    assert.deepEqual(groups([{ ...viewer, name: "Sonate" }, sound], "son"), ["apps", "settings"]);
+    assert.deepEqual(groups([viewer, sound], ""), ["apps", "settings"], "nothing is typed");
+});

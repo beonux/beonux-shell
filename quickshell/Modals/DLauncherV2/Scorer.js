@@ -91,6 +91,10 @@ function score(item, query, frecencyData) {
     return textScore + usageBonus + typeBonus;
 }
 
+// From this score on the words that were typed start a word of the item: 3000 and the lowest bonus. One that
+// only holds them somewhere has 500, and with every bonus no more than 3500.
+const sureScore = 3600;
+
 function scoreItems(items, query, getFrecencyFn) {
     var scored = [];
     var preparedQuery = SearchMatch.prepareQuery(query);
@@ -110,6 +114,7 @@ function scoreItems(items, query, getFrecencyFn) {
             scored.push({
                 item: item,
                 score: itemScore,
+                sure: !!query && itemScore >= sureScore,
                 order: scored.length
             });
         }
@@ -137,6 +142,7 @@ function groupBySection(scoredItems, sectionOrder, sortAlphabetically, maxPerSec
             icon: sectionOrder[i].icon,
             priority: sectionOrder[i].priority,
             items: [],
+            sure: false,
             collapsed: false,
             flatStartIndex: 0
         };
@@ -145,12 +151,12 @@ function groupBySection(scoredItems, sectionOrder, sortAlphabetically, maxPerSec
     for (var i = 0; i < scoredItems.length; i++) {
         var scoredItem = scoredItems[i];
         var item = scoredItem.item;
-        var sectionId = item.section || "apps";
-
-        if (sections[sectionId] && sections[sectionId].items.length < limit) {
-            sections[sectionId].items.push(item);
-        } else if (sections["apps"] && sections["apps"].items.length < limit) {
-            sections["apps"].items.push(item);
+        var section = sections[item.section || "apps"];
+        if (!section || section.items.length >= limit)
+            section = sections["apps"];
+        if (section && section.items.length < limit) {
+            section.items.push(item);
+            section.sure = section.sure || !!scoredItem.sure;
         }
     }
 
@@ -166,7 +172,8 @@ function groupBySection(scoredItems, sectionOrder, sortAlphabetically, maxPerSec
         }
     }
 
-    return result;
+    // "son" is the page Son, and not first the app that has these letters inside Visionneur.
+    return result.filter(section => section.sure).concat(result.filter(section => !section.sure));
 }
 
 function flattenSections(sections) {
