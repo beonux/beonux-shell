@@ -1,6 +1,6 @@
 {
   "name": "Beonux Dusk",
-  "primary": "#9CA2FF",
+  "primary": "#ACB2FF",
   "primaryText": "#FFFFFF",
   "primaryContainer": "#4448C1",
   "secondary": "#A9AEEA",
@@ -8,7 +8,7 @@
   "surfaceText": "#F1F0F8",
   "surfaceVariant": "#1D1E33",
   "surfaceVariantText": "#B4B4CE",
-  "surfaceTint": "#9CA2FF",
+  "surfaceTint": "#ACB2FF",
   "background": "#0D0D18",
   "backgroundText": "#F1F0F8",
   "outline": "#7E80A8",

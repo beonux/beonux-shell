@@ -14,7 +14,7 @@ Item {
         hideColor: "#F2B451"
         maximizeColor: "#5AD08F"
         inactiveColor: "#404050"
-        focusColor: "#9CA2FF"
+        focusColor: "#ACB2FF"
         closeText: "Close"
         hideText: "Hide"
         maximizeText: "Maximize"

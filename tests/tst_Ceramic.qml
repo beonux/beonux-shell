@@ -21,7 +21,7 @@ TestCase {
 
     function test_modes() {
         compare(preview.text, "Dusk")
-        compare(preview.tones.primary, "#9CA2FF")
+        compare(preview.tones.primary, "#ACB2FF")
         compare(Beonux.palette(true, false).name, "Porcelain")
         compare(Beonux.palette(true, false).background, "#F2ECE3")
         compare(Beonux.palette(false, true).surfaceText, "#FFFFFF")

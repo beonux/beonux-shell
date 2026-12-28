@@ -47,12 +47,23 @@ test("the text of an error or a warning is 7:1, also in its box for details", ()
     }
 });
 
-test("the quiet text of a row stays 7:1 under the pointer", () => {
+test("quiet text and the dark accent stay 7:1 under the pointer, on every panel", () => {
     const strength = Number(theme.match(/stateLayerHover: ([\d.]+)/)[1]);
+    const part = (colour, i) => parseInt(colour.slice(i, i + 2), 16);
+    const mix = (over, ground, share) => "#" + [1, 3, 5].map(i => Math.round(part(ground, i) * (1 - share) + part(over, i) * share).toString(16).padStart(2, "0")).join("");
     for (const isLight of [true, false]) {
-        const { surface, surfaceText, surfaceVariantText } = Beonux.palette(isLight, false);
-        const part = (colour, i) => parseInt(colour.slice(i, i + 2), 16);
-        const row = "#" + [1, 3, 5].map(i => Math.round(part(surface, i) * (1 - strength) + part(surfaceText, i) * strength).toString(16).padStart(2, "0")).join("");
-        assert.ok(contrast(surfaceVariantText, row) >= 7, `${row}: ${contrast(surfaceVariantText, row)}`);
+        const colours = Beonux.palette(isLight, false);
+        const panels = isLight ? Object.values(Beonux.lightLadder(colours)) : ["#0D0D18", "#16172A", "#1D1E33"];
+        const page = isLight && Beonux.lightLadder(colours).host;
+        for (const panel of panels) {
+            const plain = mix(colours.surfaceText, panel, strength);
+            const tinted = mix(colours.primary, panel, 0.08);
+            const pairs = [["surfaceVariantText", plain]];
+            // Open (plan F213): the light accent has 6.8 on a row straight on the page.
+            if (panel !== page)
+                pairs.push(["primary", plain], ["primary", tinted]);
+            for (const [text, row] of pairs)
+                assert.ok(contrast(colours[text], row) >= 7, `${text} on ${row}: ${contrast(colours[text], row)}`);
+        }
     }
 });
