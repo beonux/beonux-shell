@@ -102,6 +102,36 @@ func TestBeonuxUpgradeTriesTheUpdateOnce(t *testing.T) {
 	}
 }
 
+func TestBeonuxUpgradeNeedsNoTerminal(t *testing.T) {
+	opts := UpgradeOptions{Targets: []Package{{Name: "beonux", Repo: RepoSystem, Backend: "beonux", ToVersion: "0.0.2"}}}
+	for _, tt := range []struct {
+		name, script, want string
+		dismissed          bool
+	}{
+		{"installed", `[ "$*" = "/usr/libexec/beonux-settings-helper version try" ]`, "", false},
+		{"dismissed", "exit 126", "exit status 126", true},
+		{"failed", "echo 'No update was found.' >&2; exit 1", "No update was found. (exit status 1)", false},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			fakeCommands(t, map[string]string{"pkexec": tt.script, "kitty": "exit 3"})
+			var log []string
+			err := beonuxBackend{}.Upgrade(context.Background(), opts, func(line string) { log = append(log, line) })
+			if got := fmt.Sprint(err); (tt.want == "" && err != nil) || (tt.want != "" && got != tt.want) {
+				t.Errorf("got %q, want %q", got, tt.want)
+			}
+			if isAuthDismissed(err) != tt.dismissed {
+				t.Errorf("dismissed: %v", !tt.dismissed)
+			}
+			if tt.name == "failed" && !reflect.DeepEqual(log, []string{"No update was found."}) {
+				t.Errorf("log %q", log)
+			}
+		})
+	}
+	if (beonuxBackend{}).RunsInTerminal() {
+		t.Error("the shell would show a terminal that is not there")
+	}
+}
+
 func TestReleaseSource(t *testing.T) {
 	dir := t.TempDir()
 	body := "[Source]\nType=url-file\nPath=https://example.org/latest\n[Target]\nPath=/EFI/Linux\n"

@@ -13,7 +13,10 @@ import (
 	"time"
 )
 
-const sysupdateDir = "/usr/lib/sysupdate.d"
+const (
+	sysupdateDir = "/usr/lib/sysupdate.d"
+	beonuxHelper = "/usr/libexec/beonux-settings-helper"
+)
 
 var (
 	errNoRelease = errors.New("no version has been released yet")
@@ -34,7 +37,7 @@ func (beonuxBackend) ID() string                         { return "beonux" }
 func (beonuxBackend) DisplayName() string                { return "beonux" }
 func (beonuxBackend) Repo() RepoKind                     { return RepoSystem }
 func (beonuxBackend) NeedsAuth() bool                    { return true }
-func (beonuxBackend) RunsInTerminal() bool               { return true }
+func (beonuxBackend) RunsInTerminal() bool               { return false }
 func (beonuxBackend) IsAvailable(_ context.Context) bool { return commandExists("beonux-update") }
 
 func (beonuxBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
@@ -118,14 +121,22 @@ func (b beonuxBackend) Upgrade(ctx context.Context, opts UpgradeOptions, onLine 
 	}
 	argv := []string{"beonux-update", "--try-once"}
 	if opts.DryRun {
-		return Run(ctx, append(argv, "--dry-run"), RunOptions{OnLine: onLine, AttachStdio: opts.AttachStdio})
+		argv = append(argv, "--dry-run")
 	}
-	if opts.AttachStdio {
-		return Run(ctx, argv, RunOptions{OnLine: onLine, AttachStdio: true})
+	if opts.DryRun || opts.AttachStdio {
+		return Run(ctx, argv, RunOptions{OnLine: onLine, AttachStdio: opts.AttachStdio})
 	}
-	term := findTerminal(opts.Terminal)
-	if term == "" {
-		return errors.New("no terminal found (pick one in Settings)")
+	// The dialog for the password comes from polkit. The helper of System Settings
+	// takes a few fixed words only, and its last line says why it failed.
+	reason := ""
+	err := Run(ctx, []string{"pkexec", beonuxHelper, "version", "try"}, RunOptions{OnLine: func(line string) {
+		reason = line
+		if onLine != nil {
+			onLine(line)
+		}
+	}})
+	if err != nil && reason != "" {
+		return fmt.Errorf("%s (%w)", reason, err)
 	}
-	return Run(ctx, wrapInTerminal(term, "beonux update", strings.Join(argv, " "), opts.TerminalArgs), RunOptions{OnLine: onLine})
+	return err
 }
