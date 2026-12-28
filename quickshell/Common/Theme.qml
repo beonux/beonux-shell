@@ -435,8 +435,10 @@ Singleton {
     // softContainer steps below its base on light surfaces, and the dim host is the lowest role there
     readonly property color softContainerBase: lightSurfaces ? surfaceLadder.host : surfaceContainer
     property color primaryContainer: currentThemeData.softPrimaryContainer || Tonal.softContainer(primary, softContainerBase, containerTint)
-    readonly property color themeSecondaryContainer: currentThemeData.secondaryContainer || blend(surfaceContainerHigh, secondary, 0.35)
-    readonly property color themeTertiaryContainer: currentThemeData.tertiaryContainer || blend(surfaceContainerHigh, tertiary, 0.35)
+    // How much accent is in the ground of what is chosen. With more, its text is no longer 7:1.
+    readonly property real chosenTint: 0.2
+    readonly property color themeSecondaryContainer: currentThemeData.secondaryContainer || blend(surfaceContainerHigh, secondary, chosenTint)
+    readonly property color themeTertiaryContainer: currentThemeData.tertiaryContainer || blend(surfaceContainerHigh, tertiary, chosenTint)
     property color secondaryContainer: Tonal.standApart(themeSecondaryContainer, selectionNeighbors, selectedContainerDistinction)
     property color tertiaryContainer: Tonal.standApart(themeTertiaryContainer, selectionNeighbors, selectedContainerDistinction)
     readonly property real selectedContainerTint: currentThemeData.selectedContainerTint ?? 0.2
@@ -670,8 +672,8 @@ Singleton {
             secondary: secondaryColor,
             tertiary: tertiaryColor,
             primaryContainer: data.softPrimaryContainer || Tonal.softContainer(primaryColor, container, tint),
-            secondaryContainer: data.secondaryContainer || blend(high, secondaryColor, 0.35),
-            tertiaryContainer: data.tertiaryContainer || blend(high, tertiaryColor, 0.35),
+            secondaryContainer: data.secondaryContainer || blend(high, secondaryColor, chosenTint),
+            tertiaryContainer: data.tertiaryContainer || blend(high, tertiaryColor, chosenTint),
             inversePrimary: data.inversePrimary || wallpaperThemeData(!light).primary,
             contrastDark,
             surface: data.surface

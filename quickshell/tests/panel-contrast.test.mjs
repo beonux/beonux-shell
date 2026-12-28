@@ -67,3 +67,14 @@ test("quiet text and the dark accent stay 7:1 under the pointer, on every panel"
         }
     }
 });
+
+test("text on what is chosen, such as a tab of the launcher, is 7:1", () => {
+    const share = Number(theme.match(/chosenTint: ([\d.]+)/)[1]);
+    assert.equal(theme.match(/blend\((surfaceContainerHigh|high), \w+, chosenTint\)/g).length, 4);
+    for (const isLight of [true, false]) {
+        const colours = Beonux.palette(isLight, false);
+        const part = (colour, i) => parseInt(colour.slice(i, i + 2), 16);
+        const ground = "#" + [1, 3, 5].map(i => Math.round(part(colours.surfaceContainerHigh, i) * (1 - share) + part(colours.secondary, i) * share).toString(16).padStart(2, "0")).join("");
+        assert.ok(contrast(colours.surfaceText, ground) >= 7, `${ground}: ${contrast(colours.surfaceText, ground)}`);
+    }
+});
