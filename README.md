@@ -4,7 +4,7 @@
   <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="beonux b logo" width="128" />
 </p>
 
-<h1 align="center">beonux shell</h1>
+<h1 align="center">Beonux shell</h1>
 
 <p align="center">
   Give every window room. Scroll between apps on Linux with niri, keep your favourites in the dock and switch from the deep tones of Dusk to the soft light of Porcelain.
@@ -37,9 +37,9 @@
 - [Requirements](#requirements) lists the Linux and Qt dependencies.
 - [Quick Start](#quick-start) launches a test session.
 
-**The beonux shell ecosystem**
+**The Beonux shell ecosystem**
 
-- [The beonux shell ecosystem](#the-beonux-shell-ecosystem) explains how niri, Dux and beonux work together.
+- [The Beonux shell ecosystem](#the-beonux-shell-ecosystem) explains how niri, Dux and Beonux work together.
 - [Repository Structure](#repository-structure) maps the code and design files.
 
 **Desktop reference**
@@ -53,7 +53,7 @@
 
 **Operational**
 
-- [When not to use beonux shell](#when-not-to-use-beonux-shell)
+- [When not to use Beonux shell](#when-not-to-use-beonux-shell)
 - [Development](#development)
 - [Security](#security)
 - [Documentation](#documentation)
@@ -89,7 +89,7 @@ install -Dm755 core/bin/dms "$HOME/.local/bin/beonux-shell"
 
 Both executables use the same Dux profile. To remove this local installation, delete `~/.local/bin/beonux-shell`. Your settings stay in place.
 
-For the complete artwork, use the [beonux icon themes](https://github.com/beonux/beonux-icons#install) at the revision in [icons.lock](icons.lock). The build fetches only a subset. Image builders should install the full themes under `/usr/share/icons/` so the shell can load its symbolic controls.
+For the complete artwork, use the [Beonux icon themes](https://github.com/beonux/beonux-icons#install) at the revision in [icons.lock](icons.lock). The build fetches only a subset. Image builders should install the full themes under `/usr/share/icons/` so the shell can load its symbolic controls.
 
 ---
 
@@ -117,7 +117,7 @@ Select **b** at the left of the bar to find an app. Choose a numbered workspace 
 
 ---
 
-## The beonux shell ecosystem
+## The Beonux shell ecosystem
 
 The window manager, beonux-makiniri, arranges the windows. This repository draws the controls around them. A reviewed snapshot of [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) provides the services behind those controls.
 
@@ -217,7 +217,7 @@ These defaults apply to new profiles at the reviewed [upstream revision](upstrea
 
 | Project | Bar centre | Clock | Comfortable dock icon size |
 | :--- | :---: | :---: | :---: |
-| **beonux shell** | Empty | Right | 44 px |
+| **Beonux shell** | Empty | Right | 44 px |
 | Dux Modular Shell | Music, clock and weather | Centre | 42 px |
 
 See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
@@ -302,7 +302,7 @@ With the shell running, try these commands individually from another terminal. T
 
 ---
 
-## When not to use beonux shell
+## When not to use Beonux shell
 
 This preview needs a matching runtime and a Wayland compositor. Avoid replacing a distribution shell or relying on this build for login and locking until you complete the [session checks](DEVELOPMENT.md) on your target image.
 
@@ -346,4 +346,4 @@ Version 0.0.1 is a preview. Settings, IPC targets and toolchain requirements may
 
 ## License
 
-Original beonux overlay code is available under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT). Dux retains its [MIT licence](LICENSE) and shared components retain their own notices. The [beonux icon licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) covers the icon artwork and trademarks.
+Original Beonux overlay code is available under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT). Dux retains its [MIT licence](LICENSE) and shared components retain their own notices. The [Beonux icon licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) covers the icon artwork and trademarks.
