@@ -7,97 +7,30 @@ import (
 	"testing"
 )
 
-func TestParseFlatpakUpdateOutput(t *testing.T) {
-	realOutput := "Looking for updates…\n\n\n 1.\t   \torg.gtk.Gtk3theme.adw-gtk3-dark\t3.22\ti\tflathub\t< 131.4 kB\n\nProceed with these changes to the system installation? [Y/n]: n\n"
-
-	tests := []struct {
-		name      string
-		input     string
-		installed map[string]flatpakInstalledEntry
-		want      []Package
-	}{
-		{
-			name:  "nothing to do",
-			input: "Looking for updates…\n\nNothing to do.\n",
-			want:  nil,
-		},
-		{
-			name:  "real flatpak update output — new install",
-			input: realOutput,
-			want: []Package{
-				{
-					Name:        "org.gtk.Gtk3theme.adw-gtk3-dark",
-					Repo:        RepoFlatpak,
-					Backend:     "flatpak",
-					FromVersion: "",
-					Ref:         "org.gtk.Gtk3theme.adw-gtk3-dark//3.22",
-				},
-			},
-		},
-		{
-			name:  "update with installed version",
-			input: "Looking for updates…\n\n 1.\tSlack\tcom.slack.Slack\tstable\tu\tflathub\t< 5.2 MB\n\nProceed? [Y/n]: n\n",
-			installed: map[string]flatpakInstalledEntry{
-				"com.slack.Slack//stable": {version: "4.40.0"},
-			},
-			want: []Package{
-				{
-					Name:        "Slack",
-					Repo:        RepoFlatpak,
-					Backend:     "flatpak",
-					FromVersion: "4.40.0",
-					Ref:         "com.slack.Slack//stable",
-				},
-			},
-		},
-		{
-			name:  "reinstall op included",
-			input: " 1.\t\torg.freedesktop.Platform\t25.08\tr\tflathub\t< 100 MB\n",
-			want: []Package{
-				{
-					Name:    "org.freedesktop.Platform",
-					Repo:    RepoFlatpak,
-					Backend: "flatpak",
-					Ref:     "org.freedesktop.Platform//25.08",
-				},
-			},
-		},
-		{
-			name:  "unknown op excluded",
-			input: " 1.\t\torg.freedesktop.Platform\t25.08\te\tflathub\t0\n",
-			want:  nil,
-		},
-		{
-			name:  "deduplicates same ref",
-			input: " 1.\t\tcom.example.App\tstable\ti\tflathub\t< 1 MB\n 2.\t\tcom.example.App\tstable\ti\tflathub\t< 1 MB\n",
-			want: []Package{
-				{
-					Name:    "com.example.App",
-					Repo:    RepoFlatpak,
-					Backend: "flatpak",
-					Ref:     "com.example.App//stable",
-				},
-			},
-		},
-		{
-			name:  "non-table lines ignored",
-			input: "Looking for updates…\nSome warning line\nID\tBranch\tOp\n 1.\t\tcom.example.App\tstable\ti\tflathub\t< 1 MB\nProceed? [Y/n]: n\n",
-			want: []Package{
-				{
-					Name:    "com.example.App",
-					Repo:    RepoFlatpak,
-					Backend: "flatpak",
-					Ref:     "com.example.App//stable",
-				},
-			},
-		},
+func TestParseFlatpakUpdates(t *testing.T) {
+	flatseal := Package{
+		Name:        "Flatseal",
+		Repo:        RepoFlatpak,
+		Backend:     "flatpak",
+		FromVersion: "2.3.1",
+		Ref:         "com.github.tchx84.Flatseal//stable",
 	}
+	platform := Package{Name: "org.freedesktop.Platform", Repo: RepoFlatpak, Backend: "flatpak", Ref: "org.freedesktop.Platform//25.08"}
+	installed := map[string]flatpakInstalledEntry{flatseal.Ref: {version: "2.3.1"}}
 
-	for _, tt := range tests {
+	for _, tt := range []struct {
+		name, input string
+		want        []Package
+	}{
+		{name: "nothing is waiting"},
+		{name: "as Flatpak 1.18.6 writes it", input: "com.github.tchx84.Flatseal\tstable\tFlatseal\n", want: []Package{flatseal}},
+		{name: "no name", input: "org.freedesktop.Platform\t25.08\t\n", want: []Package{platform}},
+		{name: "in two stores", input: "org.freedesktop.Platform\t25.08\norg.freedesktop.Platform\t25.08\n", want: []Package{platform}},
+		{name: "a line of another kind", input: "Looking for updates…\n", want: nil},
+	} {
 		t.Run(tt.name, func(t *testing.T) {
-			got := parseFlatpakUpdateOutput(tt.input, tt.installed)
-			if !reflect.DeepEqual(got, tt.want) {
-				t.Errorf("parseFlatpakUpdateOutput() = %#v\nwant %#v", got, tt.want)
+			if got := parseFlatpakUpdates(tt.input, installed); !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("parseFlatpakUpdates() = %#v\nwant %#v", got, tt.want)
 			}
 		})
 	}
@@ -105,15 +38,9 @@ func TestParseFlatpakUpdateOutput(t *testing.T) {
 
 func TestFlatpakCheckUpdates(t *testing.T) {
 	const app = "[ \"$1\" = list ] && printf 'dev.vencord.Vesktop\\t1\\tstable\\n' && exit 0\n"
-	const runtimePrompt = `for a in "$@"; do
-	if [ "$a" = --no-deps ]; then
-		printf ' 1.\tVesktop\tdev.vencord.Vesktop\tstable\tu\tflathub\t< 130 MB\n\nProceed with these changes? [Y/n]: '
-		exit 1
-	fi
-done
-printf 'Required runtime for dev.vencord.Vesktop/x86_64/stable found in remote flathub\nDo you want to install it? [Y/n]: '
-echo 'error: The application dev.vencord.Vesktop/x86_64/stable requires the runtime org.freedesktop.Platform/x86_64/26.08 which is not installed' >&2
-exit 1`
+	// "flatpak update" loads the whole catalogue of the store when nothing is waiting.
+	const store = `[ "$1 $2" = "remote-ls --updates" ] || exit 9
+printf 'dev.vencord.Vesktop\tstable\tVesktop\n'`
 
 	for _, tt := range []struct {
 		name    string
@@ -121,10 +48,10 @@ exit 1`
 		wantRef string
 		wantErr string
 	}{
-		{name: "update needing a new runtime", script: app + runtimePrompt, wantRef: "dev.vencord.Vesktop//stable"},
+		{name: "an update is waiting", script: app + store, wantRef: "dev.vencord.Vesktop//stable"},
 		{
-			name:    "failure without a table",
-			script:  app + "echo 'Looking for updates…'\necho 'error: Unable to load summary from remote flathub' >&2\nexit 1",
+			name:    "the store does not answer",
+			script:  app + "echo 'error: Unable to load summary from remote flathub' >&2\nexit 1",
 			wantErr: "Unable to load summary",
 		},
 	} {
