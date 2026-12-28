@@ -22,11 +22,16 @@ func (flatpakBackend) RunsInTerminal() bool               { return false }
 func (flatpakBackend) IsAvailable(_ context.Context) bool { return commandExists("flatpak") }
 
 func (flatpakBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
+	// The question below first loads the catalogue of each store, 52 MB for Flathub. Without an app there is nothing to ask.
+	installed := flatpakInstalled(ctx)
+	if installed != nil && len(installed) == 0 {
+		return nil, nil
+	}
 	// Without --no-deps an update needing an uninstalled runtime prompts first, and declining aborts before the table prints.
 	cmd := exec.CommandContext(ctx, "flatpak", "update", "--no-deps")
 	cmd.Stdin = strings.NewReader("n\nn\n") // decline up to 2 installation prompts
 	out, err := cmd.Output()
-	pkgs := parseFlatpakUpdateOutput(string(out), flatpakInstalled(ctx))
+	pkgs := parseFlatpakUpdateOutput(string(out), installed)
 	// Declining the final prompt also exits non-zero, so only a failure without a table is an error.
 	if err != nil && len(pkgs) == 0 {
 		if exitErr, ok := errors.AsType[*exec.ExitError](err); ok {
@@ -44,12 +49,13 @@ type flatpakInstalledEntry struct {
 	branch  string
 }
 
+// The apps of the person and of the system. Nil when flatpak cannot say.
 func flatpakInstalled(ctx context.Context) map[string]flatpakInstalledEntry {
-	m := flatpakListInstalled(ctx, false)
+	m, system := flatpakListInstalled(ctx, false), flatpakListInstalled(ctx, true)
 	if m == nil {
-		m = make(map[string]flatpakInstalledEntry)
+		return system
 	}
-	for k, v := range flatpakListInstalled(ctx, true) {
+	for k, v := range system {
 		if _, exists := m[k]; !exists {
 			m[k] = v
 		}

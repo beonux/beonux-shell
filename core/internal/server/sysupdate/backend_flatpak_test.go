@@ -1,6 +1,7 @@
 package sysupdate
 
 import (
+	"os"
 	"reflect"
 	"strings"
 	"testing"
@@ -103,8 +104,8 @@ func TestParseFlatpakUpdateOutput(t *testing.T) {
 }
 
 func TestFlatpakCheckUpdates(t *testing.T) {
-	const runtimePrompt = `[ "$1" = list ] && exit 0
-for a in "$@"; do
+	const app = "[ \"$1\" = list ] && printf 'dev.vencord.Vesktop\\t1\\tstable\\n' && exit 0\n"
+	const runtimePrompt = `for a in "$@"; do
 	if [ "$a" = --no-deps ]; then
 		printf ' 1.\tVesktop\tdev.vencord.Vesktop\tstable\tu\tflathub\t< 130 MB\n\nProceed with these changes? [Y/n]: '
 		exit 1
@@ -120,10 +121,10 @@ exit 1`
 		wantRef string
 		wantErr string
 	}{
-		{name: "update needing a new runtime", script: runtimePrompt, wantRef: "dev.vencord.Vesktop//stable"},
+		{name: "update needing a new runtime", script: app + runtimePrompt, wantRef: "dev.vencord.Vesktop//stable"},
 		{
 			name:    "failure without a table",
-			script:  "[ \"$1\" = list ] && exit 0\necho 'Looking for updates…'\necho 'error: Unable to load summary from remote flathub' >&2\nexit 1",
+			script:  app + "echo 'Looking for updates…'\necho 'error: Unable to load summary from remote flathub' >&2\nexit 1",
 			wantErr: "Unable to load summary",
 		},
 	} {
@@ -141,6 +142,29 @@ exit 1`
 			}
 			if err != nil || len(pkgs) != 1 || pkgs[0].Ref != tt.wantRef {
 				t.Errorf("pkgs = %#v, err = %v, want %s", pkgs, err, tt.wantRef)
+			}
+		})
+	}
+}
+
+func TestFlatpakWithoutAppsAsksNoStore(t *testing.T) {
+	for _, tt := range []struct {
+		name, list string
+		asks       bool
+	}{
+		{name: "nothing is installed", list: "exit 0"},
+		{name: "flatpak cannot say", list: "exit 1", asks: true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			dir := t.TempDir()
+			t.Setenv("PATH", dir)
+			writeUpdateExecutable(t, dir, "flatpak", "[ \"$1\" = list ] && "+tt.list+"\n: > "+dir+"/asked\nexit 0")
+			pkgs, err := flatpakBackend{}.CheckUpdates(t.Context())
+			if err != nil || len(pkgs) != 0 {
+				t.Fatalf("pkgs = %#v, err = %v, want nothing", pkgs, err)
+			}
+			if _, err := os.Stat(dir + "/asked"); (err == nil) != tt.asks {
+				t.Errorf("the store was asked: %v, want %v", err == nil, tt.asks)
 			}
 		})
 	}
