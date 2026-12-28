@@ -1,5 +1,15 @@
 .pragma library
 
+// The panels of the light mode, from the one behind to the one in front.
+function lightLadder(colours) {
+    return {
+        host: colours.background,
+        card: colours.surface,
+        chip: colours.background,
+        nested: colours.surfaceContainerHigh
+    };
+}
+
 function palette(light, contrast) {
     const mode = light ? "light" : "dark";
     const p = tokens[mode];

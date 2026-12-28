@@ -49,6 +49,7 @@
 - Change GTK 3 windows, such as those for files and printing, with light and dark.
 - Say nothing when the window settings are read again, and name our own window manager on the About page.
 - Say in the pill of a window which keys go with its letters.
+- Keep the text on light panels, and on every error and warning, at 7:1 or more. A panel was darker than the palette, and light error messages were dark on dark red.
 
 ## Upstream notes
 
