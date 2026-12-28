@@ -31,3 +31,17 @@ test("the launcher asks our own search, and what is typed is never an option", (
     const spec = readFileSync(new URL("../Common/settings/SettingsSpec.js", import.meta.url), "utf8");
     assert.match(spec, /dankLauncherV2IncludeFilesInAll: \{\s*def: true/);
 });
+
+test("a search that found nothing offers to look in files, where a person searches", () => {
+    for (const [mode, query, available, allowed, offered] of [
+        ["all", "tax", true, false, true],
+        ["files", "tax", true, false, true],
+        ["all", "tax", true, true, false],
+        ["all", " t ", true, false, false],
+        ["apps", "tax", true, false, false],
+        ["all", "tax", false, false, false]
+    ])
+        assert.equal(Found.offers(mode, query, available, allowed), offered, `${mode} ${query}`);
+    const list = readFileSync(new URL("../Modals/DLauncherV2/ResultsList.qml", import.meta.url), "utf8");
+    assert.match(list, /visible: emptyColumn\.offersFiles[\s\S]{0,200}SystemSettings\.open\("ai"\)/);
+});

@@ -26,3 +26,8 @@ function read(text, exitCode) {
         return nothing;
     }
 }
+
+// Whether an empty search should offer to look in files too. A word of one letter is not looked for.
+function offers(mode, query, available, allowed) {
+    return available && !allowed && (mode === "all" || mode === "files") && query.trim().length > 1;
+}
