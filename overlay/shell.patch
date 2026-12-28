@@ -755,14 +755,14 @@
 +        root.searchQuery = text;
 +        root.selectedIndex = text.length > 0 && root.filteredOptions.length > 0 ? 0 : -1;
      }
- 
+
      function selectCurrent() {
 @@ -329,6 +339,7 @@
          }
- 
+
          root.resetTypeaheadQuery();
 +        root.resetSearch();
- 
+
          closeTimer.stop();
          root.menuClosing = false;
 @@ -762,8 +773,13 @@
