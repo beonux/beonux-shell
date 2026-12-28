@@ -78,6 +78,10 @@ Item {
                 }
             }
 
+            GreeterClock {
+                width: parent.width
+            }
+
             Repeater {
                 model: root.tips
 

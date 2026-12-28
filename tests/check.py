@@ -245,6 +245,15 @@ class ShellTests(unittest.TestCase):
         self.assertNotRegex(window + welcome, r"\b(DMS|Dux|Wayland|quickshell)\b")
         self.assertEqual(re.findall(r"ChromeService\.install\(\)", welcome), ["ChromeService.install()"])
 
+    def test_the_first_start_asks_for_the_clock(self):
+        """The image starts in world time. The welcome asks where the computer is, and changes nothing by itself."""
+        self.assertIn("GreeterClock {", (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text())
+        clock = (shell / "Modals/Greeter/GreeterClock.qml").read_text()
+        self.assertEqual(re.findall(r"ClockPlaceService\.choose\(.*\)", clock), ["ClockPlaceService.choose(zone)"])
+        service = (shell / "Services/ClockPlaceService.qml").read_text()
+        self.assertIn('["timedatectl", "set-timezone", chosen]', service)
+        self.assertNotRegex(service, "https?://|curl")
+
     def test_whats_new_follows_every_update(self):
         """Versions go up by 0.0.1, so the first two numbers alone would never announce one."""
         news = (shell / "Services/ChangelogService.qml").read_text()
