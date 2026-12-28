@@ -226,7 +226,7 @@ Singleton {
             if (exitCode === 0) {
                 configValidationOutput = "";
             } else if (hasInitialConnection && configValidationOutput.length > 0) {
-                ToastService.showError(I18n.tr("niri: failed to load config"), configValidationOutput, "", "niri-config");
+                ToastService.showError(I18n.tr("The window settings have an error"), configValidationOutput, "", "niri-config");
             }
         }
     }
@@ -823,7 +823,7 @@ Singleton {
         configReloaded();
 
         if (hasInitialConnection && !suppressConfigToast && !matugenSuppression && SessionData.showConfigReloadToast)
-            ToastService.showInfo(I18n.tr("niri: config reloaded"), "", "", "niri-config");
+            ToastService.showInfo(I18n.tr("Window settings reloaded"), "", "", "niri-config");
 
         if (!hasInitialConnection) {
             hasInitialConnection = true;

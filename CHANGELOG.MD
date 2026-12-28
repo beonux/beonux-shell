@@ -46,6 +46,8 @@
   them keeps a contrast of 7:1 over any wallpaper. It fell to 5.6 in light.
 - Tell the window manager when a person wants no movement. The rings around
   windows kept moving.
+- Change GTK 3 windows, such as those for files and printing, with light and dark.
+- Say nothing when the window settings are read again, and name our own window manager on the About page.
 
 ## Upstream notes
 
