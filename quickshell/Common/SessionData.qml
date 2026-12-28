@@ -364,7 +364,7 @@ Singleton {
     property string appDrawerLastMode: "apps"
     property string niriOverviewLastMode: "apps"
     property string umbrielOverviewLastMode: "apps"
-    property bool showConfigReloadToast: true
+    property bool showConfigReloadToast: false
 
     Component.onCompleted: {
         loadSettings();

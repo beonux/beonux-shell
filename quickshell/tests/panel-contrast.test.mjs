@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { loadScript } from "./qml-script.mjs";
+
+const Beonux = loadScript(new URL("../Common/Beonux.js", import.meta.url));
+const theme = readFileSync(new URL("../Common/Theme.qml", import.meta.url), "utf8");
+
+function light(colour) {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16) / 255).map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(one, two) {
+    const [low, high] = [light(one), light(two)].sort((a, b) => a - b);
+    return (high + 0.05) / (low + 0.05);
+}
+
+test("every text is 7:1 on every light panel", () => {
+    for (const strong of [false, true]) {
+        const colours = Beonux.palette(true, strong);
+        for (const [panel, ground] of Object.entries(Beonux.lightLadder(colours)))
+            for (const text of ["surfaceText", "surfaceVariantText", "primary"])
+                assert.ok(contrast(colours[text], ground) >= 7, `${text} on ${panel}: ${contrast(colours[text], ground)}`);
+    }
+});
+
+test("the light panels are these, and no rule makes one darker", () => {
+    const panels = Beonux.lightLadder(Beonux.palette(true, false));
+    assert.deepEqual({ ...panels }, { host: "#F2ECE3", card: "#FBF8F3", chip: "#F2ECE3", nested: "#FFFFFF" });
+    assert.match(theme, /themeSurfaceLadder: lightSurfaces \? Beonux\.lightLadder\(currentThemeData\)/);
+    assert.doesNotMatch(theme, /dropTone\((hostSurface|cardSurface)/);
+});
+
+test("the text of an error or a warning is 7:1, also in its box for details", () => {
+    const toast = readFileSync(new URL("../Modules/Toast.qml", import.meta.url), "utf8");
+    assert.match(toast, /inkColor: colored \? Theme\.background : Theme\.surfaceText/);
+    assert.match(toast, /isLightMode \? Qt\.rgba\(0, 0, 0, strength\) : Qt\.rgba\(1, 1, 1, strength\)/);
+    for (const isLight of [true, false]) {
+        const colours = Beonux.palette(isLight, false);
+        const towards = isLight ? 0 : 255;
+        for (const ground of [colours.error, colours.warning])
+            for (const strength of [0, 0.2, 0.3]) {
+                const box = "#" + [1, 3, 5].map(i => Math.round(parseInt(ground.slice(i, i + 2), 16) * (1 - strength) + towards * strength).toString(16).padStart(2, "0")).join("");
+                assert.ok(contrast(colours.background, box) >= 7, `${ground} ${strength}: ${contrast(colours.background, box)}`);
+            }
+    }
+});
+
+test("the quiet text of a row stays 7:1 under the pointer", () => {
+    const strength = Number(theme.match(/stateLayerHover: ([\d.]+)/)[1]);
+    for (const isLight of [true, false]) {
+        const { surface, surfaceText, surfaceVariantText } = Beonux.palette(isLight, false);
+        const part = (colour, i) => parseInt(colour.slice(i, i + 2), 16);
+        const row = "#" + [1, 3, 5].map(i => Math.round(part(surface, i) * (1 - strength) + part(surfaceText, i) * strength).toString(16).padStart(2, "0")).join("");
+        assert.ok(contrast(surfaceVariantText, row) >= 7, `${row}: ${contrast(surfaceVariantText, row)}`);
+    }
+});

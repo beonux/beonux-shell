@@ -42,6 +42,9 @@ Singleton {
     property int currentKeyboardLayoutIndex: 0
     property var keyboardLayoutNames: []
 
+    // The window whose pill is seen, and where; null when none is.
+    property var windowPill: null
+
     property bool touchpadEnabled: true
     property bool _touchpadStateInitialized: false
     signal touchpadToggled
@@ -223,7 +226,7 @@ Singleton {
             if (exitCode === 0) {
                 configValidationOutput = "";
             } else if (hasInitialConnection && configValidationOutput.length > 0) {
-                ToastService.showError(I18n.tr("niri: failed to load config"), configValidationOutput, "", "niri-config");
+                ToastService.showError(I18n.tr("The window settings have an error"), configValidationOutput, "", "niri-config");
             }
         }
     }
@@ -350,6 +353,28 @@ Singleton {
         id: requestSocket
         path: root.socketPath
         connected: CompositorService.isNiri
+
+        onConnectionStateChanged: root.tellMotion()
+    }
+
+    // Windows and their rings move in the window manager, so it has to know who wants no movement.
+    // One that does not know the request answers with an error, which changes nothing.
+    function tellMotion() {
+        return send({
+            "Action": {
+                "ReduceMotion": {
+                    "on": Theme.reduceMotion
+                }
+            }
+        });
+    }
+
+    Connections {
+        target: Theme
+
+        function onReduceMotionChanged() {
+            root.tellMotion();
+        }
     }
 
     Loader {
@@ -496,6 +521,9 @@ Singleton {
             break;
         case 'OverviewOpenedOrClosed':
             handleOverviewChanged(event.OverviewOpenedOrClosed);
+            break;
+        case 'BeonuxPillChanged':
+            windowPill = event.BeonuxPillChanged.pill;
             break;
         case 'ConfigLoaded':
             handleConfigLoaded(event.ConfigLoaded);
@@ -795,7 +823,7 @@ Singleton {
         configReloaded();
 
         if (hasInitialConnection && !suppressConfigToast && !matugenSuppression && SessionData.showConfigReloadToast)
-            ToastService.showInfo(I18n.tr("niri: config reloaded"), "", "", "niri-config");
+            ToastService.showInfo(I18n.tr("Window settings reloaded"), "", "", "niri-config");
 
         if (!hasInitialConnection) {
             hasInitialConnection = true;

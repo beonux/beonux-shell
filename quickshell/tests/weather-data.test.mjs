@@ -133,3 +133,12 @@ test("wantsAirQuality is only true when the weather dash layout holds the tile",
     assert.equal(weatherData.wantsAirQuality({ overview: { widgets: [{ id: "airQuality" }] } }), false);
     assert.equal(weatherData.wantsAirQuality({ weather: { widgets: [null, { id: "airQuality", w: 1, h: 2 }] } }), true);
 });
+
+test("rain that falls now is certain, whatever the day's forecast said", () => {
+    for (const [code, forecast, chance] of [[3, 5, 5], [48, 0, 0], [51, 0, 100], [95, 30, 100], [3, null, null]]) {
+        const data = openMeteo();
+        data.current.weather_code = code;
+        data.daily.precipitation_probability_max[0] = forecast;
+        assert.equal(weatherData.fromOpenMeteo(data, labels).precipitationProbability, chance, `code ${code}`);
+    }
+});

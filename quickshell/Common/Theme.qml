@@ -400,7 +400,8 @@ Singleton {
     // Keyed on the surface tone, not isLightMode: a dark-only theme keeps its dark ladder in light mode
     readonly property bool lightSurfaces: Tonal.isLight(surface)
     readonly property bool pureBlackSurfaces: !isLightMode && !lightSurfaces && typeof SettingsData !== "undefined" && SettingsData.darkSurfaceStyle === "black"
-    readonly property var themeSurfaceLadder: Tonal.surfaceLadder(surface, surfaceContainerLow, surfaceContainer, surfaceContainerHigh, surfaceContainerHighest)
+    // Light panels are the palette's own: made darker by a rule, they took the text on them under 7:1.
+    readonly property var themeSurfaceLadder: lightSurfaces ? Beonux.lightLadder(currentThemeData) : Tonal.surfaceLadder(surface, surfaceContainerLow, surfaceContainer, surfaceContainerHigh, surfaceContainerHighest)
     readonly property var surfaceLadder: pureBlackSurfaces ? blackSurfaceLadder(themeSurfaceLadder) : themeSurfaceLadder
 
     // Every tier drops by the host's tone, so the host lands on true black and the steps between tiers survive
@@ -423,7 +424,7 @@ Singleton {
     // A floating surface with no cards inside is the card itself on light surfaces
     readonly property color standaloneSurface: lightSurfaces ? cardSurface : hostSurface
     // A region of the host set back from the rest, like a sidebar. Dark lifts the neighboring pane instead; a light pane cannot rise under white cards.
-    readonly property color hostRecessSurface: lightSurfaces ? Tonal.dropTone(hostSurface, Tonal.LIGHT_RECESS_DROP) : hostSurface
+    readonly property color hostRecessSurface: lightSurfaces ? cardSurface : hostSurface
     readonly property color tooltipSurface: typeof SettingsData === "undefined" ? inverseSurface : surfaceRoleColor(SettingsData.tooltipSurfaceColor, SettingsData.tooltipSurfaceCustomColor, inverseSurface)
     readonly property color tooltipText: Contrast.readableOn(tooltipSurface, [inverseOnSurface, surfaceText, (isLightColor(tooltipSurface) ? contrastDark : contrastLight)])
     // A MacBook camera housing is black glass on every theme, so a surface meant to blend with it is too.
@@ -722,8 +723,8 @@ Singleton {
         }
     }
     property color surfaceTextLight: withAlpha(surfaceText, 0.06)
-    property color surfaceTextSecondary: withAlpha(surfaceText, 0.6)
-    property color surfaceTextMedium: withAlpha(surfaceText, 0.7)
+    property color surfaceTextSecondary: surfaceVariantText
+    property color surfaceTextMedium: surfaceVariantText
 
     property color outlineButton: withAlpha(outline, 0.5)
     property color outlineLight: withAlpha(outline, Math.min(1, layerOutlineOpacity * 0.625))
@@ -1154,7 +1155,8 @@ Singleton {
     readonly property real notificationCardPadding: spacingM
     readonly property real notificationCardPaddingCompact: spacingS
 
-    readonly property real stateLayerHover: 0.08
+    // At 0.08 the quiet text of a row under the pointer fell to 6.9:1.
+    readonly property real stateLayerHover: 0.04
     readonly property real stateLayerFocus: 0.1
     readonly property real stateLayerPressed: 0.1
     readonly property real stateLayerDrag: 0.16

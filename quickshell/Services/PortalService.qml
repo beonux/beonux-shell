@@ -154,6 +154,14 @@ Singleton {
         const targetScheme = isLightMode ? (preferLight ? "prefer-light" : "default") : "prefer-dark";
 
         Quickshell.execDetached(["sh", "-c", GSettings.setCmd("org.gnome.desktop.interface", "color-scheme", targetScheme)]);
+        Quickshell.execDetached(["sh", "-c", root.gtk3ThemeScript(isLightMode)]);
+    }
+
+    // GTK 3 apps know no color-scheme: they change with the name of the theme. A person who chose another theme keeps it.
+    function gtk3ThemeScript(isLightMode) {
+        const schema = "org.gnome.desktop.interface";
+        const apply = GSettings.setCmd(schema, "gtk-theme", isLightMode ? "Beonux" : "Beonux-dark");
+        return `case "$(${GSettings.getCmd(schema, "gtk-theme")})" in Beonux|Beonux-dark) ${apply} ;; esac`;
     }
 
     // Requests dispatch concurrently in the core, so only one push is in flight at a time.

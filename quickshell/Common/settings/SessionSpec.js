@@ -347,7 +347,7 @@ var LOCAL_SPEC = {
         def: "apps"
     },
     showConfigReloadToast: {
-        def: true
+        def: false
     },
     wallpaperPositions: {
         def: {},

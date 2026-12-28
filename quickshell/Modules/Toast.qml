@@ -85,6 +85,17 @@ DIdleSurface {
         y: root.surfaceY + root.shadowBuffer - root.bandY
         width: root.toastWidth
         height: root.toastHeight
+        readonly property bool colored: ToastService.currentLevel === ToastService.levelError || ToastService.currentLevel === ToastService.levelWarn
+        // The page's colour reads on the red and the amber of its own mode, in light and in dark.
+        readonly property color inkColor: colored ? Theme.background : Theme.surfaceText
+
+        // A box moves away from the colour of its text, never towards it.
+        function boxColor(strength) {
+            if (!colored)
+                return Theme.chipSurface;
+            return SessionData.isLightMode ? Qt.rgba(0, 0, 0, strength) : Qt.rgba(1, 1, 1, strength);
+        }
+
         readonly property color surfaceColor: {
             switch (ToastService.currentLevel) {
             case ToastService.levelError:
@@ -131,15 +142,7 @@ DIdleSurface {
                         }
                     }
                     size: Theme.iconSize
-                    color: {
-                        switch (ToastService.currentLevel) {
-                        case ToastService.levelError:
-                        case ToastService.levelWarn:
-                            return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                        default:
-                            return Theme.surfaceText;
-                        }
-                    }
+                    color: toast.inkColor
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                 }
@@ -148,15 +151,7 @@ DIdleSurface {
                     id: messageText
                     text: ToastService.currentMessage
                     font.pixelSize: Theme.fontSizeMedium
-                    color: {
-                        switch (ToastService.currentLevel) {
-                        case ToastService.levelError:
-                        case ToastService.levelWarn:
-                            return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                        default:
-                            return Theme.surfaceText;
-                        }
-                    }
+                    color: toast.inkColor
                     anchors.left: statusIcon.right
                     anchors.leftMargin: Theme.spacingM
                     anchors.right: ToastService.hasDetails ? expandButton.left : parent.right
@@ -171,15 +166,7 @@ DIdleSurface {
                     iconName: toast.expanded ? "expand_less" : "expand_more"
                     Accessible.name: toast.expanded ? I18n.tr("Collapse", "verb, button that collapses an expanded item or section") : I18n.tr("Expand", "verb, button that expands a collapsed item or section")
                     iconSize: Theme.iconSize
-                    iconColor: {
-                        switch (ToastService.currentLevel) {
-                        case ToastService.levelError:
-                        case ToastService.levelWarn:
-                            return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                        default:
-                            return Theme.surfaceText;
-                        }
-                    }
+                    iconColor: toast.inkColor
                     buttonSize: Theme.iconSize + 8
                     anchors.right: closeButton.left
                     anchors.rightMargin: 2
@@ -201,15 +188,7 @@ DIdleSurface {
                     iconName: "close"
                     Accessible.name: I18n.tr("Close")
                     iconSize: Theme.iconSize
-                    iconColor: {
-                        switch (ToastService.currentLevel) {
-                        case ToastService.levelError:
-                        case ToastService.levelWarn:
-                            return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                        default:
-                            return Theme.surfaceText;
-                        }
-                    }
+                    iconColor: toast.inkColor
                     buttonSize: Theme.iconSize + 8
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -224,7 +203,7 @@ DIdleSurface {
             Rectangle {
                 width: parent.width
                 height: detailsColumn.height + Theme.spacingS * 2
-                color: ToastService.currentDetails.length > 0 ? Qt.rgba(0, 0, 0, 0.2) : "transparent"
+                color: ToastService.currentDetails.length > 0 ? toast.boxColor(0.2) : "transparent"
                 radius: Theme.cornerRadiusS
                 visible: toast.expanded && ToastService.hasDetails
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -248,25 +227,9 @@ DIdleSurface {
                             readonly property bool hasLink: /https?:\/\//.test(ToastService.currentDetails)
                             text: hasLink ? toast.linkify(ToastService.currentDetails) : ToastService.currentDetails
                             textFormat: hasLink ? Text.StyledText : Text.PlainText
-                            linkColor: {
-                                switch (ToastService.currentLevel) {
-                                case ToastService.levelError:
-                                case ToastService.levelWarn:
-                                    return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                                default:
-                                    return Theme.primary;
-                                }
-                            }
+                            linkColor: toast.colored ? toast.inkColor : Theme.primary
                             font.pixelSize: Theme.fontSizeSmall
-                            color: {
-                                switch (ToastService.currentLevel) {
-                                case ToastService.levelError:
-                                case ToastService.levelWarn:
-                                    return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                                default:
-                                    return Theme.surfaceText;
-                                }
-                            }
+                            color: toast.inkColor
                             anchors.left: parent.left
                             anchors.right: copyDetailsButton.left
                             anchors.rightMargin: Theme.spacingS
@@ -285,15 +248,7 @@ DIdleSurface {
                             iconName: "content_copy"
                             Accessible.name: I18n.tr("Copy")
                             iconSize: Theme.iconSizeSmall
-                            iconColor: {
-                                switch (ToastService.currentLevel) {
-                                case ToastService.levelError:
-                                case ToastService.levelWarn:
-                                    return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                                default:
-                                    return Theme.surfaceText;
-                                }
-                            }
+                            iconColor: toast.inkColor
                             buttonSize: Theme.iconSizeSmall + 8
                             anchors.right: parent.right
                             anchors.top: parent.top
@@ -336,7 +291,7 @@ DIdleSurface {
                         width: parent.width - Theme.spacingS * 2
                         height: commandText.height + Theme.spacingS
                         anchors.horizontalCenter: parent.horizontalCenter
-                        color: Qt.rgba(0, 0, 0, 0.3)
+                        color: toast.boxColor(0.3)
                         radius: Theme.cornerRadiusS
                         visible: ToastService.currentCommand.length > 0
 
@@ -344,15 +299,7 @@ DIdleSurface {
                             id: commandText
                             text: ToastService.currentCommand
                             font.pixelSize: Theme.fontSizeSmall
-                            color: {
-                                switch (ToastService.currentLevel) {
-                                case ToastService.levelError:
-                                case ToastService.levelWarn:
-                                    return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                                default:
-                                    return Theme.surfaceText;
-                                }
-                            }
+                            color: toast.inkColor
                             isMonospace: true
                             anchors.left: parent.left
                             anchors.right: copyButton.visible ? copyButton.left : parent.right
@@ -367,15 +314,7 @@ DIdleSurface {
                             iconName: "content_copy"
                             Accessible.name: I18n.tr("Copy Full Command")
                             iconSize: Theme.iconSizeSmall
-                            iconColor: {
-                                switch (ToastService.currentLevel) {
-                                case ToastService.levelError:
-                                case ToastService.levelWarn:
-                                    return SessionData.isLightMode ? Theme.surfaceText : Theme.background;
-                                default:
-                                    return Theme.surfaceText;
-                                }
-                            }
+                            iconColor: toast.inkColor
                             buttonSize: Theme.iconSizeSmall + 8
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter

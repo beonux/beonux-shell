@@ -44,7 +44,7 @@ Item {
 
     readonly property real contentHeight: _visualModel.height
     readonly property int _densityLevel: Theme.densityLevel
-    readonly property int pageRows: Math.max(1, Math.floor((height - LauncherMetrics.fadeLength) / (LauncherMetrics.rowHeight + LauncherMetrics.rowGap)))
+    readonly property int pageRows: Math.max(1, Math.floor(height / (LauncherMetrics.rowHeight + LauncherMetrics.rowGap)))
     property real availableHeight: 0
     // Set while the host animates height, so fitted cells settle once instead of every frame
     required property bool resizing
@@ -57,11 +57,10 @@ Item {
         const viewport = availableHeight - inset;
         if (rows.length === 0 || _visualModel.height <= viewport + 1)
             return availableHeight;
-        const limit = viewport - LauncherMetrics.fadeLength;
         let fitted = 0;
         for (let i = 0; i < rows.length; i++) {
             const bottom = starts[i] + rows[i].height;
-            if (bottom > limit + 1) {
+            if (bottom > viewport + 1) {
                 // A strip row taller than the space left is clipped, not dropped, so an expanded card stays visible
                 if (rows[i].type === "strip_row")
                     return availableHeight;
@@ -69,7 +68,7 @@ Item {
             }
             fitted = bottom;
         }
-        return fitted > 0 ? Math.min(viewport, fitted + LauncherMetrics.fadeLength) + inset : availableHeight;
+        return fitted > 0 ? fitted + inset : availableHeight;
     }
 
     signal itemRightClicked(int index, var item, real mouseX, real mouseY)
@@ -473,7 +472,7 @@ Item {
                 var cols = root.controller?.getGridColumns(sectionId) ?? root.gridColumns;
                 var cellWidth = Math.floor(root.width / cols);
                 var cellHeight = mode === "tile" ? cellWidth * LauncherMetrics.tileImageRatio : mode === "icons" ? LauncherMetrics.iconsCellHeight : cellWidth + LauncherMetrics.tileLabelHeight;
-                var gridSpace = root._fitSpace - sectionBand - LauncherMetrics.fadeLength;
+                var gridSpace = root._fitSpace - sectionBand;
                 if (mode === "grid" && gridSpace > 0) {
                     var target = Math.max(cellHeight * LauncherMetrics.gridDensityScale, Math.min(cellHeight, LauncherMetrics.tileMinHeight));
                     cellHeight = gridSpace / Math.max(1, Math.round(gridSpace / target));
@@ -1349,13 +1348,6 @@ Item {
                 }
             }
         }
-    }
-
-    // Rows that scrolled under the sticky header blur away behind it
-    DEdgeFade {
-        target: mainListView
-        width: parent.width
-        height: listClip.anchors.topMargin
     }
 
     Rectangle {

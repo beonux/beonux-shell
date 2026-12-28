@@ -41,8 +41,7 @@ Singleton {
     readonly property real chromeHeight: Theme.spacingM + pillHeight + resultsGap
     readonly property real modeChipHeight: Theme.buttonHeightXS - Theme.spacingXS * 2
     readonly property int maxVisibleRows: Theme.launcherMaxVisibleRows
-    readonly property real fadeLength: Theme.spacingXL
-    readonly property real maxResultsHeight: maxVisibleRows * (rowHeight + rowGap) + sectionBand + fadeLength
+    readonly property real maxResultsHeight: maxVisibleRows * (rowHeight + rowGap) + sectionBand
     readonly property real minSearchWidth: Theme.fieldDefaultWidth
     readonly property int selectionDuration: Theme.shorterDuration
     readonly property real screenMargin: Theme.launcherScreenMargin
@@ -100,7 +99,7 @@ Singleton {
 
     // edgeInset: the painted border lifts the footer, which would otherwise eat into the rows.
     function sizeHeight(size, edgeInset = 0, footer = true) {
-        return chromeHeight + (footer ? footerHeight : Theme.spacingM) + edgeInset + sectionBand + sizeRows(size) * (rowHeight + rowGap) + fadeLength;
+        return chromeHeight + (footer ? footerHeight : Theme.spacingM) + edgeInset + sectionBand + sizeRows(size) * (rowHeight + rowGap);
     }
 
     function spotlightRadius(width) {

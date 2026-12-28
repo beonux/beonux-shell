@@ -95,19 +95,11 @@ Item {
                 url: "https://github.com/noctalia-dev/umbriel",
                 label: "Umbriel"
             };
-        case CompositorService.isNiri:
-            return {
-                logo: "niri.svg",
-                url: "https://github.com/niri-wm/niri",
-                label: I18n.tr("niri GitHub"),
-                matrixUrl: "https://matrix.to/#/#niri:matrix.org",
-                redditUrl: "https://reddit.com/r/niri"
-            };
         default:
             return {
-                logo: "niri.svg",
-                url: "https://github.com/niri-wm/niri",
-                label: I18n.tr("niri GitHub")
+                logo: Theme.isLightMode ? "beonux-symbol-black.svg" : "beonux-symbol-white.svg",
+                url: "https://github.com/beonux/beonux-makiniri",
+                label: I18n.tr("Beonux window manager", "link to the source code")
             };
         }
     }
@@ -143,7 +135,7 @@ Item {
             SettingsCard {
                 SettingsRow {
                     body: StyledText {
-                        text: I18n.tr('Beonux is an immutable, verified CachyOS + niri workstation designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.').arg(`<a href="${root.githubUrl}" style="text-decoration:none; color:${Theme.primary};">beonux-shell</a>`).arg(`<a href="https://github.com/niri-wm/niri" style="text-decoration:none; color:${Theme.primary};">niri</a>`)
+                        text: I18n.tr('Beonux is an immutable, verified workstation based on CachyOS designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.').arg(`<a href="${root.githubUrl}" style="text-decoration:none; color:${Theme.primary};">beonux-shell</a>`).arg(`<a href="https://github.com/beonux/beonux-makiniri" style="text-decoration:none; color:${Theme.primary};">beonux-makiniri</a>`)
                         textFormat: Text.RichText
                         font.pixelSize: Theme.fontSizeMedium
                         linkColor: Theme.primary

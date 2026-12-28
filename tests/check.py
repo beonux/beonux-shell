@@ -74,6 +74,27 @@ class ShellTests(unittest.TestCase):
         version = (shell / "VERSION").read_text().strip()
         self.assertIn("Environment=BEONUX_VERSION=" + version, service)
 
+    def test_sizes_and_names_that_the_image_relies_on(self):
+        """These were checked in beonux-core against an old copy; this is the shell that ships."""
+        for name, *wanted in (
+            ("Common/IconFolders.js", '"Beonux Icons"'),
+            ("Common/Theme.qml", 'defaultFontFamily: "Beonux Sans"', 'defaultMonoFontFamily: "Beonux Sans Mono"',
+             'defaultDisplayFontFamily: "Beonux Display"', "osdHeight: 36", "osdLevelWidth: 220", "barHeight: 41",
+             "launcherWidthWide: 640"),
+            ("Common/settings/SettingsSpec.js", 'iconThemeDark: {\n        def: "beonux-dark",',
+             'iconThemeLight: {\n        def: "beonux",', "iconThemePerMode: {\n        def: true,",
+             "osdPosition: {\n        def: 4"),
+            ("Modals/DLauncherV2/Components/LauncherMetrics.qml", "rowHeight: 44", "iconSize: 28",
+             "spotlightTopFraction: 0.28"),
+            ("Services/SessionService.qml", '"Lock"', '"Sleep"', '"Restart"', '"Shut down"', '"Sign out"'),
+            ("Modules/Notifications/NotificationMetrics.qml", "popupWidth: 360"),
+            ("CODENAME", "Prodigy"),
+        ):
+            text = (shell / name).read_text(encoding="utf-8")
+            for part in wanted:
+                self.assertIn(part, text, name)
+        self.assertNotIn('"Dux Icons"', (shell / "Common/IconFolders.js").read_text(encoding="utf-8"))
+
     def test_icons(self):
         """Function `test_icons`."""
         tree = subprocess.check_output(
@@ -272,6 +293,17 @@ class ShellTests(unittest.TestCase):
                 for base in ("surface_page", "surface_card", "surface_raised"):
                     lo, hi = sorted(luminance(tokens[mode][k]) for k in (ink, base))
                     self.assertGreaterEqual((hi + .05) / (lo + .05), 7, (mode, ink, base))
+
+        for mode in ("", "-light"):
+            theme = json.loads(Path(f"theme/dms-theme{mode}.json").read_text())
+            for ink in ("surfaceText", "surfaceVariantText", "primary"):
+                for base in (k for k in theme if k.startswith("surfaceContainer") or k in ("surface", "background")):
+                    lo, hi = sorted(luminance(theme[k]) for k in (ink, base))
+                    self.assertGreaterEqual((hi + .05) / (lo + .05), 7, (mode, ink, base))
+        # Text that is only less important is no fainter: a share of the ink fell to 3.9 on light surfaces.
+        for file in (shell / "Common/Theme.qml", shell / "DCommon/Common/Style.qml"):
+            for name in ("surfaceTextSecondary", "surfaceTextMedium"):
+                self.assertNotRegex(file.read_text(), rf"property color {name}:.*withAlpha", (file, name))
 
     def test_settings(self):
         """The settings window of upstream is not installed: System Settings is an app of its own."""

@@ -10,6 +10,7 @@ import qs.Modules.Lock
 import qs.Widgets
 import qs.Modules.Notifications.Popup
 import qs.Modules.OSD
+import qs.Modules.WindowPill
 import qs.Modules.Settings.DisplayConfig
 import qs.Modules.Wellbeing
 import qs.Services
@@ -411,6 +412,15 @@ Item {
         target: notificationCenterLoader.item
         function onPopoutClosed() {
             PopoutService.unloadNotificationCenter();
+        }
+    }
+
+    LazyLoader {
+        active: NiriService.windowPill !== null
+
+        component: WindowPill {
+            // The loader ends a moment after the pill does.
+            pill: NiriService.windowPill ?? ({ window: 0, output: "", x: 0, y: 0, width: 0 })
         }
     }
 
