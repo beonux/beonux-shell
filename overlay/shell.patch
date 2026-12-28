@@ -645,8 +645,8 @@
      property real ringWidth: 0
      property color ringColor: Style.surfaceVariant
      property bool hasImage: imageSource !== ""
-+    // Beonux: a person without a picture gets our symbol. It never sits on a tile or in a circle.
-+    readonly property bool showsSymbol: imageSource === "" && fallbackIcon === "material:person"
++    // Beonux: a person without a picture, or whose picture cannot be read, gets our symbol. It never sits on a tile or in a circle.
++    readonly property bool showsSymbol: fallbackIcon === "material:person" && (imageSource === "" || activeImage.status === Image.Error || activeImage.status === Image.Null)
 +    property bool darkGround: !Style.isLightMode
      readonly property string sourceExtension: {
          const name = imageSource.split("?")[0].split("/").pop();

@@ -370,7 +370,7 @@ Item {
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: root.ring ? 0 : LockMetrics.fieldHeight
-                radius: root.style === "expressive" ? Theme.cornerRadiusXL : Theme.fullRadius(width, height)
+                radius: Theme.cornerRadiusM
                 color: {
                     if (!root.contained)
                         return "transparent";
