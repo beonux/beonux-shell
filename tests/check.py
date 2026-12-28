@@ -3,13 +3,13 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 icons = Path(sys.argv.pop(1))
 shell = Path("build/shell")
