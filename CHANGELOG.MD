@@ -44,6 +44,8 @@
   picture in both modes.
 - Make panels solid and the top bar a little less clear, so that every text on
   them keeps a contrast of 7:1 over any wallpaper. It fell to 5.6 in light.
+- Tell the window manager when a person wants no movement. The rings around
+  windows kept moving.
 
 ## Upstream notes
 

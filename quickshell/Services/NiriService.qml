@@ -353,6 +353,28 @@ Singleton {
         id: requestSocket
         path: root.socketPath
         connected: CompositorService.isNiri
+
+        onConnectionStateChanged: root.tellMotion()
+    }
+
+    // Windows and their rings move in the window manager, so it has to know who wants no movement.
+    // One that does not know the request answers with an error, which changes nothing.
+    function tellMotion() {
+        return send({
+            "Action": {
+                "ReduceMotion": {
+                    "on": Theme.reduceMotion
+                }
+            }
+        });
+    }
+
+    Connections {
+        target: Theme
+
+        function onReduceMotionChanged() {
+            root.tellMotion();
+        }
     }
 
     Loader {
