@@ -731,6 +731,9 @@ Item {
     onSettingsAppIdSubstitutionsChanged: modelUpdate.schedule()
 
     onPinnedAppsChanged: modelUpdate.schedule()
+
+    readonly property string browser: BrowserService.appId
+    onBrowserChanged: modelUpdate.schedule()
     readonly property string modelOptions: JSON.stringify({
         separatePinnedAndRunningApps: options.separatePinnedAndRunningApps,
         showRunningApps: options.showRunningApps,

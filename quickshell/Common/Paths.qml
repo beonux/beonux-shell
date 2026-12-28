@@ -6,6 +6,7 @@ import QtCore
 import QtQuick
 import qs.Services
 import "../DCommon/Common/IconUrl.js" as IconUrl
+import "BrowserPlace.js" as BrowserPlace
 
 Singleton {
     id: root
@@ -70,6 +71,8 @@ Singleton {
     }
 
     function moddedAppId(appId: string): string {
+        if (appId === BrowserPlace.place)
+            return BrowserService.appId || appId;
         const subs = SettingsData.appIdSubstitutions || [];
         for (let i = 0; i < subs.length; i++) {
             const sub = subs[i];
