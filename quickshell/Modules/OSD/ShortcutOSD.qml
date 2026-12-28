@@ -15,12 +15,13 @@ DOSD {
     property string keys: ""
     property string words: ""
     property var before: null
+    property real signWidth: 0
 
     readonly property var caps: KeyUtils.formatKeyTokens(keys, "Super", "Mod", SettingsData.keybindsModifierStyle || "windows")
 
     osdKind: "shortcut"
     osdPosition: SettingsData.osdPositionOverrides?.shortcut ?? SettingsData.Position.Right
-    osdWidth: Math.min(screenWidth - Theme.spacingM * 2, Theme.pxCeil(measure.implicitWidth + Theme.spacingL * 2, dpr))
+    osdWidth: Math.min(screenWidth - Theme.spacingM * 2, Theme.pxCeil(signWidth + Theme.spacingL * 2, dpr))
     osdHeight: Theme.osdHeight
     autoHideInterval: 1000
     animationDuration: Theme.motionMs(shouldBeVisible ? 89 : 233)
@@ -43,12 +44,21 @@ DOSD {
             root.keys = keys;
             const text = words.text ? I18n.tr(words.text, "shortcut") : "";
             root.words = words.number ? text.arg(words.number) : text;
+            root.signWidth = measure.sum();
             root.show();
         }
     }
 
     component Sign: Row {
         spacing: Theme.spacingM
+
+        // A row that no window shows does not lay itself out, so its own width is not known yet.
+        function sum() {
+            const widths = [];
+            for (let i = 0; i < caps.count; i++)
+                widths.push(caps.itemAt(i).implicitWidth);
+            return ShortcutSign.width(widths, Theme.spacingXXS, label.text ? spacing + label.implicitWidth : 0);
+        }
 
         Row {
             anchors.verticalCenter: parent.verticalCenter
@@ -57,6 +67,8 @@ DOSD {
             LayoutMirroring.childrenInherit: true
 
             Repeater {
+                id: caps
+
                 model: root.caps
 
                 DKeycap {
@@ -68,6 +80,8 @@ DOSD {
         }
 
         StyledText {
+            id: label
+
             anchors.verticalCenter: parent.verticalCenter
             visible: root.words !== ""
             text: root.words

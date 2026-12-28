@@ -34,3 +34,8 @@ function words(keys, title) {
         "number": number
     };
 }
+
+// How wide the keys are side by side with this gap, and the words after them.
+function width(caps, gap, words) {
+    return caps.reduce((sum, cap) => sum + cap, Math.max(0, caps.length - 1) * gap) + words;
+}

@@ -27,3 +27,9 @@ test("every word has a French one", () => {
     for (const word of Object.values(Sign.IN_APPS))
         assert.ok(french[word], word);
 });
+
+test("it is as wide as its keys, the gaps between them and its words", () => {
+    assert.equal(Sign.width([57, 38, 25], 4, 0), 128);
+    assert.equal(Sign.width([57, 38, 25], 4, 120), 248);
+    assert.equal(Sign.width([], 4, 0), 0);
+});
