@@ -97,7 +97,7 @@ Item {
             };
         default:
             return {
-                logo: "beonux-symbol-black.svg",
+                logo: Theme.isLightMode ? "beonux-symbol-black.svg" : "beonux-symbol-white.svg",
                 url: "https://github.com/beonux/beonux-makiniri",
                 label: I18n.tr("Beonux window manager", "link to the source code")
             };

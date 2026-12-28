@@ -58,6 +58,7 @@ PanelWindow {
                 delegate: Row {
                     id: line
                     required property var modelData
+                    required property int index
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: root.space
 
@@ -134,6 +135,17 @@ PanelWindow {
                                 onClicked: NiriService.send(Pill.request(offer.modelData, root.pill.window))
                             }
                         }
+                    }
+
+                    // Super with the letter alone is another key: Super and A opens the control centre.
+                    StyledText {
+                        height: root.target
+                        visible: line.index === 0
+                        verticalAlignment: Text.AlignVCenter
+                        rightPadding: Theme.spacingS
+                        text: I18n.tr("Super + Alt", "hint in the pill of a window: the keys for the letters shown")
+                        font.pixelSize: Theme.fontSizeSmall
+                        color: Theme.surfaceVariantText
                     }
                 }
             }
