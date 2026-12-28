@@ -1338,9 +1338,13 @@ Singleton {
     property real iconSizeSmall: 16
     property real iconSizeLarge: 32
     readonly property real iconSizeMedium: 20
+    // What is pressed is at least this large, from the first finger on.
+    // That stays, so that nothing changes its size between a finger and a mouse.
+    property bool fingersUsed: false
+    readonly property real smallestTarget: fingersUsed ? 44 : 0
     readonly property int smallBreakpoint: 480
     readonly property int mediumBreakpoint: 768
-    readonly property real iconButtonSize: 40
+    readonly property real iconButtonSize: Math.max(40, smallestTarget)
     readonly property real minimumTouchTargetSize: 48
     readonly property real listItemHeight: 56
     readonly property real listItemTwoLineHeight: 72
@@ -1366,7 +1370,7 @@ Singleton {
     readonly property real switchThumbPressed: 28
     readonly property real sliderStopSize: 4
     readonly property real sliderTickSize: 3
-    readonly property real menuItemHeight: 40
+    readonly property real menuItemHeight: Math.max(40, smallestTarget)
     readonly property real outlineWidth: 1
     readonly property real outlineWidthFocused: 2
     readonly property real dividerWidth: 1
@@ -1396,9 +1400,9 @@ Singleton {
     readonly property color scrimColor: currentThemeData.scrim || "#000000"
     // A light scrim has to end up below the dim host, so it starts one host step under it
     readonly property color backdropColor: lightSurfaces ? Tonal.dropTone(surfaceLadder.host, Tonal.LIGHT_HOST_DROP) : scrimColor
-    readonly property real buttonHeightXXS: 28
-    readonly property real buttonHeightXS: 32
-    readonly property real buttonHeightS: 40
+    readonly property real buttonHeightXXS: Math.max(28, smallestTarget)
+    readonly property real buttonHeightXS: Math.max(32, smallestTarget)
+    readonly property real buttonHeightS: Math.max(40, smallestTarget)
     readonly property real buttonHeightM: 56
     readonly property real buttonMinWidth: 58
     readonly property real pressScale: 0.98

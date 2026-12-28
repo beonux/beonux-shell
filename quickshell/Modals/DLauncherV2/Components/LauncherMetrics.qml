@@ -39,7 +39,7 @@ Singleton {
     readonly property real previewHeight: Theme.avatarSize
     readonly property real footerHeight: Math.max(Theme.buttonHeightXXS, Theme.buttonHeightXS + Theme.densityStepS)
     readonly property real chromeHeight: Theme.spacingM + pillHeight + resultsGap
-    readonly property real modeChipHeight: Theme.buttonHeightXS - Theme.spacingXS * 2
+    readonly property real modeChipHeight: Math.max(Theme.buttonHeightXS - Theme.spacingXS * 2, Theme.smallestTarget)
     readonly property int maxVisibleRows: Theme.launcherMaxVisibleRows
     readonly property real maxResultsHeight: maxVisibleRows * (rowHeight + rowGap) + sectionBand
     readonly property real minSearchWidth: Theme.fieldDefaultWidth

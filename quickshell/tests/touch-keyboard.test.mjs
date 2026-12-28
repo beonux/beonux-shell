@@ -67,3 +67,13 @@ test("the surface has the name that may type, takes no keys, and hides on a lock
     assert.match(shell, /TouchKeyboard \{/);
     assert.match(drawn, /SessionService\.locked/);
 });
+
+test("from the first finger on, nothing that is pressed is smaller than 44", () => {
+    const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
+    const theme = read("../Common/Theme.qml");
+    assert.match(theme, /smallestTarget: fingersUsed \? 44 : 0/);
+    for (const size of ["iconButtonSize", "menuItemHeight", "buttonHeightXXS", "buttonHeightXS", "buttonHeightS"])
+        assert.match(theme, new RegExp(`real ${size}: Math\\.max\\(\\d+, smallestTarget\\)`));
+    assert.match(read("../Modals/DLauncherV2/Components/LauncherMetrics.qml"), /modeChipHeight: Math\.max\(.*, Theme\.smallestTarget\)/);
+    assert.match(read("../Modules/TouchKeyboard/TouchKeyboard.qml"), /onTouchedChanged: Theme\.fingersUsed = Theme\.fingersUsed \|\| touched !== ""/);
+});
