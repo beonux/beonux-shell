@@ -1283,6 +1283,8 @@ Item {
                 updateSelectedItem();
                 isSearching = false;
                 searchCompleted();
+                // The saved list may miss an app that came or went since.
+                Qt.callLater(performSearch);
                 return;
             }
         }
