@@ -9,6 +9,12 @@ function roundOrNull(value) {
     return Number.isFinite(value) ? Math.round(value) : null;
 }
 
+// Every weather code from 51 on is drizzle, rain, snow or a storm. What falls
+// already is certain, also when the forecast for the day said otherwise.
+function chanceToday(code, forecast) {
+    return code >= 51 ? 100 : roundOrNull(forecast);
+}
+
 function finiteOrNull(value) {
     return Number.isFinite(value) ? value : null;
 }
@@ -181,7 +187,7 @@ function fromOpenMeteo(data, labels) {
         "dewPoint": hourlyValue("dew_point_2m"),
         "windDirection": Number.isFinite(current.wind_direction_10m) ? current.wind_direction_10m : null,
         "pressure": roundOrNull(current.surface_pressure),
-        "precipitationProbability": roundOrNull(daily.precipitation_probability_max?.[0]),
+        "precipitationProbability": chanceToday(current.weather_code, daily.precipitation_probability_max?.[0]),
         "europeanAqi": roundOrNull(current.european_aqi),
         "usAqi": roundOrNull(current.us_aqi),
         "pm25": finiteOrNull(current.pm2_5),
