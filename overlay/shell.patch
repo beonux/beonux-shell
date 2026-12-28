@@ -806,7 +806,7 @@
 +++ b/DCommon/Widgets/DFilterChips.qml
 @@ -98,5 +98,5 @@ Flow {
              readonly property real leadingPadding: hasLeadingIcon ? root.chipPadding * 0.5 : root.chipPadding
- 
+
 -            width: contentRow.implicitWidth + leadingPadding + root.chipPadding
 +            width: Math.max(contentRow.implicitWidth + leadingPadding + root.chipPadding, Style.theme?.smallestTarget ?? 0)
              height: root.chipHeight
