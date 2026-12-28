@@ -12,7 +12,18 @@ DDialog {
     property string passwordInput: ""
     property bool isLoading: false
     property bool awaitingFprintForPassword: false
-    readonly property string inputPromptLabel: (root.currentFlow?.inputPrompt ?? "").replace(/[\s:]+$/, "")
+    // The system asks in English. Its usual question is ours to translate; another one stays as it is.
+    readonly property string inputPromptLabel: {
+        const prompt = (root.currentFlow?.inputPrompt ?? "").replace(/[\s:]+$/, "");
+        return prompt === "Password" ? "" : prompt;
+    }
+    readonly property string systemMessage: {
+        const message = root.currentFlow?.supplementaryMessage ?? "";
+        const minutes = PamStack.lockedMinutes(message);
+        if (minutes < 0)
+            return message;
+        return minutes > 0 ? I18n.tr("Too many wrong passwords. Minutes until you can try again: %1").arg(minutes) : I18n.tr("Too many wrong passwords. Wait before you try again");
+    }
 
     property string polkitEtcPamText: ""
     property string polkitLibPamText: ""
@@ -137,7 +148,7 @@ DDialog {
     }
 
     StyledText {
-        text: root.currentFlow?.supplementaryMessage ?? ""
+        text: root.systemMessage
         font.pixelSize: Theme.fontSizeSmall
         color: (root.currentFlow?.supplementaryIsError ?? false) ? Theme.error : Theme.onSurfaceVariant
         width: parent.width

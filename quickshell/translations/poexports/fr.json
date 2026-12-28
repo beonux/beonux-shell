@@ -1,4 +1,10 @@
 {
+  "Too many wrong passwords. Minutes until you can try again: %1": {
+    "Too many wrong passwords. Minutes until you can try again: %1": "Trop de mots de passe incorrects. Minutes avant un nouvel essai : %1"
+  },
+  "Too many wrong passwords. Wait before you try again": {
+    "Too many wrong passwords. Wait before you try again": "Trop de mots de passe incorrects. Attendez avant de réessayer"
+  },
   " (%1 left)": {
     " (%1 left)": " (%1 restant)"
   },
