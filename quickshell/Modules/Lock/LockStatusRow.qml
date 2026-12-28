@@ -296,9 +296,9 @@ Row {
         DIcon {
             name: "screen_record"
             size: Theme.iconSizeSmall
-            color: NiriService.hasActiveCast ? root.contentColor : root.dimColor
+            color: root.contentColor
             anchors.verticalCenter: parent.verticalCenter
-            visible: NiriService.hasCasts
+            visible: PrivacyService.screensharingActive
         }
 
         DIcon {
