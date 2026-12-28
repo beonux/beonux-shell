@@ -48,6 +48,7 @@ Singleton {
     property bool touchpadEnabled: true
     property bool _touchpadStateInitialized: false
     signal touchpadToggled
+    signal shortcutUsed(string keys, string title)
 
     // Not bound to capabilities: they empty on every socket drop and would rewrite input.kdl twice.
     property var configFeatures: []
@@ -524,6 +525,9 @@ Singleton {
             break;
         case 'BeonuxPillChanged':
             windowPill = event.BeonuxPillChanged.pill;
+            break;
+        case 'BeonuxShortcutUsed':
+            shortcutUsed(event.BeonuxShortcutUsed.keys, event.BeonuxShortcutUsed.title ?? "");
             break;
         case 'ConfigLoaded':
             handleConfigLoaded(event.ConfigLoaded);

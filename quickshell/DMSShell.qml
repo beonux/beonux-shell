@@ -1399,6 +1399,12 @@ Item {
                 }
 
                 Variants {
+                    model: (SettingsData.osdShortcutEnabled && CompositorService.isNiri) ? Quickshell.screens : []
+
+                    delegate: ShortcutOSD {}
+                }
+
+                Variants {
                     model: SettingsData.osdNumLockEnabled ? root.legacySystemLevelOsdScreens : []
 
                     delegate: NumLockOSD {}

@@ -1826,6 +1826,9 @@ var LOCAL_SPEC = {
     osdCapsLockEnabled: {
         def: true
     },
+    osdShortcutEnabled: {
+        def: true
+    },
     osdNumLockEnabled: {
         def: true
     },
