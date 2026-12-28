@@ -282,7 +282,8 @@ Singleton {
                 name: I18n.tr("Search settings", "launcher plugin name that searches DMS settings"),
                 cornerIcon: "search",
                 comment: I18n.tr("Find a setting"),
-                defaultTrigger: "?",
+                // Settings are found without a sign. The question mark asks Beonux AI.
+                defaultTrigger: "",
                 isLauncher: true
             },
             "dms_clipboard_search": {
