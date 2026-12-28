@@ -129,6 +129,51 @@ Item {
             Row {
                 width: parent.width
                 spacing: Theme.spacingM
+                visible: InstallService.entry !== null
+
+                DIcon {
+                    id: disk
+                    anchors.verticalCenter: parent.verticalCenter
+                    name: "hard_drive"
+                    size: 34
+                    color: Theme.primary
+                }
+
+                Column {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width - disk.width - installer.width - parent.spacing * 2
+                    spacing: 2
+
+                    StyledText {
+                        width: parent.width
+                        text: I18n.tr("Keep Beonux", "welcome window tip title, on a USB key")
+                        font.pixelSize: Theme.fontSizeMedium
+                        font.weight: Theme.fontWeightMedium
+                        color: Theme.surfaceText
+                        wrapMode: Text.WordWrap
+                    }
+
+                    StyledText {
+                        width: parent.width
+                        text: I18n.tr("You are using a USB key. What you save on it is not encrypted.", "welcome window, about the button that installs Beonux on a disk")
+                        font.pixelSize: Theme.fontSizeMedium
+                        color: Theme.surfaceVariantText
+                        wrapMode: Text.WordWrap
+                    }
+                }
+
+                DButton {
+                    id: installer
+                    anchors.verticalCenter: parent.verticalCenter
+                    variant: "tonal"
+                    text: I18n.tr("Install Beonux")
+                    onClicked: InstallService.open()
+                }
+            }
+
+            Row {
+                width: parent.width
+                spacing: Theme.spacingM
 
                 DIcon {
                     id: web

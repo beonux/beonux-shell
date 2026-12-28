@@ -245,6 +245,12 @@ class ShellTests(unittest.TestCase):
         self.assertNotRegex(window + welcome, r"\b(DMS|Dux|Wayland|quickshell)\b")
         self.assertEqual(re.findall(r"ChromeService\.install\(\)", welcome), ["ChromeService.install()"])
 
+    def test_a_usb_key_offers_to_install(self):
+        """Only a key has the installer among its apps, and only a click opens it."""
+        welcome = (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text()
+        self.assertIn("visible: InstallService.entry !== null", welcome)
+        self.assertEqual(re.findall(r"InstallService\.open\(\)", welcome), ["InstallService.open()"])
+
     def test_the_first_start_asks_for_the_clock(self):
         """The image starts in world time. The welcome asks where the computer is, and changes nothing by itself."""
         self.assertIn("GreeterClock {", (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text())
