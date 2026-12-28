@@ -1490,6 +1490,9 @@ Item {
                 }
                 greeterLoader.active = true;
             }
+            function onCloseRequested() {
+                greeterLoader.loadedModal?.finish();
+            }
         }
     }
 

@@ -23,6 +23,7 @@ Singleton {
     readonly property bool shouldShowGreeter: checkComplete && isFirstLaunch && !greeterDismissed
 
     signal greeterRequested
+    signal closeRequested
     signal greeterCompleted
 
     function showGreeter(startPage) {
