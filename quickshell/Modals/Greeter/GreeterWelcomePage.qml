@@ -36,6 +36,9 @@ Item {
         }
     ]
 
+    // On a small screen the parts stand closer, so that all of them are seen.
+    readonly property bool isLow: height < 590
+
     DFlickable {
         anchors.fill: parent
         clip: true
@@ -48,7 +51,7 @@ Item {
             // In the middle, or from the top when large text needs more room.
             y: Math.max(0, (root.height - height) / 2)
             width: parent.width - Theme.spacingXL * 2
-            spacing: Theme.spacingL
+            spacing: root.isLow ? Theme.spacingM : Theme.spacingL
             LayoutMirroring.enabled: I18n.isRtl
             LayoutMirroring.childrenInherit: true
 
@@ -58,7 +61,7 @@ Item {
 
                 Image {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    height: 89
+                    height: root.isLow ? 55 : 89
                     fillMode: Image.PreserveAspectFit
                     // Drawn at twice its size, so that it stays smooth on every screen.
                     sourceSize.height: Math.ceil(height * Screen.devicePixelRatio * 2)

@@ -146,7 +146,7 @@ func TestReleaseSource(t *testing.T) {
 	}
 }
 
-func TestExplainFailedCheck(t *testing.T) {
+func TestAskSource(t *testing.T) {
 	answer := http.StatusNotFound
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/SHA256SUMS" {
@@ -155,19 +155,38 @@ func TestExplainFailedCheck(t *testing.T) {
 		w.Header().Set("Location", "/elsewhere")
 		w.WriteHeader(answer)
 	}))
-	check := func() error { return explainFailedCheck(context.Background(), server.URL, "Protocol error") }
+	check := func() error { return askSource(context.Background(), server.URL) }
 
 	if err := check(); !errors.Is(err, errNoRelease) {
 		t.Errorf("no release: %v", err)
 	}
 	for _, answer = range []int{http.StatusFound, http.StatusInternalServerError} {
-		if err := check(); errors.Is(err, errNoRelease) || errors.Is(err, errOffline) || !strings.Contains(err.Error(), "Protocol error") {
+		if err := check(); err != nil {
 			t.Errorf("%d: %v", answer, err)
 		}
 	}
 	server.Close()
 	if err := check(); !errors.Is(err, errOffline) {
 		t.Errorf("unreachable: %v", err)
+	}
+}
+
+func TestNoReleaseIsKnownWithoutTheService(t *testing.T) {
+	server := httptest.NewServer(http.NotFoundHandler())
+	defer server.Close()
+	before := sysupdateDir
+	sysupdateDir = t.TempDir()
+	defer func() { sysupdateDir = before }()
+	if err := os.WriteFile(filepath.Join(sysupdateDir, "90-uki.transfer"), []byte("Path="+server.URL+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	record := filepath.Join(t.TempDir(), "asked")
+	fakeCommands(t, map[string]string{"busctl": "echo asked > " + record})
+	if _, err := (beonuxBackend{}).CheckUpdates(context.Background()); !errors.Is(err, errNoRelease) {
+		t.Errorf("got %v", err)
+	}
+	if _, err := os.Stat(record); err == nil {
+		t.Error("the slow service was asked")
 	}
 }
 

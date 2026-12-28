@@ -13,10 +13,10 @@ import (
 	"time"
 )
 
-const (
-	sysupdateDir = "/usr/lib/sysupdate.d"
-	beonuxHelper = "/usr/libexec/beonux-settings-helper"
-)
+const beonuxHelper = "/usr/libexec/beonux-settings-helper"
+
+// A test puts its own here.
+var sysupdateDir = "/usr/lib/sysupdate.d"
 
 var (
 	errNoRelease = errors.New("no version has been released yet")
@@ -41,6 +41,13 @@ func (beonuxBackend) RunsInTerminal() bool               { return false }
 func (beonuxBackend) IsAvailable(_ context.Context) bool { return commandExists("beonux-update") }
 
 func (beonuxBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
+	// systemd-sysupdated answers after half a minute when it cannot read the list,
+	// and the source itself at once.
+	if source := releaseSource(sysupdateDir); source != "" {
+		if err := askSource(ctx, source); err != nil {
+			return nil, err
+		}
+	}
 	// updatectl exits with 0 even when the check failed; busctl does not.
 	out, err := exec.CommandContext(ctx, "busctl", "--json=short", "--timeout=60", "call",
 		"org.freedesktop.sysupdate1", "/org/freedesktop/sysupdate1/target/host",
@@ -50,7 +57,7 @@ func (beonuxBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
 		if exit, ok := errors.AsType[*exec.ExitError](err); ok {
 			reason = strings.TrimSpace(string(exit.Stderr))
 		}
-		return nil, explainFailedCheck(ctx, releaseSource(sysupdateDir), reason)
+		return nil, fmt.Errorf("the list of beonux versions could not be read (%s)", reason)
 	}
 	var reply struct {
 		Data []string `json:"data"`
@@ -88,17 +95,13 @@ func releaseSource(dir string) string {
 	return ""
 }
 
-// explainFailedCheck asks the source itself, because systemd-sysupdated gives one
+// askSource tells whether there is a release at all. systemd-sysupdated gives one
 // error for everything. GitHub redirects to the newest release and answers 404
 // without a redirect when there is none.
-func explainFailedCheck(ctx context.Context, source, reason string) error {
-	failed := fmt.Errorf("the list of beonux versions could not be read (%s)", reason)
-	if source == "" {
-		return failed
-	}
+func askSource(ctx context.Context, source string) error {
 	req, err := http.NewRequestWithContext(ctx, http.MethodHead, source+"/SHA256SUMS", nil)
 	if err != nil {
-		return failed
+		return err
 	}
 	client := &http.Client{
 		Timeout:       20 * time.Second,
@@ -112,7 +115,7 @@ func explainFailedCheck(ctx context.Context, source, reason string) error {
 	if resp.StatusCode == http.StatusNotFound {
 		return errNoRelease
 	}
-	return failed
+	return nil
 }
 
 func (b beonuxBackend) Upgrade(ctx context.Context, opts UpgradeOptions, onLine func(string)) error {
