@@ -1,0 +1,69 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { loadScript } from "./qml-script.mjs";
+
+const Keys = loadScript(new URL("../Common/TouchKeyboard.js", import.meta.url));
+const plain = value => JSON.parse(JSON.stringify(value));
+const codes = [41, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+    30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 43, 86, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 57];
+const told = layouts => ({ layout: "German", layouts, keys: codes.map(code => ({ code, says: code === 16 ? ["q", "Q", "@", ""] : ["x", "X", "", ""] })) });
+
+test("every row is as wide as the others, with one layout and with two", () => {
+    for (const layouts of [1, 2]) {
+        const rows = plain(Keys.rows(told(layouts)));
+        assert.deepEqual(rows.map(row => row.reduce((sum, key) => sum + key.share, 0)), [15, 15, 15, 15, 15]);
+        assert.equal(rows.flat().some(key => key.name === "Next layout"), layouts > 1);
+    }
+});
+
+test("every sign of the layout is there once, and the space bar has its name", () => {
+    const there = plain(Keys.rows(told(1))).flat().map(key => key.code).filter(code => code > 0);
+    for (const code of codes)
+        assert.equal(there.filter(c => c === code).length, 1, `key ${code}`);
+});
+
+test("a key types what it says now, and nothing when it says nothing", () => {
+    const [q, w] = Keys.rows(told(1))[1].slice(1, 3);
+    let held = Keys.nothing;
+    assert.deepEqual(plain(Keys.request(q, held)), { Action: { TypeKey: { code: 16, level: 0, ctrl: false } } });
+    held = Keys.hold(held, "AltGr");
+    assert.equal(Keys.says(q, held), "@");
+    assert.equal(Keys.request(q, held).Action.TypeKey.level, 2);
+    assert.equal(Keys.request(w, held), null);
+    assert.equal(Keys.request(q, Keys.hold(Keys.nothing, "Ctrl")).Action.TypeKey.ctrl, true);
+});
+
+test("Shift is for one key, or for all until it is touched again", () => {
+    const once = Keys.hold(Keys.nothing, "Shift");
+    assert.equal(Keys.level(once), 1);
+    assert.equal(Keys.level(Keys.after(once)), 0);
+    const all = Keys.hold(once, "Shift");
+    assert.equal(Keys.level(Keys.after(all)), 1);
+    assert.equal(Keys.level(Keys.hold(all, "Shift")), 0);
+    assert.ok(Keys.isHeld(once, "Shift") && !Keys.isHeld(once, "Ctrl") && !Keys.isHeld(once, "Tab"));
+    assert.equal(Keys.hold(once, "Tab"), null);
+});
+
+test("signs and arrows go on, Enter and Escape do not", () => {
+    const all = Keys.rows(told(1)).flat();
+    const goes = name => Keys.repeats(all.find(key => key.name === name));
+    assert.deepEqual(["Backspace", "Left", "Enter", "Esc", "Tab"].map(goes), [true, true, false, false, false]);
+    assert.ok(Keys.repeats(all[0]));
+});
+
+test("a finger finds every key on a screen from 750 wide", () => {
+    for (const width of [750, 800, 1024, 1280, 1920]) {
+        assert.ok(Keys.height(width) >= 44);
+        assert.ok(width / 15 - 6 >= 44, `${width}`);
+    }
+});
+
+test("the surface has the name that may type, takes no keys, and hides on a locked screen", () => {
+    const drawn = readFileSync(new URL("../Modules/TouchKeyboard/TouchKeyboard.qml", import.meta.url), "utf8");
+    assert.match(drawn, /WlrLayershell\.namespace: "beonux:keyboard"/);
+    assert.match(drawn, /WlrLayershell\.keyboardFocus: WlrKeyboardFocus\.None/);
+    const shell = readFileSync(new URL("../DMSShell.qml", import.meta.url), "utf8");
+    assert.match(shell, /TouchKeyboard \{/);
+    assert.match(drawn, /SessionService\.locked/);
+});

@@ -1,16 +1,4 @@
 {
-  "Searching. The first time takes a little longer.": {
-    "Searching. The first time takes a little longer.": "Recherche en cours. La première fois prend un peu plus de temps."
-  },
-  "This network does not allow private lookups": {
-    "This network does not allow private lookups": "Ce réseau n’autorise pas le DNS privé"
-  },
-  "Too many wrong passwords. Minutes until you can try again: %1": {
-    "Too many wrong passwords. Minutes until you can try again: %1": "Trop de mots de passe incorrects. Minutes avant un nouvel essai : %1"
-  },
-  "Too many wrong passwords. Wait before you try again": {
-    "Too many wrong passwords. Wait before you try again": "Trop de mots de passe incorrects. Attendez avant de réessayer"
-  },
   " (%1 left)": {
     " (%1 left)": " (%1 restant)"
   },
@@ -851,6 +839,9 @@
   "Alt + Shift shortcuts in apps and keybinds stop working.": {
     "Alt + Shift shortcuts in apps and keybinds stop working.": "Les raccourcis Alt + Maj dans les applications et les raccourcis clavier cessent de fonctionner."
   },
+  "AltGr": {
+    "key": "AltGr"
+  },
   "Alternative (OR)": {
     "Alternative (OR)": "Alternatif (OR)"
   },
@@ -1348,6 +1339,9 @@
   },
   "Backlight device": {
     "Backlight device": "Périphérique de rétroéclairage"
+  },
+  "Backspace": {
+    "key": "Retour arrière"
   },
   "Balance": {
     "Balance": "Balance"
@@ -2636,6 +2630,9 @@
   "Critical warning": {
     "Critical warning": "Avertissement critique"
   },
+  "Ctrl": {
+    "key": "Ctrl"
+  },
   "Ctrl+%1 is used for password editing": {
     "Ctrl+%1 is used for password editing": "Ctrl+%1 est utilisé pour l’édition du mot de passe"
   },
@@ -3324,7 +3321,8 @@
     "Dots": "Points"
   },
   "Down": {
-    "Down": "Bas"
+    "Down": "Bas",
+    "key": "Bas"
   },
   "Download": {
     "Download": "Réception"
@@ -3581,6 +3579,9 @@
   "Endpoint": {
     "Endpoint": "Point de terminaison"
   },
+  "Enter": {
+    "key": "Entrée"
+  },
   "Enter 6-digit passkey": {
     "Enter 6-digit passkey": "Saisir la clé à 6 chiffres"
   },
@@ -3652,6 +3653,9 @@
   },
   "Errors": {
     "Errors": "Erreurs"
+  },
+  "Esc": {
+    "key": "Échap"
   },
   "Estimated time": {
     "Estimated time": "Temps estimé"
@@ -4847,6 +4851,9 @@
   "Hide instead of black out": {
     "Hide instead of black out": ""
   },
+  "Hide keyboard": {
+    "key": "Masquer le clavier"
+  },
   "Hide map": {
     "Hide map": ""
   },
@@ -5719,7 +5726,8 @@
     "Leaves the overview when DMS launches an app or focuses a window": "Quitte la vue d’ensemble quand DMS lance une application ou active une fenêtre"
   },
   "Left": {
-    "Left": "Gauche"
+    "Left": "Gauche",
+    "key": "Gauche"
   },
   "Left Center": {
     "Left Center": "Au centre à gauche"
@@ -6702,6 +6710,9 @@
   "Next input method": {
     "Next input method": "Méthode de saisie suivante"
   },
+  "Next layout": {
+    "key": "Disposition suivante"
+  },
   "Next page": {
     "Next page": "Page suivante"
   },
@@ -7245,9 +7256,6 @@
   "Numeric (M/D)": {
     "Numeric (M/D)": "Numérique (M/J)"
   },
-  "Open Settings": {
-    "Open Settings": "Ouvrir les réglages"
-  },
   "OS Logo": {
     "OS Logo": "Logo de l’OS"
   },
@@ -7379,6 +7387,9 @@
   },
   "Open Notepad File": {
     "Open Notepad File": "Ouvrir un fichier du bloc-notes"
+  },
+  "Open Settings": {
+    "Open Settings": "Ouvrir les réglages"
   },
   "Open Trash": {
     "Open Trash": "Ouvrir la corbeille"
@@ -8878,7 +8889,8 @@
     "Revision": "Révision"
   },
   "Right": {
-    "Right": "Droite"
+    "Right": "Droite",
+    "key": "Droite"
   },
   "Right Center": {
     "Right Center": "Au centre à droite"
@@ -9285,6 +9297,9 @@
   "Search window rules...": {
     "Search window rules...": ""
   },
+  "Searching. The first time takes a little longer.": {
+    "Searching. The first time takes a little longer.": "Recherche en cours. La première fois prend un peu plus de temps."
+  },
   "Second factor (AND)": {
     "Second factor (AND)": "Second facteur (ET)"
   },
@@ -9579,6 +9594,9 @@
   "Shell animations": {
     "Shell animations": "Animations du shell"
   },
+  "Shift": {
+    "key": "Maj"
+  },
   "Shift+Enter to copy": {
     "Shift+Enter to copy": "Maj+Entrée pour copier"
   },
@@ -9752,6 +9770,9 @@
   },
   "Show input method info on switch": {
     "Show input method info on switch": "Afficher les infos de la méthode de saisie au changement"
+  },
+  "Show keyboard": {
+    "Show keyboard": "Afficher le clavier"
   },
   "Show lock": {
     "Show lock": "Afficher Verrouiller"
@@ -10070,6 +10091,9 @@
   },
   "Sources for plugins and themes. Registries are git repositories with a plugins/ or themes/ directory.": {
     "Sources for plugins and themes. Registries are git repositories with a plugins/ or themes/ directory.": "Sources des plugins et des thèmes. Les dépôts sont des dépôts git contenant un dossier plugins/ ou themes/."
+  },
+  "Space": {
+    "key": "Espace"
   },
   "Space reserved for editing\nFinish to apply the selected height.": {
     "Space reserved for editing\nFinish to apply the selected height.": "Espace réservé pour l’édition\nTerminez pour appliquer la hauteur sélectionnée."
@@ -10501,7 +10525,8 @@
     "Systemd unit": "Unité systemd"
   },
   "Tab": {
-    "Tab": "Onglet"
+    "Tab": "Onglet",
+    "key": "Tab"
   },
   "Table": {
     "Table": "Table"
@@ -10821,6 +10846,9 @@
   "This may take a few seconds": {
     "This may take a few seconds": "Cela peut prendre quelques secondes"
   },
+  "This network does not allow private lookups": {
+    "This network does not allow private lookups": "Ce réseau n’autorise pas le DNS privé"
+  },
   "This output is disabled in the current profile": {
     "This output is disabled in the current profile": "Cette sortie est désactivée dans le profil actuel"
   },
@@ -11018,6 +11046,12 @@
   },
   "Too many attempts - locked out": {
     "Too many attempts - locked out": "Trop de tentatives – verrouillé"
+  },
+  "Too many wrong passwords. Minutes until you can try again: %1": {
+    "Too many wrong passwords. Minutes until you can try again: %1": "Trop de mots de passe incorrects. Minutes avant un nouvel essai : %1"
+  },
+  "Too many wrong passwords. Wait before you try again": {
+    "Too many wrong passwords. Wait before you try again": "Trop de mots de passe incorrects. Attendez avant de réessayer"
   },
   "Tools": {
     "Tools": "Outils"
@@ -11308,7 +11342,8 @@
     "Untrusted VPN certificate": "Certificat VPN non approuvé"
   },
   "Up": {
-    "Up": "Haut"
+    "Up": "Haut",
+    "key": "Haut"
   },
   "Up %1": {
     "Up %1": "Actif depuis %1"
@@ -11682,9 +11717,6 @@
   "W": {
     "W": "O"
   },
-  "Websites open again when you turn private lookups off in System Settings, Privacy & security.": {
-    "Websites open again when you turn private lookups off in System Settings, Privacy & security.": "Les sites s’ouvriront de nouveau quand vous désactiverez le DNS privé dans Paramètres système, Confidentialité et sécurité."
-  },
   "WHO": {
     "WHO": ""
   },
@@ -11747,6 +11779,9 @@
   },
   "Web browser": {
     "Web browser": "Navigateur web"
+  },
+  "Websites open again when you turn private lookups off in System Settings, Privacy & security.": {
+    "Websites open again when you turn private lookups off in System Settings, Privacy & security.": "Les sites s’ouvriront de nouveau quand vous désactiverez le DNS privé dans Paramètres système, Confidentialité et sécurité."
   },
   "Weekly screen time": {
     "Weekly screen time": "Temps d’écran hebdomadaire"
@@ -12343,51 +12378,6 @@
   "session %1": {
     "session %1": "session %1"
   },
-  "source": {
-    "source": "code source"
-  },
-  "system monitor bars: short marker for disk write": {
-    "W": "É"
-  },
-  "system monitor layout option: bar meters, not the shell bars": {
-    "Bars": "Barres"
-  },
-  "the Qt 6 Multimedia QML module": {
-    "the Qt 6 Multimedia QML module": "le module QML Qt 6 Multimedia"
-  },
-  "this app": {
-    "this app": "cette appli"
-  },
-  "tmux, zellij, and herdr sessions": {
-    "tmux, zellij, and herdr sessions": "Sessions tmux, zellij et herdr"
-  },
-  "ufw is inactive, so saved rules do not apply. Turn it on with: %1": {
-    "ufw is inactive, so saved rules do not apply. Turn it on with: %1": ""
-  },
-  "unmaintained": {
-    "unmaintained": "non maintenu"
-  },
-  "until %1": {
-    "until %1": "jusqu’à %1"
-  },
-  "up": {
-    "up": "allumé"
-  },
-  "updated": {
-    "updated": "mis à jour"
-  },
-  "verb, clipboard entry action button tooltip": {
-    "Preview": "Aperçu"
-  },
-  "verb, media player repeat mode button": {
-    "Repeat": "Répéter"
-  },
-  "weather visibility distance metric": {
-    "Visibility": "Visibilité"
-  },
-  "wifi network status, network has a saved profile": {
-    "Saved": "Enregistré"
-  },
   "shortcut": {
     "Change the width of the window": "Changer la largeur de la fenêtre",
     "Clipboard": "Presse-papiers",
@@ -12455,5 +12445,50 @@
     "Undo": "Annuler",
     "Widen the window into the free space": "Élargir la fenêtre dans l’espace libre",
     "Windows of this app": "Fenêtres de cette application"
+  },
+  "source": {
+    "source": "code source"
+  },
+  "system monitor bars: short marker for disk write": {
+    "W": "É"
+  },
+  "system monitor layout option: bar meters, not the shell bars": {
+    "Bars": "Barres"
+  },
+  "the Qt 6 Multimedia QML module": {
+    "the Qt 6 Multimedia QML module": "le module QML Qt 6 Multimedia"
+  },
+  "this app": {
+    "this app": "cette appli"
+  },
+  "tmux, zellij, and herdr sessions": {
+    "tmux, zellij, and herdr sessions": "Sessions tmux, zellij et herdr"
+  },
+  "ufw is inactive, so saved rules do not apply. Turn it on with: %1": {
+    "ufw is inactive, so saved rules do not apply. Turn it on with: %1": ""
+  },
+  "unmaintained": {
+    "unmaintained": "non maintenu"
+  },
+  "until %1": {
+    "until %1": "jusqu’à %1"
+  },
+  "up": {
+    "up": "allumé"
+  },
+  "updated": {
+    "updated": "mis à jour"
+  },
+  "verb, clipboard entry action button tooltip": {
+    "Preview": "Aperçu"
+  },
+  "verb, media player repeat mode button": {
+    "Repeat": "Répéter"
+  },
+  "weather visibility distance metric": {
+    "Visibility": "Visibilité"
+  },
+  "wifi network status, network has a saved profile": {
+    "Saved": "Enregistré"
   }
 }

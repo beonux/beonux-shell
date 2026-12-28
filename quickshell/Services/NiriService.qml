@@ -45,6 +45,12 @@ Singleton {
     // The window whose pill is seen, and where; null when none is.
     property var windowPill: null
 
+    // The screen that a person uses with a finger now; empty after a key or the mouse.
+    property string touchedOutput: ""
+
+    // The screen that shows a keyboard now; empty when none does.
+    property string keyboardOutput: ""
+
     property bool touchpadEnabled: true
     property bool _touchpadStateInitialized: false
     signal touchpadToggled
@@ -525,6 +531,9 @@ Singleton {
             break;
         case 'BeonuxPillChanged':
             windowPill = event.BeonuxPillChanged.pill;
+            break;
+        case 'BeonuxTouchUsed':
+            touchedOutput = event.BeonuxTouchUsed.output ?? "";
             break;
         case 'BeonuxShortcutUsed':
             shortcutUsed(event.BeonuxShortcutUsed.keys, event.BeonuxShortcutUsed.title ?? "");
