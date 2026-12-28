@@ -75,5 +75,5 @@ test("from the first finger on, nothing that is pressed is smaller than 44", () 
     for (const size of ["iconButtonSize", "menuItemHeight", "buttonHeightXXS", "buttonHeightXS", "buttonHeightS"])
         assert.match(theme, new RegExp(`real ${size}: Math\\.max\\(\\d+, smallestTarget\\)`));
     assert.match(read("../Modals/DLauncherV2/Components/LauncherMetrics.qml"), /modeChipHeight: Math\.max\(.*, Theme\.smallestTarget\)/);
-    assert.match(read("../Modules/TouchKeyboard/TouchKeyboard.qml"), /onTouchedChanged: Theme\.fingersUsed = Theme\.fingersUsed \|\| touched !== ""/);
+    assert.match(read("../Modules/TouchKeyboard/TouchKeyboard.qml"), /Theme\.fingersUsed = Theme\.fingersUsed \|\| touched !== ""/);
 });

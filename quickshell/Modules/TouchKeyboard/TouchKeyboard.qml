@@ -20,7 +20,6 @@ Scope {
     // The one that was touched last: it stays when the person takes the mouse.
     property var glass: null
     readonly property string touched: NiriService.touchedOutput
-    onTouchedChanged: Theme.fingersUsed = Theme.fingersUsed || touched !== ""
     readonly property bool allowed: glass !== null && !SessionService.locked
 
     Binding {
@@ -29,7 +28,10 @@ Scope {
         value: root.allowed && root.open ? root.glass.name : ""
     }
 
-    onTouchedChanged: glass = Quickshell.screens.find(s => s.name === touched) ?? glass
+    onTouchedChanged: {
+        glass = Quickshell.screens.find(s => s.name === touched) ?? glass;
+        Theme.fingersUsed = Theme.fingersUsed || touched !== "";
+    }
 
     Loader {
         active: root.allowed && !root.open && root.touched !== ""
