@@ -1896,7 +1896,7 @@ var LOCAL_SPEC = {
         def: 86400
     },
     updaterNotify: {
-        def: false
+        def: true
     },
     updaterPauseOnBattery: {
         def: false

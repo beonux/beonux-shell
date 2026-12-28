@@ -760,10 +760,7 @@ Singleton {
     property int fontWeight: Font.Normal
     property real fontScale: Spec.SPEC.fontScale.def
     // Apps such as Files read their size of text here.
-    onFontScaleChanged: {
-        if (!isGreeterMode)
-            Quickshell.execDetached(["sh", "-c", GSettings.setNumberCmd("org.gnome.desktop.interface", "text-scaling-factor", fontScale)]);
-    }
+    onFontScaleChanged: Quickshell.execDetached(["sh", "-c", GSettings.setNumberCmd("org.gnome.desktop.interface", "text-scaling-factor", fontScale)])
     property int textRenderType: SettingsData.TextRenderType.Qt
     property int textRenderQuality: SettingsData.TextRenderQuality.Default
 

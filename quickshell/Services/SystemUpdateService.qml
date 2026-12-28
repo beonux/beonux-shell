@@ -6,6 +6,7 @@ import Quickshell
 import qs.Common
 import qs.Services
 import "RepoMoveNotice.js" as RepoMoveNotice
+import "UpdateNotice.js" as UpdateNotice
 
 Singleton {
     id: root
@@ -431,8 +432,8 @@ Singleton {
         _notifyInFlight = true;
         const count = updateCount;
         DMSService.notifySend({
-            "summary": count === 1 ? I18n.tr("%1 update", "singular, %1 is 1, available system update count").arg(count) : I18n.tr("%1 updates", "plural, %1 is a count of available system updates").arg(count),
-            "body": I18n.tr("Software updates are ready to install.", "notification body when system updates are available"),
+            "summary": _noticeTitle(),
+            "body": I18n.tr("Install it when it suits you. Nothing is installed by itself.", "notification body when system updates are available"),
             "actionLabel": I18n.tr("Settings"),
             "actionArgs": ["ipc", "call", "settings", "openWith", "updater"]
         }, resp => {
@@ -442,6 +443,16 @@ Singleton {
             SessionData.set("updaterNotifiedUnix", Math.floor(Date.now() / 1000));
             SessionData.set("updaterNotifiedCount", count);
         });
+    }
+
+    function _noticeTitle() {
+        const said = UpdateNotice.words(availableUpdates);
+        const text = {
+            "beonux": I18n.tr("Beonux %1 is ready", "notification title, %1 is a version such as 0.0.2"),
+            "one": I18n.tr("%1 update", "singular, %1 is 1, available system update count"),
+            "many": I18n.tr("%1 updates", "plural, %1 is a count of available system updates")
+        };
+        return text[said.key].arg(said.value);
     }
 
     property bool _notifyInFlight: false
