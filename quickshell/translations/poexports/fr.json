@@ -686,6 +686,9 @@
   "Adds them to the %1 group so they can use sudo": {
     "Adds them to the %1 group so they can use sudo": "Les ajoute au groupe %1 pour qu’ils puissent utiliser sudo"
   },
+  "Adjust the volume, silence notifications or switch to light mode in one place.": {
+    "Adjust the volume, silence notifications or switch to light mode in one place.": "Réglez le volume, coupez les notifications ou passez au mode clair au même endroit."
+  },
   "Adjustment": {
     "Adjustment": "Ajustement"
   },
@@ -1139,6 +1142,12 @@
   "Authentication changes need sudo. Opening terminal so you can use password or fingerprint.": {
     "Authentication changes need sudo. Opening terminal so you can use password or fingerprint.": "Les modifications d’authentification nécessitent sudo. Ouverture d’un terminal pour utiliser le mot de passe ou l’empreinte digitale."
   },
+  "Authentication error - try again": {
+    "Authentication error - try again": "Erreur d’authentification, réessayez"
+  },
+  "Authentication failed - try again": {
+    "Authentication failed - try again": "Échec de l’authentification, réessayez"
+  },
   "Authentication source": {
     "Authentication source": "Source d’authentification"
   },
@@ -1409,6 +1418,12 @@
   "Bento style only": {
     "Bento style only": "Style Bento uniquement"
   },
+  "Beonux %1 is ready": {
+    "Beonux %1 is ready": "Beonux %1 est prêt"
+  },
+  "Beonux Sans for reading, Beonux Sans Mono for the terminal.": {
+    "Beonux Sans for reading, Beonux Sans Mono for the terminal.": "Beonux Sans pour la lecture, Beonux Sans Mono pour le terminal."
+  },
   "Best match": {
     "Best match": "Meilleure correspondance"
   },
@@ -1459,6 +1474,9 @@
   },
   "Bluetooth": {
     "Bluetooth": "Bluetooth"
+  },
+  "Bluetooth is off": {
+    "Bluetooth is off": "Le Bluetooth est désactivé"
   },
   "Bluetooth media controls": {
     "Bluetooth media controls": "Contrôles multimédias Bluetooth"
@@ -1613,6 +1631,9 @@
   "Browse plugins": {
     "Browse plugins": "Parcourir les plugins"
   },
+  "Browse the web": {
+    "Browse the web": "Naviguer sur le web"
+  },
   "Browse, install, registries": {
     "Browse, install, registries": "Parcourir, installer, dépôts"
   },
@@ -1696,6 +1717,9 @@
   },
   "Camera notch": {
     "Camera notch": ""
+  },
+  "Can't check for updates": {
+    "Can't check for updates": "Impossible de chercher les mises à jour"
   },
   "Cancel all jobs for \"%1\"?": {
     "Cancel all jobs for \"%1\"?": "Annuler tous les jobs pour « %1 » ?"
@@ -1805,6 +1829,9 @@
   "Change Volume": {
     "Change Volume": "Changer le volume"
   },
+  "Change colours and text size in Settings.": {
+    "Change colours and text size in Settings.": "Changez les couleurs et la taille du texte dans les Paramètres."
+  },
   "Change firewall default?": {
     "Change firewall default?": ""
   },
@@ -1895,6 +1922,9 @@
   "Check interval": {
     "Check interval": "Intervalle de vérification"
   },
+  "Check now to see if there is something new.": {
+    "Check now to see if there is something new.": "Cherchez maintenant pour voir s’il y a du nouveau."
+  },
   "Check on Save": {
     "Check on Save": ""
   },
@@ -1912,6 +1942,9 @@
   },
   "Check your custom command in Settings → Dock → Trash.": {
     "Check your custom command in Settings → Dock → Trash.": "Vérifiez votre commande personnalisée dans Paramètres → Dock → Corbeille."
+  },
+  "Check your internet connection and try again.": {
+    "Check your internet connection and try again.": "Vérifiez votre connexion à Internet et réessayez."
   },
   "Checking for updates...": {
     "Checking for updates...": "Vérification des mises à jour…"
@@ -1934,6 +1967,12 @@
   "Choose Wallpaper Color": {
     "Choose Wallpaper Color": "Choisir la couleur du fond d’écran"
   },
+  "Choose a city": {
+    "Choose a city": "Choisir une ville"
+  },
+  "Choose a city in your time zone.": {
+    "Choose a city in your time zone.": "Choisissez une ville de votre fuseau horaire."
+  },
   "Choose a clear area of the background. Drag the clock to place it yourself.": {
     "Choose a clear area of the background. Drag the clock to place it yourself.": "Choisit une zone dégagée de l’arrière-plan. Faites glisser l’horloge pour la placer vous-même."
   },
@@ -1949,6 +1988,9 @@
   "Choose colors from palette": {
     "Choose colors from palette": "Choisir des couleurs depuis la palette"
   },
+  "Choose deep tones or soft light. Each has its own wallpaper.": {
+    "Choose deep tones or soft light. Each has its own wallpaper.": "Choisissez des tons profonds ou une lumière douce. Chacun a son fond d’écran."
+  },
   "Choose screenshot folder": {
     "Choose screenshot folder": "Choisir le dossier des captures d’écran"
   },
@@ -1963,6 +2005,18 @@
   },
   "Choose which displays show this widget": {
     "Choose which displays show this widget": "Choisir les écrans sur lesquels afficher ce widget"
+  },
+  "Chrome comes from Flathub and needs 1.9 GB.": {
+    "Chrome comes from Flathub and needs 1.9 GB.": "Chrome vient de Flathub et occupe 1,9 Go."
+  },
+  "Chrome could not be installed. Try again.": {
+    "Chrome could not be installed. Try again.": "Chrome n’a pas pu être installé. Réessayez."
+  },
+  "Chrome is ready.": {
+    "Chrome is ready.": "Chrome est prêt."
+  },
+  "Chrome needs 2.5 GB of free space.": {
+    "Chrome needs 2.5 GB of free space.": "Chrome a besoin de 2,5 Go d’espace libre."
   },
   "Chromium browsers": {
     "Chromium browsers": ""
@@ -2339,6 +2393,12 @@
   "Connect to Wi-Fi": {
     "Connect to Wi-Fi": "Se connecter au Wi-Fi"
   },
+  "Connect to a private network": {
+    "Connect to a private network": "Se connecter à un réseau privé"
+  },
+  "Connect to the internet, then try again.": {
+    "Connect to the internet, then try again.": "Connectez-vous à Internet, puis réessayez."
+  },
   "Connected": {
     "Connected": "Connecté"
   },
@@ -2461,6 +2521,9 @@
   },
   "Copy Title": {
     "Copy Title": "Copier le titre"
+  },
+  "Copy any color on the screen": {
+    "Copy any color on the screen": "Copier une couleur de l’écran"
   },
   "Copy as file": {
     "Copy as file": "Copier en tant que fichier"
@@ -3332,6 +3395,9 @@
   "Dusk (Nautical Twilight)": {
     "Dusk (Nautical Twilight)": "Crépuscule (nautique)"
   },
+  "Dusk and Porcelain": {
+    "Dusk and Porcelain": "Dusk et Porcelain"
+  },
   "Dux Calendar": {
     "Dux Calendar": "Dux Calendar"
   },
@@ -3604,6 +3670,9 @@
   },
   "Every hour": {
     "Every hour": "Toutes les heures"
+  },
+  "Every icon is a Beonux drawing, with a set for Dusk and one for Porcelain.": {
+    "Every icon is a Beonux drawing, with a set for Dusk and one for Porcelain.": "Chaque icône est un dessin de Beonux, avec une série pour Dusk et une pour Porcelain."
   },
   "Every output and input of this sound card turns off until you enable it again": {
     "Every output and input of this sound card turns off until you enable it again": "Toutes les sorties et entrées de cette carte son seront désactivées jusqu’à ce que vous la réactiviez"
@@ -4040,6 +4109,9 @@
   "File manager": {
     "File manager": "Gestionnaire de fichiers"
   },
+  "File search is not available": {
+    "File search is not available": "La recherche de fichiers n’est pas disponible"
+  },
   "File search requires %1\nInstall from %2": {
     "File search requires %1\nInstall from %2": "La recherche de fichiers nécessite %1\nInstallez-le depuis %2"
   },
@@ -4073,8 +4145,17 @@
   "Filter by type": {
     "Filter by type": "Filtrer par type"
   },
+  "Find a setting": {
+    "Find a setting": "Trouver un réglage"
+  },
   "Find in note...": {
     "Find in note...": "Rechercher dans la note…"
+  },
+  "Find my files too": {
+    "Find my files too": "Chercher aussi dans mes fichiers"
+  },
+  "Find something you copied": {
+    "Find something you copied": "Retrouver ce que vous avez copié"
   },
   "Fine-tune the seed around the color wheel": {
     "Fine-tune the seed around the color wheel": "Ajustez la couleur de base sur le cercle chromatique"
@@ -4294,6 +4375,9 @@
   },
   "Font scale": {
     "Font scale": "Échelle de police"
+  },
+  "Fonts": {
+    "Fonts": "Polices"
   },
   "Fonts & motion": {
     "Fonts & motion": "Polices et animations"
@@ -5112,6 +5196,9 @@
   "Incorrect password - try again": {
     "Incorrect password - try again": "Mot de passe incorrect – réessayez"
   },
+  "Increase contrast, reduce transparency or reduce motion, each on its own.": {
+    "Increase contrast, reduce transparency or reduce motion, each on its own.": "Augmentez le contraste, réduisez la transparence ou les animations, chacun séparément."
+  },
   "Increase font size": {
     "Increase font size": "Augmenter la taille de police"
   },
@@ -5208,6 +5295,12 @@
   "Install": {
     "Install": "Installer"
   },
+  "Install Beonux": {
+    "Install Beonux": "Installer Beonux"
+  },
+  "Install Chrome": {
+    "Install Chrome": "Installer Chrome"
+  },
   "Install DMS on Linux Mint and AerynOS with the Dux installer.": {
     "Install DMS on Linux Mint and AerynOS with the Dux installer.": ""
   },
@@ -5228,6 +5321,9 @@
   },
   "Install icon theme": {
     "Install icon theme": "Installer un thème d’icônes"
+  },
+  "Install it when it suits you. Nothing is installed by itself.": {
+    "Install it when it suits you. Nothing is installed by itself.": "Installez-la quand cela vous convient. Rien ne s’installe tout seul."
   },
   "Install plugin '%1' from the DMS registry?": {
     "Install plugin '%1' from the DMS registry?": "Installer le plugin « %1 » depuis le registre DMS ?"
@@ -5376,6 +5472,9 @@
   "Keep Awake": {
     "Keep Awake": "Maintenir éveillé"
   },
+  "Keep Beonux": {
+    "Keep Beonux": "Garder Beonux"
+  },
   "Keep Changes": {
     "Keep Changes": "Conserver les modifications"
   },
@@ -5393,6 +5492,9 @@
   },
   "Keep in Bar": {
     "Keep in Bar": "Garder dans la barre"
+  },
+  "Keep your favourite apps at the bottom of the screen.": {
+    "Keep your favourite apps at the bottom of the screen.": "Gardez vos applications préférées en bas de l’écran."
   },
   "Keeping Awake": {
     "Keeping Awake": "Maintien éveillé"
@@ -5799,6 +5901,9 @@
   "Lock screen format": {
     "Lock screen format": "Format de l’écran de verrouillage"
   },
+  "Lock, sleep, restart or shut down": {
+    "Lock, sleep, restart or shut down": "Verrouiller, mettre en veille, redémarrer ou éteindre"
+  },
   "Locked": {
     "Locked": "Verrouillé"
   },
@@ -5910,8 +6015,14 @@
   "Major page faults": {
     "Major page faults": "Défauts de page majeurs"
   },
+  "Make a QR code from text or a link": {
+    "Make a QR code from text or a link": "Créer un code QR à partir d’un texte ou d’un lien"
+  },
   "Make admin": {
     "Make admin": "Rendre administrateur"
+  },
+  "Make it yours": {
+    "Make it yours": "À votre goût"
   },
   "Manage Registries": {
     "Manage Registries": "Gérer les dépôts"
@@ -6924,6 +7035,9 @@
   "No updates available.": {
     "No updates available.": "Aucune mise à jour disponible."
   },
+  "No updates yet": {
+    "No updates yet": "Pas encore de mise à jour"
+  },
   "No user specified": {
     "No user specified": "Aucun utilisateur indiqué"
   },
@@ -7011,6 +7125,9 @@
   "Not bound": {
     "Not bound": "Non assigné"
   },
+  "Not checked yet": {
+    "Not checked yet": "Pas encore vérifié"
+  },
   "Not connected": {
     "Not connected": "Non connecté"
   },
@@ -7058,6 +7175,9 @@
   },
   "Nothing": {
     "Nothing": "Rien"
+  },
+  "Nothing found. Beonux does not look in your files yet.": {
+    "Nothing found. Beonux does not look in your files yet.": "Aucun résultat. Beonux ne cherche pas encore dans vos fichiers."
   },
   "Nothing tracked yet": {
     "Nothing tracked yet": "Rien n’a encore été suivi"
@@ -7233,6 +7353,9 @@
   "Open Appearance": {
     "Open Appearance": "Ouvrir Apparence"
   },
+  "Open Chrome": {
+    "Open Chrome": "Ouvrir Chrome"
+  },
   "Open Frame": {
     "Open Frame": "Ouvrir Cadre"
   },
@@ -7253,6 +7376,9 @@
   },
   "Open a niri, Hyprland or Mango config. It is checked when you open it and every time you save.": {
     "Open a niri, Hyprland or Mango config. It is checked when you open it and every time you save.": ""
+  },
+  "Open an app": {
+    "Open an app": "Ouvrir une application"
   },
   "Open and close": {
     "Open and close": "Ouverture et fermeture"
@@ -8048,6 +8174,12 @@
   },
   "Press Enter or Space to capture. Off captures when the mouse is released.": {
     "Press Enter or Space to capture. Off captures when the mouse is released.": "Appuyez sur Entrée ou Espace pour capturer. Désactivé capture au relâchement de la souris."
+  },
+  "Press Super and Space, then type its name.": {
+    "Press Super and Space, then type its name.": "Appuyez sur Super et Espace, puis tapez son nom."
+  },
+  "Press Super and Tab.": {
+    "Press Super and Tab.": "Appuyez sur Super et Tab."
   },
   "Press key...": {
     "Press key...": "Appuyez sur la touche…"
@@ -9057,6 +9189,9 @@
   "Scroll GitHub": {
     "Scroll GitHub": "GitHub de Scroll"
   },
+  "Scroll between apps with niri and pick a numbered workspace from the bar.": {
+    "Scroll between apps with niri and pick a numbered workspace from the bar.": "Faites défiler les applications et choisissez un espace de travail numéroté dans la barre."
+  },
   "Scroll capture interval": {
     "Scroll capture interval": "Intervalle de capture défilante"
   },
@@ -9162,6 +9297,9 @@
   "Security": {
     "Security": "Sécurité"
   },
+  "Security key": {
+    "Security key": "Clé de sécurité"
+  },
   "Security key (%1)": {
     "Security key (%1)": "Clé de sécurité (%1)"
   },
@@ -9182,6 +9320,15 @@
   },
   "Security-key support was detected, but no registered key was found yet. You can enable this now and register one later.": {
     "Security-key support was detected, but no registered key was found yet. You can enable this now and register one later.": "Le support pour la clé de sécurité a été détecté, mais aucune clé n’a été enregistrée pour le moment. Vous pouvez activer cette option maintenant et en enregistrer une plus tard."
+  },
+  "See all your windows": {
+    "See all your windows": "Voir toutes vos fenêtres"
+  },
+  "See the shortcuts, or set your own.": {
+    "See the shortcuts, or set your own.": "Voyez les raccourcis, ou choisissez les vôtres."
+  },
+  "See what uses your processor and memory": {
+    "See what uses your processor and memory": "Voir ce qui utilise votre processeur et votre mémoire"
   },
   "Seed color": {
     "Seed color": "Couleur de base"
@@ -9344,6 +9491,9 @@
   },
   "Set up a Wi-Fi hotspot for sharing this connection.": {
     "Set up a Wi-Fi hotspot for sharing this connection.": "Configurez un point d’accès Wi-Fi pour partager cette connexion."
+  },
+  "Set your clock": {
+    "Set your clock": "Régler votre horloge"
   },
   "Sets the theme color in Chrome, Chromium, Brave, Edge and Helium through a system policy. Needs admin rights and locks the browser's own color picker": {
     "Sets the theme color in Chrome, Chromium, Brave, Edge and Helium through a system policy. Needs admin rights and locks the browser's own color picker": ""
@@ -9738,11 +9888,17 @@
   "Shuffle": {
     "Shuffle": "Aléatoire"
   },
+  "Shut down": {
+    "Shut down": "Éteindre"
+  },
   "Shutdown": {
     "Shutdown": "Arrêter"
   },
   "Sidebar background": {
     "Sidebar background": ""
+  },
+  "Sign out": {
+    "Sign out": "Fermer la session"
   },
   "Signal": {
     "Signal": "Signal"
@@ -9782,6 +9938,9 @@
   },
   "Slanted": {
     "Slanted": "Incliné"
+  },
+  "Sleep": {
+    "Sleep": "Mettre en veille"
   },
   "Sleeping": {
     "Sleeping": "En sommeil"
@@ -10149,6 +10308,12 @@
   "Sunset": {
     "Sunset": "Coucher de soleil"
   },
+  "Super + Alt": {
+    "Super + Alt": "Super + Alt"
+  },
+  "Super is the Windows key, or Command on a Mac.": {
+    "Super is the Windows key, or Command on a Mac.": "Super est la touche Windows, ou Commande sur un Mac."
+  },
   "Support DMS": {
     "Support DMS": "Soutenir DMS"
   },
@@ -10470,6 +10635,9 @@
   "The click that focuses a window does not reach the app": {
     "The click that focuses a window does not reach the app": "Le clic qui active une fenêtre n’est pas transmis à l’application"
   },
+  "The clock was not changed. Try again.": {
+    "The clock was not changed. Try again.": "L’horloge n’a pas été changée. Réessayez."
+  },
   "The custom command used when attaching to sessions (receives the session name as the first argument)": {
     "The custom command used when attaching to sessions (receives the session name as the first argument)": "Commande personnalisée utilisée pour s’attacher aux sessions (reçoit le nom de la session en premier argument)"
   },
@@ -10484,6 +10652,9 @@
   },
   "The fill shows today's precipitation probability.": {
     "The fill shows today's precipitation probability.": "Le remplissage indique la probabilité de précipitations du jour."
+  },
+  "The first update has not been released. You will see it here.": {
+    "The first update has not been released. You will see it here.": "La première mise à jour n’est pas encore sortie. Vous la verrez ici."
   },
   "The highlighted marker shows the UV category: low, moderate, high, very high, or extreme.": {
     "The highlighted marker shows the UV category: low, moderate, high, very high, or extreme.": "Le repère mis en évidence indique la catégorie UV : faible, modéré, élevé, très élevé ou extrême."
@@ -10535,6 +10706,12 @@
   },
   "The state the app believes it is in": {
     "The state the app believes it is in": "L’état dans lequel l’application pense se trouver"
+  },
+  "The time is now that of %1.": {
+    "The time is now that of %1.": "L’heure est maintenant celle de %1."
+  },
+  "The window settings have an error": {
+    "The window settings have an error": "Les réglages des fenêtres contiennent une erreur"
   },
   "Theme": {
     "Theme": "Thème"
@@ -10601,6 +10778,9 @@
   },
   "This bind is overridden by %1": {
     "This bind is overridden by %1": "Ce raccourci est remplacé par %1"
+  },
+  "This can take a few minutes.": {
+    "This can take a few minutes.": "Cela peut prendre quelques minutes."
   },
   "This command has options the editor doesn't manage, so edit them in your config file": {
     "This command has options the editor doesn't manage, so edit them in your config file": "Cette commande comporte des options que l’éditeur ne gère pas ; modifiez-les dans votre fichier de configuration"
@@ -10926,6 +11106,9 @@
   "Try a different search": {
     "Try a different search": "Essayez une recherche différente"
   },
+  "Try again later.": {
+    "Try again later.": "Réessayez plus tard."
+  },
   "Turn off a widget to use the bar scroll action over it": {
     "Turn off a widget to use the bar scroll action over it": "Désactivez un widget pour utiliser l’action de défilement de la barre au-dessus de lui"
   },
@@ -10946,6 +11129,9 @@
   },
   "Type at least 2 characters": {
     "Type at least 2 characters": "Tapez au moins 2 caractères"
+  },
+  "Type part of an app's name and press Enter to open it.": {
+    "Type part of an app's name and press Enter to open it.": "Tapez une partie du nom d’une application et appuyez sur Entrée pour l’ouvrir."
   },
   "Type to search files": {
     "Type to search files": "Taper pour chercher des fichiers"
@@ -11129,6 +11315,9 @@
   },
   "Update All": {
     "Update All": "Tout mettre à jour"
+  },
+  "Update Beonux, then restart the shell.": {
+    "Update Beonux, then restart the shell.": "Mettez Beonux à jour, puis rouvrez la session."
   },
   "Update DMS to configure fcitx5 from here": {
     "Update DMS to configure fcitx5 from here": "Mettez à jour DMS pour configurer fcitx5 d’ici"
@@ -11703,6 +11892,9 @@
   "Window rules": {
     "Window rules": "Règles de fenêtre"
   },
+  "Window settings reloaded": {
+    "Window settings reloaded": "Réglages des fenêtres rechargés"
+  },
   "Windows": {
     "Windows": "Fenêtres"
   },
@@ -11787,6 +11979,9 @@
   "Write": {
     "Write": "Écriture"
   },
+  "Write and keep quick notes": {
+    "Write and keep quick notes": "Écrire et garder des notes rapides"
+  },
   "Write cache": {
     "Write cache": "Cache d’écriture"
   },
@@ -11825,6 +12020,9 @@
   },
   "Yesterday": {
     "Yesterday": "Hier"
+  },
+  "You are using a USB key. What you save on it is not encrypted.": {
+    "You are using a USB key. What you save on it is not encrypted.": "Vous utilisez une clé USB. Ce que vous y enregistrez n’est pas chiffré."
   },
   "You don't have permission to change this connection.": {
     "You don't have permission to change this connection.": "Vous n’avez pas l’autorisation de modifier cette connexion."

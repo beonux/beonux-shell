@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+
+const root = new URL("../", import.meta.url);
+const read = name => readFileSync(new URL(name, root), "utf8");
+const table = name => Object.entries(JSON.parse(read(name))).flatMap(([context, texts]) => [context, ...Object.keys(texts)]);
+const french = new Set([...table("translations/poexports/fr.json"), ...table("DCommon/translations/poexports/fr.json")]);
+
+// Beonux shows nothing of these: its settings are an app of their own, and it has neither Umbriel nor a page for a firewall.
+const unseen = /^(tests|PLUGINS|DCommon\/Settings)\/|(Modules|Modals)\/Settings\/|(SettingsTabs|FirewallService|UmbrielService)\.qml$/;
+const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter(name => /\.(qml|js)$/.test(name) && !unseen.test(name));
+
+const literal = /"((?:[^"\\]|\\.)*)"/g;
+function texts(source) {
+    return [...source.matchAll(/I18n\.(tr|trContext|ntr)\(\s*((?:"(?:[^"\\]|\\.)*"\s*,?\s*)+)/g)].map(([, call, words]) => {
+        const found = [...words.matchAll(literal)].map(match => JSON.parse(`"${match[1].replaceAll("\\'", "'")}"`));
+        return call === "trContext" && found.length > 1 ? found[1] : found[0];
+    });
+}
+
+test("every text of the shell has a French one", () => {
+    const all = files.flatMap(name => texts(read(name)));
+    assert.ok(all.length > 1000, String(all.length));
+    assert.deepEqual([...new Set(all.filter(text => !french.has(text)))], []);
+});
