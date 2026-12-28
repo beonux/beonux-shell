@@ -1719,7 +1719,7 @@
     "Camera notch": ""
   },
   "Can't check for updates": {
-    "Can't check for updates": "Impossible de chercher les mises à jour"
+    "Can't check for updates": "Impossible de chercher des mises à jour"
   },
   "Cancel all jobs for \"%1\"?": {
     "Cancel all jobs for \"%1\"?": "Annuler tous les jobs pour « %1 » ?"
@@ -1989,7 +1989,7 @@
     "Choose colors from palette": "Choisir des couleurs depuis la palette"
   },
   "Choose deep tones or soft light. Each has its own wallpaper.": {
-    "Choose deep tones or soft light. Each has its own wallpaper.": "Choisissez des tons profonds ou une lumière douce. Chacun a son fond d’écran."
+    "Choose deep tones or soft light. Each has its own wallpaper.": "Choisissez des tons profonds ou une lumière douce. Chaque thème a son fond d’écran."
   },
   "Choose screenshot folder": {
     "Choose screenshot folder": "Choisir le dossier des captures d’écran"
@@ -2523,7 +2523,7 @@
     "Copy Title": "Copier le titre"
   },
   "Copy any color on the screen": {
-    "Copy any color on the screen": "Copier une couleur de l’écran"
+    "Copy any color on the screen": "Copier n’importe quelle couleur de l’écran"
   },
   "Copy as file": {
     "Copy as file": "Copier en tant que fichier"
@@ -5323,7 +5323,7 @@
     "Install icon theme": "Installer un thème d’icônes"
   },
   "Install it when it suits you. Nothing is installed by itself.": {
-    "Install it when it suits you. Nothing is installed by itself.": "Installez-la quand cela vous convient. Rien ne s’installe tout seul."
+    "Install it when it suits you. Nothing is installed by itself.": "Installez cette version quand vous voulez. Rien ne s’installe tout seul."
   },
   "Install plugin '%1' from the DMS registry?": {
     "Install plugin '%1' from the DMS registry?": "Installer le plugin « %1 » depuis le registre DMS ?"
@@ -5914,7 +5914,7 @@
     "Log in to network": "Se connecter au réseau"
   },
   "Log out": {
-    "Log out": "Se déconnecter"
+    "Log out": "Fermer la session"
   },
   "Login screen appearance and authentication": {
     "Login screen appearance and authentication": "Apparence et authentification de l’écran de connexion"
@@ -9189,8 +9189,8 @@
   "Scroll GitHub": {
     "Scroll GitHub": "GitHub de Scroll"
   },
-  "Scroll between apps with niri and pick a numbered workspace from the bar.": {
-    "Scroll between apps with niri and pick a numbered workspace from the bar.": "Faites défiler les applications et choisissez un espace de travail numéroté dans la barre."
+  "Scroll between apps, and pick a numbered workspace from the bar.": {
+    "Scroll between apps, and pick a numbered workspace from the bar.": "Faites défiler les applications et choisissez un espace de travail numéroté dans la barre."
   },
   "Scroll capture interval": {
     "Scroll capture interval": "Intervalle de capture défilante"
@@ -9325,7 +9325,7 @@
     "See all your windows": "Voir toutes vos fenêtres"
   },
   "See the shortcuts, or set your own.": {
-    "See the shortcuts, or set your own.": "Voyez les raccourcis, ou choisissez les vôtres."
+    "See the shortcuts, or set your own.": "Affichez les raccourcis, ou choisissez les vôtres."
   },
   "See what uses your processor and memory": {
     "See what uses your processor and memory": "Voir ce qui utilise votre processeur et votre mémoire"
@@ -10708,7 +10708,7 @@
     "The state the app believes it is in": "L’état dans lequel l’application pense se trouver"
   },
   "The time is now that of %1.": {
-    "The time is now that of %1.": "L’heure est maintenant celle de %1."
+    "The time is now that of %1.": "L’heure est maintenant réglée sur %1."
   },
   "The window settings have an error": {
     "The window settings have an error": "Les réglages des fenêtres contiennent une erreur"
@@ -11316,8 +11316,8 @@
   "Update All": {
     "Update All": "Tout mettre à jour"
   },
-  "Update Beonux, then restart the shell.": {
-    "Update Beonux, then restart the shell.": "Mettez Beonux à jour, puis rouvrez la session."
+  "Update Beonux, then sign in again.": {
+    "Update Beonux, then sign in again.": "Mettez Beonux à jour, puis rouvrez la session."
   },
   "Update DMS to configure fcitx5 from here": {
     "Update DMS to configure fcitx5 from here": "Mettez à jour DMS pour configurer fcitx5 d’ici"

@@ -62,7 +62,7 @@ FocusScope {
         visible: !WellbeingService.available
         iconName: "digital_wellbeing"
         title: I18n.tr("DMS out of date")
-        subtitle: I18n.tr("Update Beonux, then restart the shell.", "shown when the running shell is older than the installed dms binary")
+        subtitle: I18n.tr("Update Beonux, then sign in again.", "shown when the running shell is older than the installed dms binary")
     }
 
     Column {
