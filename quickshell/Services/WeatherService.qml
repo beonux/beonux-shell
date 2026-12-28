@@ -558,7 +558,7 @@ Singleton {
     }
 
     function getGeocodingUrl(query) {
-        return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) + "&count=1&language=en&format=json";
+        return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) + "&count=1&format=json&language=" + (I18n.locale().name.startsWith("fr") ? "fr" : "en");
     }
 
     function getConfiguredLocationName() {

@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+
+	"github.com/duxlabs-dev/dux-shell/core/internal/lettering"
 )
 
 const (
@@ -762,12 +764,20 @@ func (r *RegionSelector) hudScale(effectiveScale float64) int {
 	}
 }
 
+// textWidth is the room of a text. A computer without the font of Beonux gets letters of dots, all of one width.
+func textWidth(text string, scale int) int {
+	if l := lettering.For(scale); l != nil {
+		return l.Width(text)
+	}
+	return len([]rune(text)) * fontStep * scale
+}
+
 type hudItem struct {
 	key, desc string
 }
 
-func (h hudItem) width(step int) int {
-	return (len(h.key) + 1 + len(h.desc)) * step
+func (h hudItem) width(scale int) int {
+	return textWidth(h.key, scale) + textWidth(" "+h.desc, scale)
 }
 
 func (r *RegionSelector) hudItems() []hudItem {
@@ -781,11 +791,11 @@ func (r *RegionSelector) hudItems() []hudItem {
 	}
 
 	return []hudItem{
-		{captureKey, "capture"},
-		{"Ctrl+C", "copy"},
-		{"Ctrl", "resize/move"},
-		{"P", cursorLabel + " cursor"},
-		{"Esc", "cancel"},
+		{say(captureKey), say("capture")},
+		{"Ctrl+C", say("copy")},
+		{"Ctrl", say("resize/move")},
+		{"P", say(cursorLabel + " cursor")},
+		{say("Esc"), say("cancel")},
 	}
 }
 
@@ -800,9 +810,8 @@ func (r *RegionSelector) hudDimensions(bufW, bufH, scale int) (hudX, hudY, hudW,
 
 	items := r.hudItems()
 	totalW := 0
-	step := fontStep * scale
 	for i, item := range items {
-		totalW += item.width(step)
+		totalW += item.width(scale)
 		if i < len(items)-1 {
 			totalW += itemSpacing
 		}
@@ -827,16 +836,15 @@ func (r *RegionSelector) drawHUD(data []byte, stride, bufW, bufH int, format uin
 		style.BackgroundR, style.BackgroundG, style.BackgroundB, style.BackgroundA, format)
 
 	padding, itemSpacing := 12*scale, 24*scale
-	step := fontStep * scale
 	items := r.hudItems()
 
 	tx, ty := hudX+padding, hudY+padding
 	for i, item := range items {
 		r.drawTextScaled(data, stride, bufW, bufH, tx, ty, item.key,
 			style.AccentR, style.AccentG, style.AccentB, format, scale)
-		r.drawTextScaled(data, stride, bufW, bufH, tx+len(item.key)*step, ty, " "+item.desc,
+		r.drawTextScaled(data, stride, bufW, bufH, tx+textWidth(item.key, scale), ty, " "+item.desc,
 			style.TextR, style.TextG, style.TextB, format, scale)
-		tx += item.width(step)
+		tx += item.width(scale)
 
 		if i < len(items)-1 {
 			tx += itemSpacing
@@ -894,8 +902,7 @@ func labelRect(b selectionRenderBounds, bufW, bufH int) (dirtyRect, string) {
 	scale := scaleFactor(b.scaleX)
 	text := b.labelText
 	charH := fontCharH * scale
-	step := fontStep * scale
-	textW := len(text) * step
+	textW := textWidth(text, scale)
 	padX := 4 * scale
 	padY := 2 * scale
 	offsetY := 8 * scale
@@ -955,8 +962,16 @@ func (r *RegionSelector) drawText(data []byte, stride, bufW, bufH, x, y int, tex
 
 func (r *RegionSelector) drawTextScaled(data []byte, stride, bufW, bufH, x, y int, text string, cr, cg, cb uint8, format uint32, scale int) {
 	scale = scaleFactor(float64(scale))
+	if l := lettering.For(scale); l != nil {
+		colour := [3]uint8{cb, cg, cr}
+		if formatIsBGR(format) {
+			colour = [3]uint8{cr, cg, cb}
+		}
+		l.Draw(data, stride, bufW, bufH, x, y, fontCharH*scale, text, colour)
+		return
+	}
 	step := fontStep * scale
-	for i, ch := range text {
+	for i, ch := range []rune(text) {
 		r.drawChar(data, stride, bufW, bufH, x+i*step, y, ch, cr, cg, cb, format, scale)
 	}
 }
