@@ -54,6 +54,12 @@ function pageFor(name) {
     return found ? found[1] : "general";
 }
 
+// The page and the setting of "network:DNS server". A page alone has no setting.
+function placeOf(found) {
+    const at = found.indexOf(":");
+    return at < 0 ? [pageFor(found)] : [pageFor(found.slice(0, at)), found.slice(at + 1)].filter(word => word);
+}
+
 // "reseau" finds "réseau": a mark is taken off its letter.
 // The engine of Qt has no \p{L} in patterns, so what separates words is listed.
 function words(text) {
@@ -65,7 +71,7 @@ function weight(item, word) {
     return begins(item.title) ? 3 : begins(item.words) ? 2 : begins(item.about) ? 1 : 0;
 }
 
-// What fits every word that was typed, the best first. `all` is the list System Settings prints.
+// What fits every word that was typed, the best first. Of two that fit as well, the shorter title says more of it. `all` is the list System Settings prints.
 function search(all, query) {
     const typed = words(query);
     if (!typed.length)
@@ -74,5 +80,5 @@ function search(all, query) {
         const each = typed.map(word => weight(item, word));
         return { item: item, score: each.includes(0) ? 0 : each.reduce((sum, n) => sum + n, 0) };
     });
-    return scored.filter(one => one.score > 0).sort((a, b) => b.score - a.score).map(one => one.item);
+    return scored.filter(one => one.score > 0).sort((a, b) => b.score - a.score || words(a.item.title).length - words(b.item.title).length).map(one => one.item);
 }

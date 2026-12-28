@@ -478,7 +478,7 @@ Singleton {
                 section: "settings",
                 icon: "material:settings",
                 comment: r.about,
-                action: "settings_page:" + r.page,
+                action: "settings_page:" + r.page + ":" + (r.setting || ""),
                 categories: ["Settings"],
                 keywords: r.words.split(" "),
                 source: I18n.tr("Settings", "settings window title"),
@@ -498,7 +498,7 @@ Singleton {
         const parts = item.action.split(":");
         switch (parts[0]) {
         case "settings_page":
-            PopoutService.openSettingsWithTab(parts.slice(1).join(":"));
+            SystemSettings.openFound(parts.slice(1).join(":"));
             return true;
         case "qr_generate":
             PopoutService.showQRGeneratorModal(parts.slice(1).join(":"));

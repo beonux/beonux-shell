@@ -27,6 +27,7 @@ test("the ring and the shadow of windows take the colours of the mode", () => {
         const process = writer(mode).writeColorProcess;
         const [path, content] = JSON.parse(process.command[2]);
         assert.equal(path, "/config/niri/dms/colors.kdl");
+        assert.match(content, new RegExp(`overview \\{ backdrop-color "${tokens[mode].surface_page}"`));
         assert.match(content, new RegExp(`focus-ring \\{ active-color "${tokens[mode].window_ring}"`));
         assert.match(content, new RegExp(`shadow \\{ color "${tokens[mode].window_shadow}"`));
         assert.equal(process.running, true);
