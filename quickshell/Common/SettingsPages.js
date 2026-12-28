@@ -54,9 +54,10 @@ function pageFor(name) {
     return found ? found[1] : "general";
 }
 
+// "reseau" finds "réseau": a mark is taken off its letter.
 // The engine of Qt has no \p{L} in patterns, so what separates words is listed.
 function words(text) {
-    return String(text).toLowerCase().split(/[\s.,;:!?&()\/"'“”‘’-]+/).filter(word => word);
+    return String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[\s.,;:!?&()\/"'“”‘’-]+/).filter(word => word);
 }
 
 function weight(item, word) {

@@ -44,6 +44,9 @@ test("the launcher finds what the app offers, the best first", () => {
     assert.deepEqual(names("night"), ["Night light", "Resolution"]);
     assert.deepEqual(names("blue li"), ["Night light"]);
     assert.deepEqual(names("shadow"), []);
+    const french = [{ title: "Réseau", about: "Câble et VPN", words: "connexion", page: "network" }];
+    for (const typed of ["reseau", "Réseau", "cable"])
+        assert.equal(pages.search(french, typed).length, 1, typed);
     assert.deepEqual(names("  "), []);
     // Qt reads \p{L} as something else and then finds nothing. Node would not notice.
     assert.doesNotMatch(read("Common/SettingsPages.js").replace(/\/\/.*/g, ""), /\\p\{/);
