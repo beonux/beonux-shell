@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { loadScript } from "./qml-script.mjs";
+
+const Found = loadScript(new URL("../Common/FoundFiles.js", import.meta.url));
+const plain = value => JSON.parse(JSON.stringify(value));
+const answer = (allowed, ...paths) => JSON.stringify({ files_allowed: allowed, results: paths.map(path => ({ kind: "file", title: "x", path })) });
+
+test("files keep the order of the search, the best first", () => {
+    assert.deepEqual(plain(Found.read(answer(true, "/home/a/one", "/home/a/two"), 0)), {
+        files: [{ path: "/home/a/one", score: 2, is_dir: false }, { path: "/home/a/two", score: 1, is_dir: false }],
+        allowed: true,
+        error: false
+    });
+});
+
+test("a closed permission is told apart from nothing found", () => {
+    assert.deepEqual(plain(Found.read(answer(false), 0)), { files: [], allowed: false, error: false });
+    assert.equal(Found.read(answer(true), 0).allowed, true);
+});
+
+test("a search that failed finds nothing and allows nothing", () => {
+    for (const [text, code] of [[answer(true, "/a"), 1], ["", 0], ["{}", 0], ["no", 0]])
+        assert.deepEqual(plain(Found.read(text, code)), { files: [], allowed: false, error: true }, text);
+});
+
+test("the launcher asks our own search, and what is typed is never an option", () => {
+    const service = readFileSync(new URL("../Services/DSearchService.qml", import.meta.url), "utf8");
+    assert.match(service, /"beonux-search", "--scope", "files", "--json", "--limit", String\(wanted\.limit\), "--", wanted\.query\]/);
+    const spec = readFileSync(new URL("../Common/settings/SettingsSpec.js", import.meta.url), "utf8");
+    assert.match(spec, /dankLauncherV2IncludeFilesInAll: \{\s*def: true/);
+});

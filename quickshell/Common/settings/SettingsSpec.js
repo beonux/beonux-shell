@@ -1064,7 +1064,7 @@ var LOCAL_SPEC = {
         def: false
     },
     dankLauncherV2IncludeFilesInAll: {
-        def: false
+        def: true
     },
     dankLauncherV2IncludeFoldersInAll: {
         def: false

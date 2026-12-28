@@ -1585,11 +1585,13 @@ Item {
                     switch (mode) {
                     case "files":
                         if (!DSearchService.dsearchAvailable)
-                            return I18n.tr("File search uses %1 or %2 in Files / kitty").arg("fd").arg("rga");
+                            return I18n.tr("File search is not available");
                         if (!hasQuery)
                             return I18n.tr("Type to search files");
                         if (root.controller.searchQuery.length < 2)
                             return I18n.tr("Type at least 2 characters");
+                        if (!DSearchService.filesAllowed && !root.controller.isFileSearching)
+                            return I18n.tr("To find files, switch on \"Read your files\" in System Settings, Beonux AI");
                         var fileType = root.controller?.fileSearchType ?? "all";
                         switch (fileType) {
                         case "dir":
