@@ -42,6 +42,9 @@ Singleton {
     property int currentKeyboardLayoutIndex: 0
     property var keyboardLayoutNames: []
 
+    // The window whose pill is seen, and where; null when none is.
+    property var windowPill: null
+
     property bool touchpadEnabled: true
     property bool _touchpadStateInitialized: false
     signal touchpadToggled
@@ -496,6 +499,9 @@ Singleton {
             break;
         case 'OverviewOpenedOrClosed':
             handleOverviewChanged(event.OverviewOpenedOrClosed);
+            break;
+        case 'BeonuxPillChanged':
+            windowPill = event.BeonuxPillChanged.pill;
             break;
         case 'ConfigLoaded':
             handleConfigLoaded(event.ConfigLoaded);
