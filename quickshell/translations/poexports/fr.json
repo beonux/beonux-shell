@@ -2,6 +2,9 @@
   "Searching. The first time takes a little longer.": {
     "Searching. The first time takes a little longer.": "Recherche en cours. La première fois prend un peu plus de temps."
   },
+  "This network does not allow private lookups": {
+    "This network does not allow private lookups": "Ce réseau n’autorise pas le DNS privé"
+  },
   "Too many wrong passwords. Minutes until you can try again: %1": {
     "Too many wrong passwords. Minutes until you can try again: %1": "Trop de mots de passe incorrects. Minutes avant un nouvel essai : %1"
   },
@@ -7242,6 +7245,9 @@
   "Numeric (M/D)": {
     "Numeric (M/D)": "Numérique (M/J)"
   },
+  "Open Settings": {
+    "Open Settings": "Ouvrir les réglages"
+  },
   "OS Logo": {
     "OS Logo": "Logo de l’OS"
   },
@@ -11675,6 +11681,9 @@
   },
   "W": {
     "W": "O"
+  },
+  "Websites open again when you turn private lookups off in System Settings, Privacy & security.": {
+    "Websites open again when you turn private lookups off in System Settings, Privacy & security.": "Les sites s’ouvriront de nouveau quand vous désactiverez le DNS privé dans Paramètres système, Confidentialité et sécurité."
   },
   "WHO": {
     "WHO": ""

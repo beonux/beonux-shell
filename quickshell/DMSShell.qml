@@ -89,6 +89,8 @@ Item {
         onItemChanged: PopoutService.desktopContextMenu = item
     }
 
+    PrivateLookups {}
+
     Lock {
         id: lock
     }
