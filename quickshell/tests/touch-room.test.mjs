@@ -24,3 +24,9 @@ test("menu rows and filters are large enough for a finger", () => {
     for (const name of ["menuRowHeight", "width: Math.max(contentRow"])
         assert.ok(patch.split("\n").some(line => line.startsWith("+") && line.includes(name) && line.includes("smallestTarget")), name);
 });
+
+test("a panel of the clock stays between the bar and the dock", () => {
+    const popout = read("../Modules/DDash/DDashPopout.qml");
+    assert.match(popout, /panelHeight: root\.maxBodyHeight > 0 \? root\.maxBodyHeight :/);
+    assert.match(popout, /availableHeight: root\.screen \? panelHeight - /);
+});

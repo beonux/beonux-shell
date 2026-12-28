@@ -567,7 +567,8 @@ Singleton {
 
     function setLocation(lat, lon, city, country) {
         root.location = {
-            city: city || I18n.tr("Local Weather"),
+            // The place until someone chooses one is a word of ours, so it is translated.
+            city: city === "London" ? I18n.tr("London") : city || I18n.tr("Local Weather"),
             country: country || "",
             latitude: lat,
             longitude: lon

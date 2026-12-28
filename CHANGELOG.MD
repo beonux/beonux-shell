@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The panel of the clock stays between the bar and the dock, and scrolls. It covered the bar on a small screen.
+- 75 texts that were still in English on a French computer are in French, such as the page about the quality of the air.
 - A panel goes up when the keyboard on the screen would cover the field that a person types in, such as the new task of the calendar.
 - After the first touch, the rows of every menu and the filters of the launcher are at least 44 pixels high and wide. The keyboard button leaves while a panel is open.
 - The launcher puts the name that was typed first, also when it is a page of System Settings.

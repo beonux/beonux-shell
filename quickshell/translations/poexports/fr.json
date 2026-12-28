@@ -312,7 +312,7 @@
     "%1 years": "%1 ans"
   },
   "%1 · %2": {
-    "%1 · %2": ""
+    "%1 · %2": "%1 · %2"
   },
   "%1, line %2": {
     "%1, line %2": ""
@@ -339,7 +339,7 @@
     "%1m ago": "il y a %1 min"
   },
   "%1× guideline": {
-    "%1× guideline": ""
+    "%1× guideline": "%1× la recommandation"
   },
   "'Alternative' lets the key unlock on its own. 'Second factor' requires password or fingerprint first, then the key.": {
     "'Alternative' lets the key unlock on its own. 'Second factor' requires password or fingerprint first, then the key.": "« Alternatif » laisse la clé se déverrouiller d’elle-même. « Deux facteurs » nécessite un mot de passe ou une empreinte d’abord, puis la clé."
@@ -354,7 +354,7 @@
     "+ %1 more": "+ %1 supplémentaire(s)"
   },
   "+%1": {
-    "+%1": ""
+    "+%1": "+%1"
   },
   "+%1 conditions": {
     "+%1 conditions": "+%1 conditions"
@@ -441,7 +441,7 @@
     "AC power": "Secteur"
   },
   "AQI": {
-    "AQI": ""
+    "AQI": "IQA"
   },
   "AUR helpers are interactive — see the terminal window for prompts. This popout will return to idle when the upgrade exits.": {
     "AUR helpers are interactive — see the terminal window for prompts. This popout will return to idle when the upgrade exits.": "Les assistants AUR sont interactifs — consultez la fenêtre du terminal pour répondre aux invites. Ce panneau reviendra au repos à la fin de la mise à jour."
@@ -720,7 +720,7 @@
     "Afternoon": "Après-midi"
   },
   "Air Quality": {
-    "Air Quality": ""
+    "Air Quality": "Qualité de l’air"
   },
   "Airplane mode": {
     "Airplane mode": "Mode avion"
@@ -765,7 +765,7 @@
     "All plugins": "Tous les plugins"
   },
   "All screens": {
-    "All screens": ""
+    "All screens": "Tous les écrans"
   },
   "All settings": {
     "All settings": "Tous les paramètres"
@@ -1656,7 +1656,7 @@
     "Built-in apps": "Applications intégrées"
   },
   "Built-in display": {
-    "Built-in display": ""
+    "Built-in display": "Écran intégré"
   },
   "Built-in plugins": {
     "Built-in plugins": "Plugins intégrés"
@@ -1779,7 +1779,7 @@
     "Capture": "Capture"
   },
   "Capture screen, window, or region": {
-    "Capture screen, window, or region": ""
+    "Capture screen, window, or region": "Capturer l’écran, une fenêtre ou une zone"
   },
   "Captures show whatever is underneath the window, which may be sensitive": {
     "Captures show whatever is underneath the window, which may be sensitive": ""
@@ -1905,7 +1905,7 @@
     "Charging": "En charge"
   },
   "Charging to %1": {
-    "Charging to %1": ""
+    "Charging to %1": "Charge jusqu’à %1"
   },
   "Chart": {
     "Chart": "Graphique"
@@ -1941,7 +1941,7 @@
     "Check status": "Vérifier l’état"
   },
   "Check that Umbriel accepts the generated config": {
-    "Check that Umbriel accepts the generated config": ""
+    "Check that Umbriel accepts the generated config": "Vérifiez que Umbriel accepte la configuration générée"
   },
   "Check your compositor config and try again.": {
     "Check your compositor config and try again.": ""
@@ -2157,7 +2157,7 @@
     "Clock": "Horloge"
   },
   "Clock format, calendar": {
-    "Clock format, calendar": ""
+    "Clock format, calendar": "Format de l’heure, calendrier"
   },
   "Clock style": {
     "Clock style": "Style de l’horloge"
@@ -2179,6 +2179,9 @@
   },
   "Close All Windows": {
     "Close All Windows": "Fermer toutes les fenêtres"
+  },
+  "Close Tab": {
+    "Close Tab": "Fermer l’onglet"
   },
   "Close Window": {
     "Close Window": "Fermer la fenêtre"
@@ -2571,7 +2574,7 @@
     "Could not update %1": ""
   },
   "Could not update the generated %1 config": {
-    "Could not update the generated %1 config": ""
+    "Could not update the generated %1 config": "Impossible de mettre à jour la configuration générée de %1"
   },
   "Couldn't load hotspot password": {
     "Couldn't load hotspot password": "Impossible de charger le mot de passe du point d’accès"
@@ -2727,7 +2730,7 @@
     "Custom radius": "Rayon personnalisé"
   },
   "Custom rule": {
-    "Custom rule": ""
+    "Custom rule": "Règle personnalisée"
   },
   "Custom theme loaded from JSON file": {
     "Custom theme loaded from JSON file": "Thème personnalisé chargé depuis un fichier JSON"
@@ -2862,7 +2865,7 @@
     "Date": "Date"
   },
   "Date & time": {
-    "Date & time": ""
+    "Date & time": "Date et heure"
   },
   "Date first": {
     "Date first": "Date en premier"
@@ -3240,7 +3243,7 @@
     "Displays in \"%1\"": "Écrans dans « %1 »"
   },
   "Displays the active fcitx5 input method and opens a menu to change it": {
-    "Displays the active fcitx5 input method and opens a menu to change it": ""
+    "Displays the active fcitx5 input method and opens a menu to change it": "Affiche la méthode de saisie fcitx5 active et ouvre un menu pour en changer"
   },
   "Displays the active keyboard layout and allows switching": {
     "Displays the active keyboard layout and allows switching": "Affiche la disposition de clavier active et permet de la changer"
@@ -3282,7 +3285,7 @@
     "Docked": "Ancré"
   },
   "Docker bridge": {
-    "Docker bridge": ""
+    "Docker bridge": "Pont Docker"
   },
   "Docker is present. Ports published by containers bypass ufw rules.": {
     "Docker is present. Ports published by containers bypass ufw rules.": ""
@@ -3367,7 +3370,7 @@
     "Drizzle": "Bruine"
   },
   "Drop": {
-    "Drop": ""
+    "Drop": "Ignorer"
   },
   "Drop here": {
     "Drop here": "Déposer ici"
@@ -3448,7 +3451,7 @@
     "E": "E"
   },
   "EAQI": {
-    "EAQI": ""
+    "EAQI": "IQA européen"
   },
   "Edge": {
     "Edge": "Bord"
@@ -3523,7 +3526,7 @@
     "Editing the login screen, shared with the lock screen": "Modification de l’écran de connexion, partagé avec l’écran de verrouillage"
   },
   "Editor": {
-    "Editor": ""
+    "Editor": "Éditeur"
   },
   "Education": {
     "Education": "Éducation"
@@ -3556,7 +3559,7 @@
     "Enable plugin to access settings": "Activez le plugin pour accéder aux paramètres"
   },
   "Enable weather in Weather to show this shortcut": {
-    "Enable weather in Weather to show this shortcut": ""
+    "Enable weather in Weather to show this shortcut": "Activez la météo dans Météo pour afficher ce raccourci"
   },
   "Enabled": {
     "Enabled": "Activé"
@@ -3664,10 +3667,10 @@
     "Ethernet": "Ethernet"
   },
   "European (EAQI)": {
-    "European (EAQI)": ""
+    "European (EAQI)": "Européen (EAQI)"
   },
   "European Air Quality Index. The highlighted marker shows the category: good, fair, moderate, poor, very poor, or extremely poor.": {
-    "European Air Quality Index. The highlighted marker shows the category: good, fair, moderate, poor, very poor, or extremely poor.": ""
+    "European Air Quality Index. The highlighted marker shows the category: good, fair, moderate, poor, very poor, or extremely poor.": "Indice européen de qualité de l’air. Le repère en couleur indique la catégorie : bon, moyen, modéré, mauvais, très mauvais ou extrêmement mauvais."
   },
   "Evenly space tabs": {
     "Evenly space tabs": "Espacer les onglets uniformément"
@@ -3775,7 +3778,7 @@
     "Extreme": "Extrême"
   },
   "Extremely poor": {
-    "Extremely poor": ""
+    "Extremely poor": "Extrêmement mauvais"
   },
   "Fade": {
     "Fade": "Fondu"
@@ -4036,7 +4039,7 @@
     "Failed to set profile image": "Échec de la définition de l’image de profil"
   },
   "Failed to set up autostart": {
-    "Failed to set up autostart": ""
+    "Failed to set up autostart": "Impossible de configurer le démarrage automatique"
   },
   "Failed to start connection to %1": {
     "Failed to start connection to %1": "Échec du démarrage de la connexion à %1"
@@ -4096,7 +4099,7 @@
     "Faint edge on cards, pills and widgets": "Bordure discrète sur les cartes, pilules et widgets"
   },
   "Fair": {
-    "Fair": ""
+    "Fair": "Moyen"
   },
   "Family": {
     "Family": "Famille"
@@ -4213,10 +4216,10 @@
     "Fires with any modifiers held": "Se déclenche quels que soient les modificateurs maintenus"
   },
   "Firewall": {
-    "Firewall": ""
+    "Firewall": "Pare-feu"
   },
   "Firewall action failed": {
-    "Firewall action failed": ""
+    "Firewall action failed": "L’action sur le pare-feu a échoué"
   },
   "Firewall zone": {
     "Firewall zone": "Zone du pare-feu"
@@ -4483,7 +4486,7 @@
     "From %1": "Du %1"
   },
   "From anywhere": {
-    "From anywhere": ""
+    "From anywhere": "De partout"
   },
   "From wallpaper": {
     "From wallpaper": "Depuis le fond d’écran"
@@ -4648,7 +4651,7 @@
     "Golden Hour": "Heure dorée"
   },
   "Good": {
-    "Good": ""
+    "Good": "Bon"
   },
   "Goth corners": {
     "Goth corners": "Coins gothiques"
@@ -4756,7 +4759,7 @@
     "Hardware": "Matériel"
   },
   "Hazardous": {
-    "Hazardous": ""
+    "Hazardous": "Dangereux"
   },
   "Haze": {
     "Haze": "Brume"
@@ -5228,7 +5231,7 @@
     "Index numbers": "Numéros d’index"
   },
   "Index scale": {
-    "Index scale": ""
+    "Index scale": "Échelle de l’indice"
   },
   "Indicator style": {
     "Indicator style": "Style de l’indicateur"
@@ -5300,7 +5303,7 @@
     "Input method": "Méthode de saisie"
   },
   "Input method settings": {
-    "Input method settings": ""
+    "Input method settings": "Réglages de la méthode de saisie"
   },
   "Insert %1 (%2)": {
     "Insert %1 (%2)": ""
@@ -5498,7 +5501,7 @@
     "Keep Changes": "Conserver les modifications"
   },
   "Keep Control Center open": {
-    "Keep Control Center open": ""
+    "Keep Control Center open": "Garder le centre de contrôle ouvert"
   },
   "Keep My Edits": {
     "Keep My Edits": "Conserver mes modifications"
@@ -5549,7 +5552,7 @@
     "Keybinds": "Raccourcis clavier"
   },
   "Keyboard backlight": {
-    "Keyboard backlight": ""
+    "Keyboard backlight": "Rétroéclairage du clavier"
   },
   "Keyboard layout": {
     "Keyboard layout": "Disposition du clavier"
@@ -5942,6 +5945,9 @@
   "Login screen unlinked.": {
     "Login screen unlinked.": "Écran de connexion délié."
   },
+  "London": {
+    "London": "Londres"
+  },
   "Long": {
     "Long": "Long"
   },
@@ -6150,7 +6156,7 @@
     "Match app, folder, and file icons to your Material colors.": ""
   },
   "Match compositor screen-edge gaps": {
-    "Match compositor screen-edge gaps": ""
+    "Match compositor screen-edge gaps": "Reprendre les marges d’écran du gestionnaire de fenêtres"
   },
   "Match folder colors to theme": {
     "Match folder colors to theme": "Accorder les couleurs des dossiers au thème"
@@ -6258,7 +6264,7 @@
     "Maximum title width": "Largeur maximale du titre"
   },
   "Mean PM2.5 of the past 24 hours in µg/m³": {
-    "Mean PM2.5 of the past 24 hours in µg/m³": ""
+    "Mean PM2.5 of the past 24 hours in µg/m³": "Moyenne des PM2,5 sur les dernières 24 heures, en µg/m³"
   },
   "Media / Launcher": {
     "Media / Launcher": "Multimédia / Lanceur"
@@ -6507,7 +6513,7 @@
     "Move an interface here": ""
   },
   "Move down": {
-    "Move down": ""
+    "Move down": "Descendre"
   },
   "Move here": {
     "Move here": ""
@@ -6528,7 +6534,7 @@
     "Move to scratchpad: %1": "Déplacer vers le scratchpad : %1"
   },
   "Move up": {
-    "Move up": ""
+    "Move up": "Monter"
   },
   "Move workspace to this display": {
     "Move workspace to this display": "Déplacer l’espace de travail vers cet écran"
@@ -6655,6 +6661,9 @@
   },
   "New Session": {
     "New Session": "Nouvelle session"
+  },
+  "New Tab": {
+    "New Tab": "Nouvel onglet"
   },
   "New Window Rule": {
     "New Window Rule": "Nouvelle règle de fenêtre"
@@ -6873,7 +6882,7 @@
     "No errors": "Aucune erreur"
   },
   "No events": {
-    "No events": ""
+    "No events": "Aucun événement"
   },
   "No excluded apps configured": {
     "No excluded apps configured": "Aucune application exclue configurée"
@@ -7365,7 +7374,7 @@
     "Only when low": ""
   },
   "Only with empty search": {
-    "Only with empty search": ""
+    "Only with empty search": "Seulement si la recherche est vide"
   },
   "Opacity": {
     "Opacity": "Opacité"
@@ -7605,7 +7614,7 @@
     "Override": "Modifier"
   },
   "Override Font Family": {
-    "Override Font Family": ""
+    "Override Font Family": "Remplacer la police"
   },
   "Override border size": {
     "Override border size": "Remplacer la taille de bordure"
@@ -7614,7 +7623,7 @@
     "Override frame radius": ""
   },
   "Override global window opacity": {
-    "Override global window opacity": ""
+    "Override global window opacity": "Remplacer l’opacité générale des fenêtres"
   },
   "Override window radius": {
     "Override window radius": "Remplacer le rayon des fenêtres"
@@ -7653,7 +7662,7 @@
     "PIN": "PIN"
   },
   "PM2.5 %1 µg/m³": {
-    "PM2.5 %1 µg/m³": ""
+    "PM2.5 %1 µg/m³": "PM2,5 : %1 µg/m³"
   },
   "Package name (e.g., docker)": {
     "Package name (e.g., docker)": "Nom du paquet (ex. : docker)"
@@ -8031,7 +8040,7 @@
     "Polkit integration is disabled. User management requires Polkit to elevate privileges.": "L’intégration Polkit est désactivée. La gestion des utilisateurs nécessite Polkit pour élever les privilèges."
   },
   "Poor": {
-    "Poor": ""
+    "Poor": "Mauvais"
   },
   "Popout": {
     "Popout": "Panneau"
@@ -8583,7 +8592,7 @@
     "Regular": "Normal"
   },
   "Reject": {
-    "Reject": ""
+    "Reject": "Refuser"
   },
   "Reject jobs": {
     "Reject jobs": "Refuser les tâches"
@@ -8941,7 +8950,7 @@
     "Rounded": "Arrondi"
   },
   "Rounded fit": {
-    "Rounded fit": ""
+    "Rounded fit": "Ajusté, coins arrondis"
   },
   "Rounded screen corners": {
     "Rounded screen corners": "Coins d’écran arrondis"
@@ -9109,7 +9118,7 @@
     "Save location, format, capture behavior": "Emplacement d’enregistrement, format, comportement de capture"
   },
   "Save opened files as you type": {
-    "Save opened files as you type": ""
+    "Save opened files as you type": "Enregistrer les fichiers ouverts pendant la saisie"
   },
   "Save password": {
     "Save password": "Enregistrer le mot de passe"
@@ -9184,7 +9193,7 @@
     "Score": "Score"
   },
   "Screen / Pinned": {
-    "Screen / Pinned": ""
+    "Screen / Pinned": "Écran / Épinglé"
   },
   "Screen sharing": {
     "Screen sharing": "Partage d’écran"
@@ -9457,7 +9466,7 @@
     "Separate light and dark": "Clair et sombre séparés"
   },
   "Separate network": {
-    "Separate network": ""
+    "Separate network": "Réseau séparé"
   },
   "Separate per display": {
     "Separate per display": "Distinct pour chaque écran"
@@ -9481,7 +9490,7 @@
     "Service": "Service"
   },
   "Service or port, action and source": {
-    "Service or port, action and source": ""
+    "Service or port, action and source": "Service ou port, action et source"
   },
   "Session": {
     "Session": "Session"
@@ -9658,7 +9667,7 @@
     "Show \"config reloaded\" toast": "Afficher la notification « configuration rechargée »"
   },
   "Show %1": {
-    "Show %1": ""
+    "Show %1": "Afficher %1"
   },
   "Show AM/PM": {
     "Show AM/PM": "Afficher AM/PM"
@@ -10192,7 +10201,7 @@
     "Stacked": "Empilé"
   },
   "Stamp": {
-    "Stamp": ""
+    "Stamp": "Tampon"
   },
   "Standard": {
     "Standard": "Standard"
@@ -10246,7 +10255,7 @@
     "Statistics & testing": "Statistiques et tests"
   },
   "Status, zones and rules": {
-    "Status, zones and rules": ""
+    "Status, zones and rules": "État, zones et règles"
   },
   "Stay awake with the lid closed": {
     "Stay awake with the lid closed": "Rester éveillé capot fermé"
@@ -10700,7 +10709,7 @@
     "The highlighted marker shows the UV category: low, moderate, high, very high, or extreme.": "Le repère mis en évidence indique la catégorie UV : faible, modéré, élevé, très élevé ou extrême."
   },
   "The highlighted marker shows the mean PM2.5 of the past 24 hours against the WHO guideline of 15 µg/m³ and its interim targets of 25, 37.5, 50 and 75 µg/m³.": {
-    "The highlighted marker shows the mean PM2.5 of the past 24 hours against the WHO guideline of 15 µg/m³ and its interim targets of 25, 37.5, 50 and 75 µg/m³.": ""
+    "The highlighted marker shows the mean PM2.5 of the past 24 hours against the WHO guideline of 15 µg/m³ and its interim targets of 25, 37.5, 50 and 75 µg/m³.": "Le repère en couleur indique la moyenne des PM2,5 sur les dernières 24 heures, par rapport à la recommandation de l’OMS de 15 µg/m³ et à ses cibles intermédiaires de 25, 37,5, 50 et 75 µg/m³."
   },
   "The job queue of this printer is empty": {
     "The job queue of this printer is empty": "La file d’attente d’impression est vide"
@@ -11198,10 +11207,10 @@
     "URL": "URL"
   },
   "US (AQI)": {
-    "US (AQI)": ""
+    "US (AQI)": "États-Unis (AQI)"
   },
   "US Air Quality Index. The highlighted marker shows the category: good, moderate, unhealthy for sensitive groups, unhealthy, very unhealthy, or hazardous.": {
-    "US Air Quality Index. The highlighted marker shows the category: good, moderate, unhealthy for sensitive groups, unhealthy, very unhealthy, or hazardous.": ""
+    "US Air Quality Index. The highlighted marker shows the category: good, moderate, unhealthy for sensitive groups, unhealthy, very unhealthy, or hazardous.": "Indice américain de qualité de l’air. Le repère en couleur indique la catégorie : bon, modéré, mauvais pour les personnes sensibles, mauvais pour la santé, très mauvais pour la santé ou dangereux."
   },
   "UV Index": {
     "UV Index": "Indice UV"
@@ -11225,10 +11234,10 @@
     "Ungrouped": "Non groupé"
   },
   "Unhealthy": {
-    "Unhealthy": ""
+    "Unhealthy": "Mauvais pour la santé"
   },
   "Unhealthy for sensitive groups": {
-    "Unhealthy for sensitive groups": ""
+    "Unhealthy for sensitive groups": "Mauvais pour les personnes sensibles"
   },
   "Uninstall": {
     "Uninstall": "Désinstaller"
@@ -11355,7 +11364,7 @@
     "Up to date": "À jour"
   },
   "Upcoming": {
-    "Upcoming": ""
+    "Upcoming": "À venir"
   },
   "Update": {
     "Update": "Mettre à jour"
@@ -11628,10 +11637,10 @@
     "Very High": "Très élevée"
   },
   "Very poor": {
-    "Very poor": ""
+    "Very poor": "Très mauvais"
   },
   "Very unhealthy": {
-    "Very unhealthy": ""
+    "Very unhealthy": "Très mauvais pour la santé"
   },
   "Vibrant": {
     "Vibrant": "Vif"
@@ -11670,7 +11679,7 @@
     "Virtual": "Virtuelle"
   },
   "Virtual machines": {
-    "Virtual machines": ""
+    "Virtual machines": "Machines virtuelles"
   },
   "Virtualization": {
     "Virtualization": "Virtualisation"
@@ -11718,10 +11727,10 @@
     "W": "O"
   },
   "WHO": {
-    "WHO": ""
+    "WHO": "OMS"
   },
   "WHO guideline": {
-    "WHO guideline": ""
+    "WHO guideline": "Recommandation de l’OMS"
   },
   "Waiting": {
     "Waiting": "En attente"
@@ -11859,7 +11868,7 @@
     "Wi-Fi not available": "Wi-Fi non disponible"
   },
   "Wi-Fi, Ethernet, VPN, Firewall": {
-    "Wi-Fi, Ethernet, VPN, Firewall": ""
+    "Wi-Fi, Ethernet, VPN, Firewall": "Wi-Fi, Ethernet, VPN, pare-feu"
   },
   "Wide (BT2020)": {
     "Wide (BT2020)": "Large (BT2020)"
@@ -11916,10 +11925,10 @@
     "Wind speed in m/s": "Vitesse du vent en m/s"
   },
   "Window": {
-    "Window": ""
+    "Window": "Fenêtre"
   },
   "Window & Appearance": {
-    "Window & Appearance": ""
+    "Window & Appearance": "Fenêtre et apparence"
   },
   "Window Height": {
     "Window Height": "Hauteur de fenêtre"
@@ -11935,6 +11944,9 @@
   },
   "Window groups": {
     "Window groups": "Groupes de fenêtres"
+  },
+  "Window handle": {
+    "Window handle": "Poignée de la fenêtre"
   },
   "Window opacity": {
     "Window opacity": "Opacité des fenêtres"
@@ -11964,7 +11976,7 @@
     "With windows on 1 and 4, also shows 2 and 3": ""
   },
   "Within guideline": {
-    "Within guideline": ""
+    "Within guideline": "Dans la recommandation"
   },
   "Wobble damping": {
     "Wobble damping": "Amortissement de l’ondulation"
@@ -12018,7 +12030,7 @@
     "Workspace switcher": "Sélecteur d’espaces de travail"
   },
   "Workspaces": {
-    "Workspaces": ""
+    "Workspaces": "Espaces de travail"
   },
   "Workspaces up to the count are always shown and can be opened": {
     "Workspaces up to the count are always shown and can be opened": "Les espaces de travail jusqu’à ce nombre sont toujours affichés et peuvent être ouverts"
@@ -12093,7 +12105,7 @@
     "You're All Set!": "Tout est prêt !"
   },
   "You're all caught up": {
-    "You're all caught up": "Vous êtes à jour"
+    "You're all caught up": "Aucune notification"
   },
   "Your compositor does not support ext-background blur": {
     "Your compositor does not support ext-background blur": "Votre compositeur ne prend pas en charge le flou ext-background"
@@ -12123,7 +12135,7 @@
     "Zones": ""
   },
   "Zoom": {
-    "Zoom": ""
+    "Zoom": "Zoom"
   },
   "Zoom in": {
     "Zoom in": ""
@@ -12144,7 +12156,7 @@
     "Daily": "Quotidien"
   },
   "air quality category": {
-    "Moderate": ""
+    "Moderate": "Modéré"
   },
   "and %1 more": {
     "and %1 more": "et %1 de plus"
@@ -12325,7 +12337,7 @@
     "Override": "Personnalisé"
   },
   "noun, brightness response curve": {
-    "Curve": ""
+    "Curve": "Courbe"
   },
   "noun, overflow button position before the first widget": {
     "Start": "Début"

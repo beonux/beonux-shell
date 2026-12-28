@@ -4,7 +4,7 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 const read = name => readFileSync(new URL(name, root), "utf8");
-const table = name => Object.entries(JSON.parse(read(name))).flatMap(([context, texts]) => [context, ...Object.keys(texts)]);
+const table = name => Object.entries(JSON.parse(read(name))).flatMap(([, texts]) => Object.keys(texts).filter(text => texts[text]));
 const french = new Set([...table("translations/poexports/fr.json"), ...table("DCommon/translations/poexports/fr.json")]);
 
 // Beonux shows nothing of these: its settings are an app of their own, and it has neither Umbriel nor a page for a firewall.
