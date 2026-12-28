@@ -121,3 +121,13 @@ test("a field has no keys for moving about, and its letters stay in place", () =
         assert.equal(names(rows).includes("Next layout"), layouts > 1);
     }
 });
+
+test("the keyboard opens for a field and closes with it, unless the person opened it", () => {
+    const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
+    const board = read("../Modules/TouchKeyboard/TouchKeyboard.qml");
+    const service = read("../Services/NiriService.qml");
+    assert.match(service, /case 'BeonuxTextWanted':\s+textWanted\(event\.BeonuxTextWanted\.wanted\);/);
+    assert.match(board, /root\.forField = root\.forField \|\| !root\.open;\s+root\.open = true;/);
+    assert.match(board, /if \(root\.forField\)\s+root\.open = false;/);
+    assert.match(board, /onOpenChanged: forField = forField && open/);
+});

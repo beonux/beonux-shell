@@ -17,10 +17,38 @@ Scope {
     id: root
 
     property bool open: false
+    // It opened for a field, so it closes with it. One that the person opened stays.
+    property bool forField: false
     // The one that was touched last: it stays when the person takes the mouse.
     property var glass: null
     readonly property string touched: NiriService.touchedOutput
     readonly property bool allowed: glass !== null && !SessionService.locked
+
+    Connections {
+        target: NiriService
+
+        function onTextWanted(wanted) {
+            if (!wanted) {
+                fieldLeft.restart();
+                return;
+            }
+            fieldLeft.stop();
+            root.forField = root.forField || !root.open;
+            root.open = true;
+        }
+    }
+
+    // From one field to the next the first is left before the second is wanted.
+    Timer {
+        id: fieldLeft
+        interval: 250
+        onTriggered: {
+            if (root.forField)
+                root.open = false;
+        }
+    }
+
+    onOpenChanged: forField = forField && open
 
     Binding {
         target: NiriService

@@ -48,6 +48,9 @@ Singleton {
     // The screen that a person uses with a finger now; empty after a key or the mouse.
     property string touchedOutput: ""
 
+    // A finger went into a field for text, or the field is left. A field may be touched again.
+    signal textWanted(bool wanted)
+
     // The screen that shows a keyboard now; empty when none does.
     property string keyboardOutput: ""
     property real keyboardHeight: 0
@@ -540,6 +543,9 @@ Singleton {
             break;
         case 'BeonuxTouchUsed':
             touchedOutput = event.BeonuxTouchUsed.output ?? "";
+            break;
+        case 'BeonuxTextWanted':
+            textWanted(event.BeonuxTextWanted.wanted);
             break;
         case 'BeonuxShortcutUsed':
             shortcutUsed(event.BeonuxShortcutUsed.keys, event.BeonuxShortcutUsed.title ?? "");

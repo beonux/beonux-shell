@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The keyboard on the screen opens by itself when a finger goes into a field for text, and closes when the field is left.
 - The lock screen has the keyboard of the desktop: the person's own layout, with accents.
 - Switch between Dusk and Porcelain and adjust contrast, motion and transparency.
 - Use the compact bar, floating dock and beonux symbol mappings.
