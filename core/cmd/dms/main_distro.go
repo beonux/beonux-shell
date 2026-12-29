@@ -18,10 +18,10 @@ func init() {
 	authCmd.AddCommand(authSyncCmd, authResolveLockCmd, authListServicesCmd, authValidateCmd)
 	setupCmd.AddCommand(setupHeadlessCmd, setupBindsCmd, setupLayoutCmd, setupColorsCmd, setupAlttabCmd, setupOutputsCmd, setupCursorCmd, setupWindowrulesCmd)
 	pluginsCmd.AddCommand(pluginsBrowseCmd, pluginsListCmd, pluginsInstallCmd, pluginsUninstallCmd, pluginsUpdateCmd, pluginsLockCmd, pluginsRestoreCmd)
-	rootCmd.AddCommand(getCommonCommands()...)
+	rootCmd.AddCommand(commonCommands()...)
 	rootCmd.AddCommand(authCmd)
 
-	rootCmd.SetHelpTemplate(getHelpTemplate())
+	rootCmd.SetHelpTemplate(helpTemplate())
 }
 
 func main() {
