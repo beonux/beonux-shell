@@ -61,7 +61,7 @@ Singleton {
             root.forceRefresh();
     }
 
-    readonly property string userAgent: "Dux Modular Shell Weather Widget (+https://github.com/duxlabs-dev/dux-shell)"
+    readonly property string userAgent: "Beonux Weather (+https://github.com/beonux/beonux-shell)"
     readonly property var builtinProviders: [
         {
             id: "openmeteo",

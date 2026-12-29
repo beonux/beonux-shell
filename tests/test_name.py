@@ -1,5 +1,6 @@
 """The check on how pages write the name Beonux."""
 
+import re
 import subprocess
 import sys
 import tempfile
@@ -29,6 +30,14 @@ class NameTests(unittest.TestCase):
             subprocess.run(["git", "init", "-q"], cwd=folder, check=True)
             subprocess.run(["git", "add", "."], cwd=folder, check=True)
             self.assertEqual(self.answer(folder), "Write the name Beonux:\nREADME.md:4: beonux\n")
+
+    def test_services_hear_the_name_of_beonux(self):
+        """A service that sees a fault writes to us, not to the project that we build on."""
+        root = Path(__file__).resolve().parents[1]
+        for name in ("core/internal/netfetch/netfetch.go", "core/internal/server/lyrics/handlers.go",
+                     "core/internal/server/weather/handlers.go", "quickshell/Services/WeatherService.qml"):
+            told = re.search(r'(?i)user_?agent\b[^"\n]*"([^"]+)"', (root / name).read_text(encoding="utf-8"))
+            self.assertRegex(told[1], r"^Beonux\b(?!.*duxlabs)", name)
 
 
 if __name__ == "__main__":

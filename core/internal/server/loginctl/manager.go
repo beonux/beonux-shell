@@ -384,7 +384,7 @@ func (m *Manager) acquireSleepInhibitor() error {
 		return fmt.Errorf("manager object not available")
 	}
 
-	file, err := m.inhibit("sleep", "Dux Modular Shell", "Lock before suspend", "delay")
+	file, err := m.inhibit("sleep", "Beonux", "Lock before suspend", "delay")
 	if err != nil {
 		return err
 	}
