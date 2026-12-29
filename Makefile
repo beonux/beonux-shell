@@ -268,6 +268,10 @@ coverage:
 test: check
 	@python3 -m unittest discover -s tests -v
 
+.PHONY: coverage
+coverage:
+	@python3 scripts/coverage.py 100
+
 .PHONY: lean
 lean:
 	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
