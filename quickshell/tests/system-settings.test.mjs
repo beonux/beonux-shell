@@ -61,3 +61,10 @@ test("the launcher finds what the app offers, the best first", () => {
     // Qt reads \p{L} as something else and then finds nothing. Node would not notice.
     assert.doesNotMatch(read("Common/SettingsPages.js").replace(/\/\/.*/g, ""), /\\p\{/);
 });
+
+test("the menu of the desktop calls System Settings by its name", () => {
+    const menu = readFileSync(new URL("../Modules/DesktopContextMenu.qml", import.meta.url), "utf8");
+    assert.match(menu, /I18n\.tr\("System Settings"\)/);
+    const french = JSON.parse(readFileSync(new URL("../translations/poexports/fr.json", import.meta.url), "utf8"));
+    assert.equal(french["System Settings"]["System Settings"], "Paramètres système");
+});

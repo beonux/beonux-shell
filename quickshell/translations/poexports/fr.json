@@ -4117,7 +4117,7 @@
     "Featured plugin": "Plugin à la une"
   },
   "Feels Like %1°": {
-    "Feels Like %1°": "Ressenti %1°C"
+    "Feels Like %1°": "Ressenti %1°"
   },
   "Fidelity": {
     "Fidelity": "Fidelité"
@@ -10493,6 +10493,9 @@
   },
   "System Monitor Unavailable": {
     "System Monitor Unavailable": "Moniteur système indisponible"
+  },
+  "System Settings": {
+    "System Settings": "Paramètres système"
   },
   "System bell": {
     "System bell": "Bip système"

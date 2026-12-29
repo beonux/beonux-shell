@@ -36,3 +36,8 @@ test("a degree of a scale stands apart from its number, and stays on its line", 
         assert.equal(temperature(name, 7, true), "7°", "a degree alone stays close");
     }
 });
+
+test("what a temperature feels like has no scale of its own in French", () => {
+    const french = JSON.parse(read("translations/poexports/fr.json"));
+    assert.equal(french["Feels Like %1°"]["Feels Like %1°"], "Ressenti %1°", "a person may read Fahrenheit");
+});
