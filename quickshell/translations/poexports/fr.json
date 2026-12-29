@@ -776,6 +776,9 @@
   "Allow": {
     "Allow": "Autoriser"
   },
+  "Allow %1 during Do Not Disturb": {
+    "Allow %1 during Do Not Disturb": "Autoriser %1 pendant Ne pas déranger"
+  },
   "Allow %1 in Do Not Disturb": {
     "Allow %1 in Do Not Disturb": "Autoriser %1 en mode Ne pas déranger"
   },
@@ -1027,6 +1030,9 @@
   },
   "Apps that register global shortcuts appear here.": {
     "Apps that register global shortcuts appear here.": "Les applications qui enregistrent des raccourcis globaux apparaissent ici."
+  },
+  "Apps whose notifications are dropped entirely. Unblock to remove.": {
+    "Apps whose notifications are dropped entirely. Unblock to remove.": "Applications dont les notifications sont toutes ignorées. Débloquez-les pour les retirer."
   },
   "Apps with notification popups muted. Unmute or delete to remove.": {
     "Apps with notification popups muted. Unmute or delete to remove.": "Applications dont les popups de notification sont en sourdine. Réactivez-les ou supprimez-les pour les retirer de la liste."
@@ -1448,6 +1454,9 @@
   "Black": {
     "Black": "Black"
   },
+  "Block": {
+    "Block": "Bloquer"
+  },
   "Block %1 in Do Not Disturb": {
     "Block %1 in Do Not Disturb": "Bloquer %1 en mode Ne pas déranger"
   },
@@ -1465,6 +1474,9 @@
   },
   "Blocked": {
     "Blocked": "Bloqué"
+  },
+  "Blocked apps": {
+    "Blocked apps": "Applications bloquées"
   },
   "Bloom": {
     "Bloom": "Éclosion"
@@ -2072,6 +2084,9 @@
   "Clear camera notch": {
     "Clear camera notch": ""
   },
+  "Clear from history": {
+    "Clear from history": "Effacer de l’historique"
+  },
   "Click": {
     "Click": "Clic"
   },
@@ -2174,6 +2189,9 @@
   "Cloned MAC address": {
     "Cloned MAC address": "Adresse MAC clonée"
   },
+  "Close (keep in history)": {
+    "Close (keep in history)": "Fermer (garder dans l’historique)"
+  },
   "Close Active Window": {
     "Close Active Window": "Fermer la fenêtre active"
   },
@@ -2185,6 +2203,9 @@
   },
   "Close Window": {
     "Close Window": "Fermer la fenêtre"
+  },
+  "Close all": {
+    "Close all": "Tout fermer"
   },
   "Close on window focus": {
     "Close on window focus": "Fermer quand une fenêtre prend le focus"
@@ -2687,6 +2708,9 @@
   "Curve": {
     "Curve": "Courbe"
   },
+  "Custom": {
+    "Custom": "Personnalisé"
+  },
   "Custom / None": {
     "Custom / None": "Personnalisé / Aucun"
   },
@@ -2746,6 +2770,9 @@
   },
   "Cycles open windows": {
     "Cycles open windows": "Parcourt les fenêtres ouvertes"
+  },
+  "D": {
+    "D": "J"
   },
   "DDC/CI monitor": {
     "DDC/CI monitor": "Moniteur DDC/CI"
@@ -6003,6 +6030,9 @@
   "Lyrics providers": {
     "Lyrics providers": "Fournisseurs de paroles"
   },
+  "M": {
+    "M": "M"
+  },
   "M3 Expressive motion sized by surface": {
     "M3 Expressive motion sized by surface": "Mouvement M3 Expressive dimensionné selon la surface"
   },
@@ -6570,6 +6600,9 @@
   "Mute popups for %1": {
     "Mute popups for %1": "Popup en sourdine pour %1"
   },
+  "Mute, block and priority rules per app": {
+    "Mute, block and priority rules per app": "Règles de silence, de blocage et de priorité par application"
+  },
   "Mute, ignore and priority rules per app": {
     "Mute, ignore and priority rules per app": "Règles de sourdine, d’ignorance et de priorité par application"
   },
@@ -6792,6 +6825,9 @@
   "No application selected": {
     "No application selected": "Aucune application sélectionnée"
   },
+  "No apps blocked. Use Block in a notification's ⋯ menu to add one here.": {
+    "No apps blocked. Use Block in a notification's ⋯ menu to add one here.": "Aucune application bloquée."
+  },
   "No apps found": {
     "No apps found": "Aucune appli trouvée"
   },
@@ -6800,6 +6836,9 @@
   },
   "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.": {
     "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.": "Aucune application en sourdine. Faites un clic droit sur une notification et choisissez « Mettre les popups en sourdine » pour en ajouter une ici."
+  },
+  "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.": {
+    "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.": "Aucune application en silence. Pour en ajouter une, utilisez le menu ⋯ d’une notification."
   },
   "No auto HDR": {
     "No auto HDR": "Pas de HDR auto"
@@ -7256,6 +7295,9 @@
   },
   "Numeric (M/D)": {
     "Numeric (M/D)": "Numérique (M/J)"
+  },
+  "OK": {
+    "OK": "OK"
   },
   "OS Logo": {
     "OS Logo": "Logo de l’OS"
@@ -9495,6 +9537,9 @@
   "Set as default": {
     "Set as default": ""
   },
+  "Set by a notification rule": {
+    "Set by a notification rule": "Défini par une règle de notification"
+  },
   "Set by activity": {
     "Set by activity": "Défini par l’activité"
   },
@@ -10256,6 +10301,9 @@
   },
   "Stop": {
     "Stop": "Arrêter"
+  },
+  "Stop allowing %1 during Do Not Disturb": {
+    "Stop allowing %1 during Do Not Disturb": "Ne plus autoriser %1 pendant Ne pas déranger"
   },
   "Stop ignoring %1": {
     "Stop ignoring %1": "Ne plus ignorer %1"
@@ -11205,6 +11253,9 @@
   "Unavailable": {
     "Unavailable": "Indisponible"
   },
+  "Unblock": {
+    "Unblock": "Débloquer"
+  },
   "Uncategorized": {
     "Uncategorized": "Sans catégorie"
   },
@@ -11243,6 +11294,9 @@
   },
   "Uninstalling: %1": {
     "Uninstalling: %1": "Désinstallation : %1"
+  },
+  "Unknown": {
+    "Unknown": "Inconnu"
   },
   "Unknown App": {
     "Unknown App": "Application inconnue"
