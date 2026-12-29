@@ -1,6 +1,7 @@
 .pragma library
 
-var IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "bmp", "gif", "webp", "jxl", "avif", "heif", "exr", "svg"];
+// What Qt draws without qt6-imageformats. System Settings turns the rest into PNG.
+var IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "bmp", "gif", "svg"];
 var VIDEO_EXTENSIONS = ["mp4", "webm", "mkv", "mov", "m4v", "avi"];
 
 function extension(path) {

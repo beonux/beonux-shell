@@ -9,3 +9,9 @@ test("isVideo reads the file extension only", () => {
     for (const [path, expected] of cases)
         assert.equal(formats.isVideo(path), expected, path);
 });
+
+test("only pictures that the image can draw are offered", () => {
+    // Without qt6-imageformats, Qt draws these and shows a substitute for the rest.
+    assert.deepEqual([...formats.extensions(false)].sort(), ["bmp", "gif", "jpeg", "jpg", "png", "svg"]);
+    assert.equal(formats.nameFilters(true).includes("*.webp"), false);
+});

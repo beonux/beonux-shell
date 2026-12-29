@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The shell offers only pictures that it can draw. A WebP picture became a substitute with the logo on it; choose one in System Settings, which turns it into PNG.
 - What is saved for accessibility stands in `~/.config/beonux`, no longer in a folder "Unknown Organization".
 - The picture tool has the colours of Beonux, dark and light. It was light blue.
 - The launcher asks Beonux AI what it does not find, with Enter or a button. The shell finds what comes in its own folder, and starts it until a person switches it off. The image had the assistant and the launcher did not know it.

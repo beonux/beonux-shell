@@ -330,7 +330,7 @@ DFloatingWindow {
             browserTitle: I18n.tr("Select Profile Image", "profile image file browser title")
             bucket: "profile"
             showHiddenFiles: true
-            filters: ["*.jpg", "*.jpeg", "*.png", "*.bmp", "*.gif", "*.webp", "*.jxl", "*.avif", "*.heif", "*.exr", "*.svg"]
+            filters: WallpaperFormats.nameFilters(false)
             onAccepted: paths => PortalService.setProfileImage(paths[0])
             onDialogClosed: () => {
                 allowStacking = true;

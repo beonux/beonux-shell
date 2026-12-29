@@ -9,6 +9,7 @@ import qs.DCommon.Common as DCommon
 import qs.DCommon.Widgets
 import qs.Modals.DLauncherV2.Components
 import qs.Widgets as Widgets
+import "../../Common/WallpaperFormats.js" as WallpaperFormats
 
 LauncherTile {
     id: root
@@ -50,10 +51,7 @@ LauncherTile {
     }
 
     function isImageFile(path) {
-        if (!path)
-            return false;
-        var ext = path.split('.').pop().toLowerCase();
-        return ["jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "jxl", "avif", "heif", "exr"].indexOf(ext) >= 0;
+        return WallpaperFormats.IMAGE_EXTENSIONS.indexOf(WallpaperFormats.extension(path)) >= 0;
     }
 
     Item {
