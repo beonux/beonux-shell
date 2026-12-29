@@ -1,5 +1,10 @@
 # beonux shell 0.0.1 (unreleased)
 
+- A check on GitHub holds the French texts to the words and the style of [beonux-i18n](https://github.com/beonux/beonux-i18n).
+- The part that draws the windows gives back the memory of closed windows, and a picture that does not arrive no longer blocks the others (from Dux Shell).
+- A hint is always plain text, and closing the system monitor cannot stop the shell (from Dux Shell). Seven of our patches for touch are gone, because Dux Shell has the same change now.
+- A message keeps its words and its colour while it fades out, and the Dock no longer asks itself for its size when its icons grow (from Dux Shell).
+- French says the names of the special keys on the keyboard for fingers, and one word for one thing: Vue d’ensemble, Jumeler, Sur secteur, Appareils, Mosaïque.
 - One command sets the wallpaper for the dark and the light look together: `dms ipc call wallpaper setPair <dark> <light>`.
 - The lock screen covers the new photos as strongly as any other picture, so its text stays readable over a bright sun or snow.
 - Return in an empty password field sends nothing, on the lock screen and in the window that asks for an administrator. It counted as a wrong password, and five of them locked the account.
