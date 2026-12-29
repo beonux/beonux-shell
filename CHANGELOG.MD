@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- With several screens, none starts with an empty wallpaper any more (from Dux Shell).
 - The shell offers only pictures that it can draw. A WebP picture became a substitute with the logo on it; choose one in System Settings, which turns it into PNG.
 - What is saved for accessibility stands in `~/.config/beonux`, no longer in a folder "Unknown Organization".
 - The picture tool has the colours of Beonux, dark and light. It was light blue.
