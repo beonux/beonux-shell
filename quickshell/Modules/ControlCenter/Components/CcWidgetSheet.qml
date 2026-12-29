@@ -145,6 +145,7 @@ DBottomSheet {
                 width: parent.width
                 entries: card.entries
                 roundAll: false
+                wrapLabels: true
                 enabled: card.expanded
                 onChosen: widgetId => card.chosen(widgetId)
             }
@@ -182,6 +183,7 @@ DBottomSheet {
         visible: root.query !== ""
         entries: root.query !== "" ? root.matches : []
         roundAll: false
+        wrapLabels: true
         onChosen: widgetId => root.chosen(widgetId)
     }
 

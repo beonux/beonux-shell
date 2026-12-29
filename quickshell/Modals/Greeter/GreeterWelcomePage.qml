@@ -32,7 +32,7 @@ Item {
         {
             "icon": "contrast",
             "title": I18n.tr("Make it yours", "welcome window tip title"),
-            "about": I18n.tr("Change colours and text size in Settings.", "welcome window tip")
+            "about": I18n.tr("Change colours and text size in System Settings.", "welcome window tip")
         }
     ]
 

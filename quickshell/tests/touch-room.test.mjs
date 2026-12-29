@@ -49,3 +49,21 @@ test("a tile of the control centre has its name on it: a finger cannot hover", (
     assert.match(tile, /readonly property bool named: compact && !small && columns === 2/);
     assert.match(tile, /objectName: "tileName"[\s\S]{0,400}text: root\.title[\s\S]{0,400}visible: root\.named/);
 });
+
+test("the names of the parts that can be added to the control centre are not cut", () => {
+    for (const name of ["CcWidgetSheet", "CcDockedEditPanel"]) {
+        const grids = read(`../Modules/ControlCenter/Components/${name}.qml`).split("CcWidgetBubbleGrid {").slice(1);
+        assert.ok(grids.length > 0 && grids.every(grid => /^[\s\S]{0,900}?wrapLabels: true/.test(grid)), name);
+    }
+});
+
+test("a time to hold that is shorter than a second is no number", () => {
+    const body = read("../Modules/PowerMenu/PowerMenuContent.qml").match(/ hintText: \{\n([\s\S]*?)\n        \}\n/)[1];
+    const hint = (holdDurationMs, holdProgress) => new Function("root", "I18n", body)(
+        { committedAction: "", showHoldHint: false, actionNeedsConfirm: () => true, getActionAtIndex: () => "", holdDurationMs, holdProgress },
+        { tr: text => ({ arg: number => text.replace("%1", number), toString: () => text }) });
+    assert.equal(String(hint(500, 0)), "Hold to confirm");
+    assert.equal(String(hint(500, 0.5)), "Hold to confirm");
+    assert.equal(hint(2000, 0), "Hold to confirm (2s)");
+    assert.equal(hint(2000, 0.5), "Hold to confirm (1s)");
+});

@@ -1841,8 +1841,8 @@
   "Change Volume": {
     "Change Volume": "Changer le volume"
   },
-  "Change colours and text size in Settings.": {
-    "Change colours and text size in Settings.": "Changez les couleurs et la taille du texte dans les Paramètres."
+  "Change colours and text size in System Settings.": {
+    "Change colours and text size in System Settings.": "Changez les couleurs et la taille du texte dans Paramètres système."
   },
   "Change firewall default?": {
     "Change firewall default?": ""
@@ -5297,7 +5297,7 @@
     "Input Volume": "Volume d’entrée"
   },
   "Input Volume Slider": {
-    "Input Volume Slider": "Curseur du volume d’entrée"
+    "Input Volume Slider": "Volume d’entrée"
   },
   "Input capture": {
     "Input capture": "Capture des entrées"

@@ -407,9 +407,12 @@ FocusScope {
                 return I18n.tr("Activates immediately");
             const totalMs = root.holdDurationMs;
             const remainingMs = Math.ceil(totalMs * (1 - root.holdProgress));
+            // Less than a second is no number for a person.
+            if (totalMs < 1000)
+                return I18n.tr("Hold to confirm");
             if (root.holdProgress > 0)
-                return totalMs < 1000 ? I18n.tr("Hold to confirm (%1 ms)", "power menu hint, %1 is a number of milliseconds").arg(remainingMs) : I18n.tr("Hold to confirm (%1s)", "power menu hint, %1 is a number of seconds").arg(Math.ceil(remainingMs / 1000));
-            return totalMs < 1000 ? I18n.tr("Hold to confirm (%1 ms)").arg(totalMs) : I18n.tr("Hold to confirm (%1s)").arg(totalMs / 1000);
+                return I18n.tr("Hold to confirm (%1s)", "power menu hint, %1 is a number of seconds").arg(Math.ceil(remainingMs / 1000));
+            return I18n.tr("Hold to confirm (%1s)").arg(totalMs / 1000);
         }
         onActionPressed: index => {
             root.selectedIndex = index;
