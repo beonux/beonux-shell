@@ -849,7 +849,7 @@
 +++ b/DCommon/Widgets/DMenuItem.qml
 @@ -63,7 +63,7 @@
      }
- 
+
      FocusRing {
 -        visible: root.visualFocus
 +        visible: root.visualFocus || root.highlighted
