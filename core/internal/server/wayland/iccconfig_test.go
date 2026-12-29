@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestStageICCProfile(t *testing.T) {
+func TestStagingAnICCProfileNeverOverwritesADifferentOne(t *testing.T) {
 	configDir := t.TempDir()
 	srcDir := t.TempDir()
 	write := func(t *testing.T, path string, content string) {

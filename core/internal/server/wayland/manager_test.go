@@ -23,7 +23,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/proto/wlr_gamma_control"
 )
 
-func TestInterpolate_EdgeCases(t *testing.T) {
+func TestGammaInterpolationRunsFromZeroAtStartToOneAtStop(t *testing.T) {
 	now := time.Now()
 
 	tests := []struct {
@@ -71,7 +71,7 @@ func TestInterpolate_EdgeCases(t *testing.T) {
 	}
 }
 
-func TestNotifySubscribers_NonBlocking(t *testing.T) {
+func TestGammaManagerNotifiesWithoutBlockingAndCoalesces(t *testing.T) {
 	m := &Manager{
 		dirty: make(chan struct{}, 1),
 	}
@@ -83,7 +83,7 @@ func TestNotifySubscribers_NonBlocking(t *testing.T) {
 	assert.Len(t, m.dirty, 1)
 }
 
-func TestNewManager_InvalidConfig(t *testing.T) {
+func TestGammaManagerRefusesAnInvalidConfig(t *testing.T) {
 	mockCtx := mocks_wlcontext.NewMockWaylandContext(t)
 
 	config := Config{
@@ -97,7 +97,7 @@ func TestNewManager_InvalidConfig(t *testing.T) {
 	assert.Error(t, err)
 }
 
-func TestSetters_RejectedValuesLeaveConfigUntouched(t *testing.T) {
+func TestRejectedGammaSettersLeaveConfigUntouched(t *testing.T) {
 	newManager := func() *Manager {
 		return &Manager{
 			config:        DefaultConfig(),
@@ -136,7 +136,7 @@ func TestSetters_RejectedValuesLeaveConfigUntouched(t *testing.T) {
 	})
 }
 
-func TestSetters_ValidValuesCommitAndTrigger(t *testing.T) {
+func TestGammaSettersStoreValidValuesAndTriggerAnUpdate(t *testing.T) {
 	m := &Manager{
 		config:        DefaultConfig(),
 		updateTrigger: make(chan struct{}, 1),
@@ -149,7 +149,7 @@ func TestSetters_ValidValuesCommitAndTrigger(t *testing.T) {
 	assert.Len(t, m.updateTrigger, 1)
 }
 
-func TestApplyGamma_SkipsUnchangedTempAndGamma(t *testing.T) {
+func TestApplyGammaSkipsUnchangedTemperatureAndGamma(t *testing.T) {
 	m := &Manager{config: DefaultConfig()}
 	m.controlsInitialized = true
 
@@ -169,7 +169,7 @@ func TestApplyGamma_SkipsUnchangedTempAndGamma(t *testing.T) {
 	assert.Equal(t, uint32(256), out.rampSize)
 }
 
-func TestSetAdjustments_UnchangedValuesDoNotTouchActor(t *testing.T) {
+func TestUnchangedGammaAdjustmentsDoNotScheduleWork(t *testing.T) {
 	m := &Manager{config: DefaultConfig(), cmdq: make(chan cmd, 1)}
 
 	assert.NoError(t, m.SetAdjustments(1.0, 1.0))
@@ -192,7 +192,7 @@ func TestSetAdjustments_UnchangedValuesDoNotTouchActor(t *testing.T) {
 // profiles and per-output temperatures apply independently of the night light
 // schedule, so they have to keep the controls alive: otherwise turning the
 // night light off tears the controls down and drops the ICC ramps.
-func TestManager_NeedsControlsCoversICCAndOutputTemps(t *testing.T) {
+func TestGammaControlsAreNeededForICCProfilesAndOutputTemps(t *testing.T) {
 	base := Config{Enabled: false, Gamma: 1.0, Contrast: 1.0}
 
 	cases := []struct {
@@ -219,7 +219,7 @@ func TestManager_NeedsControlsCoversICCAndOutputTemps(t *testing.T) {
 // The registry handler can establish the gamma controls before the startup post
 // runs, so loading the configured ICC profiles and temperatures must not depend
 // on the controls still being uninitialized.
-func TestManager_LoadConfiguredICCWhenControlsAlreadyExist(t *testing.T) {
+func TestConfiguredICCSettingsLoadWhenGammaControlsAlreadyExist(t *testing.T) {
 	dir := t.TempDir()
 	m := &Manager{config: Config{
 		ICCProfiles: map[string]string{"DP-2": filepath.Join(dir, "missing.icm")},
@@ -246,7 +246,7 @@ func TestManager_LoadConfiguredICCWhenControlsAlreadyExist(t *testing.T) {
 
 // A hotplugged output gets its configured profile and temperature attached as
 // soon as its name is known.
-func TestManager_AttachConfiguredICCForNamedOutput(t *testing.T) {
+func TestConfiguredICCSettingsAttachOnlyToTheNamedOutput(t *testing.T) {
 	m := &Manager{config: Config{OutputTemps: map[string]int{"DP-3": 6500}}}
 
 	configured := &outputState{id: 3}
@@ -262,7 +262,7 @@ func TestManager_AttachConfiguredICCForNamedOutput(t *testing.T) {
 	assert.Zero(t, plain.outputTemp, "outputs without configuration are left alone")
 }
 
-func TestEffectiveTempTarget(t *testing.T) {
+func TestScheduleTemperatureShiftsTheOutputWhitePoint(t *testing.T) {
 	cases := []struct {
 		name         string
 		outputTemp   int
@@ -286,7 +286,7 @@ func TestEffectiveTempTarget(t *testing.T) {
 
 // A re-created gamma control (night light toggled, outputs re-enumerated) must
 // not drop the configured ICC state of the output it belongs to.
-func TestManager_ControlStateReuseKeepsAttachedICC(t *testing.T) {
+func TestReusedGammaControlStateKeepsItsICCProfile(t *testing.T) {
 	m := &Manager{}
 	existing := &outputState{
 		id:           1,
@@ -326,7 +326,7 @@ func TestManager_ControlStateReuseKeepsAttachedICC(t *testing.T) {
 // no profile, no override) exists only in the name maps. It still has to
 // disappear from listOutputs/status once it is gone, or every dock/undock cycle
 // leaves another monitor in maps that live as long as the daemon.
-func TestManager_RemoveOutputByRegistryNameWithoutControl(t *testing.T) {
+func TestRemovingAnOutputWithoutGammaControlForgetsIt(t *testing.T) {
 	output := &wlclient.Output{}
 	output.SetID(9)
 	output.MarkZombie()
@@ -347,7 +347,7 @@ func TestManager_RemoveOutputByRegistryNameWithoutControl(t *testing.T) {
 	assert.Empty(t, m.availableOutputs, "a gone monitor must not get a gamma control later")
 }
 
-func TestManager_RefusedDuplicateDoesNotHideWorkingOutput(t *testing.T) {
+func TestRefusedDuplicateOutputDoesNotHideTheWorkingOne(t *testing.T) {
 	m := &Manager{config: DefaultConfig()}
 	m.outputNames.Store(1, "DP-3")
 	m.outputNames.Store(2, "DP-3")
@@ -364,7 +364,7 @@ func TestManager_RefusedDuplicateDoesNotHideWorkingOutput(t *testing.T) {
 
 // The status payload is what the settings UI shows for a profile, so the
 // descriptive metadata has to be carried through.
-func TestManager_GetICCStatusDescribesProfile(t *testing.T) {
+func TestICCStatusDescribesTheAttachedProfile(t *testing.T) {
 	dir := t.TempDir()
 	profilePath := filepath.Join(dir, "display.icm")
 	if err := os.WriteFile(profilePath, []byte("stub"), 0o644); err != nil {
@@ -411,7 +411,7 @@ func TestManager_GetICCStatusDescribesProfile(t *testing.T) {
 // goroutines (IPC handlers, the scheduler) never read the per-output fields the
 // actor mutates. A profile therefore appears in the status only once the actor
 // has published it, and an empty snapshot has to clear the previous one.
-func TestManager_ICCStatusServesPublishedSnapshot(t *testing.T) {
+func TestICCStatusServesOnlyThePublishedSnapshot(t *testing.T) {
 	m := &Manager{}
 	out := &outputState{id: 1, iccPath: "/tmp/display.icm", outputTemp: 7000}
 	m.outputs.Store(1, out)
@@ -438,7 +438,7 @@ func TestManager_ICCStatusServesPublishedSnapshot(t *testing.T) {
 // maps: they are what `dms icc listOutputs` and `status` enumerate, and a
 // rebound wl_output reusing the object ID would attach the previous monitor's
 // profile from the stale name.
-func TestManager_RemoveOutputByRegistryNamePrunesNames(t *testing.T) {
+func TestRemovingAnOutputPrunesItsNamesAndStatus(t *testing.T) {
 	m := &Manager{}
 	out := &outputState{id: 7, registryName: 42, iccPath: "/tmp/display.icm", outputTemp: 6500}
 	m.outputs.Store(7, out)
@@ -467,7 +467,7 @@ func TestManager_RemoveOutputByRegistryNamePrunesNames(t *testing.T) {
 // The getters are called from the scheduler and the IPC handlers while the
 // actor publishes, so they must not share unsynchronised state with it (run
 // with -race).
-func TestManager_ICCStatusConcurrentPublishAndRead(t *testing.T) {
+func TestICCStatusCanBePublishedAndReadConcurrently(t *testing.T) {
 	m := &Manager{}
 	out := &outputState{id: 1, iccPath: "/tmp/display.icm"}
 	m.outputs.Store(1, out)
@@ -496,7 +496,7 @@ func TestManager_ICCStatusConcurrentPublishAndRead(t *testing.T) {
 // snapshot: the maps must not alias the ones the manager writes under its lock,
 // or a state push marshalled on another goroutine becomes a fatal
 // "concurrent map iteration and map write".
-func TestManager_ConfigSnapshotOwnsItsMaps(t *testing.T) {
+func TestGammaConfigSnapshotOwnsItsMaps(t *testing.T) {
 	m := &Manager{config: DefaultConfig()}
 	m.config.ICCProfiles = map[string]string{"DP-1": "/tmp/dp1.icc"}
 	m.config.OutputTemps = map[string]int{"DP-1": 7000}
@@ -516,7 +516,7 @@ func TestManager_ConfigSnapshotOwnsItsMaps(t *testing.T) {
 // Marshalling the copied config happens on the connection writer goroutine
 // while the IPC goroutine stores a profile, so the copy has to be taken under
 // the lock and own its maps (run with -race).
-func TestManager_ConfigSnapshotConcurrentMarshal(t *testing.T) {
+func TestGammaConfigSnapshotMarshalsDuringConcurrentWrites(t *testing.T) {
 	m := &Manager{config: DefaultConfig()}
 	m.config.ICCProfiles = make(map[string]string)
 	m.config.OutputTemps = make(map[string]int)
@@ -546,7 +546,7 @@ func TestManager_ConfigSnapshotConcurrentMarshal(t *testing.T) {
 // so a per-output temperature used to be persisted without ever being applied
 // or reported: the settings slider snapped back to "Default" and the value only
 // took effect after a daemon restart.
-func TestManager_SetOutputTempWithoutControlsPublishesValue(t *testing.T) {
+func TestOutputTempWithoutGammaControlsIsPublishedAndSaved(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	m := &Manager{
@@ -588,7 +588,7 @@ func TestManager_SetOutputTempWithoutControlsPublishesValue(t *testing.T) {
 // written: an empty name would persist an entry in icc.json that nothing can
 // match, and a relative profile path cannot be resolved by the daemon, which
 // does not have the caller's working directory.
-func TestManager_RejectsInvalidICCArguments(t *testing.T) {
+func TestGammaManagerRefusesInvalidICCArguments(t *testing.T) {
 	m := &Manager{config: DefaultConfig()}
 
 	t.Run("empty output name", func(t *testing.T) {
@@ -616,7 +616,7 @@ func TestManager_RejectsInvalidICCArguments(t *testing.T) {
 // is off, because the controls exist for the profile in that case. Gating on
 // config.Enabled left out.failed set for the life of the daemon, and applyGamma
 // skips those outputs.
-func TestManager_RecreateOutputControlFollowsNeedsControls(t *testing.T) {
+func TestOutputControlIsRecreatedOnlyWhenSomethingNeedsIt(t *testing.T) {
 	output := &wlclient.Output{}
 	out := &outputState{id: 1, registryName: 10, output: output, rampSize: 256, failed: true}
 
@@ -644,7 +644,7 @@ func TestManager_RecreateOutputControlFollowsNeedsControls(t *testing.T) {
 // Clearing an override is what the reset button in Display Config does: it has to
 // drop the stored value and the published entry, so the row goes back to
 // "Default" and the output follows the schedule again.
-func TestManager_SetOutputTempZeroClearsTheOverride(t *testing.T) {
+func TestSettingAnOutputTempToZeroClearsTheOverride(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	m := &Manager{
@@ -691,7 +691,7 @@ func startTestActor(t *testing.T, m *Manager) func() {
 	}
 }
 
-func TestManager_ClearingLastOverrideReleasesControls(t *testing.T) {
+func TestClearingTheLastOverrideReleasesGammaControls(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	cfg := DefaultConfig()
@@ -712,7 +712,7 @@ func TestManager_ClearingLastOverrideReleasesControls(t *testing.T) {
 	assert.Empty(t, m.OutputTemperatures())
 }
 
-func TestManager_ClearingOverrideWithoutControlsCreatesNone(t *testing.T) {
+func TestClearingAnAbsentOverrideCreatesNoGammaControls(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	m := &Manager{config: DefaultConfig()}
@@ -726,7 +726,7 @@ func TestManager_ClearingOverrideWithoutControlsCreatesNone(t *testing.T) {
 	assert.False(t, m.controlsInitialized, "clearing a value nothing holds must not create controls")
 }
 
-func TestManager_RemovingLastProfileReleasesControls(t *testing.T) {
+func TestRemovingTheLastICCProfileReleasesGammaControls(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	cfg := DefaultConfig()
@@ -745,7 +745,7 @@ func TestManager_RemovingLastProfileReleasesControls(t *testing.T) {
 	assert.Empty(t, m.ICCStatus())
 }
 
-func TestManager_RemovingProfileKeepsControlsForNightLight(t *testing.T) {
+func TestRemovingAnICCProfileKeepsControlsForNightLight(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	cfg := DefaultConfig()
@@ -766,7 +766,7 @@ func TestManager_RemovingProfileKeepsControlsForNightLight(t *testing.T) {
 	assert.True(t, kept)
 }
 
-func TestManager_StateCarriesSortedOutputs(t *testing.T) {
+func TestGammaStateListsOutputsInSortedOrder(t *testing.T) {
 	m := &Manager{config: DefaultConfig()}
 	m.outputNames.Store(2, "HDMI-A-1")
 	m.outputNames.Store(1, "DP-1")
@@ -776,7 +776,7 @@ func TestManager_StateCarriesSortedOutputs(t *testing.T) {
 	assert.Equal(t, []string{"DP-1", "HDMI-A-1"}, m.State().Outputs)
 }
 
-func TestRampCurrentUsesEffectiveTarget(t *testing.T) {
+func TestGammaRampIsCurrentOnlyForTheEffectiveTarget(t *testing.T) {
 	shifted := &outputState{outputTemp: 7000, lastTemp: 7000, lastGamma: 1.0, lastContrast: 1.0}
 	assert.True(t, shifted.rampCurrent(effectiveTempTarget(shifted, noTempTarget), 1.0, 1.0))
 	assert.False(t, shifted.rampCurrent(effectiveTempTarget(shifted, 4000), 1.0, 1.0),
@@ -790,7 +790,7 @@ func TestRampCurrentUsesEffectiveTarget(t *testing.T) {
 	assert.False(t, forced.rampCurrent(effectiveTempTarget(forced, 7000), 1.0, 1.0), "lastTemp 0 always resends")
 }
 
-func TestManager_SameOverrideValueDoesNotForceResend(t *testing.T) {
+func TestSettingTheSameOutputTempDoesNotForceAResend(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	cfg := DefaultConfig()
@@ -809,7 +809,7 @@ func TestManager_SameOverrideValueDoesNotForceResend(t *testing.T) {
 	assert.Equal(t, 7000, out.lastTemp, "an unchanged override must not clear the dedupe state")
 }
 
-func TestManager_RemovingAbsentProfileDoesNotForceResend(t *testing.T) {
+func TestRemovingAnAbsentICCProfileDoesNotForceAResend(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	cfg := DefaultConfig()
@@ -828,7 +828,7 @@ func TestManager_RemovingAbsentProfileDoesNotForceResend(t *testing.T) {
 	assert.Equal(t, 4000, out.lastTemp, "removing a profile that was never attached must not clear the dedupe state")
 }
 
-func TestManager_SetOutputBrightnessClampsAndPersists(t *testing.T) {
+func TestOutputBrightnessIsSavedAndFullBrightnessClearsIt(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	m := &Manager{
@@ -859,7 +859,7 @@ func TestManager_SetOutputBrightnessClampsAndPersists(t *testing.T) {
 	assert.False(t, m.needsControls(), "full brightness must release the gamma controls")
 }
 
-func TestManager_SetOutputBrightnessReachesEveryOutputWithTheName(t *testing.T) {
+func TestOutputBrightnessReachesEveryOutputWithTheName(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	m := &Manager{config: DefaultConfig(), controlsInitialized: true}
@@ -885,7 +885,7 @@ func TestManager_SetOutputBrightnessReachesEveryOutputWithTheName(t *testing.T) 
 // A control that fails before gamma_size was refused by the compositor, so
 // software brightness cannot use the output; a failure after it worked is a
 // lost control that the retry path recovers.
-func TestOutputState_MarkFailedDetectsRefusal(t *testing.T) {
+func TestGammaFailureBeforeGammaSizeCountsAsARefusal(t *testing.T) {
 	tests := []struct {
 		name     string
 		rampSize uint32

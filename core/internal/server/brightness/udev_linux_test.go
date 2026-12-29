@@ -55,7 +55,7 @@ func setupTestManager(t *testing.T) (*Manager, string) {
 	return m, tmpDir
 }
 
-func TestHandleUdevBrightnessChange_UpdatesState(t *testing.T) {
+func TestAUdevBrightnessChangeUpdatesTheState(t *testing.T) {
 	m, _ := setupTestManager(t)
 
 	m.handleUdevBrightnessChange("backlight:intel_backlight", 750)
@@ -74,7 +74,7 @@ func TestHandleUdevBrightnessChange_UpdatesState(t *testing.T) {
 	}
 }
 
-func TestHandleUdevBrightnessChange_NoChangeWhenSameValue(t *testing.T) {
+func TestAnUnchangedUdevBrightnessIsNotBroadcast(t *testing.T) {
 	m, _ := setupTestManager(t)
 
 	updateCh := m.SubscribeUpdates("test")
@@ -89,7 +89,7 @@ func TestHandleUdevBrightnessChange_NoChangeWhenSameValue(t *testing.T) {
 	}
 }
 
-func TestHandleUdevBrightnessChange_BroadcastsOnChange(t *testing.T) {
+func TestAChangedUdevBrightnessIsBroadcast(t *testing.T) {
 	m, _ := setupTestManager(t)
 
 	updateCh := m.SubscribeUpdates("test")
@@ -107,7 +107,7 @@ func TestHandleUdevBrightnessChange_BroadcastsOnChange(t *testing.T) {
 	}
 }
 
-func TestHandleUdevBrightnessChange_DeviceNotInState(t *testing.T) {
+func TestAUdevChangeDoesNotAddAnUnlistedDevice(t *testing.T) {
 	m, _ := setupTestManager(t)
 
 	m.sysfsBackend.deviceCache.Store("backlight:other_device", &sysfsDevice{
@@ -128,7 +128,7 @@ func TestHandleUdevBrightnessChange_DeviceNotInState(t *testing.T) {
 	}
 }
 
-func TestHandleEvent_ChangeAction(t *testing.T) {
+func TestAUdevChangeEventReadsTheNewBrightness(t *testing.T) {
 	m, tmpDir := setupTestManager(t)
 	um := &UdevMonitor{stop: make(chan struct{})}
 
@@ -153,7 +153,7 @@ func TestHandleEvent_ChangeAction(t *testing.T) {
 	}
 }
 
-func TestHandleChange_InvalidBrightnessValue(t *testing.T) {
+func TestAnInvalidBrightnessValueLeavesTheStateUnchanged(t *testing.T) {
 	m, tmpDir := setupTestManager(t)
 	um := &UdevMonitor{stop: make(chan struct{})}
 
@@ -170,7 +170,7 @@ func TestHandleChange_InvalidBrightnessValue(t *testing.T) {
 	}
 }
 
-func TestReadEvents_CloseEndsTheWait(t *testing.T) {
+func TestClosingTheUdevMonitorEndsItsWait(t *testing.T) {
 	m, _ := setupTestManager(t)
 	um := &UdevMonitor{stop: make(chan struct{})}
 	fds, err := syscall.Socketpair(syscall.AF_UNIX, syscall.SOCK_DGRAM, 0)

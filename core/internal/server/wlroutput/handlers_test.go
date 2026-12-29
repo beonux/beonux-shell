@@ -19,7 +19,7 @@ import (
 
 // Compositors treat a request on an already destroyed object as a protocol
 // error and disconnect the client.
-func TestApplyConfiguration_UnknownHead(t *testing.T) {
+func TestApplyingAnUnknownOutputFailsAndDestroysTheConfig(t *testing.T) {
 	sock := filepath.Join(t.TempDir(), "wayland-test")
 	ln, err := net.ListenUnix("unix", &net.UnixAddr{Name: sock, Net: "unix"})
 	require.NoError(t, err)

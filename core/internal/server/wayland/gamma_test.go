@@ -8,7 +8,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/icc"
 )
 
-func TestGenerateGammaRamp(t *testing.T) {
+func TestGammaRampStartsAtZeroAndHasTheRequestedSize(t *testing.T) {
 	tests := []struct {
 		name  string
 		size  uint32
@@ -53,7 +53,7 @@ func TestGenerateGammaRamp(t *testing.T) {
 	}
 }
 
-func TestWhitepointProgression(t *testing.T) {
+func TestWhitepointBlueRisesWithColorTemperature(t *testing.T) {
 	temps := []int{3000, 4000, 5000, 6000, 6500}
 
 	var prevBlue float64
@@ -67,7 +67,7 @@ func TestWhitepointProgression(t *testing.T) {
 	}
 }
 
-func TestGenerateGammaRamp_NeutralContrastMatchesLegacy(t *testing.T) {
+func TestNeutralContrastGammaRampMatchesTheLegacyFormula(t *testing.T) {
 	legacy := GenerateGammaRamp(256, 4000, 1.2, 1.0)
 	for i := range legacy.Red {
 		want := uint16(clamp01(math.Pow(float64(i)/255.0*whitepointOf(4000).r, 1.0/1.2)) * 65535.0)
@@ -77,7 +77,7 @@ func TestGenerateGammaRamp_NeutralContrastMatchesLegacy(t *testing.T) {
 	}
 }
 
-func TestGenerateGammaRamp_ContrastPivotsAtMidGray(t *testing.T) {
+func TestGammaRampContrastPivotsAtMidGray(t *testing.T) {
 	const size = 257
 	mid := size / 2
 
@@ -107,7 +107,7 @@ func TestGenerateGammaRamp_ContrastPivotsAtMidGray(t *testing.T) {
 // Profile ramps are composed with a target temperature relative to the white
 // point display profiles are produced at (D65): no target keeps the profile as
 // measured, a target shifts it.
-func TestProfileRampWithTemp(t *testing.T) {
+func TestICCProfileRampShiftsOnlyForADifferentTemperature(t *testing.T) {
 	const size = uint32(256)
 	mid := int(size) / 2
 
@@ -244,7 +244,7 @@ func TestProfileRampWithTempAppliesGammaAndContrast(t *testing.T) {
 	}
 }
 
-func TestBrightnessScale_NeverReachesBlack(t *testing.T) {
+func TestOutputBrightnessNeverReachesBlack(t *testing.T) {
 	if got := brightnessScale(0); got != outputBrightnessFloor {
 		t.Errorf("brightnessScale(0) = %v, want the floor %v", got, outputBrightnessFloor)
 	}

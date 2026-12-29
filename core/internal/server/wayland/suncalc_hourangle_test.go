@@ -73,7 +73,7 @@ func TestUnreachableThresholdKeepsRealCrossings(t *testing.T) {
 	}
 }
 
-func TestPolarConditionsStillClassified(t *testing.T) {
+func TestPolarSunConditionsAreStillClassified(t *testing.T) {
 	summer := time.Date(2026, 6, 21, 12, 0, 0, 0, time.UTC)
 	if _, cond := CalculateSunTimesWithTwilight(78.22, 15.63, summer, -6.0, 3.0); cond != SunMidnightSun {
 		t.Errorf("svalbard summer: cond=%d, want SunMidnightSun", cond)
