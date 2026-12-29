@@ -25,6 +25,8 @@ test("setCmd hands dconf and gsettings the value as one GVariant string, whateve
             assert.equal(run("dconf", value), `dconf [write] [/org/gnome/desktop/sound/theme-name] [${variant}]`, value);
             assert.equal(run("memory", value), `gsettings [set] [org.gnome.desktop.sound] [theme-name] [${variant}]`, value);
         }
+        execFileSync("sh", ["-c", GSettings.setNumberCmd("org.gnome.desktop.interface", "text-scaling-factor", 1)], { env: { ...process.env, PATH: dir + ":" + process.env.PATH, GSETTINGS_BACKEND: "dconf" } });
+        assert.match(readFileSync(log, "utf8"), /dconf \[write\] \[\/org\/gnome\/desktop\/interface\/text-scaling-factor\] \[1\.00\]\n$/);
     } finally {
         rmSync(dir, { recursive: true, force: true });
     }

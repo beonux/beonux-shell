@@ -6,6 +6,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/duxlabs-dev/dux-shell/core/internal/lettering"
 	"github.com/duxlabs-dev/dux-shell/core/internal/wayland/shm"
 )
 
@@ -1139,6 +1140,9 @@ func previewRect(width, height, cx, cy int, text string) rect {
 		return rect{}
 	}
 	textW := len(text)*(fontW+previewSpace) - previewSpace
+	if l := lettering.For(1); l != nil {
+		textW = l.Width(text)
+	}
 	boxW := textW + previewPaddingX*2
 	boxH := fontH + previewPaddingY*2
 
@@ -1231,6 +1235,14 @@ func drawFilledRect(data []byte, stride, width, height, x, y, w, h int, col Colo
 }
 
 func drawText(data []byte, stride, width, height, x, y int, text string, col Color, format PixelFormat) {
+	if l := lettering.For(1); l != nil {
+		colour := [3]uint8{col.B, col.G, col.R}
+		if format == FormatABGR8888 || format == FormatXBGR8888 {
+			colour = [3]uint8{col.R, col.G, col.B}
+		}
+		l.Draw(data, stride, width, height, x, y, fontH, text, colour)
+		return
+	}
 	for i, r := range text {
 		drawGlyph(data, stride, width, height, x+i*(fontW+2), y, r, col, format)
 	}

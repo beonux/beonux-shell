@@ -666,7 +666,9 @@ DPopout {
                         readonly property real targetHeight: root.activeTabId === "" ? emptyContent.implicitHeight : currentSettled && currentHost.isCurrent ? DashMetrics.panelHeightFor(root.activeTabId, currentHostImplicitHeight) : -1
                         readonly property real bodyHeight: root.activeTabId === "" ? emptyContent.implicitHeight : Math.max(settledHeight, currentHostImplicitHeight)
                         readonly property bool ready: targetHeight >= 0 && settledHeight === targetHeight && !(currentItem?.loading ?? false)
-                        readonly property real availableHeight: root.screen ? root.screen.height - mainContainer.horizontalChromeHeight - DashMetrics.contentPadding * 2 - Theme.barHeight - Theme.spacingL * 2 : contentHeight
+                        // Between the bar and the dock. What is longer scrolls: a panel never covers the bar.
+                        readonly property real panelHeight: root.maxBodyHeight > 0 ? root.maxBodyHeight : (root.screen?.height ?? 0) - Theme.barHeight - Theme.spacingL * 2
+                        readonly property real availableHeight: root.screen ? panelHeight - mainContainer.horizontalChromeHeight - DashMetrics.contentPadding * 2 : contentHeight
                         readonly property int rowBudget: DashMetrics.rowCapFor(availableHeight)
                         // Growing a panel not hung from a top bar moves the grid under a held card, which retargets the drop.
                         readonly property bool heightHeld: (currentItem?.cardInteracting ?? false) && root.effectiveBarPosition % 4 !== SettingsData.Top

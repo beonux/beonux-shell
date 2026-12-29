@@ -99,6 +99,11 @@
 
      readonly property color outlineButton: theme?.outlineButton ?? withAlpha(outline, 0.5)
      readonly property real layerOutlineOpacity: theme?.layerOutlineOpacity ?? 0
+@@ -266,3 +266,3 @@ Singleton {
+     readonly property real menuItemIconSize: densityLevel < -1 ? iconSizeSmall : iconSizeMedium
+-    readonly property real menuRowHeight: Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS
++    readonly property real menuRowHeight: Math.max(Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS, theme?.smallestTarget ?? 0)
+     readonly property real menuPadding: spacingS + densityLevel * spacingXXS
 @@ -297,7 +297,7 @@ Singleton {
      readonly property real fontSizeXXLarge: theme?.fontSizeXXLarge ?? 28
      readonly property real fontSizeDisplay: theme?.fontSizeDisplay ?? 36
@@ -645,8 +650,8 @@
      property real ringWidth: 0
      property color ringColor: Style.surfaceVariant
      property bool hasImage: imageSource !== ""
-+    // Beonux: a person without a picture gets our symbol. It never sits on a tile or in a circle.
-+    readonly property bool showsSymbol: imageSource === "" && fallbackIcon === "material:person"
++    // Beonux: a person without a picture, or whose picture cannot be read, gets our symbol. It never sits on a tile or in a circle.
++    readonly property bool showsSymbol: fallbackIcon === "material:person" && (imageSource === "" || activeImage.status === Image.Error || activeImage.status === Image.Null)
 +    property bool darkGround: !Style.isLightMode
      readonly property string sourceExtension: {
          const name = imageSource.split("?")[0].split("/").pop();
@@ -738,3 +743,170 @@
                          if (cell.weekend)
                              return root.weekendColor;
                          return Style.surfaceText;
+--- a/DCommon/Widgets/DDropdown.qml
++++ b/DCommon/Widgets/DDropdown.qml
+@@ -235,6 +235,16 @@
+         root.currentValue = option;
+         root.closeDropdownMenu();
+         root.valueChanged(option);
++    }
++
++    // The best match is chosen while a person types, so Enter takes it.
++    function searchFor(text) {
++        if (text === root.searchQuery)
++            return;
++        if (!root.fzfFinder)
++            root.initFinder();
++        root.searchQuery = text;
++        root.selectedIndex = text.length > 0 && root.filteredOptions.length > 0 ? 0 : -1;
+     }
+
+     function selectCurrent() {
+@@ -329,6 +339,7 @@
+         }
+
+         root.resetTypeaheadQuery();
++        root.resetSearch();
+
+         closeTimer.stop();
+         root.menuClosing = false;
+@@ -762,8 +773,13 @@
+                                     onTextChanged: searchDebounce.restart()
+                                     Keys.onDownPressed: root.selectNext()
+                                     Keys.onUpPressed: root.selectPrevious()
+-                                    Keys.onReturnPressed: root.selectCurrent()
+-                                    Keys.onEnterPressed: root.selectCurrent()
++                                    // Enter can come before the pause after the last letter is over.
++                                    function take() {
++                                        root.searchFor(text);
++                                        root.selectCurrent();
++                                    }
++                                    Keys.onReturnPressed: take()
++                                    Keys.onEnterPressed: take()
+                                     Keys.onEscapePressed: event => {
+                                         root.closeDropdownMenu();
+                                         event.accepted = true;
+@@ -788,14 +804,7 @@
+                                     Timer {
+                                         id: searchDebounce
+                                         interval: Timing.debounceFast
+-                                        onTriggered: {
+-                                            if (searchField.text === root.searchQuery)
+-                                                return;
+-                                            if (!root.fzfFinder)
+-                                                root.initFinder();
+-                                            root.searchQuery = searchField.text;
+-                                            root.selectedIndex = -1;
+-                                        }
++                                        onTriggered: root.searchFor(searchField.text)
+                                     }
+                                 }
+                             }
+--- a/DCommon/Widgets/DFilterChips.qml
++++ b/DCommon/Widgets/DFilterChips.qml
+@@ -98,5 +98,5 @@ Flow {
+             readonly property real leadingPadding: hasLeadingIcon ? root.chipPadding * 0.5 : root.chipPadding
+
+-            width: contentRow.implicitWidth + leadingPadding + root.chipPadding
++            width: Math.max(contentRow.implicitWidth + leadingPadding + root.chipPadding, Style.theme?.smallestTarget ?? 0)
+             height: root.chipHeight
+             radius: root.chipRadius
+@@ -137,5 +137,5 @@ Flow {
+                 id: contentRow
+                 anchors.left: parent.left
+-                anchors.leftMargin: chip.leadingPadding
++                anchors.leftMargin: chip.leadingPadding + (chip.width - implicitWidth - chip.leadingPadding - root.chipPadding) / 2
+                 anchors.verticalCenter: parent.verticalCenter
+                 spacing: Style.spacingS
+--- a/DCommon/Widgets/DSlider.qml
++++ b/DCommon/Widgets/DSlider.qml
+@@ -509,6 +509,8 @@
+                 property real pressY: 0
+
+                 anchors.fill: parent
++                anchors.topMargin: Math.min(0, (parent.height - (Style.theme?.smallestTarget ?? 0)) / 2)
++                anchors.bottomMargin: anchors.topMargin
+                 hoverEnabled: true
+                 cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                 enabled: slider.enabled
+--- a/DCommon/FileBrowser/FileItemSurface.qml
++++ b/DCommon/FileBrowser/FileItemSurface.qml
+@@ -98,6 +98,7 @@
+
+     TapHandler {
+         acceptedButtons: Qt.MiddleButton
++        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+         enabled: !surface.renaming
+         onTapped: surface.view.itemMiddleClicked(surface.index)
+     }
+--- a/DCommon/FileBrowser/FileColumnHeader.qml
++++ b/DCommon/FileBrowser/FileColumnHeader.qml
+@@ -166,6 +166,7 @@
+
+     TapHandler {
+         acceptedButtons: Qt.RightButton
++        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+         gesturePolicy: TapHandler.ReleaseWithinBounds
+         onTapped: point => header.columnsMenuRequested(point.position.x, point.position.y)
+     }
+--- a/DCommon/FileBrowser/FilePlaceRow.qml
++++ b/DCommon/FileBrowser/FilePlaceRow.qml
+@@ -107,6 +107,7 @@
+
+     TapHandler {
+         acceptedButtons: Qt.MiddleButton
++        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+         onTapped: row.middleClicked()
+     }
+
+--- a/DCommon/FileBrowser/FileBrowserView.qml
++++ b/DCommon/FileBrowser/FileBrowserView.qml
+@@ -419,6 +419,7 @@
+
+                 TapHandler {
+                     acceptedButtons: Qt.RightButton
++                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                     onTapped: point => {
+                         root.focusRequested();
+                         const pos = paneBackground.mapToItem(root, point.position.x, point.position.y);
+--- a/DCommon/FileBrowser/PathPill.qml
++++ b/DCommon/FileBrowser/PathPill.qml
+@@ -40,11 +40,13 @@
+
+     TapHandler {
+         acceptedButtons: Qt.MiddleButton
++        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+         onTapped: pill.middleClicked()
+     }
+
+     TapHandler {
+         acceptedButtons: Qt.RightButton
++        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+         onTapped: point => pill.menuRequested(point.position.x, point.position.y)
+     }
+
+--- a/DCommon/Widgets/DTabStrip.qml
++++ b/DCommon/Widgets/DTabStrip.qml
+@@ -617,11 +617,13 @@
+
+                     TapHandler {
+                         acceptedButtons: Qt.MiddleButton
++                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                         onTapped: row.closeRequested(tab.index)
+                     }
+
+                     TapHandler {
+                         acceptedButtons: Qt.RightButton
++                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                         onTapped: eventPoint => tab.requestMenu(eventPoint.position)
+                     }
+
+--- a/DCommon/Widgets/DListItem.qml
++++ b/DCommon/Widgets/DListItem.qml
+@@ -89,5 +89,6 @@
+
+     TapHandler {
+         acceptedButtons: Qt.RightButton
++        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+         onTapped: eventPoint => root.contextMenuRequested(eventPoint.position.x, eventPoint.position.y)
+     }

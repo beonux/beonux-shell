@@ -24,6 +24,14 @@ function variantString(value) {
 }
 
 function setCmd(schema, key, value) {
-    const variant = shellQuote(variantString(value));
+    return writeCmd(schema, key, shellQuote(variantString(value)));
+}
+
+// A number with a fraction. Without the point, dconf would keep a whole number, which no app reads.
+function setNumberCmd(schema, key, value) {
+    return writeCmd(schema, key, Number(value).toFixed(2));
+}
+
+function writeCmd(schema, key, variant) {
     return "{ " + backendIsDconf() + " && dconf write " + path(schema, key) + " " + variant + " 2>/dev/null; } || gsettings set " + schema + " " + key + " " + variant;
 }

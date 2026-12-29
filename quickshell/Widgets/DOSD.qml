@@ -12,7 +12,7 @@ Item {
     property var modelData
     readonly property var screen: modelData
     property string osdKind: ""
-    readonly property int osdPosition: SettingsData.osdPositionFor(osdKind)
+    property int osdPosition: SettingsData.osdPositionFor(osdKind)
     property bool shouldBeVisible: false
     readonly property bool presented: shouldBeVisible && frameGate.ready
     property int autoHideInterval: 2000

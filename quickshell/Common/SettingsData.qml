@@ -759,6 +759,8 @@ Singleton {
     property string displayFontFamily: Spec.SPEC.displayFontFamily.def
     property int fontWeight: Font.Normal
     property real fontScale: Spec.SPEC.fontScale.def
+    // Apps such as Files read their size of text here.
+    onFontScaleChanged: Quickshell.execDetached(["sh", "-c", GSettings.setNumberCmd("org.gnome.desktop.interface", "text-scaling-factor", fontScale)])
     property int textRenderType: SettingsData.TextRenderType.Qt
     property int textRenderQuality: SettingsData.TextRenderQuality.Default
 
@@ -1337,6 +1339,7 @@ Singleton {
     property bool osdMicMuteEnabled: Spec.SPEC.osdMicMuteEnabled.def
     property bool osdMicVolumeEnabled: Spec.SPEC.osdMicVolumeEnabled.def
     property bool osdCapsLockEnabled: Spec.SPEC.osdCapsLockEnabled.def
+    property bool osdShortcutEnabled: Spec.SPEC.osdShortcutEnabled.def
     property bool osdNumLockEnabled: Spec.SPEC.osdNumLockEnabled.def
     property bool osdKeyboardLayoutEnabled: Spec.SPEC.osdKeyboardLayoutEnabled.def
     property bool osdInputMethodEnabled: Spec.SPEC.osdInputMethodEnabled.def

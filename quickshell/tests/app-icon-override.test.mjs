@@ -7,7 +7,9 @@ import { loadScript } from "./qml-script.mjs";
 const source = readFileSync(new URL("../Common/Paths.qml", import.meta.url), "utf8");
 const iconUrl = loadScript(new URL("../DCommon/Common/IconUrl.js", import.meta.url));
 
-function paths(appOverrides, themeless = []) {
+const browserPlace = loadScript(new URL("../Common/BrowserPlace.js", import.meta.url));
+
+function paths(appOverrides, themeless = [], browser = "") {
     const context = vm.createContext({
         root: { home: "file:///home/u" },
         log: { warn() {} },
@@ -15,6 +17,8 @@ function paths(appOverrides, themeless = []) {
         desktopIconResolver: null,
         dmsAppIds: ["org.quickshell", "dev.duxlabs.shell", "com.danklinux.dms"],
         IconUrl: iconUrl,
+        BrowserPlace: browserPlace,
+        BrowserService: { appId: browser },
         Quickshell: { iconPath: (name, check) => check === true && !themeless.includes(name) ? "image://icon/" + name : "" },
         SettingsData: { appIdSubstitutions: [] },
         SessionData: { getAppOverride: id => (id && Object.hasOwn(appOverrides, id) ? appOverrides[id] : null) }
@@ -31,6 +35,12 @@ function paths(appOverrides, themeless = []) {
     assert.deepEqual(found.sort(), [...methods].sort());
     return context;
 }
+
+test("the browser's place in the dock is the person's browser as soon as there is one", () => {
+    assert.equal(paths({}).moddedAppId(browserPlace.place), browserPlace.place);
+    assert.equal(paths({}, [], "com.google.Chrome").moddedAppId(browserPlace.place), "com.google.Chrome");
+    assert.equal(paths({}, [], "com.google.Chrome").moddedAppId("foot"), "foot");
+});
 
 test("our own windows wear our tile, never a letter", () => {
     assert.equal(paths({}).getAppIcon("dev.duxlabs.shell", null), "image://icon/beonux-welcome");

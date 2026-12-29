@@ -4,7 +4,7 @@
   <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="beonux b logo" width="128" />
 </p>
 
-<h1 align="center">beonux shell</h1>
+<h1 align="center">Beonux shell</h1>
 
 <p align="center">
   Give every window room. Scroll between apps on Linux with niri, keep your favourites in the dock and switch from the deep tones of Dusk to the soft light of Porcelain.
@@ -37,9 +37,9 @@
 - [Requirements](#requirements) lists the Linux and Qt dependencies.
 - [Quick Start](#quick-start) launches a test session.
 
-**The beonux shell ecosystem**
+**The Beonux shell ecosystem**
 
-- [The beonux shell ecosystem](#the-beonux-shell-ecosystem) explains how niri, Dux and beonux work together.
+- [The Beonux shell ecosystem](#the-beonux-shell-ecosystem) explains how niri, Dux and Beonux work together.
 - [Repository Structure](#repository-structure) maps the code and design files.
 
 **Desktop reference**
@@ -53,7 +53,7 @@
 
 **Operational**
 
-- [When not to use beonux shell](#when-not-to-use-beonux-shell)
+- [When not to use Beonux shell](#when-not-to-use-beonux-shell)
 - [Development](#development)
 - [Security](#security)
 - [Documentation](#documentation)
@@ -89,7 +89,7 @@ install -Dm755 core/bin/dms "$HOME/.local/bin/beonux-shell"
 
 Both executables use the same Dux profile. To remove this local installation, delete `~/.local/bin/beonux-shell`. Your settings stay in place.
 
-For the complete artwork, use the [beonux icon themes](https://github.com/beonux/beonux-icons#install) at the revision in [icons.lock](icons.lock). The build fetches only a subset. Image builders should install the full themes under `/usr/share/icons/` so the shell can load its symbolic controls.
+For the complete artwork, use the [Beonux icon themes](https://github.com/beonux/beonux-icons#install) at the revision in [icons.lock](icons.lock). The build fetches only a subset. Image builders should install the full themes under `/usr/share/icons/` so the shell can load its symbolic controls.
 
 ---
 
@@ -117,30 +117,51 @@ Select **b** at the left of the bar to find an app. Choose a numbered workspace 
 
 ---
 
-## The beonux shell ecosystem
+## The Beonux shell ecosystem
 
-niri arranges windows. beonux draws the controls around them. A reviewed snapshot of [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) provides the services behind those controls.
+The window manager, beonux-makiniri, arranges the windows. This repository draws the controls around them. A reviewed snapshot of [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) provides the services behind those controls.
+
+Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, or read the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) to try it on your computer.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [Shell](quickshell/) | QML panels and settings | Change the bar or launcher |
-| [Design tokens](quickshell/Common/Beonux.js) | Colours and accessibility defaults | Tune both palettes together |
-| [Icons](https://github.com/beonux/beonux-icons) | App artwork and symbolic controls | Match the icon theme to the desktop |
-| [Dux backend](core/) | Services and interprocess communication (IPC) | Bind a shortcut to a panel |
+| [beonux.github.io](https://github.com/beonux/beonux.github.io) | The website, beonux.com. | Discover |
+| [beonux-wiki](https://github.com/beonux/beonux-wiki) | The handbook, from the first start to troubleshooting. | Discover |
+| [beonux-typography](https://github.com/beonux/beonux-typography) | How Beonux uses type, as a website in English and French. | Discover |
+| [beonux-core](https://github.com/beonux/beonux-core) | The system image, its installer and its image tests. | Install |
+| [beonux-iso](https://github.com/beonux/beonux-iso) | The earlier builder of a live USB key. beonux-core replaces it. | Install |
+| [beonux-calamares](https://github.com/beonux/beonux-calamares) | The earlier graphical installer. beonux-core replaces it. | Install |
+| [beonux-shell](https://github.com/beonux/beonux-shell) | The top bar, dock, launcher, control centre and lock screen. | Desktop |
+| [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | The window manager of Beonux, and a Mac app with the same layout. | Desktop |
+| [beonux-settings](https://github.com/beonux/beonux-settings) | System Settings, and the defaults of the desktop. | Desktop |
+| [beonux-ai](https://github.com/beonux/beonux-ai) | The offline assistant, off until you turn it on. | Desktop |
+| [beonux-fonts](https://github.com/beonux/beonux-fonts) | Beonux Sans, its terminal cut, and fonts for other languages. | Desktop |
+| [beonux-icons](https://github.com/beonux/beonux-icons) | The icons, for light and dark. | Desktop |
+| [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | The picture while the computer starts. | Desktop |
+| [beonux-common](https://github.com/beonux/beonux-common) | The code that the Beonux apps share. In preparation. | Apps |
+| [beonux-preview](https://github.com/beonux/beonux-preview) | Pictures and PDF files. In preparation. | Apps |
+| [beonux-video](https://github.com/beonux/beonux-video) | Videos. In preparation. | Apps |
+| [beonux-music](https://github.com/beonux/beonux-music) | Music. In preparation. | Apps |
+| [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
+| [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
+| [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
+| [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
+| [beonux-press](https://github.com/beonux/beonux-press) | Pictures, artwork and facts for reviewers. | Project |
+| [.github](https://github.com/beonux/.github) | The page of the organisation and the rules of the community. | Project |
 
-For the whole desktop, start with the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md). The [system image](https://github.com/beonux/beonux-core/tree/main) supplies the CachyOS kernel and read-only system files. [Beonux Upgrade](https://github.com/beonux/beonux-upgrade/tree/main) provides diagnostics. Installing this shell on another distribution leaves its kernel and update system in place.
+For the whole desktop, start with the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md). The [system image](https://github.com/beonux/beonux-core/tree/main) supplies the CachyOS kernel and read-only system files. [Beonux Upgrade](https://github.com/beonux/beonux-upgrade/tree/main) provides diagnostics. Installing this shell on another distribution leaves its kernel and update system in place.
 
 ### Find your way around Beonux
 
-Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
 
 | Area | Repository | What you’ll find |
 | --- | --- | --- |
 | Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
 | Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
-| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
+| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Look up the earlier builder of a live USB key. The image of beonux-core replaces it. |
 | Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
-| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
+| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Look up the earlier graphical installer. The image of beonux-core brings its own. |
 | Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
 | Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
 | Desktop | [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | Follow the scrolling window manager: a Mac app today, and the start of our own for Beonux. |
@@ -196,7 +217,7 @@ These defaults apply to new profiles at the reviewed [upstream revision](upstrea
 
 | Project | Bar centre | Clock | Comfortable dock icon size |
 | :--- | :---: | :---: | :---: |
-| **beonux shell** | Empty | Right | 44 px |
+| **Beonux shell** | Empty | Right | 44 px |
 | Dux Modular Shell | Music, clock and weather | Centre | 42 px |
 
 See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
@@ -281,7 +302,7 @@ With the shell running, try these commands individually from another terminal. T
 
 ---
 
-## When not to use beonux shell
+## When not to use Beonux shell
 
 This preview needs a matching runtime and a Wayland compositor. Avoid replacing a distribution shell or relying on this build for login and locking until you complete the [session checks](DEVELOPMENT.md) on your target image.
 
@@ -325,4 +346,4 @@ Version 0.0.1 is a preview. Settings, IPC targets and toolchain requirements may
 
 ## License
 
-Original beonux overlay code is available under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT). Dux retains its [MIT licence](LICENSE) and shared components retain their own notices. The [beonux icon licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) covers the icon artwork and trademarks.
+Original Beonux overlay code is available under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT). Dux retains its [MIT licence](LICENSE) and shared components retain their own notices. The [Beonux icon licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) covers the icon artwork and trademarks.

@@ -122,6 +122,9 @@ func (r *RegionSelector) setupPointerHandlers() {
 		case 0x110: // BTN_LEFT
 			switch e.State {
 			case 1: // pressed
+				if r.hudPress(r.pointerX, r.pointerY) {
+					break
+				}
 				pointerX := r.pointerX + float64(r.activeSurface.output.x)
 				pointerY := r.pointerY + float64(r.activeSurface.output.y)
 				r.dragStartX = pointerX
@@ -168,6 +171,9 @@ func (r *RegionSelector) setupPointerHandlers() {
 					r.redrawSurface(os)
 				}
 			case 0: // released
+				if r.hudSlide(r.pointerX, r.pointerY) && r.hudRelease() {
+					break
+				}
 				if r.clickedTarget != nil {
 					t := r.clickedTarget
 					r.clickedTarget = nil
@@ -320,6 +326,10 @@ func (r *RegionSelector) handleTouchDown(surface *client.Surface, touchId int32,
 		return
 	}
 
+	if r.hudPress(x, y) {
+		return
+	}
+
 	touchX := x + float64(r.activeSurface.output.x)
 	touchY := y + float64(r.activeSurface.output.y)
 
@@ -356,7 +366,7 @@ func (r *RegionSelector) handleTouchMotion(touchId int32, x, y float64) {
 		return
 	}
 
-	if r.phase == phaseScroll {
+	if r.phase == phaseScroll || r.hudSlide(x, y) {
 		return
 	}
 
@@ -377,9 +387,10 @@ func (r *RegionSelector) handleTouchUp(touchId int32) {
 	r.movingSelection = false
 	r.resizingHandle = handleNone
 
-	if r.phase == phaseScroll {
+	if r.phase == phaseScroll || r.hudRelease() {
 		return
 	}
+	r.tapWindow()
 
 	for _, os := range r.surfaces {
 		r.redrawSurface(os)
@@ -390,12 +401,29 @@ func (r *RegionSelector) handleTouchUp(touchId int32) {
 	}
 }
 
+// tapWindow turns an area of one point, a tap, into the window that is there, or into nothing.
+func (r *RegionSelector) tapWindow() {
+	os, _, _, w, h := r.selectionDeviceRect()
+	if !r.selection.hasSelection || os == nil || w > 1 || h > 1 || r.activeSurface == nil || r.activeSurface.output == nil {
+		return
+	}
+	x := r.selection.anchorX - float64(r.activeSurface.output.x)
+	y := r.selection.anchorY - float64(r.activeSurface.output.y)
+	r.selection = SelectionState{}
+	r.updateHoverTarget(x, y)
+	if t := r.hoveredTarget; t != nil {
+		r.hoveredTarget = nil
+		r.snapToTarget(t)
+	}
+}
+
 func (r *RegionSelector) handleTouchCancel() {
 	if !r.hasTouchPoint {
 		return
 	}
 
 	r.hasTouchPoint = false
+	r.hudPressed = ""
 	r.selection.dragging = false
 	r.movingSelection = false
 	r.resizingHandle = handleNone

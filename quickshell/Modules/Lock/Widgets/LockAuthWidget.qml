@@ -32,8 +32,6 @@ Item {
     readonly property bool minimal: style === "minimal"
     readonly property bool authenticating: (pam?.authBusy ?? false) && !unlocking
     readonly property bool failed: pamState !== ""
-    readonly property var morphShapes: ["cookie4", "clover4", "sunny", "cookie9", "softBurst", "pentagon", "oval", "cookie6"]
-    readonly property string morphShape: morphShapes[passwordBuffer.length % morphShapes.length]
     readonly property real ringSize: LockMetrics.fieldHeight * 2.5
     readonly property real ringStroke: Theme.spacingS
     property int typedCount: 0
@@ -370,7 +368,7 @@ Item {
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: root.ring ? 0 : LockMetrics.fieldHeight
-                radius: root.style === "expressive" ? Theme.cornerRadiusXL : Theme.fullRadius(width, height)
+                radius: Theme.cornerRadiusM
                 color: {
                     if (!root.contained)
                         return "transparent";
@@ -483,11 +481,12 @@ Item {
                     width: !visible ? 0 : (root.morph ? LockMetrics.fieldHeight - Theme.spacingS * 2 : Theme.iconSizeSmall)
                     height: root.morph ? width : Theme.iconSizeSmall
 
-                    DMaterialShape {
+                    // The tile of Beonux: its corner is 0.236 of its side, the golden ratio three times.
+                    Rectangle {
                         id: morphContainer
                         anchors.fill: parent
                         visible: root.morph
-                        shape: root.morphShape
+                        radius: width * 0.236
                         color: root.failed ? Theme.errorContainer : Theme.primaryContainer
 
                         SequentialAnimation {

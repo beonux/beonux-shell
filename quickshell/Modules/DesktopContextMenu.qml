@@ -91,7 +91,7 @@ DContextMenu {
     MenuEntry {
         id: settingsEntry
         icon: "settings"
-        text: I18n.tr("Settings")
+        text: I18n.tr("System Settings")
         trailingIcon: root.settingsExpanded ? "expand_less" : "expand_more"
         keepOpen: true
         action: () => root.settingsExpanded = !root.settingsExpanded

@@ -49,6 +49,8 @@ Singleton {
     signal sessionLocked
     signal sessionUnlocked
     signal sessionResumed
+    // The clocks on the screen start anew when they hear this. Left alone, they would show the old time until the minute is over.
+    signal zoneMoved
     signal lockEditorRequested
     signal greeterEditorRequested
     signal lidOpened

@@ -12,6 +12,7 @@ import "NavigationHelpers.js" as Nav
 import "ItemTransformers.js" as Transform
 import "LiveSections.js" as Live
 import "../../Common/settings/LauncherFolders.js" as FolderModel
+import "../../Common/FoundFiles.js" as Found
 import qs.Modals.DLauncherV2.Components
 
 Item {
@@ -737,7 +738,7 @@ Item {
             }
         }
 
-        var filesInAll = searchMode === "all" && (SettingsData.dankLauncherV2IncludeFilesInAll || SettingsData.dankLauncherV2IncludeFoldersInAll);
+        var filesInAll = searchMode === "all" && SettingsData.dankLauncherV2IncludeFilesInAll;
         if (searchMode !== "plugins" && (searchMode === "files" || query.startsWith("/") || filesInAll) && query.length > 0) {
             fileSearchDebounce.restart();
         }
@@ -770,7 +771,7 @@ Item {
         }
         modeChanged(mode, !isAutoSwitch && notPersist !== true);
         performSearch();
-        var filesInAll = mode === "all" && (SettingsData.dankLauncherV2IncludeFilesInAll || SettingsData.dankLauncherV2IncludeFoldersInAll) && searchQuery.length > 0;
+        var filesInAll = mode === "all" && SettingsData.dankLauncherV2IncludeFilesInAll && searchQuery.length > 0;
         if (mode === "files" || filesInAll) {
             fileSearchDebounce.restart();
         }
@@ -1283,6 +1284,8 @@ Item {
                 updateSelectedItem();
                 isSearching = false;
                 searchCompleted();
+                // The saved list may miss an app that came or went since.
+                Qt.callLater(performSearch);
                 return;
             }
         }
@@ -1843,23 +1846,12 @@ Item {
         if (!active || !DSearchService.dsearchAvailable)
             return;
         var fileQuery = "";
-        var effectiveType = fileSearchType || "all";
-        var includeFiles = SettingsData.dankLauncherV2IncludeFilesInAll;
-        var includeFolders = SettingsData.dankLauncherV2IncludeFoldersInAll;
 
         if (searchQuery.startsWith("/")) {
             var prefixInfo = Utils.parseFileSearchPrefix(searchQuery);
             fileQuery = prefixInfo ? prefixInfo.query : searchQuery.substring(1).trim();
-        } else if (searchMode === "files") {
+        } else if (searchMode === "files" || (searchMode === "all" && SettingsData.dankLauncherV2IncludeFilesInAll)) {
             fileQuery = searchQuery.trim();
-        } else if (searchMode === "all" && (includeFiles || includeFolders)) {
-            fileQuery = searchQuery.trim();
-            if (includeFiles && !includeFolders)
-                effectiveType = "file";
-            else if (!includeFiles && includeFolders)
-                effectiveType = "dir";
-            else
-                effectiveType = "all";
         } else {
             return;
         }
@@ -1870,57 +1862,15 @@ Item {
         }
 
         isFileSearching = true;
-
-        var splitBothTypes = searchMode === "all" && includeFiles && includeFolders && DSearchService.supportsTypeFilter;
-        var queryTypes = splitBothTypes ? ["file", "dir"] : [effectiveType];
-        var pending = queryTypes.length;
-        var aggregatedItems = [];
         const currentVersion = ++_searchVersion;
         const currentMode = searchMode;
 
-        for (var t = 0; t < queryTypes.length; t++) {
-            var queryType = queryTypes[t];
-            var params = {
-                limit: 20,
-                fuzzy: true,
-                sort: fileSearchSort || "score",
-                desc: true
-            };
-
-            if (DSearchService.supportsTypeFilter) {
-                params.type = (queryType && queryType !== "all") ? queryType : "all";
-            }
-            if (fileSearchExt) {
-                params.ext = fileSearchExt;
-            }
-            if (fileSearchFolder) {
-                params.folder = fileSearchFolder;
-            }
-
-            DSearchService.search(fileQuery, params, function (response) {
-                if (!root.active || currentVersion !== root._searchVersion || currentMode !== root.searchMode)
-                    return;
-                pending--;
-                if (!response.error) {
-                    var hits = response.result?.hits || [];
-                    for (var i = 0; i < hits.length; i++) {
-                        var hit = hits[i];
-                        var docTypes = hit.locations?.doc_type;
-                        var isDir = docTypes ? !!docTypes["dir"] : false;
-                        aggregatedItems.push(transformFileResult({
-                            path: hit.id || "",
-                            score: hit.score || 0,
-                            is_dir: isDir
-                        }));
-                    }
-                }
-                if (pending > 0)
-                    return;
-
-                isFileSearching = false;
-                _applyFileSearchResults(aggregatedItems, effectiveType);
-            });
-        }
+        DSearchService.search(fileQuery, 20, function (files) {
+            if (!root.active || currentVersion !== root._searchVersion || currentMode !== root.searchMode)
+                return;
+            isFileSearching = false;
+            _applyFileSearchResults(files.map(transformFileResult), "file");
+        });
     }
 
     function _applyFileSearchResults(fileItems, effectiveType) {
@@ -1933,7 +1883,7 @@ Item {
         var filesPriority = filesOrderIdx !== -1 ? 2.6 + filesOrderIdx * 0.01 : 4;
         var foldersPriority = foldersOrderIdx !== -1 ? 2.6 + foldersOrderIdx * 0.01 : 4.1;
 
-        if (showType === "all" && DSearchService.supportsTypeFilter) {
+        if (showType === "all") {
             var onlyFiles = [];
             var onlyDirs = [];
             for (var j = 0; j < fileItems.length; j++) {
@@ -3069,10 +3019,20 @@ Item {
                     return;
                 _sendDmenuFreeText(searchQuery);
                 itemExecuted();
+            } else if (!isSearching && !isFileSearching) {
+                askAssistant();
             }
             return;
         }
         executeItem(selectedItem, true, newInstance);
+    }
+
+    // What a person typed that nothing here is called, as a question to Beonux AI.
+    readonly property string question: activePluginId ? "" : Found.question(searchMode, searchQuery, PluginService.getPluginTrigger("beonuxAI"))
+
+    function askAssistant() {
+        if (question)
+            searchQueryRequested(question);
     }
 
     function acceptDmenuCustomText() {

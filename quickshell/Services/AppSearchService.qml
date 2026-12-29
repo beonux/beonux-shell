@@ -242,6 +242,17 @@ Singleton {
                 defaultTrigger: "",
                 isLauncher: false
             },
+            "dms_screenshot": {
+                id: "dms_screenshot",
+                name: I18n.tr("Screenshot"),
+                icon: IconThemeService.drawsShellEntries ? "org.gnome.Screenshot" : "material:screenshot_region",
+                cornerIcon: "screenshot_region",
+                comment: I18n.tr("Capture a part of the screen or a window"),
+                action: "ipc:screenshot",
+                categories: ["Graphics", "Utility"],
+                defaultTrigger: "",
+                isLauncher: false
+            },
             "dms_power": {
                 id: "dms_power",
                 name: I18n.tr("Power"),
@@ -272,7 +283,7 @@ Singleton {
                 comment: I18n.tr("Make a QR code from text or a link"),
                 action: "ipc:qr-generator",
                 categories: ["Utility"],
-                defaultTrigger: "qrg",
+                defaultTrigger: "qr",
                 isLauncher: true,
                 viewMode: "list",
                 viewModeEnforced: true
@@ -282,7 +293,8 @@ Singleton {
                 name: I18n.tr("Search settings", "launcher plugin name that searches DMS settings"),
                 cornerIcon: "search",
                 comment: I18n.tr("Find a setting"),
-                defaultTrigger: "?",
+                // Settings are found without a sign. The question mark asks Beonux AI.
+                defaultTrigger: "",
                 isLauncher: true
             },
             "dms_clipboard_search": {
@@ -477,7 +489,7 @@ Singleton {
                 section: "settings",
                 icon: "material:settings",
                 comment: r.about,
-                action: "settings_page:" + r.page,
+                action: "settings_page:" + r.page + ":" + (r.setting || ""),
                 categories: ["Settings"],
                 keywords: r.words.split(" "),
                 source: I18n.tr("Settings", "settings window title"),
@@ -497,7 +509,7 @@ Singleton {
         const parts = item.action.split(":");
         switch (parts[0]) {
         case "settings_page":
-            PopoutService.openSettingsWithTab(parts.slice(1).join(":"));
+            SystemSettings.openFound(parts.slice(1).join(":"));
             return true;
         case "qr_generate":
             PopoutService.showQRGeneratorModal(parts.slice(1).join(":"));
@@ -532,6 +544,13 @@ Singleton {
         return coreApps.filter(app => SearchMatch.textScore(SearchMatch.prepareText(app.name), prepared) > 0 || app.comment.toLowerCase().includes(lowerQuery));
     }
 
+    // The launcher that asked for it would be in the picture.
+    Timer {
+        id: takePicture
+        interval: Theme.modalAnimationDuration + 100
+        onTriggered: Quickshell.execDetached([Proc.dmsBin, "screenshot", "region"])
+    }
+
     function executeCoreApp(app) {
         if (!app?.action)
             return false;
@@ -549,6 +568,9 @@ Singleton {
             return true;
         case "color-picker":
             PopoutService.showColorPicker();
+            return true;
+        case "screenshot":
+            takePicture.restart();
             return true;
         case "qr-generator":
             PopoutService.showQRGeneratorModal();

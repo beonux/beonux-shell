@@ -63,7 +63,9 @@ Variants {
         readonly property bool mapHeldByFullscreen: !fullscreenMapReleased && WlrLayershell.layer === WlrLayer.Top && CompositorService.fullscreenCoversTopLayer(dock.targetScreen)
         onMapHeldByFullscreenChanged: if (!mapHeldByFullscreen)
             fullscreenMapReleased = true
-        visible: !mapHeldByFullscreen && !!resolvedConfig && (resolvedConfig.enabled || (resolvedConfig.openOnOverview && CompositorService.supportsNativeOverview))
+        // The keyboard on the screen takes its place, unless the search in the dock is what is typed into.
+        readonly property bool givesWay: NiriService.keyboardOutput !== "" && NiriService.keyboardOutput === dock.targetScreen?.name && !body.dockLauncherExpanded
+        visible: !givesWay && !mapHeldByFullscreen && !!resolvedConfig && (resolvedConfig.enabled || (resolvedConfig.openOnOverview && CompositorService.supportsNativeOverview))
         WlrLayershell.keyboardFocus: PopoutManager.screenshotActive ? WlrKeyboardFocus.None : (body.editMode || body.launcherOpen) ? WlrKeyboardFocus.Exclusive : body.interactionActive ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
         implicitWidth: body.surfaceImplicitWidth

@@ -25,7 +25,8 @@ Singleton {
     readonly property string pluginDirectory: Paths.strip(Paths.config) + "/plugins"
 
     property bool pluginDirectoryExists: false
-    property string systemPluginDirectory: "/etc/xdg/quickshell/dms-plugins"
+    // The assistant comes with the image, in the folder of the shell.
+    readonly property string systemPluginDirectory: Theme.shellDir + "/PLUGINS"
     readonly property string previewApiBase: Site.api + "/previews/"
 
     property var knownManifests: ({})
@@ -447,7 +448,7 @@ Singleton {
             _loadPluginTranslations(manifest.id, dir);
             const isPureDesktop = surfaces.length === 1 && surfaces[0] === "desktop";
             const inSnapshot = (typeof CacheData !== "undefined" ? CacheData.disabledPluginsSnapshot || [] : []).includes(manifest.id);
-            const enabled = !inSnapshot && (isPureDesktop || SettingsData.getPluginSetting(manifest.id, "enabled", false));
+            const enabled = !inSnapshot && (isPureDesktop || SettingsData.getPluginSetting(manifest.id, "enabled", sourceTag === "system"));
             if (enabled && !info.loaded && !installingPlugins[manifest.id])
                 runStartupGate(manifest.id);
             pluginListUpdated();

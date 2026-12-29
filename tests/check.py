@@ -3,13 +3,13 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 icons = Path(sys.argv.pop(1))
 shell = Path("build/shell")
@@ -244,6 +244,31 @@ class ShellTests(unittest.TestCase):
         self.assertIn('.arg("Beonux")', welcome)
         self.assertNotRegex(window + welcome, r"\b(DMS|Dux|Wayland|quickshell)\b")
         self.assertEqual(re.findall(r"ChromeService\.install\(\)", welcome), ["ChromeService.install()"])
+
+    def test_a_usb_key_offers_to_install(self):
+        """Only a key has the installer among its apps, and only a click opens it."""
+        welcome = (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text()
+        self.assertIn("visible: InstallService.entry !== null", welcome)
+        self.assertEqual(re.findall(r"InstallService\.open\(\)", welcome), ["InstallService.open()"])
+
+    def test_the_first_start_asks_for_the_clock(self):
+        """The image starts in world time. The welcome asks where the computer is, and changes nothing by itself."""
+        self.assertIn("GreeterClock {", (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text())
+        clock = (shell / "Modals/Greeter/GreeterClock.qml").read_text()
+        self.assertEqual(re.findall(r"ClockPlaceService\.choose\(.*\)", clock), ["ClockPlaceService.choose(zone)"])
+        service = (shell / "Services/ClockPlaceService.qml").read_text()
+        # The bar shows the new time at once, not at the next full minute.
+        self.assertRegex(service, r"Date\.timeZoneUpdated\(\);\n\s+SessionService\.zoneMoved\(\);")
+        self.assertRegex((shell / "Widgets/ClockContent.qml").read_text(), r"function onZoneMoved\(\) \{\n\s+root\.restartClock\(\);")
+        # The bar must not load the service of the question only to hear that.
+        self.assertNotIn("ClockPlaceService", (shell / "Widgets/ClockContent.qml").read_text())
+        # The weather follows a second answer too, and Enter takes the best match of a menu that starts empty.
+        self.assertIn("SessionData.weatherLocation === ourWeather", service)
+        menu = (shell / "DCommon/Widgets/DDropdown.qml").read_text()
+        self.assertEqual(menu.count("Pressed: take()"), 2)
+        self.assertRegex(menu, r"root\.resetTypeaheadQuery\(\);\n\s+root\.resetSearch\(\);")
+        self.assertIn('["timedatectl", "set-timezone", chosen]', service)
+        self.assertNotRegex(service, "https?://|curl")
 
     def test_whats_new_follows_every_update(self):
         """Versions go up by 0.0.1, so the first two numbers alone would never announce one."""

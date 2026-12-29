@@ -20,6 +20,11 @@ Singleton {
         Quickshell.execDetached(name ? [app, SettingsPages.pageFor(name)] : [app]);
     }
 
+    // `found` is what the launcher kept of a result: the page, and the setting of it that was meant.
+    function openFound(found: string) {
+        Quickshell.execDetached([app, ...SettingsPages.placeOf(found)]);
+    }
+
     function search(query: string): var {
         return SettingsPages.search(catalogue, query).slice(0, 15);
     }

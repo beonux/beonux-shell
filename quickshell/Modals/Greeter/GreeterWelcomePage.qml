@@ -26,15 +26,18 @@ Item {
         },
         {
             "icon": "apps",
-            "title": I18n.tr("See all your windows", "welcome window tip title"),
+            "title": I18n.tr("See your open windows", "welcome window tip title"),
             "about": I18n.tr("Press Super and Tab.", "welcome window tip")
         },
         {
             "icon": "contrast",
             "title": I18n.tr("Make it yours", "welcome window tip title"),
-            "about": I18n.tr("Change colours and text size in Settings.", "welcome window tip")
+            "about": I18n.tr("Change colours and text size in System Settings.", "welcome window tip")
         }
     ]
+
+    // On a small screen the parts stand closer, so that all of them are seen.
+    readonly property bool isLow: height < 590
 
     DFlickable {
         anchors.fill: parent
@@ -48,7 +51,7 @@ Item {
             // In the middle, or from the top when large text needs more room.
             y: Math.max(0, (root.height - height) / 2)
             width: parent.width - Theme.spacingXL * 2
-            spacing: Theme.spacingL
+            spacing: root.isLow ? Theme.spacingM : Theme.spacingL
             LayoutMirroring.enabled: I18n.isRtl
             LayoutMirroring.childrenInherit: true
 
@@ -58,7 +61,7 @@ Item {
 
                 Image {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    height: 89
+                    height: root.isLow ? 55 : 89
                     fillMode: Image.PreserveAspectFit
                     // Drawn at twice its size, so that it stays smooth on every screen.
                     sourceSize.height: Math.ceil(height * Screen.devicePixelRatio * 2)
@@ -76,6 +79,10 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
                 }
+            }
+
+            GreeterClock {
+                width: parent.width
             }
 
             Repeater {
@@ -119,6 +126,51 @@ Item {
                             wrapMode: Text.WordWrap
                         }
                     }
+                }
+            }
+
+            Row {
+                width: parent.width
+                spacing: Theme.spacingM
+                visible: InstallService.entry !== null
+
+                DIcon {
+                    id: disk
+                    anchors.verticalCenter: parent.verticalCenter
+                    name: "hard_drive"
+                    size: 34
+                    color: Theme.primary
+                }
+
+                Column {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width - disk.width - installer.width - parent.spacing * 2
+                    spacing: 2
+
+                    StyledText {
+                        width: parent.width
+                        text: I18n.tr("Keep Beonux", "welcome window tip title, on a USB key")
+                        font.pixelSize: Theme.fontSizeMedium
+                        font.weight: Theme.fontWeightMedium
+                        color: Theme.surfaceText
+                        wrapMode: Text.WordWrap
+                    }
+
+                    StyledText {
+                        width: parent.width
+                        text: I18n.tr("You are using a USB key. What you save on it is not encrypted.", "welcome window, about the button that installs Beonux on a disk")
+                        font.pixelSize: Theme.fontSizeMedium
+                        color: Theme.surfaceVariantText
+                        wrapMode: Text.WordWrap
+                    }
+                }
+
+                DButton {
+                    id: installer
+                    anchors.verticalCenter: parent.verticalCenter
+                    variant: "tonal"
+                    text: I18n.tr("Install Beonux")
+                    onClicked: InstallService.open()
                 }
             }
 

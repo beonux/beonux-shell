@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import qs.Common
 import qs.Modals.FileBrowser
@@ -95,14 +94,15 @@ DDialog {
         }
     }
 
-    Image {
+    Rectangle {
         width: parent.width
         height: width
-        source: root.themedQrCodePath
-        layer.enabled: true
-        layer.effect: MultiEffect {
-            colorization: 1.0
-            colorizationColor: Theme.primary
+        color: "#ffffff"
+        radius: Theme.cornerRadius
+
+        Image {
+            anchors.fill: parent
+            source: root.normalQrCodePath
         }
     }
 }

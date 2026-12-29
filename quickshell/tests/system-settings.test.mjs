@@ -34,6 +34,14 @@ test("nothing opens the settings window of upstream any more", () => {
     assert.deepEqual(left, []);
 });
 
+test("a setting that was found opens at its place", () => {
+    const place = found => Array.from(pages.placeOf(found));
+    assert.deepEqual(place("general:Language"), ["general", "Language"]);
+    assert.deepEqual(place("general:"), ["general"]);
+    assert.deepEqual(place("general"), ["general"]);
+    assert.match(read("Services/AppSearchService.qml"), /SystemSettings\.openFound\(/);
+});
+
 test("the launcher finds what the app offers, the best first", () => {
     const all = [
         { title: "Displays", about: "Size, sharpness and arrangement", words: "screen", page: "displays" },
@@ -44,7 +52,19 @@ test("the launcher finds what the app offers, the best first", () => {
     assert.deepEqual(names("night"), ["Night light", "Resolution"]);
     assert.deepEqual(names("blue li"), ["Night light"]);
     assert.deepEqual(names("shadow"), []);
+    const french = [{ title: "Réseau", about: "Câble et VPN", words: "connexion", page: "network" }];
+    for (const typed of ["reseau", "Réseau", "cable"])
+        assert.equal(pages.search(french, typed).length, 1, typed);
+    const network = [{ title: "Rejoindre un réseau masqué", about: "", words: "", page: "wifi" }, ...french];
+    assert.equal(pages.search(network, "reseau")[0].title, "Réseau");
     assert.deepEqual(names("  "), []);
     // Qt reads \p{L} as something else and then finds nothing. Node would not notice.
     assert.doesNotMatch(read("Common/SettingsPages.js").replace(/\/\/.*/g, ""), /\\p\{/);
+});
+
+test("the menu of the desktop calls System Settings by its name", () => {
+    const menu = readFileSync(new URL("../Modules/DesktopContextMenu.qml", import.meta.url), "utf8");
+    assert.match(menu, /I18n\.tr\("System Settings"\)/);
+    const french = JSON.parse(readFileSync(new URL("../translations/poexports/fr.json", import.meta.url), "utf8"));
+    assert.equal(french["System Settings"]["System Settings"], "Paramètres système");
 });

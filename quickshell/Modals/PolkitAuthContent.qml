@@ -12,7 +12,19 @@ DDialog {
     property string passwordInput: ""
     property bool isLoading: false
     property bool awaitingFprintForPassword: false
-    readonly property string inputPromptLabel: (root.currentFlow?.inputPrompt ?? "").replace(/[\s:]+$/, "")
+    // The system asks in English. Its usual question is ours to translate; another one stays as it is.
+    readonly property string inputPromptLabel: {
+        const prompt = (root.currentFlow?.inputPrompt ?? "").replace(/[\s:]+$/, "");
+        return prompt === "Password" ? "" : prompt;
+    }
+    readonly property int lockedMinutes: PamStack.lockedMinutes(root.currentFlow?.supplementaryMessage ?? "")
+    readonly property bool isLocked: lockedMinutes >= 0
+    readonly property string systemMessage: {
+        const minutes = root.lockedMinutes;
+        if (!root.isLocked)
+            return root.currentFlow?.supplementaryMessage ?? "";
+        return minutes > 0 ? I18n.tr("Too many wrong passwords. Minutes until you can try again: %1").arg(minutes) : I18n.tr("Too many wrong passwords. Wait before you try again");
+    }
 
     property string polkitEtcPamText: ""
     property string polkitLibPamText: ""
@@ -137,9 +149,9 @@ DDialog {
     }
 
     StyledText {
-        text: root.currentFlow?.supplementaryMessage ?? ""
+        text: root.systemMessage
         font.pixelSize: Theme.fontSizeSmall
-        color: (root.currentFlow?.supplementaryIsError ?? false) ? Theme.error : Theme.onSurfaceVariant
+        color: root.isLocked || (root.currentFlow?.supplementaryIsError ?? false) ? Theme.error : Theme.onSurfaceVariant
         width: parent.width
         wrapMode: Text.Wrap
         visible: text !== ""
@@ -153,7 +165,7 @@ DDialog {
         controlHeight: Theme.fieldHeightLarge
         labelText: root.inputPromptLabel || I18n.tr("Password")
         isError: PolkitService.authFailed
-        supportingText: isError ? I18n.tr("Authentication failed - try again") : ""
+        supportingText: isError && !root.isLocked ? I18n.tr("Authentication failed - try again") : ""
         leftIconName: root.polkitPamHasFprint ? "fingerprint" : "lock"
         font.pixelSize: Theme.fontSizeMedium
         textColor: Theme.surfaceText

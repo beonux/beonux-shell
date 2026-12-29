@@ -24,3 +24,20 @@ test("a place without a known country is its name alone", () => {
     const known = new Function("root", "I18n", `return ${country};`)(root, { tr: text => text });
     assert.equal(place({ city: "London", country: known }), "London");
 });
+
+test("a degree of a scale stands apart from its number, and stays on its line", () => {
+    const temperature = (name, celsius, short) => {
+        const [, args, body] = read("Services/WeatherService.qml").match(new RegExp(`function ${name}\\(([^)]*)\\) \\{\n([\\s\\S]*?)\n    \\}\n`));
+        const values = name === "currentTempText" ? [short] : [celsius, null, true, short];
+        return new Function("SettingsData", "weather", `return (${args}) => { ${body} }`)({ useFahrenheit: false }, { available: true, temp: celsius })(...values);
+    };
+    for (const name of ["formatTempPair", "currentTempText"]) {
+        assert.equal(temperature(name, 7, false), "7\u00a0°C");
+        assert.equal(temperature(name, 7, true), "7°", "a degree alone stays close");
+    }
+});
+
+test("what a temperature feels like has no scale of its own in French", () => {
+    const french = JSON.parse(read("translations/poexports/fr.json"));
+    assert.equal(french["Feels Like %1°"]["Feels Like %1°"], "Ressenti %1°", "a person may read Fahrenheit");
+});

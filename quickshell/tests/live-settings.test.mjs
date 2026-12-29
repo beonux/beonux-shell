@@ -4,6 +4,18 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 
+test("what is saved for accessibility has a place of ours", () => {
+    const theme = readFileSync(new URL("../Common/Theme.qml", import.meta.url), "utf8");
+    assert.match(theme, /ceramicPreferences: Core\.Settings \{[^}]*location: Paths\.toFileUrl\(root\.configDir \+ "\/beonux\/accessibility\.conf"\)/);
+});
+
+test("a speaker that PipeWire makes up is no speaker", () => {
+    const functions = own.match(/\n {4}function devices\([\s\S]*?\n {4}\}/)[0];
+    const devices = vm.runInNewContext(`(${functions.trim()})`, { AudioService: { displayName: node => node.title } });
+    const all = devices([{ name: "auto_null", title: "Dummy Output" }, { name: "hdmi", title: "HDMI" }], { name: "hdmi" });
+    assert.deepEqual(JSON.parse(JSON.stringify(all)), [{ id: "hdmi", name: "HDMI", used: true }]);
+});
+
 const source = readFileSync(new URL("../DMSShellIPC.qml", import.meta.url), "utf8");
 const own = readFileSync(new URL("../Services/LiveSettings.qml", import.meta.url), "utf8");
 const table = own.match(/readonly property var table: (\(\{[\s\S]*?\n {8}\}\))/)[1];

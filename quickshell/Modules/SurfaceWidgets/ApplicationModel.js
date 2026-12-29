@@ -11,6 +11,17 @@ function isHelper(toplevel, coreApps) {
     return appId.startsWith("xdg-desktop-portal");
 }
 
+// The app that a window belongs to. Chrome calls its windows google-chrome, and its app com.google.Chrome:
+// the entry of the app names both. Not when two apps claim the name.
+function ownerId(appId, entries) {
+    const id = String(appId || "").toLowerCase();
+    const list = Array.from(entries || []);
+    if (!id || list.some(entry => String(entry?.id || "").toLowerCase() === id))
+        return appId;
+    const owners = list.filter(entry => String(entry?.startupClass || "").toLowerCase() === id);
+    return owners.length === 1 ? owners[0].id : appId;
+}
+
 function windowIdentity(toplevel, appId, coreApps) {
     const core = shellIds.includes(toplevel.appId)
         ? coreApps.find(app => app.name === toplevel.title) ?? null : null;

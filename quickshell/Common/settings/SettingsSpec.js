@@ -1064,7 +1064,7 @@ var LOCAL_SPEC = {
         def: false
     },
     dankLauncherV2IncludeFilesInAll: {
-        def: false
+        def: true
     },
     dankLauncherV2IncludeFoldersInAll: {
         def: false
@@ -1826,6 +1826,9 @@ var LOCAL_SPEC = {
     osdCapsLockEnabled: {
         def: true
     },
+    osdShortcutEnabled: {
+        def: true
+    },
     osdNumLockEnabled: {
         def: true
     },
@@ -1896,7 +1899,7 @@ var LOCAL_SPEC = {
         def: 86400
     },
     updaterNotify: {
-        def: false
+        def: true
     },
     updaterPauseOnBattery: {
         def: false
@@ -2093,8 +2096,17 @@ var LOCAL_SPEC = {
     screenshotScrollInterval: {
         def: 45
     },
+    // A QR code can be made of any word, so it would answer every search.
     launcherPluginVisibility: {
-        def: {}
+        def: {
+            dms_qr_generator: {
+                allowWithoutTrigger: false
+            },
+            // It may ask a model, which is too much for each word that is typed.
+            beonuxAI: {
+                allowWithoutTrigger: false
+            }
+        }
     },
     launcherPluginOrder: {
         def: []

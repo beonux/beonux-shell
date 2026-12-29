@@ -10,6 +10,7 @@ import qs.Modules.Lock
 import qs.Widgets
 import qs.Modules.Notifications.Popup
 import qs.Modules.OSD
+import qs.Modules.TouchKeyboard
 import qs.Modules.WindowPill
 import qs.Modules.Settings.DisplayConfig
 import qs.Modules.Wellbeing
@@ -88,6 +89,8 @@ Item {
         Component.onCompleted: PopoutService.desktopContextMenuLoader = desktopContextMenuLoader
         onItemChanged: PopoutService.desktopContextMenu = item
     }
+
+    PrivateLookups {}
 
     Lock {
         id: lock
@@ -414,6 +417,8 @@ Item {
             PopoutService.unloadNotificationCenter();
         }
     }
+
+    TouchKeyboard {}
 
     LazyLoader {
         active: NiriService.windowPill !== null
@@ -1399,6 +1404,12 @@ Item {
                 }
 
                 Variants {
+                    model: (SettingsData.osdShortcutEnabled && CompositorService.isNiri) ? Quickshell.screens : []
+
+                    delegate: ShortcutOSD {}
+                }
+
+                Variants {
                     model: SettingsData.osdNumLockEnabled ? root.legacySystemLevelOsdScreens : []
 
                     delegate: NumLockOSD {}
@@ -1489,6 +1500,9 @@ Item {
                     return;
                 }
                 greeterLoader.active = true;
+            }
+            function onCloseRequested() {
+                greeterLoader.loadedModal?.finish();
             }
         }
     }

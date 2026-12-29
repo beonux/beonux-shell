@@ -49,6 +49,12 @@ BasePill {
     readonly property var controlCenterRenderModel: getControlCenterRenderModel()
     readonly property var visibleControlGroups: controlCenterRenderModel.filter(entry => entry.visible)
 
+    // Someone who shares their screen sees it here, also when alerts stay on meanwhile.
+    Ref {
+        service: PrivacyService
+        active: root.showScreenSharingIcon
+    }
+
     onIsVerticalOrientationChanged: root.clearInteractionRefs()
 
     onWheel: function (wheelEvent) {
@@ -156,7 +162,7 @@ BasePill {
     function groupIconColor(id) {
         switch (id) {
         case "screenSharing":
-            return NiriService.hasActiveCast ? Theme.widgetActiveIconColor : Theme.widgetIconColor;
+            return Theme.widgetActiveIconColor;
         case "network":
             return getNetworkIconColor();
         case "bluetooth":
@@ -317,7 +323,7 @@ BasePill {
     function isGroupVisible(groupId) {
         switch (groupId) {
         case "screenSharing":
-            return root.showScreenSharingIcon && NiriService.hasCasts;
+            return root.showScreenSharingIcon && PrivacyService.screensharingActive;
         case "network":
             return root.showNetworkIcon && NetworkService.networkAvailable;
         case "vpn":

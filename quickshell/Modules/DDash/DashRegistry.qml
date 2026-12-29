@@ -253,7 +253,7 @@ Singleton {
             "id": "settings",
             "text": I18n.tr("Settings"),
             "icon": "settings",
-            "description": I18n.tr("Opens %1", "dashboard tab description, %1 is the settings window name").arg(I18n.tr("Settings")),
+            "description": I18n.tr("Opens %1", "dashboard tab description, %1 is the settings window name").arg(I18n.tr("System Settings")),
             "action": true
         },
         {

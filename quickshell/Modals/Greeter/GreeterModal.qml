@@ -11,8 +11,8 @@ DFloatingWindow {
     property bool checking: false
 
     // Golden, and inside the bar and the dock: 55 and 13 on each side.
-    readonly property int modalWidth: widthWithin(checking ? 987 : 377, 89)
-    readonly property int modalHeight: heightWithin(610, 136)
+    readonly property int modalWidth: widthWithin(checking ? 987 : 432, 89)
+    readonly property int modalHeight: heightWithin(checking ? 610 : 699, 136)
 
     signal greeterCompleted
 
@@ -37,6 +37,16 @@ DFloatingWindow {
 
     // However it is closed, it has been seen.
     onClosed: finish()
+
+    // It lies above the other windows, so it goes when a person has opened one.
+    Connections {
+        target: FirstLaunchService
+        enabled: root.visible && !root.checking
+
+        function onAppOpened() {
+            root.finish();
+        }
+    }
 
     FocusScope {
         anchors.fill: parent

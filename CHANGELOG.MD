@@ -1,5 +1,20 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The picture tool works with a finger alone: the entries of its bar can be pressed, a tap chooses a window, and the corners of the area are easier to take. It starts from the launcher and from the control centre.
+- A tile of the control centre has its name on it. It showed only a symbol, and the name when the pointer stood on it.
+- With several screens, none starts with an empty wallpaper any more (from Dux Shell).
+- The shell offers only pictures that it can draw. A WebP picture became a substitute with the logo on it; choose one in System Settings, which turns it into PNG.
+- What is saved for accessibility stands in `~/.config/beonux`, no longer in a folder "Unknown Organization".
+- The picture tool has the colours of Beonux, dark and light. It was light blue.
+- The launcher asks Beonux AI what it does not find, with Enter or a button. The shell finds what comes in its own folder, and starts it until a person switches it off. The image had the assistant and the launcher did not know it.
+- The panel of the clock stays between the bar and the dock, and scrolls. It covered the bar on a small screen.
+- 75 texts that were still in English on a French computer are in French, such as the page about the quality of the air.
+- A panel goes up when the keyboard on the screen would cover the field that a person types in, such as the new task of the calendar.
+- After the first touch, the rows of every menu and the filters of the launcher are at least 44 pixels high and wide. The keyboard button leaves while a panel is open.
+- The launcher puts the name that was typed first, also when it is a page of System Settings.
+- Asking for updates of apps loads 1.9 MB from Flathub. It loaded 55.6 MB on each day without an update.
+- The keyboard on the screen opens by itself when a finger goes into a field for text, and closes when the field is left.
+- The lock screen has the keyboard of the desktop: the person's own layout, with accents.
 - Switch between Dusk and Porcelain and adjust contrast, motion and transparency.
 - Use the compact bar, floating dock and beonux symbol mappings.
 - Call this release Prodigy.

@@ -50,3 +50,9 @@ test("the theme and the lock screen use these colours", () => {
     assert.match(block, /^\s+color: root\.plainColor$/m, "small text takes the ink, not a fainter colour");
     assert.match(auth, /color: root\.contained \? Theme\.surfaceText : root\.plainColor/);
 });
+
+test("the small lock stands on the tile of Beonux, whatever is typed", () => {
+    const auth = read("../Modules/Lock/Widgets/LockAuthWidget.qml");
+    assert.match(auth, /id: morphContainer\s+anchors\.fill: parent\s+visible: root\.morph\s+radius: width \* 0\.236/);
+    assert.doesNotMatch(auth, /DMaterialShape|morphShapes/);
+});

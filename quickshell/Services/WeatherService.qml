@@ -453,12 +453,12 @@ Singleton {
             return null;
         }
         const value = SettingsData.useFahrenheit ? (fahrenheit ?? Math.round(celsius * (9 / 5) + 32)) : celsius;
-        const unit = unitsShort ? "°" : (SettingsData.useFahrenheit ? "°F" : "°C");
+        const unit = unitsShort ? "°" : (SettingsData.useFahrenheit ? "\u00a0°F" : "\u00a0°C");
         return includeUnits ? value + unit : value;
     }
 
     function currentTempText(unitsShort = true) {
-        const unit = unitsShort ? "°" : (SettingsData.useFahrenheit ? "°F" : "°C");
+        const unit = unitsShort ? "°" : (SettingsData.useFahrenheit ? "\u00a0°F" : "\u00a0°C");
         if (!weather.available)
             return "--" + unit;
         return (SettingsData.useFahrenheit ? weather.tempF : weather.temp) + unit;
@@ -558,7 +558,7 @@ Singleton {
     }
 
     function getGeocodingUrl(query) {
-        return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) + "&count=1&language=en&format=json";
+        return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) + "&count=1&format=json&language=" + (I18n.locale().name.startsWith("fr") ? "fr" : "en");
     }
 
     function getConfiguredLocationName() {
@@ -567,7 +567,8 @@ Singleton {
 
     function setLocation(lat, lon, city, country) {
         root.location = {
-            city: city || I18n.tr("Local Weather"),
+            // The place until someone chooses one is a word of ours, so it is translated.
+            city: city === "London" ? I18n.tr("London") : city || I18n.tr("Local Weather"),
             country: country || "",
             latitude: lat,
             longitude: lon

@@ -150,3 +150,17 @@ func TestTouchUpScrollPhase(t *testing.T) {
 		t.Fatalf("expected running to stay true, did not expect finishSelection side-effects")
 	}
 }
+
+func TestTheBarComesBackAfterATap(t *testing.T) {
+	src := &ShmBuffer{}
+	before := background{source: src}
+	during := background{source: src, dragging: true}
+	os := &OutputSurface{committed: during}
+	if _, all := os.damage(before, nil); !all {
+		t.Fatal("the frame without the bar stays on the screen")
+	}
+	os.committed = before
+	if changed, all := os.damage(before, nil); all || len(changed) != 0 {
+		t.Fatal("nothing changed, and yet it is drawn again")
+	}
+}

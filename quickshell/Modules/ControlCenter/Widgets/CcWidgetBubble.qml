@@ -102,7 +102,7 @@ StyledButton {
         font.pixelSize: Theme.fontSizeSmall
         color: item.added && !item.returning ? Theme.onSurface_38 : Theme.surfaceText
         horizontalAlignment: Text.AlignHCenter
-        height: item.wrapLabel ? metrics.height * 2 : metrics.height
+        height: Math.ceil(metrics.lineSpacing + 1) * (item.wrapLabel ? 2 : 1)
         maximumLineCount: item.wrapLabel ? 2 : 1
         wrapMode: item.wrapLabel ? Text.Wrap : Text.NoWrap
         elide: Text.ElideRight

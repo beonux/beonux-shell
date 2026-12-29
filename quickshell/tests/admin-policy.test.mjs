@@ -27,7 +27,7 @@ test("the lock IPC switch drops the lock demo keybind action and keeps the other
 
 test("the user plugin switch keeps the user tree out of a scan and a resync", () => {
     const user = "/home/user/.config/DankMaterialShell/plugins";
-    const system = "/etc/xdg/quickshell/dms-plugins";
+    const system = "/usr/lib/beonux-shell/PLUGINS";
     const folder = dirs => ({ folder: "", count: dirs.length, get: (i, role) => role === "filePath" ? "file://" + dirs[i] : 0 });
     for (const disableUserPlugins of [false, true]) {
         const loaded = [];
@@ -56,6 +56,31 @@ test("the user plugin switch keeps the user tree out of a scan and a resync", ()
         const userManifests = disableUserPlugins ? [] : [[user + "/probe/plugin.json", "user"]];
         assert.deepEqual(loaded, [...userManifests, [system + "/admitted/plugin.json", "system"]]);
     }
+});
+
+test("what comes with the image runs until a person switches it off", () => {
+    const started = (source, saved) => {
+        const ran = [];
+        const context = vm.createContext({
+            log: { error() {}, warn() {} },
+            SettingsData: { getPluginSetting: (id, key, otherwise) => saved ?? otherwise },
+            CacheData: { disabledPluginsSnapshot: [] },
+            availablePlugins: {}, pathToPluginId: {}, knownManifests: {}, installingPlugins: {},
+            _pluginFilePath: (dir, file) => file ? dir + "/" + file : "",
+            _resolveComponentPaths: () => ({ launcher: "/a/A.qml" }),
+            isPluginLoaded: () => false,
+            _updateAvailablePluginsList() {}, _loadPluginTranslations() {}, pluginListUpdated() {},
+            runStartupGate: id => ran.push(id)
+        });
+        vm.runInContext(functionSource("../Services/PluginService.qml", "_onManifestParsed"), context);
+        context._onManifestParsed("/a/plugin.json", { id: "beonuxAI", name: "Beonux AI" }, source, 0);
+        return ran.length === 1;
+    };
+    assert.ok(started("system"));
+    assert.ok(started("system", true));
+    assert.ok(!started("system", false));
+    assert.ok(!started("user"), "what a person adds waits for a yes");
+    assert.ok(started("user", true));
 });
 
 function settingsIpcHandlers() {

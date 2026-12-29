@@ -260,7 +260,9 @@ Singleton {
     readonly property var ceramicGeometry: Beonux.tokens.geometry
     readonly property var ceramic: Beonux.tokens[isLightMode ? "light" : "dark"]
     readonly property Core.Settings ceramicPreferences: Core.Settings {
-        category: "beonux"
+        // Without a place of its own Qt makes a folder "Unknown Organization".
+        location: Paths.toFileUrl(root.configDir + "/beonux/accessibility.conf")
+        category: "accessibility"
         property bool increaseContrast: Beonux.tokens.accessibility.increase_contrast
         property bool reduceTransparency: Beonux.tokens.accessibility.reduce_transparency
         property bool reduceMotion: Beonux.tokens.accessibility.reduce_motion
@@ -435,8 +437,10 @@ Singleton {
     // softContainer steps below its base on light surfaces, and the dim host is the lowest role there
     readonly property color softContainerBase: lightSurfaces ? surfaceLadder.host : surfaceContainer
     property color primaryContainer: currentThemeData.softPrimaryContainer || Tonal.softContainer(primary, softContainerBase, containerTint)
-    readonly property color themeSecondaryContainer: currentThemeData.secondaryContainer || blend(surfaceContainerHigh, secondary, 0.35)
-    readonly property color themeTertiaryContainer: currentThemeData.tertiaryContainer || blend(surfaceContainerHigh, tertiary, 0.35)
+    // How much accent is in the ground of what is chosen. With more, its text is no longer 7:1.
+    readonly property real chosenTint: 0.2
+    readonly property color themeSecondaryContainer: currentThemeData.secondaryContainer || blend(surfaceContainerHigh, secondary, chosenTint)
+    readonly property color themeTertiaryContainer: currentThemeData.tertiaryContainer || blend(surfaceContainerHigh, tertiary, chosenTint)
     property color secondaryContainer: Tonal.standApart(themeSecondaryContainer, selectionNeighbors, selectedContainerDistinction)
     property color tertiaryContainer: Tonal.standApart(themeTertiaryContainer, selectionNeighbors, selectedContainerDistinction)
     readonly property real selectedContainerTint: currentThemeData.selectedContainerTint ?? 0.2
@@ -670,8 +674,8 @@ Singleton {
             secondary: secondaryColor,
             tertiary: tertiaryColor,
             primaryContainer: data.softPrimaryContainer || Tonal.softContainer(primaryColor, container, tint),
-            secondaryContainer: data.secondaryContainer || blend(high, secondaryColor, 0.35),
-            tertiaryContainer: data.tertiaryContainer || blend(high, tertiaryColor, 0.35),
+            secondaryContainer: data.secondaryContainer || blend(high, secondaryColor, chosenTint),
+            tertiaryContainer: data.tertiaryContainer || blend(high, tertiaryColor, chosenTint),
             inversePrimary: data.inversePrimary || wallpaperThemeData(!light).primary,
             contrastDark,
             surface: data.surface
@@ -1336,9 +1340,13 @@ Singleton {
     property real iconSizeSmall: 16
     property real iconSizeLarge: 32
     readonly property real iconSizeMedium: 20
+    // What is pressed is at least this large, from the first finger on.
+    // That stays, so that nothing changes its size between a finger and a mouse.
+    property bool fingersUsed: false
+    readonly property real smallestTarget: fingersUsed ? 44 : 0
     readonly property int smallBreakpoint: 480
     readonly property int mediumBreakpoint: 768
-    readonly property real iconButtonSize: 40
+    readonly property real iconButtonSize: Math.max(40, smallestTarget)
     readonly property real minimumTouchTargetSize: 48
     readonly property real listItemHeight: 56
     readonly property real listItemTwoLineHeight: 72
@@ -1364,7 +1372,7 @@ Singleton {
     readonly property real switchThumbPressed: 28
     readonly property real sliderStopSize: 4
     readonly property real sliderTickSize: 3
-    readonly property real menuItemHeight: 40
+    readonly property real menuItemHeight: Math.max(40, smallestTarget)
     readonly property real outlineWidth: 1
     readonly property real outlineWidthFocused: 2
     readonly property real dividerWidth: 1
@@ -1394,9 +1402,9 @@ Singleton {
     readonly property color scrimColor: currentThemeData.scrim || "#000000"
     // A light scrim has to end up below the dim host, so it starts one host step under it
     readonly property color backdropColor: lightSurfaces ? Tonal.dropTone(surfaceLadder.host, Tonal.LIGHT_HOST_DROP) : scrimColor
-    readonly property real buttonHeightXXS: 28
-    readonly property real buttonHeightXS: 32
-    readonly property real buttonHeightS: 40
+    readonly property real buttonHeightXXS: Math.max(28, smallestTarget)
+    readonly property real buttonHeightXS: Math.max(32, smallestTarget)
+    readonly property real buttonHeightS: Math.max(40, smallestTarget)
     readonly property real buttonHeightM: 56
     readonly property real buttonMinWidth: 58
     readonly property real pressScale: 0.98

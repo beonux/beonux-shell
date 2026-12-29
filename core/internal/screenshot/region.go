@@ -28,7 +28,7 @@ const (
 
 const (
 	resizeHandleRadius = 12
-	resizeHitRadius    = resizeHandleRadius + 4
+	resizeHitRadius    = 22 // a finger needs 44 across
 )
 
 type SelectionState struct {
@@ -45,28 +45,22 @@ type SelectionState struct {
 }
 
 type RenderSlot struct {
-	shm                   *ShmBuffer
-	pool                  *client.ShmPool
-	wlBuf                 *client.Buffer
-	busy                  bool
-	backgroundInitialized bool
-	backgroundSource      *ShmBuffer
-	backgroundDragging    bool
-	backgroundCursor      bool
-	backgroundPhase       selectorPhase
-	backgroundHandles     bool
-	backgroundShift       bool
-	overlay               *overlay
+	shm     *ShmBuffer
+	pool    *client.ShmPool
+	wlBuf   *client.Buffer
+	busy    bool
+	painted background
+	overlay *overlay
 }
 
-func (s *RenderSlot) cacheValid(src *ShmBuffer, dragging, cursor bool, phase selectorPhase, handles, shift bool) bool {
-	return s.backgroundInitialized &&
-		s.backgroundSource == src &&
-		s.backgroundDragging == dragging &&
-		s.backgroundCursor == cursor &&
-		s.backgroundPhase == phase &&
-		s.backgroundHandles == handles &&
-		s.backgroundShift == shift
+// background is all that decides what a frame shows below the selection. Its zero value was never painted.
+type background struct {
+	source   *ShmBuffer
+	dragging bool
+	cursor   bool
+	phase    selectorPhase
+	handles  bool
+	shift    bool
 }
 
 type OutputSurface struct {
@@ -90,10 +84,10 @@ type OutputSurface struct {
 	slotPrefault sync.WaitGroup
 	captured     bool
 
-	shown           *overlay
-	framePending    bool
-	redrawQueued    bool
-	committedCursor bool
+	shown        *overlay
+	framePending bool
+	redrawQueued bool
+	committed    background
 }
 
 type PreCapture struct {
@@ -150,6 +144,7 @@ type RegionSelector struct {
 	pointerX           float64
 	pointerY           float64
 	hasTouchPoint      bool
+	hudPressed         string
 	touchPointId       int32
 	preSelect          Region
 	showCapturedCursor bool
@@ -1039,6 +1034,15 @@ func (r *RegionSelector) redrawSurface(os *OutputSurface) {
 	r.renderSurface(os)
 }
 
+// damage tells what the next frame changes on the screen: all of it when the background differs from the
+// one that stands there, whatever this slot was painted with before.
+func (os *OutputSurface) damage(want background, cur *overlay) ([]dirtyRect, bool) {
+	if os.committed != want {
+		return nil, true
+	}
+	return overlayDamage(os.shown, cur), false
+}
+
 func (r *RegionSelector) renderSurface(os *OutputSurface) {
 	srcBuf := r.getSourceBuffer(os)
 	if srcBuf == nil || !os.slotsReady {
@@ -1057,15 +1061,13 @@ func (r *RegionSelector) renderSurface(os *OutputSurface) {
 	switch r.phase {
 	case phaseScroll:
 		r.drawScrollOverlay(os, slot.shm)
-		slot.backgroundInitialized = false
-		slot.backgroundSource = nil
+		slot.painted, os.committed = background{}, background{}
 		slot.overlay, os.shown = nil, nil
 	default:
 		cur := r.overlayFor(os, slot.shm)
 		handles := (r.resizingHandle != handleNone || (r.ctrlHeld && !r.selection.dragging)) && r.selection.hasSelection && r.phase != phaseScroll
-		shift := r.shiftHeld && r.selection.hasSelection
-		switch {
-		case !slot.cacheValid(srcBuf, r.selection.dragging, r.showCapturedCursor, r.phase, handles, shift):
+		want := background{srcBuf, r.selection.dragging, r.showCapturedCursor, r.phase, handles, r.shiftHeld && r.selection.hasSelection}
+		if slot.painted != want {
 			paintDimmedFrame(slot.shm, srcBuf)
 			effectiveScale := 1.0
 			if os.output != nil {
@@ -1073,26 +1075,17 @@ func (r *RegionSelector) renderSurface(os *OutputSurface) {
 			}
 			hudScale := r.hudScale(effectiveScale)
 			r.drawHUD(slot.shm.Data(), slot.shm.Stride, slot.shm.Width, slot.shm.Height, os.screenFormat, hudScale)
-			slot.backgroundInitialized = true
-			slot.backgroundSource = srcBuf
-			slot.backgroundDragging = r.selection.dragging
-			slot.backgroundCursor = r.showCapturedCursor
-			slot.backgroundPhase = r.phase
-			slot.backgroundHandles = handles
-			slot.backgroundShift = shift
-			slot.overlay = nil
-		case r.compositorVersion >= 4:
-			fullDamage = false
-			damage = overlayDamage(os.shown, cur)
-			if os.committedCursor != r.showCapturedCursor {
-				fullDamage = true
-				damage = nil
-			} else if len(damage) == 0 {
+			slot.painted, slot.overlay = want, nil
+		}
+		if r.compositorVersion >= 4 {
+			damage, fullDamage = os.damage(want, cur)
+			if !fullDamage && len(damage) == 0 {
 				return
 			}
 		}
 		r.drawOverlay(os, slot.shm, slot.overlay, cur)
 		slot.overlay, os.shown = cur, cur
+		os.committed = want
 	}
 
 	if os.viewport != nil {
@@ -1131,7 +1124,6 @@ func (r *RegionSelector) renderSurface(os *OutputSurface) {
 		})
 	}
 	_ = os.wlSurface.Commit()
-	os.committedCursor = r.showCapturedCursor
 
 	// Mark this slot as busy until compositor releases it
 	slot.busy = true

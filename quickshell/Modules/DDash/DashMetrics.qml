@@ -11,7 +11,7 @@ Singleton {
     readonly property int defaultGridColumns: 6
     readonly property int minimumGridColumns: 3
     readonly property int maximumGridColumns: 8
-    readonly property real preferredColumnWidth: 128
+    readonly property real preferredColumnWidth: Theme.smallestTarget ? 144 : 128
     readonly property real popoutWidth: widthFor(false)
     readonly property real weekColumnWidth: 28
     readonly property real popoutWidthWide: popoutWidth + weekColumnWidth + Theme.spacingS
@@ -137,7 +137,7 @@ Singleton {
 
     readonly property int gridColumns: panelColumnsFor(overviewId)
     // Cells ignore density so saved layouts and art sizes hold; only the gaps step.
-    readonly property real gridRowUnit: 96
+    readonly property real gridRowUnit: Theme.smallestTarget ? 110 : 96
     readonly property real gridGap: CcMetrics.gridGap
     readonly property real tabMinHeight: heightForRows(minimumTabRows)
     readonly property real tabDefaultHeight: heightForRows(defaultTabRows)

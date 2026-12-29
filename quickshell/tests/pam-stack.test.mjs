@@ -118,3 +118,15 @@ test("fingerprintProbeState maps every probe sample", () => {
     for (const [exitCode, output, pamFprintDetected, expected, name] of cases)
         assert.equal(pam.fingerprintProbeState(exitCode, output, pamFprintDetected), expected, name);
 });
+
+test("a locked account says so, with the minutes that are left", () => {
+    // The two lines of pam_faillock.
+    assert.equal(pam.lockedMinutes("The account is locked due to 3 failed logins."), 0);
+    assert.equal(pam.lockedMinutes("(10 minutes left to unlock)"), 10);
+    assert.equal(pam.lockedMinutes("(1 minute left to unlock)"), 1);
+    for (const other of ["", undefined, "Password: ", "Place your finger on the reader"])
+        assert.equal(pam.lockedMinutes(other), -1);
+    const dialog = readFileSync(new URL("../Modals/PolkitAuthContent.qml", import.meta.url), "utf8");
+    assert.match(dialog, /text: root\.systemMessage/);
+    assert.match(dialog, /labelText: root\.inputPromptLabel \|\| I18n\.tr\("Password"\)/);
+});

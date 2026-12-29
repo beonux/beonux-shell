@@ -227,6 +227,7 @@ fetch:
 check: beonux-shell
 	@python3 scripts/check-diagrams.py
 	python3 scripts/check-readme.py
+	python3 scripts/check-name.py
 	python3 tests/check.py "$(ICONS)"
 	python3 quickshell/tests/run-qml.py logic
 	QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software $(or $(QMLTESTRUNNER),qmltestrunner) -input tests
@@ -259,13 +260,13 @@ demo:
 bench:
 	@bash scripts/bench.sh
 
-.PHONY: coverage
-coverage:
-	@bash scripts/coverage.sh
-
 .PHONY: test
 test: check
 	@python3 -m unittest discover -s tests -v
+
+.PHONY: coverage
+coverage:
+	@python3 scripts/coverage.py 100
 
 .PHONY: lean
 lean:

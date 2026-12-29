@@ -5,9 +5,9 @@ import struct
 from pathlib import Path
 
 expected = [
-    "Contents", "Install", "Requirements", "Quick Start", "The beonux shell ecosystem",
+    "Contents", "Install", "Requirements", "Quick Start", "The Beonux shell ecosystem",
     "Capabilities at a glance", "Ecosystem comparison", "Benchmarks", "Features",
-    "Configuration", "Examples", "When not to use beonux shell", "Development",
+    "Configuration", "Examples", "When not to use Beonux shell", "Development",
     "Security", "Documentation", "Stability guarantees", "License",
 ]
 readme = Path("README.md").read_text(encoding="utf-8")

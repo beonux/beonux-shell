@@ -576,7 +576,8 @@ FocusScope {
                 anchors.top: parent.top
                 anchors.topMargin: 0
 
-                readonly property bool showFileFilters: controller.searchMode === "files"
+                // beonux-search finds by name and text only, so there is nothing to choose.
+                readonly property bool showFileFilters: false
 
                 Behavior on height {
                     NumberAnimation {
@@ -599,7 +600,7 @@ FocusScope {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         Layout.minimumWidth: 0
-                        visible: DSearchService.supportsTypeFilter
+                        visible: false
                         triggerHeight: fileFilterContent.height
                         triggerRadius: Theme.fullRadius(width, triggerHeight)
                         compactMode: true
@@ -705,11 +706,20 @@ FocusScope {
                     return root.parentModal.isClosing ? 0 : 1;
                 }
 
+                PluginAnswer {
+                    id: pluginAnswer
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    controller: root.controller
+                    most: parent.height / 1.618
+                }
+
                 ResultsList {
                     id: resultsList
                     focusReturnTarget: searchField
                     keyForwardTargets: [root]
                     anchors.fill: parent
+                    anchors.topMargin: pluginAnswer.height
                     resizing: actionPanel.animating
                     controller: root.controller
                     leadingSectionHeaderAtBottom: contentHolder.inverted

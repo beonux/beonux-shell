@@ -35,7 +35,7 @@ Column {
             "hoverShape": "cookie4",
             "accent": "green",
             "heading": I18n.tr("Workspaces"),
-            "description": I18n.tr("Scroll between apps with niri and pick a numbered workspace from the bar.", "release highlight description"),
+            "description": I18n.tr("Scroll between apps, and pick a numbered workspace from the bar.", "release highlight description"),
             "target": "dankbar_settings"
         },
         {

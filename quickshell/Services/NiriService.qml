@@ -45,9 +45,25 @@ Singleton {
     // The window whose pill is seen, and where; null when none is.
     property var windowPill: null
 
+    // The screen that a person uses with a finger now; empty after a key or the mouse.
+    property string touchedOutput: ""
+
+    // A finger went into a field for text, or the field is left. A field may be touched again.
+    signal textWanted(bool wanted)
+
+    // The screen that shows a keyboard now; empty when none does.
+    property string keyboardOutput: ""
+    property real keyboardHeight: 0
+
+    // How high the part of this screen is that no keyboard covers.
+    function heightAbove(screen) {
+        return screen.height - (screen.name === keyboardOutput ? keyboardHeight : 0);
+    }
+
     property bool touchpadEnabled: true
     property bool _touchpadStateInitialized: false
     signal touchpadToggled
+    signal shortcutUsed(string keys, string title)
 
     // Not bound to capabilities: they empty on every socket drop and would rewrite input.kdl twice.
     property var configFeatures: []
@@ -524,6 +540,15 @@ Singleton {
             break;
         case 'BeonuxPillChanged':
             windowPill = event.BeonuxPillChanged.pill;
+            break;
+        case 'BeonuxTouchUsed':
+            touchedOutput = event.BeonuxTouchUsed.output ?? "";
+            break;
+        case 'BeonuxTextWanted':
+            textWanted(event.BeonuxTextWanted.wanted);
+            break;
+        case 'BeonuxShortcutUsed':
+            shortcutUsed(event.BeonuxShortcutUsed.keys, event.BeonuxShortcutUsed.title ?? "");
             break;
         case 'ConfigLoaded':
             handleConfigLoaded(event.ConfigLoaded);
@@ -1825,11 +1850,11 @@ window-rule {
         });
     }
 
-    // The ring and the shadow of windows follow light and dark. The colours are Beonux tokens.
+    // The ring and the shadow of windows, and the cards of the overview, follow light and dark. The colours are Beonux tokens.
     function generateNiriColorConfig() {
         if (!CompositorService.isNiri || writeColorProcess.running)
             return;
-        const content = ["// Written by Beonux at every change between light and dark. Do not edit.", "layout {", `    focus-ring { active-color "${Theme.ceramic.window_ring}"; }`, `    shadow { color "${Theme.ceramic.window_shadow}"; }`, "}"].join("\n");
+        const content = ["// Written by Beonux at every change between light and dark. Do not edit.", "layout {", `    focus-ring { active-color "${Theme.ceramic.window_ring}"; }`, `    shadow { color "${Theme.ceramic.window_shadow}"; }`, "}", `overview { backdrop-color "${Theme.ceramic.surface_page}"; }`].join("\n");
         if (content === writeColorProcess.colorContent)
             return;
         const path = Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation)) + "/niri/dms/colors.kdl";

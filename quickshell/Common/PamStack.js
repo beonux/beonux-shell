@@ -149,6 +149,15 @@ function attemptLimitHint(pamTexts, faillockText) {
     return FAILLOCK_DEFAULT_DENY;
 }
 
+// The system tells of a locked account in two lines, in English: that it is locked, then how many minutes are left.
+// The minutes, 0 when it does not say them, and -1 for any other message.
+function lockedMinutes(message) {
+    const left = /\((\d+) minutes? left to unlock\)/i.exec(message || "");
+    if (left)
+        return parseInt(left[1], 10);
+    return /account is (temporarily )?locked/i.test(message || "") ? 0 : -1;
+}
+
 function isLikelyLockoutMessage(message) {
     const lower = (message || "").toLowerCase();
     return lower.includes("account is locked") || lower.includes("too many") || lower.includes("maximum number of");

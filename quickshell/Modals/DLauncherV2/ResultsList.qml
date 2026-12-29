@@ -8,6 +8,7 @@ import qs.DCommon.Common as DCommon
 import qs.DCommon.Widgets
 import qs.Modals.DLauncherV2.Components
 import "../../Common/settings/AppFolders.js" as AppFolders
+import "../../Common/FoundFiles.js" as Found
 import "../../DCommon/Common/WheelInput.js" as WheelInput
 import "LiveSections.js" as Live
 
@@ -1538,6 +1539,9 @@ Item {
             id: emptyColumn
             spacing: Theme.spacingM
 
+            // Nothing was found, and files were not looked at: a person can allow that from here.
+            readonly property bool offersFiles: !DSearchService.slow && !root.controller?.activePluginId && Found.offers(root.controller?.searchMode ?? "all", root.controller?.searchQuery ?? "", DSearchService.dsearchAvailable, DSearchService.filesAllowed)
+
             DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: getEmptyIcon()
@@ -1578,14 +1582,18 @@ Item {
 
                 function getEmptyText() {
                     if (root.controller?.activePluginName)
-                        return I18n.tr("No results found");
+                        return PluginService.pluginInstances[root.controller.activePluginId]?.waiting || I18n.tr("No results found");
+                    if (DSearchService.slow)
+                        return I18n.tr("Searching. The first time takes a little longer.");
+                    if (emptyColumn.offersFiles)
+                        return I18n.tr("Nothing found. Beonux does not look in your files yet.");
                     var mode = root.controller?.searchMode ?? "all";
                     var hasQuery = root.controller?.searchQuery?.length > 0;
 
                     switch (mode) {
                     case "files":
                         if (!DSearchService.dsearchAvailable)
-                            return I18n.tr("File search uses %1 or %2 in Files / kitty").arg("fd").arg("rga");
+                            return I18n.tr("File search is not available");
                         if (!hasQuery)
                             return I18n.tr("Type to search files");
                         if (root.controller.searchQuery.length < 2)
@@ -1606,6 +1614,23 @@ Item {
                     default:
                         return I18n.tr("No results found");
                     }
+                }
+            }
+
+            DButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: !root.controller?.isSearching && !root.controller?.isFileSearching && !!root.controller?.question
+                text: I18n.tr("Ask Beonux AI", "button that asks the assistant what the launcher did not find")
+                onClicked: root.controller.askAssistant()
+            }
+
+            DButton {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: emptyColumn.offersFiles
+                text: I18n.tr("Find my files too", "button that opens the setting which lets search read files")
+                onClicked: {
+                    SystemSettings.open("ai");
+                    root.controller.itemExecuted();
                 }
             }
         }

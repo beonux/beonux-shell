@@ -95,13 +95,6 @@ func awaitNiriScreenshot(events net.Conn, path string) error {
 }
 
 func requestNiriWindowScreenshot(socket, path string, showPointer bool) error {
-	conn, err := net.DialTimeout("unix", socket, 2*time.Second)
-	if err != nil {
-		return fmt.Errorf("connect niri socket: %w", err)
-	}
-	defer conn.Close()
-	_ = conn.SetDeadline(time.Now().Add(3 * time.Second))
-
 	request := map[string]any{
 		"Action": map[string]any{
 			"ScreenshotWindow": map[string]any{
@@ -112,29 +105,42 @@ func requestNiriWindowScreenshot(socket, path string, showPointer bool) error {
 			},
 		},
 	}
+	_, err := askNiri(socket, request)
+	return err
+}
+
+// askNiri sends one request and returns what stands below "Ok".
+func askNiri(socket string, request any) (json.RawMessage, error) {
+	conn, err := net.DialTimeout("unix", socket, 2*time.Second)
+	if err != nil {
+		return nil, fmt.Errorf("connect niri socket: %w", err)
+	}
+	defer conn.Close()
+	_ = conn.SetDeadline(time.Now().Add(3 * time.Second))
+
 	payload, err := json.Marshal(request)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if _, err := conn.Write(append(payload, '\n')); err != nil {
-		return fmt.Errorf("niri request: %w", err)
+		return nil, fmt.Errorf("niri request: %w", err)
 	}
 
 	line, err := bufio.NewReader(conn).ReadBytes('\n')
 	if err != nil {
-		return fmt.Errorf("niri reply: %w", err)
+		return nil, fmt.Errorf("niri reply: %w", err)
 	}
 
 	var reply map[string]json.RawMessage
 	if err := json.Unmarshal(line, &reply); err != nil {
-		return fmt.Errorf("parse niri reply: %w", err)
+		return nil, fmt.Errorf("parse niri reply: %w", err)
 	}
 	if raw, ok := reply["Err"]; ok {
 		var msg string
 		_ = json.Unmarshal(raw, &msg)
-		return fmt.Errorf("niri screenshot: %s", msg)
+		return nil, fmt.Errorf("niri: %s", msg)
 	}
-	return nil
+	return reply["Ok"], nil
 }
 
 func (s *Screenshoter) captureNiriWindow() (*CaptureResult, error) {

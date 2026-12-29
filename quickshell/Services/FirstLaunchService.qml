@@ -5,6 +5,7 @@ import QtCore
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 import qs.Common
 import qs.Services
 
@@ -23,7 +24,10 @@ Singleton {
     readonly property bool shouldShowGreeter: checkComplete && isFirstLaunch && !greeterDismissed
 
     signal greeterRequested
+    signal closeRequested
     signal greeterCompleted
+    // A window of another program has come.
+    signal appOpened
 
     function showGreeter(startPage) {
         requestedStartPage = startPage || 0;
@@ -36,6 +40,15 @@ Singleton {
 
     function showDoctor() {
         showGreeter(1);
+    }
+
+    Connections {
+        target: ToplevelManager.toplevels
+
+        function onObjectInsertedPost(toplevel) {
+            if (toplevel.appId && !Paths.isDmsAppId(toplevel.appId))
+                root.appOpened();
+        }
     }
 
     Component.onCompleted: {

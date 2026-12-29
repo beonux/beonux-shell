@@ -4,7 +4,7 @@ Use one signed and signed-off feature branch per version, starting with `feat/v0
 
 ## Reconciling upstream
 
-The first version is a source snapshot. Keep Dux history separate from the beonux branch. The exact source revision lives in `upstream.lock`. The MIT licence and upstream credits remain in `LICENSE` and `UPSTREAM.md`.
+The first version is a source snapshot. Keep Dux history separate from the Beonux branch. The exact source revision lives in `upstream.lock`. The MIT licence and upstream credits remain in `LICENSE` and `UPSTREAM.md`.
 
 On a clean feature branch, add the remote once with `git remote add upstream https://github.com/duxlabs-dev/dux-shell.git`. Fetch and inspect the changes before applying them.
 
@@ -16,7 +16,7 @@ git diff --stat "$base" upstream/master
 git diff --binary "$base" upstream/master -- core quickshell dux-qml-common dux-qt-runtime | git apply --3way --index
 ```
 
-Resolve conflicts with the beonux UI and review packaging, licensing and workflow changes separately. Refresh the two submodules. Record the reviewed commit using `git rev-parse upstream/master > upstream.lock`. Run `make fetch`, `make check` and `make test-qml`. After committing, `make verify-upstream` checks both submodule pointers against the source revision. Keep contributions to Dux on a separate checkout based on upstream/master.
+Resolve conflicts with the Beonux UI and review packaging, licensing and workflow changes separately. Refresh the two submodules. Record the reviewed commit using `git rev-parse upstream/master > upstream.lock`. Run `make fetch`, `make check` and `make test-qml`. After committing, `make verify-upstream` checks both submodule pointers against the source revision. Keep contributions to Dux on a separate checkout based on upstream/master.
 
 The shared widget changes in `overlay/shell.patch` apply to a staged copy. Compare `build/review.json` before and after, check the current icon tree against `icons.lock` and run the [session checklist](DEVELOPMENT.md). Daily freshness checks run once the workflow is on the default branch.
 

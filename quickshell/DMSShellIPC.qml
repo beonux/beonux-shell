@@ -1737,6 +1737,12 @@ Item {
             return "WELCOME_OPEN_SUCCESS";
         }
 
+        // For a program that needs the room, such as the installer.
+        function close(): string {
+            FirstLaunchService.closeRequested();
+            return "WELCOME_CLOSE_SUCCESS";
+        }
+
         function doctor(): string {
             FirstLaunchService.showDoctor();
             return "WELCOME_DOCTOR_SUCCESS";

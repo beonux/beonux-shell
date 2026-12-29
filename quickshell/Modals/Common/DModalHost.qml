@@ -476,7 +476,7 @@ Item {
     readonly property real alignedY: Theme.snap(frameOwnsConnectedChrome ? _connectedAlignedY : (() => {
             switch (positioning) {
             case "center":
-                return (screenHeight - alignedHeight) / 2;
+                return Math.max(0, ((effectiveScreen ? NiriService.heightAbove(effectiveScreen) : screenHeight) - alignedHeight) / 2);
             case "top-right":
                 return Theme.barHeight + Theme.spacingXS;
             case "custom":

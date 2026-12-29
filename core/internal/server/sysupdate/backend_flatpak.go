@@ -22,21 +22,22 @@ func (flatpakBackend) RunsInTerminal() bool               { return false }
 func (flatpakBackend) IsAvailable(_ context.Context) bool { return commandExists("flatpak") }
 
 func (flatpakBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
-	// Without --no-deps an update needing an uninstalled runtime prompts first, and declining aborts before the table prints.
-	cmd := exec.CommandContext(ctx, "flatpak", "update", "--no-deps")
-	cmd.Stdin = strings.NewReader("n\nn\n") // decline up to 2 installation prompts
-	out, err := cmd.Output()
-	pkgs := parseFlatpakUpdateOutput(string(out), flatpakInstalled(ctx))
-	// Declining the final prompt also exits non-zero, so only a failure without a table is an error.
-	if err != nil && len(pkgs) == 0 {
+	// Without an app there is nothing to ask a store.
+	installed := flatpakInstalled(ctx)
+	if installed != nil && len(installed) == 0 {
+		return nil, nil
+	}
+	// "flatpak update" would answer too, but with no update waiting it loads the catalogue of each store, 55 MB for Flathub.
+	out, err := exec.CommandContext(ctx, "flatpak", "remote-ls", "--updates", "--columns=application,branch,name").Output()
+	if err != nil {
 		if exitErr, ok := errors.AsType[*exec.ExitError](err); ok {
 			if msg := lastNonEmptyLine(string(exitErr.Stderr)); msg != "" {
-				return nil, fmt.Errorf("flatpak update: %s", msg)
+				return nil, fmt.Errorf("flatpak remote-ls: %s", msg)
 			}
 		}
 		return nil, err
 	}
-	return pkgs, nil
+	return parseFlatpakUpdates(string(out), installed), nil
 }
 
 type flatpakInstalledEntry struct {
@@ -44,12 +45,13 @@ type flatpakInstalledEntry struct {
 	branch  string
 }
 
+// The apps of the person and of the system. Nil when flatpak cannot say.
 func flatpakInstalled(ctx context.Context) map[string]flatpakInstalledEntry {
-	m := flatpakListInstalled(ctx, false)
+	m, system := flatpakListInstalled(ctx, false), flatpakListInstalled(ctx, true)
 	if m == nil {
-		m = make(map[string]flatpakInstalledEntry)
+		return system
 	}
-	for k, v := range flatpakListInstalled(ctx, true) {
+	for k, v := range system {
 		if _, exists := m[k]; !exists {
 			m[k] = v
 		}
@@ -116,71 +118,31 @@ func flatpakUpgradeArgv(opts UpgradeOptions) []string {
 	return argv
 }
 
-func parseFlatpakUpdateOutput(text string, installed map[string]flatpakInstalledEntry) []Package {
+// One line for each update: "<app ID>\t<branch>\t<name>".
+func parseFlatpakUpdates(text string, installed map[string]flatpakInstalledEntry) []Package {
 	var pkgs []Package
 	seen := make(map[string]bool)
 	for line := range strings.SplitSeq(text, "\n") {
-		p := parseFlatpakUpdateRow(strings.TrimRight(line, "\r"), installed)
-		if p == nil || seen[p.Ref] {
+		fields := strings.Split(strings.TrimSpace(line), "\t")
+		if len(fields) < 2 || fields[0] == "" {
 			continue
 		}
-		seen[p.Ref] = true
-		pkgs = append(pkgs, *p)
+		ref := fields[0] + "//" + fields[1]
+		if seen[ref] {
+			continue
+		}
+		seen[ref] = true
+		name := fields[0]
+		if len(fields) > 2 && fields[2] != "" {
+			name = fields[2]
+		}
+		pkgs = append(pkgs, Package{
+			Name:        name,
+			Repo:        RepoFlatpak,
+			Backend:     "flatpak",
+			FromVersion: installed[ref].version,
+			Ref:         ref,
+		})
 	}
 	return pkgs
-}
-
-func parseFlatpakUpdateRow(line string, installed map[string]flatpakInstalledEntry) *Package {
-	// Row format: " N.\t<name>\t<appID>\t<branch>\t<op>\t<remote>\t<size>"
-	fields := strings.Split(line, "\t")
-	if len(fields) < 5 {
-		return nil
-	}
-	// First field must look like " N." (optional whitespace, digits, period)
-	rowField := strings.TrimSpace(fields[0])
-	if len(rowField) < 2 || rowField[len(rowField)-1] != '.' {
-		return nil
-	}
-	for _, c := range rowField[:len(rowField)-1] {
-		if c < '0' || c > '9' {
-			return nil
-		}
-	}
-
-	appID := strings.TrimSpace(fields[2])
-	branch := strings.TrimSpace(fields[3])
-	op := strings.TrimSpace(fields[4])
-	if appID == "" || op == "" {
-		return nil
-	}
-	switch op {
-	case "i", "u", "r": // install, update, reinstall
-	default:
-		return nil
-	}
-
-	ref := appID
-	if branch != "" {
-		ref = appID + "//" + branch
-	}
-
-	name := strings.TrimSpace(fields[1])
-	if name == "" {
-		name = appID
-	}
-
-	var from string
-	if op != "i" {
-		if inst, ok := installed[ref]; ok {
-			from = inst.version
-		}
-	}
-
-	return &Package{
-		Name:        name,
-		Repo:        RepoFlatpak,
-		Backend:     "flatpak",
-		FromVersion: from,
-		Ref:         ref,
-	}
 }

@@ -1,7 +1,6 @@
 package screenshot
 
 import (
-	"fmt"
 	"path/filepath"
 
 	"github.com/duxlabs-dev/dux-shell/core/internal/log"
@@ -32,7 +31,7 @@ func SendNotification(result NotifyResult) uint32 {
 
 	var actions []string
 	if result.FilePath != "" {
-		actions = []string{"default", "Open"}
+		actions = []string{"default", say("Open")}
 	}
 
 	hints := map[string]dbus.Variant{
@@ -61,15 +60,15 @@ func SendNotification(result NotifyResult) uint32 {
 		hints["image_path"] = dbus.MakeVariant(result.FilePath)
 	}
 
-	summary := "Screenshot captured"
+	summary := say("Screenshot captured")
 	body := ""
 	switch {
 	case result.FilePath != "" && result.Clipboard:
-		body = fmt.Sprintf("%s\nCopied to clipboard", filepath.Base(result.FilePath))
+		body = filepath.Base(result.FilePath) + "\n" + say("Copied to clipboard")
 	case result.FilePath != "":
 		body = filepath.Base(result.FilePath)
 	case result.Clipboard:
-		body = "Copied to clipboard"
+		body = say("Copied to clipboard")
 	}
 
 	obj := conn.Object(notifyDest, notifyPath)

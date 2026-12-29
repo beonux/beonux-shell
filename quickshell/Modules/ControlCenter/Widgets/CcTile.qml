@@ -23,6 +23,9 @@ Item {
     property real columns: 4
     property real rows: 1
     property bool compact: columns <= 2 && rows === 1
+    // Two columns have room for the name below the symbol.
+    readonly property bool named: compact && !small && columns === 2 && bodyContent === null
+    readonly property real nameLift: named ? -(nameLabel.implicitHeight + Theme.spacingXXS) / 2 : 0
     property bool small: false
     // Set by a background-less Quick tiles group.
     property bool bare: false
@@ -263,6 +266,7 @@ Item {
         DIcon {
             id: compactIcon
             anchors.centerIn: parent
+            anchors.verticalCenterOffset: root.nameLift
             name: root.iconName
             size: root.small ? CcMetrics.iconBoxIconSize : CcMetrics.tileIconSize
             color: root.iconColor
@@ -276,8 +280,24 @@ Item {
             }
         }
 
+        StyledText {
+            id: nameLabel
+            objectName: "tileName"
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: (parent.height + CcMetrics.tileIconSize + Theme.spacingXXS - implicitHeight) / 2
+            width: parent.width - Theme.spacingS * 2
+            text: root.title
+            color: root.contentColor
+            font.pixelSize: Theme.fontSizeSmall
+            font.weight: Theme.fontWeightMedium
+            elide: Text.ElideRight
+            horizontalAlignment: Text.AlignHCenter
+            visible: root.named
+        }
+
         Loader {
             anchors.centerIn: parent
+            anchors.verticalCenterOffset: root.nameLift
             active: root.compact && root.bodyContent === null && root.iconContent !== null
             sourceComponent: root.iconContent
         }
