@@ -22,7 +22,7 @@ jobs:
           echo /usr/lib/qt6/bin >> "$GITHUB_PATH"
       - run: make fetch
       - run: make verify-upstream
-      - run: make check
+      - run: make test bench
       - run: make -C core sync-shell
       - run: make latest
 
