@@ -829,3 +829,21 @@
                  hoverEnabled: true
                  cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
                  enabled: slider.enabled
+--- a/DCommon/Session/PowerMenuView.qml
++++ b/DCommon/Session/PowerMenuView.qml
+@@ -86,7 +86,14 @@
+                         anchors.left: parent.left
+                         height: parent.height
+                         width: parent.width * root.holdProgress
+-                        color: Style.withAlpha(button.tint, Style.stateLayerPressed)
++                        color: Style.withAlpha(button.tint, 0.24)
++
++                        Rectangle {
++                            anchors.right: parent.right
++                            height: parent.height
++                            width: 3
++                            color: button.tint
++                        }
+                     }
+                 }
+ 
