@@ -741,6 +741,9 @@ func (r *RegionSelector) drawScrollBar(data []byte, stride, bufW, bufH int, form
 const (
 	minHUDScale = 1
 	maxHUDScale = 4
+
+	// The room in the bar. With a line of 12 it is 44 high, as a finger needs.
+	hudPadX, hudPadY, hudSpace, hudMargin = 12, 16, 24, 20
 )
 
 func (r *RegionSelector) hudScale(effectiveScale float64) int {
@@ -774,6 +777,7 @@ func textWidth(text string, scale int) int {
 
 type hudItem struct {
 	key, desc string
+	act       string
 }
 
 func (h hudItem) width(scale int) int {
@@ -791,11 +795,11 @@ func (r *RegionSelector) hudItems() []hudItem {
 	}
 
 	return []hudItem{
-		{say(captureKey), say("capture")},
-		{"Ctrl+C", say("copy")},
-		{"Ctrl", say("resize/move")},
-		{"P", say(cursorLabel + " cursor")},
-		{say("Esc"), say("cancel")},
+		{say(captureKey), say("capture"), hudCapture},
+		{"Ctrl+C", say("copy"), hudCopy},
+		{"Ctrl", say("resize/move"), hudAdjust},
+		{"P", say(cursorLabel + " cursor"), hudCursor},
+		{say("Esc"), say("cancel"), hudCancel},
 	}
 }
 
@@ -805,8 +809,8 @@ func (r *RegionSelector) hudDimensions(bufW, bufH, scale int) (hudX, hudY, hudW,
 	}
 	scale = scaleFactor(float64(scale))
 	charH := fontCharH * scale
-	padding, itemSpacing := 12*scale, 24*scale
-	margin := 20 * scale
+	padding, itemSpacing := hudPadX*scale, hudSpace*scale
+	margin := hudMargin * scale
 
 	items := r.hudItems()
 	totalW := 0
@@ -818,7 +822,7 @@ func (r *RegionSelector) hudDimensions(bufW, bufH, scale int) (hudX, hudY, hudW,
 	}
 
 	hudW = totalW + padding*2
-	hudH = charH + padding*2
+	hudH = charH + hudPadY*scale*2
 	hudX = (bufW - hudW) / 2
 	hudY = bufH - hudH - margin
 	return hudX, hudY, hudW, hudH
@@ -835,10 +839,10 @@ func (r *RegionSelector) drawHUD(data []byte, stride, bufW, bufH int, format uin
 	r.fillRect(data, stride, bufW, bufH, hudX, hudY, hudW, hudH,
 		style.BackgroundR, style.BackgroundG, style.BackgroundB, style.BackgroundA, format)
 
-	padding, itemSpacing := 12*scale, 24*scale
+	itemSpacing := hudSpace * scale
 	items := r.hudItems()
 
-	tx, ty := hudX+padding, hudY+padding
+	tx, ty := hudX+hudPadX*scale, hudY+hudPadY*scale
 	for i, item := range items {
 		r.drawTextScaled(data, stride, bufW, bufH, tx, ty, item.key,
 			style.AccentR, style.AccentG, style.AccentB, format, scale)

@@ -28,7 +28,7 @@ const (
 
 const (
 	resizeHandleRadius = 12
-	resizeHitRadius    = resizeHandleRadius + 4
+	resizeHitRadius    = 22 // a finger needs 44 across
 )
 
 type SelectionState struct {
@@ -150,6 +150,7 @@ type RegionSelector struct {
 	pointerX           float64
 	pointerY           float64
 	hasTouchPoint      bool
+	hudPressed         string
 	touchPointId       int32
 	preSelect          Region
 	showCapturedCursor bool
