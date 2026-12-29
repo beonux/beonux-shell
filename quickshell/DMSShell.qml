@@ -12,9 +12,11 @@ import qs.Modules.Notifications.Popup
 import qs.Modules.OSD
 import qs.Modules.TouchKeyboard
 import qs.Modules.WindowPill
+import qs.Modules.Agent
 import qs.Modules.Settings.DisplayConfig
 import qs.Modules.Wellbeing
 import qs.Services
+import "Common/Agent.js" as Agent
 
 Item {
     id: root
@@ -429,6 +431,25 @@ Item {
     }
 
     TouchKeyboard {}
+
+    LazyLoader {
+        active: Agent.asks(NiriService.agent)
+
+        component: AgentQuestion {
+            // The loader ends a moment after the question does.
+            agent: NiriService.agent ?? ({ serial: 0, name: "", program: "" })
+        }
+    }
+
+    Variants {
+        model: Agent.there(NiriService.agent) ? Quickshell.screens : []
+
+        delegate: AgentCapsule {
+            required property var modelData
+            screen: modelData
+            agent: NiriService.agent ?? ({ name: "" })
+        }
+    }
 
     LazyLoader {
         active: NiriService.windowPill !== null

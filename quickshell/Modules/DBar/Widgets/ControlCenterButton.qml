@@ -341,7 +341,7 @@ BasePill {
         case "printer":
             return root.showPrinterIcon && CupsService.cupsAvailable && root.hasPrintJobs();
         case "idleInhibitor":
-            return root.showIdleInhibitorIcon && SessionService.idleInhibited;
+            return root.showIdleInhibitorIcon && (SessionService.idleInhibited || NiriService.awakeApp !== "");
         case "doNotDisturb":
             return root.showDoNotDisturbIcon && SessionData.doNotDisturb;
         default:

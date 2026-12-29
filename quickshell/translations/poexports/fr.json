@@ -12564,5 +12564,35 @@
   },
   "wifi network status, network has a saved profile": {
     "Saved": "Enregistré"
+  },
+  "question about an agent, %1 is its name": {
+    "%1 wants to see your screen": "%1 souhaite voir votre écran"
+  },
+  "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": {
+    "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes jusqu’à ce que vous l’arrêtiez. Il ne peut ni cliquer ni écrire. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
+  },
+  "question about an agent, %1 is the file of a program": {
+    "Started by %1": "Lancé par %1"
+  },
+  "Don't Allow": {
+    "Don't Allow": "Ne pas autoriser"
+  },
+  "Allow Looking": {
+    "Allow Looking": "Autoriser à voir"
+  },
+  "an agent that may not see the screen now, %1 is its name": {
+    "%1 waits": "%1 attend"
+  },
+  "an agent, %1 is its name": {
+    "%1 sees your screen": "%1 voit votre écran"
+  },
+  "Continue": {
+    "Continue": "Continuer"
+  },
+  "keys that stop an agent": {
+    "Super + Alt + Escape": "Super + Alt + Échap"
+  },
+  "status of Keep Awake, %1 is an app such as Video Player": {
+    "By %1": "Par %1"
   }
 }

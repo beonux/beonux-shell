@@ -45,6 +45,14 @@ Singleton {
     // The window whose pill is seen, and where; null when none is.
     property var windowPill: null
 
+    // The agent that asks to see the desktop or sees it, and how that stands; null when there is none.
+    property var agent: null
+
+    // The app that keeps the screen awake, such as one that plays a film; empty when none does. The person's own switch
+    // is another matter: it stays as they left it, also when the film ends or the app crashes.
+    property string awakeApp: ""
+    readonly property string awakeName: awakeApp ? Paths.appNameFor(awakeApp, DesktopEntries.heuristicLookup(Paths.moddedAppId(awakeApp))) : ""
+
     // The screen that a person uses with a finger now; empty after a key or the mouse.
     property string touchedOutput: ""
 
@@ -542,6 +550,12 @@ Singleton {
             break;
         case 'BeonuxPillChanged':
             windowPill = event.BeonuxPillChanged.pill;
+            break;
+        case 'BeonuxAgentChanged':
+            agent = event.BeonuxAgentChanged.agent;
+            break;
+        case 'BeonuxAwake':
+            awakeApp = event.BeonuxAwake.app ?? "";
             break;
         case 'BeonuxTouchUsed':
             touchedOutput = event.BeonuxTouchUsed.output ?? "";
