@@ -83,6 +83,28 @@ func TestBeonuxCheckOffersTheNewVersionAndReportsBusFailures(t *testing.T) {
 	}
 }
 
+func TestAVersionThatFailedItsTrialIsNotOfferedAgain(t *testing.T) {
+	note := filepath.Join(t.TempDir(), "failed-version")
+	before := failedVersionFile
+	t.Cleanup(func() { failedVersionFile = before })
+	failedVersionFile = note
+	for _, tt := range []struct {
+		note, offered string
+		want          int
+	}{{"", "0.0.2", 1}, {"0.0.2\nthe login screen keeps restarting\n", "0.0.2", 0}, {"0.0.2\n", "0.0.3", 1}} {
+		if tt.note != "" {
+			if err := os.WriteFile(note, []byte(tt.note), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		fakeCommands(t, map[string]string{"busctl": `echo '{"type":"s","data":["` + tt.offered + `"]}'`})
+		got, err := beonuxBackend{}.CheckUpdates(context.Background())
+		if err != nil || len(got) != tt.want {
+			t.Errorf("%q after the note %q: %v, %v", tt.offered, tt.note, got, err)
+		}
+	}
+}
+
 func TestBeonuxUpgradeTriesTheUpdateOnce(t *testing.T) {
 	record := filepath.Join(t.TempDir(), "called")
 	fakeCommands(t, map[string]string{"beonux-update": `echo "$@" >> ` + record})
