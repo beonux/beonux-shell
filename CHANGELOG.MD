@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- A message has a fine edge, so you see where it ends when it lies on a window of the same colour.
 - Nobody on the internet is asked where this computer is. The automatic place of the weather and of the evening colours
   is the city of your time zone. It was a question to ip-api.com without encryption.
 - The launcher opens a file or folder whose whole path you type, such as `~/Notes` or `/etc/hosts`, also when it may not

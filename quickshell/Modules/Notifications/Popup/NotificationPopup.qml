@@ -682,8 +682,8 @@ Item {
             anchors.margins: content.cardInset
             radius: win.connectedFrameMode ? Theme.connectedSurfaceRadius : NotificationMetrics.popupRadius
             color: "transparent"
-            border.color: win.connectedFrameMode ? Theme.withAlpha(BlurService.borderColor, 0) : BlurService.borderColor
-            border.width: win.connectedFrameMode ? 0 : BlurService.borderWidth
+            border.color: win.connectedFrameMode ? Theme.withAlpha(BlurService.standaloneBorderColor, 0) : BlurService.standaloneBorderColor
+            border.width: win.connectedFrameMode ? 0 : BlurService.standaloneBorderWidth
             z: 100
         }
 
