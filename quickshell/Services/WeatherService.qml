@@ -651,6 +651,12 @@ Singleton {
     function findLocationOfCoordinates(lat, lon) {
         if (root.location && !root.movedFrom(root.location, lat, lon))
             return;
+        // Without GeoClue the place is the city of the time zone, whose name is known here. No service is asked for it.
+        const here = ClockPlaceService.here();
+        if (here && !root.movedFrom(here, lat, lon)) {
+            findLocationByClock();
+            return;
+        }
         // Use coordinates immediately for weather; resolve city name in parallel with fallbacks
         setLocation(lat, lon, I18n.tr("Local Weather"), "");
         fetchWeather(lat, lon);

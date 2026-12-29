@@ -37,3 +37,21 @@ test("the weather follows the clock only from the city it starts with", () => {
     const session = readFileSync(new URL("../Common/SessionData.qml", import.meta.url), "utf8");
     assert.ok(session.includes(`property string weatherLocation: "${Place.firstWeather}"`));
 });
+
+test("the city of the time zone is named without asking a service on the internet", () => {
+    const weather = readFileSync(new URL("../Services/WeatherService.qml", import.meta.url), "utf8");
+    const start = weather.indexOf("function findLocationOfCoordinates(lat, lon) {");
+    const body = weather.slice(weather.indexOf("{", start) + 1, weather.indexOf("\n    }", start));
+    const places = { paris: [48.8667, 2.3333], near: [48.87, 2.334], home: [48.7, 2.1] };
+    const asked = place => {
+        const calls = [];
+        const root = { location: null, movedFrom: (from, lat, lon) => Math.abs(from.latitude - lat) > 0.01 || Math.abs(from.longitude - lon) > 0.01 };
+        const note = name => () => calls.push(name);
+        const run = new Function("root", "ClockPlaceService", "I18n", "findLocationByClock", "setLocation", "fetchWeather", "resolveCityName", "lat", "lon", body);
+        run(root, { here: () => ({ latitude: 48.8667, longitude: 2.3333, city: "Paris" }) }, { tr: text => text }, note("clock"), note("place"), note("weather"), note("internet"), ...place);
+        return calls;
+    };
+    assert.deepEqual(asked(places.paris), ["clock"]);
+    assert.deepEqual(asked(places.near), ["clock"]);
+    assert.deepEqual(asked(places.home), ["place", "weather", "internet"]);
+});
