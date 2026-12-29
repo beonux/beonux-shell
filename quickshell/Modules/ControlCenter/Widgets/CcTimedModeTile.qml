@@ -17,7 +17,7 @@ CcTile {
         if (!active)
             return "";
         if (appName !== "")
-            return I18n.tr("By %1", "status of Keep Awake, %1 is an app such as Video Player").arg(appName);
+            return I18n.tr("%1 keeps the screen on", "status of Keep Awake, %1 is an app such as Video Player").arg(appName);
         if (untilMs <= 0)
             return I18n.tr("On");
         return I18n.tr("Until %1", "standalone tile status, %1 is a clock time").arg(Format.formatUntil(untilMs, SettingsData.use24HourClock));

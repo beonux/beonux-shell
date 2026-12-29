@@ -12593,6 +12593,6 @@
     "Super + Alt + Escape": "Super + Alt + Échap"
   },
   "status of Keep Awake, %1 is an app such as Video Player": {
-    "By %1": "Par %1"
+    "%1 keeps the screen on": "%1 garde l’écran allumé"
   }
 }
