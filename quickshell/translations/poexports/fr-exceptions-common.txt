@@ -1,0 +1,3 @@
+# The same for the shared parts in dux-qml-common, whose table is not ours to change.
+# The folder that a file is in, not a place on a map.
+word: Location

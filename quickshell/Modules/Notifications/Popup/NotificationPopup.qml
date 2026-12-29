@@ -226,7 +226,6 @@ Item {
 
     function closeTransientUi() {
         transientSurfaces.closeAll();
-        popupContextMenuLoader.active = false;
     }
 
     NotificationActions {
@@ -352,12 +351,11 @@ Item {
         }
     }
     Component.onCompleted: {
+        descriptionExpanded = !SettingsData.notificationPopupPrivacyMode && (notificationData?.startExpanded ?? false);
         heightMotion.snapTo(targetAlignedHeight);
         allocatedAlignedHeight = targetAlignedHeight;
         layoutHeight = targetAlignedHeight;
         _inlineGeometryReady = true;
-        if (SettingsData.notificationPopupPrivacyMode)
-            descriptionExpanded = false;
         if (!hasValidData)
             forceExit();
     }
@@ -734,10 +732,11 @@ Item {
                         privacyMode: SettingsData.notificationPopupPrivacyMode
                         bodyInvokesAction: win.bodyClickInvokesAction
                         persistImage: true
+                        reserveActionRow: true
                         showClose: true
-                        revealControls: win.hovered || win.contextMenuActive
+                        transientSurfaceTracker: transientSurfaces
+                        popupSurface: win.surface
                         contentOpacity: swipe.contentOpacity
-                        dismissText: I18n.tr("Clear")
                         animateHeight: false
                         outerRadius: win.connectedFrameMode ? Theme.connectedSurfaceRadius : NotificationMetrics.popupRadius
                         color: "transparent"
@@ -770,14 +769,6 @@ Item {
                                 return;
                             }
                             win.dismissPopupReliably();
-                        }
-                        onContextMenuRequested: (x, y) => {
-                            popupContextMenuLoader.active = true;
-                            const menu = popupContextMenuLoader.item;
-                            if (!menu)
-                                return;
-                            const point = mapToItem(null, x, y);
-                            menu.showAt(point.x + (win.surface?.bandX ?? 0), point.y + (win.surface?.bandY ?? 0), win.screen);
                         }
                     }
                 }
@@ -976,18 +967,13 @@ Item {
         }
     }
 
-    Connections {
-        target: popupContextMenuLoader.item
-        ignoreUnknownSignals: true
-
-        function onVisibleChanged() {
-            if (!notificationData?.timer || exiting || _isDestroying)
-                return;
-            if (win.contextMenuActive) {
-                notificationData.timer.stop();
-            } else if (!cardHoverHandler.hovered && notificationData.popup) {
-                notificationData.timer.restart();
-            }
+    onContextMenuActiveChanged: {
+        if (!notificationData?.timer || exiting || _isDestroying)
+            return;
+        if (contextMenuActive) {
+            notificationData.timer.stop();
+        } else if (!cardHoverHandler.hovered && notificationData.popup) {
+            notificationData.timer.restart();
         }
     }
 
@@ -997,24 +983,5 @@ Item {
         interval: Math.max(600, NotificationMetrics.exitDuration + NotificationMetrics.heightDuration + Theme.shortDuration)
         repeat: false
         onTriggered: finalizeExit("watchdog")
-    }
-
-    Loader {
-        id: popupContextMenuLoader
-        active: false
-
-        sourceComponent: NotificationContextMenu {
-            transientSurfaceTracker: transientSurfaces
-            dismissText: notificationCard.dismissText
-            notification: notificationData
-            onAppMuted: {
-                if (notificationData && !win.exiting)
-                    NotificationService.dismissNotification(notificationData);
-            }
-            onDismissRequested: {
-                if (notificationData && !win.exiting)
-                    NotificationService.permanentlyDismissNotification(notificationData);
-            }
-        }
     }
 }

@@ -24,3 +24,11 @@ test("every text of the shell has a French one", () => {
     assert.ok(all.length > 1000, String(all.length));
     assert.deepEqual([...new Set(all.filter(text => !french.has(text)))], []);
 });
+
+test("the names of the keys for fingers are French, for a screen reader", () => {
+    const names = new Set([...read("Common/TouchKeyboard.js").matchAll(/named\("([^"]+)"/g)].map(match => match[1]));
+    const keys = JSON.parse(read("translations/poexports/fr.json")).key;
+    assert.equal(names.size, 14);
+    assert.deepEqual([...names].filter(name => !keys[name]), []);
+    assert.equal(keys.Tab, "Tab", "not the tab of a browser");
+});

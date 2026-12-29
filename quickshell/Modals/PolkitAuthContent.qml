@@ -45,7 +45,7 @@ DDialog {
     focus: true
 
     title: I18n.tr("Authentication Required")
-    supportingText: root.currentFlow?.message ?? ""
+    Accessible.description: root.currentFlow?.message ?? ""
     iconName: "lock"
     acceptEnabled: !root.isLoading
     onRejected: cancelAuth()
@@ -149,6 +149,17 @@ DDialog {
         printErrors: false
         onLoaded: root.passwordAuthPamText = text()
         onLoadFailed: root.passwordAuthPamText = ""
+    }
+
+    // Beonux: it names what is asked for, such as a website, so it is as easy to read as the title.
+    StyledText {
+        text: root.currentFlow?.message ?? ""
+        textFormat: Text.PlainText
+        font.pixelSize: Theme.fontSizeMedium
+        color: Theme.onSurface
+        width: parent.width
+        wrapMode: Text.Wrap
+        visible: text !== ""
     }
 
     StyledText {

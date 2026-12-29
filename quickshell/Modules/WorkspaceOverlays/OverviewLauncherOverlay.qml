@@ -348,7 +348,7 @@ Scope {
                     }
 
                     readonly property int baseWidth: overlayWindow.useSpotlightStyle ? LauncherMetrics.spotlightWidth : LauncherMetrics.sizeWidth(SettingsData.dankLauncherV2Size)
-                    readonly property int baseHeight: LauncherMetrics.sizeHeight(SettingsData.dankLauncherV2Size, Theme.outlineWidth, LauncherMetrics.footerShown(SettingsData.dankLauncherV2Size))
+                    readonly property int baseHeight: LauncherMetrics.sizeHeight(SettingsData.dankLauncherV2Size, Math.max(Theme.outlineWidth, LauncherMetrics.borderWidth), LauncherMetrics.footerShown(SettingsData.dankLauncherV2Size))
                     readonly property real cornerRadius: overlayWindow.useSpotlightStyle ? LauncherMetrics.spotlightRadius(width) : Theme.windowRadius
                     readonly property real bottomRadius: overlayWindow.useSpotlightStyle ? LauncherMetrics.spotlightBottomRadius(width, height) : cornerRadius
                     width: Math.min(baseWidth, overlayWindow.screen.width - LauncherMetrics.screenMargin)
@@ -410,8 +410,8 @@ Scope {
                         radius: spotlightContainer.cornerRadius
                         bottomLeftRadius: spotlightContainer.bottomRadius
                         bottomRightRadius: spotlightContainer.bottomRadius
-                        border.color: Theme.outlineMedium
-                        border.width: overlayWindow.useSpotlightStyle ? 0 : 1
+                        border.color: LauncherMetrics.borderColor
+                        border.width: overlayWindow.useSpotlightStyle ? 0 : Math.max(1, LauncherMetrics.borderWidth)
                     }
 
                     FocusScope {

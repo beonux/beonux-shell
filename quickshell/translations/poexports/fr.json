@@ -776,6 +776,9 @@
   "Allow": {
     "Allow": "Autoriser"
   },
+  "Allow %1 during Do Not Disturb": {
+    "Allow %1 during Do Not Disturb": "Autoriser %1 pendant Ne pas déranger"
+  },
   "Allow %1 in Do Not Disturb": {
     "Allow %1 in Do Not Disturb": "Autoriser %1 en mode Ne pas déranger"
   },
@@ -838,9 +841,6 @@
   },
   "Alt + Shift shortcuts in apps and keybinds stop working.": {
     "Alt + Shift shortcuts in apps and keybinds stop working.": "Les raccourcis Alt + Maj dans les applications et les raccourcis clavier cessent de fonctionner."
-  },
-  "AltGr": {
-    "key": "AltGr"
   },
   "Alternative (OR)": {
     "Alternative (OR)": "Alternatif (OR)"
@@ -1008,7 +1008,7 @@
     "Applying auto-login on startup...": "Application de la connexion automatique au démarrage…"
   },
   "Apps": {
-    "Apps": "Applis"
+    "Apps": "Applications"
   },
   "Apps & widgets": {
     "Apps & widgets": "Applications et widgets"
@@ -1030,6 +1030,9 @@
   },
   "Apps that register global shortcuts appear here.": {
     "Apps that register global shortcuts appear here.": "Les applications qui enregistrent des raccourcis globaux apparaissent ici."
+  },
+  "Apps whose notifications are dropped entirely. Unblock to remove.": {
+    "Apps whose notifications are dropped entirely. Unblock to remove.": "Applications dont les notifications sont toutes ignorées. Débloquez-les pour les retirer."
   },
   "Apps with notification popups muted. Unmute or delete to remove.": {
     "Apps with notification popups muted. Unmute or delete to remove.": "Applications dont les popups de notification sont en sourdine. Réactivez-les ou supprimez-les pour les retirer de la liste."
@@ -1343,9 +1346,6 @@
   "Backlight device": {
     "Backlight device": "Périphérique de rétroéclairage"
   },
-  "Backspace": {
-    "key": "Retour arrière"
-  },
   "Balance": {
     "Balance": "Balance"
   },
@@ -1454,6 +1454,9 @@
   "Black": {
     "Black": "Black"
   },
+  "Block": {
+    "Block": "Bloquer"
+  },
   "Block %1 in Do Not Disturb": {
     "Block %1 in Do Not Disturb": "Bloquer %1 en mode Ne pas déranger"
   },
@@ -1471,6 +1474,9 @@
   },
   "Blocked": {
     "Blocked": "Bloqué"
+  },
+  "Blocked apps": {
+    "Blocked apps": "Applications bloquées"
   },
   "Bloom": {
     "Bloom": "Éclosion"
@@ -2078,6 +2084,9 @@
   "Clear camera notch": {
     "Clear camera notch": ""
   },
+  "Clear from history": {
+    "Clear from history": "Effacer de l’historique"
+  },
   "Click": {
     "Click": "Clic"
   },
@@ -2180,6 +2189,9 @@
   "Cloned MAC address": {
     "Cloned MAC address": "Adresse MAC clonée"
   },
+  "Close (keep in history)": {
+    "Close (keep in history)": "Fermer (garder dans l’historique)"
+  },
   "Close Active Window": {
     "Close Active Window": "Fermer la fenêtre active"
   },
@@ -2191,6 +2203,9 @@
   },
   "Close Window": {
     "Close Window": "Fermer la fenêtre"
+  },
+  "Close all": {
+    "Close all": "Tout fermer"
   },
   "Close on window focus": {
     "Close on window focus": "Fermer quand une fenêtre prend le focus"
@@ -2639,9 +2654,6 @@
   "Critical warning": {
     "Critical warning": "Avertissement critique"
   },
-  "Ctrl": {
-    "key": "Ctrl"
-  },
   "Ctrl+%1 is used for password editing": {
     "Ctrl+%1 is used for password editing": "Ctrl+%1 est utilisé pour l’édition du mot de passe"
   },
@@ -2695,6 +2707,9 @@
   },
   "Curve": {
     "Curve": "Courbe"
+  },
+  "Custom": {
+    "Custom": "Personnalisé"
   },
   "Custom / None": {
     "Custom / None": "Personnalisé / Aucun"
@@ -2755,6 +2770,9 @@
   },
   "Cycles open windows": {
     "Cycles open windows": "Parcourt les fenêtres ouvertes"
+  },
+  "D": {
+    "D": "J"
   },
   "DDC/CI monitor": {
     "DDC/CI monitor": "Moniteur DDC/CI"
@@ -3033,7 +3051,7 @@
     "Details for \"%1\"": "Détails pour « %1 »"
   },
   "Device": {
-    "Device": "Périphérique"
+    "Device": "Appareil"
   },
   "Device connections": {
     "Device connections": "Connexions des périphériques"
@@ -3045,7 +3063,7 @@
     "Device paired": "Périphérique appairé"
   },
   "Devices": {
-    "Devices": "Périphériques"
+    "Devices": "Appareils"
   },
   "Dew point": {
     "Dew point": "Point de rosée"
@@ -3285,7 +3303,7 @@
     "Dock moved to %1": "Dock déplacé vers %1"
   },
   "Dock window": {
-    "Dock window": "Fenêtre ancrée"
+    "Dock window": "Ancrer la fenêtre"
   },
   "Docked": {
     "Docked": "Ancré"
@@ -3330,8 +3348,7 @@
     "Dots": "Points"
   },
   "Down": {
-    "Down": "Bas",
-    "key": "Bas"
+    "Down": "Bas"
   },
   "Download": {
     "Download": "Réception"
@@ -3588,9 +3605,6 @@
   "Endpoint": {
     "Endpoint": "Point de terminaison"
   },
-  "Enter": {
-    "key": "Entrée"
-  },
   "Enter 6-digit passkey": {
     "Enter 6-digit passkey": "Saisir la clé à 6 chiffres"
   },
@@ -3663,9 +3677,6 @@
   "Errors": {
     "Errors": "Erreurs"
   },
-  "Esc": {
-    "key": "Échap"
-  },
   "Estimated time": {
     "Estimated time": "Temps estimé"
   },
@@ -3676,7 +3687,7 @@
     "European (EAQI)": "Européen (EAQI)"
   },
   "European Air Quality Index. The highlighted marker shows the category: good, fair, moderate, poor, very poor, or extremely poor.": {
-    "European Air Quality Index. The highlighted marker shows the category: good, fair, moderate, poor, very poor, or extremely poor.": "Indice européen de qualité de l’air. Le repère en couleur indique la catégorie : bon, moyen, modéré, mauvais, très mauvais ou extrêmement mauvais."
+    "European Air Quality Index. The highlighted marker shows the category: good, fair, moderate, poor, very poor, or extremely poor.": "Indice européen de qualité de l’air. Le repère en couleur indique la catégorie : bon, moyen, modéré, mauvais, très mauvais ou extrêmement mauvais."
   },
   "Evenly space tabs": {
     "Evenly space tabs": "Espacer les onglets uniformément"
@@ -4860,9 +4871,6 @@
   "Hide instead of black out": {
     "Hide instead of black out": ""
   },
-  "Hide keyboard": {
-    "key": "Masquer le clavier"
-  },
   "Hide map": {
     "Hide map": ""
   },
@@ -4871,6 +4879,9 @@
   },
   "Hide popups from screen shares": {
     "Hide popups from screen shares": ""
+  },
+  "Hide private content from screen shares": {
+    "Hide private content from screen shares": "Masquer le contenu privé pendant le partage d’écran"
   },
   "Hide until typing": {
     "Hide until typing": "Masquer jusqu’à la saisie"
@@ -5735,8 +5746,7 @@
     "Leaves the overview when DMS launches an app or focuses a window": "Quitte la vue d’ensemble quand DMS lance une application ou active une fenêtre"
   },
   "Left": {
-    "Left": "Gauche",
-    "key": "Gauche"
+    "Left": "Gauche"
   },
   "Left Center": {
     "Left Center": "Au centre à gauche"
@@ -6019,6 +6029,9 @@
   },
   "Lyrics providers": {
     "Lyrics providers": "Fournisseurs de paroles"
+  },
+  "M": {
+    "M": "M"
   },
   "M3 Expressive motion sized by surface": {
     "M3 Expressive motion sized by surface": "Mouvement M3 Expressive dimensionné selon la surface"
@@ -6587,6 +6600,9 @@
   "Mute popups for %1": {
     "Mute popups for %1": "Popup en sourdine pour %1"
   },
+  "Mute, block and priority rules per app": {
+    "Mute, block and priority rules per app": "Règles de silence, de blocage et de priorité par application"
+  },
   "Mute, ignore and priority rules per app": {
     "Mute, ignore and priority rules per app": "Règles de sourdine, d’ignorance et de priorité par application"
   },
@@ -6725,9 +6741,6 @@
   "Next input method": {
     "Next input method": "Méthode de saisie suivante"
   },
-  "Next layout": {
-    "key": "Disposition suivante"
-  },
   "Next page": {
     "Next page": "Page suivante"
   },
@@ -6812,6 +6825,9 @@
   "No application selected": {
     "No application selected": "Aucune application sélectionnée"
   },
+  "No apps blocked. Use Block in a notification's ⋯ menu to add one here.": {
+    "No apps blocked. Use Block in a notification's ⋯ menu to add one here.": "Aucune application bloquée."
+  },
   "No apps found": {
     "No apps found": "Aucune appli trouvée"
   },
@@ -6820,6 +6836,9 @@
   },
   "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.": {
     "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.": "Aucune application en sourdine. Faites un clic droit sur une notification et choisissez « Mettre les popups en sourdine » pour en ajouter une ici."
+  },
+  "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.": {
+    "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.": "Aucune application en silence. Pour en ajouter une, utilisez le menu ⋯ d’une notification."
   },
   "No auto HDR": {
     "No auto HDR": "Pas de HDR auto"
@@ -7232,6 +7251,12 @@
   "Notification popups": {
     "Notification popups": "Popups de notification"
   },
+  "Notification popups, the notification center and the clipboard history stay on your screen but are blacked out in screen shares and recordings": {
+    "Notification popups, the notification center and the clipboard history stay on your screen but are blacked out in screen shares and recordings": "Les notifications, leur centre et l’historique du presse-papiers restent sur votre écran, mais apparaissent en noir dans les partages d’écran et les enregistrements"
+  },
+  "Notification popups, the notification center and the clipboard history stay on your screen but are left out of screen shares and recordings": {
+    "Notification popups, the notification center and the clipboard history stay on your screen but are left out of screen shares and recordings": "Les notifications, leur centre et l’historique du presse-papiers restent sur votre écran, mais sont absents des partages d’écran et des enregistrements"
+  },
   "Notification rules": {
     "Notification rules": "Règles de notification"
   },
@@ -7270,6 +7295,9 @@
   },
   "Numeric (M/D)": {
     "Numeric (M/D)": "Numérique (M/J)"
+  },
+  "OK": {
+    "OK": "OK"
   },
   "OS Logo": {
     "OS Logo": "Logo de l’OS"
@@ -7638,7 +7666,7 @@
     "Overrides": "Remplacements"
   },
   "Overview": {
-    "Overview": "Aperçu"
+    "Overview": "Vue d’ensemble"
   },
   "Own share": {
     "Own share": "Part propre"
@@ -7668,7 +7696,7 @@
     "PIN": "PIN"
   },
   "PM2.5 %1 µg/m³": {
-    "PM2.5 %1 µg/m³": "PM2,5 : %1 µg/m³"
+    "PM2.5 %1 µg/m³": "PM2,5 : %1 µg/m³"
   },
   "Package name (e.g., docker)": {
     "Package name (e.g., docker)": "Nom du paquet (ex. : docker)"
@@ -7698,7 +7726,7 @@
     "Paints the compact island black so it blends with the camera notch": ""
   },
   "Pair": {
-    "Pair": "Appairer"
+    "Pair": "Jumeler"
   },
   "Pair Bluetooth Device": {
     "Pair Bluetooth Device": "Appairer un périphérique Bluetooth"
@@ -7983,7 +8011,7 @@
     "Please write a name for your new %1 session": "Entrer un nom pour votre nouvelle session %1"
   },
   "Plugged in": {
-    "Plugged in": "Branché"
+    "Plugged in": "Sur secteur"
   },
   "Plugin": {
     "Plugin": "Plugin"
@@ -8574,7 +8602,7 @@
     "Redraws only what changed on screen": "Ne redessine que ce qui a changé à l’écran"
   },
   "Reduce motion": {
-    "Reduce motion": "Réduire les animations"
+    "Reduce motion": "Réduire les mouvements"
   },
   "Refraction": {
     "Refraction": "Réfraction"
@@ -8904,8 +8932,7 @@
     "Revision": "Révision"
   },
   "Right": {
-    "Right": "Droite",
-    "key": "Droite"
+    "Right": "Droite"
   },
   "Right Center": {
     "Right Center": "Au centre à droite"
@@ -9510,6 +9537,9 @@
   "Set as default": {
     "Set as default": ""
   },
+  "Set by a notification rule": {
+    "Set by a notification rule": "Défini par une règle de notification"
+  },
   "Set by activity": {
     "Set by activity": "Défini par l’activité"
   },
@@ -9608,9 +9638,6 @@
   },
   "Shell animations": {
     "Shell animations": "Animations du shell"
-  },
-  "Shift": {
-    "key": "Maj"
   },
   "Shift+Enter to copy": {
     "Shift+Enter to copy": "Maj+Entrée pour copier"
@@ -10107,9 +10134,6 @@
   "Sources for plugins and themes. Registries are git repositories with a plugins/ or themes/ directory.": {
     "Sources for plugins and themes. Registries are git repositories with a plugins/ or themes/ directory.": "Sources des plugins et des thèmes. Les dépôts sont des dépôts git contenant un dossier plugins/ ou themes/."
   },
-  "Space": {
-    "key": "Espace"
-  },
   "Space reserved for editing\nFinish to apply the selected height.": {
     "Space reserved for editing\nFinish to apply the selected height.": "Espace réservé pour l’édition\nTerminez pour appliquer la hauteur sélectionnée."
   },
@@ -10277,6 +10301,9 @@
   },
   "Stop": {
     "Stop": "Arrêter"
+  },
+  "Stop allowing %1 during Do Not Disturb": {
+    "Stop allowing %1 during Do Not Disturb": "Ne plus autoriser %1 pendant Ne pas déranger"
   },
   "Stop ignoring %1": {
     "Stop ignoring %1": "Ne plus ignorer %1"
@@ -10543,8 +10570,7 @@
     "Systemd unit": "Unité systemd"
   },
   "Tab": {
-    "Tab": "Onglet",
-    "key": "Tab"
+    "Tab": "Onglet"
   },
   "Table": {
     "Table": "Table"
@@ -10910,7 +10936,7 @@
     "Thunderstorm with Hail": "Orage avec grêle"
   },
   "Tile": {
-    "Tile": "Tuile"
+    "Tile": "Mosaïque"
   },
   "Tile Horizontally": {
     "Tile Horizontally": "Mosaïque horizontale"
@@ -11066,7 +11092,7 @@
     "Too many attempts - locked out": "Trop de tentatives – verrouillé"
   },
   "Too many wrong passwords. Minutes until you can try again: %1": {
-    "Too many wrong passwords. Minutes until you can try again: %1": "Trop de mots de passe incorrects. Minutes avant un nouvel essai : %1"
+    "Too many wrong passwords. Minutes until you can try again: %1": "Trop de mots de passe incorrects. Minutes avant un nouvel essai : %1"
   },
   "Too many wrong passwords. Wait before you try again": {
     "Too many wrong passwords. Wait before you try again": "Trop de mots de passe incorrects. Attendez avant de réessayer"
@@ -11219,13 +11245,16 @@
     "US (AQI)": "États-Unis (AQI)"
   },
   "US Air Quality Index. The highlighted marker shows the category: good, moderate, unhealthy for sensitive groups, unhealthy, very unhealthy, or hazardous.": {
-    "US Air Quality Index. The highlighted marker shows the category: good, moderate, unhealthy for sensitive groups, unhealthy, very unhealthy, or hazardous.": "Indice américain de qualité de l’air. Le repère en couleur indique la catégorie : bon, modéré, mauvais pour les personnes sensibles, mauvais pour la santé, très mauvais pour la santé ou dangereux."
+    "US Air Quality Index. The highlighted marker shows the category: good, moderate, unhealthy for sensitive groups, unhealthy, very unhealthy, or hazardous.": "Indice américain de qualité de l’air. Le repère en couleur indique la catégorie : bon, modéré, mauvais pour les personnes sensibles, mauvais pour la santé, très mauvais pour la santé ou dangereux."
   },
   "UV Index": {
     "UV Index": "Indice UV"
   },
   "Unavailable": {
     "Unavailable": "Indisponible"
+  },
+  "Unblock": {
+    "Unblock": "Débloquer"
   },
   "Uncategorized": {
     "Uncategorized": "Sans catégorie"
@@ -11265,6 +11294,9 @@
   },
   "Uninstalling: %1": {
     "Uninstalling: %1": "Désinstallation : %1"
+  },
+  "Unknown": {
+    "Unknown": "Inconnu"
   },
   "Unknown App": {
     "Unknown App": "Application inconnue"
@@ -11360,8 +11392,7 @@
     "Untrusted VPN certificate": "Certificat VPN non approuvé"
   },
   "Up": {
-    "Up": "Haut",
-    "key": "Haut"
+    "Up": "Haut"
   },
   "Up %1": {
     "Up %1": "Actif depuis %1"
@@ -12281,6 +12312,22 @@
   },
   "greetd is not using the DMS greeter yet.": {
     "greetd is not using the DMS greeter yet.": "greetd n’utilise pas encore l’écran de connexion DMS."
+  },
+  "key": {
+    "AltGr": "AltGr",
+    "Backspace": "Retour arrière",
+    "Ctrl": "Ctrl",
+    "Down": "Bas",
+    "Enter": "Entrée",
+    "Esc": "Échap",
+    "Hide keyboard": "Masquer le clavier",
+    "Left": "Gauche",
+    "Next layout": "Disposition suivante",
+    "Right": "Droite",
+    "Shift": "Maj",
+    "Space": "Espace",
+    "Tab": "Tab",
+    "Up": "Haut"
   },
   "keyboard tab key name": {
     "Tab": "Tab"

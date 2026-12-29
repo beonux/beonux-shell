@@ -1,5 +1,17 @@
 # beonux shell 0.0.1 (unreleased)
 
+- "Hide while sharing the screen" works: messages, the message centre and the clipboard are on your screen and not on the one that others see (with a part from Dux Shell pull request 4726).
+- Every message has a visible button for its menu: silence the app for a time, let it through Do Not Disturb, or clear the message. It opened with the right button of a mouse only (from Dux Shell pull request 4427). There is no Block, because nothing could undo it.
+- The buttons on a message are always seen. They appeared under a mouse pointer only.
+- The window that asks for an administrator writes what is asked for, such as a website, as clearly as its title.
+- Holding Shut down or Restart shows clearly how far it is.
+- The list of people at the sign-in screen no longer offers an empty window of options.
+- Repaired as Dux Shell people reported it: issues 3879, 3883, 3931, 4735 and 4852. Taken from its pull requests, with their authors named in the commits: 4568, 4622, 4803, 4817, 4823, 4827, 4847 and 4851.
+- A check on GitHub holds the French texts to the words and the style of [beonux-i18n](https://github.com/beonux/beonux-i18n).
+- The part that draws the windows gives back the memory of closed windows, and a picture that does not arrive no longer blocks the others (from Dux Shell).
+- A hint is always plain text, and closing the system monitor cannot stop the shell (from Dux Shell). Seven of our patches for touch are gone, because Dux Shell has the same change now.
+- A message keeps its words and its colour while it fades out, and the Dock no longer asks itself for its size when its icons grow (from Dux Shell).
+- French says the names of the special keys on the keyboard for fingers, and one word for one thing: Vue d’ensemble, Jumeler, Sur secteur, Appareils, Mosaïque.
 - One command sets the wallpaper for the dark and the light look together: `dms ipc call wallpaper setPair <dark> <light>`.
 - The lock screen covers the new photos as strongly as any other picture, so its text stays readable over a bright sun or snow.
 - Return in an empty password field sends nothing, on the lock screen and in the window that asks for an administrator. It counted as a wrong password, and five of them locked the account.

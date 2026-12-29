@@ -25,7 +25,8 @@ Item {
     property Component overlayContent: popoutHandle.overlayContent
     property alias overlayLoader: overlayLoader
     property string _attachedScreenName: ""
-    readonly property var surface: IdleSurfaces.surfaceFor("popout", _attachedScreenName)
+    readonly property string surfaceKind: popoutHandle.privateContent ? "popout-private" : "popout"
+    readonly property var surface: IdleSurfaces.surfaceFor(surfaceKind, _attachedScreenName)
     readonly property bool attached: _attachedScreenName !== ""
     readonly property var contentWindow: attached ? surface : null
     readonly property bool dragPassthrough: popoutHandle?.dragPassthrough ?? false
@@ -617,14 +618,19 @@ Item {
     }
 
     function _present() {
-        _presentPending = false;
         shouldBeVisible = true;
+        _presentPending = false;
         if (morphTravelEnabled)
             _retargetMorphTravel();
-        Qt.callLater(() => {
-            if (root.shouldBeVisible)
-                root._keyboardReady = true;
-        });
+        const targetSurface = IdleSurfaces.surfaceFor(surfaceKind, root.screen?.name ?? "");
+        if (targetSurface && targetSurface.WlrLayershell.keyboardFocus !== WlrKeyboardFocus.None) {
+            root._keyboardReady = true;
+        } else {
+            Qt.callLater(() => {
+                if (root.shouldBeVisible)
+                    root._keyboardReady = true;
+            });
+        }
         // A connected popout registered itself in _open() before shouldBeVisible flipped.
         if (connected)
             PopoutManager.popoutChanged();
@@ -1346,7 +1352,7 @@ Item {
             _detach();
             return;
         }
-        const target = IdleSurfaces.surfaceFor("popout", name);
+        const target = IdleSurfaces.surfaceFor(surfaceKind, name);
         if (!target)
             return;
         if (_attachedScreenName !== name)

@@ -1318,7 +1318,9 @@ var LOCAL_SPEC = {
         def: ""
     },
     notepadFontSize: {
-        def: 14
+        def: 14,
+        min: 8,
+        max: 48
     },
     notificationSummaryFontSize: {
         def: 0

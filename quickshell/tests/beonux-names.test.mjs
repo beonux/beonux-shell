@@ -29,7 +29,7 @@ test("separate Dux apps keep their own names", () => {
 });
 
 test("no translated text about the shell shows its upstream name", () => {
-    for (const locale of readdirSync(folder)) {
+    for (const locale of readdirSync(folder).filter(name => name.endsWith(".json"))) {
         for (const bucket of Object.values(JSON.parse(readFileSync(new URL(locale, folder), "utf8"))))
             for (const [term, text] of Object.entries(bucket))
                 if (typeof text === "string" && /\bDMS\b/.test(term))

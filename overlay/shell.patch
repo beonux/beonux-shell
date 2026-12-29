@@ -829,84 +829,19 @@
                  hoverEnabled: true
                  cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
                  enabled: slider.enabled
---- a/DCommon/FileBrowser/FileItemSurface.qml
-+++ b/DCommon/FileBrowser/FileItemSurface.qml
-@@ -98,6 +98,7 @@
-
-     TapHandler {
-         acceptedButtons: Qt.MiddleButton
-+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-         enabled: !surface.renaming
-         onTapped: surface.view.itemMiddleClicked(surface.index)
-     }
---- a/DCommon/FileBrowser/FileColumnHeader.qml
-+++ b/DCommon/FileBrowser/FileColumnHeader.qml
-@@ -166,6 +166,7 @@
-
-     TapHandler {
-         acceptedButtons: Qt.RightButton
-+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-         gesturePolicy: TapHandler.ReleaseWithinBounds
-         onTapped: point => header.columnsMenuRequested(point.position.x, point.position.y)
-     }
---- a/DCommon/FileBrowser/FilePlaceRow.qml
-+++ b/DCommon/FileBrowser/FilePlaceRow.qml
-@@ -107,6 +107,7 @@
-
-     TapHandler {
-         acceptedButtons: Qt.MiddleButton
-+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-         onTapped: row.middleClicked()
-     }
-
---- a/DCommon/FileBrowser/FileBrowserView.qml
-+++ b/DCommon/FileBrowser/FileBrowserView.qml
-@@ -419,6 +419,7 @@
-
-                 TapHandler {
-                     acceptedButtons: Qt.RightButton
-+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                     onTapped: point => {
-                         root.focusRequested();
-                         const pos = paneBackground.mapToItem(root, point.position.x, point.position.y);
---- a/DCommon/FileBrowser/PathPill.qml
-+++ b/DCommon/FileBrowser/PathPill.qml
-@@ -40,11 +40,13 @@
-
-     TapHandler {
-         acceptedButtons: Qt.MiddleButton
-+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-         onTapped: pill.middleClicked()
-     }
-
-     TapHandler {
-         acceptedButtons: Qt.RightButton
-+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-         onTapped: point => pill.menuRequested(point.position.x, point.position.y)
-     }
-
---- a/DCommon/Widgets/DTabStrip.qml
-+++ b/DCommon/Widgets/DTabStrip.qml
-@@ -617,11 +617,13 @@
-
-                     TapHandler {
-                         acceptedButtons: Qt.MiddleButton
-+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                         onTapped: row.closeRequested(tab.index)
+--- a/DCommon/Session/PowerMenuView.qml
++++ b/DCommon/Session/PowerMenuView.qml
+@@ -87,5 +87,12 @@
+                         height: parent.height
+                         width: parent.width * root.holdProgress
+-                        color: Style.withAlpha(button.tint, Style.stateLayerPressed)
++                        color: Style.withAlpha(button.tint, 0.24)
++
++                        Rectangle {
++                            anchors.right: parent.right
++                            height: parent.height
++                            width: 3
++                            color: button.tint
++                        }
                      }
-
-                     TapHandler {
-                         acceptedButtons: Qt.RightButton
-+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                         onTapped: eventPoint => tab.requestMenu(eventPoint.position)
-                     }
-
---- a/DCommon/Widgets/DListItem.qml
-+++ b/DCommon/Widgets/DListItem.qml
-@@ -89,5 +89,6 @@
-
-     TapHandler {
-         acceptedButtons: Qt.RightButton
-+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-         onTapped: eventPoint => root.contextMenuRequested(eventPoint.position.x, eventPoint.position.y)
-     }
+                 }

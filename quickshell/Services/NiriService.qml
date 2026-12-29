@@ -1344,7 +1344,7 @@ blur {
 }`;
     }
 
-    // niri 26.04 has no kind="hide", so the popup is blacked out instead
+    // niri 26.04 has no kind="hide", so the surfaces are blacked out instead
     function popupScreencastRule() {
         if (typeof SettingsData === "undefined" || !SettingsData.notificationHideFromScreenShare)
             return "";
@@ -1352,7 +1352,7 @@ blur {
         return `
 
 layer-rule {
-    match namespace="^dms:notification-popup$"
+    match namespace="^dms:(notification-popup|notification-center-modal|clipboard|popout-private)$"
     block-out-from "screencast"${kind}
 }`;
     }
@@ -1458,7 +1458,24 @@ window-rule {
             writeAlttabProcess.running = true;
         }
 
+        const privateContent = dmsWarning + privateRules();
+        if (_lastGeneratedPrivateContent !== privateContent) {
+            _lastGeneratedPrivateContent = privateContent;
+            const privatePath = niriDmsDir + "/private.kdl";
+            Proc.runCommand("niri-write-private", ["sh", "-c", replaceFileCommand(privatePath, privateContent)], (output, exitCode) => reportConfigWrite("private", privatePath, exitCode, output));
+        }
+
         ensureDmsConfigFiles(niriDmsDir);
+    }
+
+    property string _lastGeneratedPrivateContent: ""
+
+    // Beonux: the image includes this file and not layout.kdl. makiniri takes one plain name for each match.
+    function privateRules() {
+        if (typeof SettingsData === "undefined" || !SettingsData.notificationHideFromScreenShare)
+            return "";
+        const names = ["notification-popup", "notification-center-modal", "clipboard", "popout-private"];
+        return ["layer-rule {", ...names.map(name => `    match namespace="^dms:${name}$"`), '    block-out-from "screencast"', "}\n"].join("\n");
     }
 
     property bool _dmsConfigFilesEnsured: false
@@ -1481,9 +1498,9 @@ window-rule {
             _overviewRulePending = true;
             return;
         }
-        if (!supports("type-in-overview"))
-            return;
-        Proc.runCommand("niri-ensure-overview-rule", ["sh", "-c", `grep -qs focus-on-type-in-overview "\${XDG_CONFIG_HOME:-\$HOME/.config}/niri/dms/windowrules.kdl" || "${Proc.dmsBin}" config windowrules reorder niri "[]"`]);
+        // niri rejects its whole config over a rule it does not know, so an older niri needs the rule gone
+        const wrong = supports("type-in-overview") ? "!" : "";
+        Proc.runCommand("niri-ensure-overview-rule", ["sh", "-c", `if ${wrong} grep -qsE '^[[:space:]]*focus-on-type-in-overview' "\${XDG_CONFIG_HOME:-\$HOME/.config}/niri/dms/windowrules.kdl"; then "${Proc.dmsBin}" config windowrules reorder niri "[]"; fi`]);
     }
 
     function generateNiriBlurrule() {

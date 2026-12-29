@@ -26,6 +26,20 @@ jobs:
       - run: make -C core sync-shell
       - run: make latest
 
+  french:
+    name: French
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: git submodule update --init --depth 1 dux-qml-common
+      - name: Install the check of beonux-i18n
+        run: cargo install --locked --git https://github.com/beonux/beonux-i18n --rev 94cb00fda4decb9b42efc8e5211ca5d1d852262e beonux-i18n
+      - run: beonux-i18n check --except quickshell/translations/poexports/fr-exceptions.txt quickshell/translations/poexports/fr.json
+      - run: beonux-i18n check --except quickshell/translations/poexports/fr-exceptions-common.txt dux-qml-common/DCommon/translations/poexports/fr.json
+
   python:
     name: Python lint (ruff)
     runs-on: ubuntu-24.04

@@ -158,6 +158,8 @@ Item {
 
     readonly property bool useHyprlandFocusGrab: CompositorService.useHyprlandFocusGrab
     readonly property var effectiveScreen: contentWindow.screen
+    // A window reused on another screen can report its previous screen after it maps.
+    property var _requestedScreen: null
     readonly property real screenWidth: effectiveScreen?.width ?? Theme.mediumBreakpoint * 2
     readonly property real screenHeight: effectiveScreen?.height ?? Theme.mediumBreakpoint
     readonly property real freeHeight: effectiveScreen ? NiriService.heightAbove(effectiveScreen) : screenHeight
@@ -266,23 +268,8 @@ Item {
     readonly property color backgroundColor: connectedSurfaceOverride ? Theme.connectedSurfaceColor : Theme.floatingWindowSurface
     readonly property real cornerRadius: connectedSurfaceOverride ? Theme.connectedSurfaceRadius : spotlight ? LauncherMetrics.spotlightRadius(modalWidth) : Theme.cornerRadiusXL
     readonly property real frameBottomRadius: spotlight && !connectedSurfaceOverride ? LauncherMetrics.spotlightBottomRadius(modalWidth, _contentImplicitH) : cornerRadius
-    readonly property color borderColor: {
-        if (!SettingsData.dankLauncherV2BorderEnabled)
-            return Theme.outlineMedium;
-        switch (SettingsData.dankLauncherV2BorderColor) {
-        case "primary":
-            return Theme.primary;
-        case "secondary":
-            return Theme.secondary;
-        case "outline":
-            return Theme.outline;
-        case "surfaceText":
-            return Theme.onSurface;
-        default:
-            return Theme.primary;
-        }
-    }
-    readonly property int borderWidth: SettingsData.dankLauncherV2BorderEnabled && !spotlight ? SettingsData.dankLauncherV2BorderThickness : 0
+    readonly property color borderColor: LauncherMetrics.borderColor
+    readonly property int borderWidth: spotlight ? 0 : LauncherMetrics.borderWidth
     readonly property color effectiveBorderColor: connectedSurfaceOverride ? Theme.withAlpha(borderColor, 0) : borderColor
     readonly property int effectiveBorderWidth: connectedSurfaceOverride ? 0 : borderWidth
     readonly property int paintedBorderWidth: connected ? (frameOwnsConnectedChrome ? 0 : effectiveBorderWidth) : Math.max(borderWidth, BlurService.borderWidth)
@@ -577,6 +564,7 @@ Item {
 
         if (focusedScreen) {
             contentWindow.screen = focusedScreen;
+            _requestedScreen = focusedScreen;
         }
 
         if (!preserveFluid) {
@@ -614,6 +602,7 @@ Item {
 
     function _openFloating(query, mode) {
         const focusedScreen = CompositorService.getFocusedScreen();
+        _requestedScreen = focusedScreen;
         if (focusedScreen && contentWindow.screen !== focusedScreen) {
             spotlightOpen = false;
             isClosing = false;
@@ -768,6 +757,14 @@ Item {
         }
     }
 
+    DOtherScreensDismiss {
+        id: otherScreens
+        hostScreen: root._requestedScreen ?? root.effectiveScreen
+        layer: root.effectiveLauncherLayer
+        active: root.spotlightOpen
+        onBackgroundClicked: root.attemptUserCancel()
+    }
+
     KeyboardFocusState {
         id: keyboardFocusState
         active: root.keyboardActive
@@ -776,7 +773,8 @@ Item {
 
     HyprlandFocusGrab {
         id: focusGrab
-        windows: [contentWindow].concat(transientSurfaces.focusWindows)
+        // Hyprland may hand the keyboard to any surface in a grab's first commit, so the catchers join only once it is active.
+        windows: active ? [contentWindow].concat(otherScreens.windows, transientSurfaces.focusWindows) : [contentWindow].concat(transientSurfaces.focusWindows)
         active: root.useHyprlandFocusGrab && !PopoutManager.screenshotActive && (root.connected ? root.spotlightOpen : root.keyboardActive)
 
         onCleared: {
@@ -817,6 +815,7 @@ Item {
 
         _releaseModalChrome();
         contentWindow.screen = newScreen;
+        _requestedScreen = newScreen;
     }
 
     PanelWindow {
