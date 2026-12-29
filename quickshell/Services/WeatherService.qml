@@ -453,12 +453,12 @@ Singleton {
             return null;
         }
         const value = SettingsData.useFahrenheit ? (fahrenheit ?? Math.round(celsius * (9 / 5) + 32)) : celsius;
-        const unit = unitsShort ? "°" : (SettingsData.useFahrenheit ? "°F" : "°C");
+        const unit = unitsShort ? "°" : (SettingsData.useFahrenheit ? "\u00a0°F" : "\u00a0°C");
         return includeUnits ? value + unit : value;
     }
 
     function currentTempText(unitsShort = true) {
-        const unit = unitsShort ? "°" : (SettingsData.useFahrenheit ? "°F" : "°C");
+        const unit = unitsShort ? "°" : (SettingsData.useFahrenheit ? "\u00a0°F" : "\u00a0°C");
         if (!weather.available)
             return "--" + unit;
         return (SettingsData.useFahrenheit ? weather.tempF : weather.temp) + unit;

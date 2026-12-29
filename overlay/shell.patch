@@ -903,11 +903,10 @@
 
 --- a/DCommon/Widgets/DListItem.qml
 +++ b/DCommon/Widgets/DListItem.qml
-@@ -89,6 +89,7 @@
+@@ -89,5 +89,6 @@
 
      TapHandler {
          acceptedButtons: Qt.RightButton
 +        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
          onTapped: eventPoint => root.contextMenuRequested(eventPoint.position.x, eventPoint.position.y)
      }
-
