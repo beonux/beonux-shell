@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The battery has the colours of the look again, and its sign stands upright (from Dux Shell).
 - The picture tool works with a finger alone: the entries of its bar can be pressed, a tap chooses a window, and the corners of the area are easier to take. It starts from the launcher and from the control centre.
 - A tile of the control centre has its name on it. It showed only a symbol, and the name when the pointer stood on it.
 - With several screens, none starts with an empty wallpaper any more (from Dux Shell).
