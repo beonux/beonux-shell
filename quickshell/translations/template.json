@@ -1,12 +1,5 @@
 [
   {
-    "term": " (%1 left)",
-    "translation": "",
-    "context": " (%1 left)",
-    "reference": "",
-    "comment": "notification menu, %1 = remaining time until a timed mute expires"
-  },
-  {
     "term": "%1 %2",
     "translation": "",
     "context": "%1 %2",
@@ -385,6 +378,13 @@
     "comment": "keybinds toast, %1 is the binds file path"
   },
   {
+    "term": "%1 is quiet for 1 hour",
+    "translation": "",
+    "context": "%1 is quiet for 1 hour",
+    "reference": "",
+    "comment": "said after the bell on a message was pressed, %1 is the app name"
+  },
+  {
     "term": "%1 is running and will create duplicate Bluetooth players. Disable it with: %2",
     "translation": "",
     "context": "%1 is running and will create duplicate Bluetooth players. Disable it with: %2",
@@ -425,6 +425,13 @@
     "context": "%1 jobs",
     "reference": "",
     "comment": "plural, %1 is a count of print jobs"
+  },
+  {
+    "term": "%1 keeps the screen on",
+    "translation": "",
+    "context": "%1 keeps the screen on",
+    "reference": "",
+    "comment": "status of Keep Awake, %1 is an app such as Video Player"
   },
   {
     "term": "%1 keeps your desktop running. Ending it will likely break your session. If it misbehaves, restarting it is the safer fix.",
@@ -623,6 +630,13 @@
     "comment": ""
   },
   {
+    "term": "%1 sees your screen",
+    "translation": "",
+    "context": "%1 sees your screen",
+    "reference": "",
+    "comment": "an agent, %1 is its name"
+  },
+  {
     "term": "%1 still uses it",
     "translation": "",
     "context": "%1 still uses it",
@@ -672,6 +686,13 @@
     "comment": "theme browser badge, plural, %1 is a count of theme variants"
   },
   {
+    "term": "%1 waits",
+    "translation": "",
+    "context": "%1 waits",
+    "reference": "",
+    "comment": "an agent that may not see the screen now, %1 is its name"
+  },
+  {
     "term": "%1 wallpaper  •  %2 / %3",
     "translation": "",
     "context": "%1 wallpaper  •  %2 / %3",
@@ -684,6 +705,13 @@
     "context": "%1 wallpapers  •  %2 / %3",
     "reference": "",
     "comment": "plural, %1 is a count, %2 current page, %3 total pages"
+  },
+  {
+    "term": "%1 wants to see your screen",
+    "translation": "",
+    "context": "%1 wants to see your screen",
+    "reference": "",
+    "comment": "question about an agent, %1 is its name"
   },
   {
     "term": "%1 weeks ago",
@@ -943,20 +971,6 @@
     "context": "A floating companion that works alongside any bar layout",
     "reference": "",
     "comment": "bar settings: what the dot is"
-  },
-  {
-    "term": "A modern desktop shell for Wayland",
-    "translation": "",
-    "context": "A modern desktop shell for Wayland",
-    "reference": "",
-    "comment": "greeter welcome page tagline"
-  },
-  {
-    "term": "A new window layout with tabs, navigation controls, and a status bar.",
-    "translation": "",
-    "context": "A new window layout with tabs, navigation controls, and a status bar.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "A newer dms binary is installed.",
@@ -1596,6 +1610,13 @@
     "comment": "create user admin toggle description, %1 is a group name"
   },
   {
+    "term": "Adjust the volume, silence notifications or switch to light mode in one place.",
+    "translation": "",
+    "context": "Adjust the volume, silence notifications or switch to light mode in one place.",
+    "reference": "",
+    "comment": "release highlight description"
+  },
+  {
     "term": "Adjustment",
     "translation": "",
     "context": "Adjustment",
@@ -1799,9 +1820,9 @@
     "comment": "firewall rule action | verb, confirm button granting a user greeter access"
   },
   {
-    "term": "Allow %1 in Do Not Disturb",
+    "term": "Allow %1 during Do Not Disturb",
     "translation": "",
-    "context": "Allow %1 in Do Not Disturb",
+    "context": "Allow %1 during Do Not Disturb",
     "reference": "",
     "comment": "notification menu action, %1 is the app name"
   },
@@ -1811,6 +1832,13 @@
     "context": "Allow LAN access",
     "reference": "",
     "comment": "Tailscale allow LAN access toggle"
+  },
+  {
+    "term": "Allow Looking",
+    "translation": "",
+    "context": "Allow Looking",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Allow TLS 1.0 and 1.1",
@@ -2016,6 +2044,13 @@
     "comment": "bar widget picker: island widget blocked by an island-layout bar sharing a display"
   },
   {
+    "term": "An administrator password is needed to run %1",
+    "translation": "",
+    "context": "An administrator password is needed to run %1",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "An uninstallation is already in progress",
     "translation": "",
     "context": "An uninstallation is already in progress",
@@ -2084,13 +2119,6 @@
     "context": "Annotate region captures",
     "reference": "",
     "comment": "screenshot settings toggle, open the drawing editor on a selected region before it is saved"
-  },
-  {
-    "term": "Annotation",
-    "translation": "",
-    "context": "Annotation",
-    "reference": "",
-    "comment": "release highlight title"
   },
   {
     "term": "Anonymous",
@@ -2387,6 +2415,13 @@
     "comment": "global shortcuts settings page empty state"
   },
   {
+    "term": "Apps whose notifications are dropped entirely. Unblock to remove.",
+    "translation": "",
+    "context": "Apps whose notifications are dropped entirely. Unblock to remove.",
+    "reference": "",
+    "comment": "notification rules blocked apps card subtitle"
+  },
+  {
     "term": "Apps with notification popups muted. Unmute or delete to remove.",
     "translation": "",
     "context": "Apps with notification popups muted. Unmute or delete to remove.",
@@ -2476,6 +2511,13 @@
     "context": "Ascending",
     "reference": "",
     "comment": "sort direction, smallest value first"
+  },
+  {
+    "term": "Ask Beonux AI",
+    "translation": "",
+    "context": "Ask Beonux AI",
+    "reference": "",
+    "comment": "button that asks the assistant what the launcher did not find"
   },
   {
     "term": "Asleep",
@@ -3042,7 +3084,7 @@
     "translation": "",
     "context": "Back",
     "reference": "",
-    "comment": "button to return to the widget list | greeter back button"
+    "comment": "button to return to the widget list"
   },
   {
     "term": "Backend",
@@ -3099,13 +3141,6 @@
     "context": "Background dim",
     "reference": "",
     "comment": "lock screen setting, how much the wallpaper is darkened"
-  },
-  {
-    "term": "Background image",
-    "translation": "",
-    "context": "Background image",
-    "reference": "",
-    "comment": "greeter wallpaper description"
   },
   {
     "term": "Background, corners, spacing, widget style",
@@ -3241,6 +3276,13 @@
     "comment": "CPU nominal frequency"
   },
   {
+    "term": "Based on %1",
+    "translation": "",
+    "context": "Based on %1",
+    "reference": "",
+    "comment": "about page credit, %1 is the upstream project"
+  },
+  {
     "term": "Battery",
     "translation": "",
     "context": "Battery",
@@ -3318,6 +3360,13 @@
     "comment": "Hint under a media player option that only affects the Bento player style"
   },
   {
+    "term": "Beonux %1 is ready",
+    "translation": "",
+    "context": "Beonux %1 is ready",
+    "reference": "",
+    "comment": "notification title, %1 is a version such as 0.0.2"
+  },
+  {
     "term": "Beonux Dusk / Porcelain Neovim theme via %1",
     "translation": "",
     "context": "Beonux Dusk / Porcelain Neovim theme via %1",
@@ -3339,11 +3388,25 @@
     "comment": ""
   },
   {
-    "term": "Beonux is an immutable, verified CachyOS + niri workstation designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.",
+    "term": "Beonux Sans for reading, Beonux Sans Mono for the terminal.",
     "translation": "",
-    "context": "Beonux is an immutable, verified CachyOS + niri workstation designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.",
+    "context": "Beonux Sans for reading, Beonux Sans Mono for the terminal.",
+    "reference": "",
+    "comment": "release highlight description"
+  },
+  {
+    "term": "Beonux is an immutable, verified workstation based on CachyOS designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.",
+    "translation": "",
+    "context": "Beonux is an immutable, verified workstation based on CachyOS designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Beonux window manager",
+    "translation": "",
+    "context": "Beonux window manager",
+    "reference": "",
+    "comment": "link to the source code"
   },
   {
     "term": "Best match",
@@ -3395,11 +3458,11 @@
     "comment": "dark theme style option | shadow color option | wallpaper background color option"
   },
   {
-    "term": "Block %1 in Do Not Disturb",
+    "term": "Block",
     "translation": "",
-    "context": "Block %1 in Do Not Disturb",
+    "context": "Block",
     "reference": "",
-    "comment": "notification menu action, %1 is the app name"
+    "comment": "notification rule action option"
   },
   {
     "term": "Block Out From",
@@ -3437,6 +3500,13 @@
     "comment": "adjective, bluetooth device status"
   },
   {
+    "term": "Blocked apps",
+    "translation": "",
+    "context": "Blocked apps",
+    "reference": "",
+    "comment": "notification settings card title, list of blocked apps"
+  },
+  {
     "term": "Bloom",
     "translation": "",
     "context": "Bloom",
@@ -3461,6 +3531,13 @@
     "term": "Bluetooth",
     "translation": "",
     "context": "Bluetooth",
+    "reference": "",
+    "comment": "bluetooth status"
+  },
+  {
+    "term": "Bluetooth is off",
+    "translation": "",
+    "context": "Bluetooth is off",
     "reference": "",
     "comment": "bluetooth status"
   },
@@ -3822,6 +3899,13 @@
     "comment": "plugin browser window title"
   },
   {
+    "term": "Browse the web",
+    "translation": "",
+    "context": "Browse the web",
+    "reference": "",
+    "comment": "welcome window tip title"
+  },
+  {
     "term": "Browse, install, registries",
     "translation": "",
     "context": "Browse, install, registries",
@@ -3913,13 +3997,6 @@
     "comment": "process column: total CPU time used"
   },
   {
-    "term": "CPU, memory, and more in one bar widget and dash card. Pause processes or change their priority.",
-    "translation": "",
-    "context": "CPU, memory, and more in one bar widget and dash card. Pause processes or change their priority.",
-    "reference": "",
-    "comment": "release highlight description"
-  },
-  {
     "term": "CPU, memory, network, and disk monitoring",
     "translation": "",
     "context": "CPU, memory, network, and disk monitoring",
@@ -4009,6 +4086,13 @@
     "context": "Camera notch",
     "reference": "",
     "comment": "island settings: how the island meets a MacBook camera notch"
+  },
+  {
+    "term": "Can't check for updates",
+    "translation": "",
+    "context": "Can't check for updates",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Cancel",
@@ -4135,6 +4219,13 @@
     "context": "Capture",
     "reference": "",
     "comment": "screenshot settings card title, how screenshots are taken"
+  },
+  {
+    "term": "Capture a part of the screen or a window",
+    "translation": "",
+    "context": "Capture a part of the screen or a window",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Capture screen, window, or region",
@@ -4275,6 +4366,13 @@
     "context": "Change Volume",
     "reference": "",
     "comment": "media scroll wheel option"
+  },
+  {
+    "term": "Change colours and text size in System Settings.",
+    "translation": "",
+    "context": "Change colours and text size in System Settings.",
+    "reference": "",
+    "comment": "welcome window tip"
   },
   {
     "term": "Change firewall default?",
@@ -4480,6 +4578,13 @@
     "comment": ""
   },
   {
+    "term": "Check now to see if there is something new.",
+    "translation": "",
+    "context": "Check now to see if there is something new.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Check on startup",
     "translation": "",
     "context": "Check on startup",
@@ -4511,6 +4616,13 @@
     "term": "Check your custom command in Settings → Dock → Trash.",
     "translation": "",
     "context": "Check your custom command in Settings → Dock → Trash.",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Check your internet connection and try again.",
+    "translation": "",
+    "context": "Check your internet connection and try again.",
     "reference": "",
     "comment": ""
   },
@@ -4571,6 +4683,20 @@
     "comment": "wallpaper color picker title"
   },
   {
+    "term": "Choose a city",
+    "translation": "",
+    "context": "Choose a city",
+    "reference": "",
+    "comment": "welcome window, before a city was chosen"
+  },
+  {
+    "term": "Choose a city in your time zone.",
+    "translation": "",
+    "context": "Choose a city in your time zone.",
+    "reference": "",
+    "comment": "welcome window question"
+  },
+  {
     "term": "Choose a clear area of the background. Drag the clock to place it yourself.",
     "translation": "",
     "context": "Choose a clear area of the background. Drag the clock to place it yourself.",
@@ -4585,13 +4711,6 @@
     "comment": ""
   },
   {
-    "term": "Choose animation styles for niri, Hyprland, or mangowm. Use a scratchpad on niri.",
-    "translation": "",
-    "context": "Choose animation styles for niri, Hyprland, or mangowm. Use a scratchpad on niri.",
-    "reference": "",
-    "comment": "release highlight description"
-  },
-  {
     "term": "Choose color",
     "translation": "",
     "context": "Choose color",
@@ -4604,6 +4723,13 @@
     "context": "Choose colors from palette",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Choose deep tones or soft light. Each has its own wallpaper.",
+    "translation": "",
+    "context": "Choose deep tones or soft light. Each has its own wallpaper.",
+    "reference": "",
+    "comment": "release highlight description"
   },
   {
     "term": "Choose screenshot folder",
@@ -4639,6 +4765,34 @@
     "context": "Choose which displays show this widget",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Chrome comes from Flathub and needs 1.9 GB.",
+    "translation": "",
+    "context": "Chrome comes from Flathub and needs 1.9 GB.",
+    "reference": "",
+    "comment": "welcome window, about the button that installs Chrome"
+  },
+  {
+    "term": "Chrome could not be installed. Try again.",
+    "translation": "",
+    "context": "Chrome could not be installed. Try again.",
+    "reference": "",
+    "comment": "welcome window, Chrome could not be installed"
+  },
+  {
+    "term": "Chrome is ready.",
+    "translation": "",
+    "context": "Chrome is ready.",
+    "reference": "",
+    "comment": "welcome window, after Chrome was installed"
+  },
+  {
+    "term": "Chrome needs 2.5 GB of free space.",
+    "translation": "",
+    "context": "Chrome needs 2.5 GB of free space.",
+    "reference": "",
+    "comment": "welcome window, the disk is too full for Chrome"
   },
   {
     "term": "Chromium browsers",
@@ -4704,13 +4858,6 @@
     "comment": "verb, button clearing a search, image, job list or notification"
   },
   {
-    "term": "Clear all",
-    "translation": "",
-    "context": "Clear all",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Clear Filtered",
     "translation": "",
     "context": "Clear Filtered",
@@ -4728,6 +4875,13 @@
     "term": "Clear Sky",
     "translation": "",
     "context": "Clear Sky",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Clear all",
+    "translation": "",
+    "context": "Clear all",
     "reference": "",
     "comment": ""
   },
@@ -4758,6 +4912,13 @@
     "context": "Clear camera notch",
     "reference": "",
     "comment": "bar position toggle for MacBook displays with a camera notch"
+  },
+  {
+    "term": "Clear from history",
+    "translation": "",
+    "context": "Clear from history",
+    "reference": "",
+    "comment": "notification clear action, removes it from history"
   },
   {
     "term": "Click",
@@ -5005,6 +5166,13 @@
     "comment": "Close"
   },
   {
+    "term": "Close (keep in history)",
+    "translation": "",
+    "context": "Close (keep in history)",
+    "reference": "",
+    "comment": "notification card close button tooltip"
+  },
+  {
     "term": "Close Active Window",
     "translation": "",
     "context": "Close Active Window",
@@ -5024,6 +5192,13 @@
     "context": "Close Window",
     "reference": "",
     "comment": "dock middle-click action option"
+  },
+  {
+    "term": "Close all",
+    "translation": "",
+    "context": "Close all",
+    "reference": "",
+    "comment": "notification group header button, dismisses every notification in the group"
   },
   {
     "term": "Close on window focus",
@@ -5184,7 +5359,7 @@
     "translation": "",
     "context": "Colors from wallpaper",
     "reference": "",
-    "comment": "greeter feature card description"
+    "comment": ""
   },
   {
     "term": "Column Display",
@@ -5278,13 +5453,6 @@
     "comment": "about page card title, chat and community links"
   },
   {
-    "term": "Community favorites to get you started",
-    "translation": "",
-    "context": "Community favorites to get you started",
-    "reference": "",
-    "comment": "greeter plugins page subtitle"
-  },
-  {
     "term": "Compact",
     "translation": "",
     "context": "Compact",
@@ -5339,13 +5507,6 @@
     "context": "Compositor animations",
     "reference": "",
     "comment": "settings link to the compositor animations page"
-  },
-  {
-    "term": "Compositors",
-    "translation": "",
-    "context": "Compositors",
-    "reference": "",
-    "comment": "release highlight title"
   },
   {
     "term": "Compression",
@@ -5408,14 +5569,7 @@
     "translation": "",
     "context": "Configure",
     "reference": "",
-    "comment": "greeter settings section header"
-  },
-  {
-    "term": "Configure Keybinds",
-    "translation": "",
-    "context": "Configure Keybinds",
-    "reference": "",
-    "comment": "greeter configure keybinds link"
+    "comment": ""
   },
   {
     "term": "Configure a new printer",
@@ -5523,11 +5677,25 @@
     "comment": ""
   },
   {
+    "term": "Connect to a private network",
+    "translation": "",
+    "context": "Connect to a private network",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Connect to the internet, then try again.",
+    "translation": "",
+    "context": "Connect to the internet, then try again.",
+    "reference": "",
+    "comment": "welcome window, Chrome could not be downloaded"
+  },
+  {
     "term": "Connected",
     "translation": "",
     "context": "Connected",
     "reference": "",
-    "comment": "Tailscale connection status: connected | network status"
+    "comment": "Tailscale connection status: connected | bluetooth status | network status"
   },
   {
     "term": "Connected Device",
@@ -5656,6 +5824,13 @@
     "comment": "times the process gave up the CPU voluntarily"
   },
   {
+    "term": "Continue",
+    "translation": "",
+    "context": "Continue",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Contrast",
     "translation": "",
     "context": "Contrast",
@@ -5674,7 +5849,7 @@
     "translation": "",
     "context": "Control Center",
     "reference": "",
-    "comment": "Control Center | greeter feature card title | island activity settings | island compact face: control center label | island settings: battery or control center slot row | plugin browser type filter chip"
+    "comment": "Control Center | island activity settings | island compact face: control center label | island settings: battery or control center slot row | plugin browser type filter chip"
   },
   {
     "term": "Control group",
@@ -5815,6 +5990,13 @@
     "context": "Copy Title",
     "reference": "",
     "comment": "tooltip in the focused window popout, copies the window title"
+  },
+  {
+    "term": "Copy any color on the screen",
+    "translation": "",
+    "context": "Copy any color on the screen",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Copy as file",
@@ -6321,6 +6503,13 @@
     "comment": "bar widget scroll action summary"
   },
   {
+    "term": "D",
+    "translation": "",
+    "context": "custom mute duration field, days",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "DDC/CI monitor",
     "translation": "",
     "context": "DDC/CI monitor",
@@ -6335,25 +6524,11 @@
     "comment": "software updates hero, %1 is the new DMS version"
   },
   {
-    "term": "DMS Settings",
-    "translation": "",
-    "context": "DMS Settings",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "DMS Settings writes Lua keybinds. Add the DMS include so edits apply.",
     "translation": "",
     "context": "DMS Settings writes Lua keybinds. Add the DMS include so edits apply.",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "DMS Shortcuts",
-    "translation": "",
-    "context": "DMS Shortcuts",
-    "reference": "",
-    "comment": "greeter keybinds section header"
   },
   {
     "term": "DMS and system updates",
@@ -6473,13 +6648,6 @@
     "context": "Dank",
     "reference": "",
     "comment": "Material wallpaper preset"
-  },
-  {
-    "term": "DankBar",
-    "translation": "",
-    "context": "DankBar",
-    "reference": "",
-    "comment": "greeter settings link"
   },
   {
     "term": "Dark",
@@ -6725,20 +6893,6 @@
     "context": "Default apps",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Default leaves it to Umbriel, which floats dialogs and tiles the rest",
-    "translation": "",
-    "context": "Default leaves it to Umbriel, which floats dialogs and tiles the rest",
-    "reference": "",
-    "comment": "window rule float option, explains the Default choice"
-  },
-  {
-    "term": "Default leaves it to niri, which floats dialogs and fixed-size windows and tiles the rest",
-    "translation": "",
-    "context": "Default leaves it to niri, which floats dialogs and fixed-size windows and tiles the rest",
-    "reference": "",
-    "comment": "window rule float option, explains the Default choice"
   },
   {
     "term": "Default selected action",
@@ -7193,7 +7347,7 @@
     "translation": "",
     "context": "Disabled",
     "reference": "",
-    "comment": "bluetooth status | lock screen notification mode option"
+    "comment": "lock screen notification mode option"
   },
   {
     "term": "Disabled (%1)",
@@ -7371,13 +7525,6 @@
     "comment": "Display font role option"
   },
   {
-    "term": "Display Control",
-    "translation": "",
-    "context": "Display Control",
-    "reference": "",
-    "comment": "greeter feature card title, noun: controlling the displays"
-  },
-  {
     "term": "Display Profiles",
     "translation": "",
     "context": "Display Profiles",
@@ -7480,7 +7627,7 @@
     "translation": "",
     "context": "Displays",
     "reference": "",
-    "comment": "greeter settings link | noun, physical monitors"
+    "comment": "noun, physical monitors"
   },
   {
     "term": "Displays in \"%1\"",
@@ -7550,7 +7697,7 @@
     "translation": "",
     "context": "Dock",
     "reference": "",
-    "comment": "greeter settings link"
+    "comment": ""
   },
   {
     "term": "Dock %1",
@@ -7613,7 +7760,7 @@
     "translation": "",
     "context": "Docs",
     "reference": "",
-    "comment": "greeter documentation link"
+    "comment": ""
   },
   {
     "term": "Documents",
@@ -7635,6 +7782,13 @@
     "context": "Dominant",
     "reference": "",
     "comment": "matugen source color option"
+  },
+  {
+    "term": "Don't Allow",
+    "translation": "",
+    "context": "Don't Allow",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Don't Save",
@@ -7770,13 +7924,6 @@
     "comment": "display arrangement snap toggle description"
   },
   {
-    "term": "Draw on screenshots or on your screen directly, with arrow, text and pixelation tools.",
-    "translation": "",
-    "context": "Draw on screenshots or on your screen directly, with arrow, text and pixelation tools.",
-    "reference": "",
-    "comment": "release highlight description"
-  },
-  {
     "term": "Draw, highlight and add text on a region before it is saved",
     "translation": "",
     "context": "Draw, highlight and add text on a region before it is saved",
@@ -7889,6 +8036,13 @@
     "comment": ""
   },
   {
+    "term": "Dusk and Porcelain",
+    "translation": "",
+    "context": "Dusk and Porcelain",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Dux Calendar",
     "translation": "",
     "context": "Dux Calendar",
@@ -7908,13 +8062,6 @@
     "context": "Dux Calendar isn't running",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Dux Greeter docs",
-    "translation": "",
-    "context": "Dux Greeter docs",
-    "reference": "",
-    "comment": "link text"
   },
   {
     "term": "Dwindle",
@@ -7938,25 +8085,11 @@
     "comment": ""
   },
   {
-    "term": "Dynamic Theming",
-    "translation": "",
-    "context": "Dynamic Theming",
-    "reference": "",
-    "comment": "greeter feature card title"
-  },
-  {
     "term": "Dynamic colors parse error: %1",
     "translation": "",
     "context": "Dynamic colors parse error: %1",
     "reference": "",
     "comment": "error toast, %1 is the error message"
-  },
-  {
-    "term": "Dynamic colors, presets",
-    "translation": "",
-    "context": "Dynamic colors, presets",
-    "reference": "",
-    "comment": "greeter theme description"
   },
   {
     "term": "E",
@@ -8099,13 +8232,6 @@
     "comment": "keybind editor dialog title"
   },
   {
-    "term": "Edit text and Markdown with tabs, preview, spellcheck, and crash recovery.",
-    "translation": "",
-    "context": "Edit text and Markdown with tabs, preview, spellcheck, and crash recovery.",
-    "reference": "",
-    "comment": "release highlight description"
-  },
-  {
     "term": "Edit widgets",
     "translation": "",
     "context": "Edit widgets",
@@ -8229,7 +8355,7 @@
     "translation": "",
     "context": "Enabled",
     "reference": "",
-    "comment": "bluetooth status"
+    "comment": ""
   },
   {
     "term": "Enabling Wi-Fi...",
@@ -8512,6 +8638,13 @@
     "comment": ""
   },
   {
+    "term": "Every icon is a Beonux drawing, with a set for Dusk and one for Porcelain.",
+    "translation": "",
+    "context": "Every icon is a Beonux drawing, with a set for Dusk and one for Porcelain.",
+    "reference": "",
+    "comment": "release highlight description"
+  },
+  {
     "term": "Every output and input of this sound card turns off until you enable it again",
     "translation": "",
     "context": "Every output and input of this sound card turns off until you enable it again",
@@ -8610,13 +8743,6 @@
     "comment": ""
   },
   {
-    "term": "Explore",
-    "translation": "",
-    "context": "Explore",
-    "reference": "",
-    "comment": "greeter explore section header"
-  },
-  {
     "term": "Explore Plugins",
     "translation": "",
     "context": "Explore Plugins",
@@ -8673,13 +8799,6 @@
     "comment": "bar scroll wheel toggle"
   },
   {
-    "term": "Extensible architecture",
-    "translation": "",
-    "context": "Extensible architecture",
-    "reference": "",
-    "comment": "greeter feature card description"
-  },
-  {
     "term": "External palette commands, namespaces",
     "translation": "",
     "context": "External palette commands, namespaces",
@@ -8713,13 +8832,6 @@
     "context": "Fade",
     "reference": "",
     "comment": "wallpaper transition option"
-  },
-  {
-    "term": "Fade in and out of the lock screen. Show blurred wallpaper on inactive monitors.",
-    "translation": "",
-    "context": "Fade in and out of the lock screen. Show blurred wallpaper on inactive monitors.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "Fade to display off",
@@ -9520,9 +9632,9 @@
     "comment": ""
   },
   {
-    "term": "File search uses %1 or %2 in Files / kitty",
+    "term": "File search is not available",
     "translation": "",
-    "context": "File search uses %1 or %2 in Files / kitty",
+    "context": "File search is not available",
     "reference": "",
     "comment": ""
   },
@@ -9597,9 +9709,30 @@
     "comment": "Clipboard history type filter button tooltip"
   },
   {
+    "term": "Find a setting",
+    "translation": "",
+    "context": "Find a setting",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Find in note...",
     "translation": "",
     "context": "Find in note...",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Find my files too",
+    "translation": "",
+    "context": "Find my files too",
+    "reference": "",
+    "comment": "button that opens the setting which lets search read files"
+  },
+  {
+    "term": "Find something you copied",
+    "translation": "",
+    "context": "Find something you copied",
     "reference": "",
     "comment": ""
   },
@@ -9657,7 +9790,7 @@
     "translation": "",
     "context": "Finish",
     "reference": "",
-    "comment": "greeter finish button | screenshot draw, captures the selection"
+    "comment": "screenshot draw, captures the selection"
   },
   {
     "term": "Finish strength",
@@ -9863,11 +9996,25 @@
     "comment": "adjective, window rule match condition for floating windows | bar placement option: gap between the bar and the screen edge | bar summary: island can be dragged anywhere on the display | island settings: island can be dragged anywhere on the display"
   },
   {
+    "term": "Floating Height",
+    "translation": "",
+    "context": "Floating Height",
+    "reference": "",
+    "comment": "window rule field, height a floating window opens at"
+  },
+  {
     "term": "Floating Position",
     "translation": "",
     "context": "Floating Position",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Floating Width",
+    "translation": "",
+    "context": "Floating Width",
+    "reference": "",
+    "comment": "window rule field, width a floating window opens at"
   },
   {
     "term": "Floating windows",
@@ -10139,6 +10286,13 @@
     "term": "Font scale",
     "translation": "",
     "context": "Font scale",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Fonts",
+    "translation": "",
+    "context": "Fonts",
     "reference": "",
     "comment": ""
   },
@@ -10857,13 +11011,6 @@
     "comment": ""
   },
   {
-    "term": "Group apps in folders. Browse the icons view and see thumbnails for media files.",
-    "translation": "",
-    "context": "Group apps in folders. Browse the icons view and see thumbnails for media files.",
-    "reference": "",
-    "comment": "release highlight description"
-  },
-  {
     "term": "Group by app",
     "translation": "",
     "context": "Group by app",
@@ -10904,6 +11051,13 @@
     "context": "H",
     "reference": "",
     "comment": "abbreviation of height, window rule size field label"
+  },
+  {
+    "term": "H",
+    "translation": "",
+    "context": "custom mute duration field, hours",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "HDR (EDID)",
@@ -11200,11 +11354,11 @@
     "comment": ""
   },
   {
-    "term": "Hide popups from screen shares",
+    "term": "Hide private content from screen shares",
     "translation": "",
-    "context": "Hide popups from screen shares",
+    "context": "Hide private content from screen shares",
     "reference": "",
-    "comment": "niri notification toggle, popups are left out of screen shares"
+    "comment": "notification toggle, notification popups, the notification center and the clipboard history are left out of screen shares"
   },
   {
     "term": "Hide until typing",
@@ -11394,13 +11548,6 @@
     "context": "Hold to confirm",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Hold to confirm (%1 ms)",
-    "translation": "",
-    "context": "Hold to confirm (%1 ms)",
-    "reference": "",
-    "comment": "power menu hint, %1 is a number of milliseconds"
   },
   {
     "term": "Hold to confirm (%1s)",
@@ -11858,13 +12005,6 @@
     "comment": "leave as the driver or system configured it | verb, window rule on-activation choice, niri ignores the activation request"
   },
   {
-    "term": "Ignore Completely",
-    "translation": "",
-    "context": "Ignore Completely",
-    "reference": "",
-    "comment": "notification rule action option"
-  },
-  {
     "term": "Ignore app-requested timeout",
     "translation": "",
     "context": "Ignore app-requested timeout",
@@ -12066,6 +12206,13 @@
     "context": "Increase contrast",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Increase contrast, reduce transparency or reduce motion, each on its own.",
+    "translation": "",
+    "context": "Increase contrast, reduce transparency or reduce motion, each on its own.",
+    "reference": "",
+    "comment": "release highlight description"
   },
   {
     "term": "Increase font size",
@@ -12292,11 +12439,18 @@
     "comment": "install action button"
   },
   {
-    "term": "Install DMS on Linux Mint and AerynOS with the Dux installer.",
+    "term": "Install Beonux",
     "translation": "",
-    "context": "Install DMS on Linux Mint and AerynOS with the Dux installer.",
+    "context": "Install Beonux",
     "reference": "",
-    "comment": "release highlight description"
+    "comment": ""
+  },
+  {
+    "term": "Install Chrome",
+    "translation": "",
+    "context": "Install Chrome",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Install Plugin",
@@ -12304,13 +12458,6 @@
     "context": "Install Plugin",
     "reference": "",
     "comment": "plugin installation dialog title"
-  },
-  {
-    "term": "Install and preview cursor themes, see fonts as you pick them, and theme KDE apps outside Plasma.",
-    "translation": "",
-    "context": "Install and preview cursor themes, see fonts as you pick them, and theme KDE apps outside Plasma.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "Install color themes from the DMS theme registry",
@@ -12339,6 +12486,13 @@
     "context": "Install icon theme",
     "reference": "",
     "comment": "icon theme file browser title"
+  },
+  {
+    "term": "Install it when it suits you. Nothing is installed by itself.",
+    "translation": "",
+    "context": "Install it when it suits you. Nothing is installed by itself.",
+    "reference": "",
+    "comment": "notification body when system updates are available"
   },
   {
     "term": "Install plugin '%1' from the DMS registry?",
@@ -12649,6 +12803,13 @@
     "comment": "toast body when restarting a terminal program"
   },
   {
+    "term": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
+    "translation": "",
+    "context": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Italic",
     "translation": "",
     "context": "Italic",
@@ -12691,6 +12852,13 @@
     "comment": ""
   },
   {
+    "term": "Keep Beonux",
+    "translation": "",
+    "context": "Keep Beonux",
+    "reference": "",
+    "comment": "welcome window tip title, on a USB key"
+  },
+  {
     "term": "Keep Changes",
     "translation": "",
     "context": "Keep Changes",
@@ -12731,6 +12899,13 @@
     "context": "Keep in Bar",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Keep your favourite apps at the bottom of the screen.",
+    "translation": "",
+    "context": "Keep your favourite apps at the bottom of the screen.",
+    "reference": "",
+    "comment": "release highlight description"
   },
   {
     "term": "Keeping Awake",
@@ -12807,7 +12982,7 @@
     "translation": "",
     "context": "Keybinds",
     "reference": "",
-    "comment": "greeter settings link"
+    "comment": ""
   },
   {
     "term": "Keyboard",
@@ -13720,6 +13895,13 @@
     "comment": ""
   },
   {
+    "term": "Lock, sleep, restart or shut down",
+    "translation": "",
+    "context": "Lock, sleep, restart or shut down",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Locked",
     "translation": "",
     "context": "Locked",
@@ -13767,6 +13949,13 @@
     "context": "Login screen unlinked.",
     "reference": "",
     "comment": "greeter unlink status"
+  },
+  {
+    "term": "London",
+    "translation": "",
+    "context": "London",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Long",
@@ -13923,6 +14112,13 @@
     "comment": "Lyrics source priority settings"
   },
   {
+    "term": "M",
+    "translation": "",
+    "context": "custom mute duration field, minutes",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "M3 Expressive motion sized by surface",
     "translation": "",
     "context": "M3 Expressive motion sized by surface",
@@ -13986,11 +14182,25 @@
     "comment": "page faults that needed disk reads"
   },
   {
+    "term": "Make a QR code from text or a link",
+    "translation": "",
+    "context": "Make a QR code from text or a link",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Make admin",
     "translation": "",
     "context": "Make admin",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Make it yours",
+    "translation": "",
+    "context": "Make it yours",
+    "reference": "",
+    "comment": "welcome window tip title"
   },
   {
     "term": "Manage Registries",
@@ -14005,13 +14215,6 @@
     "context": "Manage all connections",
     "reference": "",
     "comment": "settings link on the network overview to the list of every saved network connection"
-  },
-  {
-    "term": "Manage all your NetworkManager connections from Settings, including enterprise networks and VPNs.",
-    "translation": "",
-    "context": "Manage all your NetworkManager connections from Settings, including enterprise networks and VPNs.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "Managed by Frame in Connected Mode",
@@ -14229,13 +14432,6 @@
     "context": "Match Criteria",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Match app, folder, and file icons to your Material colors.",
-    "translation": "",
-    "context": "Match app, folder, and file icons to your Material colors.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "Match compositor screen-edge gaps",
@@ -14847,13 +15043,6 @@
     "comment": "Modified"
   },
   {
-    "term": "Modular widget bar",
-    "translation": "",
-    "context": "Modular widget bar",
-    "reference": "",
-    "comment": "greeter feature card description"
-  },
-  {
     "term": "Monitor",
     "translation": "",
     "context": "Monitor",
@@ -15183,25 +15372,11 @@
     "comment": ""
   },
   {
-    "term": "Multi-Monitor",
-    "translation": "",
-    "context": "Multi-Monitor",
-    "reference": "",
-    "comment": "greeter feature card title"
-  },
-  {
     "term": "Multimedia",
     "translation": "",
     "context": "Multimedia",
     "reference": "",
     "comment": "Multimedia"
-  },
-  {
-    "term": "Multiple pages, improved editor, new Airplane Mode and screenshot tiles.",
-    "translation": "",
-    "context": "Multiple pages, improved editor, new Airplane Mode and screenshot tiles.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "Multiplexers",
@@ -15225,13 +15400,6 @@
     "comment": "Mute media volume"
   },
   {
-    "term": "Mute popups",
-    "translation": "",
-    "context": "Mute popups",
-    "reference": "",
-    "comment": "notification rule action option"
-  },
-  {
     "term": "Mute during media playback",
     "translation": "",
     "context": "Mute during media playback",
@@ -15239,18 +15407,18 @@
     "comment": ""
   },
   {
-    "term": "Mute popups for %1",
+    "term": "Mute popups",
     "translation": "",
-    "context": "Mute popups for %1",
+    "context": "Mute popups",
     "reference": "",
-    "comment": "notification menu action, %1 is the app name"
+    "comment": "notification rule action option"
   },
   {
-    "term": "Mute, ignore and priority rules per app",
+    "term": "Mute, block and priority rules per app",
     "translation": "",
-    "context": "Mute, ignore and priority rules per app",
+    "context": "Mute, block and priority rules per app",
     "reference": "",
-    "comment": ""
+    "comment": "notification rules settings tab description"
   },
   {
     "term": "Muted",
@@ -15463,20 +15631,6 @@
     "comment": ""
   },
   {
-    "term": "New York, NY",
-    "translation": "",
-    "context": "New York, NY",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "New distributions",
-    "translation": "",
-    "context": "New distributions",
-    "reference": "",
-    "comment": "release highlight title"
-  },
-  {
     "term": "New event",
     "translation": "",
     "context": "New event",
@@ -15537,7 +15691,7 @@
     "translation": "",
     "context": "Next",
     "reference": "",
-    "comment": "greeter next button"
+    "comment": ""
   },
   {
     "term": "Next Transition",
@@ -15603,13 +15757,6 @@
     "comment": ""
   },
   {
-    "term": "Night mode & gamma",
-    "translation": "",
-    "context": "Night mode & gamma",
-    "reference": "",
-    "comment": "greeter feature card description"
-  },
-  {
     "term": "Night mode exceptions",
     "translation": "",
     "context": "Night mode exceptions",
@@ -15657,13 +15804,6 @@
     "context": "No Bluetooth adapter found",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "No DMS shortcuts configured",
-    "translation": "",
-    "context": "No DMS shortcuts configured",
-    "reference": "",
-    "comment": "greeter no keybinds message"
   },
   {
     "term": "No History",
@@ -15771,6 +15911,13 @@
     "comment": ""
   },
   {
+    "term": "No apps blocked. Use Block in a notification's ⋯ menu to add one here.",
+    "translation": "",
+    "context": "No apps blocked. Use Block in a notification's ⋯ menu to add one here.",
+    "reference": "",
+    "comment": "notification rules blocked apps card subtitle, empty state"
+  },
+  {
     "term": "No apps found",
     "translation": "",
     "context": "No apps found",
@@ -15785,11 +15932,11 @@
     "comment": ""
   },
   {
-    "term": "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.",
+    "term": "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.",
     "translation": "",
-    "context": "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.",
+    "context": "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.",
     "reference": "",
-    "comment": ""
+    "comment": "notification rules muted apps card subtitle, empty state"
   },
   {
     "term": "No auto HDR",
@@ -15866,7 +16013,7 @@
     "translation": "",
     "context": "No devices",
     "reference": "",
-    "comment": "battery popout: no connected peripherals | bluetooth status"
+    "comment": "battery popout: no connected peripherals"
   },
   {
     "term": "No devices found",
@@ -16352,6 +16499,13 @@
     "comment": ""
   },
   {
+    "term": "No updates yet",
+    "translation": "",
+    "context": "No updates yet",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "No user specified",
     "translation": "",
     "context": "No user specified",
@@ -16562,11 +16716,18 @@
     "comment": ""
   },
   {
+    "term": "Not checked yet",
+    "translation": "",
+    "context": "Not checked yet",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Not connected",
     "translation": "",
     "context": "Not connected",
     "reference": "",
-    "comment": "Tailscale connection switch description | battery bar widget: saved device that is not connected | network status"
+    "comment": "Tailscale connection switch description | battery bar widget: saved device that is not connected | bluetooth status | network status"
   },
   {
     "term": "Not detected",
@@ -16674,6 +16835,13 @@
     "comment": "media scroll wheel option"
   },
   {
+    "term": "Nothing found. Beonux does not look in your files yet.",
+    "translation": "",
+    "context": "Nothing found. Beonux does not look in your files yet.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Nothing tracked yet",
     "translation": "",
     "context": "Nothing tracked yet",
@@ -16709,6 +16877,20 @@
     "comment": ""
   },
   {
+    "term": "Notification popups, the notification center and the clipboard history stay on your screen but are blacked out in screen shares and recordings",
+    "translation": "",
+    "context": "Notification popups, the notification center and the clipboard history stay on your screen but are blacked out in screen shares and recordings",
+    "reference": "",
+    "comment": "hide private content from screen shares toggle description, older niri"
+  },
+  {
+    "term": "Notification popups, the notification center and the clipboard history stay on your screen but are left out of screen shares and recordings",
+    "translation": "",
+    "context": "Notification popups, the notification center and the clipboard history stay on your screen but are left out of screen shares and recordings",
+    "reference": "",
+    "comment": "hide private content from screen shares toggle description"
+  },
+  {
     "term": "Notification rules",
     "translation": "",
     "context": "Notification rules",
@@ -16720,7 +16902,7 @@
     "translation": "",
     "context": "Notifications",
     "reference": "",
-    "comment": "greeter settings link | island activity settings | island compact face: notification center label | island settings: notification badge slot row | island settings: notifications card title"
+    "comment": "island activity settings | island compact face: notification center label | island settings: notification badge slot row | island settings: notifications card title"
   },
   {
     "term": "Notifies when today's screen time passes the limit",
@@ -16728,13 +16910,6 @@
     "context": "Notifies when today's screen time passes the limit",
     "reference": "",
     "comment": "daily screen time limit description"
-  },
-  {
-    "term": "Notifies when today's use of this app passes the limit",
-    "translation": "",
-    "context": "Notifies when today's use of this app passes the limit",
-    "reference": "",
-    "comment": "per-app daily screen time limit description"
   },
   {
     "term": "Notify at most",
@@ -16832,7 +17007,7 @@
     "translation": "",
     "context": "Off",
     "reference": "",
-    "comment": "bluetooth status | screenshot shortcut hints option, hide the hints | system monitor chart legend option"
+    "comment": "screenshot shortcut hints option, hide the hints | system monitor chart legend option"
   },
   {
     "term": "Off keeps the bar hidden until turned back on or shown over IPC",
@@ -17094,6 +17269,13 @@
     "comment": "settings: button that opens the bar Appearance tab"
   },
   {
+    "term": "Open Chrome",
+    "translation": "",
+    "context": "Open Chrome",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Open Frame",
     "translation": "",
     "context": "Open Frame",
@@ -17115,6 +17297,13 @@
     "comment": ""
   },
   {
+    "term": "Open Settings",
+    "translation": "",
+    "context": "Open Settings",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Open Trash",
     "translation": "",
     "context": "Open Trash",
@@ -17127,6 +17316,13 @@
     "context": "Open a new note",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Open an app",
+    "translation": "",
+    "context": "Open an app",
+    "reference": "",
+    "comment": "welcome window tip title"
   },
   {
     "term": "Open and close",
@@ -17941,6 +18137,13 @@
     "comment": "hotspot password length requirement"
   },
   {
+    "term": "Password of %1",
+    "translation": "",
+    "context": "Password of %1",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Password set",
     "translation": "",
     "context": "Password set",
@@ -18114,13 +18317,6 @@
     "context": "Per window",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Per-screen config",
-    "translation": "",
-    "context": "Per-screen config",
-    "reference": "",
-    "comment": "greeter feature card description"
   },
   {
     "term": "Percentage",
@@ -18519,7 +18715,7 @@
     "translation": "",
     "context": "Plugins",
     "reference": "",
-    "comment": "greeter feature card title"
+    "comment": ""
   },
   {
     "term": "Plugins by %1",
@@ -18527,13 +18723,6 @@
     "context": "Plugins by %1",
     "reference": "",
     "comment": "plugin browser author filter, %1 is the author"
-  },
-  {
-    "term": "Plugins can now show timers, progress and more in the island. We plan to use this more in future releases.",
-    "translation": "",
-    "context": "Plugins can now show timers, progress and more in the island. We plan to use this more in future releases.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "Plugins shown in All mode without a trigger. Drag to reorder",
@@ -18599,25 +18788,11 @@
     "comment": "plugin browser shelf | plugin recommendation reason, many votes"
   },
   {
-    "term": "Popular Plugins",
-    "translation": "",
-    "context": "Popular Plugins",
-    "reference": "",
-    "comment": "greeter plugins page title"
-  },
-  {
     "term": "Popup Only",
     "translation": "",
     "context": "Popup Only",
     "reference": "",
     "comment": "notification rule action option"
-  },
-  {
-    "term": "Popup behavior, position",
-    "translation": "",
-    "context": "Popup behavior, position",
-    "reference": "",
-    "comment": "greeter notifications description"
   },
   {
     "term": "Popups",
@@ -18632,20 +18807,6 @@
     "context": "Popups hide the message until expanded",
     "reference": "",
     "comment": "notification privacy mode toggle description"
-  },
-  {
-    "term": "Popups stay on your screen but are blacked out in screen shares and recordings",
-    "translation": "",
-    "context": "Popups stay on your screen but are blacked out in screen shares and recordings",
-    "reference": "",
-    "comment": "hide popups from screen shares toggle description, older niri"
-  },
-  {
-    "term": "Popups stay on your screen but are left out of screen shares and recordings",
-    "translation": "",
-    "context": "Popups stay on your screen but are left out of screen shares and recordings",
-    "reference": "",
-    "comment": "hide popups from screen shares toggle description"
   },
   {
     "term": "Popups, do not disturb, rules",
@@ -18716,13 +18877,6 @@
     "context": "Position, displays, auto-hide, behavior",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Position, pinned apps",
-    "translation": "",
-    "context": "Position, pinned apps",
-    "reference": "",
-    "comment": "greeter dock description"
   },
   {
     "term": "Position, pinned apps, trash",
@@ -18982,6 +19136,20 @@
     "context": "Press Enter or Space to capture. Off captures when the mouse is released.",
     "reference": "",
     "comment": "screenshot settings description for the confirm region toggle"
+  },
+  {
+    "term": "Press Super and Space, then type its name.",
+    "translation": "",
+    "context": "Press Super and Space, then type its name.",
+    "reference": "",
+    "comment": "welcome window tip"
+  },
+  {
+    "term": "Press Super and Tab.",
+    "translation": "",
+    "context": "Press Super and Tab.",
+    "reference": "",
+    "comment": "welcome window tip"
   },
   {
     "term": "Press key...",
@@ -19495,13 +19663,6 @@
     "comment": ""
   },
   {
-    "term": "Quick system toggles",
-    "translation": "",
-    "context": "Quick system toggles",
-    "reference": "",
-    "comment": "greeter feature card description"
-  },
-  {
     "term": "Quick tiles",
     "translation": "",
     "context": "Quick tiles",
@@ -19514,6 +19675,13 @@
     "context": "Quick with a slight bounce on movement",
     "reference": "",
     "comment": "animation style description"
+  },
+  {
+    "term": "Quiet for 1 hour",
+    "translation": "",
+    "context": "Quiet for 1 hour",
+    "reference": "",
+    "comment": "button on a message, no more messages of this app for a while"
   },
   {
     "term": "Quit",
@@ -20440,13 +20608,6 @@
     "comment": ""
   },
   {
-    "term": "Reset a plugin's settings, or disable all plugins and restore them later.",
-    "translation": "",
-    "context": "Reset a plugin's settings, or disable all plugins and restore them later.",
-    "reference": "",
-    "comment": "release highlight description"
-  },
-  {
     "term": "Reset all settings for %1 to their default values?",
     "translation": "",
     "context": "Reset all settings for %1 to their default values?",
@@ -20494,13 +20655,6 @@
     "context": "Resolution & refresh",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Resolution, position, scale",
-    "translation": "",
-    "context": "Resolution, position, scale",
-    "reference": "",
-    "comment": "greeter displays description"
   },
   {
     "term": "Resources",
@@ -21084,13 +21238,6 @@
     "comment": ""
   },
   {
-    "term": "Save and switch settings profiles. Try out a new rice and go back anytime, or share it with others.",
-    "translation": "",
-    "context": "Save and switch settings profiles. Try out a new rice and go back anytime, or share it with others.",
-    "reference": "",
-    "comment": "release highlight description"
-  },
-  {
     "term": "Save credentials",
     "translation": "",
     "context": "Save credentials",
@@ -21371,6 +21518,13 @@
     "comment": ""
   },
   {
+    "term": "Scroll between apps, and pick a numbered workspace from the bar.",
+    "translation": "",
+    "context": "Scroll between apps, and pick a numbered workspace from the bar.",
+    "reference": "",
+    "comment": "release highlight description"
+  },
+  {
     "term": "Scroll capture interval",
     "translation": "",
     "context": "Scroll capture interval",
@@ -21567,6 +21721,13 @@
     "comment": "window rule search placeholder"
   },
   {
+    "term": "Searching. The first time takes a little longer.",
+    "translation": "",
+    "context": "Searching. The first time takes a little longer.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Second factor (AND)",
     "translation": "",
     "context": "Second factor (AND)",
@@ -21693,6 +21854,27 @@
     "comment": "security key setting status"
   },
   {
+    "term": "See the shortcuts, or set your own.",
+    "translation": "",
+    "context": "See the shortcuts, or set your own.",
+    "reference": "",
+    "comment": "release highlight description"
+  },
+  {
+    "term": "See what uses your processor and memory",
+    "translation": "",
+    "context": "See what uses your processor and memory",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "See your open windows",
+    "translation": "",
+    "context": "See your open windows",
+    "reference": "",
+    "comment": "welcome window tip title"
+  },
+  {
     "term": "Segments",
     "translation": "",
     "context": "Segments",
@@ -21816,7 +21998,7 @@
     "translation": "",
     "context": "Select device",
     "reference": "",
-    "comment": "audio status | printer device dropdown placeholder"
+    "comment": "audio status | bluetooth status | printer device dropdown placeholder"
   },
   {
     "term": "Select driver...",
@@ -22008,6 +22190,13 @@
     "comment": "button, makes this settings row the default row"
   },
   {
+    "term": "Set by a notification rule",
+    "translation": "",
+    "context": "Set by a notification rule",
+    "reference": "",
+    "comment": "notification menu item, opens the rule that mutes or allows this app"
+  },
+  {
     "term": "Set by activity",
     "translation": "",
     "context": "Set by activity",
@@ -22069,6 +22258,13 @@
     "context": "Set up a Wi-Fi hotspot for sharing this connection.",
     "reference": "",
     "comment": "unconfigured hotspot description"
+  },
+  {
+    "term": "Set your clock",
+    "translation": "",
+    "context": "Set your clock",
+    "reference": "",
+    "comment": "welcome window question title"
   },
   {
     "term": "Sets the theme color in Chrome, Chromium, Brave, Edge and Helium through a system policy. Needs admin rights and locks the browser's own color picker",
@@ -22237,6 +22433,13 @@
     "context": "Shell animations",
     "reference": "",
     "comment": "settings card title, motion of DMS surfaces"
+  },
+  {
+    "term": "Shift",
+    "translation": "",
+    "context": "Shift",
+    "reference": "",
+    "comment": "key"
   },
   {
     "term": "Shift+Enter to copy",
@@ -22419,13 +22622,6 @@
     "context": "Show Saved Items",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Show a second time zone beside the clock, or more time zones on hover.",
-    "translation": "",
-    "context": "Show a second time zone beside the clock, or more time zones on hover.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "Show additional time zones when hovering the clock, e.g. \"UTC\" or \"Asia/Tokyo\"",
@@ -22636,6 +22832,13 @@
     "context": "Show input method info on switch",
     "reference": "",
     "comment": "Option on the fcitx5 config page."
+  },
+  {
+    "term": "Show keyboard",
+    "translation": "",
+    "context": "Show keyboard",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Show lock",
@@ -23083,7 +23286,7 @@
     "translation": "",
     "context": "Skip",
     "reference": "",
-    "comment": "greeter skip button"
+    "comment": ""
   },
   {
     "term": "Skip confirmation",
@@ -23091,13 +23294,6 @@
     "context": "Skip confirmation",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Skip setup",
-    "translation": "",
-    "context": "Skip setup",
-    "reference": "",
-    "comment": "greeter skip button tooltip"
   },
   {
     "term": "Skip the greeter password after boot until you sign out. Lock screen unlock is unchanged. Takes effect on the next reboot after sync.",
@@ -23287,13 +23483,6 @@
     "context": "Software updates",
     "reference": "",
     "comment": "settings page, modal and bar widget title, DMS and system package updates"
-  },
-  {
-    "term": "Software updates are ready to install.",
-    "translation": "",
-    "context": "Software updates are ready to install.",
-    "reference": "",
-    "comment": "notification body when system updates are available"
   },
   {
     "term": "Solid",
@@ -23685,7 +23874,7 @@
     "translation": "",
     "context": "Started by %1",
     "reference": "",
-    "comment": "autostart settings, what launches the entries at login"
+    "comment": "autostart settings, what launches the entries at login | question about an agent, %1 is the file of a program"
   },
   {
     "term": "Starting hotspot...",
@@ -23707,13 +23896,6 @@
     "context": "Starting...",
     "reference": "",
     "comment": "hotspot activation status"
-  },
-  {
-    "term": "Starts up to 3x faster than 2.1 and uses up to 40% less memory and 35% less GPU memory.",
-    "translation": "",
-    "context": "Starts up to 3x faster than 2.1 and uses up to 40% less memory and 35% less GPU memory.",
-    "reference": "",
-    "comment": "release highlight description"
   },
   {
     "term": "Startup cache",
@@ -23791,6 +23973,13 @@
     "context": "Stop",
     "reference": "",
     "comment": "stop hotspot action"
+  },
+  {
+    "term": "Stop allowing %1 during Do Not Disturb",
+    "translation": "",
+    "context": "Stop allowing %1 during Do Not Disturb",
+    "reference": "",
+    "comment": "notification menu action, %1 is the app name"
   },
   {
     "term": "Stop ignoring %1",
@@ -23987,6 +24176,27 @@
     "context": "Sunset",
     "reference": "",
     "comment": "sunset time label, also time of day period name"
+  },
+  {
+    "term": "Super + Alt",
+    "translation": "",
+    "context": "Super + Alt",
+    "reference": "",
+    "comment": "hint in the pill of a window: the keys for the letters shown"
+  },
+  {
+    "term": "Super + Alt + Escape",
+    "translation": "",
+    "context": "Super + Alt + Escape",
+    "reference": "",
+    "comment": "keys that stop an agent"
+  },
+  {
+    "term": "Super is the Windows key, or Command on a Mac.",
+    "translation": "",
+    "context": "Super is the Windows key, or Command on a Mac.",
+    "reference": "",
+    "comment": "welcome window note about the Super key"
   },
   {
     "term": "Suppress duplicates",
@@ -24307,6 +24517,13 @@
     "term": "System Monitor Unavailable",
     "translation": "",
     "context": "System Monitor Unavailable",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "System Settings",
+    "translation": "",
+    "context": "System Settings",
     "reference": "",
     "comment": ""
   },
@@ -24773,6 +24990,13 @@
     "comment": ""
   },
   {
+    "term": "The clock was not changed. Try again.",
+    "translation": "",
+    "context": "The clock was not changed. Try again.",
+    "reference": "",
+    "comment": "welcome window, the time zone could not be set"
+  },
+  {
     "term": "The custom command used when attaching to sessions (receives the session name as the first argument)",
     "translation": "",
     "context": "The custom command used when attaching to sessions (receives the session name as the first argument)",
@@ -24804,6 +25028,13 @@
     "term": "The fill shows today's precipitation probability.",
     "translation": "",
     "context": "The fill shows today's precipitation probability.",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "The first update has not been released. You will see it here.",
+    "translation": "",
+    "context": "The first update has not been released. You will see it here.",
     "reference": "",
     "comment": ""
   },
@@ -24913,18 +25144,32 @@
     "comment": "window rule match, Hyprland client fullscreen state"
   },
   {
+    "term": "The time is now that of %1.",
+    "translation": "",
+    "context": "The time is now that of %1.",
+    "reference": "",
+    "comment": "welcome window, %1 is a city"
+  },
+  {
+    "term": "The window settings have an error",
+    "translation": "",
+    "context": "The window settings have an error",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Theme",
     "translation": "",
     "context": "Theme",
     "reference": "",
-    "comment": "Beonux Icons tile color option, tiles take the theme colors | battery settings: plain widget colors, like other bar widgets | battery settings: theme accent indicator colors"
+    "comment": "Beonux Icons tile color option, tiles take the theme colors | battery settings: theme accent indicator colors"
   },
   {
     "term": "Theme & colors",
     "translation": "",
     "context": "Theme & colors",
     "reference": "",
-    "comment": "greeter settings link"
+    "comment": ""
   },
   {
     "term": "Theme color behind the collapsed island",
@@ -24974,13 +25219,6 @@
     "context": "Themed",
     "reference": "",
     "comment": "Beonux Icons app icon style option, every app icon is drawn in tones of the theme color"
-  },
-  {
-    "term": "Themes",
-    "translation": "",
-    "context": "Themes",
-    "reference": "",
-    "comment": "greeter themes link"
   },
   {
     "term": "These add entries to the XDG autostart directory (%1)",
@@ -25039,6 +25277,13 @@
     "comment": "keybind conflict notice, %1 is the compositor config file"
   },
   {
+    "term": "This can take a few minutes.",
+    "translation": "",
+    "context": "This can take a few minutes.",
+    "reference": "",
+    "comment": "welcome window, while Chrome is installed"
+  },
+  {
     "term": "This command has options the editor doesn't manage, so edit them in your config file",
     "translation": "",
     "context": "This command has options the editor doesn't manage, so edit them in your config file",
@@ -25079,6 +25324,13 @@
     "context": "This may take a few seconds",
     "reference": "",
     "comment": "Loading overlay subtitle"
+  },
+  {
+    "term": "This network does not allow private lookups",
+    "translation": "",
+    "context": "This network does not allow private lookups",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "This output is disabled in the current profile",
@@ -25543,6 +25795,20 @@
     "comment": ""
   },
   {
+    "term": "Too many wrong passwords. Minutes until you can try again: %1",
+    "translation": "",
+    "context": "Too many wrong passwords. Minutes until you can try again: %1",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Too many wrong passwords. Wait before you try again",
+    "translation": "",
+    "context": "Too many wrong passwords. Wait before you try again",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Tools",
     "translation": "",
     "context": "Tools",
@@ -25788,6 +26054,13 @@
     "comment": ""
   },
   {
+    "term": "Try again later.",
+    "translation": "",
+    "context": "Try again later.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Turn off a widget to use the bar scroll action over it",
     "translation": "",
     "context": "Turn off a widget to use the bar scroll action over it",
@@ -25842,6 +26115,13 @@
     "context": "Type at least 2 characters",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Type part of an app's name and press Enter to open it.",
+    "translation": "",
+    "context": "Type part of an app's name and press Enter to open it.",
+    "reference": "",
+    "comment": "release highlight description"
   },
   {
     "term": "Type to search files",
@@ -25905,6 +26185,13 @@
     "context": "Unavailable",
     "reference": "",
     "comment": "audio port availability status | cursor settings page note when the compositor has no cursor config support"
+  },
+  {
+    "term": "Unblock",
+    "translation": "",
+    "context": "Unblock",
+    "reference": "",
+    "comment": "button that removes an app from the blocked list"
   },
   {
     "term": "Uncategorized",
@@ -26278,6 +26565,13 @@
     "comment": ""
   },
   {
+    "term": "Update Beonux, then sign in again.",
+    "translation": "",
+    "context": "Update Beonux, then sign in again.",
+    "reference": "",
+    "comment": "shown when the running shell is older than the installed dms binary"
+  },
+  {
     "term": "Update DMS to configure fcitx5 from here",
     "translation": "",
     "context": "Update DMS to configure fcitx5 from here",
@@ -26311,13 +26605,6 @@
     "context": "Update plugin",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "Update the dms package with your package manager, then restart the shell.",
-    "translation": "",
-    "context": "Update the dms package with your package manager, then restart the shell.",
-    "reference": "",
-    "comment": "shown when the running shell is older than the installed dms binary"
   },
   {
     "term": "Updates, clipboard, %1",
@@ -27108,7 +27395,7 @@
     "translation": "",
     "context": "Wallpaper",
     "reference": "",
-    "comment": "greeter settings link | island compact face: wallpaper picker label"
+    "comment": "island compact face: wallpaper picker label"
   },
   {
     "term": "Wallpaper & colors",
@@ -27214,6 +27501,13 @@
     "context": "Web browser",
     "reference": "",
     "comment": "Placeholder running app label while editing the bar"
+  },
+  {
+    "term": "Websites open again when you turn private lookups off in System Settings, Privacy & security.",
+    "translation": "",
+    "context": "Websites open again when you turn private lookups off in System Settings, Privacy & security.",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Weekly screen time",
@@ -27475,13 +27769,6 @@
     "comment": "bar section overflow description"
   },
   {
-    "term": "Widgets, layout, style",
-    "translation": "",
-    "context": "Widgets, layout, style",
-    "reference": "",
-    "comment": "greeter dankbar description"
-  },
-  {
     "term": "Width",
     "translation": "",
     "context": "Width",
@@ -27583,6 +27870,13 @@
     "term": "Window rules",
     "translation": "",
     "context": "Window rules",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Window settings reloaded",
+    "translation": "",
+    "context": "Window settings reloaded",
     "reference": "",
     "comment": ""
   },
@@ -27790,6 +28084,13 @@
     "comment": "system monitor list card label, short for disk write"
   },
   {
+    "term": "Write and keep quick notes",
+    "translation": "",
+    "context": "Write and keep quick notes",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Write cache",
     "translation": "",
     "context": "Write cache",
@@ -27881,6 +28182,13 @@
     "comment": "notification history filter"
   },
   {
+    "term": "You are using a USB key. What you save on it is not encrypted.",
+    "translation": "",
+    "context": "You are using a USB key. What you save on it is not encrypted.",
+    "reference": "",
+    "comment": "welcome window, about the button that installs Beonux on a disk"
+  },
+  {
     "term": "You don't have permission to change this connection.",
     "translation": "",
     "context": "You don't have permission to change this connection.",
@@ -27907,13 +28215,6 @@
     "context": "You'll skip the greeter password after the next reboot. The lock screen and signing out still require your password.",
     "reference": "",
     "comment": ""
-  },
-  {
-    "term": "You're All Set!",
-    "translation": "",
-    "context": "You're All Set!",
-    "reference": "",
-    "comment": "greeter completion page title"
   },
   {
     "term": "You're all caught up",
@@ -28026,13 +28327,6 @@
     "context": "attached",
     "reference": "",
     "comment": "multiplexer session state, a client is attached"
-  },
-  {
-    "term": "beonux-shell 0.0.1 — Dusk",
-    "translation": "",
-    "context": "beonux-shell 0.0.1 — Dusk",
-    "reference": "",
-    "comment": ""
   },
   {
     "term": "broken",
@@ -28294,37 +28588,9 @@
     "comment": "adjective, lowercase plugin badge, recently added"
   },
   {
-    "term": "niri GitHub",
-    "translation": "",
-    "context": "niri GitHub",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "niri Matrix chat",
     "translation": "",
     "context": "niri Matrix chat",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "niri shortcuts config",
-    "translation": "",
-    "context": "niri shortcuts config",
-    "reference": "",
-    "comment": "greeter keybinds niri description"
-  },
-  {
-    "term": "niri: config reloaded",
-    "translation": "",
-    "context": "niri: config reloaded",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "niri: failed to load config",
-    "translation": "",
-    "context": "niri: failed to load config",
     "reference": "",
     "comment": ""
   },

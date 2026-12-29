@@ -21,6 +21,8 @@ Rectangle {
     property bool reserveActionRow: false
     property bool showDismiss: true
     property bool showClose: false
+    // Beonux: one click keeps the app quiet. Only on a new message; elsewhere the menu does it.
+    property bool showSilence: false
     property var transientSurfaceTracker: null
     property var popupSurface: null
     property string closeTooltip: I18n.tr("Close")
@@ -73,6 +75,13 @@ Rectangle {
             if (root.keyboardSelected)
                 root.openMenu(root);
         }
+    }
+
+    function silenceForAnHour() {
+        const app = root.notificationData;
+        SettingsData.addMuteRuleForApp(app?.ruleAppName ?? "", app?.desktopEntry ?? "", Date.now() + 60 * 60 * 1000);
+        ToastService.showInfo(I18n.tr("%1 is quiet for 1 hour", "said after the bell on a message was pressed, %1 is the app name").arg(app?.appName || I18n.tr("this app")));
+        root.closeRequested();
     }
 
     function openMenu(anchor, x, y) {
@@ -341,6 +350,19 @@ Rectangle {
                             iconSize: Theme.iconSizeSmall
                             Accessible.name: root.descriptionExpanded ? I18n.tr("Collapse") : I18n.tr("Expand")
                             onClicked: root.expandRequested()
+                        }
+                    }
+
+                    Loader {
+                        active: root.interactive && root.showSilence
+                        visible: active
+
+                        sourceComponent: DActionButton {
+                            iconName: "notifications_off"
+                            buttonSize: NotificationMetrics.controlSize
+                            iconSize: Theme.iconSizeSmall
+                            tooltipText: I18n.tr("Quiet for 1 hour", "button on a message, no more messages of this app for a while")
+                            onClicked: root.silenceForAnHour()
                         }
                     }
 

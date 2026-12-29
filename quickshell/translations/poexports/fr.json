@@ -12594,5 +12594,11 @@
   },
   "status of Keep Awake, %1 is an app such as Video Player": {
     "%1 keeps the screen on": "%1 garde l’écran allumé"
+  },
+  "said after the bell on a message was pressed, %1 is the app name": {
+    "%1 is quiet for 1 hour": "%1 est en sourdine pendant 1 heure"
+  },
+  "button on a message, no more messages of this app for a while": {
+    "Quiet for 1 hour": "En sourdine pendant 1 heure"
   }
 }

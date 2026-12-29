@@ -734,6 +734,7 @@ Item {
                         persistImage: true
                         reserveActionRow: true
                         showClose: true
+                        showSilence: true
                         transientSurfaceTracker: transientSurfaces
                         popupSurface: win.surface
                         contentOpacity: swipe.contentOpacity

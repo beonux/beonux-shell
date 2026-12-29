@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- One click on the bell of a new message keeps its app quiet for an hour. The menu of its messages in the message centre undoes it.
 - A version of Beonux that did not start well on this computer is not offered again. The one after it is.
 - A message has a fine edge, so you see where it ends when it lies on a window of the same colour.
 - Nobody on the internet is asked where this computer is. The automatic place of the weather and of the evening colours
