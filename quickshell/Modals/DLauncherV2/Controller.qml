@@ -737,12 +737,12 @@ Item {
         expandedItemId = "";
         requestSearch();
 
-        if (autoSwitchedToFiles && !query.startsWith("/")) {
+        if (autoSwitchedToFiles && !Utils.asksForFiles(query)) {
             restorePreviousMode();
             return;
         }
 
-        if (query.startsWith("/")) {
+        if (Utils.asksForFiles(query)) {
             var prefix = Utils.parseFileSearchPrefix(query);
             var explicitType = prefix && prefix.type !== null ? prefix.type : null;
             var targetType = explicitType !== null ? explicitType : "all";
@@ -754,7 +754,7 @@ Item {
         }
 
         var filesInAll = searchMode === "all" && SettingsData.dankLauncherV2IncludeFilesInAll;
-        if (searchMode !== "plugins" && (searchMode === "files" || query.startsWith("/") || filesInAll) && query.length > 0) {
+        if (searchMode !== "plugins" && (searchMode === "files" || Utils.asksForFiles(query) || filesInAll) && query.length > 0) {
             fileSearchDebounce.restart();
         }
     }
@@ -1509,7 +1509,7 @@ Item {
         if (searchMode === "files") {
             var prefixInfo = Utils.parseFileSearchPrefix(searchQuery);
             var fileQuery = prefixInfo ? prefixInfo.query : searchQuery.trim();
-            isFileSearching = fileQuery.length >= 2 && DSearchService.dsearchAvailable;
+            isFileSearching = _typedPath() !== "" || (fileQuery.length >= 2 && DSearchService.dsearchAvailable);
             sections = [];
             flatModel = [];
             selectedFlatIndex = 0;
@@ -1863,15 +1863,45 @@ Item {
     }
 
     function performFileSearch() {
-        if (!active || !DSearchService.dsearchAvailable)
+        if (!active || searchMode === "dmenu")
             return;
+        const typed = _typedPath();
+        if (typed === "") {
+            _searchFilesByName(null);
+            return;
+        }
+        const version = _searchVersion;
+        // Asked for by its whole path, a file is found without the index, and without the permission to search.
+        Proc.runCommand(null, ["sh", "-c", 'if [ -d "$1" ]; then echo dir; elif [ -e "$1" ]; then echo file; fi', "sh", typed], (output, exitCode) => {
+            if (!root.active || version !== root._searchVersion)
+                return;
+            const kind = exitCode === 0 ? output.trim() : "";
+            const found = kind === "" ? null : transformFileResult({
+                path: typed,
+                is_dir: kind === "dir"
+            });
+            if (found)
+                _applyFileSearchResults([found], kind);
+            _searchFilesByName(found);
+        }, 0, 1000, root);
+    }
+
+    function _typedPath() {
+        return Utils.typedPath(searchQuery, Paths.strip(Paths.home));
+    }
+
+    function _searchFilesByName(found) {
+        if (!DSearchService.dsearchAvailable) {
+            isFileSearching = false;
+            return;
+        }
         var fileQuery = "";
 
         if (searchQuery.startsWith("/")) {
             var prefixInfo = Utils.parseFileSearchPrefix(searchQuery);
             fileQuery = prefixInfo ? prefixInfo.query : searchQuery.substring(1).trim();
         } else if (searchMode === "files" || (searchMode === "all" && SettingsData.dankLauncherV2IncludeFilesInAll)) {
-            fileQuery = searchQuery.trim();
+            fileQuery = searchQuery.trim().replace(/^~\//, "");
         } else {
             return;
         }
@@ -1889,7 +1919,10 @@ Item {
             if (!root.active || currentVersion !== root._searchVersion || currentMode !== root.searchMode)
                 return;
             isFileSearching = false;
-            _applyFileSearchResults(files.map(transformFileResult), "file");
+            const others = files.filter(file => file.path !== found?.id).map(transformFileResult);
+            if (found && others.length === 0)
+                return;
+            _applyFileSearchResults((found ? [found] : []).concat(others), "file");
         });
     }
 

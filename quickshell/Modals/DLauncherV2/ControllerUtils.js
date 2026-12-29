@@ -233,6 +233,18 @@ function sortPluginsOrdered(plugins, order) {
     });
 }
 
+function asksForFiles(query) {
+    return query.startsWith("/") || query.startsWith("~/");
+}
+
+// The place a person typed out in full, or "" if the words are something to search for.
+function typedPath(query, home) {
+    var typed = query.trim().replace(/\/{2,}/g, "/").replace(/(.)\/$/, "$1");
+    if (typed.startsWith("~/"))
+        return home + typed.substring(1);
+    return typed.length > 1 && typed.startsWith("/") && !/^\/[df](\s|$)/.test(typed) ? typed : "";
+}
+
 function parseFileSearchPrefix(query) {
     if (!query || !query.startsWith("/"))
         return null;

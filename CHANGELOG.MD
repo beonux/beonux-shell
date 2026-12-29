@@ -1,5 +1,11 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The launcher opens a file or folder whose whole path you type, such as `~/Notes` or `/etc/hosts`, also when it may not
+  search your files (idea of Dux Shell pull request 4819, written anew).
+- An unlock is never lost: if the background service was away, it hears of it when it is back, and the screen does not
+  lock again (issue 4020).
+- The notepad asks before it opens a text above 512 kB. The limit was 5 MB, and a text of 1 MB held the desktop for
+  about a second (issue 3435).
 - `dms ipc call brightness keyboard up` and `down` change the light of the keyboard, also one with two or
   three levels only (Dux Shell issue 4752).
 - What a browser extension copies, mostly a password, stays out of the clipboard history (Dux Shell issue 4858).
