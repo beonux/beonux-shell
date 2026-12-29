@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "Classic"
   },
-  "Clear All": {
-    "Clear All": "Alle löschen"
+  "Clear all": {
+    "Clear all": "Alle löschen"
   },
   "Clear Filtered": {
     "Clear Filtered": "Gefilterte löschen"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "Stummschalten"
   },
-  "Mute Popups": {
-    "Mute Popups": "Pop-ups stummschalten"
+  "Mute popups": {
+    "Mute popups": "Pop-ups stummschalten"
   },
   "Mute during media playback": {
     "Mute during media playback": "Während Medienwiedergabe stummschalten"

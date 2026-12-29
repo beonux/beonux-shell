@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": ""
   },
-  "Clear All": {
-    "Clear All": "모두 지우기"
+  "Clear all": {
+    "Clear all": "모두 지우기"
   },
   "Clear Filtered": {
     "Clear Filtered": "필터된 항목 지우기"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "음소거"
   },
-  "Mute Popups": {
-    "Mute Popups": "팝업 음소거"
+  "Mute popups": {
+    "Mute popups": "팝업 음소거"
   },
   "Mute during media playback": {
     "Mute during media playback": "미디어 재생 중 음소거"

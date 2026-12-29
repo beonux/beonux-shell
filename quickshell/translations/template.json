@@ -4704,9 +4704,9 @@
     "comment": "verb, button clearing a search, image, job list or notification"
   },
   {
-    "term": "Clear All",
+    "term": "Clear all",
     "translation": "",
-    "context": "Clear All",
+    "context": "Clear all",
     "reference": "",
     "comment": ""
   },
@@ -15225,9 +15225,9 @@
     "comment": "Mute media volume"
   },
   {
-    "term": "Mute Popups",
+    "term": "Mute popups",
     "translation": "",
-    "context": "Mute Popups",
+    "context": "Mute popups",
     "reference": "",
     "comment": "notification rule action option"
   },

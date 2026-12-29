@@ -45,7 +45,7 @@ FocusScope {
     ConfirmModal {
         id: clearConfirmDialog
 
-        confirmButtonText: I18n.tr("Clear All")
+        confirmButtonText: I18n.tr("Clear all")
         useOverlayLayer: true
         onShouldBeVisibleChanged: {
             root.controller.keyboardYielded = shouldBeVisible;

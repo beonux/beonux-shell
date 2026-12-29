@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": ""
   },
-  "Clear All": {
-    "Clear All": "清除所有"
+  "Clear all": {
+    "Clear all": "清除所有"
   },
   "Clear Filtered": {
     "Clear Filtered": ""
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": ""
   },
-  "Mute Popups": {
-    "Mute Popups": "靜音彈出視窗"
+  "Mute popups": {
+    "Mute popups": "靜音彈出視窗"
   },
   "Mute during media playback": {
     "Mute during media playback": ""

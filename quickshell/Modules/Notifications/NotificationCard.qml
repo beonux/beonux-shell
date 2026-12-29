@@ -49,7 +49,7 @@ Rectangle {
     // Layout keys off this, never Item.visible (false while the surface is hidden) or the async decode
     readonly property bool contentImageShown: contentVisible && hasContentImage
     // A screenshot is the one case where the full image is the content; others keep the thumbnail
-    readonly property bool isScreenshot: notificationData?.summary === "Screenshot captured" && (notificationData?.appName === "beonux" || notificationData?.appName === "niri")
+    readonly property bool isScreenshot: ["Screenshot captured", "Capture d’écran"].includes(notificationData?.summary) && (notificationData?.appName === "beonux" || notificationData?.appName === "niri")
     readonly property bool largeImage: descriptionExpanded && isScreenshot
     readonly property bool canExpand: !headerOnly && (hasMoreText || (hasContentImage && (isScreenshot || privacyMode)) || descriptionExpanded || (hasBody && privacyMode))
     readonly property real targetHeight: Math.max(NotificationMetrics.appIconSize, content.implicitHeight) + NotificationMetrics.cardPadding * 2

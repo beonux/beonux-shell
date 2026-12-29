@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": ""
   },
-  "Clear All": {
-    "Clear All": "Viŝi ĉion"
+  "Clear all": {
+    "Clear all": "Viŝi ĉion"
   },
   "Clear Filtered": {
     "Clear Filtered": "Vakigi filtritajn"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "Silentigi"
   },
-  "Mute Popups": {
-    "Mute Popups": "Silentigi ŝprucfenestrojn"
+  "Mute popups": {
+    "Mute popups": "Silentigi ŝprucfenestrojn"
   },
   "Mute during media playback": {
     "Mute during media playback": "Silentigi dum aŭdvidaĵa ludado"

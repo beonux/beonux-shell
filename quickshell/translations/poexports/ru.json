@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": ""
   },
-  "Clear All": {
-    "Clear All": "Очистить всё"
+  "Clear all": {
+    "Clear all": "Очистить всё"
   },
   "Clear Filtered": {
     "Clear Filtered": "Удалить записи по фильтру"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "Выключить звук"
   },
-  "Mute Popups": {
-    "Mute Popups": "Без всплывающих"
+  "Mute popups": {
+    "Mute popups": "Без всплывающих"
   },
   "Mute during media playback": {
     "Mute during media playback": "Отключать при воспроизведении медиа"

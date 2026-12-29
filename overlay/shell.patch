@@ -845,3 +845,14 @@
 +                        }
                      }
                  }
+--- a/DCommon/Widgets/DMenuItem.qml
++++ b/DCommon/Widgets/DMenuItem.qml
+@@ -63,7 +63,7 @@
+     }
+ 
+     FocusRing {
+-        visible: root.visualFocus
++        visible: root.visualFocus || root.highlighted
+         anchors.margins: Style.focusRingWidth / 2
+         topLeftRadius: Math.max(0, root.topRadius - Style.focusRingWidth / 2)
+         topRightRadius: Math.max(0, root.topRadius - Style.focusRingWidth / 2)

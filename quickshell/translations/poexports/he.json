@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "קלאסי"
   },
-  "Clear All": {
-    "Clear All": "ניקוי הכל"
+  "Clear all": {
+    "Clear all": "ניקוי הכל"
   },
   "Clear Filtered": {
     "Clear Filtered": "ניקוי המסוננים"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "השתק/י"
   },
-  "Mute Popups": {
-    "Mute Popups": "השתק/י חלונות קופצים"
+  "Mute popups": {
+    "Mute popups": "השתק/י חלונות קופצים"
   },
   "Mute during media playback": {
     "Mute during media playback": "השתקה בזמן השמעת מדיה"

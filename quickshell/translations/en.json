@@ -6119,8 +6119,8 @@
     ]
   },
   {
-    "term": "Clear All",
-    "context": "Clear All",
+    "term": "Clear all",
+    "context": "Clear all",
     "reference": "Modals/Clipboard/ClipboardHistoryModal.qml:95, Modals/Clipboard/ClipboardHistoryPopout.qml:99, Modals/Clipboard/ClipboardKeyboardHints.qml:62, Modals/Clipboard/ClipboardActions.qml:60, Modules/DDash/NotificationsTab.qml:328, Modules/Settings/LauncherTab.qml:911, Modules/Settings/AutoStartTab.qml:533, Modules/Settings/AutoStartTab.qml:535, Modules/Settings/AutoStartTab.qml:537, Modules/Settings/PrinterTab.qml:639, Modules/Markup/AnnotateOverlay.qml:119, Modules/DDash/Overview/DashEditControls.qml:202, Modules/DIsland/Activities/ClipboardExpanded.qml:48, Modules/ControlCenter/Details/BrightnessDetail.qml:48, Modules/ControlCenter/Details/BrightnessDetail.qml:49, Modules/ControlCenter/Components/CcEditMenuButton.qml:75, Modules/DBar/Widgets/ClipboardButton.qml:148, Modules/Notifications/Center/NotificationKeyboardHints.qml:80",
     "comment": "",
     "tags": [
@@ -19816,8 +19816,8 @@
     ]
   },
   {
-    "term": "Mute Popups",
-    "context": "Mute Popups",
+    "term": "Mute popups",
+    "context": "Mute popups",
     "reference": "Modules/Settings/NotificationRulesTab.qml:68",
     "comment": "notification rule action option",
     "tags": [

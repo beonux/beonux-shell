@@ -64,7 +64,7 @@ Rectangle {
                     },
                     {
                         keys: ["Shift+Delete"],
-                        label: I18n.tr("Clear All")
+                        label: I18n.tr("Clear all")
                     },
                     {
                         keys: ["Ctrl+Tab"],

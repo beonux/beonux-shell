@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "Klasszikus"
   },
-  "Clear All": {
-    "Clear All": "Összes törlése"
+  "Clear all": {
+    "Clear all": "Összes törlése"
   },
   "Clear Filtered": {
     "Clear Filtered": "Szűrt elemek törlése"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "Némítás"
   },
-  "Mute Popups": {
-    "Mute Popups": "Felugrók némítása"
+  "Mute popups": {
+    "Mute popups": "Felugrók némítása"
   },
   "Mute during media playback": {
     "Mute during media playback": "Némítás média lejátszása közben"

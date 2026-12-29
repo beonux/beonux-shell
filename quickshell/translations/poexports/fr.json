@@ -2060,8 +2060,8 @@
   "Classic": {
     "Classic": "Classique"
   },
-  "Clear All": {
-    "Clear All": "Tout effacer"
+  "Clear all": {
+    "Clear all": "Tout effacer"
   },
   "Clear Filtered": {
     "Clear Filtered": "Effacer les résultats filtrés"
@@ -6591,8 +6591,8 @@
   "Mute": {
     "Mute": "Couper le son"
   },
-  "Mute Popups": {
-    "Mute Popups": "Mettre les popups en sourdine"
+  "Mute popups": {
+    "Mute popups": "Mettre les popups en sourdine"
   },
   "Mute during media playback": {
     "Mute during media playback": "Couper le son pendant la lecture multimédia"

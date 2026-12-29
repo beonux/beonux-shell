@@ -119,7 +119,7 @@ Scope {
                     iconSize: Theme.chipIconSize
                     iconColor: Theme.surfaceText
                     enabled: layer.shapes.length > 0
-                    tooltipText: I18n.tr("Clear All")
+                    tooltipText: I18n.tr("Clear all")
                     onClicked: {
                         layer.commitText();
                         layer.commit([], null);

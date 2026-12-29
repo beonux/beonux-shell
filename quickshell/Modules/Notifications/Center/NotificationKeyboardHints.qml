@@ -81,7 +81,7 @@ Item {
                         },
                         {
                             keys: ["Shift+Delete"],
-                            label: I18n.tr("Clear All")
+                            label: I18n.tr("Clear all")
                         },
                         {
                             keys: ["F10", "?"],

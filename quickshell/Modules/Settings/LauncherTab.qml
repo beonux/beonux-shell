@@ -908,7 +908,7 @@ Item {
                         DActionButton {
                             id: clearAllButton
                             iconName: "delete_sweep"
-                            tooltipText: I18n.tr("Clear All")
+                            tooltipText: I18n.tr("Clear all")
                             iconSize: Theme.iconSizeMedium
                             iconColor: Theme.error
                             anchors.verticalCenter: parent.verticalCenter

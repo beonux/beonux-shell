@@ -67,7 +67,7 @@ Item {
         },
         {
             value: "mute",
-            label: I18n.tr("Mute Popups", "notification rule action option")
+            label: I18n.tr("Mute popups", "notification rule action option")
         },
         {
             value: "ignore",

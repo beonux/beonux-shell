@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "Klasik"
   },
-  "Clear All": {
-    "Clear All": "Bersihkan semua"
+  "Clear all": {
+    "Clear all": "Bersihkan semua"
   },
   "Clear Filtered": {
     "Clear Filtered": "Hapus Filter"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "Bisukan"
   },
-  "Mute Popups": {
-    "Mute Popups": "Bisukan Popup"
+  "Mute popups": {
+    "Mute popups": "Bisukan Popup"
   },
   "Mute during media playback": {
     "Mute during media playback": "Matikan suara selama pemutaran media"

@@ -636,7 +636,7 @@ Item {
                                     }
 
                                     DButton {
-                                        text: I18n.tr("Clear All")
+                                        text: I18n.tr("Clear all")
                                         iconName: "delete_sweep"
                                         buttonHeight: Theme.buttonHeightXS
                                         backgroundColor: SettingsMetrics.controlSurface

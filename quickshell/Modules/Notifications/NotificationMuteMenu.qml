@@ -47,7 +47,7 @@ DContextMenu {
             {
                 type: "item",
                 icon: "notifications_off",
-                text: I18n.tr("Mute Popups", "notification rule action option"),
+                text: I18n.tr("Mute popups", "notification rule action option"),
                 trailingIcon: I18n.isRtl ? "chevron_left" : "chevron_right",
                 keepOpen: true,
                 action: () => openDurations()

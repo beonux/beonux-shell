@@ -325,7 +325,7 @@ FocusScope {
         DButton {
             id: clearButton
             width: Math.max(0, footer.width - leadingSlot.width - trailingSlot.width - footer.spacing * 2)
-            text: I18n.tr("Clear All")
+            text: I18n.tr("Clear all")
             buttonHeight: NotificationMetrics.footerHeight
             variant: "tonal"
             enabled: root.currentTab === 0 ? NotificationService.notifications.length > 0 : NotificationService.historyList.length > 0

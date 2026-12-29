@@ -34,3 +34,10 @@ test("only the chosen message answers, in the list and in an open group", () => 
     assert.equal(read("Center/NotificationCard.qml").match(/menuSource: root\.menuSource/g).length, 2);
     assert.match(read("Center/KeyboardNavigatedNotificationList.qml"), /menuSource: listView\.keyboardController/);
 });
+
+test("a screenshot is known by its title in every language the tool writes", () => {
+    const words = readFileSync(new URL("../../core/internal/screenshot/text.go", import.meta.url), "utf8");
+    const french = words.match(/"Screenshot captured":\s+"([^"]+)"/)[1];
+    const known = read("NotificationCard.qml").match(/isScreenshot: (\[[^\]]+\])\.includes/)[1];
+    assert.deepEqual(JSON.parse(known), ["Screenshot captured", french]);
+});

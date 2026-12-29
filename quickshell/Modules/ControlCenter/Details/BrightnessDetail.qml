@@ -43,8 +43,8 @@ Item {
         iconSize: CcMetrics.headerActionIconSize
         iconName: "keep_off"
         iconColor: Theme.surfaceText
-        tooltipText: I18n.tr("Clear All")
-        Accessible.name: I18n.tr("Clear All")
+        tooltipText: I18n.tr("Clear all")
+        Accessible.name: I18n.tr("Clear all")
         onClicked: root.clearScreenPins()
     }
 

@@ -57,7 +57,7 @@ Item {
             enabled: actions.modal.canClear
             iconColor: Theme.onSecondaryContainer
             backgroundColor: Theme.secondaryContainer
-            tooltipText: actions.modal.clearsFilteredOnly ? I18n.tr("Clear Filtered", "clipboard modal: clear button tooltip while a search filter is active") : I18n.tr("Clear All")
+            tooltipText: actions.modal.clearsFilteredOnly ? I18n.tr("Clear Filtered", "clipboard modal: clear button tooltip while a search filter is active") : I18n.tr("Clear all")
             onClicked: actions.modal.confirmClearAll()
         }
 

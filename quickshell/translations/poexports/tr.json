@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "Klasik"
   },
-  "Clear All": {
-    "Clear All": "Tümünü Temizle"
+  "Clear all": {
+    "Clear all": "Tümünü Temizle"
   },
   "Clear Filtered": {
     "Clear Filtered": "Filtrelenenleri Temizle"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "Sessize al"
   },
-  "Mute Popups": {
-    "Mute Popups": "Açılır Pencereleri Sustur"
+  "Mute popups": {
+    "Mute popups": "Açılır Pencereleri Sustur"
   },
   "Mute during media playback": {
     "Mute during media playback": "Medya oynatılırken sessize al"

@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "كلاسيكي"
   },
-  "Clear All": {
-    "Clear All": "مسح الكل"
+  "Clear all": {
+    "Clear all": "مسح الكل"
   },
   "Clear Filtered": {
     "Clear Filtered": "مسح التصفية"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "كتم الصوت"
   },
-  "Mute Popups": {
-    "Mute Popups": "كتم النوافذ المنبثقة"
+  "Mute popups": {
+    "Mute popups": "كتم النوافذ المنبثقة"
   },
   "Mute during media playback": {
     "Mute during media playback": "كتم الصوت أثناء تشغيل الوسائط"

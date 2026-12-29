@@ -72,7 +72,7 @@ DActionButton {
             },
             {
                 "iconName": "clear_all",
-                "label": I18n.tr("Clear All"),
+                "label": I18n.tr("Clear all"),
                 "visible": root.clearable,
                 "destructive": true,
                 "action": () => root.clearRequested()
