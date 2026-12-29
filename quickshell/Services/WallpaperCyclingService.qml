@@ -508,6 +508,13 @@ Singleton {
             }
         }
 
+        function setPair(dark: string, light: string): string {
+            if (!dark.startsWith("/") || !light.startsWith("/"))
+                return "ERROR: Two absolute paths are needed: the picture for dark, then the one for light";
+            SessionData.setWallpaperPair(dark, light);
+            return "SUCCESS: Wallpapers set to " + dark + " and " + light;
+        }
+
         function clear(): string {
             SessionData.setWallpaper("");
             SessionData.setPerMonitorWallpaper(false);

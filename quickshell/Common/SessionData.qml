@@ -1098,6 +1098,17 @@ Singleton {
         }
     }
 
+    // One picture for the dark look and one for the light look, on every screen. Whichever look is on shows at once.
+    function setWallpaperPair(dark, light) {
+        if (perMonitorWallpaper)
+            setPerMonitorWallpaper(false);
+        setPerModeWallpaper(true);
+        wallpaperPathDark = dark;
+        wallpaperPathLight = light;
+        wallpaperCyclingFolderPath = "";
+        setWallpaper(isLightMode ? light : dark);
+    }
+
     function applyWallpaperPick(screenName, path) {
         addRecentWallpaper(path);
         if (perMonitorWallpaper && screenName) {

@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- One command sets the wallpaper for the dark and the light look together: `dms ipc call wallpaper setPair <dark> <light>`.
+- The lock screen covers the new photos as strongly as any other picture, so its text stays readable over a bright sun or snow.
 - Return in an empty password field sends nothing, on the lock screen and in the window that asks for an administrator. It counted as a wrong password, and five of them locked the account.
 - The battery has the colours of the look again, and its sign stands upright (from Dux Shell).
 - The picture tool works with a finger alone: the entries of its bar can be pressed, a tap chooses a window, and the corners of the area are easier to take. It starts from the launcher and from the control centre.
