@@ -16,7 +16,7 @@ var french = map[string]string{
 	"show cursor":         "afficher le pointeur",
 	"Esc":                 "Échap",
 	"cancel":              "annuler",
-	"Screenshot captured": "Capture d’écran effectuée",
+	"Screenshot captured": "Capture d’écran",
 	"Copied to clipboard": "Copiée dans le presse-papiers",
 	"Open":                "Ouvrir",
 	"window":              "fenêtre",

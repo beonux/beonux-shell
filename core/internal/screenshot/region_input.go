@@ -349,6 +349,7 @@ func (r *RegionSelector) handleTouchDown(surface *client.Surface, touchId int32,
 	r.movingSelection = false
 	r.resizingHandle = handleNone
 	r.selection.hasSelection = true
+	r.selection.fromPreSelect = false
 	r.selection.dragging = true
 	r.selection.surface = r.activeSurface
 	r.selection.anchorX = touchX

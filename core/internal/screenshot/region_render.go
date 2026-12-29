@@ -216,6 +216,10 @@ func overlayDelta(prev, cur *overlay) (dim, bright []dirtyRect) {
 	}
 	if prev != nil {
 		dim = append(prev.full().minus(curInterior), prev.label.minus(curInterior)...)
+		// A size that lay inside the area leaves the picture there, not the dimmed ground.
+		if inside := prev.label.intersect(curInterior); !inside.empty() {
+			bright = append(bright, inside)
+		}
 		prevHandles := prev.handleRects()
 		if prev.showHandles && !slices.Equal(prevHandles, curHandles) {
 			for _, h := range prevHandles {
@@ -415,7 +419,7 @@ func (r *RegionSelector) overlayFor(os *OutputSurface, buf *ShmBuffer) *overlay 
 	}
 	var label dirtyRect
 	if bounds.labelText != "" {
-		label, _ = labelRect(bounds, buf.Width, buf.Height)
+		label, _ = labelRect(bounds, buf.Width, buf.Height, r.hudRect(os, buf))
 	}
 	return &overlay{
 		interior:    dirtyRect{bounds.x, bounds.y, bounds.x + bounds.w, bounds.y + bounds.h},
@@ -902,7 +906,21 @@ func (r *RegionSelector) drawVLine(data []byte, stride, bufW, bufH, x, y, length
 	}
 }
 
-func labelRect(b selectionRenderBounds, bufW, bufH int) (dirtyRect, string) {
+// hudRect is the place of the bar with the keys, which is away while an area is drawn.
+func (r *RegionSelector) hudRect(os *OutputSurface, buf *ShmBuffer) dirtyRect {
+	if r.selection.dragging {
+		return dirtyRect{}
+	}
+	scale := 1.0
+	if os.output != nil {
+		scale = os.output.effectiveScale()
+	}
+	x, y, w, h := r.hudDimensions(buf.Width, buf.Height, r.hudScale(scale))
+	return dirtyRect{x, y, x + w, y + h}
+}
+
+// labelRect is the place of the size: below the area, above it, or inside it, but never on the bar.
+func labelRect(b selectionRenderBounds, bufW, bufH int, bar dirtyRect) (dirtyRect, string) {
 	scale := scaleFactor(b.scaleX)
 	text := b.labelText
 	charH := fontCharH * scale
@@ -916,8 +934,15 @@ func labelRect(b selectionRenderBounds, bufW, bufH int) (dirtyRect, string) {
 	if ty+charH > bufH {
 		ty = b.y - charH - offsetY
 	}
+	if ty < padY {
+		ty = bufH - charH - offsetY
+	}
 	tx = clamp(tx, 0, bufW-textW)
-	return dirtyRect{x1: tx - padX, y1: ty - padY, x2: tx + textW + padX, y2: ty + charH + padY}, text
+	label := dirtyRect{x1: tx - padX, y1: ty - padY, x2: tx + textW + padX, y2: ty + charH + padY}
+	if !label.intersect(bar).empty() {
+		label.y1, label.y2 = bar.y1-offsetY-(label.y2-label.y1), bar.y1-offsetY
+	}
+	return label, text
 }
 
 func (r *RegionSelector) drawLabel(data []byte, stride, bufW, bufH int, o *overlay, format uint32) {

@@ -129,3 +129,45 @@ func TestATapChoosesTheWindow(t *testing.T) {
 		t.Fatal("a tap beside every window leaves an area of one point")
 	}
 }
+
+func TestAFingerDrawsAnAreaOverAWindowWhenOneIsRemembered(t *testing.T) {
+	r, os := hudSelector()
+	r.selection = SelectionState{hasSelection: true, fromPreSelect: true, surface: os}
+	r.hoveredTarget = &SnapTarget{X: 50, Y: 50, Width: 800, Height: 600}
+	r.handleTouchDown(os.wlSurface, 1, 100, 100)
+	r.handleTouchMotion(1, 400, 300)
+	r.handleTouchUp(1)
+	if r.hasConfirmableHover() {
+		t.Fatal("the window under the pointer wins over the drawn area")
+	}
+	if s := r.selection; s.anchorX != 100 || s.currentX != 400 || s.anchorY != 100 || s.currentY != 300 {
+		t.Fatalf("the area is %+v", s)
+	}
+}
+
+func TestTheSizeNeverLiesOnTheBarNorOffTheScreen(t *testing.T) {
+	r, os := hudSelector()
+	bar := r.hudRect(os, os.screenBuf)
+	if bar.empty() {
+		t.Fatal("there is no bar")
+	}
+	for _, area := range [][4]float64{
+		{200, 100, 1000, 716}, {200, 100, 1000, 799}, {0, 0, 1279, 799}, {300, 0, 900, 730}, {200, 100, 600, 300},
+	} {
+		r.selection = SelectionState{
+			hasSelection: true, surface: os,
+			anchorX: area[0], anchorY: area[1], currentX: area[2], currentY: area[3],
+		}
+		label := r.overlayFor(os, os.screenBuf).label
+		if !label.intersect(bar).empty() {
+			t.Errorf("area %v: the size at %v lies on the bar at %v", area, label, bar)
+		}
+		if label.empty() || label != label.clampTo(os.screenBuf.Width, os.screenBuf.Height) {
+			t.Errorf("area %v: the size at %v is not wholly on the screen", area, label)
+		}
+	}
+	r.selection.dragging = true
+	if !r.hudRect(os, os.screenBuf).empty() {
+		t.Error("the bar is away while an area is drawn")
+	}
+}
