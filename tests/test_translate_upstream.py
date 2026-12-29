@@ -29,6 +29,7 @@ class TestTranslation(unittest.TestCase):
     """A small repository with names old and new."""
 
     def setUp(self):
+        """Write the files and let Git list them."""
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
@@ -47,6 +48,7 @@ class TestTranslation(unittest.TestCase):
         return target.getvalue()[len(head) + 1:].split("\n")[0], status, errors.getvalue()
 
     def test_a_name_that_is_certain_becomes_ours(self):
+        """The file knows its own new name; a new file takes the only one there is."""
         for path, line, ours in (
             ("a.qml", "x = getIcon(1) + forgetIcon", "x = iconFor(1) + forgetIcon"),
             ("new.qml", "x = getIcon(1)", "x = iconFor(1)"),
@@ -58,13 +60,16 @@ class TestTranslation(unittest.TestCase):
                 self.assertEqual(self.translated(path, line), (ours, 0, ""))
 
     def test_a_name_that_somebody_asks_for_stays(self):
+        """The command line still calls getMode."""
         self.assertEqual(self.translated("command.qml", "getMode()"), ("getMode()", 0, ""))
 
     def test_a_doubt_is_told_and_not_guessed(self):
+        """Two new names, or an old one that is still used elsewhere."""
         self.assertEqual(self.translated("c.go", "GetAll()"), ("GetAll()", 2, "c.go: GetAll is now one of Everything, ReadAll\n"))
         self.assertEqual(self.translated("c.qml", "getMode()"), ("getMode()", 2, "c.qml: getMode is now one of sunMode\n"))
 
     def test_the_program_reads_and_writes_a_patch(self):
+        """Text that is no patch passes through unchanged."""
         with mock.patch.multiple(sys, stdin=io.StringIO("no patch\n"), stdout=io.StringIO()), self.assertRaises(SystemExit) as end:
             runpy.run_path(str(SCRIPT), run_name="__main__")
         self.assertEqual(end.exception.code, 0)
