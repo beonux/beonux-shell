@@ -30,6 +30,7 @@ Item {
         id: mouseArea
 
         anchors.fill: parent
+        anchors.margins: Math.min(0, (parent.width - Theme.smallestTarget) / 2)
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         acceptedButtons: Qt.LeftButton | Qt.RightButton

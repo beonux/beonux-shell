@@ -818,3 +818,14 @@
 +                anchors.leftMargin: chip.leadingPadding + (chip.width - implicitWidth - chip.leadingPadding - root.chipPadding) / 2
                  anchors.verticalCenter: parent.verticalCenter
                  spacing: Style.spacingS
+--- a/DCommon/Widgets/DSlider.qml
++++ b/DCommon/Widgets/DSlider.qml
+@@ -509,6 +509,8 @@
+                 property real pressY: 0
+ 
+                 anchors.fill: parent
++                anchors.topMargin: Math.min(0, (parent.height - (Style.theme?.smallestTarget ?? 0)) / 2)
++                anchors.bottomMargin: anchors.topMargin
+                 hoverEnabled: true
+                 cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                 enabled: slider.enabled

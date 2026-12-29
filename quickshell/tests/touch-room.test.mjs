@@ -19,14 +19,27 @@ test("a panel goes up until the field that is typed in stands above the keyboard
     assert.equal(lift(null, 512), 0);
 });
 
-test("menu rows and filters are large enough for a finger", () => {
+test("menu rows, filters and sliders are large enough for a finger", () => {
     const patch = read("../../overlay/shell.patch");
     for (const name of ["menuRowHeight", "width: Math.max(contentRow"])
         assert.ok(patch.split("\n").some(line => line.startsWith("+") && line.includes(name) && line.includes("smallestTarget")), name);
+    assert.match(patch, /\n\+\s+anchors\.topMargin: Math\.min\(0, \(parent\.height - .*smallestTarget.*\n\+\s+anchors\.bottomMargin: anchors\.topMargin/, "sliders");
 });
 
 test("a panel of the clock stays between the bar and the dock", () => {
     const popout = read("../Modules/DDash/DDashPopout.qml");
     assert.match(popout, /panelHeight: root\.maxBodyHeight > 0 \? root\.maxBodyHeight :/);
     assert.match(popout, /availableHeight: root\.screen \? panelHeight - /);
+});
+
+test("a finger may land beside an icon of the dock, but not on its neighbour", () => {
+    for (const name of ["DockAppButton", "DockLauncherButton", "DockTrashButton", "DockOverflowButton"]) {
+        const area = read(`../Modules/Dock/${name}.qml`).split("id: mouseArea\n")[1];
+        const margin = area.match(/^\s+anchors\.margins: (.*)$/m)?.[1];
+        assert.ok(margin, name);
+        const at = (width, smallestTarget) => new Function("parent", "Theme", `return ${margin}`)({ width }, { smallestTarget });
+        assert.equal(at(39, 44), -2.5, "44 in all; the icons stand 47 apart");
+        assert.equal(at(39, 0), 0, "no finger was used yet");
+        assert.equal(at(60, 44), 0, "large enough");
+    }
 });
