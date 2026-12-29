@@ -1,6 +1,7 @@
 """The names of a patch from Dux Shell become ours, and no doubt is hidden."""
 import importlib.util
 import io
+import re
 import runpy
 import subprocess
 import sys
@@ -63,6 +64,11 @@ class TestTranslation(unittest.TestCase):
         """The command line still calls getMode."""
         self.assertEqual(self.translated("command.qml", "getMode()"), ("getMode()", 0, ""))
 
+    def test_a_file_with_both_names_is_a_doubt(self):
+        """A command keeps the old name while the function that it calls has a new one."""
+        (self.root / "a.qml").write_text("function getIcon() { return iconFor() }\n", encoding="utf-8")
+        self.assertEqual(self.translated("a.qml", "getIcon()"), ("getIcon()", 2, "a.qml: getIcon is now one of iconFor\n"))
+
     def test_a_doubt_is_told_and_not_guessed(self):
         """Two new names, or an old one that is still used elsewhere."""
         self.assertEqual(self.translated("c.go", "GetAll()"), ("GetAll()", 2, "c.go: GetAll is now one of Everything, ReadAll\n"))
@@ -73,6 +79,21 @@ class TestTranslation(unittest.TestCase):
         with mock.patch.multiple(sys, stdin=io.StringIO("no patch\n"), stdout=io.StringIO()), self.assertRaises(SystemExit) as end:
             runpy.run_path(str(SCRIPT), run_name="__main__")
         self.assertEqual(end.exception.code, 0)
+
+
+class TestCommands(unittest.TestCase):
+    """What a person or a program calls with `dms ipc call`."""
+
+    def test_no_command_has_been_renamed(self):
+        """docs/renamed.tsv has no new name that is a command in the same file."""
+        root, renamed = SCRIPT.parent.parent, []
+        for line in (root / "docs/renamed.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+            old, new, path = line.split("\t")
+            place = root / path
+            text = place.read_text(encoding="utf-8") if place.suffix == ".qml" and place.is_file() else ""
+            blocks = re.findall(r"^( *)IpcHandler \{\n(.*?)^\1\}", text, re.M | re.S)
+            renamed += [(old, new) for _, block in blocks if re.search(rf"function {new}\(", block)]
+        self.assertEqual(renamed, [])
 
 
 if __name__ == "__main__":

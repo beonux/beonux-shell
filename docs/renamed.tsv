@@ -1602,7 +1602,6 @@ getActiveConnections	activeConnections	core/internal/server/network/backend_netw
 getActiveConnections	activeConnections	core/internal/server/network/backend_networkmanager_ethernet.go
 getActiveDisplayProfile	chosenDisplayProfile	quickshell/Common/SessionData.qml
 getActiveGroupedToplevelIndex	activeGroupedToplevelIndex	quickshell/Modules/Dock/DockAppButton.qml
-getActiveNotepadInstance	notepadInFocus	quickshell/DMSShellIPC.qml
 getActivePopout	openPopoutFor	quickshell/Common/PopoutManager.qml
 getActiveSurfaces	activeSurfaces	quickshell/Common/PopoutManager.qml
 getActiveTags	activeTagsFor	quickshell/Services/MangoService.qml
@@ -1834,7 +1833,6 @@ getFirstItemIndex	firstItemIndex	quickshell/Modals/DLauncherV2/Controller.qml
 getFirstItemIndex	firstItemIndex	quickshell/Modals/DLauncherV2/NavigationHelpers.js
 getFlatBinds	currentFlatBinds	quickshell/Services/KeybindsService.qml
 getFocusedScreen	currentFocusedScreen	quickshell/Services/CompositorService.qml
-getFocusedScreenName	nameOfFocusedScreen	quickshell/DMSShellIPC.qml
 getFocusedScreenName	nameOfFocusedScreen	quickshell/Services/BarWidgetService.qml
 getFocusedScreenName	nameOfFocusedScreen	quickshell/Services/CompositorService.qml
 getFocusedScreenName	nameOfFocusedScreen	quickshell/tests/dock-model.test.mjs

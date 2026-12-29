@@ -484,11 +484,13 @@ Item {
     }
 
     IpcHandler {
-        function nameOfFocusedScreen() {
+        // Name asked for by the command line
+        function getFocusedScreenName() {
             return CompositorService.nameOfFocusedScreen();
         }
 
-        function notepadInFocus() {
+        // Name asked for by the command line
+        function getActiveNotepadInstance() {
             if (root.notepadSlideoutVariantsRef.instances.length === 0) {
                 return null;
             }
@@ -497,7 +499,7 @@ Item {
                 return root.notepadSlideoutVariantsRef.instances[0];
             }
 
-            var focusedScreen = nameOfFocusedScreen();
+            var focusedScreen = getFocusedScreenName();
             if (focusedScreen && root.notepadSlideoutVariantsRef.instances.length > 0) {
                 for (var i = 0; i < root.notepadSlideoutVariantsRef.instances.length; i++) {
                     var slideout = root.notepadSlideoutVariantsRef.instances[i];
@@ -522,7 +524,7 @@ Item {
                 PopoutService.openNotepadPopout();
                 return "NOTEPAD_OPEN_SUCCESS";
             }
-            var instance = notepadInFocus();
+            var instance = getActiveNotepadInstance();
             if (instance) {
                 instance.show();
                 return "NOTEPAD_OPEN_SUCCESS";
@@ -537,7 +539,7 @@ Item {
                 PopoutService.openNotepadPopoutWithFile(path);
                 return "NOTEPAD_OPEN_FILE_SUCCESS";
             }
-            var instance = notepadInFocus();
+            var instance = getActiveNotepadInstance();
             if (instance) {
                 instance.show();
                 instance.loadedItem?.openExternalFile(path);
@@ -551,7 +553,7 @@ Item {
                 PopoutService.notepadPopout?.hide();
                 return "NOTEPAD_CLOSE_SUCCESS";
             }
-            var instance = notepadInFocus();
+            var instance = getActiveNotepadInstance();
             if (instance) {
                 instance.hide();
                 return "NOTEPAD_CLOSE_SUCCESS";
@@ -564,7 +566,7 @@ Item {
                 PopoutService.toggleNotepadPopout();
                 return "NOTEPAD_TOGGLE_SUCCESS";
             }
-            var instance = notepadInFocus();
+            var instance = getActiveNotepadInstance();
             if (instance) {
                 instance.toggle();
                 return "NOTEPAD_TOGGLE_SUCCESS";
@@ -573,7 +575,7 @@ Item {
         }
 
         function expand(): string {
-            var instance = notepadInFocus();
+            var instance = getActiveNotepadInstance();
             if (instance) {
                 instance.expandedWidth = true;
                 if (!instance.isVisible)
@@ -584,7 +586,7 @@ Item {
         }
 
         function collapse(): string {
-            var instance = notepadInFocus();
+            var instance = getActiveNotepadInstance();
             if (instance) {
                 instance.expandedWidth = false;
                 if (!instance.isVisible)
@@ -595,7 +597,7 @@ Item {
         }
 
         function toggleExpand(): string {
-            var instance = notepadInFocus();
+            var instance = getActiveNotepadInstance();
             if (instance) {
                 instance.expandedWidth = !instance.expandedWidth;
                 return "NOTEPAD_TOGGLE_EXPAND_SUCCESS";

@@ -4,8 +4,8 @@
     git format-patch -1 --stdout <commit> | python3 scripts/translate-upstream.py | git am -3
 
 `docs/renamed.tsv` lists each old and new name with the file that defines it. A name is changed only
-when it is certain: the file of the patch still has the old name (it stays), or it has one of the new
-names (that one is taken), or the old name is gone from the whole repository and had one new name.
+when it is certain: the file of the patch has only the old name (it stays), or only one of the new names
+(that one is taken), or the old name is gone from the whole repository and had one new name.
 Anything else stays as it is and is named on the error output, and the exit status is 2.
 """
 import re
@@ -56,11 +56,12 @@ class Translator:
     def name_in(self, path, old):
         """The name to use in this file."""
         new = self.table.get(old)
-        if not new or old in self.names_of(path):
+        here = new & self.names_of(path) if new else set()
+        stays = old in self.names_of(path)
+        if not new or (stays and not here):
             return old
-        here = new & self.names_of(path)
         fitting = here or new
-        if len(fitting) == 1 and (here or self.is_gone(old)):
+        if not stays and len(fitting) == 1 and (here or self.is_gone(old)):
             return next(iter(fitting))
         self.doubts.add(f"{path}: {old} is now one of {', '.join(sorted(new))}")
         return old
