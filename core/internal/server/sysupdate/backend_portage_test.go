@@ -27,7 +27,7 @@ esac`)
 	}
 }
 
-func TestParsePortageUpdates(t *testing.T) {
+func TestPortagePretendOutputBecomesPackagesWithVersionsAndRepos(t *testing.T) {
 	input := `These are the packages that would be merged, in order:
 
 Calculating dependencies ... done!
@@ -60,7 +60,7 @@ Total: 8 packages (8 upgrades), Size of downloads: 0 KiB
 	}
 }
 
-func TestPortageIsExcluded(t *testing.T) {
+func TestIgnoringPortageInAnySlotExcludesIt(t *testing.T) {
 	tests := []struct {
 		name     string
 		ignored  []string
@@ -80,7 +80,7 @@ func TestPortageIsExcluded(t *testing.T) {
 	}
 }
 
-func TestPackageMatchesIgnore(t *testing.T) {
+func TestAnIgnoreEntryMatchesItsPackageAndSlotOnly(t *testing.T) {
 	tests := []struct {
 		pkg     string
 		ignored string

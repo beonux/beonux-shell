@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestTerminalWrapperWezterm(t *testing.T) {
+func TestWeztermWrapperPutsExtraArgumentsBeforeTheCommand(t *testing.T) {
 	for _, tt := range []struct {
 		name      string
 		extraArgs []string

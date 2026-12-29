@@ -15,7 +15,7 @@ import (
 	mocks "github.com/duxlabs-dev/dux-shell/core/internal/mocks/evdev"
 )
 
-func TestManager_UpdateCapsLock(t *testing.T) {
+func TestCapsLockLEDChangesArePublished(t *testing.T) {
 	mockDevice := mocks.NewMockEvdevDevice(t)
 	mockDevice.EXPECT().ReadOne().Return(nil, errors.New("test")).Maybe()
 
@@ -49,7 +49,7 @@ func TestManager_UpdateCapsLock(t *testing.T) {
 	assert.False(t, newState.CapsLock)
 }
 
-func TestManager_Close(t *testing.T) {
+func TestClosingTheEvdevManagerClosesEverySubscriberChannel(t *testing.T) {
 	mockDevice := mocks.NewMockEvdevDevice(t)
 	mockDevice.EXPECT().Close().Return(nil).Once()
 	mockDevice.EXPECT().ReadOne().Return(nil, errors.New("test")).Maybe()
@@ -85,7 +85,7 @@ func TestManager_Close(t *testing.T) {
 	m.Close()
 }
 
-func TestIsKeyboard(t *testing.T) {
+func TestKeyboardsAreRecognisedByTheirDeviceName(t *testing.T) {
 	tests := []struct {
 		name     string
 		devName  string
@@ -112,7 +112,7 @@ func TestIsKeyboard(t *testing.T) {
 	}
 }
 
-func TestIsKeyboard_ErrorHandling(t *testing.T) {
+func TestADeviceWithoutAReadableNameIsNotAKeyboard(t *testing.T) {
 	mockDevice := mocks.NewMockEvdevDevice(t)
 	mockDevice.EXPECT().Name().Return("", errors.New("device error")).Once()
 
@@ -120,7 +120,7 @@ func TestIsKeyboard_ErrorHandling(t *testing.T) {
 	assert.False(t, result)
 }
 
-func TestManager_MonitorDevice(t *testing.T) {
+func TestACapsLockKeyPressUpdatesTheState(t *testing.T) {
 	t.Run("caps lock key press updates state", func(t *testing.T) {
 		mockDevice := mocks.NewMockEvdevDevice(t)
 
@@ -154,7 +154,7 @@ func TestManager_MonitorDevice(t *testing.T) {
 	})
 }
 
-func TestIsClosedError(t *testing.T) {
+func TestClosedAndBadDescriptorErrorsCountAsClosed(t *testing.T) {
 	tests := []struct {
 		name     string
 		err      error
@@ -174,7 +174,7 @@ func TestIsClosedError(t *testing.T) {
 	}
 }
 
-func TestCapsLockFromDevices(t *testing.T) {
+func TestCapsLockComesFromTheFirstDeviceWithLEDState(t *testing.T) {
 	t.Run("caps lock is off", func(t *testing.T) {
 		mockDevice := mocks.NewMockEvdevDevice(t)
 		ledState := evdev.StateMap{
@@ -212,7 +212,7 @@ func TestCapsLockFromDevices(t *testing.T) {
 	})
 }
 
-func TestLedLockState(t *testing.T) {
+func TestLEDLockStateFollowsSysfsAcrossUnplugs(t *testing.T) {
 	writeLeds := func(t *testing.T, leds map[string]string) string {
 		dir := t.TempDir()
 		for name, brightness := range leds {

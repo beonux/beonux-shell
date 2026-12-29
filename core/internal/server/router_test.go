@@ -16,7 +16,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestRouteRequestUnavailableManagers(t *testing.T) {
+func TestRequestsToUnavailableManagersReturnAnError(t *testing.T) {
 	tests := []struct {
 		method string
 		err    string
@@ -52,7 +52,7 @@ func TestRouteRequestUnavailableManagers(t *testing.T) {
 	}
 }
 
-func TestRouteRequestUnknownMethods(t *testing.T) {
+func TestUnknownRouteMethodsReturnAnError(t *testing.T) {
 	for _, method := range []string{"", "missing", "network", "networking.getState", "theme.auto", "matugen.missing", "plugins.missing", "themes.missing", "registries.missing", "mime.missing", "dgop.missing", "drives.missing", "lyrics.missing", "weather.missing"} {
 		t.Run(method, func(t *testing.T) {
 			conn := &mockConn{}
@@ -62,7 +62,7 @@ func TestRouteRequestUnknownMethods(t *testing.T) {
 	}
 }
 
-func TestRouteRequestExactMethods(t *testing.T) {
+func TestRouterAnswersPingServerInfoAndClipboardConfig(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	conn := &mockConn{}
 	writer := ipc.NewConnWriter(conn)
@@ -92,7 +92,7 @@ func TestRouteRequestExactMethods(t *testing.T) {
 	require.Equal(t, expected, *config.Result)
 }
 
-func TestRouteRequestBrowserAlias(t *testing.T) {
+func TestBrowserAndAppPickerMethodsOpenTheSamePicker(t *testing.T) {
 	original := appPickerManager
 	appPickerManager = apppicker.NewManager()
 	t.Cleanup(func() {
@@ -129,7 +129,7 @@ func useFilesService(t *testing.T) {
 	})
 }
 
-func TestRouteRequestFiles(t *testing.T) {
+func TestRouterListsFilesAndRefusesUnknownFilesMethods(t *testing.T) {
 	useFilesService(t)
 	root := t.TempDir()
 	require.NoError(t, os.WriteFile(filepath.Join(root, "a.txt"), nil, 0o644))

@@ -28,7 +28,7 @@ func (s stubInfo) Sys() any {
 
 func rootStat(string) (os.FileInfo, error) { return stubInfo{mode: 0o755 | os.ModeSetuid}, nil }
 
-func TestOperatorGrantArgv(t *testing.T) {
+func TestTailscaleOperatorArgvIsBuiltOnlyFromSafeInputs(t *testing.T) {
 	str := func(s string) *string { return &s }
 	absLook := func(n string) (string, error) { return "/usr/bin/" + n, nil }
 	ts, pk := "/usr/bin/tailscale", "/usr/bin/pkexec"
@@ -108,7 +108,7 @@ func TestOperatorGrantArgv(t *testing.T) {
 	}
 }
 
-func TestLookPathResolved_RefusesDifferentBasename(t *testing.T) {
+func TestLookPathResolvedRefusesADifferentBasename(t *testing.T) {
 	dir := t.TempDir()
 	real := filepath.Join(dir, "tailscaled")
 	require.NoError(t, os.WriteFile(real, []byte("#!/bin/sh\n"), 0o755))

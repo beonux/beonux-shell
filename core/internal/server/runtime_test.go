@@ -2,7 +2,7 @@ package server
 
 import "testing"
 
-func TestPprofAddr(t *testing.T) {
+func TestAPprofPortWithoutAHostListensOnLocalhost(t *testing.T) {
 	tests := map[string]string{
 		"":               "",
 		":6060":          "127.0.0.1:6060",

@@ -22,7 +22,7 @@ func (b *customUpgradeTestBackend) CheckUpdates(context.Context) ([]Package, err
 	return nil, nil
 }
 
-func TestCustomUpgradeFailure(t *testing.T) {
+func TestAFailedCustomUpgradeReportsAnErrorAndRefreshesNothing(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
 	writeUpdateExecutable(t, dir, "fake-terminal", `while [ "$#" -gt 0 ] && [ "$1" != sh ]; do shift; done
@@ -73,7 +73,7 @@ func (b *stopTestBackend) Upgrade(ctx context.Context, _ UpgradeOptions, _ func(
 	return b.upgrade(ctx)
 }
 
-func TestUserStoppedUpgradeIsNotAFailure(t *testing.T) {
+func TestAnUpgradeTheUserStoppedIsNotAFailure(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 
 	t.Run("dismissed password prompt", func(t *testing.T) {
@@ -188,7 +188,7 @@ func (b *chattyTestBackend) Upgrade(_ context.Context, _ UpgradeOptions, onLine 
 	return errors.New("boom")
 }
 
-func TestChattyUpgradeDeliversItsFailure(t *testing.T) {
+func TestAChattyUpgradeStillDeliversItsFailure(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		m := &Manager{
 			selection:   Selection{System: &chattyTestBackend{stopTestBackend{id: "dnf"}}},

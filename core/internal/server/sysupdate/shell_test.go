@@ -13,7 +13,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/netfetch"
 )
 
-func TestGitBuildCount(t *testing.T) {
+func TestGitBuildCountIsReadFromTheVersionOrIsZero(t *testing.T) {
 	for _, tt := range []struct {
 		version string
 		want    int
@@ -28,7 +28,7 @@ func TestGitBuildCount(t *testing.T) {
 	}
 }
 
-func TestPackageOwnerParsing(t *testing.T) {
+func TestPacmanRPMAndXbpsOwnerOutputNamesThePackage(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
 	for _, tt := range []struct {
@@ -52,7 +52,7 @@ func TestPackageOwnerParsing(t *testing.T) {
 	}
 }
 
-func TestPackageOwnerDpkg(t *testing.T) {
+func TestADpkgOwnedBinaryReportsItsPackageAndVersion(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
 	writeUpdateExecutable(t, dir, "dpkg-query", `case "$1" in
@@ -65,7 +65,7 @@ esac`)
 	}
 }
 
-func TestDetectChannel(t *testing.T) {
+func TestShellChannelIsReadFromThePackageNameAndVersion(t *testing.T) {
 	for _, tt := range []struct {
 		name    string
 		info    ShellInfo
@@ -84,7 +84,7 @@ func TestDetectChannel(t *testing.T) {
 	}
 }
 
-func TestFindShellPackagePrefersOwner(t *testing.T) {
+func TestTheOwningShellPackageWinsOverTheFallbackName(t *testing.T) {
 	pkgs := []Package{{Name: "dux-shell"}, {Name: "dux-shell-git"}, {Name: "firefox"}}
 	if got := findShellPackage(pkgs, "dux-shell-git"); got == nil || got.Name != "dux-shell-git" {
 		t.Errorf("owner match = %v", got)
@@ -97,7 +97,7 @@ func TestFindShellPackagePrefersOwner(t *testing.T) {
 	}
 }
 
-func TestCommitsBehind(t *testing.T) {
+func TestCommitsBehindAreCountedOnlyOnTheGitChannel(t *testing.T) {
 	master := &MasterInfo{CommitCount: 4920}
 	if got := commitsBehind(ShellInfo{Channel: ChannelStable, Running: "1.7.0+git4915.abc"}, master); got != nil {
 		t.Errorf("stable channel = %d, want nil", *got)
@@ -149,7 +149,7 @@ func TestDefaultReleasesNeedNoServer(t *testing.T) {
 	}
 }
 
-func TestRefreshReleasesFetchesAndCaches(t *testing.T) {
+func TestReleaseRefreshUsesTheCacheUntilForced(t *testing.T) {
 	m := newTestManager(t)
 	body, _ := json.Marshal(ReleasesFeed{
 		Latest:   &Release{Tag: "v1.7.1", Version: "1.7.1"},
@@ -177,7 +177,7 @@ func TestRefreshReleasesFetchesAndCaches(t *testing.T) {
 	}
 }
 
-func TestRefreshReleasesNotModifiedKeepsBody(t *testing.T) {
+func TestAnUnchangedReleaseFeedKeepsTheCachedBody(t *testing.T) {
 	m := newTestManager(t)
 	old := time.Now().Add(-2 * time.Hour).Unix()
 	if err := saveReleases(ReleasesFeed{FetchedAt: old, ETag: `"abc"`, Latest: &Release{Version: "1.7.0"}, Releases: []Release{}}); err != nil {
@@ -194,7 +194,7 @@ func TestRefreshReleasesNotModifiedKeepsBody(t *testing.T) {
 	}
 }
 
-func TestRefreshReleasesErrorServesCache(t *testing.T) {
+func TestAFailedReleaseRefreshServesTheCache(t *testing.T) {
 	m := newTestManager(t)
 	old := time.Now().Add(-2 * time.Hour).Unix()
 	if err := saveReleases(ReleasesFeed{FetchedAt: old, Latest: &Release{Version: "1.7.0"}, Releases: []Release{}}); err != nil {
@@ -208,7 +208,7 @@ func TestRefreshReleasesErrorServesCache(t *testing.T) {
 	}
 }
 
-func TestSetIntervalSchedulesFromLastCheck(t *testing.T) {
+func TestANewIntervalSchedulesFromTheLastCheck(t *testing.T) {
 	m := &Manager{
 		notifyDirty: make(chan struct{}, 1),
 		stopChan:    make(chan struct{}),
@@ -243,7 +243,7 @@ func TestSetIntervalSchedulesFromLastCheck(t *testing.T) {
 	}
 }
 
-func TestRefreshWithoutBackendsAdvancesDeadline(t *testing.T) {
+func TestRefreshWithoutBackendsAdvancesTheDeadline(t *testing.T) {
 	m := newTestManager(t)
 	m.state.IntervalSeconds = 3600
 
@@ -256,7 +256,7 @@ func TestRefreshWithoutBackendsAdvancesDeadline(t *testing.T) {
 	}
 }
 
-func TestRefreshDuringUpgradeAdvancesDeadline(t *testing.T) {
+func TestRefreshDuringAnUpgradeAdvancesTheDeadline(t *testing.T) {
 	m := newTestManager(t)
 	m.selection = Selection{Overlay: []Backend{&fakeBackend{}}}
 	m.state.IntervalSeconds = 3600
@@ -269,7 +269,7 @@ func TestRefreshDuringUpgradeAdvancesDeadline(t *testing.T) {
 	}
 }
 
-func TestSuccessfulUpgradePersistsClearedPackages(t *testing.T) {
+func TestASuccessfulUpgradeSavesTheClearedPackageList(t *testing.T) {
 	m := newTestManager(t)
 	orig := postUpgradeCompleteDelay
 	postUpgradeCompleteDelay = 0
@@ -296,7 +296,7 @@ func (fakeBackend) RunsInTerminal() bool                                        
 func (fakeBackend) CheckUpdates(context.Context) ([]Package, error)             { return nil, nil }
 func (fakeBackend) Upgrade(context.Context, UpgradeOptions, func(string)) error { return nil }
 
-func TestRebootPackages(t *testing.T) {
+func TestOnlySystemKernelAndCorePackagesNeedAReboot(t *testing.T) {
 	pkgs := []Package{
 		{Name: "linux-zen", Repo: RepoSystem}, {Name: "kernel-core", Repo: RepoSystem}, {Name: "linux-image-6.12.0-amd64", Repo: RepoSystem},
 		{Name: "systemd", Repo: RepoSystem}, {Name: "glibc", Repo: RepoSystem}, {Name: "firefox", Repo: RepoSystem},
@@ -320,7 +320,7 @@ func TestRebootPackages(t *testing.T) {
 	}
 }
 
-func TestRebootHintPersistsAcrossRestartNotReboot(t *testing.T) {
+func TestTheRebootHintIsSavedUntilTheMachineReboots(t *testing.T) {
 	m := newTestManager(t)
 	orig := postUpgradeCompleteDelay
 	postUpgradeCompleteDelay = 0

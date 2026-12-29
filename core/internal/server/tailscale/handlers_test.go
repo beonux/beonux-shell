@@ -39,7 +39,7 @@ func handlerTestManager() *Manager {
 	return m
 }
 
-func TestHandleActions(t *testing.T) {
+func TestTailscaleActionRequestsReportSuccess(t *testing.T) {
 	cases := []struct {
 		name   string
 		method string
@@ -77,7 +77,7 @@ func TestHandleActions(t *testing.T) {
 	}
 }
 
-func TestHandleAction_BackendError(t *testing.T) {
+func TestTailscaleActionReturnsTheBackendError(t *testing.T) {
 	client := &mockClient{
 		watchFn:  blockingWatch,
 		statusFn: func(ctx context.Context) (*tsapi.Status, error) { return runningStatus(), nil },
@@ -100,7 +100,7 @@ func TestHandleAction_BackendError(t *testing.T) {
 	assert.Contains(t, resp.Error, "backend rejected edit")
 }
 
-func TestHandleRequest_UnknownMethod(t *testing.T) {
+func TestAnUnknownTailscaleMethodIsRefused(t *testing.T) {
 	m := handlerTestManager()
 	defer m.Close()
 

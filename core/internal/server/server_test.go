@@ -15,7 +15,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestGetCapabilities(t *testing.T) {
+func TestCapabilitiesListOnlyTheServicesThatArePresent(t *testing.T) {
 	originalNetworkManager := networkManager
 	defer func() { networkManager = originalNetworkManager }()
 

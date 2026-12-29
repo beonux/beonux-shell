@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestRunDebouncedNotifier_CoalescesAndFiltersUnchanged(t *testing.T) {
+func TestDebouncedNotifierCoalescesAndSkipsUnchangedState(t *testing.T) {
 	var broker Broker[int]
 	ch := broker.Subscribe("client-1")
 	defer broker.Unsubscribe("client-1", ch)

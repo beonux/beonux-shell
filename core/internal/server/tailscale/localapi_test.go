@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestLocalClient_Wire(t *testing.T) {
+func TestTailscaleLocalClientSendsTheExpectedRequests(t *testing.T) {
 	type call struct {
 		method, uri, body string
 	}

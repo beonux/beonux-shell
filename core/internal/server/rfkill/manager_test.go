@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestComputeState(t *testing.T) {
+func TestAirplaneModeIsOnOnlyWhenEveryRadioIsBlocked(t *testing.T) {
 	devices := make(map[uint32]rfkillDevice)
 	assert.Equal(t, State{Available: false, AirplaneMode: false}, computeState(devices))
 
@@ -31,7 +31,7 @@ func TestComputeState(t *testing.T) {
 	assert.Equal(t, State{Available: true, AirplaneMode: true}, computeState(devices))
 }
 
-func TestBuildChangeAllEvent(t *testing.T) {
+func TestTheRfkillChangeAllEventBlocksOrUnblocksEveryRadio(t *testing.T) {
 	assert.Equal(t, [rfkillEventSize]byte{0, 0, 0, 0, rfkillTypeAll, rfkillOpChangeAll, 1, 0}, buildChangeAllEvent(true))
 	assert.Equal(t, [rfkillEventSize]byte{0, 0, 0, 0, rfkillTypeAll, rfkillOpChangeAll, 0, 0}, buildChangeAllEvent(false))
 }

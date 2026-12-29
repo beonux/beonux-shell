@@ -126,7 +126,7 @@ func byName(t *testing.T, drives []Drive, name string) Drive {
 	return Drive{}
 }
 
-func TestBuildDrivesNVMeLuksMachine(t *testing.T) {
+func TestDrivesReportNVMeHealthAndEncryptedPartitions(t *testing.T) {
 	drives := buildDrives(machineFixture(),
 		map[dbus.ObjectPath]map[string]dbus.Variant{samsung: samsungAttrs()}, nil, nil, map[string]ATASmart{})
 
@@ -165,7 +165,7 @@ func TestBuildDrivesNVMeLuksMachine(t *testing.T) {
 	assert.Nil(t, lex.NVMe.DataRead, "absent attributes stay absent")
 }
 
-func TestBuildDrivesTemperatureFromKelvin(t *testing.T) {
+func TestDriveTemperatureIsConvertedFromKelvin(t *testing.T) {
 	objs := machineFixture()
 	objs[samsung][ifaceNVMe]["SmartTemperature"] = v(uint16(318))
 	d := byName(t, buildDrives(objs, nil, nil, nil, map[string]ATASmart{}), "nvme0n1")
@@ -205,7 +205,7 @@ func ataAttrs(reallocated int64) []ataAttribute {
 	}
 }
 
-func TestBuildDrivesHDDAsleepUsesCache(t *testing.T) {
+func TestASleepingHardDriveShowsCachedSMARTValues(t *testing.T) {
 	cached := map[string]ATASmart{"WDC-WD40EFRX": {ReallocatedSectors: ptr(int64(7))}}
 	attrs := map[dbus.ObjectPath][]ataAttribute{hddDrive: ataAttrs(0)}
 
@@ -222,7 +222,7 @@ func TestBuildDrivesHDDAsleepUsesCache(t *testing.T) {
 	assert.InDelta(t, 35.0, *d.Temperature, 1e-9)
 }
 
-func TestBuildDrivesHDDAwakeFillsCache(t *testing.T) {
+func TestAnAwakeHardDriveRefreshesTheSMARTCache(t *testing.T) {
 	cache := map[string]ATASmart{}
 	attrs := map[dbus.ObjectPath][]ataAttribute{hddDrive: ataAttrs(2)}
 
@@ -242,7 +242,7 @@ func TestBuildDrivesHDDAwakeFillsCache(t *testing.T) {
 	assert.Equal(t, "ok", d.Health)
 }
 
-func TestBuildDrivesHealth(t *testing.T) {
+func TestDriveHealthTurnsWarningOrFailingOnBadSMARTData(t *testing.T) {
 	objs := machineFixture()
 	attrs := samsungAttrs()
 	attrs["avail_spare"] = v(byte(5))
@@ -260,7 +260,7 @@ func TestBuildDrivesHealth(t *testing.T) {
 	assert.True(t, hdd.ATA.Failing)
 }
 
-func TestBuildDrivesWithoutSmart(t *testing.T) {
+func TestDrivesWithoutSMARTOmitHealthAndTemperature(t *testing.T) {
 	usb := dbus.ObjectPath(drvPath + "JMicron_bridge")
 	objs := objectMap{
 		usb: {ifaceDrive: {
@@ -299,7 +299,7 @@ func TestBuildDrivesWithoutSmart(t *testing.T) {
 	assert.Equal(t, []any{}, m["partitions"])
 }
 
-func TestBuildDrivesOptical(t *testing.T) {
+func TestAnOpticalDriveIsClassedAsOther(t *testing.T) {
 	dvd := dbus.ObjectPath(drvPath + "dvd")
 	objs := objectMap{
 		dvd: {ifaceDrive: {
@@ -313,7 +313,7 @@ func TestBuildDrivesOptical(t *testing.T) {
 
 func ptr[T any](x T) *T { return &x }
 
-func TestBuildDrivesATANoSmartData(t *testing.T) {
+func TestAnATADriveWithoutSMARTDataHasNoHealth(t *testing.T) {
 	objs := hddFixture(5400, false)
 	objs[hddDrive][ifaceATA]["SmartUpdated"] = v(uint64(0))
 	d := buildDrives(objs, nil, nil, nil, map[string]ATASmart{})[0]
@@ -332,14 +332,14 @@ func TestSummarizeATASkipsUnknownUnit(t *testing.T) {
 	assert.Nil(t, a.ReallocatedSectors)
 }
 
-func TestDriveKindFlashMedia(t *testing.T) {
+func TestAFlashMediaReaderIsClassedAsOther(t *testing.T) {
 	ifaces := map[string]map[string]dbus.Variant{ifaceDrive: {
 		"RotationRate": v(int32(0)), "MediaCompatibility": v([]string{"flash", "flash_sd"}),
 	}}
 	assert.Equal(t, "other", driveKind(ifaces))
 }
 
-func TestPCIeLink(t *testing.T) {
+func TestPCIeLinkIsReadFromTheNVMeController(t *testing.T) {
 	root := t.TempDir()
 	old := sysClassNVMe
 	sysClassNVMe = root
@@ -377,7 +377,7 @@ func TestPCIeLink(t *testing.T) {
 	assert.Empty(t, pcieLink("sda"))
 }
 
-func TestQueueInfoAndSataLink(t *testing.T) {
+func TestDriveQueueSettingsAndSATASpeedAreReadFromSysfs(t *testing.T) {
 	root := t.TempDir()
 	oldBlk, oldLink := sysBlock, sysClassATALink
 	sysBlock, sysClassATALink = filepath.Join(root, "block"), filepath.Join(root, "ata_link")

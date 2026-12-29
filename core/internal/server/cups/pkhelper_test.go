@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestParseDevicesMap(t *testing.T) {
+func TestPkHelperDevicesAreGroupedByIndexAndBadKeysIgnored(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    map[string]string
@@ -54,7 +54,7 @@ func TestParseDevicesMap(t *testing.T) {
 	}
 }
 
-func TestParseDevicesMap_Attributes(t *testing.T) {
+func TestEveryPkHelperDeviceAttributeIsRead(t *testing.T) {
 	input := map[string]string{
 		"device-uri:0":            "usb://HP/LaserJet",
 		"device-class:0":          "direct",

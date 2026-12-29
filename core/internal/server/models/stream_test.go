@@ -20,7 +20,7 @@ func (m *stubManager) Subscribe(id string) chan int       { return m.broker.Subs
 func (m *stubManager) Unsubscribe(id string, ch chan int) { m.broker.Unsubscribe(id, ch) }
 func (m *stubManager) State() int                         { return m.state }
 
-func TestStreamMappedSubscription_IncludeIDAndUnsubscribe(t *testing.T) {
+func TestMappedStreamKeepsTheRequestIDAndUnsubscribesAtTheEnd(t *testing.T) {
 	mgr := &stubManager{state: 10}
 	serverConn, clientConn := net.Pipe()
 	defer clientConn.Close()
@@ -59,7 +59,7 @@ func TestStreamMappedSubscription_IncludeIDAndUnsubscribe(t *testing.T) {
 	require.Equal(t, 0, mgr.broker.Len())
 }
 
-func TestStreamSubscription_OmitsStreamID(t *testing.T) {
+func TestStreamSubscriptionOmitsTheIDAfterTheFirstReply(t *testing.T) {
 	mgr := &stubManager{state: 1}
 	serverConn, clientConn := net.Pipe()
 	defer clientConn.Close()

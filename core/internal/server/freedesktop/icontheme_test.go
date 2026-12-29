@@ -33,7 +33,7 @@ func pushed(updates chan FreedeskState) (FreedeskState, bool) {
 	}
 }
 
-func TestIconTheme_ReorderedAndRepeatedEchoesStayOwn(t *testing.T) {
+func TestReorderedAndRepeatedIconThemeEchoesStayOurOwn(t *testing.T) {
 	stubIconThemeWriter(t, func(string) error { return nil })
 	m := &Manager{state: &FreedeskState{Settings: SettingsState{IconTheme: "Papirus"}}}
 	updates := m.Subscribe("test")
@@ -53,7 +53,7 @@ func TestIconTheme_ReorderedAndRepeatedEchoesStayOwn(t *testing.T) {
 	assert.Zero(t, state.IconThemeRevision)
 }
 
-func TestIconTheme_EchoBeforeTheWriteReturnsIsOwn(t *testing.T) {
+func TestIconThemeEchoBeforeTheWriteReturnsIsOurOwn(t *testing.T) {
 	var m *Manager
 	stubIconThemeWriter(t, func(theme string) error {
 		iconThemeNotice(m, theme)
@@ -66,7 +66,7 @@ func TestIconTheme_EchoBeforeTheWriteReturnsIsOwn(t *testing.T) {
 	assert.Equal(t, "Breeze", m.State().Settings.IconTheme)
 }
 
-func TestIconTheme_FailedOrSettledWritesNoLongerMaskOutsideChanges(t *testing.T) {
+func TestFailedOrSettledIconThemeWritesStopMaskingOutsideChanges(t *testing.T) {
 	fail := false
 	now := stubIconThemeWriter(t, func(string) error {
 		if fail {
@@ -131,7 +131,7 @@ func settingChanged(sender string, sequence dbus.Sequence, namespace, key string
 	}
 }
 
-func TestPortalOwnerChange_ReadsTheNewOwnersState(t *testing.T) {
+func TestPortalOwnerChangeReadsTheNewOwnersState(t *testing.T) {
 	stubIconThemeWriter(t, func(string) error { return nil })
 	var dests []string
 	portal := portalStub{":1.9": {gnomeInterfaceSchema + "/" + gnomeIconThemeKey: "breeze", portalAppearanceNamespace + "/" + portalColorSchemeKey: uint32(1)}}
@@ -167,7 +167,7 @@ func TestPortalOwnerChange_ReadsTheNewOwnersState(t *testing.T) {
 	assert.Equal(t, uint64(2), m.State().Settings.IconThemeRevision)
 }
 
-func TestPortalSignal_QueuedBeforeAReadIsNotReplayed(t *testing.T) {
+func TestPortalSignalQueuedBeforeAReadIsNotReplayed(t *testing.T) {
 	var dests []string
 	portal := portalStub{":1.7": {gnomeInterfaceSchema + "/" + gnomeIconThemeKey: "breeze"}}
 	m := &Manager{state: &FreedeskState{}, portalOwner: ":1.7"}

@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestManager_Close(t *testing.T) {
+func TestClosingTheLoginctlManagerClosesItsSubscribers(t *testing.T) {
 	manager := &Manager{
 		state:      &SessionState{},
 		stateMutex: sync.RWMutex{},
@@ -34,7 +34,7 @@ func TestManager_Close(t *testing.T) {
 	assert.Equal(t, 0, manager.subscribers.Len())
 }
 
-func TestStateChangedMeaningfully(t *testing.T) {
+func TestOnlyLockActivityIdleAndSleepChangesCountForASession(t *testing.T) {
 	tests := []struct {
 		name     string
 		old      *SessionState
@@ -93,7 +93,7 @@ func TestStateChangedMeaningfully(t *testing.T) {
 	}
 }
 
-func TestManager_ApplyLockPolicy(t *testing.T) {
+func TestLockPolicySetsLockBeforeSuspendAndTheSleepInhibitor(t *testing.T) {
 	on, off := true, false
 	tests := []struct {
 		name                  string

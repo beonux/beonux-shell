@@ -54,7 +54,7 @@ func (s *stubSubscription) Events() <-chan SubscriptionEvent {
 	return s.events
 }
 
-func TestManager_SubscribeUnsubscribeRace(t *testing.T) {
+func TestCUPSSubscribersCanJoinAndLeaveConcurrently(t *testing.T) {
 	m := NewTestManager(mocks_cups.NewMockCUPSClientInterface(t), nil)
 	m.subscription = &stubSubscription{}
 
@@ -71,7 +71,7 @@ func TestManager_SubscribeUnsubscribeRace(t *testing.T) {
 	wg.Wait()
 }
 
-func TestStateChanged(t *testing.T) {
+func TestCUPSStateChangesWhenAPrinterIsAddedOrChanges(t *testing.T) {
 	tests := []struct {
 		name     string
 		oldState *CUPSState

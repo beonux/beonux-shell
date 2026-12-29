@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestForwardSubscriptionOrder(t *testing.T) {
+func TestForwardedSubscriptionsSendTheSnapshotFirst(t *testing.T) {
 	source := make(chan int, 2)
 	source <- 2
 	events := make(chan ServiceEvent, 3)
@@ -29,7 +29,7 @@ func TestForwardSubscriptionOrder(t *testing.T) {
 	}
 }
 
-func TestForwardSubscriptionEvents(t *testing.T) {
+func TestAForwardedSubscriptionSendsAllEventsAndReleases(t *testing.T) {
 	source := make(chan string, 2)
 	source <- "first"
 	source <- "second"
@@ -48,7 +48,7 @@ func TestForwardSubscriptionEvents(t *testing.T) {
 	}
 }
 
-func TestForwardSubscriptionStop(t *testing.T) {
+func TestStoppingABlockedSubscriptionReleasesItOnce(t *testing.T) {
 	for _, blocked := range []string{"source", "snapshot", "event"} {
 		t.Run(blocked, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {

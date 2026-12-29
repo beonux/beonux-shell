@@ -18,7 +18,7 @@ func procWith(t *testing.T, name, content string) (*usageReader, string) {
 	return &usageReader{procRoot: root}, path
 }
 
-func TestUsageReaderCPUBetweenSamples(t *testing.T) {
+func TestCPUUsageIsMeasuredBetweenTwoSamples(t *testing.T) {
 	// 200 ticks later: 40 busy, 10 of the rest waiting for a disk.
 	r, path := procWith(t, "stat", "cpu  1030 0 510 8140 110 0 0 0 0 0\ncpu0 1030 0 510 8140 110 0 0 0 0 0\n")
 	cursor, err := json.Marshal(models.CPUCursorData{Total: []float64{10, 0, 5, 79.9, 1, 0, 0, 0}, Cores: [][]float64{{1}}, Timestamp: 1})

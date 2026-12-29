@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestParseXbpsInstalled(t *testing.T) {
+func TestXbpsInstalledListKeepsHyphenatedNamesWhole(t *testing.T) {
 	tests := []struct {
 		name  string
 		input string
@@ -39,7 +39,7 @@ ii dms-shell-git-1.7.0+git4915_1         Dux Shell
 	}
 }
 
-func TestParseXbpsDryRun(t *testing.T) {
+func TestXbpsDryRunListsOnlyUpdatesAndNotInstallsOrRemovals(t *testing.T) {
 	installed := map[string]string{
 		"xorg-server-xwayland": "24.1.1_1",
 		"bash":                 "5.2.21_1",

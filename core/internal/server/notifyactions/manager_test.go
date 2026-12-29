@@ -6,7 +6,7 @@ import (
 	"github.com/godbus/dbus/v5"
 )
 
-func TestUnrelatedOwnerChangeKeepsWatchers(t *testing.T) {
+func TestANotificationServerRestartClearsTheWatchers(t *testing.T) {
 	m := &Manager{signals: make(chan *dbus.Signal), watched: map[uint32]watched{7: {path: "/tmp/x"}}}
 	done := make(chan struct{})
 	go func() {
@@ -24,7 +24,7 @@ func TestUnrelatedOwnerChangeKeepsWatchers(t *testing.T) {
 	}
 }
 
-func TestUnrelatedOwnerChangeAlone(t *testing.T) {
+func TestAnUnrelatedOwnerChangeKeepsTheWatchers(t *testing.T) {
 	m := &Manager{signals: make(chan *dbus.Signal), watched: map[uint32]watched{7: {path: "/tmp/x"}}}
 	done := make(chan struct{})
 	go func() {

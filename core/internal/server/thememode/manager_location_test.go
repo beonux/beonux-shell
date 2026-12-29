@@ -22,7 +22,7 @@ func locationConfig(lat, lon float64) Config {
 // times it reads must too. When they came from the UTC day instead, a zone far
 // enough from UTC±0 got a neighbouring day's sunrise and reported the wrong mode
 // for the hours where the two calendars disagree (#3179).
-func TestComputeLocationScheduleAcrossUTCOffsets(t *testing.T) {
+func TestLocationScheduleIsRightAcrossUTCOffsets(t *testing.T) {
 	east := time.FixedZone("UTC+8", 8*60*60)
 	west := time.FixedZone("UTC-7", -7*60*60)
 
@@ -103,7 +103,7 @@ func TestComputeLocationScheduleAcrossUTCOffsets(t *testing.T) {
 
 // The mode must not change on its own at UTC midnight, which is an arbitrary
 // moment in the middle of a local day for most of the world.
-func TestComputeLocationScheduleStableAcrossUTCMidnight(t *testing.T) {
+func TestLocationScheduleStaysStableAcrossUTCMidnight(t *testing.T) {
 	east := time.FixedZone("UTC+8", 8*60*60)
 	config := locationConfig(25.0399353, 102.7169061)
 	m := &Manager{}

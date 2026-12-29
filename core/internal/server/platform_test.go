@@ -39,7 +39,7 @@ func writeTree(t *testing.T, root string) {
 	writeFile(t, filepath.Join(node, "apple,panel-cutout"), cells(2560, 1664, 1125, 0, 310, 58, 0, 20))
 }
 
-func TestReadPanelCutouts(t *testing.T) {
+func TestPanelCutoutsComeFromSysfsOrTheDeviceTree(t *testing.T) {
 	tree := PanelCutout{PanelWidth: 2560, PanelHeight: 1664, X: 1125, Width: 310, Height: 58, BottomRadius: 20, JoinRadius: 9, NotchRows: 64}
 	tests := map[string]struct {
 		files map[string]string

@@ -7,7 +7,7 @@ import (
 	"github.com/duxlabs-dev/dux-gop/gops"
 )
 
-func TestMetaParamsFromAllKeys(t *testing.T) {
+func TestEveryProcessRequestKeyIsReadIntoMetaParams(t *testing.T) {
 	got := metaParametersFrom(map[string]any{
 		"sort":                 "memory",
 		"limit":                float64(5),
@@ -31,7 +31,7 @@ func TestMetaParamsFromAllKeys(t *testing.T) {
 	}
 }
 
-func TestMetaParamsFromGPUPciIdsEmptyIsNotNil(t *testing.T) {
+func TestAnEmptyGPUListStaysDistinctFromAMissingOne(t *testing.T) {
 	if got := metaParametersFrom(map[string]any{"gpuPciIds": []any{}}).GPUPciIds; got == nil || len(got) != 0 {
 		t.Fatalf("empty list must stay non-nil (monitor none), got %#v", got)
 	}

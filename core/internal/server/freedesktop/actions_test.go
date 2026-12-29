@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestStageIconFile(t *testing.T) {
+func TestStagedIconFileIsACopyThatCleanupRemoves(t *testing.T) {
 	t.Run("empty path is passed through", func(t *testing.T) {
 		staged, cleanup, err := stageIconFile("")
 		require.NoError(t, err)

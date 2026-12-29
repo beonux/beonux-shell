@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestParseRpmOstreeStatus(t *testing.T) {
+func TestRpmOstreeStatusListsOnlyUpdatesNotYetBootedOrStaged(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string

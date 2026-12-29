@@ -23,7 +23,7 @@ func (f *repoMoverFake) RepoMoveCommands([]distros.RepoMove) []string { return n
 
 type plainDistroFake struct{ distros.Distribution }
 
-func TestRepoStatus(t *testing.T) {
+func TestRepoStatusListsTheLegacyRepositoryFilesStillPresent(t *testing.T) {
 	const legacyPath = "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:avengemedia:danklinux.repo"
 	mover := &repoMoverFake{moves: []distros.RepoMove{
 		{Kind: distros.RepoTypeCOPR, Old: "avengemedia/danklinux", New: "duxlabs/dux-repo", OldPath: legacyPath, OldPresent: true},
@@ -44,7 +44,7 @@ func TestRepoStatus(t *testing.T) {
 }
 
 // The route needs no manager: a shell on a host without a mover must still get an empty list.
-func TestRepoStatusRoute(t *testing.T) {
+func TestTheRepoStatusRequestIsAnsweredOverIPC(t *testing.T) {
 	server, client := net.Pipe()
 	defer client.Close()
 	go func() {

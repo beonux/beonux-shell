@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestValidatePlayerSnapshot(t *testing.T) {
+func TestPlayerSnapshotsNeedAKnownStatusAndNonnegativeTimes(t *testing.T) {
 	tests := []struct {
 		name     string
 		snapshot PlayerSnapshot
@@ -32,7 +32,7 @@ func TestValidatePlayerSnapshot(t *testing.T) {
 	}
 }
 
-func TestPlayerProperties(t *testing.T) {
+func TestPlayerPropertiesHaveMPRISTypesAndValues(t *testing.T) {
 	snapshot := PlayerSnapshot{
 		Enabled:        true,
 		Identity:       "DMS Music",
@@ -153,7 +153,7 @@ func TestStalePlayerPropertiesClearMetadataAndCapabilities(t *testing.T) {
 	assert.Equal(t, dbus.ObjectPath("/org/mpris/MediaPlayer2/TrackList/NoTrack"), metadata["mpris:trackid"].Value())
 }
 
-func TestPlayerPropertiesDisabled(t *testing.T) {
+func TestADisabledPlayerReportsStoppedAndNoMetadata(t *testing.T) {
 	properties := playerProperties(PlayerSnapshot{
 		PlaybackStatus: "Playing",
 		Identity:       "ignored",
@@ -204,7 +204,7 @@ func TestPlayerPublishNormalizesCapabilitiesWithoutControl(t *testing.T) {
 	assert.False(t, snapshot.CanGoPrevious)
 }
 
-func TestPlayerCommandCapabilityGatingAndDispatch(t *testing.T) {
+func TestPlayerCommandsAreSentOnlyWhenTheCapabilityAllows(t *testing.T) {
 	manager := &Manager{}
 	player := newMPRISPlayer(nil, manager.dispatchPlayerCommand)
 	manager.mprisPlayer = player
@@ -235,7 +235,7 @@ func TestPlayerCommandCapabilityGatingAndDispatch(t *testing.T) {
 	manager.UnsubscribePlayerCommands("test")
 }
 
-func TestManagerPlayerCommandSubscription(t *testing.T) {
+func TestSubscribedPlayerReceivesCommandsUntilItUnsubscribes(t *testing.T) {
 	manager := &Manager{}
 	player := newMPRISPlayer(nil, manager.dispatchPlayerCommand)
 	manager.mprisPlayer = player
@@ -490,7 +490,7 @@ func TestBluezOwnerChangedClearsOnLossWithoutRefresh(t *testing.T) {
 	assert.Empty(t, manager.adapterRefresh)
 }
 
-func TestRegistrationChanges(t *testing.T) {
+func TestBluetoothRegistrationsFollowPresentAndEnabledAdapters(t *testing.T) {
 	registered := map[dbus.ObjectPath]struct{}{
 		"/org/bluez/hci0": {},
 		"/org/bluez/hci2": {},
@@ -505,7 +505,7 @@ func TestRegistrationChanges(t *testing.T) {
 	assert.Equal(t, []dbus.ObjectPath{"/org/bluez/hci0", "/org/bluez/hci2"}, remove)
 }
 
-func TestPlayerSnapshotFromParamsRequiresCompleteIntegralSnapshot(t *testing.T) {
+func TestPlayerSnapshotRequiresCompleteIntegralParams(t *testing.T) {
 	params := map[string]any{
 		"enabled":        true,
 		"identity":       "DMS",

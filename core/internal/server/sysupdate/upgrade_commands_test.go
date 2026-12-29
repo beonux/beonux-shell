@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestUpgradeCommandBuilders(t *testing.T) {
+func TestEachPackageManagerBuildsItsOwnUpgradeCommand(t *testing.T) {
 	pkexecOpts := UpgradeOptions{UseSudo: false}
 
 	tests := []struct {
@@ -167,7 +167,7 @@ func TestUpgradeCommandBuilders(t *testing.T) {
 	}
 }
 
-func TestDropPacmanRepoIgnoresKeepsAURHolds(t *testing.T) {
+func TestDroppingPacmanRepoHoldsKeepsTheOtherHolds(t *testing.T) {
 	pending := []Package{
 		{Name: "linux", Repo: RepoSystem},
 		{Name: "librewolf", Repo: RepoAUR},
@@ -179,7 +179,7 @@ func TestDropPacmanRepoIgnoresKeepsAURHolds(t *testing.T) {
 	}
 }
 
-func TestAptUpgradeArgvHoldsIgnored(t *testing.T) {
+func TestAptUpgradeHoldsAndReleasesIgnoredPackages(t *testing.T) {
 	argv := aptUpgradeArgv("apt-get", UpgradeOptions{Ignored: []string{"linux-image-generic", "bad;name"}})
 	if len(argv) < 2 || argv[len(argv)-2] != "-c" {
 		t.Fatalf("expected sh -c script, got %#v", argv)
@@ -199,7 +199,7 @@ func TestAptUpgradeArgvHoldsIgnored(t *testing.T) {
 	}
 }
 
-func TestZypperUpgradeArgvLocksIgnored(t *testing.T) {
+func TestZypperUpgradeLocksAndUnlocksIgnoredPackages(t *testing.T) {
 	argv := zypperUpgradeArgv(UpgradeOptions{Ignored: []string{"kernel-default"}})
 	if len(argv) < 2 || argv[len(argv)-2] != "-c" {
 		t.Fatalf("expected sh -c script, got %#v", argv)
@@ -213,7 +213,7 @@ func TestZypperUpgradeArgvLocksIgnored(t *testing.T) {
 	}
 }
 
-func TestShellSafeNames(t *testing.T) {
+func TestNamesUnsafeForTheShellAreDropped(t *testing.T) {
 	got := shellSafeNames([]string{"linux", "gtk+", "bad name", "rm -rf /", "org.mozilla.firefox", "a;b"})
 	want := []string{"linux", "gtk+", "org.mozilla.firefox"}
 	if !reflect.DeepEqual(got, want) {
@@ -221,7 +221,7 @@ func TestShellSafeNames(t *testing.T) {
 	}
 }
 
-func TestBackendHasTargetsRespectsBackendAndOptions(t *testing.T) {
+func TestABackendHasTargetsOnlyForItsOwnEnabledPackages(t *testing.T) {
 	targets := []Package{
 		{Name: "bash.x86_64", Repo: RepoSystem, Backend: "dnf5"},
 		{Name: "google-chrome", Repo: RepoAUR, Backend: "paru"},
@@ -252,7 +252,7 @@ func TestBackendHasTargetsRespectsBackendAndOptions(t *testing.T) {
 	}
 }
 
-func TestUpgradeNeedsPrivilegeSkipsFlatpakOnly(t *testing.T) {
+func TestFlatpakOnlyAndDryRunUpgradesNeedNoPrivilege(t *testing.T) {
 	backends := []Backend{dnfBackend{bin: "dnf5"}, flatpakBackend{}}
 	opts := UpgradeOptions{IncludeAUR: true, IncludeFlatpak: true}
 
@@ -275,7 +275,7 @@ func TestUpgradeNeedsPrivilegeSkipsFlatpakOnly(t *testing.T) {
 	}
 }
 
-func TestUpgradeBackendsFiltersFlatpakOnly(t *testing.T) {
+func TestAFlatpakOnlyUpgradeRunsOnlyFlatpak(t *testing.T) {
 	sel := Selection{
 		System:  dnfBackend{bin: "dnf5"},
 		Overlay: []Backend{flatpakBackend{}},
@@ -298,7 +298,7 @@ func TestUpgradeBackendsFiltersFlatpakOnly(t *testing.T) {
 	}
 }
 
-func TestUpgradeBackendsFiltersHomebrew(t *testing.T) {
+func TestHomebrewRunsInAnUpgradeOnlyWhenIncluded(t *testing.T) {
 	sel := Selection{
 		System:  dnfBackend{bin: "dnf5"},
 		Overlay: []Backend{homebrewBackend{bin: "brew"}},
@@ -323,7 +323,7 @@ func TestUpgradeBackendsFiltersHomebrew(t *testing.T) {
 	}
 }
 
-func TestWrapInTerminal(t *testing.T) {
+func TestEachTerminalWrapperRunsTheCommandThroughTheShell(t *testing.T) {
 	tests := []struct {
 		term       string
 		wantPrefix []string
@@ -347,7 +347,7 @@ func TestWrapInTerminal(t *testing.T) {
 	}
 }
 
-func TestInteractiveUpgradeCommand(t *testing.T) {
+func TestTheInteractiveUpgradeCommandQuotesThePathAndDropsBadNames(t *testing.T) {
 	got := interactiveUpgradeCommand("/opt/it's/dms", UpgradeOptions{
 		IncludeFlatpak: true,
 		Ignored:        []string{"linux", "bad;name", "discord"},

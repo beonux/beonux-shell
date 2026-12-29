@@ -23,7 +23,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestSubscribeStreams(t *testing.T) {
+func TestSubscribeStreamsServerStateAndEventsUntilClosed(t *testing.T) {
 	for _, snapshot := range []bool{false, true} {
 		t.Run(fmt.Sprintf("snapshot=%t", snapshot), func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
@@ -86,7 +86,7 @@ func TestSubscribeStreams(t *testing.T) {
 	}
 }
 
-func TestSubscribeInitialWriteFailure(t *testing.T) {
+func TestAFailedFirstWriteLeavesNoCapabilitySubscriber(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		serverConn, clientConn := net.Pipe()
 		defer serverConn.Close()

@@ -27,7 +27,7 @@ func newTestSharedContext(t *testing.T, queueSize int) *SharedContext {
 	}
 }
 
-func TestSharedContext_PostQueueFull(t *testing.T) {
+func TestPostingToAFullWaylandQueueDropsTheCommand(t *testing.T) {
 	sc := newTestSharedContext(t, 2)
 
 	sc.Post(func() {})
@@ -38,7 +38,7 @@ func TestSharedContext_PostQueueFull(t *testing.T) {
 	assert.Len(t, sc.cmdQueue, 2)
 }
 
-func TestSharedContext_DrainCmdQueue(t *testing.T) {
+func TestDrainingTheWaylandQueueRunsEveryCommand(t *testing.T) {
 	sc := newTestSharedContext(t, 256)
 
 	counter := 0
@@ -54,7 +54,7 @@ func TestSharedContext_DrainCmdQueue(t *testing.T) {
 	assert.Len(t, sc.cmdQueue, 0)
 }
 
-func TestSharedContext_PostAndWaitWaitsForQueueSpace(t *testing.T) {
+func TestPostAndWaitWaitsForSpaceInTheWaylandQueue(t *testing.T) {
 	sc := newTestSharedContext(t, 1)
 	sc.Post(func() {})
 
@@ -81,7 +81,7 @@ func TestSharedContext_PostAndWaitWaitsForQueueSpace(t *testing.T) {
 	}
 }
 
-func TestSharedContext_PostAndWaitAfterDispatcherExit(t *testing.T) {
+func TestPostAndWaitFailsAfterTheWaylandDispatcherExits(t *testing.T) {
 	sc := newTestSharedContext(t, 1)
 	close(sc.exited)
 

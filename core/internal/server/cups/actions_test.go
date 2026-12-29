@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/mock"
 )
 
-func TestManager_GetPrinters(t *testing.T) {
+func TestCUPSPrintersAreReadFromTheirIPPAttributes(t *testing.T) {
 	tests := []struct {
 		name    string
 		mockRet map[string]ipp.Attributes
@@ -64,7 +64,7 @@ func TestManager_GetPrinters(t *testing.T) {
 	}
 }
 
-func TestManager_GetJobs(t *testing.T) {
+func TestCUPSJobsAreReadFromTheirIPPAttributes(t *testing.T) {
 	tests := []struct {
 		name    string
 		mockRet map[int]ipp.Attributes
@@ -121,7 +121,7 @@ func TestManager_GetJobs(t *testing.T) {
 	}
 }
 
-func TestManager_GetDevices(t *testing.T) {
+func TestCUPSDevicesAreListedWithTheirURIAndClass(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().Devices().Return(map[string]ipp.Attributes{
 		"usb://HP/LaserJet": {
@@ -139,7 +139,7 @@ func TestManager_GetDevices(t *testing.T) {
 	assert.Equal(t, "direct", got[0].Class)
 }
 
-func TestManager_GetClasses(t *testing.T) {
+func TestCUPSClassesAreListedWithTheirMembers(t *testing.T) {
 	tests := []struct {
 		name    string
 		mockRet map[string]ipp.Attributes

@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestValidateTestConnectionParams(t *testing.T) {
+func TestBadRemotePrinterConnectionValuesAreRefused(t *testing.T) {
 	tests := []struct {
 		name     string
 		host     string
@@ -76,7 +76,7 @@ func TestValidateTestConnectionParams(t *testing.T) {
 	}
 }
 
-func TestManager_TestRemotePrinter_IPP(t *testing.T) {
+func TestARemotePrinterIsProbedWithTLSOnlyForIPPS(t *testing.T) {
 	tests := []struct {
 		name      string
 		protocol  string
@@ -147,7 +147,7 @@ func TestManager_TestRemotePrinter_IPP(t *testing.T) {
 	}
 }
 
-func TestManager_TestRemotePrinter_NonIPPProtocol(t *testing.T) {
+func TestSocketAndLPDPrintersAreDialledInsteadOfProbed(t *testing.T) {
 	m := NewTestManager(nil, nil)
 	probeCalled := false
 	m.probeRemoteFn = func(host string, port int, useTLS bool) (*RemotePrinterInfo, error) {
@@ -174,7 +174,7 @@ func TestManager_TestRemotePrinter_NonIPPProtocol(t *testing.T) {
 	assert.Equal(t, []string{"192.168.0.5:9100", "192.168.0.5:515"}, dialed)
 }
 
-func TestManager_TestRemotePrinter_NonIPPReachable(t *testing.T) {
+func TestAReachableSocketPrinterReportsItsURI(t *testing.T) {
 	m := NewTestManager(nil, nil)
 	server, client := net.Pipe()
 	defer server.Close()
@@ -188,7 +188,7 @@ func TestManager_TestRemotePrinter_NonIPPReachable(t *testing.T) {
 	assert.Equal(t, "socket://192.168.0.5:9100", info.URI)
 }
 
-func TestHandleTestConnection_Success(t *testing.T) {
+func TestTheTestConnectionRequestReturnsTheProbedPrinter(t *testing.T) {
 	m := NewTestManager(nil, nil)
 	m.probeRemoteFn = func(host string, port int, useTLS bool) (*RemotePrinterInfo, error) {
 		return &RemotePrinterInfo{
@@ -221,7 +221,7 @@ func TestHandleTestConnection_Success(t *testing.T) {
 	assert.Equal(t, "HP OfficeJet 8010", resp.Result.MakeModel)
 }
 
-func TestHandleTestConnection_CustomPortAndProtocol(t *testing.T) {
+func TestTheTestConnectionRequestPassesOnThePortAndProtocol(t *testing.T) {
 	m := NewTestManager(nil, nil)
 	m.probeRemoteFn = func(host string, port int, useTLS bool) (*RemotePrinterInfo, error) {
 		assert.Equal(t, 9631, port)

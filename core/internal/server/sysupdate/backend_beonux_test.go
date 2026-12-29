@@ -53,7 +53,7 @@ func TestBeonuxImageDoesNotUsePacman(t *testing.T) {
 	}
 }
 
-func TestBeonuxCheckUpdates(t *testing.T) {
+func TestBeonuxCheckOffersTheNewVersionAndReportsBusFailures(t *testing.T) {
 	tests := []struct {
 		name, script string
 		want         []Package
@@ -132,7 +132,7 @@ func TestBeonuxUpgradeNeedsNoTerminal(t *testing.T) {
 	}
 }
 
-func TestReleaseSource(t *testing.T) {
+func TestBeonuxReleaseSourceComesFromTheTransferFiles(t *testing.T) {
 	dir := t.TempDir()
 	body := "[Source]\nType=url-file\nPath=https://example.org/latest\n[Target]\nPath=/EFI/Linux\n"
 	if err := os.WriteFile(filepath.Join(dir, "90-uki.transfer"), []byte(body), 0o644); err != nil {
@@ -146,7 +146,7 @@ func TestReleaseSource(t *testing.T) {
 	}
 }
 
-func TestAskSource(t *testing.T) {
+func TestBeonuxSourceProbeTellsNoReleaseFromOffline(t *testing.T) {
 	answer := http.StatusNotFound
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/SHA256SUMS" {

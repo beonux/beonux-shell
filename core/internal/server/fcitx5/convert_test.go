@@ -61,7 +61,7 @@ func TestSchemaListifiesEnumPropsAndDefaults(t *testing.T) {
 	}
 }
 
-func TestFromTypedRoundTrip(t *testing.T) {
+func TestFcitx5TypedConfigSurvivesARoundTrip(t *testing.T) {
 	schema := buildSchema(hangulSchema())
 	structs := structIndex(schema.Structs)
 	typed := toTyped(dbusutil.Normalize(hangulValue()), schema.Root, structs)

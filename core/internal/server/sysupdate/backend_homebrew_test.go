@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestParseBrewOutdated(t *testing.T) {
+func TestBrewOutdatedSkipsPinnedFormulaeAndRejectsNonJSON(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string
