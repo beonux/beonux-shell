@@ -43,3 +43,9 @@ test("a finger may land beside an icon of the dock, but not on its neighbour", (
         assert.equal(at(60, 44), 0, "large enough");
     }
 });
+
+test("a tile of the control centre has its name on it: a finger cannot hover", () => {
+    const tile = read("../Modules/ControlCenter/Widgets/CcTile.qml");
+    assert.match(tile, /readonly property bool named: compact && !small && columns === 2/);
+    assert.match(tile, /objectName: "tileName"[\s\S]{0,400}text: root\.title[\s\S]{0,400}visible: root\.named/);
+});

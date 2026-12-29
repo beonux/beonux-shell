@@ -19,7 +19,7 @@ Item {
     // The overview launcher still uses size and footer when it is set to the full style.
     readonly property bool overviewLauncherFullStyle: (CompositorService.isNiri && SettingsData.niriOverviewOverlayEnabled && SettingsData.niriOverviewLauncherStyle !== "spotlight") || (CompositorService.isUmbriel && SettingsData.umbrielOverviewOverlayEnabled && SettingsData.umbrielOverviewLauncherStyle !== "spotlight")
     readonly property bool spotlightIgnoresSize: spotlightIgnoresRows && !overviewLauncherFullStyle
-    readonly property var builtInPluginIds: ["dms_settings", "dms_notepad", "dms_sysmon", "dms_colorpicker", "dms_settings_search", "dms_clipboard_search", "dms_power", "dms_vpn", "dms_qr_generator"]
+    readonly property var builtInPluginIds: ["dms_settings", "dms_notepad", "dms_sysmon", "dms_colorpicker", "dms_screenshot", "dms_settings_search", "dms_clipboard_search", "dms_power", "dms_vpn", "dms_qr_generator"]
 
     function lastLaunchedText(lastUsed) {
         if (!lastUsed)

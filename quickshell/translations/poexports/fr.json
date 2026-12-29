@@ -1781,6 +1781,9 @@
   "Capture": {
     "Capture": "Capture"
   },
+  "Capture a part of the screen or a window": {
+    "Capture a part of the screen or a window": "Capturer une partie de l’écran ou une fenêtre"
+  },
   "Capture screen, window, or region": {
     "Capture screen, window, or region": "Capturer l’écran, une fenêtre ou une zone"
   },
@@ -8019,7 +8022,7 @@
     "Plugin visibility": "Visibilité des plugins"
   },
   "Plugins": {
-    "Plugins": "Plugins"
+    "Plugins": "Extensions"
   },
   "Plugins by %1": {
     "Plugins by %1": "Plugins de %1"

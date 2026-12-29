@@ -1,6 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
-- The picture tool works with a finger alone: the entries of its bar can be pressed, a tap chooses a window, and the corners of the area are easier to take.
+- The picture tool works with a finger alone: the entries of its bar can be pressed, a tap chooses a window, and the corners of the area are easier to take. It starts from the launcher and from the control centre.
+- A tile of the control centre has its name on it. It showed only a symbol, and the name when the pointer stood on it.
 - With several screens, none starts with an empty wallpaper any more (from Dux Shell).
 - The shell offers only pictures that it can draw. A WebP picture became a substitute with the logo on it; choose one in System Settings, which turns it into PNG.
 - What is saved for accessibility stands in `~/.config/beonux`, no longer in a folder "Unknown Organization".

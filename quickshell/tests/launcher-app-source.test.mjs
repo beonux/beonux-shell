@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loadScript } from "./qml-script.mjs";
 
@@ -26,4 +27,13 @@ test("app source follows the binary, not BAMF_DESKTOP_FILE_HINT", () => {
     ];
     for (const [exec, source] of cases)
         assert.equal(utils.classifyAppSource({ id: "app", execString: exec }), source, exec);
+});
+
+test("the picture tool can be started from the launcher, once the launcher is gone", () => {
+    const service = readFileSync(new URL("../Services/AppSearchService.qml", import.meta.url), "utf8");
+    const entry = service.slice(service.indexOf('"dms_screenshot": {')).split("isLauncher: false")[0];
+    assert.match(entry, /I18n\.tr\("Screenshot"\)/);
+    assert.match(entry, /action: "ipc:screenshot"/);
+    assert.match(service, /case "screenshot":\s+takePicture\.restart\(\);/);
+    assert.match(service, /id: takePicture\s+interval: Theme\.modalAnimationDuration \+ 100\s+onTriggered: Quickshell\.execDetached\(\[Proc\.dmsBin, "screenshot", "region"\]\)/);
 });

@@ -242,6 +242,17 @@ Singleton {
                 defaultTrigger: "",
                 isLauncher: false
             },
+            "dms_screenshot": {
+                id: "dms_screenshot",
+                name: I18n.tr("Screenshot"),
+                icon: IconThemeService.drawsShellEntries ? "org.gnome.Screenshot" : "material:screenshot_region",
+                cornerIcon: "screenshot_region",
+                comment: I18n.tr("Capture a part of the screen or a window"),
+                action: "ipc:screenshot",
+                categories: ["Graphics", "Utility"],
+                defaultTrigger: "",
+                isLauncher: false
+            },
             "dms_power": {
                 id: "dms_power",
                 name: I18n.tr("Power"),
@@ -533,6 +544,13 @@ Singleton {
         return coreApps.filter(app => SearchMatch.textScore(SearchMatch.prepareText(app.name), prepared) > 0 || app.comment.toLowerCase().includes(lowerQuery));
     }
 
+    // The launcher that asked for it would be in the picture.
+    Timer {
+        id: takePicture
+        interval: Theme.modalAnimationDuration + 100
+        onTriggered: Quickshell.execDetached([Proc.dmsBin, "screenshot", "region"])
+    }
+
     function executeCoreApp(app) {
         if (!app?.action)
             return false;
@@ -550,6 +568,9 @@ Singleton {
             return true;
         case "color-picker":
             PopoutService.showColorPicker();
+            return true;
+        case "screenshot":
+            takePicture.restart();
             return true;
         case "qr-generator":
             PopoutService.showQRGeneratorModal();

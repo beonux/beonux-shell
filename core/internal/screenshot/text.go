@@ -19,6 +19,7 @@ var french = map[string]string{
 	"Screenshot captured": "Capture d’écran effectuée",
 	"Copied to clipboard": "Copiée dans le presse-papiers",
 	"Open":                "Ouvrir",
+	"window":              "fenêtre",
 }
 
 // say gives a text in the language of the person.

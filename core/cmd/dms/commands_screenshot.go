@@ -360,7 +360,8 @@ func getScreenshotConfig(mode screenshot.Mode) screenshot.Config {
 	config.Quality = ssQuality
 
 	if mode == screenshot.ModeRegion || mode == screenshot.ModeScroll {
-		config.SnapTargets = fetchShellSnapTargets()
+		// The panels lie above the windows, and the last one wins.
+		config.SnapTargets = append(screenshot.NiriWindowTargets(), fetchShellSnapTargets()...)
 	}
 
 	return config
