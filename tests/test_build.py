@@ -4,6 +4,7 @@
 import contextlib
 import importlib.util
 import io
+import re
 import runpy
 import shutil
 import subprocess
@@ -60,6 +61,11 @@ class BuildTests(unittest.TestCase):
         shutil.copytree(ROOT / "quickshell", self.folder / "shell")
         subprocess.run([sys.executable, build.__file__, "--embed", self.folder / "shell"], check=True, capture_output=True)
         self.assertIn("var symbols = ", (self.folder / "shell/DCommon/Widgets/Symbols.js").read_text())
+        # Qt gives a finger to a handler of the right button too, so a tap on a row opened its menu.
+        found = [(path.name, tap) for path in (self.folder / "shell").rglob("*.qml")
+                 for tap in re.findall(r"TapHandler \{[^{}]*", path.read_text()) if re.search("(Right|Middle)Button", tap)]
+        self.assertGreater(len(found), 9)
+        self.assertEqual([name for name, tap in found if "acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad" not in tap], [])
 
     def test_the_shared_part_must_be_there_and_be_a_copy(self):
         """The submodule of upstream is never written to."""
