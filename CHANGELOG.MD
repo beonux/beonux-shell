@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- `dms ipc call brightness keyboard up` and `down` change the light of the keyboard, also one with two or
+  three levels only (Dux Shell issue 4752).
 - What a browser extension copies, mostly a password, stays out of the clipboard history (Dux Shell issue 4858).
 - The key that turns the screen on is no longer the first letter of the password (issue 3007).
 - A volume key at the end of the scale shows the volume, so you see that it was heard (issue 1938).

@@ -877,7 +877,25 @@ Singleton {
         }
     }
 
+    // Many keyboard lights know two or three levels only, and a step in percent would never reach the next one.
+    function stepKeyboardLight(direction) {
+        const light = devices.find(d => d.class === "leds" && d.id.toLowerCase().includes("kbd"));
+        if (!light || !(light.max > 0))
+            return false;
+        const level = Math.max(0, Math.round((deviceBrightnessFor(light.id) - 1) * light.max / 99));
+        const next = Math.max(0, Math.min(light.max, level + direction * Math.ceil(light.max / 10)));
+        // 1 to 100 are the lit levels, and the service rounds down.
+        setBrightness(next === 0 ? 0 : 1 + Math.ceil(next * 99 / light.max), light.id);
+        return true;
+    }
+
     IpcHandler {
+        function keyboard(direction: string): string {
+            if (!["up", "down"].includes(direction))
+                return "Say up or down";
+            return root.stepKeyboardLight(direction === "up" ? 1 : -1) ? "Keyboard light " + direction : "No keyboard light";
+        }
+
         function set(percentage: string, device: string): string {
             if (!root.brightnessAvailable)
                 return "Brightness control not available";
