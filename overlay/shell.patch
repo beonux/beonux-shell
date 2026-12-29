@@ -831,8 +831,7 @@
                  enabled: slider.enabled
 --- a/DCommon/Session/PowerMenuView.qml
 +++ b/DCommon/Session/PowerMenuView.qml
-@@ -86,7 +86,14 @@
-                         anchors.left: parent.left
+@@ -87,5 +87,12 @@
                          height: parent.height
                          width: parent.width * root.holdProgress
 -                        color: Style.withAlpha(button.tint, Style.stateLayerPressed)
@@ -846,4 +845,3 @@
 +                        }
                      }
                  }
- 
