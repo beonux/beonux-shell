@@ -60,7 +60,7 @@ func stubAutostartWants(t *testing.T) *int {
 	return &calls
 }
 
-func TestMergeNiriOutputSections(t *testing.T) {
+func TestMergingNiriConfigKeepsTheExistingOutputSections(t *testing.T) {
 	cd := &ConfigDeployer{}
 
 	tests := []struct {
@@ -158,7 +158,7 @@ layout {
 	}
 }
 
-func TestConfigDeploymentFlow(t *testing.T) {
+func TestGhosttyDeploymentBacksUpTheExistingConfig(t *testing.T) {
 	tempDir, err := os.MkdirTemp("", "duxinstall-test")
 	require.NoError(t, err)
 	defer os.RemoveAll(tempDir)
@@ -208,7 +208,7 @@ func getGhosttyPath() string {
 	return filepath.Join(os.Getenv("HOME"), ".config", "ghostty", "config")
 }
 
-func TestHyprlandConfigDeployment(t *testing.T) {
+func TestHyprlandDeploymentBacksUpTheConfigAndKeepsUserBinds(t *testing.T) {
 	tempDir, err := os.MkdirTemp("", "duxinstall-hyprland-test")
 	require.NoError(t, err)
 	defer os.RemoveAll(tempDir)
@@ -269,7 +269,7 @@ func TestHyprlandConfigDeployment(t *testing.T) {
 	})
 }
 
-func TestAlacrittyConfigDeployment(t *testing.T) {
+func TestAlacrittyDeploymentBacksUpTheExistingConfig(t *testing.T) {
 	tempDir, err := os.MkdirTemp("", "duxinstall-alacritty-test")
 	require.NoError(t, err)
 	defer os.RemoveAll(tempDir)
@@ -309,7 +309,7 @@ func TestAlacrittyConfigDeployment(t *testing.T) {
 	})
 }
 
-func TestShouldReplaceConfigDeployIfMissing(t *testing.T) {
+func TestAKeptConfigIsStillDeployedWhenItIsMissing(t *testing.T) {
 	allFalse := map[string]bool{
 		"Niri":      false,
 		"Hyprland":  false,
@@ -489,7 +489,7 @@ func TestBackupHyprlandConfigFileKeepsExistingBackups(t *testing.T) {
 	assert.Equal(t, "-- first\n", string(first))
 }
 
-func TestDeployHyprlandConfigSystemdAutostart(t *testing.T) {
+func TestHyprlandDeploymentStartsTheShellThroughSystemdOrExec(t *testing.T) {
 	cases := []struct {
 		name          string
 		useSystemd    bool
@@ -536,7 +536,7 @@ func TestDeployHyprlandConfigSystemdAutostart(t *testing.T) {
 	}
 }
 
-func TestDeployHyprlandStartsShellInLiveSession(t *testing.T) {
+func TestDeployHyprlandStartsTheShellOnlyInItsLiveSession(t *testing.T) {
 	cases := []struct {
 		name        string
 		instance    string
@@ -577,7 +577,7 @@ func TestDeployHyprlandStartsShellInLiveSession(t *testing.T) {
 	}
 }
 
-func TestDeployNiriConfigSystemdAutostart(t *testing.T) {
+func TestNiriDeploymentSpawnsTheShellOnlyWithoutSystemdWants(t *testing.T) {
 	cases := []struct {
 		name       string
 		useSystemd bool
@@ -603,7 +603,7 @@ func TestDeployNiriConfigSystemdAutostart(t *testing.T) {
 	}
 }
 
-func TestDeployNiriConfigAnimationsInclude(t *testing.T) {
+func TestNiriDeploymentIncludesAnimationsFromASeparateFile(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	stubAddWants(t, nil)
@@ -620,7 +620,7 @@ func TestDeployNiriConfigAnimationsInclude(t *testing.T) {
 	assert.NotContains(t, string(content), "animations {")
 }
 
-func TestDeployHyprlandConfigAnimationsInclude(t *testing.T) {
+func TestHyprlandDeploymentRequiresAnimationsFromASeparateFile(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	stubAddWants(t, nil)

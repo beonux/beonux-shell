@@ -116,7 +116,7 @@ require("mybinds")
 
 // An unbind without a rebind stays a plain removal, from a user module as well
 // as from dms/binds-user.lua.
-func TestParserUnbindWithoutRebindStillRemoves(t *testing.T) {
+func TestHyprlandUnbindWithoutRebindStillRemovesTheBind(t *testing.T) {
 	tmpDir := t.TempDir()
 	writeHyprlandConfig(t, tmpDir, map[string]string{
 		"hyprland.lua": `

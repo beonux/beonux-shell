@@ -101,7 +101,7 @@ func validProfile(extra string) string {
 	return `{"version":1,"name":"Shared","groups":["wallpaper"],"configVersion":1,"sessionConfigVersion":1` + extra + `}`
 }
 
-func TestExportImportRoundTrip(t *testing.T) {
+func TestAProfileImportsWithItsWallpapersButWithoutPluginData(t *testing.T) {
 	root := t.TempDir()
 	dir, wpDir, pics := filepath.Join(root, "profiles"), filepath.Join(root, "wallpapers"), filepath.Join(root, "pics")
 	writeFile(t, filepath.Join(pics, "a.jpg"), "AAA")
@@ -166,7 +166,7 @@ func TestExportImportRoundTrip(t *testing.T) {
 	}
 }
 
-func TestImportRejects(t *testing.T) {
+func TestImportRefusesUnsafeOrOversizedProfilesAndLeavesNothing(t *testing.T) {
 	ok := entry{name: "profile.json", body: validProfile("")}
 	withProfile := func(extra string) []entry { return []entry{{name: "profile.json", body: validProfile(extra)}} }
 	cases := []struct {

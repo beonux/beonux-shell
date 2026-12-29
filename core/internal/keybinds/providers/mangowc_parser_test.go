@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-func TestMangoWCParseAxisBindToScrollKey(t *testing.T) {
+func TestMangoWCAxisBindIsParsedAsAScrollKey(t *testing.T) {
 	tmpDir := t.TempDir()
 	cfg := filepath.Join(tmpDir, "config.conf")
 	content := "axisbind=SUPER,UP,spawn,dms ipc call test\n"
@@ -33,7 +33,7 @@ func TestMangoWCParseAxisBindToScrollKey(t *testing.T) {
 	}
 }
 
-func TestMangoWCAutogenerateComment(t *testing.T) {
+func TestMangoWCComposesBindDescriptionsFromCommands(t *testing.T) {
 	tests := []struct {
 		command  string
 		params   string
@@ -71,7 +71,7 @@ func TestMangoWCAutogenerateComment(t *testing.T) {
 	}
 }
 
-func TestMangoWCGetKeybindAtLine(t *testing.T) {
+func TestMangoWCBindLinesAreParsedAndHiddenOnesAreSkipped(t *testing.T) {
 	tests := []struct {
 		name             string
 		line             string
@@ -240,7 +240,7 @@ func TestMangoWCGetKeybindAtLine(t *testing.T) {
 	}
 }
 
-func TestMangoWCParseKeys(t *testing.T) {
+func TestMangoWCParsesAllBindsButTheHiddenOnes(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.conf")
 
@@ -294,7 +294,7 @@ bind=Ctrl,2,view,2,0
 	}
 }
 
-func TestMangoWCReadContentMultipleFiles(t *testing.T) {
+func TestMangoWCReadsBindsFromEveryConfigFileInADirectory(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	file1 := filepath.Join(tmpDir, "a.conf")
@@ -321,7 +321,7 @@ func TestMangoWCReadContentMultipleFiles(t *testing.T) {
 	}
 }
 
-func TestMangoWCReadContentErrors(t *testing.T) {
+func TestMangoWCParsingAMissingOrEmptyDirectoryFails(t *testing.T) {
 	tests := []struct {
 		name string
 		path string
@@ -346,7 +346,7 @@ func TestMangoWCReadContentErrors(t *testing.T) {
 	}
 }
 
-func TestMangoWCInvalidBindLines(t *testing.T) {
+func TestMangoWCLinesThatAreNotBindsYieldNoBind(t *testing.T) {
 	tests := []struct {
 		name string
 		line string
@@ -378,7 +378,7 @@ func TestMangoWCInvalidBindLines(t *testing.T) {
 	}
 }
 
-func TestMangoWCParseWithDMSKeyModes(t *testing.T) {
+func TestMangoWCResizeModeBindsDoNotConflictWithDMSBinds(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(dir, "dms"), 0o755); err != nil {
 		t.Fatal(err)
@@ -483,7 +483,7 @@ func writeMangoFiles(t *testing.T, dir string, files map[string]string) {
 	}
 }
 
-func TestMangoWCParseFollowsMangoState(t *testing.T) {
+func TestMangoWCParseFollowsIncludesModesAndVariablesAsMangoDoes(t *testing.T) {
 	for name, tc := range map[string]struct {
 		files map[string]string
 		want  []string
@@ -539,7 +539,7 @@ func TestMangoWCParseFollowsMangoState(t *testing.T) {
 	}
 }
 
-func TestMangoWCCheatSheetConflictsPerMode(t *testing.T) {
+func TestMangoWCCheatSheetFindsConflictsSeparatelyForEachMode(t *testing.T) {
 	dir := t.TempDir()
 	writeMangoFiles(t, dir, map[string]string{
 		"config.conf":    "key_mode=\"common\"\nbind=SUPER,q,killclient\nkey_mode=\" resize \"\nbind=SUPER,r,killclient\nkey_mode=default\nbind=SUPER,x,killclient\nbindc=SUPER,c,killclient\nsource=./dms/binds.conf\n",

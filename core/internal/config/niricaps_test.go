@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestProbeNiriCapabilities(t *testing.T) {
+func TestNiriCapabilitiesComeFromTheValidatorUnlessVersionsMismatch(t *testing.T) {
 	const overview, release = "focus-on-type-in-overview", "F1 { release"
 	rejecting := func(syntax ...string) func(string) bool {
 		return func(config string) bool {

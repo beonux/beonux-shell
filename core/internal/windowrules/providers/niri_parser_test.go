@@ -10,7 +10,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/windowrules"
 )
 
-func TestNiriParseBasicWindowRule(t *testing.T) {
+func TestNiriParserReadsAppIDOpacityAndFloating(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	config := `
@@ -46,7 +46,7 @@ window-rule {
 	}
 }
 
-func TestNiriSetAndLoadDMSRules(t *testing.T) {
+func TestASavedNiriRuleLoadsWithItsIDAndAppID(t *testing.T) {
 	tmpDir := t.TempDir()
 	provider := NewNiriWritableProvider(tmpDir)
 
@@ -75,7 +75,7 @@ func TestNiriSetAndLoadDMSRules(t *testing.T) {
 	}
 }
 
-func TestNiriParseConfigWithInclude(t *testing.T) {
+func TestNiriParserReadsRulesFromIncludedFiles(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	mainConfig := `
@@ -111,7 +111,7 @@ window-rule {
 	}
 }
 
-func TestNiriParseSizeNode(t *testing.T) {
+func TestNiriParserReadsFixedAndProportionSizes(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	config := `
@@ -143,7 +143,7 @@ window-rule {
 	}
 }
 
-func TestFormatSizeProperty(t *testing.T) {
+func TestNiriSizePropertiesAreWrittenAsFixedOrProportion(t *testing.T) {
 	tests := []struct {
 		name     string
 		propName string
@@ -187,7 +187,7 @@ func TestFormatSizeProperty(t *testing.T) {
 	}
 }
 
-func TestNiriExcludesSurviveEditOfOtherRule(t *testing.T) {
+func TestNiriExcludesSurviveAnEditOfAnotherRule(t *testing.T) {
 	tmpDir := t.TempDir()
 	provider := NewNiriWritableProvider(tmpDir)
 
@@ -240,7 +240,7 @@ window-rule {
 	}
 }
 
-func TestNiriParseIncludeNestedDMSRules(t *testing.T) {
+func TestNiriParserFindsDMSRulesThroughANestedInclude(t *testing.T) {
 	tmpDir := t.TempDir()
 	subDir := filepath.Join(tmpDir, "dms")
 	if err := os.MkdirAll(subDir, 0o755); err != nil {
@@ -270,7 +270,7 @@ func TestNiriParseIncludeNestedDMSRules(t *testing.T) {
 	}
 }
 
-func TestNiriNextOnlyActionsRoundTrip(t *testing.T) {
+func TestNiriKeepsNewerActionsOnlyWhereNiriSupportsThem(t *testing.T) {
 	existing := `// @id=game @name=Game
 window-rule {
     match app-id="^steam_app_.*$"

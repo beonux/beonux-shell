@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestNiriParseModKey(t *testing.T) {
+func TestNiriParserReadsTheModKeyFromTheInputSection(t *testing.T) {
 	config := `input {
     mod-key "Alt"
 }
@@ -30,7 +30,7 @@ binds {
 	}
 }
 
-func TestNiriParse_NoSpaceBeforeBrace(t *testing.T) {
+func TestNiriParserAcceptsBracesWithNoSpaceBeforeThem(t *testing.T) {
 	config := `recent-windows {
     binds {
         Alt+Tab         { next-window scope="output"; }
@@ -68,7 +68,7 @@ func TestNiriParse_NoSpaceBeforeBrace(t *testing.T) {
 	}
 }
 
-func TestNormalizeKDLBraces(t *testing.T) {
+func TestNiriKDLBracesGetASpaceOnlyOutsideStringsAndComments(t *testing.T) {
 	tests := []struct {
 		name string
 		in   string
@@ -94,7 +94,7 @@ func TestNormalizeKDLBraces(t *testing.T) {
 	}
 }
 
-func TestQuoteLeadingUnderscoreIdents(t *testing.T) {
+func TestNiriKDLNamesThatStartWithAnUnderscoreAreQuoted(t *testing.T) {
 	tests := []struct {
 		name string
 		in   string
@@ -124,7 +124,7 @@ func TestQuoteLeadingUnderscoreIdents(t *testing.T) {
 	}
 }
 
-func TestNiriParseLeadingUnderscoreEnvironment(t *testing.T) {
+func TestNiriParserReadsBindsPastUnderscoreEnvironmentNames(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -163,7 +163,7 @@ binds {
 	}
 }
 
-func TestNiriParseSlashdashLeadingUnderscore(t *testing.T) {
+func TestNiriParserAcceptsSlashdashedUnderscoreNames(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -189,7 +189,7 @@ binds {
 	}
 }
 
-func TestNiriParseKeyCombo(t *testing.T) {
+func TestNiriKeyCombosSplitIntoModifiersAndKey(t *testing.T) {
 	tests := []struct {
 		combo        string
 		expectedMods []string
@@ -222,7 +222,7 @@ func TestNiriParseKeyCombo(t *testing.T) {
 	}
 }
 
-func TestNiriParseBasicBinds(t *testing.T) {
+func TestNiriParserReadsActionsArgumentsAndOverlayTitles(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -280,7 +280,7 @@ func TestNiriParseBasicBinds(t *testing.T) {
 	}
 }
 
-func TestNiriParseInclude(t *testing.T) {
+func TestNiriParserReadsBindsFromIncludedFiles(t *testing.T) {
 	tmpDir := t.TempDir()
 	subDir := filepath.Join(tmpDir, "dms")
 	if err := os.MkdirAll(subDir, 0o755); err != nil {
@@ -317,7 +317,7 @@ include "dms/binds.kdl"
 	}
 }
 
-func TestNiriParseCircularInclude(t *testing.T) {
+func TestNiriParserSurvivesCircularIncludes(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	mainConfig := filepath.Join(tmpDir, "config.kdl")
@@ -351,7 +351,7 @@ include "config.kdl"
 	}
 }
 
-func TestNiriParseMissingInclude(t *testing.T) {
+func TestNiriParserSkipsAMissingInclude(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -374,7 +374,7 @@ include "nonexistent/file.kdl"
 	}
 }
 
-func TestNiriParseErrors(t *testing.T) {
+func TestNiriParsingAMissingDirectoryFails(t *testing.T) {
 	tests := []struct {
 		name string
 		path string
@@ -395,7 +395,7 @@ func TestNiriParseErrors(t *testing.T) {
 	}
 }
 
-func TestNiriBindOverrideBehavior(t *testing.T) {
+func TestNiriLastDefinitionOfAKeyWins(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -442,7 +442,7 @@ func TestNiriBindOverrideBehavior(t *testing.T) {
 	}
 }
 
-func TestNiriBindOverrideWithIncludes(t *testing.T) {
+func TestNiriLaterBindsOverrideEarlierOnesAcrossIncludes(t *testing.T) {
 	tmpDir := t.TempDir()
 	subDir := filepath.Join(tmpDir, "custom")
 	if err := os.MkdirAll(subDir, 0o755); err != nil {
@@ -564,7 +564,7 @@ include "dms/binds.kdl"
 	}
 }
 
-func TestNiriParseMultipleArgs(t *testing.T) {
+func TestNiriParserKeepsEveryArgumentOfASpawnBind(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -600,7 +600,7 @@ func TestNiriParseMultipleArgs(t *testing.T) {
 	}
 }
 
-func TestNiriParseNumericWorkspaceBinds(t *testing.T) {
+func TestNiriParserReadsNumericWorkspaceArguments(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -643,7 +643,7 @@ func TestNiriParseNumericWorkspaceBinds(t *testing.T) {
 	}
 }
 
-func TestNiriParseActionWithProperties(t *testing.T) {
+func TestNiriParserKeepsActionPropertiesAsArguments(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -705,7 +705,7 @@ func TestNiriParseActionWithProperties(t *testing.T) {
 	}
 }
 
-func TestNiriParseIncludeNestedDMSBinds(t *testing.T) {
+func TestNiriParserDetectsDMSBindsThroughANestedInclude(t *testing.T) {
 	tmpDir := t.TempDir()
 	subDir := filepath.Join(tmpDir, "dms")
 	if err := os.MkdirAll(subDir, 0o755); err != nil {

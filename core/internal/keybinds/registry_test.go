@@ -28,7 +28,7 @@ func (m *mockProvider) CheatSheet() (*CheatSheet, error) {
 	}, nil
 }
 
-func TestRegisterProvider(t *testing.T) {
+func TestTheKeybindRegistryRefusesNilAndNamelessProviders(t *testing.T) {
 	tests := []struct {
 		name        string
 		provider    Provider
@@ -73,7 +73,7 @@ func TestRegisterProvider(t *testing.T) {
 	}
 }
 
-func TestRegisterDuplicate(t *testing.T) {
+func TestTheKeybindRegistryRefusesADuplicateProvider(t *testing.T) {
 	r := NewRegistry()
 	p := &mockProvider{name: "test"}
 

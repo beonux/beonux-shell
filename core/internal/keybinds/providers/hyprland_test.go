@@ -8,7 +8,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/keybinds"
 )
 
-func TestHyprlandProviderGetCheatSheet(t *testing.T) {
+func TestHyprlandCheatSheetGroupsBindsIntoCategories(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "hyprland.lua")
 
@@ -46,7 +46,7 @@ hl.bind("SUPER + 1", hl.dsp.focus({ workspace = "1" }))
 	}
 }
 
-func TestFormatKey(t *testing.T) {
+func TestHyprlandCheatSheetJoinsModifiersAndKeyWithPlus(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "hyprland.lua")
 
@@ -94,7 +94,7 @@ func TestFormatKey(t *testing.T) {
 	}
 }
 
-func TestDescriptionFallback(t *testing.T) {
+func TestHyprlandBindDescriptionsPreferCommentsOverGeneratedText(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "hyprland.lua")
 
@@ -157,7 +157,7 @@ func TestDescriptionFallback(t *testing.T) {
 	}
 }
 
-func TestHyprlandModKeyFromLuaMainMod(t *testing.T) {
+func TestHyprlandModKeyIsReadFromLuaMainMod(t *testing.T) {
 	tmpDir := t.TempDir()
 	content := `local mainMod = "ALT"
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
@@ -176,7 +176,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 	}
 }
 
-func TestHyprlandConvertKeybindLuaAction(t *testing.T) {
+func TestHyprlandBindsGetALuaActionOnlyWhenOneExists(t *testing.T) {
 	tests := []struct {
 		dispatcher, params string
 		want               string
@@ -196,7 +196,7 @@ func TestHyprlandConvertKeybindLuaAction(t *testing.T) {
 	}
 }
 
-func TestHyprlandLuaBindLabels(t *testing.T) {
+func TestHyprlandLuaExpressionsGetReadableLabels(t *testing.T) {
 	tests := []struct {
 		expr string
 		want string
@@ -255,7 +255,7 @@ hl.bind("SUPER + C", cycle_ws, { description = "Next workspace" })
 	}
 }
 
-func TestHyprlandCheatSheetCategories(t *testing.T) {
+func TestHyprlandCheatSheetFilesBindsUnderTheRightCategory(t *testing.T) {
 	dir := t.TempDir()
 	config := `hl.bind("SUPER + F", hl.dsp.layout("colresize 1.0"))
 hl.bind("SUPER + R", hl.dsp.exec_raw("kitty"))

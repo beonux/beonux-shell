@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestModuleToRelPath(t *testing.T) {
+func TestModuleNamesBecomeRelativeLuaFilePaths(t *testing.T) {
 	tests := map[string]string{
 		"dms.binds":       filepath.Join("dms", "binds.lua"),
 		"dms/binds-user":  filepath.Join("dms", "binds-user.lua"),

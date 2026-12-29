@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestDefaultDiscoveryConfig(t *testing.T) {
+func TestKeybindSearchPathsFollowTheXDGVariables(t *testing.T) {
 	oldConfigHome := os.Getenv("XDG_CONFIG_HOME")
 	oldConfigDirs := os.Getenv("XDG_CONFIG_DIRS")
 	defer func() {
@@ -62,7 +62,7 @@ func TestDefaultDiscoveryConfig(t *testing.T) {
 	}
 }
 
-func TestFindJSONFiles(t *testing.T) {
+func TestKeybindDiscoveryFindsOnlyJSONFiles(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	file1 := filepath.Join(tmpDir, "tmux.json")
@@ -112,7 +112,7 @@ func TestFindJSONFiles(t *testing.T) {
 	}
 }
 
-func TestFindJSONFilesNonexistentPath(t *testing.T) {
+func TestKeybindDiscoveryFindsNothingInAMissingFolder(t *testing.T) {
 	config := &DiscoveryConfig{
 		SearchPaths: []string{"/nonexistent/path"},
 	}
@@ -127,7 +127,7 @@ func TestFindJSONFilesNonexistentPath(t *testing.T) {
 	}
 }
 
-func TestAutoDiscoverProviders(t *testing.T) {
+func TestKeybindDiscoveryRegistersAProviderForAJSONFile(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	jsonContent := `{
@@ -172,7 +172,7 @@ func TestAutoDiscoverProviders(t *testing.T) {
 	}
 }
 
-func TestAutoDiscoverProvidersNoFactory(t *testing.T) {
+func TestKeybindDiscoveryRegistersNothingWithoutAFactory(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	file := filepath.Join(tmpDir, "test.json")

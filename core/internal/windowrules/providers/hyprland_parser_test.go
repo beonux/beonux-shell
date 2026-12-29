@@ -53,7 +53,7 @@ func TestHyprlandSetRuleLeavesConfOnlyInstallReadOnly(t *testing.T) {
 	}
 }
 
-func TestParseHyprlandLuaRequiresFragment(t *testing.T) {
+func TestHyprlandParserFollowsTheRequiredDMSFragment(t *testing.T) {
 	tmpDir := t.TempDir()
 	dmsDir := filepath.Join(tmpDir, "dms")
 	if err := os.MkdirAll(dmsDir, 0755); err != nil {
@@ -91,7 +91,7 @@ require("dms.windowrules")
 	}
 }
 
-func TestFormatLuaManagedHyprRuleUsesLuaFieldNames(t *testing.T) {
+func TestHyprlandLuaRulesUseTheLuaFieldNames(t *testing.T) {
 	enabled := true
 	rule := windowrules.WindowRule{
 		ID:      "test-rule",
@@ -127,7 +127,7 @@ func TestFormatLuaManagedHyprRuleUsesLuaFieldNames(t *testing.T) {
 	}
 }
 
-func TestLuaAppendActionsTableSyntax(t *testing.T) {
+func TestHyprlandLuaWritesSizeAndMoveAsTables(t *testing.T) {
 	actions := windowrules.Actions{
 		SizeWidth:  "800",
 		SizeHeight: "600",
@@ -148,7 +148,7 @@ func TestLuaAppendActionsTableSyntax(t *testing.T) {
 	}
 }
 
-func TestLuaAppendActionsExprWrap(t *testing.T) {
+func TestHyprlandLuaQuotesSizeAndMoveExpressions(t *testing.T) {
 	actions := windowrules.Actions{
 		SizeWidth:  "window_w * 0.5",
 		SizeHeight: "window_h - 50",
@@ -169,7 +169,7 @@ func TestLuaAppendActionsExprWrap(t *testing.T) {
 	}
 }
 
-func TestApplyLuaActionKeyTableSyntax(t *testing.T) {
+func TestHyprlandLuaReadsSizeAndMoveTablesButNotStrings(t *testing.T) {
 	tests := []struct {
 		name      string
 		key       string
@@ -243,7 +243,7 @@ func TestApplyLuaActionKeyTableSyntax(t *testing.T) {
 	}
 }
 
-func TestFormatLuaManagedHyprRuleHyprlandKeyNames(t *testing.T) {
+func TestHyprlandLuaRulesWriteEachHyprlandKeyOnce(t *testing.T) {
 	rule := windowrules.WindowRule{
 		ID:      "keys",
 		Enabled: true,
@@ -279,7 +279,7 @@ func TestFormatLuaManagedHyprRuleHyprlandKeyNames(t *testing.T) {
 	}
 }
 
-func TestFormatLuaManagedHyprRuleCornerRadiusWithoutNoRounding(t *testing.T) {
+func TestHyprlandLuaWritesTheCornerRadiusAsRounding(t *testing.T) {
 	rule := windowrules.WindowRule{
 		ID:      "radius",
 		Enabled: true,
@@ -291,7 +291,7 @@ func TestFormatLuaManagedHyprRuleCornerRadiusWithoutNoRounding(t *testing.T) {
 	}
 }
 
-func TestFormatLuaManagedHyprRuleCornerRadiusCappedByVersion(t *testing.T) {
+func TestHyprlandCornerRadiusIsCappedByTheVersion(t *testing.T) {
 	prev := luaconfig.HyprlandVersion
 	t.Cleanup(func() { luaconfig.HyprlandVersion = prev })
 	rule := windowrules.WindowRule{
@@ -309,7 +309,7 @@ func TestFormatLuaManagedHyprRuleCornerRadiusCappedByVersion(t *testing.T) {
 	}
 }
 
-func TestParseMatchLuaSpellings(t *testing.T) {
+func TestHyprlandLuaMatchAcceptsBothSpellingsOfFloatAndPin(t *testing.T) {
 	tests := []struct {
 		name         string
 		in           string
@@ -336,7 +336,7 @@ func TestParseMatchLuaSpellings(t *testing.T) {
 	}
 }
 
-func TestParseMatchLuaStillReadsInitialised(t *testing.T) {
+func TestHyprlandLuaMatchStillReadsInitialised(t *testing.T) {
 	var m windowrules.MatchCriteria
 	parseMatchLua(`{ initialised = true }`, &m)
 	if m.Initialised == nil || !*m.Initialised {
@@ -344,7 +344,7 @@ func TestParseMatchLuaStillReadsInitialised(t *testing.T) {
 	}
 }
 
-func TestApplyLuaActionKeyBorderAndRounding(t *testing.T) {
+func TestHyprlandLuaReadsBorderAndRoundingKeys(t *testing.T) {
 	tests := []struct {
 		name         string
 		key, raw     string
@@ -383,7 +383,7 @@ func TestApplyLuaActionKeyBorderAndRounding(t *testing.T) {
 	}
 }
 
-func TestHyprlandLuaRoundTripMatchAndActions(t *testing.T) {
+func TestHyprlandLuaKeepsMatchAndActionsThroughARoundTrip(t *testing.T) {
 	provider := NewHyprlandWritableProvider(hyprLuaDir(t))
 	rule := newTestWindowRule("rt", "Round Trip", "^throwaway$")
 	rule.MatchCriteria.IsFloating = new(true)
@@ -432,7 +432,7 @@ func ruleOrder(t *testing.T, content string, ids ...string) {
 	}
 }
 
-func TestHyprlandEndToEndWriterOrderAndKeys(t *testing.T) {
+func TestHyprlandWriterKeepsRuleOrderAndUsesHyprlandKeys(t *testing.T) {
 	provider := NewHyprlandWritableProvider(hyprLuaDir(t))
 
 	user1 := newTestWindowRule("user1", "User 1", "^throwaway$")
@@ -497,7 +497,7 @@ func TestHyprlandEndToEndWriterOrderAndKeys(t *testing.T) {
 	}
 }
 
-func TestNiriEndToEndOpaqueLast(t *testing.T) {
+func TestNiriWriterPutsTheOpaqueRuleLast(t *testing.T) {
 	provider := NewNiriWritableProvider(t.TempDir())
 	opaque := newTestWindowRule(windowrules.OpaqueRuleID, "Opaque", ".*")
 	opaque.Actions.Opacity = new(1.0)
@@ -522,7 +522,7 @@ func TestNiriEndToEndOpaqueLast(t *testing.T) {
 	}
 }
 
-func TestHyprlandLuaRoundTripCatalogKeys(t *testing.T) {
+func TestHyprlandLuaKeepsEveryCatalogKeyThroughARoundTrip(t *testing.T) {
 	tests := []struct {
 		name  string
 		lua   string
@@ -589,7 +589,7 @@ func TestHyprlandLuaRoundTripCatalogKeys(t *testing.T) {
 	}
 }
 
-func TestHyprlandNoInitialFocusStaysDistinct(t *testing.T) {
+func TestHyprlandNoInitialFocusStaysDistinctFromNoFocus(t *testing.T) {
 	tmpDir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(tmpDir, "hyprland.lua"), []byte(`
 hl.window_rule({

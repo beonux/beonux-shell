@@ -11,7 +11,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/mangoconf"
 )
 
-func TestMangoWCCategorizeByCommand(t *testing.T) {
+func TestMangoWCSortsCommandsIntoCheatSheetCategories(t *testing.T) {
 	tests := []struct {
 		command  string
 		expected string
@@ -41,7 +41,7 @@ func TestMangoWCCategorizeByCommand(t *testing.T) {
 	}
 }
 
-func TestMangoWCConvertKeybind(t *testing.T) {
+func TestMangoWCBindDescriptionFallsBackToTheCommandAndParams(t *testing.T) {
 	tests := []struct {
 		name     string
 		keybind  *MangoWCKeyBinding
@@ -100,7 +100,7 @@ func TestMangoWCConvertKeybind(t *testing.T) {
 	}
 }
 
-func TestMangoWCGetCheatSheet(t *testing.T) {
+func TestMangoWCCheatSheetGroupsBindsIntoCategories(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.conf")
 
@@ -329,7 +329,7 @@ func TestMangoWCRemoveBindPreservesNonBindLines(t *testing.T) {
 	}
 }
 
-func TestMangoWCCheatSheetFirstBindWins(t *testing.T) {
+func TestMangoWCCheatSheetLetsTheFirstBindWin(t *testing.T) {
 	tmpDir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(tmpDir, "dms"), 0o755); err != nil {
 		t.Fatal(err)
