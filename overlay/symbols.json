@@ -137,7 +137,7 @@
   "dangerous": "symbolic/status/error-symbolic.svg",
   "dark_mode": "symbolic/status/dark-mode-symbolic.svg",
   "dashboard": "symbolic/actions/view-overview-symbolic.svg",
-  "dashboard_2_edit": "symbolic/actions/window-restore-symbolic.svg",
+  "dashboard_2_edit": "symbolic/actions/document-edit-symbolic.svg",
   "data_array": "symbolic/actions/code-block-symbolic.svg",
   "data_object": "symbolic/mimetypes/application-json-symbolic.svg",
   "date_range": "symbolic/mimetypes/x-office-calendar-symbolic.svg",
