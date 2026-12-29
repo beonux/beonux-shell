@@ -722,7 +722,7 @@ Item {
                     onAllSelectedChanged: allSelected ? passwordDisplay.selectAll() : passwordDisplay.deselect()
                     onAccepted: {
                         if (!root.demoMode && !root.unlocking && !root.pam.inputBusy && !root.pam.u2fPending)
-                            root.pam.submitPassword();
+                            root.pam.submitTyped();
                     }
                     Keys.onPressed: event => handleKey(event)
 
@@ -1179,7 +1179,7 @@ Item {
                     enabled: !root.demoMode && root.showPasswordField
                     onClicked: {
                         if (!root.demoMode && !root.unlocking && !root.pam.u2fPending)
-                            root.pam.submitPassword();
+                            root.pam.submitTyped();
                     }
 
                     Behavior on opacity {

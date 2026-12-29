@@ -813,6 +813,28 @@ TestCase {
         verify(pam.passwd.active);
     }
 
+    // Many people press Return to wake a screen. That must not count as a wrong password.
+    function test_emptyFieldSendsNothing() {
+        SettingsData.enableFprint = false;
+        const pam = securedPam();
+        pam.buffer = "";
+        pam.submitTyped();
+        verify(!pam.passwd.active);
+        verify(!pam.responseSubmitted);
+
+        pam.passwd.start();
+        pam.passwd.responseRequired = true;
+        pam.passwd.message = "Password:";
+        pam.passwd.deliverMessage();
+        pam.submitTyped();
+        verify(pam.awaitingUserInput);
+        verify(!pam.authAnswered);
+
+        pam.buffer = "secret";
+        pam.submitTyped();
+        verify(pam.authAnswered);
+    }
+
     function test_authBusyVsInputBusy() {
         SettingsData.enableFprint = false;
         const pam = securedPam();

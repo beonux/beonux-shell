@@ -75,6 +75,9 @@ DDialog {
             awaitingFprintForPassword = true;
             return;
         }
+        // PAM would count an empty answer as a wrong password.
+        if (passwordInput === "")
+            return;
         _commitSubmit();
     }
 

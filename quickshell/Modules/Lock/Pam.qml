@@ -71,6 +71,12 @@ Scope {
         u2f.checkAvail();
     }
 
+    // An empty field sends nothing: PAM would count it as a wrong password, and five lock the account.
+    function submitTyped(): void {
+        if (root.buffer !== "")
+            submitPassword();
+    }
+
     // start() runs every auth module before the first prompt (howdy, fprintd), so only on submit
     function submitPassword(): void {
         root.responseSubmitted = true;
