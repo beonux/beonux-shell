@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image"
 	"image/png"
@@ -13,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 	"unicode/utf8"
@@ -1333,4 +1335,52 @@ func TestCopyFileRequestTakesAListOfFilePaths(t *testing.T) {
 	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "[[ 2 files ]]", history[0].Preview)
+}
+
+// offerFrom is a copy that says where it comes from, as Chromium does.
+type offerFrom struct {
+	source string
+	err    error
+}
+
+func (o offerFrom) Receive(mimeType string, fd int) error {
+	if o.err != nil {
+		return o.err
+	}
+	_, err := syscall.Write(fd, []byte(o.source))
+	return err
+}
+
+func pipeWith(t *testing.T, text string) *os.File {
+	t.Helper()
+	r, w, err := os.Pipe()
+	require.NoError(t, err)
+	_, err = w.WriteString(text)
+	require.NoError(t, err)
+	require.NoError(t, w.Close())
+	return r
+}
+
+// Dux Shell issue 4858: an extension cannot say that it copies a password.
+func TestCopyOfABrowserExtensionStaysOutOfHistory(t *testing.T) {
+	from := []string{"text/plain", sourceMimeType}
+	for name, tc := range map[string]struct {
+		offer offerFrom
+		mimes []string
+		kept  int
+	}{
+		"an extension":            {offerFrom{source: "chrome-extension://ghmbeldphafepmbegfdlkpapadhbakde/"}, from, 0},
+		"a website":               {offerFrom{source: "https://example.org/"}, from, 1},
+		"another program":         {offerFrom{}, []string{"text/plain"}, 1},
+		"an answer that is a lie": {offerFrom{err: errors.New("closed")}, from, 1},
+	} {
+		t.Run(name, func(t *testing.T) {
+			m := newTestManagerWithDB(t)
+			r, alt := pipeWith(t, "walnut"), pipeWith(t, "tree")
+			m.unlessFromExtension(tc.offer, tc.mimes)(r, "text/plain", alt, "text/html")
+			assert.Len(t, m.History(), tc.kept)
+			assert.ErrorIs(t, r.Close(), os.ErrClosed)
+			assert.ErrorIs(t, alt.Close(), os.ErrClosed)
+		})
+	}
 }

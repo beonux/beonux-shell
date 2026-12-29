@@ -52,6 +52,13 @@ var sensitiveMimeTypes = []string{
 	"x-kde-passwordManagerHint",
 }
 
+// Chromium says with each copy where it comes from. An extension cannot use the hint above, and what a person copies
+// out of one is mostly a password.
+const (
+	sourceMimeType  = "chromium/x-source-url"
+	extensionScheme = "chrome-extension://"
+)
+
 func NewManager(wlCtx wlcontext.WaylandContext, config Config) (*Manager, error) {
 	display := wlCtx.Display()
 	dbPath, err := clipboardstore.DatabasePath()
@@ -441,25 +448,26 @@ func (m *Manager) bindDataDevice() bool {
 		if m.isImageMimeType(preferredMime) && !slices.Contains(mimes, "x-special/gnome-copied-files") {
 			altMime = selectAltTextMimeType(mimes)
 		}
+		store := m.unlessFromExtension(typedOffer, mimes)
 		if altMime == "" {
-			go m.readAndStore(r, preferredMime, nil, "")
+			go store(r, preferredMime, nil, "")
 			return
 		}
 
 		altR, altW, err := os.Pipe()
 		if err != nil {
-			go m.readAndStore(r, preferredMime, nil, "")
+			go store(r, preferredMime, nil, "")
 			return
 		}
 		if err := typedOffer.Receive(altMime, int(altW.Fd())); err != nil {
 			altR.Close()
 			altW.Close()
-			go m.readAndStore(r, preferredMime, nil, "")
+			go store(r, preferredMime, nil, "")
 			return
 		}
 		altW.Close()
 
-		go m.readAndStore(r, preferredMime, altR, altMime)
+		go store(r, preferredMime, altR, altMime)
 	})
 
 	dataDevice.SetPrimarySelectionHandler(func(e ext_data_control.ExtDataControlDeviceV1PrimarySelectionEvent) {
@@ -513,6 +521,37 @@ func readPipeTimeout(r *os.File, maxSize int64) []byte {
 		return data
 	case <-time.After(500 * time.Millisecond):
 		return nil
+	}
+}
+
+type storer func(r *os.File, mimeType string, altR *os.File, altMime string)
+
+// Asks where the copy comes from, and gives what stores it: nothing does if that is an extension of the browser.
+func (m *Manager) unlessFromExtension(offer interface{ Receive(string, int) error }, mimes []string) storer {
+	if !slices.Contains(mimes, sourceMimeType) {
+		return m.readAndStore
+	}
+	source, w, err := os.Pipe()
+	if err != nil {
+		return m.readAndStore
+	}
+	err = offer.Receive(sourceMimeType, int(w.Fd()))
+	w.Close()
+	if err != nil {
+		source.Close()
+		return m.readAndStore
+	}
+
+	return func(r *os.File, mimeType string, altR *os.File, altMime string) {
+		defer source.Close()
+		if !strings.HasPrefix(string(readPipeTimeout(source, 4096)), extensionScheme) {
+			m.readAndStore(r, mimeType, altR, altMime)
+			return
+		}
+		r.Close()
+		if altR != nil {
+			altR.Close()
+		}
 	}
 }
 
