@@ -558,7 +558,7 @@ Singleton {
     }
 
     function geocodingUrl(query) {
-        return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) + "&count=1&format=json&language=" + (I18n.locale().name.startsWith("fr") ? "fr" : "en");
+        return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) + "&count=1&format=json&language=" + placeLanguage();
     }
 
     function configuredLocationName() {
@@ -683,6 +683,11 @@ Singleton {
         ipLocationFetcher.running = true;
     }
 
+    // The name of a place, in the language of the desktop.
+    function placeLanguage() {
+        return I18n.locale().name.startsWith("fr") ? "fr" : "en";
+    }
+
     function resolveCityName(lat, lon) {
         // Cancel any in-flight city resolution to avoid stale updates
         if (nominatimFetcher.running)
@@ -703,21 +708,21 @@ Singleton {
     }
 
     function tryNominatim(lat, lon, reqId) {
-        const url = "https://nominatim.openstreetmap.org/reverse?lat=" + lat + "&lon=" + lon + "&format=json&addressdetails=1&accept-language=en";
+        const url = "https://nominatim.openstreetmap.org/reverse?lat=" + lat + "&lon=" + lon + "&format=json&addressdetails=1&accept-language=" + placeLanguage();
         nominatimFetcher.command = lowPriorityCmd.concat(fetchCmd, ["--user-agent", root.userAgent, url]);
         nominatimFetcher.reqId = reqId;
         nominatimFetcher.running = true;
     }
 
     function tryPhoton(lat, lon, reqId) {
-        const url = "https://photon.komoot.io/reverse?lat=" + lat + "&lon=" + lon + "&lang=en";
+        const url = "https://photon.komoot.io/reverse?lat=" + lat + "&lon=" + lon + "&lang=" + placeLanguage();
         photonFetcher.command = lowPriorityCmd.concat(fetchCmd, [url]);
         photonFetcher.reqId = reqId;
         photonFetcher.running = true;
     }
 
     function tryBigDataCloud(lat, lon, reqId) {
-        const url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=zh";
+        const url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=" + placeLanguage();
         bigDataCloudFetcher.command = lowPriorityCmd.concat(fetchCmd, [url]);
         bigDataCloudFetcher.reqId = reqId;
         bigDataCloudFetcher.running = true;

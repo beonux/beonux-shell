@@ -124,6 +124,14 @@ class ShellTests(unittest.TestCase):
         self.assertGreater(len(names), 8)
         self.assertEqual(names - json.loads(Path("overlay/symbols.json").read_text()).keys(), set())
 
+    def test_places_have_names_in_the_language_of_the_person(self):
+        """One of the services that name a place was asked for Chinese names, whatever the language was."""
+        service = (shell / "Services/WeatherService.qml").read_text()
+        asked = re.findall(r"&(?:accept-language|lang|language|localityLanguage)=(.*)", service)
+        self.assertEqual(len(asked), 4)
+        for rest in asked:
+            self.assertRegex(rest, r'^" \+ placeLanguage\(\)')
+
     def test_weather_starts_in_london(self):
         """The defaults come from the shared submodule, which starts in New York."""
         spec = (shell / "DCommon/Common/settings/SharedSessionSpec.js").read_text()

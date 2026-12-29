@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- Where the weather is for has its name in your language. When two services did not answer, the third one gave a Chinese name.
 - While you share the screen, others never see the window that asks for your password, nor those with a Wi-Fi password or a Bluetooth code.
 - The menu of a message works by keyboard: the arrows, Return and Escape.
 - "Hide while sharing the screen" works: messages, the message centre and the clipboard are on your screen and not on the one that others see (with a part from Dux Shell pull request 4726).
