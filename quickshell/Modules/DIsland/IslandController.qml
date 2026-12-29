@@ -1327,13 +1327,13 @@ QtObject {
     function requestSystemActivity(activityId) {
         if (!isSystemActivity(activityId))
             return false;
+        if (expanded && !notificationActive && activeActivity !== activityId)
+            return false;
 
         launcherSessionActive = false;
         clearPendingRequests("");
 
         if (expanded && !notificationActive) {
-            if (activeActivity !== activityId)
-                return false;
             transientTimer.stop();
             return true;
         }

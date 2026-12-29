@@ -98,6 +98,24 @@ Singleton {
     }
 
     // edgeInset: the painted border lifts the footer, which would otherwise eat into the rows.
+    readonly property int borderWidth: SettingsData.dankLauncherV2BorderEnabled ? SettingsData.dankLauncherV2BorderThickness : 0
+    readonly property color borderColor: {
+        if (!SettingsData.dankLauncherV2BorderEnabled)
+            return Theme.outlineMedium;
+        switch (SettingsData.dankLauncherV2BorderColor) {
+        case "primary":
+            return Theme.primary;
+        case "secondary":
+            return Theme.secondary;
+        case "outline":
+            return Theme.outline;
+        case "surfaceText":
+            return Theme.onSurface;
+        default:
+            return Theme.primary;
+        }
+    }
+
     function sizeHeight(size, edgeInset = 0, footer = true) {
         return chromeHeight + (footer ? footerHeight : Theme.spacingM) + edgeInset + sectionBand + sizeRows(size) * (rowHeight + rowGap);
     }

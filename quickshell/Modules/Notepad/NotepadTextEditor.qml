@@ -210,12 +210,12 @@ ColumnLayout {
             return;
         }
 
-        const text = textArea.text;
+        const text = textArea.text.toLowerCase();
         const query = searchQuery.toLowerCase();
         let index = 0;
 
         while (index < text.length) {
-            const foundIndex = text.toLowerCase().indexOf(query, index);
+            const foundIndex = text.indexOf(query, index);
             if (foundIndex === -1)
                 break;
             matches.push({

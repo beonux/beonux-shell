@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Window
 import Quickshell
 import Quickshell.Services.UPower
@@ -330,7 +331,7 @@ Item {
                 title: I18n.tr("Individual Batteries")
 
                 Column {
-                    width: parent.width
+                    Layout.fillWidth: true
                     spacing: Theme.spacingS
 
                     Repeater {

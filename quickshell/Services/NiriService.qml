@@ -1481,9 +1481,9 @@ window-rule {
             _overviewRulePending = true;
             return;
         }
-        if (!supports("type-in-overview"))
-            return;
-        Proc.runCommand("niri-ensure-overview-rule", ["sh", "-c", `grep -qs focus-on-type-in-overview "\${XDG_CONFIG_HOME:-\$HOME/.config}/niri/dms/windowrules.kdl" || "${Proc.dmsBin}" config windowrules reorder niri "[]"`]);
+        // niri rejects its whole config over a rule it does not know, so an older niri needs the rule gone
+        const wrong = supports("type-in-overview") ? "!" : "";
+        Proc.runCommand("niri-ensure-overview-rule", ["sh", "-c", `if ${wrong} grep -qsE '^[[:space:]]*focus-on-type-in-overview' "\${XDG_CONFIG_HOME:-\$HOME/.config}/niri/dms/windowrules.kdl"; then "${Proc.dmsBin}" config windowrules reorder niri "[]"; fi`]);
     }
 
     function generateNiriBlurrule() {
