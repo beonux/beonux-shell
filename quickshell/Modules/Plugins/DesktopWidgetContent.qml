@@ -105,6 +105,7 @@ Loader {
             return true;
         }
 
+        // Name asked for by plugins
         function getPluginVariants(pluginId) {
             return PluginService.getPluginVariants(pluginId);
         }

@@ -15,7 +15,7 @@ Singleton {
     property int uid: -1
     property bool profileAvailable: false
 
-    function getUserInfo() {
+    function loadUserInfo() {
         Proc.runCommand("userInfo", ["sh", "-c", "echo \"$USER|$(getent passwd $USER | cut -d: -f5 | cut -d, -f1)|$(hostname)|$(id -u)\""], (output, exitCode) => {
             if (exitCode !== 0) {
                 root.username = "User";
@@ -36,5 +36,5 @@ Singleton {
         }, 0);
     }
 
-    Component.onCompleted: getUserInfo()
+    Component.onCompleted: loadUserInfo()
 }

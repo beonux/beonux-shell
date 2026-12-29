@@ -65,7 +65,7 @@ QtObject {
             modal.unpinEntry(selectedEntry);
             return;
         }
-        const pinnedDuplicate = ClipboardService.getPinnedEntryByHash(selectedEntry.hash);
+        const pinnedDuplicate = ClipboardService.pinnedEntryByHash(selectedEntry.hash);
         if (pinnedDuplicate) {
             modal.unpinEntry(pinnedDuplicate);
         } else {

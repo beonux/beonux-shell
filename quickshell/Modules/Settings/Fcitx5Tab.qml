@@ -184,7 +184,7 @@ Item {
     }
 
     function loadGlobal() {
-        Fcitx5Service.getConfig(globalUri, result => {
+        Fcitx5Service.fetchConfig(globalUri, result => {
             if (!root.globalSchema)
                 root.globalSchema = result.schema;
             root.globalValue = result.value;
@@ -522,7 +522,7 @@ Item {
 
                         row: modelData
                         keyEditor: root.keyEditorDialog
-                        value: Fcitx5Schema.getPath(root.globalValue, modelData.path)
+                        value: Fcitx5Schema.valueAtPath(root.globalValue, modelData.path)
                         onValueEdited: (path, value) => root.saveGlobal(path, value)
                     }
                 }
@@ -549,7 +549,7 @@ Item {
 
                         row: modelData
                         keyEditor: root.keyEditorDialog
-                        value: Fcitx5Schema.getPath(root.globalValue, modelData.path)
+                        value: Fcitx5Schema.valueAtPath(root.globalValue, modelData.path)
                         onValueEdited: (path, value) => root.saveGlobal(path, value)
                     }
                 }

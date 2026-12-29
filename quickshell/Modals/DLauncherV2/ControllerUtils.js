@@ -19,7 +19,7 @@ function isPreviewableMedia(path) {
     return isImage(path) || isVideo(path) || isAudio(path);
 }
 
-function getFileIcon(filename) {
+function fileIcon(filename) {
     var ext = filename.lastIndexOf(".") > 0 ? filename.substring(filename.lastIndexOf(".") + 1).toLowerCase() : "";
 
     switch (ext) {

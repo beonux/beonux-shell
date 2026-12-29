@@ -18,8 +18,8 @@ CcTile {
 
     iconName: {
         if (profileMode)
-            return Theme.getPowerProfileIcon(PowerProfileWatcher.currentProfile);
-        return !available && BatteryService.lowestPeripheral ? BatteryService.lowestPeripheral.icon : BatteryService.getBatteryIcon();
+            return Theme.powerProfileIcon(PowerProfileWatcher.currentProfile);
+        return !available && BatteryService.lowestPeripheral ? BatteryService.lowestPeripheral.icon : BatteryService.batteryIcon();
     }
     title: {
         if (profileMode)
@@ -28,7 +28,7 @@ CcTile {
     }
     subtitle: {
         if (profileMode)
-            return Theme.getPowerProfileLabel(PowerProfileWatcher.currentProfile);
+            return Theme.powerProfileLabel(PowerProfileWatcher.currentProfile);
         const dev = BatteryService.lowestPeripheral;
         if (!available && dev)
             return `${dev.name} • ` + (dev.unknown ? I18n.tr("Unknown", "battery status") : `${dev.percentage}%`);
@@ -120,8 +120,8 @@ CcTile {
     expandedContent: Component {
         CcTileActions {
             actions: PowerProfileWatcher.availableProfiles.map(profile => ({
-                        text: Theme.getPowerProfileLabel(profile),
-                        icon: Theme.getPowerProfileIcon(profile),
+                        text: Theme.powerProfileLabel(profile),
+                        icon: Theme.powerProfileIcon(profile),
                         active: profile === PowerProfileWatcher.currentProfile,
                         enabled: PowerProfileWatcher.available,
                         trigger: () => {

@@ -57,7 +57,7 @@ Singleton {
 
         DMSService.addSubscription("location");
         if (!valid)
-            getState();
+            fetchState();
     }
 
     function handleStateUpdate(data) {
@@ -71,7 +71,7 @@ Singleton {
         root.locationChanged(data);
     }
 
-    function getState() {
+    function fetchState() {
         if (!wantsLocation)
             return;
         if (!locationAvailable)

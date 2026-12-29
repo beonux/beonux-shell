@@ -14,7 +14,7 @@ Item {
 
     readonly property var selectedBarConfig: {
         SettingsData.barConfigs;
-        return SettingsData.getBarConfig(selectedBarId) ?? SettingsData.barConfigs[0] ?? null;
+        return SettingsData.barConfigFor(selectedBarId) ?? SettingsData.barConfigs[0] ?? null;
     }
     readonly property string selectedBarName: {
         selectedBarId;
@@ -80,7 +80,7 @@ Item {
         interval: Timing.settleLong
         repeat: false
         onTriggered: {
-            const verticalBars = SettingsData.getBarKindConfigs().filter(cfg => {
+            const verticalBars = SettingsData.barKindConfigs().filter(cfg => {
                 const pos = cfg.position ?? SettingsData.Position.Top;
                 return pos === SettingsData.Position.Left || pos === SettingsData.Position.Right;
             });
@@ -142,7 +142,7 @@ Item {
     }
 
     function notifyHorizontalBarChange() {
-        const configs = SettingsData.getBarKindConfigs();
+        const configs = SettingsData.barKindConfigs();
         if (configs.length < 2)
             return;
 

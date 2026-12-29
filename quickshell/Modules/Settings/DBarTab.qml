@@ -24,8 +24,8 @@ Item {
     readonly property bool selectedIslandOverviewToggle: selectedIslandDocked && CompositorService.supportsNativeOverview && !bar.selectedBarFrameStyled
     readonly property bool popupGapsFramed: SettingsData.barUsesConnectedFrameStyle(bar.selectedBarConfig) && !(bar.selectedBarConfig?.useOverlayLayer ?? false)
     readonly property bool popupGapsZeroed: popupGapsFramed || SettingsData.barConnectsPopouts(bar.selectedBarConfig)
-    readonly property bool selectedBarHasNotch: !bar.selectedBarIsIsland && (bar.selectedBarConfig?.position ?? SettingsData.Position.Top) === SettingsData.Position.Top && bar.selectedBarScreens.some(screen => DMSService.notchCutout(screen, CompositorService.getScreenScale(screen)) !== null)
-    readonly property var selectedIslandNotched: SettingsData.islandMeetsNotch(bar.selectedBarConfig) ? bar.selectedBarScreens.map(screen => DMSService.notchCutout(screen, CompositorService.getScreenScale(screen)) !== null) : []
+    readonly property bool selectedBarHasNotch: !bar.selectedBarIsIsland && (bar.selectedBarConfig?.position ?? SettingsData.Position.Top) === SettingsData.Position.Top && bar.selectedBarScreens.some(screen => DMSService.notchCutout(screen, CompositorService.screenScaleFor(screen)) !== null)
+    readonly property var selectedIslandNotched: SettingsData.islandMeetsNotch(bar.selectedBarConfig) ? bar.selectedBarScreens.map(screen => DMSService.notchCutout(screen, CompositorService.screenScaleFor(screen)) !== null) : []
     readonly property bool selectedIslandHasNotch: selectedIslandNotched.includes(true)
     // A notch decides the shape, so Style only matters while a notchless screen shares the island.
     readonly property bool selectedIslandAllNotched: selectedIslandHasNotch && !selectedIslandNotched.includes(false)

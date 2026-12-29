@@ -9,7 +9,7 @@ QtObject {
 
     readonly property var config: {
         SettingsData.barConfigs;
-        return SettingsData.getBarConfig(root.barId);
+        return SettingsData.barConfigFor(root.barId);
     }
 
     function setting(key) {

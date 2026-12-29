@@ -99,7 +99,7 @@ if [ ! -f "$BUILD_SCRIPT" ]; then
     exit 1
 fi
 
-get_ppa_name() {
+ppa_name_of() {
     local pkg="$1"
     case "$pkg" in
         dms) echo "dms" ;;
@@ -124,7 +124,7 @@ if [[ -n "$PACKAGE_INPUT" ]] && [[ "$PACKAGE_INPUT" == *"/"* ]]; then
         exit 1
     fi
     PACKAGE_NAME=$(basename "$PACKAGE_DIR")
-    PPA_NAME="${PPA_NAME_INPUT:-$(get_ppa_name "$PACKAGE_NAME")}"
+    PPA_NAME="${PPA_NAME_INPUT:-$(ppa_name_of "$PACKAGE_NAME")}"
     if [[ -z "$PPA_NAME" ]]; then
         error "Could not determine PPA name for package: $PACKAGE_NAME"
         error "Please specify PPA name as second argument"
@@ -178,7 +178,7 @@ elif [[ -n "$PACKAGE_INPUT" ]]; then
 
     PACKAGE_NAME="$PACKAGE_INPUT"
     PACKAGE_DIR="$REPO_ROOT/distro/ubuntu/$PACKAGE_NAME"
-    PPA_NAME="${PPA_NAME_INPUT:-$(get_ppa_name "$PACKAGE_NAME")}"
+    PPA_NAME="${PPA_NAME_INPUT:-$(ppa_name_of "$PACKAGE_NAME")}"
 else
     echo "Available packages:"
     echo ""
@@ -199,7 +199,7 @@ else
     elif [[ "$selection" =~ ^[0-9]+$ ]] && [[ "$selection" -ge 1 ]] && [[ "$selection" -le ${#AVAILABLE_PACKAGES[@]} ]]; then
         PACKAGE_NAME="${AVAILABLE_PACKAGES[$((selection-1))]}"
         PACKAGE_DIR="$REPO_ROOT/distro/ubuntu/$PACKAGE_NAME"
-        PPA_NAME="${PPA_NAME_INPUT:-$(get_ppa_name "$PACKAGE_NAME")}"
+        PPA_NAME="${PPA_NAME_INPUT:-$(ppa_name_of "$PACKAGE_NAME")}"
     else
         error "Invalid selection"
         exit 1

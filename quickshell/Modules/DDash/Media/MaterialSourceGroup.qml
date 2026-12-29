@@ -38,7 +38,7 @@ Row {
     GroupButton {
         id: volumeButton
         panelId: "volume"
-        iconName: root.player.getVolumeIcon()
+        iconName: root.player.currentVolumeIcon()
         enabled: root.player.volumeAvailable
         tooltipText: (root.player.usePlayerVolume ? I18n.tr("Media volume") : I18n.tr("Volume")) + ": " + Math.round(root.player.currentVolume * 100) + "%"
 

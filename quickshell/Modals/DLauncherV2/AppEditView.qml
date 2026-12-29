@@ -36,7 +36,7 @@ FocusScope {
     implicitHeight: headerRow.height + editFieldsColumn.height + buttonsRow.height + Theme.outlineWidth + Theme.spacingM * 3
 
     function loadOverride() {
-        var existing = SessionData.getAppOverride(editAppId);
+        var existing = SessionData.appOverride(editAppId);
         editNameField.text = existing?.name || "";
         editIconField.text = existing?.icon || "";
         editCommentField.text = existing?.comment || "";
@@ -68,7 +68,7 @@ FocusScope {
             return;
         if (!editFolderId)
             SessionData.removeAppFromLauncherFolder(editAppId);
-        else if (SessionData.getLauncherFolder(editFolderId))
+        else if (SessionData.launcherFolder(editFolderId))
             SessionData.addAppToLauncherFolder(editFolderId, editAppId);
     }
 
@@ -317,7 +317,7 @@ FocusScope {
                 text: I18n.tr("Reset", "verb, button that restores defaults")
                 backgroundColor: Theme.chipSurface
                 textColor: Theme.error
-                visible: SessionData.getAppOverride(root.editAppId) !== null
+                visible: SessionData.appOverride(root.editAppId) !== null
                 onClicked: root.resetAppOverride()
             }
 

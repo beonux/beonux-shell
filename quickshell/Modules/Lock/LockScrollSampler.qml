@@ -15,7 +15,7 @@ Item {
     readonly property int screenWidth: screen?.width ?? 0
     readonly property int screenHeight: screen?.height ?? 0
     readonly property string source: {
-        const path = SessionData.getMonitorWallpaperImage(screenName);
+        const path = SessionData.monitorWallpaperImageFor(screenName);
         return path && !path.startsWith("#") ? "file://" + path.split('/').map(s => encodeURIComponent(s)).join('/') : "";
     }
     readonly property string backgroundKey: LockPlacementService.backgroundKey(screenName, screenWidth, screenHeight)
@@ -41,7 +41,7 @@ Item {
         }
         if (atlas.failed)
             return;
-        const scroll = SessionData.getMonitorScrollPosition(screenName);
+        const scroll = SessionData.monitorScrollPosition(screenName);
         const view = Atlas.scrollWindow(atlas.imageWidth, atlas.imageHeight, screenWidth, screenHeight, scroll.scrollX, scroll.scrollY);
         LockPlacementService.storeSample(screenName, backgroundKey, Atlas.crop(atlas.luminances, atlas.width, atlas.height, view, sampleWidth, sampleHeight), sampleWidth, sampleHeight);
     }

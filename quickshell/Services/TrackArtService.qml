@@ -74,7 +74,7 @@ Singleton {
         return "";
     }
 
-    function getArtworkUrl(player) {
+    function artworkUrl(player) {
         const directUrl = _directArtworkUrl(player);
         if (directUrl !== "")
             return directUrl;
@@ -86,7 +86,7 @@ Singleton {
     }
 
     function _publish(candidate, colors) {
-        if (candidate.url !== "" && (candidate.key !== _trackKey() || candidate.source !== getArtworkUrl(activePlayer)))
+        if (candidate.url !== "" && (candidate.key !== _trackKey() || candidate.source !== artworkUrl(activePlayer)))
             return;
         artwork = {
             url: candidate.url,
@@ -278,7 +278,7 @@ Singleton {
         if (!current) {
             // probes finish in any order, so the larger cover can land after the late one was picked
             if (usable && art.url === _largestArt.url && artKey === _pendingArtKey)
-                _commit(art.url, artKey, getArtworkUrl(activePlayer));
+                _commit(art.url, artKey, artworkUrl(activePlayer));
             return;
         }
         if (exitCode !== 0) {
@@ -358,7 +358,7 @@ Singleton {
     }
 
     function artReadyFor(player) {
-        const url = getArtworkUrl(player);
+        const url = artworkUrl(player);
         return url !== "" && url === _committedSrcUrl && _trackKey(player) === _committedArtKey && !loading && resolvedArtUrl !== "";
     }
 
@@ -380,7 +380,7 @@ Singleton {
 
     function _loadCurrentArtwork() {
         const key = _trackKey();
-        const url = getArtworkUrl(activePlayer);
+        const url = artworkUrl(activePlayer);
         if (key !== _pendingArtKey || url !== _pendingSrcUrl) {
             _requestSerial++;
             _candidateArt = null;

@@ -19,7 +19,7 @@ FocusScope {
     property bool libraryOpen: false
     readonly property real fabReserved: fabBar.reservedHeight
     readonly property var singletonTypes: ["lockAuth", "greeterSession"]
-    readonly property var libraryWidgets: DesktopWidgetRegistry.getListWidgets(editLayer.listKey).filter(widget => {
+    readonly property var libraryWidgets: DesktopWidgetRegistry.listWidgets(editLayer.listKey).filter(widget => {
         if (!lockScreen)
             return true;
         return !singletonTypes.includes(widget.id) || !SettingsData.widgetInstanceOfType(editLayer.listKey, widget.id);
@@ -71,7 +71,7 @@ FocusScope {
 
     function addWidget(widgetType) {
         const def = DesktopWidgetRegistry.getWidget(widgetType);
-        const instance = SettingsData.createDesktopWidgetInstance(widgetType, def?.name ?? widgetType, DesktopWidgetRegistry.getDefaultConfig(widgetType), editLayer.listKey);
+        const instance = SettingsData.createDesktopWidgetInstance(widgetType, def?.name ?? widgetType, DesktopWidgetRegistry.defaultConfigFor(widgetType), editLayer.listKey);
         editLayer.pendingIds = editLayer.pendingIds.concat([instance.id]);
     }
 
@@ -211,7 +211,7 @@ FocusScope {
             id: panel
 
             readonly property Item target: root.optionsTarget
-            readonly property var instanceData: SettingsData.getDesktopWidgetInstance(root.optionsInstanceId)
+            readonly property var instanceData: SettingsData.desktopWidgetInstance(root.optionsInstanceId)
             readonly property var widgetDef: DesktopWidgetRegistry.getWidget(instanceData?.widgetType ?? "")
             readonly property real margin: Theme.spacingL
             readonly property real padding: PopoutMetrics.contentPadding

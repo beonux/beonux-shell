@@ -58,7 +58,7 @@ Item {
     readonly property bool dankIslandOwnsSelectedBarCenter: {
         SettingsData.barConfigs;
         selectedBarId;
-        return SettingsData.isIslandBarConfig(SettingsData.getBarConfig(selectedBarId));
+        return SettingsData.isIslandBarConfig(SettingsData.barConfigFor(selectedBarId));
     }
 
     // A dot only has room for the island's own groups.
@@ -69,7 +69,7 @@ Item {
     readonly property bool islandSatellitesHidden: {
         SettingsData.barConfigs;
         selectedBarId;
-        const bc = SettingsData.getBarConfig(selectedBarId);
+        const bc = SettingsData.barConfigFor(selectedBarId);
         if (!SettingsData.isIslandBarConfig(bc))
             return false;
         return SettingsData.isDotBarConfig(bc) || !SettingsData.islandSetting(bc, "islandSatellitesEnabled");
@@ -224,7 +224,7 @@ Item {
         }
     ]
 
-    function getWidgetsForSection(sectionId) {
+    function widgetsForSection(sectionId) {
         switch (sectionId) {
         case "left":
             return selectedBarConfig?.leftWidgets || [];
@@ -264,7 +264,7 @@ Item {
         }
     }
 
-    function getIslandWidgetsForPopup() {
+    function islandWidgetsForPopup() {
         const present = SettingsData.islandWidgetEntries(selectedBarConfig).map(entry => entry.id);
         const groups = BarWidgetCatalog.islandGroups.filter(group => !present.includes(group.id)).map(group => Object.assign({
                 "category": I18n.tr("Island activities", "island widgets settings: category of widgets rebuilt for the island")
@@ -281,10 +281,10 @@ Item {
         return groups.concat(barWidgets);
     }
 
-    function getWidgetsForPopup(sectionId) {
+    function widgetsForPopup(sectionId) {
         if (sectionId === "island")
-            return getIslandWidgetsForPopup();
-        return BarWidgetCatalog.addable(SettingsData.getBarConfig(selectedBarId), baseWidgetDefinitions);
+            return islandWidgetsForPopup();
+        return BarWidgetCatalog.addable(SettingsData.barConfigFor(selectedBarId), baseWidgetDefinitions);
     }
 
     function addWidgetToSection(widgetId, targetSection) {
@@ -294,7 +294,7 @@ Item {
     }
 
     function removeWidgetFromSection(sectionId, widgetIndex) {
-        var widgets = getWidgetsForSection(sectionId).slice();
+        var widgets = widgetsForSection(sectionId).slice();
         if (widgetIndex >= 0 && widgetIndex < widgets.length)
             widgets.splice(widgetIndex, 1);
         setWidgetsForSection(sectionId, widgets);
@@ -310,7 +310,7 @@ Item {
     }
 
     function handleItemEnabledChanged(sectionId, index, enabled) {
-        var widgets = getWidgetsForSection(sectionId).slice();
+        var widgets = widgetsForSection(sectionId).slice();
         if (index < 0 || index >= widgets.length)
             return;
         var newWidget = cloneWidgetData(widgets[index]);
@@ -326,11 +326,11 @@ Item {
     function moveWidget(fromSection, toSection, sourceIndex, toIndex) {
         if (dankIslandOwnsSelectedBarCenter && (fromSection === "center" || toSection === "center"))
             return;
-        var src = getWidgetsForSection(fromSection).slice();
+        var src = widgetsForSection(fromSection).slice();
         if (sourceIndex < 0 || sourceIndex >= src.length)
             return;
         var moved = src.splice(sourceIndex, 1)[0];
-        var dst = getWidgetsForSection(toSection).slice();
+        var dst = widgetsForSection(toSection).slice();
         dst.splice(Math.max(0, Math.min(toIndex, dst.length)), 0, moved);
         var updates = {};
         updates[barKey(fromSection)] = src;
@@ -359,7 +359,7 @@ Item {
         var out = [];
         const sections = dankIslandOwnsSelectedBarCenter ? ["left", "island", "right"] : ["left", "center", "right"];
         sections.forEach(s => {
-            getWidgetsForSection(s).forEach((w, i) => {
+            widgetsForSection(s).forEach((w, i) => {
                 out.push({
                     "section": s,
                     "index": i
@@ -370,7 +370,7 @@ Item {
     }
 
     function moveWithinSection(sectionId, index, delta) {
-        var widgets = getWidgetsForSection(sectionId).slice();
+        var widgets = widgetsForSection(sectionId).slice();
         var next = index + delta;
         if (index < 0 || next < 0 || next >= widgets.length)
             return;
@@ -386,7 +386,7 @@ Item {
         if (si < 0 || ti < 0 || ti >= order.length)
             return;
         var to = order[ti];
-        var toLength = getWidgetsForSection(to).length;
+        var toLength = widgetsForSection(to).length;
         keepingHighlight(() => moveWidget(sectionId, to, index, toLength));
         highlightedSection = to;
         highlightedIndex = toLength;
@@ -395,22 +395,22 @@ Item {
     function toggleHighlighted() {
         if (highlightedIndex < 0 || highlightedSection === "")
             return;
-        var w = getWidgetsForSection(highlightedSection)[highlightedIndex];
+        var w = widgetsForSection(highlightedSection)[highlightedIndex];
         if (w === undefined || BarWidgetCatalog.islandGroup(typeof w === "string" ? w : w.id)?.locked)
             return;
         keepingHighlight(() => handleItemEnabledChanged(highlightedSection, highlightedIndex, !(typeof w === "string" ? true : w.enabled !== false)));
     }
 
     function configureHighlighted() {
-        if (highlightedIndex >= getWidgetsForSection(highlightedSection).length)
+        if (highlightedIndex >= widgetsForSection(highlightedSection).length)
             return;
-        if (!BarWidgetCatalog.configurable(getItemsForSection(highlightedSection)[highlightedIndex]))
+        if (!BarWidgetCatalog.configurable(itemsForSection(highlightedSection)[highlightedIndex]))
             return;
         configureWidget(highlightedSection, highlightedIndex);
     }
 
     function handleSpacerSizeChanged(sectionId, widgetIndex, newSize) {
-        var widgets = getWidgetsForSection(sectionId).slice();
+        var widgets = widgetsForSection(sectionId).slice();
         if (widgetIndex < 0 || widgetIndex >= widgets.length)
             return;
         var widget = widgets[widgetIndex];
@@ -425,7 +425,7 @@ Item {
 
     function configureWidget(sectionId, widgetIndex) {
         SettingsUiState.selectedDockId = "";
-        const item = getItemsForSection(sectionId)[widgetIndex];
+        const item = itemsForSection(sectionId)[widgetIndex];
         if (!item)
             return;
         if (item.pluginId) {
@@ -458,9 +458,9 @@ Item {
         return definition;
     }
 
-    function getItemsForSection(sectionId) {
+    function itemsForSection(sectionId) {
         var widgets = [];
-        var widgetData = getWidgetsForSection(sectionId);
+        var widgetData = widgetsForSection(sectionId);
         widgetData.forEach(widget => {
             var isString = typeof widget === "string";
             var widgetId = isString ? widget : widget.id;
@@ -497,7 +497,7 @@ Item {
 
         const sections = ["left", "center", "right"];
         sections.forEach(sectionId => {
-            var widgets = getWidgetsForSection(sectionId).slice();
+            var widgets = widgetsForSection(sectionId).slice();
             var updated = false;
             for (var i = 0; i < widgets.length; i++) {
                 var widget = widgets[i];
@@ -531,7 +531,7 @@ Item {
         if (!widgetSelectionPopupLoader.item)
             return;
         widgetSelectionPopupLoader.item.targetSection = sectionId;
-        widgetSelectionPopupLoader.item.widgets = widgetsTab.getWidgetsForPopup(sectionId);
+        widgetSelectionPopupLoader.item.widgets = widgetsTab.widgetsForPopup(sectionId);
         widgetSelectionPopupLoader.item.show();
     }
 
@@ -627,14 +627,14 @@ Item {
                     sectionId: "left"
                     barId: widgetsTab.selectedBarId
                     allWidgets: widgetsTab.baseWidgetDefinitions
-                    items: widgetsTab.getItemsForSection("left")
+                    items: widgetsTab.itemsForSection("left")
                     onItemEnabledChanged: (sectionId, index, enabled) => {
                         widgetsTab.handleItemEnabledChanged(sectionId, index, enabled);
                     }
                     highlightedIndex: widgetsTab.highlightedIndex
                     highlightedSection: widgetsTab.highlightedSection
                     onItemOrderChanged: (sectionId, indices) => {
-                        const items = widgetsTab.getWidgetsForSection(sectionId);
+                        const items = widgetsTab.widgetsForSection(sectionId);
                         widgetsTab.setWidgetsForSection(sectionId, indices.map(i => items[i]));
                     }
                     reorderGroup: dragGroup
@@ -666,12 +666,12 @@ Item {
                     overflowAvailable: false
                     barId: widgetsTab.selectedBarId
                     allWidgets: widgetsTab.baseWidgetDefinitions
-                    items: widgetsTab.dankIslandOwnsSelectedBarCenter ? widgetsTab.getItemsForSection("island") : []
+                    items: widgetsTab.dankIslandOwnsSelectedBarCenter ? widgetsTab.itemsForSection("island") : []
                     highlightedIndex: widgetsTab.highlightedIndex
                     highlightedSection: widgetsTab.highlightedSection
                     onItemEnabledChanged: (sectionId, index, enabled) => widgetsTab.handleItemEnabledChanged(sectionId, index, enabled)
                     onItemOrderChanged: (sectionId, indices) => {
-                        const items = widgetsTab.getWidgetsForSection(sectionId);
+                        const items = widgetsTab.widgetsForSection(sectionId);
                         widgetsTab.setWidgetsForSection(sectionId, indices.map(i => items[i]));
                     }
                     onDragStarted: {
@@ -699,14 +699,14 @@ Item {
                     sectionId: "center"
                     barId: widgetsTab.selectedBarId
                     allWidgets: widgetsTab.baseWidgetDefinitions
-                    items: widgetsTab.getItemsForSection("center")
+                    items: widgetsTab.itemsForSection("center")
                     onItemEnabledChanged: (sectionId, index, enabled) => {
                         widgetsTab.handleItemEnabledChanged(sectionId, index, enabled);
                     }
                     highlightedIndex: widgetsTab.highlightedIndex
                     highlightedSection: widgetsTab.highlightedSection
                     onItemOrderChanged: (sectionId, indices) => {
-                        const items = widgetsTab.getWidgetsForSection(sectionId);
+                        const items = widgetsTab.widgetsForSection(sectionId);
                         widgetsTab.setWidgetsForSection(sectionId, indices.map(i => items[i]));
                     }
                     reorderGroup: dragGroup
@@ -734,14 +734,14 @@ Item {
                     sectionId: "right"
                     barId: widgetsTab.selectedBarId
                     allWidgets: widgetsTab.baseWidgetDefinitions
-                    items: widgetsTab.getItemsForSection("right")
+                    items: widgetsTab.itemsForSection("right")
                     onItemEnabledChanged: (sectionId, index, enabled) => {
                         widgetsTab.handleItemEnabledChanged(sectionId, index, enabled);
                     }
                     highlightedIndex: widgetsTab.highlightedIndex
                     highlightedSection: widgetsTab.highlightedSection
                     onItemOrderChanged: (sectionId, indices) => {
-                        const items = widgetsTab.getWidgetsForSection(sectionId);
+                        const items = widgetsTab.widgetsForSection(sectionId);
                         widgetsTab.setWidgetsForSection(sectionId, indices.map(i => items[i]));
                     }
                     reorderGroup: dragGroup

@@ -9,9 +9,9 @@ Item {
     property string screenName: ""
     property real blur: 0
     property int blurMax: Theme.wallpaperBlurMax
-    readonly property string source: SessionData.getMonitorWallpaper(screenName)
+    readonly property string source: SessionData.monitorWallpaper(screenName)
     readonly property bool isColorWallpaper: source.startsWith("#")
-    readonly property var composition: SessionData.getMonitorMaterialWallpaper(screenName)
+    readonly property var composition: SessionData.monitorMaterialWallpaper(screenName)
     readonly property var palette: Theme.wallpaperPalette()
     readonly property real pixelRatio: Window.window?.devicePixelRatio ?? Screen.devicePixelRatio
     readonly property string renderKey: JSON.stringify([source, composition, palette, width, height, pixelRatio, blur, blurMax])

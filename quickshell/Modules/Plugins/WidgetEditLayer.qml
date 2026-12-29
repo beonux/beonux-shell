@@ -43,15 +43,15 @@ FocusScope {
     readonly property var screen: Quickshell.screens.find(s => s.name === screenName) ?? null
     readonly property string listKey: greeter ? "greeterWidgetInstances" : (lockScreen ? "lockScreenWidgetInstances" : "desktopWidgetInstances")
     readonly property var instances: (greeter ? SettingsData.greeterWidgetInstances : (lockScreen ? SettingsData.lockScreenWidgetInstances : SettingsData.desktopWidgetInstances)) || []
-    readonly property string screenKey: SettingsData.getScreenDisplayName(screen)
+    readonly property string screenKey: SettingsData.screenDisplayName(screen)
     property var _gridSettingsTrigger: lockScreen ? SessionData.lockScreenWidgetGridSettings : SessionData.desktopWidgetGridSettings
     readonly property int gridSize: {
         void _gridSettingsTrigger;
-        return SessionData.getWidgetGridSetting(lockScreen, screen, "size", 40);
+        return SessionData.widgetGridSetting(lockScreen, screen, "size", 40);
     }
     readonly property bool gridEnabled: {
         void _gridSettingsTrigger;
-        return SessionData.getWidgetGridSetting(lockScreen, screen, "enabled", false);
+        return SessionData.widgetGridSetting(lockScreen, screen, "enabled", false);
     }
 
     signal focusStolen

@@ -62,7 +62,7 @@ DIdleSurface {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     BackgroundEffect.blurRegion: blurRegions.length > 0 ? blurUnion : null
     readonly property bool notificationConnectedMode: CompositorService.usesConnectedFrameChromeForScreen(manager.modelData)
-    readonly property real dpr: modelData ? CompositorService.getScreenScale(modelData) : 1
+    readonly property real dpr: modelData ? CompositorService.screenScaleFor(modelData) : 1
     readonly property int popupPosition: SettingsData.notificationPopupPosition
     readonly property bool stackCentered: popupPosition === -1 || popupPosition === SettingsData.Position.BottomCenter
     readonly property bool stackLeft: popupPosition === SettingsData.Position.Left || popupPosition === SettingsData.Position.Bottom
@@ -75,7 +75,7 @@ DIdleSurface {
         const side = stackLeft ? "left" : "right";
         const inset = Math.max(0, Math.round(Theme.px(SettingsData.frameEdgeInsetForSide(modelData, side), dpr)));
         const cornerClear = Theme.px(Theme.frameRadius, dpr) + Theme.px(Theme.connectedCornerRadius, dpr);
-        const bars = SettingsData.getAdjacentBarInfo(modelData, popupPosition, {
+        const bars = SettingsData.adjacentBarInfoFor(modelData, popupPosition, {
             id: "notification-popup",
             screenPreferences: [modelData.name],
             autoHide: false
@@ -385,7 +385,7 @@ DIdleSurface {
         const p = stack[0];
         if (!p)
             return none;
-        const x = p.getContentX(0);
+        const x = p.contentXFor(0);
         const base = p._topEdgeBase();
         const height = stack.reduce((sum, w) => sum + _popupHeight(w), 0) - popupSpacing;
         if (r.x >= x + p.alignedWidth || r.x + r.width <= x || r.y >= base + height)
@@ -432,7 +432,7 @@ DIdleSurface {
     }
 
     function _syncActivePopout() {
-        const popout = PopoutManager.getActivePopout(modelData);
+        const popout = PopoutManager.openPopoutFor(modelData);
         if (popout === _activePopout)
             return;
         _heldBeside = false;
@@ -497,8 +497,8 @@ DIdleSurface {
     function _popupChromeRect(p, useMotionOffset) {
         if (!p || !p.screen)
             return null;
-        const x = p.getContentX();
-        const y = p.getContentY();
+        const x = p.contentXFor();
+        const y = p.currentContentY();
         const w = p.alignedWidth || 0;
         const h = p.alignedHeight || 0;
         if (w <= 0 || h <= 0)
@@ -539,7 +539,7 @@ DIdleSurface {
         if (!manager.modelData)
             return 0;
         const raw = SettingsData.frameEdgeInsetForSide(manager.modelData, side);
-        const dpr = CompositorService.getScreenScale(manager.modelData);
+        const dpr = CompositorService.screenScaleFor(manager.modelData);
         return Math.max(0, Math.round(Theme.px(raw, dpr)));
     }
 

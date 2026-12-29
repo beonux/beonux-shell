@@ -15,7 +15,7 @@ ColumnLayout {
 
     Component.onCompleted: {
         if (PluginService.isPluginLoaded("dankNotepadModule")) {
-            pluginHighlightedHtml = SettingsData.getBuiltInPluginSetting("dankNotepadModule", "highlightedHtml", "");
+            pluginHighlightedHtml = SettingsData.builtInPluginSetting("dankNotepadModule", "highlightedHtml", "");
         }
     }
 
@@ -94,7 +94,7 @@ ColumnLayout {
             if (requestId !== loadRequestId || !activeTab || activeTab.id !== requestedTabId)
                 return;
 
-            const buffer = NotepadStorageService.getSessionBuffer(requestedTabId);
+            const buffer = NotepadStorageService.sessionBuffer(requestedTabId);
             if (buffer !== undefined) {
                 applyingShared = true;
                 lastSavedContent = buffer.baseline;
@@ -304,7 +304,7 @@ ColumnLayout {
         const ext = baseName.includes('.') ? baseName.split('.').pop().toLowerCase() : "";
         const content = textArea.text;
 
-        if (content === lastPluginContent && SettingsData.getBuiltInPluginSetting("dankNotepadModule", "previewActive", false) === inlinePreviewVisible) {
+        if (content === lastPluginContent && SettingsData.builtInPluginSetting("dankNotepadModule", "previewActive", false) === inlinePreviewVisible) {
             return;
         }
 
@@ -1120,7 +1120,7 @@ ColumnLayout {
 
     onSettingsBuiltInPluginSettingsChanged: {
         if (PluginService.isPluginLoaded("dankNotepadModule")) {
-            pluginHighlightedHtml = SettingsData.getBuiltInPluginSetting("dankNotepadModule", "highlightedHtml", "");
+            pluginHighlightedHtml = SettingsData.builtInPluginSetting("dankNotepadModule", "highlightedHtml", "");
         }
     }
 
@@ -1129,7 +1129,7 @@ ColumnLayout {
             return;
         if (textArea.activeFocus)
             return;
-        var buffer = NotepadStorageService.getSessionBuffer(loadedTabId);
+        var buffer = NotepadStorageService.sessionBuffer(loadedTabId);
         if (buffer === undefined || buffer.content === textArea.text)
             return;
         if (textArea.text === lastSavedContent) {

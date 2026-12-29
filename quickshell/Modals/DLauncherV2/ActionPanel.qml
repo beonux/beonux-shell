@@ -32,7 +32,7 @@ Rectangle {
         onTriggered: root.ensureSelectedVisible()
     }
 
-    function getPluginContextMenuActions() {
+    function pluginContextMenuActions() {
         if (selectedItem?.type !== "plugin" || !selectedItem?.pluginId)
             return [];
         var instance = PluginService.pluginInstances[selectedItem.pluginId];
@@ -54,7 +54,7 @@ Rectangle {
 
         switch (selectedItem?.type) {
         case "plugin":
-            var pluginActions = getPluginContextMenuActions();
+            var pluginActions = pluginContextMenuActions();
             for (var i = 0; i < pluginActions.length; i++) {
                 var act = pluginActions[i];
                 result.push({
@@ -111,7 +111,7 @@ Rectangle {
         case "app":
             return !selectedItem?.isCore;
         case "plugin":
-            return getPluginContextMenuActions().length > 0;
+            return pluginContextMenuActions().length > 0;
         case "plugin_browse":
             return selectedItem?.actions?.length > 0;
         case "file":

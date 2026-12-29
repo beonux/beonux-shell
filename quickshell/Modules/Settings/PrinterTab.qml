@@ -108,14 +108,14 @@ Item {
         if (device.location && !newPrinterLocation) {
             newPrinterLocation = CupsService.decodeUri(device.location);
         }
-        suggestedPPDs = CupsService.getMatchingPPDs(device);
+        suggestedPPDs = CupsService.matchingPPDs(device);
         if (suggestedPPDs.length > 0 && !selectedPpd) {
             selectedPpd = suggestedPPDs[0].name;
         }
     }
 
     Component.onCompleted: {
-        CupsService.getClasses();
+        CupsService.loadClasses();
     }
 
     ConfirmModal {
@@ -155,7 +155,7 @@ Item {
 
                 SettingsRow {
                     title: I18n.tr("Total jobs")
-                    trailingBadge: CupsService.getTotalJobsNum().toString()
+                    trailingBadge: CupsService.totalJobCount().toString()
                 }
             }
         }
@@ -200,7 +200,7 @@ Item {
                             printerTab.selectedDevice = null;
                             printerTab.selectedDeviceUri = "";
                             if (CupsService.ppds.length === 0)
-                                CupsService.getPPDs();
+                                CupsService.loadPrinterDrivers();
                             return;
                         }
                     }
@@ -209,7 +209,7 @@ Item {
                 SettingsDropdownRow {
                     visible: printerTab.showAddPrinter && !printerTab.manualEntryMode
                     text: I18n.tr("Device")
-                    description: printerTab.selectedDevice !== null ? CupsService.getDeviceSubtitle(printerTab.selectedDevice) : ""
+                    description: printerTab.selectedDevice !== null ? CupsService.deviceSubtitle(printerTab.selectedDevice) : ""
                     dropdownWidth: width / 2
                     popupWidth: width / 2
                     enableFuzzySearch: true
@@ -218,13 +218,13 @@ Item {
                         if (CupsService.loadingDevices)
                             return I18n.tr("Scanning...", "status while searching for printers, wifi networks or bluetooth devices");
                         if (printerTab.selectedDevice)
-                            return CupsService.getDeviceDisplayName(printerTab.selectedDevice);
+                            return CupsService.deviceDisplayName(printerTab.selectedDevice);
                         return I18n.tr("Select device", "printer device dropdown placeholder") + "…";
                     }
-                    options: CupsService.filteredDevices.map(d => CupsService.getDeviceDisplayName(d))
+                    options: CupsService.filteredDevices.map(d => CupsService.deviceDisplayName(d))
                     onValueChanged: value => {
                         const filtered = CupsService.filteredDevices;
-                        const device = filtered.find(d => CupsService.getDeviceDisplayName(d) === value);
+                        const device = filtered.find(d => CupsService.deviceDisplayName(d) === value);
                         if (device)
                             printerTab.selectDevice(device);
                     }
@@ -233,7 +233,7 @@ Item {
                         buttonSize: 32
                         anchors.verticalCenter: parent.verticalCenter
                         busy: CupsService.loadingDevices
-                        onClicked: CupsService.getDevices()
+                        onClicked: CupsService.findDevices()
                     }
                 }
 
@@ -321,7 +321,7 @@ Item {
                                         if (response.result.name && !printerTab.newPrinterName)
                                             printerTab.newPrinterName = response.result.name.replace(/[^a-zA-Z0-9_-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").substring(0, 32) || "Printer";
                                         if (CupsService.ppds.length === 0) {
-                                            CupsService.getPPDs();
+                                            CupsService.loadPrinterDrivers();
                                         }
                                         selectDriverlessPPD();
                                     }
@@ -367,7 +367,7 @@ Item {
                         buttonSize: 32
                         anchors.verticalCenter: parent.verticalCenter
                         busy: CupsService.loadingPPDs
-                        onClicked: CupsService.getPPDs()
+                        onClicked: CupsService.loadPrinterDrivers()
                     }
                 }
 
@@ -448,7 +448,7 @@ Item {
                         iconName: "refresh"
                         Accessible.name: I18n.tr("Refresh")
                         buttonSize: 32
-                        onClicked: CupsService.getState()
+                        onClicked: CupsService.fetchState()
                     }
                 ]
 
@@ -466,7 +466,7 @@ Item {
                         required property string modelData
                         required property int index
 
-                        readonly property var printerData: CupsService.getPrinterData(modelData)
+                        readonly property var printerData: CupsService.printerDataFor(modelData)
                         readonly property bool isExpanded: CupsService.expandedPrinter === modelData || hasJobs
                         readonly property bool hasJobs: (printerData?.jobs?.length ?? 0) > 0
                         readonly property bool isIdle: printerData?.state === "idle"
@@ -484,7 +484,7 @@ Item {
                             iconColor: printerDelegate.isStopped ? Theme.error : (printerDelegate.isIdle ? Theme.primary : Theme.warning)
                             title: printerDelegate.modelData
                             titleColor: CupsService.selectedPrinter === printerDelegate.modelData ? Theme.primary : Theme.surfaceText
-                            subtitle: CupsService.getPrinterStateTranslation(printerDelegate.printerData?.state || "")
+                            subtitle: CupsService.printerStateTranslation(printerDelegate.printerData?.state || "")
                             subtitleColor: {
                                 switch (printerDelegate.printerData?.state) {
                                 case "idle":
@@ -544,12 +544,12 @@ Item {
 
                                             fields.push({
                                                 label: I18n.tr("State", "noun, detail label for printer or network device status"),
-                                                value: CupsService.getPrinterStateTranslation(p.state)
+                                                value: CupsService.printerStateTranslation(p.state)
                                             });
                                             if (p.stateReason && p.stateReason !== "none")
                                                 fields.push({
                                                     label: I18n.tr("Reason", "printer detail label, reason for the current printer state"),
-                                                    value: CupsService.getPrinterStateReasonTranslation(p.stateReason)
+                                                    value: CupsService.printerStateReasonTranslation(p.stateReason)
                                                 });
                                             if (p.makeModel)
                                                 fields.push({
@@ -666,7 +666,7 @@ Item {
                                 visible: printerDelegate.isExpanded
                                 iconName: "description"
                                 iconColor: Theme.surfaceVariantText
-                                title: "[" + modelData.id + "] " + CupsService.getJobStateTranslation(modelData.state)
+                                title: "[" + modelData.id + "] " + CupsService.jobStateTranslation(modelData.state)
                                 subtitle: {
                                     const size = Math.round((modelData.size || 0) / 1024);
                                     const date = new Date(modelData.timeCreated);
@@ -718,7 +718,7 @@ Item {
                         iconName: "refresh"
                         Accessible.name: I18n.tr("Refresh")
                         buttonSize: 32
-                        onClicked: CupsService.getClasses()
+                        onClicked: CupsService.loadClasses()
                     }
                 ]
 
@@ -762,8 +762,8 @@ Item {
                 onClicked: {
                     printerTab.showAddPrinter = true;
                     if (CupsService.devices.length === 0) {
-                        CupsService.getDevices();
-                        CupsService.getPPDs();
+                        CupsService.findDevices();
+                        CupsService.loadPrinterDrivers();
                     }
                     mainColumn.contentY = 0;
                 }

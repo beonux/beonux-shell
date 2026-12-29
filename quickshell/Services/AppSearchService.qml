@@ -70,7 +70,7 @@ Singleton {
         cacheVersion++;
     }
 
-    function getOrTransformApp(app, transformFn) {
+    function transformedAppFor(app, transformFn) {
         const id = app.id || app.execString || app.exec || "";
         if (!id)
             return transformFn(app);
@@ -87,7 +87,7 @@ Singleton {
         return transformed;
     }
 
-    function getCachedDefaultSections() {
+    function cachedDefaultSections() {
         if (!_defaultCacheValid)
             return null;
         return _cachedDefaultSections;
@@ -123,7 +123,7 @@ Singleton {
     function _visibleSearchIndex() {
         if (_searchIndex !== null)
             return _searchIndex;
-        const apps = getVisibleApplications();
+        const apps = visibleApplications();
         _searchIndex = {
             apps: apps,
             entries: apps.map(app => ({
@@ -138,7 +138,7 @@ Singleton {
         return _searchIndex;
     }
 
-    function getVisibleApplications() {
+    function visibleApplications() {
         if (_cachedVisibleApps === null) {
             const seen = new Set();
             _cachedVisibleApps = applications.filter(app => {
@@ -182,7 +182,7 @@ Singleton {
         if (!app)
             return app;
         const appId = app.id || app.execString || app.exec || "";
-        const override = SessionData.getAppOverride(appId);
+        const override = SessionData.appOverride(appId);
         if (!override)
             return app;
         return Object.assign({}, app, {
@@ -309,18 +309,18 @@ Singleton {
             }
         })
 
-    function getBuiltInPluginTrigger(pluginId) {
+    function builtInPluginTrigger(pluginId) {
         const plugin = builtInPlugins[pluginId];
         if (!plugin)
             return null;
-        return SettingsData.getBuiltInPluginSetting(pluginId, "trigger", plugin.defaultTrigger);
+        return SettingsData.builtInPluginSetting(pluginId, "trigger", plugin.defaultTrigger);
     }
 
     readonly property var coreApps: {
         SettingsData.builtInPluginSettings;
         const apps = [];
         for (const pluginId in builtInPlugins) {
-            if (!SettingsData.getBuiltInPluginSetting(pluginId, "enabled", true))
+            if (!SettingsData.builtInPluginSetting(pluginId, "enabled", true))
                 continue;
             const plugin = builtInPlugins[pluginId];
             if (plugin.isLauncher && !plugin.action)
@@ -339,35 +339,35 @@ Singleton {
         return apps;
     }
 
-    function getBuiltInLauncherPlugins() {
+    function currentBuiltInLauncherPlugins() {
         const result = {};
         for (const pluginId in builtInPlugins) {
             const plugin = builtInPlugins[pluginId];
             if (!plugin.isLauncher)
                 continue;
-            if (!SettingsData.getBuiltInPluginSetting(pluginId, "enabled", true))
+            if (!SettingsData.builtInPluginSetting(pluginId, "enabled", true))
                 continue;
             result[pluginId] = plugin;
         }
         return result;
     }
 
-    function getBuiltInLauncherTriggers() {
+    function builtInLauncherTriggers() {
         const triggers = {};
-        const launchers = getBuiltInLauncherPlugins();
+        const launchers = currentBuiltInLauncherPlugins();
         for (const pluginId in launchers) {
-            const trigger = getBuiltInPluginTrigger(pluginId);
+            const trigger = builtInPluginTrigger(pluginId);
             if (trigger && trigger.trim() !== "")
                 triggers[trigger] = pluginId;
         }
         return triggers;
     }
 
-    function getBuiltInLauncherPluginsWithEmptyTrigger() {
+    function builtInLauncherPluginsWithEmptyTrigger() {
         const result = [];
-        const launchers = getBuiltInLauncherPlugins();
+        const launchers = currentBuiltInLauncherPlugins();
         for (const pluginId in launchers) {
-            const trigger = getBuiltInPluginTrigger(pluginId);
+            const trigger = builtInPluginTrigger(pluginId);
             if (!trigger || trigger.trim() === "")
                 result.push(pluginId);
         }
@@ -386,10 +386,10 @@ Singleton {
             restart: ["restart", "shell", "reload"]
         })
 
-    function getPowerLauncherActions() {
+    function powerLauncherActions() {
         const ids = ["lock", "logout", "suspend", "hibernate", "reboot", "softreboot", "poweroff", "restart"];
         return ids.filter(a => SessionService.isPowerActionSupported(a)).concat(SessionService.extraPowerActions).map(a => {
-            const data = SessionService.getPowerActionData(a);
+            const data = SessionService.powerActionData(a);
             return {
                 action: a,
                 name: data.label,
@@ -399,10 +399,10 @@ Singleton {
         }).filter(a => a.name);
     }
 
-    function getBuiltInLauncherItems(pluginId, query, allowEmptyQuery) {
+    function builtInLauncherItems(pluginId, query, allowEmptyQuery) {
         if (pluginId === "dms_power") {
             const q = (query || "").toString().trim().toLowerCase();
-            return getPowerLauncherActions().filter(a => {
+            return powerLauncherActions().filter(a => {
                 if (!q)
                     return true;
                 if (a.name.toLowerCase().includes(q))
@@ -421,7 +421,7 @@ Singleton {
 
         if (pluginId === "dms_clipboard_search") {
             const trimmed = (query || "").toString().trim();
-            const entries = ClipboardService.getCachedLauncherSearchEntries(trimmed, 20).slice().sort((a, b) => {
+            const entries = ClipboardService.cachedLauncherSearchEntries(trimmed, 20).slice().sort((a, b) => {
                 if (a.pinned !== b.pinned)
                     return b.pinned ? 1 : -1;
                 return (b.id || 0) - (a.id || 0);
@@ -436,13 +436,13 @@ Singleton {
             if (!DMSNetworkService.vpnAvailable)
                 return [];
             const q = (query || "").toString().trim().toLowerCase();
-            if (!q && !allowEmptyQuery && !getBuiltInPluginTrigger(pluginId))
+            if (!q && !allowEmptyQuery && !builtInPluginTrigger(pluginId))
                 return [];
             return (DMSNetworkService.profiles || []).map(profile => {
                 const id = profile.uuid || profile.name || "";
                 const active = DMSNetworkService.isActiveVpnUuid(id);
                 const connecting = DMSNetworkService.isVpnConnectingUuid(id);
-                const typeLabel = VPNService.getVpnTypeFromProfile(profile);
+                const typeLabel = VPNService.vpnTypeFromProfile(profile);
                 return {
                     name: profile.name || I18n.tr("VPN", "virtual private network, widget and page title"),
                     icon: active ? "material:vpn_lock" : "material:vpn_key_off",
@@ -536,7 +536,7 @@ Singleton {
         return SessionService.executePowerAction(action);
     }
 
-    function getCoreApps(query) {
+    function coreAppsFor(query) {
         if (!query || query.length === 0)
             return coreApps;
         const lowerQuery = query.toLowerCase();
@@ -647,7 +647,7 @@ Singleton {
 
     function searchApplications(query) {
         if (!query || query.length === 0)
-            return getVisibleApplications();
+            return visibleApplications();
         if (applications.length === 0)
             return [];
 
@@ -785,7 +785,7 @@ Singleton {
 
     on_CategoryMapChanged: _cachedCategories = null
 
-    function getCategoriesForApp(app) {
+    function categoriesForApp(app) {
         if (!app?.categories)
             return [];
 
@@ -811,27 +811,27 @@ Singleton {
             "Utilities": "build"
         })
 
-    function getCategoryIcon(category) {
+    function categoryIconFor(category) {
         // Check if it's a plugin category
-        const pluginIcon = getPluginCategoryIcon(category);
+        const pluginIcon = pluginCategoryIcon(category);
         if (pluginIcon) {
             return pluginIcon;
         }
         return categoryIcons[category] || "folder";
     }
 
-    function getAllCategories() {
+    function allCategories() {
         if (_cachedCategories)
             return _cachedCategories;
 
         const categories = new Set([I18n.tr("All")]);
         for (const app of applications) {
-            const appCategories = getCategoriesForApp(app);
+            const appCategories = categoriesForApp(app);
             appCategories.forEach(cat => categories.add(cat));
         }
 
         for (const app of coreApps) {
-            const appCategories = getCategoriesForApp(app);
+            const appCategories = categoriesForApp(app);
             appCategories.forEach(cat => categories.add(cat));
         }
 
@@ -839,22 +839,22 @@ Singleton {
         return _cachedCategories;
     }
 
-    function getAppsInCategory(category) {
-        const visibleApps = getVisibleApplications();
+    function appsInCategory(category) {
+        const visibleApps = visibleApplications();
         if (category === I18n.tr("All"))
             return visibleApps;
 
         return visibleApps.filter(app => {
-            const appCategories = getCategoriesForApp(app);
+            const appCategories = categoriesForApp(app);
             return appCategories.includes(category);
         });
     }
 
-    function getPluginIdForCategory(category) {
+    function pluginIdForCategory(category) {
         if (typeof PluginService === "undefined")
             return null;
 
-        const launchers = PluginService.getLauncherPlugins();
+        const launchers = PluginService.launcherPlugins();
         for (const pluginId in launchers) {
             if ((launchers[pluginId].name || pluginId) === category)
                 return pluginId;
@@ -863,13 +863,13 @@ Singleton {
     }
 
     // Plugin launcher support functions
-    function getPluginCategories() {
+    function pluginCategories() {
         if (typeof PluginService === "undefined") {
             return [];
         }
 
         const categories = [];
-        const launchers = PluginService.getLauncherPlugins();
+        const launchers = PluginService.launcherPlugins();
 
         for (const pluginId in launchers) {
             const plugin = launchers[pluginId];
@@ -880,23 +880,23 @@ Singleton {
         return categories;
     }
 
-    function getPluginCategoryIcon(category) {
-        const pluginId = getPluginIdForCategory(category);
+    function pluginCategoryIcon(category) {
+        const pluginId = pluginIdForCategory(category);
         if (!pluginId)
             return null;
 
-        return PluginService.getLauncherPlugins()[pluginId].icon || "extension";
+        return PluginService.launcherPlugins()[pluginId].icon || "extension";
     }
 
-    function getPluginItems(category, query) {
-        const pluginId = getPluginIdForCategory(category);
+    function pluginItemsFor(category, query) {
+        const pluginId = pluginIdForCategory(category);
         if (!pluginId)
             return [];
 
-        return getPluginItemsForPlugin(pluginId, query);
+        return pluginItemsForPlugin(pluginId, query);
     }
 
-    function getPluginItemsForPlugin(pluginId, query) {
+    function pluginItemsForPlugin(pluginId, query) {
         if (typeof PluginService === "undefined") {
             return [];
         }
@@ -935,7 +935,7 @@ Singleton {
         return false;
     }
 
-    function getPluginPasteArgs(pluginId, item) {
+    function pluginPasteArgs(pluginId, item) {
         if (typeof PluginService === "undefined")
             return null;
 
@@ -955,7 +955,7 @@ Singleton {
         return null;
     }
 
-    function getPluginLauncherCategories(pluginId) {
+    function pluginLauncherCategories(pluginId) {
         if (typeof PluginService === "undefined")
             return [];
 
@@ -963,11 +963,11 @@ Singleton {
         if (!instance)
             return [];
 
-        if (typeof instance.getCategories !== "function")
+        if (typeof instance.currentCategories !== "function")
             return [];
 
         try {
-            return instance.getCategories() || [];
+            return instance.currentCategories() || [];
         } catch (e) {
             log.warn("Error getting categories from plugin", pluginId, ":", e);
             return [];

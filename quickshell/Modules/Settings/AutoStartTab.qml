@@ -362,7 +362,7 @@ Item {
 
     Component.onCompleted: {
         DesktopService.refreshAutostartStatus();
-        desktopApps = AppSearchService.getVisibleApplications() || [];
+        desktopApps = AppSearchService.visibleApplications() || [];
         autostartInitMkDirComp.createObject(root, {
             running: true
         });

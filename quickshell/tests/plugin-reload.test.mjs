@@ -25,7 +25,7 @@ function service({ enabled = true, type = "widget" } = {}) {
         Paths: { toFileUrl: path => path.startsWith("file://") ? path : "file://" + path },
         SettingsData: { getPluginSetting: () => enabled, setPluginSetting() {} },
         DMSService: { update: (id, callback) => requests.push(callback), installedPlugins: [] },
-        ShellVersionService: { checkVersionRequirement: requirement => !requirement.startsWith(">=99"), getParsedShellVersion: () => ({}) },
+        ShellVersionService: { checkVersionRequirement: requirement => !requirement.startsWith(">=99"), parsedShellVersion: () => ({}) },
         Component: { Error: 3, PreferSynchronous: 0 },
         I18n: { tr: text => Object.assign(new String(text), { arg: value => text.replace("%1", value) }) },
         ToastService: { showError() {} },

@@ -186,7 +186,7 @@ Singleton {
         target: SettingsData
         enabled: CompositorService.isNiri
         function onBarConfigsChanged() {
-            const newGaps = Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4));
+            const newGaps = Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4));
             if (newGaps === root._lastGapValue)
                 return;
             root._lastGapValue = newGaps;
@@ -1137,18 +1137,18 @@ Singleton {
         });
     }
 
-    function getCurrentOutputWorkspaces() {
+    function workspacesOfCurrentOutput() {
         return currentOutputWorkspaces.slice();
     }
 
-    function getCurrentWorkspaceNumber() {
+    function currentWorkspaceNumber() {
         if (focusedWorkspaceIndex >= 0 && focusedWorkspaceIndex < allWorkspaces.length) {
             return allWorkspaces[focusedWorkspaceIndex].idx;
         }
         return 1;
     }
 
-    function getCurrentKeyboardLayoutName() {
+    function currentKeyboardLayoutName() {
         if (currentKeyboardLayoutIndex >= 0 && currentKeyboardLayoutIndex < keyboardLayoutNames.length) {
             return keyboardLayoutNames[currentKeyboardLayoutIndex];
         }
@@ -1371,7 +1371,7 @@ layer-rule {
         configGenerationPending = false;
         log.debug("Generating layout config...");
 
-        const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)) : 4;
+        const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4)) : 4;
         const defaultBorderSize = 2;
 
         const cornerRadius = Theme.windowRadius;
@@ -1666,17 +1666,17 @@ window-rule {
         });
     }
 
-    function getOutputIdentifier(output, outputName) {
+    function outputIdentifier(output, outputName) {
         if (output.explicitIdentifier)
             return outputName;
         return OutputModel.niriIdentifier(output, outputName, SettingsData.displayNameMode);
     }
 
     function outputSettingsFor(output, outputName, niriSettings) {
-        const identifier = getOutputIdentifier(output, outputName);
+        const identifier = outputIdentifier(output, outputName);
         if (niriSettings)
             return niriSettings[identifier] || niriSettings[outputName] || {};
-        return SessionData.getNiriOutputSettings(identifier);
+        return SessionData.niriOutputSettingsFor(identifier);
     }
 
     // niri 26.04 rejects max-bpc in config; newer builds report the max_bpc key in IPC outputs
@@ -1698,7 +1698,7 @@ window-rule {
         });
         for (const outputName of sortedNames) {
             const output = data[outputName];
-            const identifier = getOutputIdentifier(output, outputName);
+            const identifier = outputIdentifier(output, outputName);
             const outputSettings = outputSettingsFor(output, outputName, niriSettings);
 
             kdlContent += `output "${identifier}" {\n`;
@@ -2101,7 +2101,7 @@ window-rule {
         return false;
     }
 
-    function getNamedWorkspaces() {
+    function currentNamedWorkspaces() {
         var namedWorkspaces = [];
         if (!CompositorService.isNiri)
             return namedWorkspaces;

@@ -34,7 +34,7 @@ FocusScope {
     function initializeSession(pendingQuery, pendingMode) {
         const query = pendingQuery || "";
         const targetQuery = query || (SettingsData.rememberLastQuery ? (SessionData.launcherLastQuery || "") : "");
-        const targetMode = (pendingMode || "") || SessionData.getLauncherRestoreMode();
+        const targetMode = (pendingMode || "") || SessionData.launcherRestoreMode();
 
         launcherContent.closeTransientUi?.();
         launcherContent.suspendSearchUpdates = true;

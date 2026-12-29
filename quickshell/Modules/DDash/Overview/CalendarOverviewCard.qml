@@ -59,7 +59,7 @@ Card {
         return dateOnly.addDays(add);
     }
 
-    function getWeekNumber(dateObj) {
+    function weekNumber(dateObj) {
         const weekStartDay = startOfWeek(DateOnly.fromDate(dateObj));
         const isoWeeks = weekStartJs() === 1;
         const yearTarget = weekStartDay.addDays(isoWeeks ? 3 : 6);
@@ -69,11 +69,11 @@ Card {
     }
 
     function eventColorsFor(date) {
-        return CalendarService.getEventsForDate(date).map(event => event.color?.length ? event.color : Theme.primary);
+        return CalendarService.eventsForDate(date).map(event => event.color?.length ? event.color : Theme.primary);
     }
 
     function updateSelectedDateEvents() {
-        const events = CalendarService.getEventsForDate(selectedDate);
+        const events = CalendarService.eventsForDate(selectedDate);
         if (JSON.stringify(events) !== JSON.stringify(selectedDateEvents))
             selectedDateEvents = events;
         updateUpcomingEvents();
@@ -104,7 +104,7 @@ Card {
         const list = [];
         for (let i = 1; i <= upcomingScanDays && list.length < upcomingMaxItems; ++i) {
             const d = base.addDays(i).toDate();
-            const dayEvents = CalendarService.getEventsForDate(d);
+            const dayEvents = CalendarService.eventsForDate(d);
             for (let j = 0; j < dayEvents.length && list.length < upcomingMaxItems; ++j) {
                 list.push({
                     "date": d,
@@ -487,7 +487,7 @@ Card {
             showWeekNumbers: SettingsData.showWeekNumber
             highlightWeekends: root.options.weekends === true
             weekColumnWidth: DashMetrics.weekColumnWidth
-            weekNumberFor: date => root.getWeekNumber(date)
+            weekNumberFor: date => root.weekNumber(date)
             dotColorsFor: date => root.eventColorsFor(date)
             revision: root.eventsRevision
             interactive: root.interactive

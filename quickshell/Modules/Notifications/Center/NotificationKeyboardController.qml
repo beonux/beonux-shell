@@ -527,7 +527,7 @@ QtObject {
             event.accepted = true;
         }
     }
-    function getCurrentSelection() {
+    function selectedNotificationPlace() {
         if (!keyboardNavigationActive || selectedFlatIndex < 0 || selectedFlatIndex >= flatNavigation.length) {
             return {
                 "type": "",

@@ -34,7 +34,7 @@ Variants {
         required property var modelData
         readonly property var identity: JSON.parse(modelData)
         readonly property var targetScreen: ShellLayout.screenForName(identity[0])
-        readonly property var resolvedConfig: SettingsData.getDockConfig(identity[1])
+        readonly property var resolvedConfig: SettingsData.dockConfigWithId(identity[1])
         // Keep the last resolved config so the body never sees a shapeless one while the delegate is torn down.
         property var config: resolvedConfig
         onResolvedConfigChanged: if (resolvedConfig)

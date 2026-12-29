@@ -998,7 +998,7 @@ Singleton {
         return target.toLocaleTimeString(Qt.locale(), use24Hour ? "HH:mm" : "h:mm AP");
     }
 
-    function getBatteryIcon() {
+    function batteryIcon() {
         if (!batteryAvailable)
             return "power";
 

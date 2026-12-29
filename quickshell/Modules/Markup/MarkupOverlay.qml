@@ -38,7 +38,7 @@ Scope {
     }
 
     function start(opts) {
-        imageScreen = CompositorService.getFocusedScreen()?.name ?? "";
+        imageScreen = CompositorService.currentFocusedScreen()?.name ?? "";
         if (opts.image && !imageScreen)
             return false;
         options = opts;

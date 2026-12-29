@@ -66,7 +66,7 @@ Item {
             "value": ""
         }
     ].concat(_cachedCategories.map(category => ({
-                "label": getCategoryLabel(category),
+                "label": categoryLabelFor(category),
                 "value": category
             })))
     readonly property int categoryIndex: Math.max(0, categoryChips.findIndex(chip => chip.value === selectedCategory))
@@ -176,7 +176,7 @@ Item {
     }
 
     function _updateFiltered() {
-        const allBinds = KeybindsService.getFlatBinds();
+        const allBinds = KeybindsService.currentFlatBinds();
         if (!searchQuery && !selectedCategory) {
             _filteredBinds = allBinds;
             return;
@@ -220,12 +220,12 @@ Item {
     }
 
     function _updateCategories() {
-        _cachedCategories = ["__overrides__"].concat(KeybindsService.getCategories());
+        _cachedCategories = ["__overrides__"].concat(KeybindsService.currentCategories());
         if (selectedCategory && !_cachedCategories.includes(selectedCategory))
             selectedCategory = "";
     }
 
-    function getCategoryLabel(cat) {
+    function categoryLabelFor(cat) {
         if (cat === "__overrides__")
             return I18n.tr("Overrides", "noun plural, keybind category of user overridden shortcuts");
         return cat;

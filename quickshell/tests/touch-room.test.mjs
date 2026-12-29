@@ -60,7 +60,7 @@ test("the names of the parts that can be added to the control centre are not cut
 test("a time to hold that is shorter than a second is no number", () => {
     const body = read("../Modules/PowerMenu/PowerMenuContent.qml").match(/ hintText: \{\n([\s\S]*?)\n        \}\n/)[1];
     const hint = (holdDurationMs, holdProgress) => new Function("root", "I18n", body)(
-        { committedAction: "", showHoldHint: false, actionNeedsConfirm: () => true, getActionAtIndex: () => "", holdDurationMs, holdProgress },
+        { committedAction: "", showHoldHint: false, actionNeedsConfirm: () => true, actionAtIndex: () => "", holdDurationMs, holdProgress },
         { tr: text => ({ arg: number => text.replace("%1", number), toString: () => text }) });
     assert.equal(String(hint(500, 0)), "Hold to confirm");
     assert.equal(String(hint(500, 0.5)), "Hold to confirm");

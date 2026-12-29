@@ -31,7 +31,7 @@ function settings(picked, lastApplied) {
         PortalService: { systemIconTheme: "" },
         ToastService: { showWarning: text => toasts.push(text) },
         I18n: { tr: text => text },
-        GSettings: { getCmd: () => "gsettings get org.gnome.desktop.interface icon-theme" },
+        GSettings: { commandToRead: () => "gsettings get org.gnome.desktop.interface icon-theme" },
         Quickshell: { env: () => "" },
         Paths: { strip: path => path },
         StandardPaths: { writableLocation: () => "/home/u" },
@@ -100,12 +100,12 @@ function portal() {
     return { context, requests };
 }
 
-test("subscription pushes and getState replies apply through one revision, so a stale one cannot replay an older theme", () => {
+test("subscription pushes and fetchState replies apply through one revision, so a stale one cannot replay an older theme", () => {
     const { context } = portal();
     context.applyIconTheme({ iconTheme: "Adwaita", iconThemeRevision: 1 });
     assert.equal(context.systemIconTheme, "Adwaita");
     context.applyIconTheme({ iconTheme: "breeze", iconThemeRevision: 3 });
-    // A getState reply sent before that push arrives after it.
+    // A fetchState reply sent before that push arrives after it.
     context.applyIconTheme({ iconTheme: "Adwaita", iconThemeRevision: 2 });
     context.applyIconTheme({ iconTheme: "Adwaita", iconThemeRevision: 3 });
     assert.equal(context.systemIconTheme, "breeze");
@@ -133,7 +133,7 @@ function service({ portal = "", settingsTheme = "", initialized = true } = {}) {
     const followed = [];
     const context = vm.createContext({
         IconFolders: iconFolders,
-        GSettings: { getCmd: () => "gsettings get org.gnome.desktop.interface icon-theme" },
+        GSettings: { commandToRead: () => "gsettings get org.gnome.desktop.interface icon-theme" },
         Quickshell: { env: () => "" },
         Proc: { runCommand: (id, command, callback) => spawned.push(callback) },
         SettingsData: {

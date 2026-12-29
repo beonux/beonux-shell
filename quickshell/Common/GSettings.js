@@ -10,7 +10,7 @@ function backendIsDconf() {
     return "[ \"${GSETTINGS_BACKEND:-dconf}\" = dconf ]";
 }
 
-function getCmd(schema, key) {
+function commandToRead(schema, key) {
     return "{ { " + backendIsDconf() + " && dconf read " + path(schema, key) + " 2>/dev/null | grep .; } || gsettings get " + schema + " " + key + " 2>/dev/null; } | tr -d \"'\"";
 }
 

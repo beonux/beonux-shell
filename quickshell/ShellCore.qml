@@ -173,7 +173,7 @@ Item {
     property bool _screenRecoveryCooldown: false
     property bool _screenRecoveryPending: false
 
-    function _getRealScreenNames() {
+    function _realScreenNames() {
         return Quickshell.screens.filter(screen => ShellLayout.isRealScreen(screen)).map(screen => screen.name);
     }
 
@@ -192,7 +192,7 @@ Item {
         target: Quickshell
         function onScreensChanged() {
             const hasReal = root._hasRealScreen();
-            const currentNames = root._getRealScreenNames();
+            const currentNames = root._realScreenNames();
             log.info("Screens changed:", Quickshell.screens.length, Quickshell.screens.map(s => "'" + s.name + "'").join(","), "hasReal:", hasReal, "hadReal:", root.hadRealScreen);
             const fullReconnect = !root.hadRealScreen && hasReal;
             const partialReconnect = root.previousRealScreenNames.length > 0 && currentNames.some(name => !root.previousRealScreenNames.includes(name));

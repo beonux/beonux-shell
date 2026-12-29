@@ -240,7 +240,7 @@ Item {
                 return;
             }
             const listed = profiles.find(p => p.uuid === uuid) ?? null;
-            NetworkService.getConnection(uuid, true, got => {
+            NetworkService.connectionOf(uuid, true, got => {
                 if (token !== loadToken)
                     return;
                 if (got.error) {
@@ -252,7 +252,7 @@ Item {
                     apply(settings, listed, null);
                     return;
                 }
-                NetworkService.getConnectionEnterprise(uuid, ent => {
+                NetworkService.connectionEnterprise(uuid, ent => {
                     if (token === loadToken)
                         apply(settings, listed, ent.error ? null : (ent.result ?? null));
                 });

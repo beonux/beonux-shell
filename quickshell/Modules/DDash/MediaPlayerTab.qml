@@ -49,7 +49,7 @@ Item {
     }
     readonly property bool volumeAvailable: !!((activePlayer && activePlayer.volumeSupported && !__isChromeBrowser) || (AudioService.sink && AudioService.sink.audio))
     readonly property bool usePlayerVolume: activePlayer && activePlayer.volumeSupported && !__isChromeBrowser
-    readonly property real reportedVolume: usePlayerVolume ? activePlayer.volume : AudioService.getNodeVolume(AudioService.sink)
+    readonly property real reportedVolume: usePlayerVolume ? activePlayer.volume : AudioService.nodeVolume(AudioService.sink)
     readonly property real currentVolume: pendingVolume >= 0 ? pendingVolume : reportedVolume
     readonly property real maxVolumePercent: usePlayerVolume ? 100 : AudioService.sinkMaxVolume
 
@@ -205,7 +205,7 @@ Item {
         lyricsFocusTimer.stop();
     }
 
-    function getVolumeIcon() {
+    function currentVolumeIcon() {
         if (!volumeAvailable)
             return "volume_off";
         if (usePlayerVolume)

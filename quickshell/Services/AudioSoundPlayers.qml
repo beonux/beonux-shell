@@ -16,7 +16,7 @@ Item {
     component SoundPlayer: MediaPlayer {
         required property string soundEvent
         // setSource stops playback before its same-url check, so only forward real path changes
-        readonly property string resolvedSource: AudioService.getSoundPath(soundEvent)
+        readonly property string resolvedSource: AudioService.soundPath(soundEvent)
         source: resolvedSource
         audioOutput: AudioOutput {
             device: devices.defaultAudioOutput

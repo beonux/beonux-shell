@@ -20,9 +20,9 @@ Rectangle {
             const isConnected = od?.connected ?? false;
             if (!isConnected)
                 return SettingsData.displayShowDisconnected;
-            if (CompositorService.isHyprland && DisplayConfigState.getHyprlandSetting(od, k, "disabled", false))
+            if (CompositorService.isHyprland && DisplayConfigState.hyprlandSetting(od, k, "disabled", false))
                 return false;
-            if (CompositorService.isNiri && (DisplayConfigState.getNiriSetting(od, k, "disabled", false) || DisplayConfigState.isNiriOutputLeased(od, k)))
+            if (CompositorService.isNiri && (DisplayConfigState.niriSetting(od, k, "disabled", false) || DisplayConfigState.isNiriOutputLeased(od, k)))
                 return false;
             return true;
         });
@@ -37,7 +37,7 @@ Rectangle {
                 continue;
             const x = output.logical.x;
             const y = output.logical.y;
-            const size = DisplayConfigState.getLogicalSize(output);
+            const size = DisplayConfigState.logicalSizeFor(output);
             const w = size.w || 1920;
             const h = size.h || 1080;
             minX = Math.min(minX, x);

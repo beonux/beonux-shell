@@ -86,10 +86,12 @@ DModal {
             return "NOTIFICATION_MODAL_DND_DISABLE_SUCCESS";
         }
 
+        // Name asked for by the command line
         function getDoNotDisturb(): bool {
             return SessionData.doNotDisturb;
         }
 
+        // Name asked for by the command line
         function getDoNotDisturbUntil(): string {
             return String(SessionData.doNotDisturbUntil);
         }

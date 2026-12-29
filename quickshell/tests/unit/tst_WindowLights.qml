@@ -72,7 +72,7 @@ Item {
             compare([closeSpy.count, hideSpy.count, maximizeSpy.count], [1, 1, 1]);
         }
 
-        function test_keyboard() {
+        function test_theKeyboardReachesEachButton() {
             button("closeWindow").forceActiveFocus(Qt.TabFocusReason);
             verify(button("closeWindow").visualFocus);
             keyClick(Qt.Key_Tab);

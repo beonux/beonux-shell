@@ -20,11 +20,11 @@ PluginComponent {
     ccWidgetSecondaryText: {
         if (!CupsService.cupsAvailable)
             return I18n.tr("Print Server not available");
-        if (CupsService.getPrintersNum() === 0)
+        if (CupsService.printerCount() === 0)
             return I18n.tr("No printer found", "empty state in printer list");
-        return I18n.tr("Printers") + ": " + CupsService.getPrintersNum() + " - " + I18n.tr("Jobs") + ": " + CupsService.getTotalJobsNum();
+        return I18n.tr("Printers") + ": " + CupsService.printerCount() + " - " + I18n.tr("Jobs") + ": " + CupsService.totalJobCount();
     }
-    ccWidgetIsActive: CupsService.cupsAvailable && CupsService.getTotalJobsNum() > 0
+    ccWidgetIsActive: CupsService.cupsAvailable && CupsService.totalJobCount() > 0
 
     onCcWidgetToggled: {}
 
@@ -33,9 +33,9 @@ PluginComponent {
             id: detailRoot
 
             readonly property string title: I18n.tr("Printers")
-            readonly property bool hasPrinters: CupsService.cupsAvailable && CupsService.getPrintersNum() > 0
-            readonly property var jobs: CupsService.getCurrentPrinterJobs()
-            readonly property bool printerStopped: CupsService.getCurrentPrinterState() === "stopped"
+            readonly property bool hasPrinters: CupsService.cupsAvailable && CupsService.printerCount() > 0
+            readonly property var jobs: CupsService.currentPrinterJobs()
+            readonly property bool printerStopped: CupsService.currentPrinterState() === "stopped"
 
             readonly property Item headerActions: CcSettingsButton {
                 settingsTab: "printers"
@@ -63,15 +63,15 @@ PluginComponent {
                         CcListRow {
                             iconName: "print"
                             title: I18n.tr("Printers")
-                            subtitle: CupsService.getCurrentPrinterStatePrettyShort()
+                            subtitle: CupsService.currentPrinterStatePrettyShort()
 
                             DDropdown {
                                 anchors.verticalCenter: parent.verticalCenter
                                 compactMode: true
                                 dropdownWidth: CcMetrics.rowDropdownWidth
                                 alignPopupRight: true
-                                currentValue: CupsService.getSelectedPrinter()
-                                options: CupsService.getPrintersNames()
+                                currentValue: CupsService.currentSelectedPrinter()
+                                options: CupsService.namesOfPrinters()
                                 onValueChanged: value => CupsService.setSelectedPrinter(value)
                             }
                         }
@@ -88,7 +88,7 @@ PluginComponent {
                                 backgroundColor: Theme.chipSurface
                                 textColor: Theme.surfaceText
                                 onClicked: {
-                                    const selected = CupsService.getSelectedPrinter();
+                                    const selected = CupsService.currentSelectedPrinter();
                                     if (detailRoot.printerStopped)
                                         CupsService.resumePrinter(selected);
                                     else
@@ -103,7 +103,7 @@ PluginComponent {
                                 text: I18n.tr("Jobs")
                                 backgroundColor: Theme.errorHover
                                 textColor: Theme.error
-                                onClicked: CupsService.purgeJobs(CupsService.getSelectedPrinter())
+                                onClicked: CupsService.purgeJobs(CupsService.currentSelectedPrinter())
                             }
                         }
                     }
@@ -141,7 +141,7 @@ PluginComponent {
                                     iconName: "delete"
                                     Accessible.name: I18n.tr("Cancel")
                                     iconColor: Theme.error
-                                    onClicked: CupsService.cancelJob(CupsService.getSelectedPrinter(), jobRow.modelData.id)
+                                    onClicked: CupsService.cancelJob(CupsService.currentSelectedPrinter(), jobRow.modelData.id)
                                 }
                             }
                         }
@@ -152,10 +152,10 @@ PluginComponent {
     }
     ccExpandedContent: Component {
         CcTileActions {
-            actions: CupsService.getPrintersNames().map(name => ({
+            actions: CupsService.namesOfPrinters().map(name => ({
                         text: name,
                         icon: "print",
-                        active: name === CupsService.getSelectedPrinter(),
+                        active: name === CupsService.currentSelectedPrinter(),
                         trigger: () => CupsService.setSelectedPrinter(name)
                     }))
         }

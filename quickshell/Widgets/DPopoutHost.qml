@@ -157,7 +157,7 @@ Item {
                 "height": 0,
                 "wingSize": 0
             };
-        return SettingsData.getBarBounds(screen, effectiveBarThickness, effectiveBarPosition, storedBarConfig);
+        return SettingsData.barBoundsFor(screen, effectiveBarThickness, effectiveBarPosition, storedBarConfig);
     }
 
     readonly property real barX: barBounds.x
@@ -744,7 +744,7 @@ Item {
     readonly property real screenWidth: screen ? screen.width : 0
     readonly property real screenHeight: screen ? screen.height : 0
     // devicePixelRatio rounds to integer under fractional scaling; use the real scale Qt renders at.
-    readonly property real dpr: screen ? (CompositorService.getScreenScale(screen) || screen.devicePixelRatio) : 1
+    readonly property real dpr: screen ? (CompositorService.screenScaleFor(screen) || screen.devicePixelRatio) : 1
     readonly property bool closeFrameGapsActive: SettingsData.frameCloseGaps && frameOwnsConnectedChrome && !joinsBar
     readonly property real frameInset: {
         if (root.joinsNormalBar)

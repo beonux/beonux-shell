@@ -55,20 +55,20 @@ Item {
     readonly property string selectedScreen: SettingsUiState.wallpaperScreenName
     readonly property var selectedDisplay: Quickshell.screens.find(screen => screen.name === selectedScreen) ?? null
     readonly property real displayAspectRatio: selectedDisplay ? selectedDisplay.width / selectedDisplay.height : Art.designWidth / Art.designHeight
-    readonly property string currentWallpaper: SessionData.getMonitorWallpaper(selectedScreen)
-    readonly property string fillModeName: SessionData.getMonitorWallpaperFillMode(selectedScreen)
+    readonly property string currentWallpaper: SessionData.monitorWallpaper(selectedScreen)
+    readonly property string fillModeName: SessionData.monitorWallpaperFillMode(selectedScreen)
     readonly property bool wallpaperIsStaticImage: wallpaperIsImage && !WallpaperFormats.isVideo(editWallpaper)
     readonly property var currentPos: {
         SessionData.wallpaperPositions;
         SettingsUiState.liveWallpaperPosition;
         SessionData.perMonitorWallpaper;
-        return SettingsUiState.getLiveWallpaperPosition(selectedScreen, editWallpaper);
+        return SettingsUiState.liveWallpaperPositionFor(selectedScreen, editWallpaper);
     }
     readonly property bool positionModified: !WallpaperPosition.isDefault(currentPos.x, currentPos.y, currentPos.scale)
     readonly property bool showPositionRow: wallpaperIsStaticImage && WallpaperPosition.supportsPosition(fillModeName)
     property bool _editorClaimed: false
     readonly property bool editorVisible: root.visible && root.pageActive && (root.parentModal?.shouldBeVisible ?? true)
-    readonly property bool cyclingEnabled: perMonitor ? SessionData.getMonitorCyclingSettings(selectedScreen).enabled : SessionData.wallpaperCyclingEnabled
+    readonly property bool cyclingEnabled: perMonitor ? SessionData.monitorCyclingSettingsFor(selectedScreen).enabled : SessionData.wallpaperCyclingEnabled
     readonly property real thumbCellWidth: SettingsMetrics.contentMaxWidth / SettingsMetrics.wallpaperGridColumns
 
     property bool editLight: SessionData.isLightMode
@@ -167,20 +167,20 @@ Item {
     }
 
     function screenNames() {
-        return Quickshell.screens.map(screen => SettingsData.getScreenDisplayName(screen));
+        return Quickshell.screens.map(screen => SettingsData.screenDisplayName(screen));
     }
 
     function screenForDisplayName(value) {
-        return Quickshell.screens.find(screen => SettingsData.getScreenDisplayName(screen) === value)?.name ?? "";
+        return Quickshell.screens.find(screen => SettingsData.screenDisplayName(screen) === value)?.name ?? "";
     }
 
     function displayNameForScreen(name) {
         const screen = Quickshell.screens.find(screen => screen.name === name);
-        return screen ? SettingsData.getScreenDisplayName(screen) : I18n.tr("No displays");
+        return screen ? SettingsData.screenDisplayName(screen) : I18n.tr("No displays");
     }
 
     function modeWallpaper(light) {
-        return SessionData.getMonitorWallpaperForMode(root.selectedScreen, light);
+        return SessionData.monitorWallpaperForMode(root.selectedScreen, light);
     }
 
     function modeTarget(light) {
@@ -329,7 +329,7 @@ Item {
                                     SessionData.wallpaperPositions;
                                     SettingsUiState.liveWallpaperPosition;
                                     SessionData.perMonitorWallpaper;
-                                    return SettingsUiState.getLiveWallpaperPosition(root.selectedScreen, modePath);
+                                    return SettingsUiState.liveWallpaperPositionFor(root.selectedScreen, modePath);
                                 }
                                 readonly property bool modeCanUndo: {
                                     SettingsUiState.wallpaperPositionUndoStack;
@@ -498,7 +498,7 @@ Item {
                 paddingV: 0
                 minHeight: 0
                 dropdownWidth: SettingsMetrics.fieldWidthM
-                currentValue: root.selectedDisplay ? SettingsData.getScreenDisplayName(root.selectedDisplay) : ""
+                currentValue: root.selectedDisplay ? SettingsData.screenDisplayName(root.selectedDisplay) : ""
                 options: root.screenNames()
                 onValueChanged: value => SettingsUiState.selectedWallpaperScreen = root.screenForDisplayName(value)
             }
@@ -842,7 +842,7 @@ Item {
                     options: fillModeLabels
                     optionIcons: ["aspect_ratio", "fit_screen", "zoom_out_map", "swipe", "grid_view", "view_agenda", "view_column", "padding"]
                     currentValue: {
-                        const mode = root.perMonitor ? SessionData.getMonitorWallpaperFillMode(root.selectedScreen) : SettingsData.wallpaperFillMode;
+                        const mode = root.perMonitor ? SessionData.monitorWallpaperFillMode(root.selectedScreen) : SettingsData.wallpaperFillMode;
                         const idx = fillModes.indexOf(mode);
                         return idx >= 0 ? fillModeLabels[idx] : "";
                     }

@@ -78,7 +78,7 @@ Singleton {
         });
     }
 
-    function getConfig(uri, callback) {
+    function fetchConfig(uri, callback) {
         request("getConfig", {
             "uri": uri
         }, (result, error) => {

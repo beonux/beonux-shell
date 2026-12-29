@@ -22,7 +22,7 @@ DPopout {
         triggerScreen = screen;
         root.screen = screen;
 
-        storedBarThickness = barThickness !== undefined ? barThickness : Theme.barThickness(SettingsData.getPrimaryBarConfig()?.innerPadding ?? SettingsData.barInnerPaddingDefault, 1);
+        storedBarThickness = barThickness !== undefined ? barThickness : Theme.barThickness(SettingsData.primaryBarConfig()?.innerPadding ?? SettingsData.barInnerPaddingDefault, 1);
         storedBarSpacing = barSpacing !== undefined ? barSpacing : 4;
         storedBarConfig = barConfig;
 
@@ -38,7 +38,7 @@ DPopout {
 
     function updateOutputState() {
         if (screen && MangoService.available) {
-            outputState = MangoService.getOutputState(screen.name);
+            outputState = MangoService.outputStateFor(screen.name);
         } else {
             outputState = null;
         }
@@ -75,11 +75,11 @@ DPopout {
             "VT": "clarify"
         })
 
-    function getLayoutName(symbol) {
+    function layoutNameFor(symbol) {
         return layoutNames[symbol] || symbol;
     }
 
-    function getLayoutIcon(symbol) {
+    function layoutIconFor(symbol) {
         return layoutIcons[symbol] || "view_quilt";
     }
 
@@ -177,7 +177,7 @@ DPopout {
                             firstInGroup: index === 0
                             lastInGroup: index === layoutRepeater.count - 1
                             isSelected: isActive
-                            Accessible.name: root.getLayoutName(modelData)
+                            Accessible.name: root.layoutNameFor(modelData)
                             onClicked: {
                                 if (!root.triggerScreen || !MangoService.available)
                                     return;
@@ -192,7 +192,7 @@ DPopout {
                                 spacing: Theme.spacingM
 
                                 DIcon {
-                                    name: root.getLayoutIcon(layoutRow.modelData)
+                                    name: root.layoutIconFor(layoutRow.modelData)
                                     size: Theme.iconSizeMedium
                                     color: layoutRow.contentColor
                                     anchors.verticalCenter: parent.verticalCenter
@@ -203,7 +203,7 @@ DPopout {
                                     spacing: Theme.spacingXXS
 
                                     StyledText {
-                                        text: root.getLayoutName(layoutRow.modelData)
+                                        text: root.layoutNameFor(layoutRow.modelData)
                                         font.pixelSize: Theme.fontSizeMedium
                                         color: layoutRow.contentColor
                                         font.weight: layoutRow.isActive ? Theme.fontWeightMedium : Theme.fontWeight

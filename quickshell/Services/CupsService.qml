@@ -31,7 +31,7 @@ Singleton {
             return;
         DMSService.addSubscription("cups");
         if (cupsAvailable) {
-            getState();
+            fetchState();
         }
     }
 
@@ -108,7 +108,7 @@ Singleton {
         }
     }
 
-    function getDeviceDisplayName(device) {
+    function deviceDisplayName(device) {
         if (!device)
             return "";
         let name = "";
@@ -124,7 +124,7 @@ Singleton {
         return name;
     }
 
-    function getDeviceSubtitle(device) {
+    function deviceSubtitle(device) {
         if (!device)
             return "";
         const parts = [];
@@ -155,7 +155,7 @@ Singleton {
         return name.substring(0, 32) || "Printer";
     }
 
-    function getMatchingPPDs(device) {
+    function matchingPPDs(device) {
         if (!device || !ppds || ppds.length === 0)
             return [];
         const isDnssd = device.uri && (device.uri.startsWith("dnssd://") || device.uri.startsWith("ipp://") || device.uri.startsWith("ipps://"));
@@ -208,7 +208,7 @@ Singleton {
 
         function onCupsStateUpdate(data) {
             log.debug("Subscription update received");
-            getState();
+            fetchState();
         }
 
         function onCapabilitiesChanged() {
@@ -227,11 +227,11 @@ Singleton {
             return;
         if (cupsAvailable && !stateInitialized) {
             stateInitialized = true;
-            getState();
+            fetchState();
         }
     }
 
-    function getState() {
+    function fetchState() {
         if (!cupsAvailable)
             return;
         DMSService.sendRequest("cups.getPrinters", null, response => {
@@ -293,7 +293,7 @@ Singleton {
         });
     }
 
-    function getSelectedPrinter() {
+    function currentSelectedPrinter() {
         return selectedPrinter;
     }
 
@@ -307,21 +307,21 @@ Singleton {
         }
     }
 
-    function getPrintersNum() {
+    function printerCount() {
         if (!cupsAvailable)
             return 0;
 
         return printerNames.length;
     }
 
-    function getPrintersNames() {
+    function namesOfPrinters() {
         if (!cupsAvailable)
             return [];
 
         return printerNames;
     }
 
-    function getTotalJobsNum() {
+    function totalJobCount() {
         if (!cupsAvailable)
             return 0;
 
@@ -335,7 +335,7 @@ Singleton {
         return result;
     }
 
-    function getCurrentPrinterState() {
+    function currentPrinterState() {
         if (!cupsAvailable || !selectedPrinter)
             return "";
 
@@ -343,22 +343,22 @@ Singleton {
         return printer.state;
     }
 
-    function getCurrentPrinterStatePrettyShort() {
+    function currentPrinterStatePrettyShort() {
         if (!cupsAvailable || !selectedPrinter)
             return "";
 
         var printer = printers[selectedPrinter];
-        return getPrinterStateTranslation(printer.state) + " (" + getPrinterStateReasonTranslation(printer.stateReason) + ")";
+        return printerStateTranslation(printer.state) + " (" + printerStateReasonTranslation(printer.stateReason) + ")";
     }
 
-    function getCurrentPrinterJobs() {
+    function currentPrinterJobs() {
         if (!cupsAvailable || !selectedPrinter)
             return [];
 
-        return getJobs(selectedPrinter);
+        return loadJobs(selectedPrinter);
     }
 
-    function getJobs(printerName) {
+    function loadJobs(printerName) {
         if (!cupsAvailable)
             return "";
 
@@ -377,7 +377,7 @@ Singleton {
             if (response.error) {
                 ToastService.showError(I18n.tr("Failed to pause printer"), response.error);
             } else {
-                getState();
+                fetchState();
             }
         });
     }
@@ -393,7 +393,7 @@ Singleton {
             if (response.error) {
                 ToastService.showError(I18n.tr("Failed to resume printer"), response.error);
             } else {
-                getState();
+                fetchState();
             }
         });
     }
@@ -431,7 +431,7 @@ Singleton {
         });
     }
 
-    function getDevices() {
+    function findDevices() {
         if (!cupsAvailable)
             return;
         loadingDevices = true;
@@ -443,7 +443,7 @@ Singleton {
         });
     }
 
-    function getPPDs() {
+    function loadPrinterDrivers() {
         if (!cupsAvailable)
             return;
         loadingPPDs = true;
@@ -455,7 +455,7 @@ Singleton {
         });
     }
 
-    function getClasses() {
+    function loadClasses() {
         if (!cupsAvailable)
             return;
         loadingClasses = true;
@@ -508,7 +508,7 @@ Singleton {
                 ToastService.showError(I18n.tr("Failed to create printer"), response.error);
             } else {
                 ToastService.showInfo(I18n.tr("Printer created successfully"));
-                getState();
+                fetchState();
             }
         });
     }
@@ -528,7 +528,7 @@ Singleton {
                 if (selectedPrinter === printerName) {
                     selectedPrinter = "";
                 }
-                getState();
+                fetchState();
             }
         });
     }
@@ -544,7 +544,7 @@ Singleton {
             if (response.error) {
                 ToastService.showError(I18n.tr("Failed to enable job acceptance"), response.error);
             } else {
-                getState();
+                fetchState();
             }
         });
     }
@@ -560,7 +560,7 @@ Singleton {
             if (response.error) {
                 ToastService.showError(I18n.tr("Failed to disable job acceptance"), response.error);
             } else {
-                getState();
+                fetchState();
             }
         });
     }
@@ -628,18 +628,18 @@ Singleton {
             if (response.error) {
                 ToastService.showError(I18n.tr("Failed to delete class"), response.error);
             } else {
-                getClasses();
+                loadClasses();
             }
         });
     }
 
-    function getPrinterData(printerName) {
+    function printerDataFor(printerName) {
         if (!printers || !printers[printerName])
             return null;
         return printers[printerName];
     }
 
-    function getJobStateTranslation(state) {
+    function jobStateTranslation(state) {
         switch (state) {
         case "pending":
             return I18n.tr("Pending", "printer job state");
@@ -722,11 +722,11 @@ Singleton {
             "-report": I18n.tr("Report", "noun, printer state reason severity")
         })
 
-    function getPrinterStateTranslation(state) {
+    function printerStateTranslation(state) {
         return states[state] || state;
     }
 
-    function getPrinterStateReasonTranslation(reason) {
+    function printerStateReasonTranslation(reason) {
         let allReasons = Object.assign({}, reasonsGeneral, reasonsSupplies, reasonsMedia, reasonsParts, reasonsErrors, reasonsService, reasonsConnectivity);
 
         let basReason = reason;

@@ -25,7 +25,7 @@ test("shared shortcuts follow the last eligible surface independently on each sc
     const configs = { internal: [dot, island], external: [dot, island] };
     const settings = functions(settingsSource, "    ", vm.createContext({ lastUsedBarByScreen: {}, islandDashActivities }));
     settings.activeIslandConfigsForScreen = screen => configs[screen.name];
-    settings.getActiveBarEdgesForScreen = () => ["top"];
+    settings.activeBarEdgesForScreen = () => ["top"];
     settings.islandSetting = (config, key) => config[key];
 
     assert.equal(settings.sharedTriggerIslandConfig(screens[0]), null);
@@ -47,12 +47,12 @@ test("shared shortcuts follow the last eligible surface independently on each sc
     assert.equal(settings.sharedTriggerIslandConfig(screens[0]), dot, "fixed routing still wins");
     dot.islandSharedRouting = "normal";
     assert.equal(settings.sharedTriggerIslandConfig(screens[0]), null);
-    settings.getActiveBarEdgesForScreen = () => [];
+    settings.activeBarEdgesForScreen = () => [];
     assert.equal(settings.sharedTriggerIslandConfig(screens[0]), island, "sole-island fallback is preserved");
     configs.internal = [dot];
     assert.equal(settings.sharedTriggerIslandConfig(screens[0]), dot, "a dot alone on the screen takes the shortcuts");
     configs.internal = [dot, island];
-    settings.getActiveBarEdgesForScreen = () => ["top"];
+    settings.activeBarEdgesForScreen = () => ["top"];
     island.islandSharedRouting = "last-used";
     settings.recordBarInteraction(screens[0], "dot");
     assert.equal(settings.sharedTriggerIslandConfig(screens[0]), dot, "a free island can enable last-used routing for all surfaces");
@@ -70,7 +70,7 @@ test("a satellite hosting the activity's widget counts as a standard destination
     const configs = [island];
     const settings = functions(settingsSource, "    ", vm.createContext({ lastUsedBarByScreen: {}, islandDashActivities }));
     settings.activeIslandConfigsForScreen = () => configs;
-    settings.getActiveBarEdgesForScreen = () => [];
+    settings.activeBarEdgesForScreen = () => [];
     settings.islandSetting = (config, key) => config[key];
 
     assert.equal(settings.sharedTriggerIslandConfig(screen, "controlcenter"), null, "the satellite popout takes the shortcut");
@@ -95,7 +95,7 @@ test("the island launcher face takes any island on the screen that has not opted
     let configs = [hosted, dot];
     const settings = functions(settingsSource, "    ", vm.createContext({ lastUsedBarByScreen: {}, islandDashActivities, launcherStyle: "island" }));
     settings.activeIslandConfigsForScreen = () => configs;
-    settings.getActiveBarEdgesForScreen = () => ["top"];
+    settings.activeBarEdgesForScreen = () => ["top"];
     settings.islandSetting = (config, key) => config[key];
 
     assert.equal(settings.sharedTriggerIslandConfig(screen, "launcher"), null, "normal routing keeps standard destinations");
@@ -147,7 +147,7 @@ function hostedSettings(barConfigs, extra = {}) {
     }));
     settings.updateBarConfigs = () => {};
     settings.barConfigCoversScreen = () => true;
-    settings.getBarConfig = id => settings.barConfigs.find(cfg => cfg.id === id);
+    settings.barConfigFor = id => settings.barConfigs.find(cfg => cfg.id === id);
     settings._applyConnectedFrameBarStyles = configs => ({ configs });
     return settings;
 }
@@ -158,7 +158,7 @@ test("per-activity overrides pin one activity without moving the shared rule", (
     const hosted = { id: "bar", rightWidgets: [islandWidget({ islandSharedRouting: "normal" })] };
     const settings = hostedSettings([island, hosted]);
     settings.activeIslandConfigsForScreen = () => [hosted];
-    settings.getActiveBarEdgesForScreen = () => ["top"];
+    settings.activeBarEdgesForScreen = () => ["top"];
 
     assert.equal(settings.sharedTriggerIslandConfig(screen, "controlcenter"), null, "bar popouts by default");
     settings.islandWidgetEntry(hosted).islandRouteControlCenter = "island";
@@ -174,7 +174,7 @@ test("per-activity overrides pin one activity without moving the shared rule", (
     island.islandRouteLauncher = "bar";
     assert.equal(settings.sharedTriggerIslandConfig(screen, "launcher"), null, "an always island can still hand one activity to the bar");
     assert.equal(settings.sharedTriggerIslandConfig(screen, "controlcenter"), island);
-    settings.getActiveBarEdgesForScreen = () => [];
+    settings.activeBarEdgesForScreen = () => [];
     assert.equal(settings.sharedTriggerIslandConfig(screen, "launcher"), null, "bar keeps the island out even as the sole surface");
     assert.equal(settings.sharedTriggerIslandConfig(screen, "volume"), island, "activities without an override follow the rule");
 });
@@ -207,13 +207,13 @@ test("editing dashboard snapshots legacy routes before changing its fallback", (
         { id: "standalone", island: true, islandRouteDash: "island", islandRouteWeather: "bar" },
         { id: "hosted", rightWidgets: [islandWidget({ islandRouteDash: "bar", islandRouteMedia: "island" })] }
     ]);
-    assert.equal(settings.getBarConfig("standalone").islandRouteMedia, undefined, "legacy routes remain unset until edited");
-    assert.equal(settings.islandWidgetEntry(settings.getBarConfig("hosted")).islandRouteWallpaper, undefined);
-    settings.updateBarConfig = (id, patch) => Object.assign(settings.getBarConfig(id), patch);
-    settings.updateBarWidget = (id, section, index, patch) => Object.assign(settings.getBarConfig(id)[`${section}Widgets`][index], patch);
+    assert.equal(settings.barConfigFor("standalone").islandRouteMedia, undefined, "legacy routes remain unset until edited");
+    assert.equal(settings.islandWidgetEntry(settings.barConfigFor("hosted")).islandRouteWallpaper, undefined);
+    settings.updateBarConfig = (id, patch) => Object.assign(settings.barConfigFor(id), patch);
+    settings.updateBarWidget = (id, section, index, patch) => Object.assign(settings.barConfigFor(id)[`${section}Widgets`][index], patch);
 
     settings.setIslandSettings("standalone", { islandRouteDash: "bar" });
-    const standalone = settings.getBarConfig("standalone");
+    const standalone = settings.barConfigFor("standalone");
     assert.equal(settings.islandActivityRoutingMode(standalone, "home"), "never");
     assert.deepEqual(["media", "weather", "wallpaper"].map(activity => settings.islandActivityRoutingMode(standalone, activity)),
         ["always", "never", "always"], "standalone media, weather and wallpaper retain their old destinations");
@@ -221,7 +221,7 @@ test("editing dashboard snapshots legacy routes before changing its fallback", (
         ["island", "bar", "island"], "the snapshot is persisted as independent keys");
 
     settings.setIslandSettings("hosted", { islandRouteDash: "island" });
-    const hosted = settings.getBarConfig("hosted");
+    const hosted = settings.barConfigFor("hosted");
     const entry = settings.islandWidgetEntry(hosted);
     assert.equal(settings.islandActivityRoutingMode(hosted, "home"), "always");
     assert.deepEqual(["media", "weather", "wallpaper"].map(activity => settings.islandActivityRoutingMode(hosted, activity)),
@@ -238,10 +238,10 @@ test("an explicit media pin wins over inherited last-used routing", () => {
         { id: "pinned", rightWidgets: [islandWidget({ islandRouteMedia: "island" })] }
     ]);
     settings.activeIslandConfigsForScreen = () => settings.barConfigs;
-    settings.getActiveBarEdgesForScreen = () => ["top"];
+    settings.activeBarEdgesForScreen = () => ["top"];
     settings.recordBarInteraction(screen, "last");
-    assert.equal(settings.sharedTriggerIslandConfig(screen, "media"), settings.getBarConfig("pinned"));
-    assert.equal(settings.sharedTriggerIslandConfig(screen, "weather"), settings.getBarConfig("last"),
+    assert.equal(settings.sharedTriggerIslandConfig(screen, "media"), settings.barConfigFor("pinned"));
+    assert.equal(settings.sharedTriggerIslandConfig(screen, "weather"), settings.barConfigFor("last"),
         "last-used still precedes an inherited always route");
 });
 
@@ -250,10 +250,10 @@ test("an explicit follow route disables the legacy dashboard fallback", () => {
         { id: "standalone", island: true, islandRouteDash: "island" },
         { id: "hosted", rightWidgets: [islandWidget({ islandRouteDash: "island" })] }
     ]);
-    const standalone = settings.getBarConfig("standalone");
-    const hosted = settings.getBarConfig("hosted");
-    settings.updateBarConfig = (id, patch) => Object.assign(settings.getBarConfig(id), patch);
-    settings.updateBarWidget = (id, section, index, patch) => Object.assign(settings.getBarConfig(id)[`${section}Widgets`][index], patch);
+    const standalone = settings.barConfigFor("standalone");
+    const hosted = settings.barConfigFor("hosted");
+    settings.updateBarConfig = (id, patch) => Object.assign(settings.barConfigFor(id), patch);
+    settings.updateBarWidget = (id, section, index, patch) => Object.assign(settings.barConfigFor(id)[`${section}Widgets`][index], patch);
     settings.setIslandSettings("standalone", { islandRouteMedia: "follow" });
     settings.setIslandSettings("hosted", { islandRouteMedia: "follow" });
     assert.equal(settings.islandActivityRoutingMode(standalone, "media"), "normal");
@@ -288,7 +288,7 @@ test("a hosted island routes and competes through its widget entry, not the isla
 
     const hosted = { id: "bar", islandSharedRouting: "always", centerWidgets: ["island"] };
     settings.activeIslandConfigsForScreen = () => [hosted];
-    settings.getActiveBarEdgesForScreen = () => ["top"];
+    settings.activeBarEdgesForScreen = () => ["top"];
     assert.equal(settings.sharedTriggerIslandConfig(screens[0]), null, "a flat always from island mode does not route into the hosted island");
     hosted.centerWidgets = [islandWidget({ islandSharedRouting: "always" })];
     assert.equal(settings.sharedTriggerIslandConfig(screens[0]), hosted);
@@ -410,7 +410,7 @@ test("shared launcher entry points bypass a previously loaded launcher and forwa
     const screen = { name: "external" };
     const source = readFileSync(new URL("../Services/PopoutService.qml", import.meta.url), "utf8");
     const service = functions(source, "    ", vm.createContext({
-        CompositorService: { getFocusedScreen: () => screen },
+        CompositorService: { currentFocusedScreen: () => screen },
         SettingsData: { sharedShortcutsOverridden: () => overridden },
         dankIslandRouter: {
             openLauncher: (...args) => { calls.push(["open", ...args]); return true; },
@@ -472,7 +472,7 @@ test("control-center IPC hide and status agree on both surfaces", () => {
     const state = { islandOpen: false, routed: false };
     const bar = { triggerControlCenter: () => calls.push("bar:trigger") };
     const handler = functions(block, "        ", vm.createContext({
-        root: { controlCenterLoaderRef: { item: popout }, getPreferredBar: () => bar },
+        root: { controlCenterLoaderRef: { item: popout }, preferredBar: () => bar },
         PopoutService: {
             get islandControlCenterOpen() {
                 return state.islandOpen;
@@ -514,18 +514,18 @@ test("a saved keyboard layout slot keeps its position and visibility when editin
     const config = { islandHomeLayout: [{ id: "keyboardLayout", enabled: true }, { id: "clock" }] };
     const settings = functions(settingsSource, "    ", vm.createContext({ _islandHomeGroupIds: groupIds, _islandHomeLayoutDefault: layoutDefault }));
     settings.islandSettings = bar => bar;
-    settings.getBarConfig = id => id === "main" ? config : null;
+    settings.barConfigFor = id => id === "main" ? config : null;
     settings.setIslandSettings = (id, changes) => {
         assert.equal(id, "main");
         Object.assign(config, changes);
     };
 
-    assert.deepEqual(plain(settings.getIslandHomeLayout(config).slice(0, 2)), [
+    assert.deepEqual(plain(settings.islandHomeLayoutFor(config).slice(0, 2)), [
         { id: "keyboardLayout", enabled: true }, { id: "clock", enabled: true }
     ]);
     settings.setIslandHomeGroupEnabled("main", "keyboardLayout", false);
     settings.setIslandHomeLayoutOrder("main", ["clock", "keyboardLayout"]);
-    assert.deepEqual(plain(settings.getIslandHomeLayout(config).slice(0, 2)), [
+    assert.deepEqual(plain(settings.islandHomeLayoutFor(config).slice(0, 2)), [
         { id: "clock", enabled: true }, { id: "keyboardLayout", enabled: false }
     ]);
 });
@@ -538,7 +538,7 @@ test("an island bar keeps its bar widgets through group edits and a removed grou
     settings.islandSettings = bar => bar;
     settings.isIslandBarConfig = bar => bar.island === true || bar.dot === true;
     settings.isDotBarConfig = bar => bar.dot === true;
-    settings.getBarConfig = () => config;
+    settings.barConfigFor = () => config;
     settings.setIslandSettings = (id, changes) => Object.assign(config, changes);
     const ids = () => plain(settings.islandWidgetEntries(config).map(entry => entry.id));
 

@@ -391,13 +391,13 @@ Item {
     readonly property real edgeBleed: {
         if (isCenterPosition || !CompositorService.frameWindowVisibleForScreen(screen))
             return 0;
-        const sideMargin = bleedsLeft ? getLeftMargin() : getRightMargin();
+        const sideMargin = bleedsLeft ? currentLeftMargin() : currentRightMargin();
         return Math.max(0, Theme.snap(sideMargin, dpr) - windowShadowPad);
     }
     readonly property real contentWindowX: Theme.snap(windowShadowPad + (bleedsLeft ? edgeBleed : 0), dpr)
 
-    x: getWindowLeftMargin()
-    y: getWindowTopMargin()
+    x: windowLeftMargin()
+    y: windowTopMargin()
     width: implicitWidth
     height: implicitHeight
     clip: true
@@ -410,7 +410,7 @@ Item {
         height: win.cardShown && !win.exiting && !content.chromeOnlyExit ? Math.ceil(alignedHeight) : 0
     }
 
-    function getBarInfo() {
+    function currentBarInfo() {
         if (!screen)
             return {
                 topBar: 0,
@@ -418,7 +418,7 @@ Item {
                 leftBar: 0,
                 rightBar: 0
             };
-        return SettingsData.getAdjacentBarInfo(screen, SettingsData.notificationPopupPosition, {
+        return SettingsData.adjacentBarInfoFor(screen, SettingsData.notificationPopupPosition, {
             id: "notification-popup",
             screenPreferences: [screen.name],
             autoHide: false
@@ -444,7 +444,7 @@ Item {
         return Theme.px(Theme.frameRadius, dpr) + Theme.px(Theme.connectedCornerRadius, dpr);
     }
 
-    function getTopMargin() {
+    function currentTopMargin() {
         const popupPos = SettingsData.notificationPopupPosition;
         const isTop = isTopCenter || popupPos === SettingsData.Position.Top || popupPos === SettingsData.Position.Left;
         if (!isTop)
@@ -458,11 +458,11 @@ Item {
             return _frameEdgeInset("top") + _connectedCornerClear();
         if (frameVisibleWithoutConnectedChrome)
             return _frameGapMargin("top");
-        const barInfo = getBarInfo();
+        const barInfo = currentBarInfo();
         return barInfo.topBar > 0 ? barInfo.topBar : Theme.popupDistance;
     }
 
-    function getBottomMargin() {
+    function currentBottomMargin() {
         const popupPos = SettingsData.notificationPopupPosition;
         const isBottom = isBottomCenter || popupPos === SettingsData.Position.Bottom || popupPos === SettingsData.Position.Right;
         if (!isBottom)
@@ -472,7 +472,7 @@ Item {
             return _frameEdgeInset("bottom") + _connectedCornerClear() + screenY;
         if (frameVisibleWithoutConnectedChrome)
             return _frameGapMargin("bottom") + screenY;
-        const barInfo = getBarInfo();
+        const barInfo = currentBarInfo();
         const base = barInfo.bottomBar > 0 ? barInfo.bottomBar : Theme.popupDistance;
         return base + screenY;
     }
@@ -482,11 +482,11 @@ Item {
             return _frameEdgeInset(side);
         if (frameVisibleWithoutConnectedChrome)
             return _frameGapMargin(side);
-        const bar = getBarInfo()[side + "Bar"];
+        const bar = currentBarInfo()[side + "Bar"];
         return bar > 0 ? bar : Theme.popupDistance;
     }
 
-    function getLeftMargin() {
+    function currentLeftMargin() {
         if (isCenterPosition)
             return screen ? (screen.width - alignedWidth) / 2 : 0;
 
@@ -498,7 +498,7 @@ Item {
         return edgeMargin("left");
     }
 
-    function getRightMargin() {
+    function currentRightMargin() {
         if (isCenterPosition)
             return 0;
 
@@ -510,13 +510,13 @@ Item {
         return edgeMargin("right");
     }
 
-    function getContentX(shiftX = screenShiftX) {
+    function contentXFor(shiftX = screenShiftX) {
         if (!screen)
             return 0;
 
         const popupPos = SettingsData.notificationPopupPosition;
-        const barLeft = getLeftMargin();
-        const barRight = getRightMargin();
+        const barLeft = currentLeftMargin();
+        const barRight = currentRightMargin();
 
         if (isCenterPosition)
             return Theme.snap((screen.width - alignedWidth) / 2 + shiftX, dpr);
@@ -525,33 +525,33 @@ Item {
         return Theme.snap(screen.width - alignedWidth - barRight + shiftX, dpr);
     }
 
-    function getAllocatedContentY() {
+    function allocatedContentY() {
         if (!screen)
             return 0;
 
         const popupPos = SettingsData.notificationPopupPosition;
-        const barTop = getTopMargin();
-        const barBottom = getBottomMargin();
+        const barTop = currentTopMargin();
+        const barBottom = currentBottomMargin();
         const isTop = isTopCenter || popupPos === SettingsData.Position.Top || popupPos === SettingsData.Position.Left;
         if (isTop)
             return Theme.snap(barTop, dpr);
         return Theme.snap(screen.height - allocatedAlignedHeight - barBottom, dpr);
     }
 
-    function getContentY() {
-        return Theme.snap(getAllocatedContentY() + renderedContentOffsetY, dpr);
+    function currentContentY() {
+        return Theme.snap(allocatedContentY() + renderedContentOffsetY, dpr);
     }
 
-    function getWindowLeftMargin() {
+    function windowLeftMargin() {
         if (!screen)
             return 0;
-        return Theme.snap(getContentX() - contentWindowX, dpr);
+        return Theme.snap(contentXFor() - contentWindowX, dpr);
     }
 
-    function getWindowTopMargin() {
+    function windowTopMargin() {
         if (!screen)
             return 0;
-        return Theme.snap(getAllocatedContentY() - windowShadowPad, dpr);
+        return Theme.snap(allocatedContentY() - windowShadowPad, dpr);
     }
 
     function _frameEdgeSwipeDirection() {
@@ -570,7 +570,7 @@ Item {
     }
 
     readonly property bool screenValid: win.screen && !_isDestroying
-    readonly property real dpr: screenValid ? CompositorService.getScreenScale(win.screen) : 1
+    readonly property real dpr: screenValid ? CompositorService.screenScaleFor(win.screen) : 1
     readonly property real alignedWidth: Theme.px(Math.max(0, implicitWidth - (windowShadowPad * 2) - edgeBleed), dpr)
     readonly property real alignedHeight: renderedAlignedHeight
     onScreenYChanged: if (connectedFrameMode)

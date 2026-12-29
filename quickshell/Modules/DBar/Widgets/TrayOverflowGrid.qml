@@ -39,7 +39,7 @@ Grid {
             required property var modelData
             required property int index
             readonly property var trayItem: modelData
-            readonly property string itemKey: TrayMenuManager.getTrayItemKey(trayItem)
+            readonly property string itemKey: TrayMenuManager.trayItemKey(trayItem)
             readonly property string iconSource: TrayMenuManager.iconSourceFor(trayItem)
 
             width: root.effectiveItemSize

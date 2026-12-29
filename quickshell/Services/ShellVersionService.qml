@@ -21,7 +21,7 @@ Singleton {
         return Quickshell.env("QTRUNTIME_" + field) || "";
     }
 
-    function getParsedShellVersion() {
+    function parsedShellVersion() {
         return parseVersion(semverVersion);
     }
 

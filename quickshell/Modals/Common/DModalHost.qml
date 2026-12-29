@@ -33,7 +33,7 @@ Item {
     property var _requestedScreen: null
     readonly property real screenWidth: effectiveScreen?.width ?? 1920
     readonly property real screenHeight: effectiveScreen?.height ?? 1080
-    readonly property real dpr: effectiveScreen ? CompositorService.getScreenScale(effectiveScreen) : 1
+    readonly property real dpr: effectiveScreen ? CompositorService.screenScaleFor(effectiveScreen) : 1
     property bool showBackground: modalHandle.showBackground
     property bool showSurface: modalHandle.showSurface
     property real backgroundOpacity: modalHandle.backgroundOpacity
@@ -254,7 +254,7 @@ Item {
     function _openConnected() {
         if (!contentWindow.visible)
             animationsEnabled = false;
-        const focusedScreen = root.targetScreen ?? CompositorService.getFocusedScreen();
+        const focusedScreen = root.targetScreen ?? CompositorService.currentFocusedScreen();
         if (!contentWindow.visible)
             _overStackedModal = ModalManager.hasStackedModal((focusedScreen ?? effectiveScreen)?.name ?? "");
         frozenMotionOffsetX = modalContainer.offsetX;
@@ -275,7 +275,7 @@ Item {
     }
 
     function _openStandalone() {
-        const focusedScreen = root.targetScreen ?? CompositorService.getFocusedScreen();
+        const focusedScreen = root.targetScreen ?? CompositorService.currentFocusedScreen();
         const screenChanged = focusedScreen && contentWindow.screen !== focusedScreen;
         _requestedScreen = focusedScreen;
         if (focusedScreen) {
@@ -376,7 +376,7 @@ Item {
             return;
         }
         _releaseModalChrome();
-        const newScreen = CompositorService.getFocusedScreen();
+        const newScreen = CompositorService.currentFocusedScreen();
         if (newScreen) {
             contentWindow.screen = newScreen;
             _requestedScreen = newScreen;

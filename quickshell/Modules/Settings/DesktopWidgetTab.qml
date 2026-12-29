@@ -17,7 +17,7 @@ Item {
     readonly property string listKey: SettingsData.widgetInstanceListKey(instanceId)
     readonly property bool lockScreenInstance: listKey !== "desktopWidgetInstances"
     readonly property bool greeterInstance: listKey === "greeterWidgetInstances"
-    readonly property var instanceData: SettingsData.getDesktopWidgetInstance(instanceId)
+    readonly property var instanceData: SettingsData.desktopWidgetInstance(instanceId)
     readonly property string widgetType: instanceData?.widgetType ?? ""
     readonly property var widgetDef: DesktopWidgetRegistry.getWidget(widgetType)
     readonly property string widgetName: instanceData?.name || widgetDef?.name || widgetType

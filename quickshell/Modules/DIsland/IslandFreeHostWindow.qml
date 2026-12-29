@@ -13,7 +13,7 @@ PanelWindow {
 
     readonly property bool free: true
     readonly property bool dot: body.dotMode
-    readonly property var barConfig: SettingsData.getBarConfig(root.barId)
+    readonly property var barConfig: SettingsData.barConfigFor(root.barId)
     readonly property var islandController: body.islandController
     readonly property int launcherResultCount: body.launcherResultCount
     readonly property int hostOriginX: body.hostOriginX

@@ -453,7 +453,7 @@ Scope {
             property bool isActiveScreen: {
                 if (Quickshell.screens.length <= 1)
                     return true;
-                const screens = SettingsData.getFilteredScreens("lockScreen");
+                const screens = SettingsData.filteredScreens("lockScreen");
                 return screens.length === 0 || screens.includes(screen);
             }
 
@@ -469,7 +469,7 @@ Scope {
                     return false;
                 if (SettingsData.lockScreenWallpaperPath !== "")
                     return true;
-                const wallpaper = SessionData.getMonitorWallpaperImage(currentScreenName);
+                const wallpaper = SessionData.monitorWallpaperImageFor(currentScreenName);
                 return !!wallpaper && !wallpaper.startsWith("#");
             }
 

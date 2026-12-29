@@ -74,7 +74,7 @@ Singleton {
         return OutputModel.currentOutputSet(outputs, SettingsData.displayNameMode, CompositorService.compositor);
     }
 
-    function getOutputIdentifier(output, outputName) {
+    function outputIdentifier(output, outputName) {
         return OutputModel.profileIdentifier(output, outputName, SettingsData.displayNameMode, CompositorService.compositor);
     }
 
@@ -258,7 +258,7 @@ Singleton {
 
     function publishActiveProfileModes() {
         const compositor = CompositorService.compositor;
-        const profileId = SessionData.getActiveDisplayProfile(compositor);
+        const profileId = SessionData.chosenDisplayProfile(compositor);
         const profile = profileId ? validatedProfiles[profileId] : null;
         const outputs = profile?.outputs || {};
         const modes = {};
@@ -304,13 +304,13 @@ Singleton {
         return OutputModel.findConfigEntryByFingerprint(data, outputIdentifiers, autoOnly);
     }
 
-    function getProfileMonitorInclusion(profileId) {
+    function profileMonitorInclusion(profileId) {
         const profile = validatedProfiles[profileId];
         const profileOutputIds = new Set(Object.keys(profile?.outputs || {}));
         const result = {};
         for (const rawName in allOutputs) {
             const od = allOutputs[rawName];
-            const id = od ? getOutputIdentifier(od, rawName) : rawName;
+            const id = od ? outputIdentifier(od, rawName) : rawName;
             result[rawName] = profileOutputIds.has(id);
         }
         return result;
@@ -333,7 +333,7 @@ Singleton {
                 const od = mergedAll[rawName] || allOutputs[rawName];
                 if (!od)
                     continue;
-                const outputId = getOutputIdentifier(od, rawName);
+                const outputId = outputIdentifier(od, rawName);
                 newOutputConfigs[outputId] = existingOutputs[outputId] || extractOutputNeutralConfig(rawName, od, niriSettings, hyprlandSettings);
             }
             data.configurations[match.index] = {
@@ -370,7 +370,7 @@ Singleton {
         return OutputModel.outputsDataFromConfigEntry(configEntry, outputs, SettingsData.displayNameMode, CompositorService.compositor);
     }
 
-    function getNiriSettingsFromConfig(configEntry) {
+    function niriSettingsFromConfig(configEntry) {
         const result = {};
         for (const outputId in (configEntry.outputs || {})) {
             const cfg = configEntry.outputs[outputId];
@@ -383,7 +383,7 @@ Singleton {
         return result;
     }
 
-    function getHyprlandSettingsFromConfig(configEntry) {
+    function hyprlandSettingsFromConfig(configEntry) {
         const result = {};
         for (const outputId in (configEntry.outputs || {})) {
             const cfg = configEntry.outputs[outputId];
@@ -399,9 +399,9 @@ Singleton {
     function backendSettingsFromConfig(configEntry) {
         switch (CompositorService.compositor) {
         case "niri":
-            return getNiriSettingsFromConfig(configEntry);
+            return niriSettingsFromConfig(configEntry);
         case "hyprland":
-            return getHyprlandSettingsFromConfig(configEntry);
+            return hyprlandSettingsFromConfig(configEntry);
         default:
             return null;
         }
@@ -584,7 +584,7 @@ Singleton {
 
     function deleteProfile(profileId) {
         const compositor = CompositorService.compositor;
-        const isActive = SessionData.getActiveDisplayProfile(compositor) === profileId;
+        const isActive = SessionData.chosenDisplayProfile(compositor) === profileId;
 
         profilesLoading = true;
         readMonitorsJson(data => {
@@ -656,7 +656,7 @@ Singleton {
     }
 
     function fallbackFromDisconnectedProfile() {
-        const activeId = SessionData.getActiveDisplayProfile(CompositorService.compositor);
+        const activeId = SessionData.chosenDisplayProfile(CompositorService.compositor);
         const active = validatedProfiles[activeId];
         if (!active?.name || profileEnabledOutputsConnected(active))
             return;
@@ -728,7 +728,7 @@ Singleton {
         for (const name in outputs) {
             const od = mergedAll[name];
             if (od)
-                outputConfigs[getOutputIdentifier(od, name)] = extractOutputNeutralConfig(name, od, niriSettings, hyprlandSettings);
+                outputConfigs[outputIdentifier(od, name)] = extractOutputNeutralConfig(name, od, niriSettings, hyprlandSettings);
         }
         return outputConfigs;
     }
@@ -764,7 +764,7 @@ Singleton {
             // Overlay scale/position/transform from the last applied profile so
             // the settings UI can display meaningful values.
             if (!(entry.logical?.scale > 0)) {
-                const profileCfg = getProfileOutputConfig(name);
+                const profileCfg = profileOutputConfig(name);
                 if (profileCfg) {
                     if (!entry.logical)
                         entry.logical = {};
@@ -782,12 +782,12 @@ Singleton {
         return result;
     }
 
-    function getProfileOutputConfig(outputName) {
+    function profileOutputConfig(outputName) {
         const sourceEntry = lastAppliedEntry || (matchedProfile ? validatedProfiles[matchedProfile] : null);
         if (!sourceEntry)
             return null;
         const cfgOutputs = sourceEntry.outputs || {};
-        const outputId = getOutputIdentifier(outputs[outputName] || {}, outputName);
+        const outputId = outputIdentifier(outputs[outputName] || {}, outputName);
         return Object.entries(cfgOutputs).find(([key]) => key === outputId)?.[1] ?? null;
     }
 
@@ -920,7 +920,7 @@ Singleton {
     function syncNiriVrrFromConfig(parsedOutputs) {
         for (const outputName in parsedOutputs) {
             const output = parsedOutputs[outputName];
-            const current = SessionData.getNiriOutputSetting(outputName, "vrrOnDemand", false);
+            const current = SessionData.niriOutputSetting(outputName, "vrrOnDemand", false);
             const fromConfig = output.vrr_on_demand ?? false;
             if (current === fromConfig)
                 continue;
@@ -932,7 +932,7 @@ Singleton {
         for (const outputName in parsedOutputs) {
             const fromConfig = parsedOutputs[outputName].max_bpc;
             // the dropdown stores null for Default
-            if ((SessionData.getNiriOutputSetting(outputName, "maxBpc", undefined) ?? undefined) === fromConfig)
+            if ((SessionData.niriOutputSetting(outputName, "maxBpc", undefined) ?? undefined) === fromConfig)
                 continue;
             SessionData.setNiriOutputSetting(outputName, "maxBpc", fromConfig);
         }
@@ -941,7 +941,7 @@ Singleton {
     function syncNiriDrmLeaseFromConfig(parsedOutputs) {
         for (const outputName in parsedOutputs) {
             const fromConfig = parsedOutputs[outputName].drm_lease ?? false;
-            if (SessionData.getNiriOutputSetting(outputName, "drmLease", false) === fromConfig)
+            if (SessionData.niriOutputSetting(outputName, "drmLease", false) === fromConfig)
                 continue;
             SessionData.setNiriOutputSetting(outputName, "drmLease", fromConfig || undefined);
         }
@@ -974,7 +974,7 @@ Singleton {
         for (const outputName in parsedOutputs) {
             const output = parsedOutputs[outputName];
             const fromConfig = output.disabled ?? false;
-            const current = SessionData.getNiriOutputSetting(outputName, "disabled", false);
+            const current = SessionData.niriOutputSetting(outputName, "disabled", false);
             if (current === fromConfig)
                 continue;
             SessionData.setNiriOutputSetting(outputName, "disabled", fromConfig || undefined);
@@ -1103,12 +1103,12 @@ Singleton {
         }
     }
 
-    function getLiveNiriOutputName(outputName, outputData) {
+    function liveNiriOutputName(outputName, outputData) {
         if (outputs[outputName])
             return outputName;
-        const targetId = getNiriOutputIdentifier(outputData, outputName);
+        const targetId = niriOutputIdentifier(outputData, outputName);
         for (const liveName in outputs) {
-            if (getNiriOutputIdentifier(outputs[liveName], liveName) === targetId)
+            if (niriOutputIdentifier(outputs[liveName], liveName) === targetId)
                 return liveName;
         }
         return "";
@@ -1128,11 +1128,11 @@ Singleton {
             const output = outputsData[outputName];
             if (!output)
                 continue;
-            const liveName = getLiveNiriOutputName(outputName, output);
+            const liveName = liveNiriOutputName(outputName, output);
             if (!liveName)
                 continue;
 
-            const identifier = getNiriOutputIdentifier(output, outputName);
+            const identifier = niriOutputIdentifier(output, outputName);
             const settings = niriSettings?.[outputName] || niriSettings?.[identifier] || {};
             const config = {};
 
@@ -1298,34 +1298,34 @@ Singleton {
         outputs = updatedOutputs;
     }
 
-    function getOutputDisplayName(output, outputName) {
-        return getOutputIdentifier(output, outputName);
+    function outputDisplayName(output, outputName) {
+        return outputIdentifier(output, outputName);
     }
 
-    function getNiriOutputIdentifier(output, outputName) {
+    function niriOutputIdentifier(output, outputName) {
         return OutputModel.niriIdentifier(output, outputName, SettingsData.displayNameMode);
     }
 
-    function getNiriSetting(output, outputName, key, defaultValue) {
+    function niriSetting(output, outputName, key, defaultValue) {
         if (!CompositorService.isNiri)
             return defaultValue;
-        const identifier = getNiriOutputIdentifier(output, outputName);
+        const identifier = niriOutputIdentifier(output, outputName);
         const pending = pendingNiriChanges[identifier];
         if (pending && pending[key] !== undefined)
             return pending[key];
-        return SessionData.getNiriOutputSetting(identifier, key, defaultValue);
+        return SessionData.niriOutputSetting(identifier, key, defaultValue);
     }
 
     // niri 26.04 never gets drm-lease written, so the output stays a normal display
     function isNiriOutputLeased(output, outputName) {
-        return NiriService.supports("output-drm-lease") && getNiriSetting(output, outputName, "drmLease", false);
+        return NiriService.supports("output-drm-lease") && niriSetting(output, outputName, "drmLease", false);
     }
 
     function setNiriSetting(output, outputName, key, value) {
         if (!CompositorService.isNiri)
             return;
         initOriginalNiriSettings();
-        const identifier = getNiriOutputIdentifier(output, outputName);
+        const identifier = niriOutputIdentifier(output, outputName);
         const newPending = JSON.parse(JSON.stringify(pendingNiriChanges));
         if (!newPending[identifier])
             newPending[identifier] = {};
@@ -1339,27 +1339,27 @@ Singleton {
         originalNiriSettings = JSON.parse(JSON.stringify(SessionData.niriOutputSettings));
     }
 
-    function getHyprlandOutputIdentifier(output, outputName) {
+    function hyprlandOutputIdentifier(output, outputName) {
         return OutputModel.hyprlandIdentifier(output, outputName, SettingsData.displayNameMode);
     }
 
-    function getHyprlandSetting(output, outputName, key, defaultValue) {
+    function hyprlandSetting(output, outputName, key, defaultValue) {
         if (!CompositorService.isHyprland)
             return defaultValue;
-        const identifier = getHyprlandOutputIdentifier(output, outputName);
+        const identifier = hyprlandOutputIdentifier(output, outputName);
         const pending = pendingHyprlandChanges[identifier];
         if (pending && (key in pending)) {
             const val = pending[key];
             return (val !== null && val !== undefined) ? val : defaultValue;
         }
-        return SessionData.getHyprlandOutputSetting(identifier, key, defaultValue);
+        return SessionData.hyprlandOutputSetting(identifier, key, defaultValue);
     }
 
     function setHyprlandSetting(output, outputName, key, value) {
         if (!CompositorService.isHyprland)
             return;
         initOriginalHyprlandSettings();
-        const identifier = getHyprlandOutputIdentifier(output, outputName);
+        const identifier = hyprlandOutputIdentifier(output, outputName);
         const newPending = JSON.parse(JSON.stringify(pendingHyprlandChanges));
         if (!newPending[identifier])
             newPending[identifier] = {};
@@ -1367,10 +1367,10 @@ Singleton {
         pendingHyprlandChanges = newPending;
     }
 
-    function getHyprlandCaps(output, outputName) {
+    function hyprlandCapsOf(output, outputName) {
         return OutputModel.hyprlandCaps(outputs[outputName]?.hardware ?? null, {
-            "supportsWideColor": getHyprlandSetting(output, outputName, "supportsWideColor", undefined),
-            "supportsHdr": getHyprlandSetting(output, outputName, "supportsHdr", undefined)
+            "supportsWideColor": hyprlandSetting(output, outputName, "supportsWideColor", undefined),
+            "supportsHdr": hyprlandSetting(output, outputName, "supportsHdr", undefined)
         });
     }
 
@@ -1378,12 +1378,12 @@ Singleton {
         return OutputModel.hyprlandCmAllowed(cm, caps);
     }
 
-    function getHyprlandVrrMode(output, outputName) {
+    function hyprlandVrrModeFor(output, outputName) {
         const settings = {
-            "vrr": getHyprlandSetting(output, outputName, "vrr", undefined),
-            "vrrFullscreenOnly": getHyprlandSetting(output, outputName, "vrrFullscreenOnly", false)
+            "vrr": hyprlandSetting(output, outputName, "vrr", undefined),
+            "vrrFullscreenOnly": hyprlandSetting(output, outputName, "vrrFullscreenOnly", false)
         };
-        return OutputModel.hyprlandVrrMode(settings, savedParsedOutputs[getHyprlandOutputIdentifier(output, outputName)]);
+        return OutputModel.hyprlandVrrMode(settings, savedParsedOutputs[hyprlandOutputIdentifier(output, outputName)]);
     }
 
     function setHyprlandVrrMode(output, outputName, mode) {
@@ -1431,26 +1431,26 @@ Singleton {
         }
     }
 
-    function getPendingValue(outputName, key) {
+    function pendingValueFor(outputName, key) {
         if (!pendingChanges[outputName])
             return undefined;
         return pendingChanges[outputName][key];
     }
 
-    function getEffectiveValue(outputName, key, originalValue) {
-        const pending = getPendingValue(outputName, key);
+    function effectiveValue(outputName, key, originalValue) {
+        const pending = pendingValueFor(outputName, key);
         return pending !== undefined ? pending : originalValue;
     }
 
     // niri keeps non-desktop heads (VR headsets) off on its own; only a head DMS turned off comes back when re-enabled
     function niriOutputShowsDesktop(name) {
         const output = outputs[name];
-        if (getNiriSetting(output, name, "disabled", false) || isNiriOutputLeased(output, name))
+        if (niriSetting(output, name, "disabled", false) || isNiriOutputLeased(output, name))
             return false;
         if (output.enabled !== false)
             return true;
-        const id = getNiriOutputIdentifier(output, name);
-        return SessionData.getNiriOutputSetting(id, "disabled", false) || (NiriService.supports("output-drm-lease") && SessionData.getNiriOutputSetting(id, "drmLease", false));
+        const id = niriOutputIdentifier(output, name);
+        return SessionData.niriOutputSetting(id, "disabled", false) || (NiriService.supports("output-drm-lease") && SessionData.niriOutputSetting(id, "drmLease", false));
     }
 
     // Prevents disabling all outputs and prevents disabling the only output
@@ -1467,7 +1467,7 @@ Singleton {
             if (CompositorService.isNiri)
                 disabled = !niriOutputShowsDesktop(name);
             else if (CompositorService.isHyprland)
-                disabled = getHyprlandSetting(outputs[name], name, "disabled", false);
+                disabled = hyprlandSetting(outputs[name], name, "disabled", false);
             if (!disabled)
                 enabledCount++;
         }
@@ -1519,7 +1519,7 @@ Singleton {
             if (changes.scale !== undefined)
                 changeDescriptions.push(outputName + ": " + I18n.tr("Scale") + " → " + changes.scale);
             if (changes.transform)
-                changeDescriptions.push(outputName + ": " + I18n.tr("Transform") + " → " + getTransformLabel(changes.transform));
+                changeDescriptions.push(outputName + ": " + I18n.tr("Transform") + " → " + transformLabel(changes.transform));
             if (changes.vrr !== undefined)
                 changeDescriptions.push(outputName + ": " + "VRR" + " → " + (changes.vrr ? I18n.tr("Enabled") : I18n.tr("Disabled")));
         }
@@ -1782,15 +1782,15 @@ Singleton {
         changesReverted();
     }
 
-    function getOutputBounds() {
+    function currentOutputBounds() {
         return OutputModel.outputBounds(allOutputs, CompositorService.compositor);
     }
 
-    function getPhysicalSize(output) {
+    function physicalSizeFor(output) {
         return OutputModel.physicalSize(output);
     }
 
-    function getLogicalSize(output) {
+    function logicalSizeFor(output) {
         return OutputModel.logicalSize(output, CompositorService.compositor);
     }
 
@@ -1798,9 +1798,9 @@ Singleton {
         if (!outputs[outputName])
             return false;
         if (CompositorService.isHyprland)
-            return getHyprlandSetting(outputs[outputName], outputName, "disabled", false);
+            return hyprlandSetting(outputs[outputName], outputName, "disabled", false);
         if (CompositorService.isNiri)
-            return getNiriSetting(outputs[outputName], outputName, "disabled", false) || isNiriOutputLeased(outputs[outputName], outputName);
+            return niriSetting(outputs[outputName], outputName, "disabled", false) || isNiriOutputLeased(outputs[outputName], outputName);
         return false;
     }
 
@@ -1834,19 +1834,19 @@ Singleton {
         return OutputModel.formatScaleLabel(scale);
     }
 
-    function getScalePresetValues(outputName, outputData) {
-        return OutputModel.scalePresetValues(outputData, getPendingValue(outputName, "mode"), CompositorService.compositor);
+    function scalePresetValuesFor(outputName, outputData) {
+        return OutputModel.scalePresetValues(outputData, pendingValueFor(outputName, "mode"), CompositorService.compositor);
     }
 
     function snapScale(outputName, outputData, scale) {
-        return OutputModel.snapScaleToMode(outputData, getPendingValue(outputName, "mode"), CompositorService.compositor, scale);
+        return OutputModel.snapScaleToMode(outputData, pendingValueFor(outputName, "mode"), CompositorService.compositor, scale);
     }
 
     function formatScaleOption(outputName, outputData, scale) {
-        return OutputModel.formatScaleOption(outputData, getPendingValue(outputName, "mode"), scale);
+        return OutputModel.formatScaleOption(outputData, pendingValueFor(outputName, "mode"), scale);
     }
 
-    function getTransformLabel(transform) {
+    function transformLabel(transform) {
         switch (transform) {
         case "Normal":
             return I18n.tr("Normal", "display rotation option", true);
@@ -1869,7 +1869,7 @@ Singleton {
         }
     }
 
-    function getTransformValue(label) {
+    function transformValue(label) {
         if (label === I18n.tr("Normal", "display rotation option", true))
             return "Normal";
         if (label === "90°")

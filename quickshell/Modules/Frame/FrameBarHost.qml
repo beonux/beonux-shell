@@ -33,7 +33,7 @@ Item {
             readonly property string edge: layoutInstance?.edge ?? "top"
             readonly property string barId: JSON.parse(modelData)[1]
             readonly property var dankBarItem: BarWidgetService.dankBarItems[slot.barId] ?? null
-            readonly property var slotBarConfig: dankBarItem?.barConfig ?? SettingsData.getBarConfig(slot.barId)
+            readonly property var slotBarConfig: dankBarItem?.barConfig ?? SettingsData.barConfigFor(slot.barId)
             readonly property int rowThickness: layoutInstance?.rowThickness ?? 0
             readonly property int rowOffset: layoutInstance?.rowOffset ?? 0
 

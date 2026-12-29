@@ -21,7 +21,7 @@ PanelWindow {
     readonly property bool _row: band === "top" || band === "bottom" || band === "row"
     readonly property real screenWidth: screen?.width ?? 0
     readonly property real screenHeight: screen?.height ?? 0
-    readonly property real originStep: PopoutBounds.deviceStep(CompositorService.getScreenScale(screen))
+    readonly property real originStep: PopoutBounds.deviceStep(CompositorService.screenScaleFor(screen))
     readonly property int bandExtent: Math.max(1, Math.ceil(bandSize))
     readonly property real bandOriginX: band === "right" ? screenWidth - bandExtent : band === "column" ? Math.round((screenWidth - bandExtent) / 2) : 0
     readonly property real bandX: bounded ? renderBounds.x : bandOriginX

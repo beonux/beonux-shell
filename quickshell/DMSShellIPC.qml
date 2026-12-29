@@ -26,8 +26,8 @@ Item {
     required property var markupOverlayLoaderRef
     required property var annotateOverlayLoaderRef
 
-    function getPreferredBar(refPropertyName) {
-        const focusedScreenName = BarWidgetService.getFocusedScreenName();
+    function preferredBar(refPropertyName) {
+        const focusedScreenName = BarWidgetService.nameOfFocusedScreen();
 
         const bars = [];
         if (root.dankBarRepeater) {
@@ -241,7 +241,7 @@ Item {
         function open(): string {
             if (PopoutService.routeToIsland("controlcenter", null, false, ""))
                 return "CONTROL_CENTER_OPEN_SUCCESS";
-            const bar = root.getPreferredBar("controlCenterButtonRef");
+            const bar = root.preferredBar("controlCenterButtonRef");
             if (bar) {
                 bar.triggerControlCenter();
                 return "CONTROL_CENTER_OPEN_SUCCESS";
@@ -257,7 +257,7 @@ Item {
                 popout.expandedSection = section;
                 return "CONTROL_CENTER_OPEN_SUCCESS";
             }
-            const bar = root.getPreferredBar("controlCenterButtonRef");
+            const bar = root.preferredBar("controlCenterButtonRef");
             if (!bar)
                 return "CONTROL_CENTER_OPEN_FAILED";
             bar.triggerControlCenter();
@@ -296,7 +296,7 @@ Item {
             if (PopoutService.routeToIsland("controlcenter", null, true, ""))
                 return "CONTROL_CENTER_TOGGLE_SUCCESS";
 
-            const bar = root.getPreferredBar("controlCenterButtonRef");
+            const bar = root.preferredBar("controlCenterButtonRef");
             if (bar) {
                 bar.triggerControlCenter();
                 return "CONTROL_CENTER_TOGGLE_SUCCESS";
@@ -324,8 +324,9 @@ Item {
             return "SCREENSHOT_MODE_OFF";
         }
 
+        // Name asked for by the command line
         function getSurfaces(): string {
-            return JSON.stringify(PopoutManager.getActiveSurfaces());
+            return JSON.stringify(PopoutManager.activeSurfaces());
         }
 
         // options: JSON {cursor, image, finish} from `dms screenshot`.
@@ -390,7 +391,7 @@ Item {
     }
 
     function routeDashToIsland(tabId, toggle) {
-        const screen = CompositorService.getFocusedScreen();
+        const screen = CompositorService.currentFocusedScreen();
         if (!PopoutService.dashRoutesToIsland(tabId, screen))
             return false;
         return PopoutService.routeToIsland(PopoutService.dashIslandActivity(tabId), screen, toggle);
@@ -411,8 +412,8 @@ Item {
 
     function dashBar(position) {
         if (position)
-            return root.getPreferredBar();
-        return root.getPreferredBar("clockButtonRef") || root.getPreferredBar();
+            return root.preferredBar();
+        return root.preferredBar("clockButtonRef") || root.preferredBar();
     }
 
     function openDash(tab, position) {
@@ -483,11 +484,11 @@ Item {
     }
 
     IpcHandler {
-        function getFocusedScreenName() {
-            return CompositorService.getFocusedScreenName();
+        function nameOfFocusedScreen() {
+            return CompositorService.nameOfFocusedScreen();
         }
 
-        function getActiveNotepadInstance() {
+        function notepadInFocus() {
             if (root.notepadSlideoutVariantsRef.instances.length === 0) {
                 return null;
             }
@@ -496,7 +497,7 @@ Item {
                 return root.notepadSlideoutVariantsRef.instances[0];
             }
 
-            var focusedScreen = getFocusedScreenName();
+            var focusedScreen = nameOfFocusedScreen();
             if (focusedScreen && root.notepadSlideoutVariantsRef.instances.length > 0) {
                 for (var i = 0; i < root.notepadSlideoutVariantsRef.instances.length; i++) {
                     var slideout = root.notepadSlideoutVariantsRef.instances[i];
@@ -521,7 +522,7 @@ Item {
                 PopoutService.openNotepadPopout();
                 return "NOTEPAD_OPEN_SUCCESS";
             }
-            var instance = getActiveNotepadInstance();
+            var instance = notepadInFocus();
             if (instance) {
                 instance.show();
                 return "NOTEPAD_OPEN_SUCCESS";
@@ -536,7 +537,7 @@ Item {
                 PopoutService.openNotepadPopoutWithFile(path);
                 return "NOTEPAD_OPEN_FILE_SUCCESS";
             }
-            var instance = getActiveNotepadInstance();
+            var instance = notepadInFocus();
             if (instance) {
                 instance.show();
                 instance.loadedItem?.openExternalFile(path);
@@ -550,7 +551,7 @@ Item {
                 PopoutService.notepadPopout?.hide();
                 return "NOTEPAD_CLOSE_SUCCESS";
             }
-            var instance = getActiveNotepadInstance();
+            var instance = notepadInFocus();
             if (instance) {
                 instance.hide();
                 return "NOTEPAD_CLOSE_SUCCESS";
@@ -563,7 +564,7 @@ Item {
                 PopoutService.toggleNotepadPopout();
                 return "NOTEPAD_TOGGLE_SUCCESS";
             }
-            var instance = getActiveNotepadInstance();
+            var instance = notepadInFocus();
             if (instance) {
                 instance.toggle();
                 return "NOTEPAD_TOGGLE_SUCCESS";
@@ -572,7 +573,7 @@ Item {
         }
 
         function expand(): string {
-            var instance = getActiveNotepadInstance();
+            var instance = notepadInFocus();
             if (instance) {
                 instance.expandedWidth = true;
                 if (!instance.isVisible)
@@ -583,7 +584,7 @@ Item {
         }
 
         function collapse(): string {
-            var instance = getActiveNotepadInstance();
+            var instance = notepadInFocus();
             if (instance) {
                 instance.expandedWidth = false;
                 if (!instance.isVisible)
@@ -594,7 +595,7 @@ Item {
         }
 
         function toggleExpand(): string {
-            var instance = getActiveNotepadInstance();
+            var instance = notepadInFocus();
             if (instance) {
                 instance.expandedWidth = !instance.expandedWidth;
                 return "NOTEPAD_TOGGLE_EXPAND_SUCCESS";
@@ -836,7 +837,7 @@ Item {
         function wallpaper(): string {
             if (PopoutService.routeToIsland("wallpaper", null, true))
                 return "WARN; deprecated, use dms ipc call dash toggle wallpaper instead";
-            const bar = root.getPreferredBar("clockButtonRef") || root.getPreferredBar();
+            const bar = root.preferredBar("clockButtonRef") || root.preferredBar();
             if (bar) {
                 bar.triggerWallpaperBrowser();
                 return "WARN; deprecated, use dms ipc call dash toggle wallpaper instead";
@@ -847,7 +848,7 @@ Item {
         target: "dankdash"
     }
 
-    function getBarConfig(selector: string, value: string): var {
+    function barConfigFor(selector: string, value: string): var {
         const barSelectors = ["id", "name", "index"];
         if (!barSelectors.includes(selector))
             return {
@@ -868,7 +869,7 @@ Item {
         const {
             barConfig,
             error
-        } = getBarConfig(selector, value);
+        } = barConfigFor(selector, value);
         if (error)
             return error;
         if (!allowIsland && SettingsData.isIslandBarConfig(barConfig))
@@ -964,6 +965,7 @@ Item {
             });
         }
 
+        // Name asked for by the command line
         function getPosition(selector: string, value: string): string {
             return withBarConfig(selector, value, true, bar => ["top", "bottom", "left", "right"][bar.position] || "unknown");
         }
@@ -991,7 +993,7 @@ Item {
 
     // Outside the handler so it stays a helper rather than a callable dock command.
     function dockConfigFor(selector: string): var {
-        return SettingsData.dockConfigForAction(BarWidgetService.getFocusedScreenName(), selector);
+        return SettingsData.dockConfigForAction(BarWidgetService.nameOfFocusedScreen(), selector);
     }
 
     IpcHandler {
@@ -1113,11 +1115,11 @@ Item {
         }
 
         function dump(): string {
-            return SettingsData.getCurrentSettingsJson();
+            return SettingsData.settingsNowAsJson();
         }
 
         function dumpSession(): string {
-            return SessionData.getCurrentSessionJson();
+            return SessionData.sessionNowAsJson();
         }
 
         function set(key: string, value: string): string {
@@ -1200,7 +1202,7 @@ Item {
             if (!BarWidgetService.ensureWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
             if (typeof widget.openWithMode !== "function")
@@ -1216,7 +1218,7 @@ Item {
             if (!BarWidgetService.ensureWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
             if (typeof widget.toggleWithMode !== "function")
@@ -1232,7 +1234,7 @@ Item {
             if (!BarWidgetService.ensureWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
             if (typeof widget.openWithQuery !== "function")
@@ -1248,7 +1250,7 @@ Item {
             if (!BarWidgetService.ensureWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
             if (typeof widget.toggleWithQuery !== "function")
@@ -1259,13 +1261,13 @@ Item {
         }
 
         function list(): string {
-            const widgets = BarWidgetService.getRegisteredWidgetIds();
+            const widgets = BarWidgetService.registeredWidgetIds();
             if (widgets.length === 0)
                 return "No widgets registered";
 
             const lines = [];
             for (const widgetId of widgets) {
-                const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+                const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
                 let state = "";
                 if (widget?.effectiveVisible !== undefined)
                     state = widget.effectiveVisible ? " [visible]" : " [hidden]";
@@ -1281,7 +1283,7 @@ Item {
             if (!BarWidgetService.hasWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
 
@@ -1297,7 +1299,7 @@ Item {
             if (!BarWidgetService.hasWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
 
@@ -1315,7 +1317,7 @@ Item {
             if (!BarWidgetService.hasWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
 
@@ -1333,7 +1335,7 @@ Item {
             if (!BarWidgetService.hasWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
 
@@ -1351,7 +1353,7 @@ Item {
             if (!BarWidgetService.hasWidget(widgetId))
                 return `WIDGET_NOT_FOUND: ${widgetId}`;
 
-            const widget = BarWidgetService.getWidgetOnFocusedScreen(widgetId);
+            const widget = BarWidgetService.widgetOnFocusedScreen(widgetId);
             if (!widget)
                 return `WIDGET_NOT_AVAILABLE: ${widgetId}`;
 
@@ -1461,7 +1463,7 @@ Item {
                 PopoutService.systemUpdatePopout.close();
                 return "SYSTEMUPDATER_TOGGLE_SUCCESS";
             }
-            const bar = root.getPreferredBar("systemUpdateButtonRef");
+            const bar = root.preferredBar("systemUpdateButtonRef");
             if (bar) {
                 bar.triggerSystemUpdate();
                 return "SYSTEMUPDATER_TOGGLE_SUCCESS";
@@ -1472,7 +1474,7 @@ Item {
         function open(): string {
             if (PopoutService.systemUpdatePopout?.shouldBeVisible)
                 return "SYSTEMUPDATER_ALREADY_OPEN";
-            const bar = root.getPreferredBar("systemUpdateButtonRef");
+            const bar = root.preferredBar("systemUpdateButtonRef");
             if (bar) {
                 bar.triggerSystemUpdate();
                 return "SYSTEMUPDATER_OPEN_SUCCESS";
@@ -1756,7 +1758,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1771,7 +1773,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1793,7 +1795,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1809,7 +1811,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1823,7 +1825,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1837,7 +1839,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1852,7 +1854,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1867,7 +1869,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1882,7 +1884,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1897,7 +1899,7 @@ Item {
             if (!instanceId)
                 return "ERROR: No instance ID specified";
 
-            const instance = SettingsData.getDesktopWidgetInstance(instanceId);
+            const instance = SettingsData.desktopWidgetInstance(instanceId);
             if (!instance)
                 return `DESKTOP_WIDGET_NOT_FOUND: ${instanceId}`;
 
@@ -1995,6 +1997,7 @@ Item {
     }
 
     IpcHandler {
+        // Name asked for by the command line
         function getFocusedWindow() {
             const active = ToplevelManager.activeToplevel;
             if (!active)
@@ -2049,7 +2052,7 @@ Item {
 
         function listProfiles(): string {
             const profiles = DisplayConfigState.validatedProfiles;
-            const activeId = SessionData.getActiveDisplayProfile(CompositorService.compositor);
+            const activeId = SessionData.chosenDisplayProfile(CompositorService.compositor);
             const matchedId = DisplayConfigState.matchedProfile;
             const lines = [];
 
@@ -2104,7 +2107,7 @@ Item {
             if (ids.length === 0)
                 return "ERROR: No profiles configured";
 
-            const activeId = SessionData.getActiveDisplayProfile(CompositorService.compositor);
+            const activeId = SessionData.chosenDisplayProfile(CompositorService.compositor);
             const idx = ids.indexOf(activeId);
             const nextId = ids[(idx + 1) % ids.length];
             DisplayConfigState.activateProfile(nextId);
@@ -2121,7 +2124,7 @@ Item {
 
         function status(): string {
             const auto = SettingsData.displayProfileAutoSelect ? "on" : "off";
-            const activeId = SessionData.getActiveDisplayProfile(CompositorService.compositor);
+            const activeId = SessionData.chosenDisplayProfile(CompositorService.compositor);
             const matchedId = DisplayConfigState.matchedProfile;
             const profiles = DisplayConfigState.validatedProfiles;
             const activeName = profiles[activeId]?.name || "none";
@@ -2206,7 +2209,7 @@ Item {
             if (!item.hasMenu)
                 return `ERROR: Tray item has no menu: ${itemId}`;
 
-            TrayMenuManager.requestOpenMenu(itemId, BarWidgetService.getFocusedScreenName());
+            TrayMenuManager.requestOpenMenu(itemId, BarWidgetService.nameOfFocusedScreen());
             return `SUCCESS: Requested menu ${itemId}`;
         }
 

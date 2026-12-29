@@ -89,7 +89,7 @@ Column {
     readonly property var incompatiblePlugins: {
         PluginService.loadedPlugins;
         ShellVersionService.semverVersion;
-        return PluginService.getIncompatiblePlugins();
+        return PluginService.currentIncompatiblePlugins();
     }
 
     width: parent?.width ?? 0

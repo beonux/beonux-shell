@@ -393,7 +393,7 @@ Singleton {
             return;
         }
 
-        const params = buildMetaParams();
+        const params = buildMetaParameters();
         if (!params) {
             pendingUpdate = false;
             return;
@@ -613,7 +613,7 @@ Singleton {
         }
     }
 
-    function buildMetaParams() {
+    function buildMetaParameters() {
         if (enabledModules.length === 0)
             return null;
 

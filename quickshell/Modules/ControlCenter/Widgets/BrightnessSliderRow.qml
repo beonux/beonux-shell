@@ -20,14 +20,14 @@ CcSliderRow {
 
     readonly property var targetDevice: {
         BrightnessService.devices;
-        return BrightnessService.getCurrentDeviceInfoByName(targetDeviceName);
+        return BrightnessService.currentDeviceInfoByName(targetDeviceName);
     }
 
     readonly property real targetBrightness: {
         BrightnessService.brightnessVersion;
         if (!targetDeviceName)
             return 0;
-        return BrightnessService.getDeviceBrightness(targetDeviceName);
+        return BrightnessService.deviceBrightnessFor(targetDeviceName);
     }
 
     iconName: BrightnessService.brightnessAvailable && targetDevice ? BrightnessService.brightnessIconName(targetDevice, targetBrightness) : "brightness_low"

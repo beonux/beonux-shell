@@ -32,7 +32,7 @@ Item {
         SessionData.wallpaperPositions;
         SettingsUiState.liveWallpaperPosition;
         SessionData.perMonitorWallpaper;
-        return SettingsUiState.getLiveWallpaperPosition(displayName, thumb.path);
+        return SettingsUiState.liveWallpaperPositionFor(displayName, thumb.path);
     }
 
     signal openSettings
@@ -60,9 +60,9 @@ Item {
             activateText: I18n.tr("Lock screen")
             placeholderIcon: "lock"
             showMaterial: !root.hasCustomLockWallpaper
-            materialComposition: SessionData.getMonitorMaterialWallpaper(root.displayName)
-            path: root.lockPath || SessionData.getMonitorWallpaperImage(root.displayName) || ""
-            fillModeName: SettingsData.lockScreenWallpaperFillMode || (root.hasCustomLockWallpaper ? "Fill" : SessionData.getMonitorWallpaperFillMode(root.displayName))
+            materialComposition: SessionData.monitorMaterialWallpaper(root.displayName)
+            path: root.lockPath || SessionData.monitorWallpaperImageFor(root.displayName) || ""
+            fillModeName: SettingsData.lockScreenWallpaperFillMode || (root.hasCustomLockWallpaper ? "Fill" : SessionData.monitorWallpaperFillMode(root.displayName))
             posX: root.wallpaperPos.x
             posY: root.wallpaperPos.y
             zoomScale: root.wallpaperPos.scale

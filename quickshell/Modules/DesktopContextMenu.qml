@@ -20,7 +20,7 @@ DContextMenu {
     readonly property real stripUnit: Theme.listItemHeight
     readonly property string currentWallpaper: {
         if (SessionData.perMonitorWallpaper && targetScreen)
-            return SessionData.getMonitorWallpaper(targetScreen.name) || "";
+            return SessionData.monitorWallpaper(targetScreen.name) || "";
         return SessionData.wallpaperPath || "";
     }
     readonly property string wallpaperDir: currentWallpaper.startsWith("/") ? currentWallpaper.substring(0, currentWallpaper.lastIndexOf("/")) : ""

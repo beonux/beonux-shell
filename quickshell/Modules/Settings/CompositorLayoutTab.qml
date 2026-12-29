@@ -117,7 +117,7 @@ awk '$1 == "xray" { print FILENAME ":" FNR; exit }' $files 2>/dev/null`;
                             return;
                         switch (index) {
                         case 1:
-                            SettingsData.set("niriLayoutGapsOverride", Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)));
+                            SettingsData.set("niriLayoutGapsOverride", Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4)));
                             return;
                         case 2:
                             SettingsData.set("niriLayoutGapsOverride", -2);
@@ -228,7 +228,7 @@ awk '$1 == "xray" { print FILENAME ":" FNR; exit }' $files 2>/dev/null`;
                             return;
                         switch (index) {
                         case 1:
-                            SettingsData.set("umbrielLayoutGapsOverride", Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)));
+                            SettingsData.set("umbrielLayoutGapsOverride", Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4)));
                             return;
                         case 2:
                             SettingsData.set("umbrielLayoutGapsOverride", -2);
@@ -526,7 +526,7 @@ awk '$1 == "xray" { print FILENAME ":" FNR; exit }' $files 2>/dev/null`;
                             return;
                         switch (index) {
                         case 1:
-                            SettingsData.set("hyprlandLayoutGapsOverride", Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)));
+                            SettingsData.set("hyprlandLayoutGapsOverride", Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4)));
                             return;
                         case 2:
                             SettingsData.set("hyprlandLayoutGapsOverride", -2);
@@ -1018,7 +1018,7 @@ awk '$1 == "xray" { print FILENAME ":" FNR; exit }' $files 2>/dev/null`;
                             return;
                         switch (index) {
                         case 1:
-                            SettingsData.set("mangoLayoutGapsOverride", Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)));
+                            SettingsData.set("mangoLayoutGapsOverride", Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4)));
                             return;
                         case 2:
                             SettingsData.set("mangoLayoutGapsOverride", -2);

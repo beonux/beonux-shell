@@ -46,7 +46,7 @@ Singleton {
         sessionBufferRevision++;
     }
 
-    function getSessionBuffer(tabId) {
+    function sessionBuffer(tabId) {
         return sessionBuffers[tabId];
     }
 
@@ -159,7 +159,7 @@ Singleton {
         metadataFile.setText(JSON.stringify(metadata, null, 2));
     }
 
-    function getTabById(tabId) {
+    function tabById(tabId) {
         for (var i = 0; i < tabs.length; i++) {
             if (tabs[i].id === tabId)
                 return tabs[i];
@@ -185,7 +185,7 @@ Singleton {
         }
 
         readFileSize(fullPath, size => {
-            var currentTab = root.getTabById(requestTabId);
+            var currentTab = root.tabById(requestTabId);
             var currentPath = currentTab ? (currentTab.isTemporary ? baseDir + "/" + currentTab.filePath : currentTab.filePath) : "";
 
             if (!currentTab || currentPath !== fullPath) {

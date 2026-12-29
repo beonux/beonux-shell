@@ -9,7 +9,7 @@ from pathlib import Path
 from i18nsync import (
     REPO_ROOT, EN_JSON, COMMON_EN_JSON, LANGUAGES,
     OFFICIAL_PLUGINS_REPO, OFFICIAL_PLUGINS_DIR,
-    error, warn, info, success, get_env_or_error,
+    error, warn, info, success, required_setting,
     poeditor_request, poeditor_upload, upload_source_strings, export_language, list_terms,
     normalize_json, json_changed, write_if_changed, git, clone_or_update, entry_keys, load_common_entries,
 )
@@ -386,8 +386,8 @@ def print_term_diff(added, removed, prune):
         print(f"  ... and {len(removed) - 15} more")
 
 def cmd_sync(flags):
-    api_token = get_env_or_error('POEDITOR_API_TOKEN')
-    project_id = get_env_or_error('POEDITOR_PLUGINS_PROJECT_ID')
+    api_token = required_setting('POEDITOR_API_TOKEN')
+    project_id = required_setting('POEDITOR_PLUGINS_PROJECT_ID')
     prune = '--prune' in flags
     open_prs = '--no-pr' not in flags
     seed = '--seed' in flags
@@ -426,8 +426,8 @@ def cmd_sync(flags):
     report_seed(api_token, project_id, pending_seed, seed)
 
 def cmd_check():
-    api_token = get_env_or_error('POEDITOR_API_TOKEN')
-    project_id = get_env_or_error('POEDITOR_PLUGINS_PROJECT_ID')
+    api_token = required_setting('POEDITOR_API_TOKEN')
+    project_id = required_setting('POEDITOR_PLUGINS_PROJECT_ID')
     entries, owners, _ = extract_plugin_entries(plugin_checkouts())
     state = load_state()
     if json.dumps(entries, sort_keys=True) != json.dumps(state.get('entries'), sort_keys=True):
@@ -461,9 +461,9 @@ def plugin_keys(plugin_id, checkout):
     return entries, [(split_plugin_context(e['context'])[1], e['term']) for e in entries]
 
 def cmd_migrate(plugin_ids, flags):
-    api_token = get_env_or_error('POEDITOR_API_TOKEN')
-    main_id = get_env_or_error('POEDITOR_PROJECT_ID')
-    project_id = get_env_or_error('POEDITOR_PLUGINS_PROJECT_ID')
+    api_token = required_setting('POEDITOR_API_TOKEN')
+    main_id = required_setting('POEDITOR_PROJECT_ID')
+    project_id = required_setting('POEDITOR_PLUGINS_PROJECT_ID')
     dry_run = '--dry-run' in flags
 
     update_plugin_checkouts()
@@ -529,9 +529,9 @@ def head_en_json():
     return json.loads(result.stdout)
 
 def cmd_purge_main(plugin_ids, flags):
-    api_token = get_env_or_error('POEDITOR_API_TOKEN')
-    main_id = get_env_or_error('POEDITOR_PROJECT_ID')
-    project_id = get_env_or_error('POEDITOR_PLUGINS_PROJECT_ID')
+    api_token = required_setting('POEDITOR_API_TOKEN')
+    main_id = required_setting('POEDITOR_PROJECT_ID')
+    project_id = required_setting('POEDITOR_PLUGINS_PROJECT_ID')
     dry_run = '--dry-run' in flags
     confirmed = '--yes' in flags
 

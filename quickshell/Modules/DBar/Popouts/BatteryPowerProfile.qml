@@ -93,8 +93,8 @@ BatteryCard {
             optionIconSize: BatteryPopoutMetrics.segmentIcon
             textSize: BatteryPopoutMetrics.fontSmall
             model: root.profiles.map(profile => ({
-                        "text": Theme.getPowerProfileLabel(profile),
-                        "icon": Theme.getPowerProfileIcon(profile),
+                        "text": Theme.powerProfileLabel(profile),
+                        "icon": Theme.powerProfileIcon(profile),
                         "filled": Theme.powerProfileIconFilled(profile)
                     }))
             currentIndex: root.currentIndex
@@ -209,7 +209,7 @@ BatteryCard {
 
                         DIcon {
                             anchors.centerIn: parent
-                            name: Theme.getPowerProfileIcon(cell.modelData)
+                            name: Theme.powerProfileIcon(cell.modelData)
                             size: BatteryPopoutMetrics.icon
                             color: cell.iconColor
                             filled: cell.selected && Theme.powerProfileIconFilled(cell.modelData)
@@ -226,7 +226,7 @@ BatteryCard {
                         y: face.height + Theme.spacingXS
                         width: cell.width
                         horizontalAlignment: Text.AlignHCenter
-                        text: Theme.getPowerProfileLabel(cell.modelData)
+                        text: Theme.powerProfileLabel(cell.modelData)
                         font.pixelSize: BatteryPopoutMetrics.fontSmall
                         font.weight: Theme.fontWeightMedium
                         color: cell.selected ? Theme.primary : Theme.onSurfaceVariant

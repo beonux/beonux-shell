@@ -25,7 +25,7 @@ Item {
         return !item || item.detected !== false;
     }
 
-    function getTemplateDescription(templateId, baseDescription) {
+    function templateDescription(templateId, baseDescription) {
         if (isTemplateDetected(templateId))
             return baseDescription;
         if (baseDescription)
@@ -33,7 +33,7 @@ Item {
         return I18n.tr("Not detected");
     }
 
-    function getTemplateDescriptionColor(templateId) {
+    function templateDescriptionColor(templateId) {
         if (isTemplateDetected(templateId))
             return Theme.surfaceVariantText;
         return Theme.warning;
@@ -263,8 +263,8 @@ Item {
                     tags: ["matugen", "gtk", "template"]
                     settingKey: "matugenTemplateGtk"
                     text: "GTK"
-                    description: root.getTemplateDescription("gtk", "")
-                    descriptionColor: root.getTemplateDescriptionColor("gtk")
+                    description: root.templateDescription("gtk", "")
+                    descriptionColor: root.templateDescriptionColor("gtk")
                     checked: SettingsData.matugenTemplateGtk
                     onToggled: checked => SettingsData.set("matugenTemplateGtk", checked)
                 }
@@ -275,8 +275,8 @@ Item {
                     tags: ["matugen", "niri", "template"]
                     settingKey: "matugenTemplateNiri"
                     text: "niri"
-                    description: root.getTemplateDescription("niri", "")
-                    descriptionColor: root.getTemplateDescriptionColor("niri")
+                    description: root.templateDescription("niri", "")
+                    descriptionColor: root.templateDescriptionColor("niri")
                     checked: SettingsData.matugenTemplateNiri
                     onToggled: checked => SettingsData.set("matugenTemplateNiri", checked)
                 }
@@ -287,8 +287,8 @@ Item {
                     tags: ["matugen", "hyprland", "template"]
                     settingKey: "matugenTemplateHyprland"
                     text: "Hyprland"
-                    description: root.getTemplateDescription("hyprland", "")
-                    descriptionColor: root.getTemplateDescriptionColor("hyprland")
+                    description: root.templateDescription("hyprland", "")
+                    descriptionColor: root.templateDescriptionColor("hyprland")
                     checked: SettingsData.matugenTemplateHyprland
                     onToggled: checked => SettingsData.set("matugenTemplateHyprland", checked)
                 }
@@ -299,8 +299,8 @@ Item {
                     tags: ["matugen", "mangowc", "template"]
                     settingKey: "matugenTemplateMangowc"
                     text: "mangowc"
-                    description: root.getTemplateDescription("mangowc", "")
-                    descriptionColor: root.getTemplateDescriptionColor("mangowc")
+                    description: root.templateDescription("mangowc", "")
+                    descriptionColor: root.templateDescriptionColor("mangowc")
                     checked: SettingsData.matugenTemplateMangowc
                     onToggled: checked => SettingsData.set("matugenTemplateMangowc", checked)
                 }
@@ -311,8 +311,8 @@ Item {
                     tags: ["matugen", "qt5ct", "template"]
                     settingKey: "matugenTemplateQt5ct"
                     text: "qt5ct"
-                    description: root.getTemplateDescription("qt5ct", "")
-                    descriptionColor: root.getTemplateDescriptionColor("qt5ct")
+                    description: root.templateDescription("qt5ct", "")
+                    descriptionColor: root.templateDescriptionColor("qt5ct")
                     checked: SettingsData.matugenTemplateQt5ct
                     onToggled: checked => SettingsData.set("matugenTemplateQt5ct", checked)
                 }
@@ -323,8 +323,8 @@ Item {
                     tags: ["matugen", "qt6ct", "template"]
                     settingKey: "matugenTemplateQt6ct"
                     text: "qt6ct"
-                    description: root.getTemplateDescription("qt6ct", "")
-                    descriptionColor: root.getTemplateDescriptionColor("qt6ct")
+                    description: root.templateDescription("qt6ct", "")
+                    descriptionColor: root.templateDescriptionColor("qt6ct")
                     checked: SettingsData.matugenTemplateQt6ct
                     onToggled: checked => SettingsData.set("matugenTemplateQt6ct", checked)
                 }
@@ -335,8 +335,8 @@ Item {
                     tags: ["matugen", "qtengine", "template", "qt"]
                     settingKey: "matugenTemplateQtengine"
                     text: "qtengine"
-                    description: root.getTemplateDescription("qtengine", "")
-                    descriptionColor: root.getTemplateDescriptionColor("qtengine")
+                    description: root.templateDescription("qtengine", "")
+                    descriptionColor: root.templateDescriptionColor("qtengine")
                     checked: SettingsData.matugenTemplateQtengine
                     onToggled: checked => SettingsData.set("matugenTemplateQtengine", checked)
                 }
@@ -347,8 +347,8 @@ Item {
                     tags: ["matugen", "fcitx5", "input", "template"]
                     settingKey: "matugenTemplateFcitx5"
                     text: "Fcitx5"
-                    description: root.getTemplateDescription("fcitx5", "")
-                    descriptionColor: root.getTemplateDescriptionColor("fcitx5")
+                    description: root.templateDescription("fcitx5", "")
+                    descriptionColor: root.templateDescriptionColor("fcitx5")
                     checked: SettingsData.matugenTemplateFcitx5
                     onToggled: checked => SettingsData.set("matugenTemplateFcitx5", checked)
                 }
@@ -359,8 +359,8 @@ Item {
                     tags: ["matugen", "firefox", "template"]
                     settingKey: "matugenTemplateFirefox"
                     text: "Firefox"
-                    description: root.getTemplateDescription("firefox", "")
-                    descriptionColor: root.getTemplateDescriptionColor("firefox")
+                    description: root.templateDescription("firefox", "")
+                    descriptionColor: root.templateDescriptionColor("firefox")
                     checked: SettingsData.matugenTemplateFirefox
                     onToggled: checked => SettingsData.set("matugenTemplateFirefox", checked)
                 }
@@ -371,8 +371,8 @@ Item {
                     tags: ["matugen", "pywalfox", "template"]
                     settingKey: "matugenTemplatePywalfox"
                     text: "pywalfox"
-                    description: root.getTemplateDescription("pywalfox", "")
-                    descriptionColor: root.getTemplateDescriptionColor("pywalfox")
+                    description: root.templateDescription("pywalfox", "")
+                    descriptionColor: root.templateDescriptionColor("pywalfox")
                     checked: SettingsData.matugenTemplatePywalfox
                     onToggled: checked => SettingsData.set("matugenTemplatePywalfox", checked)
                 }
@@ -383,8 +383,8 @@ Item {
                     tags: ["matugen", "zenbrowser", "template"]
                     settingKey: "matugenTemplateZenBrowser"
                     text: "zenbrowser"
-                    description: root.getTemplateDescription("zenbrowser", "")
-                    descriptionColor: root.getTemplateDescriptionColor("zenbrowser")
+                    description: root.templateDescription("zenbrowser", "")
+                    descriptionColor: root.templateDescriptionColor("zenbrowser")
                     checked: SettingsData.matugenTemplateZenBrowser
                     onToggled: checked => SettingsData.set("matugenTemplateZenBrowser", checked)
                 }
@@ -395,8 +395,8 @@ Item {
                     tags: ["matugen", "vesktop", "discord", "template"]
                     settingKey: "matugenTemplateVesktop"
                     text: "vesktop"
-                    description: root.getTemplateDescription("vesktop", "")
-                    descriptionColor: root.getTemplateDescriptionColor("vesktop")
+                    description: root.templateDescription("vesktop", "")
+                    descriptionColor: root.templateDescriptionColor("vesktop")
                     checked: SettingsData.matugenTemplateVesktop
                     onToggled: checked => SettingsData.set("matugenTemplateVesktop", checked)
                 }
@@ -407,8 +407,8 @@ Item {
                     tags: ["matugen", "vencord", "discord", "template"]
                     settingKey: "matugenTemplateVencord"
                     text: "vencord"
-                    description: root.getTemplateDescription("vencord", "")
-                    descriptionColor: root.getTemplateDescriptionColor("vencord")
+                    description: root.templateDescription("vencord", "")
+                    descriptionColor: root.templateDescriptionColor("vencord")
                     checked: SettingsData.matugenTemplateVencord
                     onToggled: checked => SettingsData.set("matugenTemplateVencord", checked)
                 }
@@ -419,8 +419,8 @@ Item {
                     tags: ["matugen", "equicord", "discord", "template"]
                     settingKey: "matugenTemplateEquicord"
                     text: "equicord"
-                    description: root.getTemplateDescription("equicord", "")
-                    descriptionColor: root.getTemplateDescriptionColor("equicord")
+                    description: root.templateDescription("equicord", "")
+                    descriptionColor: root.templateDescriptionColor("equicord")
                     checked: SettingsData.matugenTemplateEquicord
                     onToggled: checked => SettingsData.set("matugenTemplateEquicord", checked)
                 }
@@ -431,8 +431,8 @@ Item {
                     tags: ["matugen", "betterdiscord", "discord", "template"]
                     settingKey: "matugenTemplateBetterDiscord"
                     text: "BetterDiscord"
-                    description: root.getTemplateDescription("betterdiscord", "")
-                    descriptionColor: root.getTemplateDescriptionColor("betterdiscord")
+                    description: root.templateDescription("betterdiscord", "")
+                    descriptionColor: root.templateDescriptionColor("betterdiscord")
                     checked: SettingsData.matugenTemplateBetterDiscord
                     onToggled: checked => SettingsData.set("matugenTemplateBetterDiscord", checked)
                 }
@@ -443,8 +443,8 @@ Item {
                     tags: ["matugen", "equibop", "discord", "template"]
                     settingKey: "matugenTemplateEquibop"
                     text: "equibop"
-                    description: root.getTemplateDescription("equibop", "")
-                    descriptionColor: root.getTemplateDescriptionColor("equibop")
+                    description: root.templateDescription("equibop", "")
+                    descriptionColor: root.templateDescriptionColor("equibop")
                     checked: SettingsData.matugenTemplateEquibop
                     onToggled: checked => SettingsData.set("matugenTemplateEquibop", checked)
                 }
@@ -455,8 +455,8 @@ Item {
                     tags: ["matugen", "ghostty", "terminal", "template"]
                     settingKey: "matugenTemplateGhostty"
                     text: "Ghostty"
-                    description: root.getTemplateDescription("ghostty", "")
-                    descriptionColor: root.getTemplateDescriptionColor("ghostty")
+                    description: root.templateDescription("ghostty", "")
+                    descriptionColor: root.templateDescriptionColor("ghostty")
                     checked: SettingsData.matugenTemplateGhostty
                     onToggled: checked => SettingsData.set("matugenTemplateGhostty", checked)
                 }
@@ -467,8 +467,8 @@ Item {
                     tags: ["matugen", "kitty", "terminal", "template"]
                     settingKey: "matugenTemplateKitty"
                     text: "kitty"
-                    description: root.getTemplateDescription("kitty", "")
-                    descriptionColor: root.getTemplateDescriptionColor("kitty")
+                    description: root.templateDescription("kitty", "")
+                    descriptionColor: root.templateDescriptionColor("kitty")
                     checked: SettingsData.matugenTemplateKitty
                     onToggled: checked => SettingsData.set("matugenTemplateKitty", checked)
                 }
@@ -479,8 +479,8 @@ Item {
                     tags: ["matugen", "foot", "terminal", "template"]
                     settingKey: "matugenTemplateFoot"
                     text: "foot"
-                    description: root.getTemplateDescription("foot", "")
-                    descriptionColor: root.getTemplateDescriptionColor("foot")
+                    description: root.templateDescription("foot", "")
+                    descriptionColor: root.templateDescriptionColor("foot")
                     checked: SettingsData.matugenTemplateFoot
                     onToggled: checked => SettingsData.set("matugenTemplateFoot", checked)
                 }
@@ -496,8 +496,8 @@ Item {
                     tags: ["matugen", "neovim", "terminal", "template"]
                     settingKey: "matugenTemplateNeovim"
                     text: "neovim"
-                    description: root.getTemplateDescription("nvim", I18n.tr("Beonux Dusk / Porcelain Neovim theme via %1").arg("https://github.com/sebastienrousseau/dotfiles"))
-                    descriptionColor: root.getTemplateDescriptionColor("nvim")
+                    description: root.templateDescription("nvim", I18n.tr("Beonux Dusk / Porcelain Neovim theme via %1").arg("https://github.com/sebastienrousseau/dotfiles"))
+                    descriptionColor: root.templateDescriptionColor("nvim")
                     checked: SettingsData.matugenTemplateNeovim
                     onToggled: checked => SettingsData.set("matugenTemplateNeovim", checked)
                 }
@@ -571,8 +571,8 @@ Item {
                     tags: ["matugen", "alacritty", "terminal", "template"]
                     settingKey: "matugenTemplateAlacritty"
                     text: "Alacritty"
-                    description: root.getTemplateDescription("alacritty", "")
-                    descriptionColor: root.getTemplateDescriptionColor("alacritty")
+                    description: root.templateDescription("alacritty", "")
+                    descriptionColor: root.templateDescriptionColor("alacritty")
                     checked: SettingsData.matugenTemplateAlacritty
                     onToggled: checked => SettingsData.set("matugenTemplateAlacritty", checked)
                 }
@@ -583,8 +583,8 @@ Item {
                     tags: ["matugen", "wezterm", "terminal", "template"]
                     settingKey: "matugenTemplateWezterm"
                     text: "WezTerm"
-                    description: root.getTemplateDescription("wezterm", "")
-                    descriptionColor: root.getTemplateDescriptionColor("wezterm")
+                    description: root.templateDescription("wezterm", "")
+                    descriptionColor: root.templateDescriptionColor("wezterm")
                     checked: SettingsData.matugenTemplateWezterm
                     onToggled: checked => SettingsData.set("matugenTemplateWezterm", checked)
                 }
@@ -595,8 +595,8 @@ Item {
                     tags: ["matugen", "dgop", "template"]
                     settingKey: "matugenTemplateDgop"
                     text: "dgop"
-                    description: root.getTemplateDescription("dgop", "")
-                    descriptionColor: root.getTemplateDescriptionColor("dgop")
+                    description: root.templateDescription("dgop", "")
+                    descriptionColor: root.templateDescriptionColor("dgop")
                     checked: SettingsData.matugenTemplateDgop
                     onToggled: checked => SettingsData.set("matugenTemplateDgop", checked)
                 }
@@ -607,8 +607,8 @@ Item {
                     tags: ["matugen", "kcolorscheme", "kde", "template"]
                     settingKey: "matugenTemplateKcolorscheme"
                     text: "KColorScheme"
-                    description: root.getTemplateDescription("kcolorscheme", "")
-                    descriptionColor: root.getTemplateDescriptionColor("kcolorscheme")
+                    description: root.templateDescription("kcolorscheme", "")
+                    descriptionColor: root.templateDescriptionColor("kcolorscheme")
                     checked: SettingsData.matugenTemplateKcolorscheme
                     onToggled: checked => SettingsData.set("matugenTemplateKcolorscheme", checked)
                 }
@@ -619,8 +619,8 @@ Item {
                     tags: ["matugen", "vscode", "code", "template"]
                     settingKey: "matugenTemplateVscode"
                     text: "VS Code"
-                    description: root.getTemplateDescription("vscode", I18n.tr("Requires the DMS Theme extension from the editor marketplace", "vscode matugen template description"))
-                    descriptionColor: root.getTemplateDescriptionColor("vscode")
+                    description: root.templateDescription("vscode", I18n.tr("Requires the DMS Theme extension from the editor marketplace", "vscode matugen template description"))
+                    descriptionColor: root.templateDescriptionColor("vscode")
                     checked: SettingsData.matugenTemplateVscode
                     onToggled: checked => SettingsData.set("matugenTemplateVscode", checked)
                 }
@@ -631,8 +631,8 @@ Item {
                     tags: ["matugen", "emacs", "template"]
                     settingKey: "matugenTemplateEmacs"
                     text: "Emacs"
-                    description: root.getTemplateDescription("emacs", "")
-                    descriptionColor: root.getTemplateDescriptionColor("emacs")
+                    description: root.templateDescription("emacs", "")
+                    descriptionColor: root.templateDescriptionColor("emacs")
                     checked: SettingsData.matugenTemplateEmacs
                     onToggled: checked => SettingsData.set("matugenTemplateEmacs", checked)
                 }
@@ -643,8 +643,8 @@ Item {
                     tags: ["matugen", "zed", "template"]
                     settingKey: "matugenTemplateZed"
                     text: "Zed"
-                    description: root.getTemplateDescription("zed", "")
-                    descriptionColor: root.getTemplateDescriptionColor("zed")
+                    description: root.templateDescription("zed", "")
+                    descriptionColor: root.templateDescriptionColor("zed")
                     checked: SettingsData.matugenTemplateZed
                     onToggled: checked => SettingsData.set("matugenTemplateZed", checked)
                 }

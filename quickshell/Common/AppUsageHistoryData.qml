@@ -78,7 +78,7 @@ Singleton {
         saveSettings();
     }
 
-    function getRankedApps() {
+    function rankedApps() {
         var apps = [];
         for (var appId in appUsageRanking) {
             var appData = appUsageRanking[appId];

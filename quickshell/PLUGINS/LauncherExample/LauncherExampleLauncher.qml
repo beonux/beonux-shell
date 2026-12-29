@@ -22,6 +22,7 @@ Item {
     }
 
     // Required function: Get items for launcher
+    // Name asked for by plugins
     function getItems(query) {
         const baseItems = [
             {

@@ -132,7 +132,7 @@ Singleton {
         _probing = true;
         const revision = _probeRevision;
         const script = `v=$(sed -n 's/^gtk-icon-theme-name *= *//p' "\${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0/settings.ini" 2>/dev/null | head -1)
-[ -z "$v" ] && v=$(${GSettings.getCmd("org.gnome.desktop.interface", "icon-theme")})
+[ -z "$v" ] && v=$(${GSettings.commandToRead("org.gnome.desktop.interface", "icon-theme")})
 printf '%s' "$v" | tr -d "'\\""`;
 
         Proc.runCommand(null, ["sh", "-c", script], (out, code) => {

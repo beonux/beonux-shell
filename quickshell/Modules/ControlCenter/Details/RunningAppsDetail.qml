@@ -62,11 +62,11 @@ Item {
                         readonly property string appId: modelData?.appId ?? ""
                         readonly property string appName: {
                             root._desktopEntriesRevision;
-                            return Paths.getAppName(appId, appId ? DesktopEntries.heuristicLookup(appId) : null);
+                            return Paths.appNameFor(appId, appId ? DesktopEntries.heuristicLookup(appId) : null);
                         }
                         readonly property var placement: CompositorService.toplevelPlacement(modelData)
                         readonly property string workspaceLabel: placement.workspace ? I18n.tr("Workspace %1", "control center running app row, %1 is a workspace number or name").arg(placement.workspace) : ""
-                        readonly property string outputLabel: Quickshell.screens.length > 1 ? (SettingsData.getScreenDisplayName(Quickshell.screens.find(screen => screen.name === placement.output)) || placement.output) : ""
+                        readonly property string outputLabel: Quickshell.screens.length > 1 ? (SettingsData.screenDisplayName(Quickshell.screens.find(screen => screen.name === placement.output)) || placement.output) : ""
 
                         title: modelData?.title || appName
                         subtitle: [modelData?.title ? appName : "", workspaceLabel, outputLabel].filter(text => text !== "").join(" · ")

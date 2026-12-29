@@ -56,7 +56,7 @@ Rectangle {
 
         StyledText {
             width: parent.width
-            text: WeatherService.getWeatherCondition(root.weather.wCode)
+            text: WeatherService.weatherCondition(root.weather.wCode)
             color: toneColors.contentColor
             font.pixelSize: Theme.fontSizeLarge
             wrapMode: Text.WordWrap
@@ -150,7 +150,7 @@ Rectangle {
 
         DIcon {
             anchors.centerIn: parent
-            name: WeatherService.getWeatherIcon(root.weather.wCode, root.weather.isDay)
+            name: WeatherService.weatherIcon(root.weather.wCode, root.weather.isDay)
             size: parent.width / 2
             color: Theme.onPrimary
         }

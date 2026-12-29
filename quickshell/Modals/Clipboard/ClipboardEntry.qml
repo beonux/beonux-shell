@@ -23,9 +23,9 @@ DListItem {
     property bool _holdReady: false
     property point _pressPos: Qt.point(0, 0)
 
-    readonly property string entryType: modal ? modal.getEntryType(entry) : "text"
-    readonly property string entryPreview: modal ? modal.getEntryPreview(entry) : ""
-    readonly property var pinnedDuplicateEntry: !entry.pinned ? ClipboardService.getPinnedEntryByHash(entry.hash) : null
+    readonly property string entryType: modal ? modal.entryTypeFor(entry) : "text"
+    readonly property string entryPreview: modal ? modal.entryPreviewFor(entry) : ""
+    readonly property var pinnedDuplicateEntry: !entry.pinned ? ClipboardService.pinnedEntryByHash(entry.hash) : null
     readonly property bool hasPinnedDuplicate: pinnedDuplicateEntry !== null
     readonly property bool effectivePinned: entry.pinned || hasPinnedDuplicate
     readonly property var visibleEntryActions: SettingsData.clipboardVisibleEntryActions || ["pin", "edit", "delete"]

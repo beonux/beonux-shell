@@ -77,7 +77,7 @@ SettingsCard {
         return String(v);
     }
 
-    function addrGenLabel(v) {
+    function addressGenerationLabel(v) {
         switch (v) {
         case 3:
             return I18n.tr("Default");
@@ -305,10 +305,10 @@ SettingsCard {
         text: I18n.tr("Address generation", "IPv6 interface identifier mode")
         choices: [3, 0, 1].map(v => ({
                     "value": v,
-                    "label": root.addrGenLabel(v)
+                    "label": root.addressGenerationLabel(v)
                 }))
         stored: root.section["addr-gen-mode"] ?? 3
-        labelFor: v => root.addrGenLabel(v)
+        labelFor: v => root.addressGenerationLabel(v)
         onPicked: value => root.write("addr-gen-mode", value, 3)
     }
 

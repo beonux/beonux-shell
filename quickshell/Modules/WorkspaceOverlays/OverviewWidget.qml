@@ -12,7 +12,7 @@ Item {
     required property var panelWindow
     required property bool overviewOpen
     readonly property HyprlandMonitor monitor: Hyprland.monitorFor(panelWindow.screen)
-    readonly property real dpr: CompositorService.getScreenScale(panelWindow.screen)
+    readonly property real dpr: CompositorService.screenScaleFor(panelWindow.screen)
     readonly property int workspacesShown: SettingsData.overviewRows * SettingsData.overviewColumns
     readonly property alias windowMenuWindow: windowMenu.contextWindow
 
@@ -114,7 +114,7 @@ Item {
 
     readonly property int effectiveColumns: SettingsData.overviewColumns
 
-    function getWorkspaceMonitorName(workspaceId) {
+    function workspaceMonitorNameFor(workspaceId) {
         if (!allWorkspaces || !workspaceId)
             return "";
         try {
@@ -172,7 +172,7 @@ Item {
         };
     }
 
-    function getWorkspaceViewportBounds(workspaceId, cellWidth, cellHeight) {
+    function workspaceViewportBounds(workspaceId, cellWidth, cellHeight) {
         const ipc = monitorIpcForWorkspace(workspaceId) ?? {};
         const logical = monitorLogicalSize(ipc);
         const reserved = ipc.reserved || [0, 0, 0, 0];
@@ -418,7 +418,7 @@ Item {
                     readonly property var workspaceCell: root.cellForWorkspace(windowWorkspaceId)
                     readonly property real contentWidth: workspaceCell.width - root.workspaceBorderWidth * 2
                     readonly property real contentHeight: workspaceCell.height - root.workspaceBorderWidth * 2
-                    readonly property var workspaceBounds: root.getWorkspaceViewportBounds(windowWorkspaceId, contentWidth, contentHeight)
+                    readonly property var workspaceBounds: root.workspaceViewportBounds(windowWorkspaceId, contentWidth, contentHeight)
 
                     toplevel: modelData
                     scale: root.scale
@@ -519,7 +519,7 @@ Item {
                     readonly property var cell: root.gridLayout.cells[index] ?? null
                     property int workspaceValue: cell?.id ?? -1
                     property bool workspaceExists: (root.allWorkspaceIds && workspaceValue > 0) ? root.allWorkspaceIds.includes(workspaceValue) : false
-                    property string workspaceMonitorName: (workspaceValue > 0) ? root.getWorkspaceMonitorName(workspaceValue) : ""
+                    property string workspaceMonitorName: (workspaceValue > 0) ? root.workspaceMonitorNameFor(workspaceValue) : ""
 
                     x: cell?.x ?? 0
                     y: cell?.y ?? 0

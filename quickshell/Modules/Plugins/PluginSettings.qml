@@ -281,7 +281,7 @@ Item {
                         DToggle {
                             required property var modelData
                             width: parent.width
-                            text: SettingsData.getScreenDisplayName(modelData)
+                            text: SettingsData.screenDisplayName(modelData)
                             description: modelData.width + "×" + modelData.height
                             checked: {
                                 const prefs = root.loadValue("displayPreferences", ["all"]);

@@ -55,8 +55,8 @@ Column {
         SettingsToggleRow {
             required property var modelData
 
-            text: SettingsData.getScreenDisplayName(modelData)
-            description: modelData.width + "×" + modelData.height + " · " + (SettingsData.displayNameMode === "system" ? (SettingsData.getScreenModel(modelData) || I18n.tr("Unknown Model")) : modelData.name)
+            text: SettingsData.screenDisplayName(modelData)
+            description: modelData.width + "×" + modelData.height + " · " + (SettingsData.displayNameMode === "system" ? (SettingsData.screenModelFor(modelData) || I18n.tr("Unknown Model")) : modelData.name)
             enabled: !root.localAllDisplays
             checked: root.localAllDisplays || SettingsData.isScreenInPreferences(modelData, root.displayPreferences)
             onToggled: checked => {

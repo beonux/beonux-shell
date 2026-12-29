@@ -1,34 +1,34 @@
 .pragma library
 
-function _num(v) {
+function numberOrNull(v) {
     return (v === null || v === undefined || Number.isNaN(v)) ? null : v;
 }
 
 // Value behind a sort/column key; null when the field is absent.
 function rawValue(key, row) {
     switch (key) {
-    case "cpu": return _num(row.cpu);
-    case "memory": return _num(row.memoryKB);
-    case "gpu": return _num(row.gpu);
-    case "vram": return _num(row.vramKB);
-    case "diskRead": return _num(row.diskRead);
-    case "diskWrite": return _num(row.diskWrite);
+    case "cpu": return numberOrNull(row.cpu);
+    case "memory": return numberOrNull(row.memoryKB);
+    case "gpu": return numberOrNull(row.gpu);
+    case "vram": return numberOrNull(row.vramKB);
+    case "diskRead": return numberOrNull(row.diskRead);
+    case "diskWrite": return numberOrNull(row.diskWrite);
     case "disk": {
-        const r = _num(row.diskRead), w = _num(row.diskWrite);
+        const r = numberOrNull(row.diskRead), w = numberOrNull(row.diskWrite);
         return (r === null && w === null) ? null : (r ?? 0) + (w ?? 0);
     }
     case "net": {
-        const rx = _num(row.netRx), tx = _num(row.netTx);
+        const rx = numberOrNull(row.netRx), tx = numberOrNull(row.netTx);
         return (rx === null && tx === null) ? null : (rx ?? 0) + (tx ?? 0);
     }
-    case "gpuVideo": return _num(row.gpuVideo);
-    case "netRx": return _num(row.netRx);
-    case "netTx": return _num(row.netTx);
+    case "gpuVideo": return numberOrNull(row.gpuVideo);
+    case "netRx": return numberOrNull(row.netRx);
+    case "netTx": return numberOrNull(row.netTx);
     case "status": return row.status ? row.status : null;
-    case "threads": return _num(row.threads);
-    case "nice": return _num(row.nice);
-    case "cpuTime": return _num(row.pticks);
-    case "pid": return _num(row.pid);
+    case "threads": return numberOrNull(row.threads);
+    case "nice": return numberOrNull(row.nice);
+    case "cpuTime": return numberOrNull(row.pticks);
+    case "pid": return numberOrNull(row.pid);
     case "name": return (row.appName || row.command || "").toLowerCase();
     case "user": return row.username ? row.username : null;
     }

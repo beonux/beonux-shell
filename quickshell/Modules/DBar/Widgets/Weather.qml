@@ -30,7 +30,7 @@ BasePill {
                 spacing: 1
 
                 DIcon {
-                    name: WeatherService.getWeatherIcon(WeatherService.weather.wCode)
+                    name: WeatherService.weatherIcon(WeatherService.weather.wCode)
                     size: Theme.barIconSize(root.barThickness, -6, root.barConfig?.maximizeWidgetIcons, root.barConfig?.iconScale)
                     color: Theme.widgetIconColor
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -57,7 +57,7 @@ BasePill {
                 spacing: Theme.spacingXS
 
                 DIcon {
-                    name: WeatherService.getWeatherIcon(WeatherService.weather.wCode)
+                    name: WeatherService.weatherIcon(WeatherService.weather.wCode)
                     size: Theme.barIconSize(root.barThickness, -6, root.barConfig?.maximizeWidgetIcons, root.barConfig?.iconScale)
                     color: Theme.widgetIconColor
                     anchors.verticalCenter: parent.verticalCenter

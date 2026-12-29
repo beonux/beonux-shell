@@ -113,7 +113,7 @@ Item {
 
                 DIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    name: WeatherService.getWeatherIcon(column.modelData.wCode || 0, column.modelData.isDay ?? true)
+                    name: WeatherService.weatherIcon(column.modelData.wCode || 0, column.modelData.isDay ?? true)
                     size: Theme.iconSize
                     color: column.current ? Theme.primary : Theme.onSurfaceVariant
                 }

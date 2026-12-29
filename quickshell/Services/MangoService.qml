@@ -314,12 +314,12 @@ Singleton {
         root.windows = data.clients;
     }
 
-    function getOutputState(outputName) {
+    function outputStateFor(outputName) {
         return (outputs && outputs[outputName]) ? outputs[outputName] : null;
     }
 
-    function getActiveTags(outputName) {
-        const output = getOutputState(outputName);
+    function activeTagsFor(outputName) {
+        const output = outputStateFor(outputName);
         if (!output || !output.tags)
             return [];
         return output.tags.filter(tag => tag.state === 1).map(tag => tag.tag);
@@ -327,7 +327,7 @@ Singleton {
 
     // mango reports active_tags=[0] (no real tag selected) while the overview is open.
     function isOutputInOverview(outputName) {
-        const output = getOutputState(outputName);
+        const output = outputStateFor(outputName);
         if (!output)
             return false;
         if (output.inOverview !== undefined)
@@ -336,8 +336,8 @@ Singleton {
         return at.length === 0 || at.every(t => t === 0);
     }
 
-    function getVisibleTags(outputName) {
-        const output = getOutputState(outputName);
+    function visibleTagsFor(outputName) {
+        const output = outputStateFor(outputName);
         if (!output || !output.tags)
             return [];
         if (isOutputInOverview(outputName))
@@ -350,7 +350,7 @@ Singleton {
         return Array.from(visibleTags).sort((a, b) => a - b);
     }
 
-    function getOutputScale(outputName) {
+    function outputScaleFor(outputName) {
         return displayScales[outputName];
     }
 
@@ -540,7 +540,7 @@ Singleton {
     }
 
     function dispatchOnOutput(outputName, command) {
-        if (!outputName || !getOutputState(outputName))
+        if (!outputName || !outputStateFor(outputName))
             return;
         // Always queue the focus: IPC snapshots can lag behind earlier commands.
         dispatch("focusmon," + outputName);
@@ -607,7 +607,7 @@ Singleton {
         target: SettingsData
         enabled: CompositorService.isMango
         function onBarConfigsChanged() {
-            const newGaps = Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4));
+            const newGaps = Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4));
             if (newGaps === root._lastGapValue)
                 return;
             root._lastGapValue = newGaps;
@@ -674,7 +674,7 @@ Singleton {
         if (!CompositorService.isMango || !SettingsData._hasLoaded)
             return;
 
-        const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)) : 4;
+        const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4)) : 4;
         const defaultBorderSize = 2;
 
         const cornerRadius = Theme.windowRadius;

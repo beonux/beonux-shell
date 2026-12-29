@@ -109,7 +109,7 @@ Item {
 
         DMenuItem {
             readonly property bool autoOverflow: root.bar?.isAutoOverflowTrayItem(root.trayItem) ?? false
-            readonly property string itemKey: TrayMenuManager.getTrayItemKey(root.trayItem)
+            readonly property string itemKey: TrayMenuManager.trayItemKey(root.trayItem)
             readonly property bool manuallyHidden: root.bar ? root.bar.isManualHiddenTrayItem(root.trayItem) : SessionData.isHiddenTrayId(itemKey)
 
             visible: entryStack.count === 0

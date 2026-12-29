@@ -25,15 +25,15 @@ Item {
         SessionData.set("notificationKeyHintsShown", showKeyboardHints);
     }
 
-    function getStartOfDay(date) {
+    function startOfDay(date) {
         const d = new Date(date);
         d.setHours(0, 0, 0, 0);
         return d;
     }
 
-    function getFilterRange(key) {
+    function filterRange(key) {
         const now = new Date();
-        const startOfToday = getStartOfDay(now);
+        const startOfToday = startOfDay(now);
         const startOfYesterday = new Date(startOfToday.getTime() - 86400000);
 
         switch (key) {
@@ -60,7 +60,7 @@ Item {
         case "older":
             return {
                 start: null,
-                end: getOlderCutoff()
+                end: olderCutoff()
             };
         case "7d":
             return {
@@ -81,7 +81,7 @@ Item {
     }
 
     function countForFilter(key) {
-        const range = getFilterRange(key);
+        const range = filterRange(key);
         if (!range.start && !range.end)
             return NotificationService.historyList.length;
         return NotificationService.historyList.filter(n => {
@@ -146,14 +146,14 @@ Item {
         return filter.maxDays <= retention;
     }
 
-    function getOlderCutoff() {
+    function olderCutoff() {
         const retention = SettingsData.notificationHistoryMaxAgeDays;
         const now = new Date();
         if (retention === 0 || retention > 30)
             return new Date(now.getTime() - 30 * 86400000);
         if (retention >= 7)
             return new Date(now.getTime() - 7 * 86400000);
-        const startOfToday = getStartOfDay(now);
+        const startOfToday = startOfDay(now);
         return new Date(startOfToday.getTime() - 86400000);
     }
 
@@ -188,8 +188,8 @@ Item {
             selectedFilterKey = "all";
     }
 
-    function getFilteredHistory() {
-        const range = getFilterRange(selectedFilterKey);
+    function filteredHistory() {
+        const range = filterRange(selectedFilterKey);
         if (!range.start && !range.end)
             return NotificationService.historyList;
         return NotificationService.historyList.filter(n => {
@@ -202,7 +202,7 @@ Item {
         });
     }
 
-    function getChipIndex() {
+    function chipIndex() {
         for (let i = 0; i < visibleFilters.length; i++) {
             if (visibleFilters[i].key === selectedFilterKey)
                 return i;
@@ -233,7 +233,7 @@ Item {
             id: filterChips
             width: parent.width
             visible: root.visibleFilters.length > 1
-            currentIndex: root.getChipIndex()
+            currentIndex: root.chipIndex()
             showCounts: true
             model: root.visibleFilters
             onSelectionChanged: index => {
@@ -257,7 +257,7 @@ Item {
 
             model: ScriptModel {
                 id: historyModel
-                values: root.getFilteredHistory()
+                values: root.filteredHistory()
                 objectProp: "id"
             }
 

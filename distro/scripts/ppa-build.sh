@@ -132,7 +132,7 @@ fi
 success "GPG key found"
 
 # Function to get PPA name from package name
-get_ppa_name() {
+ppa_name_of() {
     local pkg="$1"
     case "$pkg" in
         dms) echo "dms" ;;
@@ -215,7 +215,7 @@ if [ -f "$WORK_PACKAGE_DIR/debian/files" ]; then
 fi
 
 cd "$WORK_PACKAGE_DIR"
-get_latest_tag() {
+newest_tag_of() {
     local repo="$1"
     # Get the latest tag, sorted by version
     git ls-remote --tags --refs --sort='-v:refname' "https://github.com/$repo.git" | head -n1 | awk -F/ '{print $NF}' | sed 's/^v//'
@@ -258,7 +258,7 @@ if [ "$IS_GIT_PACKAGE" = false ] && [ -n "$GIT_REPO" ]; then
     info "Detected stable package: $PACKAGE_NAME"
     info "Fetching latest tag from $GIT_REPO..."
 
-    LATEST_TAG=$(get_latest_tag "$GIT_REPO")
+    LATEST_TAG=$(newest_tag_of "$GIT_REPO")
     if [ -n "$LATEST_TAG" ]; then
         SOURCE_FORMAT=$(head -1 debian/source/format 2>/dev/null || echo "3.0 (quilt)")
         CURRENT_VERSION=$(dpkg-parsechangelog -S Version 2>/dev/null || echo "")
@@ -278,7 +278,7 @@ if [ "$IS_GIT_PACKAGE" = false ] && [ -n "$GIT_REPO" ]; then
         fi
 
         # Check if this version already exists in PPA (for stable packages, use exact match)
-        PPA_NAME=$(get_ppa_name "$PACKAGE_NAME")
+        PPA_NAME=$(ppa_name_of "$PACKAGE_NAME")
         if [[ -n "$PPA_NAME" ]]; then
             info "Checking if version $NEW_VERSION already exists in PPA..."
             if [[ -z "${REBUILD_RELEASE:-}" ]]; then
@@ -417,7 +417,7 @@ if [ "$IS_GIT_PACKAGE" = true ] && [ -n "$GIT_REPO" ]; then
         BASE_VERSION="${UPSTREAM_VERSION}+git${GIT_COMMIT_COUNT}.${GIT_COMMIT_HASH}"
 
         # EARLY VERSION CHECK
-        PPA_NAME=$(get_ppa_name "$PACKAGE_NAME")
+        PPA_NAME=$(ppa_name_of "$PACKAGE_NAME")
         if [[ -n "$PPA_NAME" ]]; then
             if [[ -z "${REBUILD_RELEASE:-}" ]]; then
                 info "Checking if commit $GIT_COMMIT_HASH already exists in PPA..."

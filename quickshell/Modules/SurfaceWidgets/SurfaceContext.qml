@@ -70,7 +70,7 @@ QtObject {
         const spacing = config?.spacing ?? 4;
         const triggerWidth = width ?? (visual ? (isVertical ? visual.height : visual.width) : item.visualWidth ?? item.width);
         return {
-            trigger: SettingsData.getPopupTriggerPosition(point, screen, thickness, triggerWidth, spacing, position, config),
+            trigger: SettingsData.popupTriggerPosition(point, screen, thickness, triggerWidth, spacing, position, config),
             screen,
             section: section || item.section || "center",
             position,

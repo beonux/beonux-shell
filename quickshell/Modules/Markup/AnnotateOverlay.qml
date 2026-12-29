@@ -20,7 +20,7 @@ Scope {
     signal dismissed
 
     function start() {
-        screenName = CompositorService.getFocusedScreen()?.name ?? "";
+        screenName = CompositorService.currentFocusedScreen()?.name ?? "";
         return screenName !== "";
     }
 

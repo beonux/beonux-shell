@@ -3598,7 +3598,7 @@ const DMS_AMOUNT_LABELS = {
     "brightness decrement": "Brightness Down"
 };
 
-function getDmsAmountLabel(action) {
+function dmsAmountLabel(action) {
     var parsed = parseDmsActionArgs(action);
     var label = DMS_AMOUNT_LABELS[parsed.base];
     if (!label)
@@ -3609,15 +3609,15 @@ function getDmsAmountLabel(action) {
     return label + " (" + amount + "%)";
 }
 
-function getActionTypes() {
+function currentActionTypes() {
     return ACTION_TYPES;
 }
 
-function getDmsActionArgs() {
+function dmsActionArgs() {
     return DMS_ACTION_ARGS;
 }
 
-function getDmsActions(isNiri, isHyprland) {
+function dmsActionsFor(isNiri, isHyprland) {
     const result = [];
     for (let i = 0; i < DMS_ACTIONS.length; i++) {
         const action = DMS_ACTIONS[i];
@@ -3628,7 +3628,7 @@ function getDmsActions(isNiri, isHyprland) {
     return result;
 }
 
-function getCompositorCategories(compositor) {
+function compositorCategories(compositor) {
     var actions = COMPOSITOR_ACTIONS[compositor];
     if (!actions)
         return [];
@@ -3636,7 +3636,7 @@ function getCompositorCategories(compositor) {
 }
 
 // next names the niri capability an entry needs; supports answers for one of them.
-function getCompositorActions(compositor, category, supports) {
+function compositorActions(compositor, category, supports) {
     var actions = COMPOSITOR_ACTIONS[compositor];
     if (!actions)
         return [];
@@ -3646,7 +3646,7 @@ function getCompositorActions(compositor, category, supports) {
     });
 }
 
-function getCategoryOrder() {
+function currentCategoryOrder() {
     return CATEGORY_ORDER;
 }
 
@@ -3672,11 +3672,11 @@ function findCompositorAction(compositor, actionId) {
     return null;
 }
 
-function getActionLabel(action, compositor) {
+function actionLabelFor(action, compositor) {
     if (!action)
         return "";
 
-    var amountLabel = getDmsAmountLabel(action);
+    var amountLabel = dmsAmountLabel(action);
     if (amountLabel)
         return amountLabel;
 
@@ -3711,7 +3711,7 @@ function getActionLabel(action, compositor) {
     return action;
 }
 
-function getActionType(action) {
+function actionTypeFor(action) {
     if (!action)
         return "compositor";
     if (isDmsAction(action))
@@ -3830,14 +3830,14 @@ function parseShellCommand(action) {
     return "";
 }
 
-function getShellFromAction(action) {
+function shellFromAction(action) {
     if (!action)
         return "sh";
     var match = action.match(/^spawn (\w+) -c /);
     return match ? match[1] : "sh";
 }
 
-function getActionArgConfig(compositor, action) {
+function actionArgConfig(compositor, action) {
     if (!action)
         return null;
 

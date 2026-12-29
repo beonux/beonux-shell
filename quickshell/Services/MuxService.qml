@@ -35,14 +35,14 @@ Singleton {
             "xfce4-terminal": ["-e"]
         })
 
-    function getTerminalFlag(terminal) {
+    function terminalFlag(terminal) {
         return terminalFlags[terminal] ?? ["-e"];
     }
 
     readonly property string terminal: SessionData.resolveTerminal() || "ghostty"
 
     function _terminalPrefix() {
-        return [terminal].concat(getTerminalFlag(terminal));
+        return [terminal].concat(terminalFlag(terminal));
     }
 
     Process {

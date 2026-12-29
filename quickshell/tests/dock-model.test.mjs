@@ -29,7 +29,7 @@ test("pin reorder uses actual items around launcher and overflow boundaries", ()
 
 test("compositor window identity survives reorder and rejects null", () => {
     const service = readFileSync(new URL("../Services/CompositorService.qml", import.meta.url), "utf8");
-    const code = service.slice(service.indexOf("    function windowKey("), service.indexOf("    function getFocusedScreenName("));
+    const code = service.slice(service.indexOf("    function windowKey("), service.indexOf("    function nameOfFocusedScreen("));
     const live = [];
     const context = vm.createContext({ _windowKeys: [], _windowSerial: 0, ToplevelManager: { toplevels: { values: live } } });
     vm.runInContext(code, context);

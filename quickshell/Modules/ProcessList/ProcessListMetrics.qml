@@ -286,7 +286,7 @@ Singleton {
         return ProcessIcons.PROGRAM_ICONS.find(r => r.programs.includes(name));
     }
 
-    // Exact names only: the app id search behind Paths.getAppIcon matches parts of words, so "sh" finds any Exec line with "share" in it.
+    // Exact names only: the app id search behind Paths.appIconFor matches parts of words, so "sh" finds any Exec line with "share" in it.
     // Theme lookups aren't exact for names with a dash: "start-hyprland" falls back to the unrelated "start" icon.
     function programIcon(program) {
         if (Paths.moddedAppId(program) !== program)
@@ -331,7 +331,7 @@ Singleton {
         const command = process?.command ?? "";
         const key = [entry?.id, program, command].join("\n");
         if (!memo.icons.has(key))
-            memo.icons.set(key, (entry ? Paths.getAppIcon(entry.id, entry) : "") || programIcon(command) || (program !== command ? programIcon(program) : ""));
+            memo.icons.set(key, (entry ? Paths.appIconFor(entry.id, entry) : "") || programIcon(command) || (program !== command ? programIcon(program) : ""));
         return memo.icons.get(key);
     }
 

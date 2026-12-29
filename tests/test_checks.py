@@ -68,7 +68,7 @@ class TestChecks(unittest.TestCase):
         self.assertIn(words, self.check(check))
         (self.copy / name).write_text(before, encoding="utf-8")
 
-    def test_diagrams(self) -> None:
+    def test_each_fault_of_a_diagram_is_found(self) -> None:
         """Every fault that the diagram standard names is found."""
         page = self.copy / "docs" / "drawing.md"
         page.parent.mkdir(exist_ok=True)
@@ -84,7 +84,7 @@ class TestChecks(unittest.TestCase):
             self.complains("check-diagrams.py", "docs/drawing.md", old, new, words)
         self.complains("check-diagrams.py", ".standards-version", "v", "", "needs a release")
 
-    def test_readme(self) -> None:
+    def test_each_fault_of_the_readme_is_found(self) -> None:
         """Every fault that the README check knows is found."""
         self.assertEqual(self.check("check-readme.py"), "")
         for old, new, words in (
@@ -99,7 +99,7 @@ class TestChecks(unittest.TestCase):
         ):
             self.complains("check-readme.py", "README.md", old, new, words)
 
-    def test_pictures(self) -> None:
+    def test_a_picture_of_another_size_is_found(self) -> None:
         """A picture of another kind or size is found."""
         for name, content, words in (
             (".github/demo.gif", b"GIF89a" + bytes(4), "3840 × 2160 demo"),
@@ -114,7 +114,7 @@ class TestChecks(unittest.TestCase):
             picture.unlink()
             picture.symlink_to(right)
 
-    def test_programs_start(self) -> None:
+    def test_both_reports_end_well_by_themselves(self) -> None:
         """The two reports end well when they are started by themselves."""
         names = ("observability.py", "sbom.py")
         for path in filter(Path.is_file, (ROOT / "scripts" / name for name in names)):

@@ -21,6 +21,7 @@ Item {
         }
     ]
 
+    // Name asked for by plugins
     function getItems(query) {
         if (!query || query.length === 0) return allItems
 

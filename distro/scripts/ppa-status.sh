@@ -17,7 +17,7 @@ DISTRO_SERIES_LIST=(resolute stonking)
 ALL_PACKAGES=(dms dms-git)
 
 # Function to get PPA name for a package
-get_ppa_name() {
+ppa_name_of() {
     local pkg="$1"
     case "$pkg" in
         dms) echo "dms" ;;
@@ -62,7 +62,7 @@ if [[ -n "$PACKAGE_INPUT" ]] && [[ "$PACKAGE_INPUT" != "all" ]]; then
     if [[ -n "$PPA_INPUT" ]]; then
         PPAS=("$PPA_INPUT")
     else
-        PPAS=("$(get_ppa_name "$PACKAGE_INPUT")")
+        PPAS=("$(ppa_name_of "$PACKAGE_INPUT")")
     fi
 elif [[ -n "$PPA_INPUT" ]]; then
     # Check all packages in specific PPA
@@ -75,7 +75,7 @@ else
 fi
 
 # Function to get build status color and symbol
-get_status_display() {
+status_as_text() {
     local status="$1"
     case "$status" in
         "Successfully built")
@@ -114,7 +114,7 @@ for PPA_NAME in "${PPAS[@]}"; do
 
     for pkg in "${PACKAGES[@]}"; do
         # Only check packages that belong to this PPA
-        PKG_PPA=$(get_ppa_name "$pkg")
+        PKG_PPA=$(ppa_name_of "$pkg")
         if [[ "$PKG_PPA" != "$PPA_NAME" ]]; then
             continue
         fi
@@ -176,7 +176,7 @@ for PPA_NAME in "${PPAS[@]}"; do
                     echo "$BUILDS" | jq -r '.entries[] | "\(.arch_tag) \(.buildstate)"' 2>/dev/null | while read -r line; do
                         ARCH=$(echo "$line" | awk '{print $1}')
                         BUILD_STATUS=$(echo "$line" | cut -d' ' -f2-)
-                        DISPLAY=$(get_status_display "$BUILD_STATUS")
+                        DISPLAY=$(status_as_text "$BUILD_STATUS")
                         echo "    $ARCH: $DISPLAY"
                     done
                 fi
@@ -199,7 +199,7 @@ for PPA_NAME in "${PPAS[@]}"; do
                     VER=$(echo "$line" | awk '{print $1}')
                     ARCH=$(echo "$line" | awk '{print $2}')
                     BUILD_STATUS=$(echo "$line" | cut -d' ' -f3-)
-                    DISPLAY=$(get_status_display "$BUILD_STATUS")
+                    DISPLAY=$(status_as_text "$BUILD_STATUS")
                     echo "    $VER ($ARCH): $DISPLAY"
                 done
             fi

@@ -100,7 +100,7 @@ Item {
                             return;
                         }
                         root.expandedVpnUuid = modelData.uuid;
-                        VPNService.getConfig(modelData.uuid);
+                        VPNService.fetchConfig(modelData.uuid);
                     }
                     onDeleteRequested: root.deleteVpnConfirm.showWithOptions({
                         title: I18n.tr("Delete VPN"),

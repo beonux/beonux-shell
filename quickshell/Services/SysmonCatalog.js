@@ -2,7 +2,7 @@
 .import "../Common/Format.js" as Format
 .import "SysmonDevices.js" as Devices
 
-const V = (id, kind, warn, danger) => ({
+const makeCatalogValue = (id, kind, warn, danger) => ({
     id,
     kind,
     warn,
@@ -10,11 +10,11 @@ const V = (id, kind, warn, danger) => ({
 });
 
 const TYPES = {
-    cpu: [V("usage", "pct", 60, 80), V("temp", "temp", 69, 85), V("clock", "clock", null, null)],
-    memory: [V("used", "pct", 75, 90), V("swap", "pct", 50, 80)],
-    gpu: [V("usage", "pct", 70, 90), V("temp", "temp", 65, 80), V("vram", "pct", 80, 92), V("power", "power", null, null)],
-    disk: [V("space", "pct", 75, 90), V("read", "rate", null, null), V("write", "rate", null, null)],
-    net: [V("down", "rate", null, null), V("up", "rate", null, null)]
+    cpu: [makeCatalogValue("usage", "pct", 60, 80), makeCatalogValue("temp", "temp", 69, 85), makeCatalogValue("clock", "clock", null, null)],
+    memory: [makeCatalogValue("used", "pct", 75, 90), makeCatalogValue("swap", "pct", 50, 80)],
+    gpu: [makeCatalogValue("usage", "pct", 70, 90), makeCatalogValue("temp", "temp", 65, 80), makeCatalogValue("vram", "pct", 80, 92), makeCatalogValue("power", "power", null, null)],
+    disk: [makeCatalogValue("space", "pct", 75, 90), makeCatalogValue("read", "rate", null, null), makeCatalogValue("write", "rate", null, null)],
+    net: [makeCatalogValue("down", "rate", null, null), makeCatalogValue("up", "rate", null, null)]
 };
 
 // The values behind the bar widget's option rows, in the order the rows list them.

@@ -14,7 +14,7 @@ LabelOSD {
     property string workspaceLabel: ""
     property var lastActiveWorkspaceId: null
 
-    readonly property var activeWorkspace: root.getActiveWorkspace()
+    readonly property var activeWorkspace: root.shownWorkspace()
     readonly property bool useNativeWorkspace: CompositorService.hasWorkspaceIpc
     readonly property bool useExtWorkspace: {
         if (Quickshell.env("DMS_FORCE_EXTWS") === "1")
@@ -28,7 +28,7 @@ LabelOSD {
         return root.useNativeWorkspace && CompositorService.overviewActiveForScreen(root.screen?.name);
     }
 
-    function getActiveWorkspace() {
+    function shownWorkspace() {
         const screenName = root.screen?.name ?? "";
         if (root.useNativeWorkspace)
             return CompositorService.activeWorkspaceForScreen(screenName);

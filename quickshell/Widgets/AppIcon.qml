@@ -59,7 +59,7 @@ Item {
         source: {
             if (root._rendererOverride !== "" || !root.appId)
                 return "";
-            return AppSearchService.windowIcon(root.appId, root.window) || Paths.getAppIcon(root.appId, root._desktopEntry);
+            return AppSearchService.windowIcon(root.appId, root.window) || Paths.appIconFor(root.appId, root._desktopEntry);
         }
         backer.sourceSize: {
             const size = DCommon.Paths.iconSourceSize(image.source, root.iconSize, Screen.devicePixelRatio, 1);

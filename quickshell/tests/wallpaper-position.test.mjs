@@ -21,12 +21,12 @@ function createPositionHarness(opts = {}) {
         displayNameMode: opts.displayNameMode ?? "model"
     };
     const SettingsData = {
-        getScreenModelIndex: screen => layoutResolver.screenModelIndex(screen, state.screens),
-        getScreenDisplayName(screen) {
+        screenModelIndexFor: screen => layoutResolver.screenModelIndex(screen, state.screens),
+        screenDisplayName(screen) {
             if (!screen)
                 return "";
             if (state.displayNameMode === "model" && screen.model) {
-                const idx = this.getScreenModelIndex(screen);
+                const idx = this.screenModelIndexFor(screen);
                 return idx >= 0 ? `${screen.model}-${idx}` : screen.model;
             }
             return screen.name;
@@ -42,7 +42,7 @@ function createPositionHarness(opts = {}) {
         Quickshell: { get screens() { return state.screens; } },
         saveSettings() {}
     });
-    for (const fn of ["_screenByName", "_findMonitorValue", "screenMonitorKeys", "screenMonitorIdentifier", "targetWallpaperPath", "getMonitorWallpaper", "getWallpaperPosition", "setWallpaperPosition", "resetWallpaperPosition"])
+    for (const fn of ["_screenByName", "_findMonitorValue", "screenMonitorKeys", "screenMonitorIdentifier", "targetWallpaperPath", "monitorWallpaper", "wallpaperPositionFor", "setWallpaperPosition", "resetWallpaperPosition"])
         vm.runInContext(extractFn(sessionSource, fn), SessionData);
 
     const SettingsUiState = vm.createContext({
@@ -334,26 +334,26 @@ test("identical-model 1->2->1 hotplug preserves primary position and displayName
     });
 
     h.SettingsUiState.commitWallpaperPosition("DP-1", "/pics/wall.png", 22, 44, 1.6);
-    assert.deepEqual(plain(h.SessionData.getWallpaperPosition("DP-1", "/pics/wall.png")), { x: 22, y: 44, scale: 1.6 });
+    assert.deepEqual(plain(h.SessionData.wallpaperPositionFor("DP-1", "/pics/wall.png")), { x: 22, y: 44, scale: 1.6 });
 
     h.state.screens = [
         { name: "DP-1", model: "LG 27", x: 0, y: 0 },
         { name: "DP-2", model: "LG 27", x: 1920, y: 0 }
     ];
-    assert.deepEqual(plain(h.SessionData.getWallpaperPosition("DP-1", "/pics/wall.png")), { x: 22, y: 44, scale: 1.6 });
-    assert.deepEqual(plain(h.SessionData.getWallpaperPosition("DP-2", "/pics/wall.png")), { x: 50, y: 50, scale: 1 });
+    assert.deepEqual(plain(h.SessionData.wallpaperPositionFor("DP-1", "/pics/wall.png")), { x: 22, y: 44, scale: 1.6 });
+    assert.deepEqual(plain(h.SessionData.wallpaperPositionFor("DP-2", "/pics/wall.png")), { x: 50, y: 50, scale: 1 });
 
     h.SettingsUiState.commitWallpaperPosition("DP-2", "/pics/wall.png", 80, 20, 1.8);
     h.SettingsUiState.commitWallpaperPosition("DP-1", "/pics/wall.png", 77, 88, 2.4);
-    assert.deepEqual(plain(h.SessionData.getWallpaperPosition("DP-1", "/pics/wall.png")), { x: 77, y: 88, scale: 2.4 });
-    assert.deepEqual(plain(h.SessionData.getWallpaperPosition("DP-2", "/pics/wall.png")), { x: 80, y: 20, scale: 1.8 });
+    assert.deepEqual(plain(h.SessionData.wallpaperPositionFor("DP-1", "/pics/wall.png")), { x: 77, y: 88, scale: 2.4 });
+    assert.deepEqual(plain(h.SessionData.wallpaperPositionFor("DP-2", "/pics/wall.png")), { x: 80, y: 20, scale: 1.8 });
 
     h.state.screens = [{ name: "DP-1", model: "LG 27", x: 0, y: 0 }];
-    assert.deepEqual(plain(h.SessionData.getWallpaperPosition("DP-1", "/pics/wall.png")), { x: 77, y: 88, scale: 2.4 });
+    assert.deepEqual(plain(h.SessionData.wallpaperPositionFor("DP-1", "/pics/wall.png")), { x: 77, y: 88, scale: 2.4 });
 
     assert.equal(h.SettingsUiState.canUndoWallpaperPosition("DP-1", "/pics/wall.png"), true);
     h.state.displayNameMode = "system";
     assert.equal(h.SettingsUiState.canUndoWallpaperPosition("DP-1", "/pics/wall.png"), true);
     h.SettingsUiState.undoWallpaperPosition("DP-1", "/pics/wall.png");
-    assert.deepEqual(plain(h.SessionData.getWallpaperPosition("DP-1", "/pics/wall.png")), { x: 22, y: 44, scale: 1.6 });
+    assert.deepEqual(plain(h.SessionData.wallpaperPositionFor("DP-1", "/pics/wall.png")), { x: 22, y: 44, scale: 1.6 });
 });

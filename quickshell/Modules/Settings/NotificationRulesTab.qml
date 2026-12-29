@@ -102,7 +102,7 @@ Item {
         }
     ]
 
-    function getRuleOptionLabel(options, value, fallback) {
+    function ruleOptionLabel(options, value, fallback) {
         for (let i = 0; i < options.length; i++) {
             if (options[i].value === value)
                 return options[i].label;
@@ -111,7 +111,7 @@ Item {
     }
 
     function matchSummary(rule) {
-        const parts = [getRuleOptionLabel(notificationRuleFieldOptions, rule.field, notificationRuleFieldOptions[0].label), getRuleOptionLabel(notificationRuleMatchTypeOptions, rule.matchType, notificationRuleMatchTypeOptions[0].label)];
+        const parts = [ruleOptionLabel(notificationRuleFieldOptions, rule.field, notificationRuleFieldOptions[0].label), ruleOptionLabel(notificationRuleMatchTypeOptions, rule.matchType, notificationRuleMatchTypeOptions[0].label)];
         const extra = (rule.conditions || []).length;
         if (extra > 0)
             parts.push(I18n.tr("+%1 conditions", "notification rule summary, %1 is the number of extra conditions").arg(extra));
@@ -129,9 +129,9 @@ Item {
     function outcomeBadges(rule) {
         const badges = [];
         if ((rule.action || "default") !== "default")
-            badges.push(getRuleOptionLabel(notificationRuleActionOptions, rule.action, rule.action));
+            badges.push(ruleOptionLabel(notificationRuleActionOptions, rule.action, rule.action));
         if ((rule.urgency || "default") !== "default")
-            badges.push(getRuleOptionLabel(notificationRuleUrgencyOptions, rule.urgency, rule.urgency));
+            badges.push(ruleOptionLabel(notificationRuleUrgencyOptions, rule.urgency, rule.urgency));
         if (rule.bypassDnd === true)
             badges.push(I18n.tr("Allow in Do Not Disturb"));
         const remaining = remainingLabel(rule);
@@ -199,7 +199,7 @@ Item {
                     iconName: "restart_alt"
                     tooltipText: I18n.tr("Reset to default")
                     iconSize: 20
-                    visible: JSON.stringify(SettingsData.notificationRules) !== JSON.stringify(SettingsData.getDefaultNotificationRules())
+                    visible: JSON.stringify(SettingsData.notificationRules) !== JSON.stringify(SettingsData.defaultNotificationRules())
                     iconColor: Theme.surfaceVariantText
                     onClicked: SettingsData.resetNotificationRules()
                 }

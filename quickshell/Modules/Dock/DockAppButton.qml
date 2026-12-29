@@ -71,11 +71,11 @@ Item {
         }
 
         if (appData.type === "window") {
-            const toplevel = getToplevelObject();
+            const toplevel = currentToplevelObject();
             return isToplevelFocused(toplevel);
         }
         if (appData.type === "grouped" || appData.type === "folder")
-            return getGroupedToplevels().some(toplevel => isToplevelFocused(toplevel));
+            return currentGroupedToplevels().some(toplevel => isToplevelFocused(toplevel));
 
         return false;
     }
@@ -86,10 +86,10 @@ Item {
 
         switch (appData.type) {
         case "window":
-            return getToplevelObject()?.minimized === true;
+            return currentToplevelObject()?.minimized === true;
         case "grouped":
             {
-                const toplevels = getGroupedToplevels();
+                const toplevels = currentGroupedToplevels();
                 return toplevels.length > 0 && toplevels.every(t => t.minimized);
             }
         default:
@@ -108,7 +108,7 @@ Item {
         if (appData.isCoreApp && appData.coreAppData) {
             appName = appData.coreAppData.name || Paths.formatAppTitle(appData.appId);
         } else {
-            appName = Paths.getAppName(appData.appId, cachedDesktopEntry);
+            appName = Paths.appNameFor(appData.appId, cachedDesktopEntry);
         }
 
         if ((appData.type === "window" && showWindowTitle) || (appData.type === "grouped" && appData.windowTitle)) {
@@ -119,11 +119,11 @@ Item {
         return appName;
     }
 
-    function getToplevelObject() {
+    function currentToplevelObject() {
         return appData?.toplevel || null;
     }
 
-    function getGroupedToplevels() {
+    function currentGroupedToplevels() {
         return appData?.allWindows?.map(w => w.toplevel).filter(t => t !== null) || [];
     }
 
@@ -134,7 +134,7 @@ Item {
         case "window":
             return appData.toplevel ? [appData.toplevel] : [];
         case "grouped":
-            return getGroupedToplevels();
+            return currentGroupedToplevels();
         default:
             return [];
         }
@@ -168,7 +168,7 @@ Item {
         return true;
     }
 
-    function getActiveGroupedToplevelIndex(toplevels) {
+    function activeGroupedToplevelIndex(toplevels) {
         for (let i = 0; i < toplevels.length; i++) {
             if (isToplevelFocused(toplevels[i]))
                 return i;
@@ -178,11 +178,11 @@ Item {
     }
 
     function cycleGroupedToplevels() {
-        const toplevels = getGroupedToplevels();
+        const toplevels = currentGroupedToplevels();
         if (toplevels.length === 0)
             return;
 
-        const currentIndex = getActiveGroupedToplevelIndex(toplevels);
+        const currentIndex = activeGroupedToplevelIndex(toplevels);
         const nextToplevel = toplevels[(currentIndex + 1) % toplevels.length];
         if (restoreSpecialWorkspaceWindow(nextToplevel))
             return;
@@ -334,7 +334,7 @@ Item {
                 SessionService.launchDesktopEntry(pinnedEntry);
                 break;
             case "window":
-                const windowToplevel = getToplevelObject();
+                const windowToplevel = currentToplevelObject();
                 if (windowToplevel) {
                     if (restoreSpecialWorkspaceWindow(windowToplevel))
                         return;
@@ -361,7 +361,7 @@ Item {
                     }
                     SessionService.launchDesktopEntry(groupedEntry);
                 } else if (appData.windowCount === 1) {
-                    const groupedToplevel = getToplevelObject();
+                    const groupedToplevel = currentToplevelObject();
                     if (groupedToplevel) {
                         if (restoreSpecialWorkspaceWindow(groupedToplevel))
                             return;
@@ -419,10 +419,10 @@ Item {
                     appData.toplevel?.close();
                     break;
                 case "grouped":
-                    const groupedToplevels = getGroupedToplevels();
+                    const groupedToplevels = currentGroupedToplevels();
                     if (groupedToplevels.length === 0)
                         return;
-                    const activeIndex = getActiveGroupedToplevelIndex(groupedToplevels);
+                    const activeIndex = activeGroupedToplevelIndex(groupedToplevels);
                     const groupedToplevelToClose = groupedToplevels[activeIndex >= 0 ? activeIndex : 0];
                     groupedToplevelToClose?.close();
                     break;
@@ -564,7 +564,7 @@ Item {
                     if ((appData.isCoreApp && appData.coreAppData) || coreIcon.active) {
                         return "";
                     }
-                    const icon = Paths.getAppIcon(appData.appId, cachedDesktopEntry);
+                    const icon = Paths.appIconFor(appData.appId, cachedDesktopEntry);
                     return root.options.bareIcons ? IconThemeService.bareIcon(icon) : icon;
                 }
                 mipmap: true
@@ -607,7 +607,7 @@ Item {
                             if (appData.isCoreApp && appData.coreAppData) {
                                 appName = appData.coreAppData.name || appData.appId;
                             } else {
-                                appName = Paths.getAppName(appData.appId, cachedDesktopEntry);
+                                appName = Paths.appNameFor(appData.appId, cachedDesktopEntry);
                             }
                             return appName.charAt(0).toUpperCase();
                         }
@@ -682,7 +682,7 @@ Item {
                             return false;
                         if (appData.type !== "grouped" || appData.windowCount === 1)
                             return isWindowFocused;
-                        const groupToplevels = getGroupedToplevels();
+                        const groupToplevels = currentGroupedToplevels();
                         return index < groupToplevels.length && isToplevelFocused(groupToplevels[index]);
                     }
                     readonly property real baseWidth: {
@@ -749,7 +749,7 @@ Item {
                             return false;
                         if (appData.type !== "grouped" || appData.windowCount === 1)
                             return isWindowFocused;
-                        const groupToplevels = getGroupedToplevels();
+                        const groupToplevels = currentGroupedToplevels();
                         return index < groupToplevels.length && isToplevelFocused(groupToplevels[index]);
                     }
                     readonly property real baseHeight: {

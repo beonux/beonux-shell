@@ -466,7 +466,7 @@ function keyCombosConflict(a, b, modKey, modSymbol) {
     return false;
 }
 
-function getConflictingBinds(keyCombo, currentAction, allBinds, modKey, modSymbol) {
+function conflictingBinds(keyCombo, currentAction, allBinds, modKey, modSymbol) {
     if (!keyCombo)
         return [];
     var conflicts = [];

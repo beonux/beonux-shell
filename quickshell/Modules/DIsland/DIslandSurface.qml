@@ -141,7 +141,7 @@ Item {
     readonly property real alongExtent: root.isVertical ? root.height : root.width
     readonly property real crossExtent: root.isVertical ? root.width : root.height
     readonly property bool snapsAlongEdges: root.notch || (root.embedded && !root.chromeless)
-    readonly property real dpr: CompositorService.getScreenScale(root.effectiveScreen)
+    readonly property real dpr: CompositorService.screenScaleFor(root.effectiveScreen)
     readonly property real motionAlong: isVertical ? motion.currentHeight : motion.currentWidth
     readonly property real motionAlongPos: (alongExtent - motionAlong) / 2 + motion.currentOffsetAlong
     readonly property real currentAlongPos: snapsAlongEdges ? Theme.snap(motionAlongPos, dpr) : motionAlongPos

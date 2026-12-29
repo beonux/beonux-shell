@@ -209,9 +209,9 @@ Singleton {
         }
     }
 
-    function getState() {
-        if (activeService && activeService.getState) {
-            activeService.getState();
+    function fetchState() {
+        if (activeService && activeService.fetchState) {
+            activeService.fetchState();
         }
     }
 
@@ -353,16 +353,16 @@ Singleton {
         }
     }
 
-    function getNetworkInfo(ssid) {
-        if (activeService && activeService.getNetworkInfo) {
-            return activeService.getNetworkInfo(ssid);
+    function networkInfoFor(ssid) {
+        if (activeService && activeService.networkInfoFor) {
+            return activeService.networkInfoFor(ssid);
         }
         return null;
     }
 
-    function getWiredNetworkInfo(uuid) {
-        if (activeService && activeService.getWiredNetworkInfo) {
-            return activeService.getWiredNetworkInfo(uuid);
+    function wiredNetworkInfo(uuid) {
+        if (activeService && activeService.wiredNetworkInfo) {
+            return activeService.wiredNetworkInfo(uuid);
         }
         return null;
     }
@@ -425,9 +425,9 @@ Singleton {
         return false;
     }
 
-    function getHotspotSecrets(callback) {
-        if (activeService && activeService.getHotspotSecrets) {
-            return activeService.getHotspotSecrets(callback);
+    function hotspotSecrets(callback) {
+        if (activeService && activeService.hotspotSecrets) {
+            return activeService.hotspotSecrets(callback);
         }
         return false;
     }
@@ -450,8 +450,8 @@ Singleton {
         });
     }
 
-    function getConnection(uuid, withSecrets, callback) {
-        return forward("getConnection", [uuid, withSecrets, callback], callback);
+    function connectionOf(uuid, withSecrets, callback) {
+        return forward("connectionOf", [uuid, withSecrets, callback], callback);
     }
 
     function updateConnection(uuid, settings, persist, callback, enterprise) {
@@ -509,8 +509,8 @@ Singleton {
         return forward("deactivateConnection", [uuid, callback], callback);
     }
 
-    function getConnectionEnterprise(uuid, callback) {
-        return forward("getConnectionEnterprise", [uuid, callback], callback);
+    function connectionEnterprise(uuid, callback) {
+        return forward("connectionEnterprise", [uuid, callback], callback);
     }
 
     function listFirewallZones(callback) {

@@ -35,7 +35,7 @@ Singleton {
         const windowed = (dankBarItems[barId]?.barVariants.instances ?? []).map(instance => instance.modelData?.name);
         const hosted = Object.keys(frameHostedBars).filter(screenName => frameHostedBars[screenName][barId]);
         const screenNames = windowed.concat(hosted);
-        const focused = getFocusedScreenName();
+        const focused = nameOfFocusedScreen();
         return screenNames.includes(focused) ? focused : (screenNames[0] ?? "");
     }
 
@@ -69,7 +69,7 @@ Singleton {
         const bars = frameHostedBars[screenName] ?? {};
         const order = SettingsData.barConfigs.map(cfg => cfg.id);
         const vertical = barId => {
-            const position = SettingsData.getBarConfig(barId)?.position ?? SettingsData.Position.Top;
+            const position = SettingsData.barConfigFor(barId)?.position ?? SettingsData.Position.Top;
             return (position === SettingsData.Position.Left || position === SettingsData.Position.Right) ? 1 : 0;
         };
         return Object.keys(bars).sort((a, b) => (vertical(a) - vertical(b)) || (order.indexOf(a) - order.indexOf(b))).map(barId => bars[barId]);
@@ -174,13 +174,13 @@ Singleton {
         return select(registrationShown) ?? select(registrationLive) ?? (includeHidden ? select(entry => registrationLive(entry, true)) : null);
     }
 
-    // Matches getPreferredBar in DMSShellIPC: focused screen, then visible before hidden, then the last used bar.
+    // Matches preferredBar in DMSShellIPC: focused screen, then visible before hidden, then the last used bar.
     function resolveIpcWidget(widgetId) {
         const legacyType = WidgetDefaults.SYSMON_LEGACY_TYPES?.[widgetId] ?? "";
         widgetId = currentWidgetId(widgetId);
         const configs = SettingsData.barConfigs.concat(SettingsData.dockConfigs ?? []).map(config => config.id);
         const screens = Quickshell.screens.map(screen => screen.name);
-        const screenName = getFocusedScreenName();
+        const screenName = nameOfFocusedScreen();
         const lastBarId = screenName ? SettingsData.lastUsedBarByScreen[screenName] : "";
         const tiers = [registrationShown, registrationLive, entry => registrationLive(entry, true)];
         const focusedTargets = screenName ? [
@@ -210,6 +210,7 @@ Singleton {
         return null;
     }
 
+    // Name asked for by plugins
     function getWidget(widgetId, screenName, instanceId) {
         return resolveWidget(widgetId, {
             screenName,
@@ -217,7 +218,7 @@ Singleton {
         })?.item ?? null;
     }
 
-    function getWidgetInstance(widgetId, target) {
+    function widgetInstance(widgetId, target) {
         if (!target?.screenName || !target.barId || !target.section || !target.occurrenceId)
             return null;
         return resolveWidget(widgetId, target)?.item ?? null;
@@ -234,7 +235,7 @@ Singleton {
         const context = registrationForItem(widget)?.context?.surface;
         if (context?.popupAnchor)
             return context.popupAnchor(widget, widget.section || section);
-        const bar = getBarWindowForScreen(screen?.name);
+        const bar = barWindowForScreen(screen?.name);
         const config = widget?.barConfig ?? bar?.barConfig ?? null;
         const position = config?.position ?? SettingsData.Position.Top;
         const thickness = widget?.barThickness ?? bar?.effectiveBarThickness ?? Theme.barHeight;
@@ -245,7 +246,7 @@ Singleton {
         const visual = widget?.visualContent ?? widget;
         const point = visual ? visual.mapToItem(null, 0, 0) : Qt.point(vertical ? (position === SettingsData.Position.Left ? 0 : screen.width - thickness) : screen.width * fraction, vertical ? screen.height * fraction : (position === SettingsData.Position.Top ? 0 : screen.height - thickness));
         const width = widget?.visualWidth ?? widget?.width ?? 0;
-        const trigger = SettingsData.getPopupTriggerPosition(point, screen, thickness, width, spacing, position, config);
+        const trigger = SettingsData.popupTriggerPosition(point, screen, thickness, width, spacing, position, config);
         return {
             trigger,
             section: targetSection,
@@ -256,17 +257,17 @@ Singleton {
         };
     }
 
-    function getWidgetOnFocusedScreen(widgetId) {
+    function widgetOnFocusedScreen(widgetId) {
         return resolveIpcWidget(widgetId)?.item ?? null;
     }
 
     readonly property bool focusedScreenDetectionSupported: CompositorService.isHyprland || CompositorService.isNiri || CompositorService.isMango || CompositorService.isSway || CompositorService.isScroll || CompositorService.isMiracle || CompositorService.isUmbriel
 
-    function getFocusedScreenName() {
-        return CompositorService.getFocusedScreenName();
+    function nameOfFocusedScreen() {
+        return CompositorService.nameOfFocusedScreen();
     }
 
-    function getRegisteredWidgetIds() {
+    function registeredWidgetIds() {
         if (typeof widgetRegistry !== "object" || widgetRegistry === null)
             return [];
         return [...new Set(Object.values(widgetRegistry).map(entry => entry.widgetId))];
@@ -290,7 +291,7 @@ Singleton {
 
     function triggerWidgetPopout(widgetId, target) {
         const legacyType = WidgetDefaults.SYSMON_LEGACY_TYPES?.[widgetId] ?? "";
-        const widget = target ? resolveWidget(currentWidgetId(widgetId), target, true)?.item : getWidgetOnFocusedScreen(widgetId);
+        const widget = target ? resolveWidget(currentWidgetId(widgetId), target, true)?.item : widgetOnFocusedScreen(widgetId);
         if (!widget)
             return false;
 
@@ -344,17 +345,17 @@ Singleton {
         return bars.sort((a, b) => Number(a.isVertical) - Number(b.isVertical));
     }
 
-    function getBarWindowForScreen(screenName, barId) {
+    function barWindowForScreen(screenName, barId) {
         return barsForScreen(screenName, barId)[0] ?? null;
     }
 
-    function getBarWindowOnFocusedScreen() {
-        return getBarWindowForScreen(getFocusedScreenName()) || getFirstBarWindow();
+    function barWindowOnFocusedScreen() {
+        return barWindowForScreen(nameOfFocusedScreen()) || firstBarWindow();
     }
 
-    function getFirstBarWindow() {
+    function firstBarWindow() {
         for (const screen of Quickshell.screens) {
-            const bar = getBarWindowForScreen(screen.name);
+            const bar = barWindowForScreen(screen.name);
             if (bar)
                 return bar;
         }

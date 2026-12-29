@@ -49,7 +49,7 @@ Item {
     property bool contentHandlesKeys: false
     property bool _primeContent: false
 
-    property real storedBarThickness: Theme.barThickness(SettingsData.getPrimaryBarConfig()?.innerPadding ?? SettingsData.barInnerPaddingDefault, 1)
+    property real storedBarThickness: Theme.barThickness(SettingsData.primaryBarConfig()?.innerPadding ?? SettingsData.barInnerPaddingDefault, 1)
     property real storedBarSpacing: 4
     property var storedBarConfig: null
     property var sourceRegistration: null
@@ -363,7 +363,7 @@ Item {
         triggerKnown = true;
         screen = targetScreen;
 
-        storedBarThickness = barThickness !== undefined ? barThickness : Theme.barThickness(SettingsData.getPrimaryBarConfig()?.innerPadding ?? SettingsData.barInnerPaddingDefault, 1);
+        storedBarThickness = barThickness !== undefined ? barThickness : Theme.barThickness(SettingsData.primaryBarConfig()?.innerPadding ?? SettingsData.barInnerPaddingDefault, 1);
         storedBarSpacing = barSpacing !== undefined ? barSpacing : 4;
         storedBarConfig = barConfig;
         triggerUsesOverlayLayer = _triggerBarUsesOverlayLayer(targetScreen, barConfig);
@@ -371,7 +371,7 @@ Item {
         const pos = barPosition !== undefined ? barPosition : 0;
         const bottomGap = barConfig ? (barConfig.bottomGap !== undefined ? barConfig.bottomGap : 0) : 0;
 
-        adjacentBarInfo = SettingsData.getAdjacentBarInfo(targetScreen, pos, barConfig);
+        adjacentBarInfo = SettingsData.adjacentBarInfoFor(targetScreen, pos, barConfig);
         setBarContext(pos, bottomGap);
         _resolveBackendForScreen(targetScreen);
     }

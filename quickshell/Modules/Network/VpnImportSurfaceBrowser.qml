@@ -6,6 +6,6 @@ import qs.Services
 FileBrowserSurfaceModal {
     browserTitle: I18n.tr("Import VPN")
     bucket: "vpn"
-    filters: VPNService.getFileFilter()
+    filters: VPNService.fileFilter()
     onAccepted: paths => VPNService.importVpn(paths[0])
 }

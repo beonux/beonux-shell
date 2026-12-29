@@ -44,7 +44,7 @@ is_patchable_theme_dir() {
 	[ -f "$dir/../.dms-copy" ] || [ -f "$dir/gtk.css.dms-backup" ]
 }
 
-get_adw_gtk3_dir() {
+find_adw_gtk3_dir() {
 	local variant="$1"
 	local name=""
 	[ "$variant" == "dark" ] && name="-$variant"
@@ -68,7 +68,7 @@ get_adw_gtk3_dir() {
 	echo "$target"
 }
 
-get_system_adw_gtk3_root() {
+find_system_adw_gtk3_root() {
 	local variant="$1"
 	local name=""
 	[ "$variant" == "dark" ] && name="-$variant"
@@ -99,7 +99,7 @@ ensure_user_adw_gtk3() {
 
 		if [ -d "$dest/gtk-3.0" ]; then
 			[ -f "$marker" ] || continue
-			src="$(get_system_adw_gtk3_root "$variant")" || continue
+			src="$(find_system_adw_gtk3_root "$variant")" || continue
 			src_sum="$(theme_src_checksum "$src")" || continue
 			if [ "$src_sum" != "$(sed -n 's/^sha256=//p' "$marker")" ]; then
 				echo "System adw-gtk3${name} changed, refreshing DMS copy"
@@ -110,7 +110,7 @@ ensure_user_adw_gtk3() {
 		fi
 		[ -d "$dest/gtk-3.0" ] && continue
 
-		src="$(get_system_adw_gtk3_root "$variant")" || continue
+		src="$(find_system_adw_gtk3_root "$variant")" || continue
 		mkdir -p "$USER_DATA_THEMES"
 		# -L dereferences nix store symlink forests; store files arrive read-only.
 		if ! cp -RL "$src" "$dest"; then
@@ -225,7 +225,7 @@ remove_gtk3_colors() {
 	fi
 
 	for variant in light dark; do
-		local adw_gtk3_dir && adw_gtk3_dir=$(get_adw_gtk3_dir "$variant")
+		local adw_gtk3_dir && adw_gtk3_dir=$(find_adw_gtk3_dir "$variant")
 
 		if ! is_user_theme_dir "$adw_gtk3_dir"; then
 			echo "No user version of adw-gtk3 ${variant} found, nothing to unpatch"
@@ -274,7 +274,7 @@ patch_gtk3_colors() {
 	local gtk3_dir="$config_dir/gtk-3.0"
 	local variant="light"
 	[ "$is_light" = "false" ] && variant="dark"
-	local adw_gtk3_dir && adw_gtk3_dir=$(get_adw_gtk3_dir "$variant")
+	local adw_gtk3_dir && adw_gtk3_dir=$(find_adw_gtk3_dir "$variant")
 
 	if ! is_patchable_theme_dir "$adw_gtk3_dir"; then
 		echo "No DMS-managed adw-gtk3 ${variant} was found, skipping patch"
@@ -291,7 +291,7 @@ patch_gtk3_colors() {
 	if [ "$variant" = "dark" ]; then
 		do_patch "$adw_gtk3_dir" "dark"
 		do_patch "$adw_gtk3_dir" "light"
-		do_patch "$(get_adw_gtk3_dir "light")" "dark"
+		do_patch "$(find_adw_gtk3_dir "light")" "dark"
 	else
 		do_patch "$adw_gtk3_dir" "light"
 	fi
@@ -309,7 +309,7 @@ apply_gtk3_colors() {
 	local gtk3_override="$gtk3_dir/gtk.css"
 	ensure_user_adw_gtk3
 
-	local adw_gtk3 && adw_gtk3="$(get_adw_gtk3_dir)"
+	local adw_gtk3 && adw_gtk3="$(find_adw_gtk3_dir)"
 	if ! is_user_theme_dir "$adw_gtk3"; then
 		echo "Warning: No user version of adw-gtk3 found" >&2
 		echo "Falling back on global css override" >&2
@@ -330,7 +330,7 @@ apply_gtk3_colors() {
 	remove_dank_import "$gtk3_override"
 
 	for variant in light dark; do
-		local adw_gtk3_dir && adw_gtk3_dir="$(get_adw_gtk3_dir "$variant")"
+		local adw_gtk3_dir && adw_gtk3_dir="$(find_adw_gtk3_dir "$variant")"
 		for css in gtk.css gtk-dark.css; do
 			if [ -f "$adw_gtk3_dir/$css" ] && [ ! -f "$adw_gtk3_dir/$css.dms-backup" ]; then
 				cp "$adw_gtk3_dir/$css" "$adw_gtk3_dir/$css.dms-backup"

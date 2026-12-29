@@ -189,7 +189,7 @@ Singleton {
     }
 
     function appName(appId) {
-        return Paths.getAppName(appId, desktopEntry(appId));
+        return Paths.appNameFor(appId, desktopEntry(appId));
     }
 
     function formatDuration(seconds) {

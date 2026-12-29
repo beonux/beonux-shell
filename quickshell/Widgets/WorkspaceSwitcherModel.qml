@@ -32,7 +32,7 @@ QtObject {
     readonly property bool useNativeWorkspaces: !useExtWorkspace && CompositorService.hasWorkspaceIpc
     readonly property var extProjection: (useExtWorkspace && screen) ? WindowManager.screenProjection(screen) : null
 
-    readonly property string effectiveScreenName: followFocus ? (BarWidgetService.getFocusedScreenName() || screenName) : screenName
+    readonly property string effectiveScreenName: followFocus ? (BarWidgetService.nameOfFocusedScreen() || screenName) : screenName
     readonly property bool hiddenByOverview: CompositorService.workspacesHiddenByOverview(effectiveScreenName)
     readonly property string compositorName: CompositorService.compositor
 

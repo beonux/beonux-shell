@@ -99,7 +99,7 @@ Rectangle {
             return;
         if (!NotificationService.findHistoryEntry(data))
             return;
-        const path = NotificationService.getImageCachePath(data);
+        const path = NotificationService.imageCachePath(data);
         contentImage.grabToImage(result => {
             if (root.notificationData !== data || data.image !== image || !result.saveToFile(path))
                 return;

@@ -42,8 +42,8 @@ BasePill {
     property real sectionAvailablePrimarySize: 0
     readonly property var hiddenTrayIds: TrayMenuManager.envHiddenTrayIds
     readonly property var allTrayItems: TrayMenuManager.filterHidden(SystemTray.items.values)
-    function getTrayItemKey(item) {
-        return TrayMenuManager.getTrayItemKey(item, root.allTrayItems);
+    function trayItemKey(item) {
+        return TrayMenuManager.trayItemKey(item, root.allTrayItems);
     }
 
     function resolveOrderIndex(key, orderMap) {
@@ -146,8 +146,8 @@ BasePill {
     }
 
     readonly property var allSortedTrayItems: sortByPreferredOrder(allTrayItems, _trayOrderTrigger)
-    readonly property var allSortedTrayItemKeys: allSortedTrayItems.map(item => getTrayItemKey(item))
-    readonly property var visibleSortedTrayItems: allSortedTrayItems.filter(item => !root.isTrayIdHidden(root.getTrayItemKey(item)))
+    readonly property var allSortedTrayItemKeys: allSortedTrayItems.map(item => trayItemKey(item))
+    readonly property var visibleSortedTrayItems: allSortedTrayItems.filter(item => !root.isTrayIdHidden(root.trayItemKey(item)))
     readonly property int automaticVisibleItemLimit: {
         if (!root.useAutomaticOverflow)
             return root.visibleSortedTrayItems.length;
@@ -156,7 +156,7 @@ BasePill {
         if (explicitLimit > 0)
             return Math.max(1, Math.min(root.visibleSortedTrayItems.length, explicitLimit));
 
-        const scale = (typeof CompositorService !== "undefined" && CompositorService.getScreenScale) ? Math.max(1, CompositorService.getScreenScale(root.parentScreen)) : 1;
+        const scale = (typeof CompositorService !== "undefined" && CompositorService.screenScaleFor) ? Math.max(1, CompositorService.screenScaleFor(root.parentScreen)) : 1;
         const sectionPrimary = root.sectionAvailablePrimarySize > 0 ? root.sectionAvailablePrimarySize : (root.isVerticalOrientation ? (root.parentScreen?.height || 0) : (root.parentScreen?.width || 0));
         const logicalPrimary = sectionPrimary > 0 ? (sectionPrimary / scale) : 640;
         const maxTrayShare = root.isVerticalOrientation ? 0.55 : 0.50;
@@ -166,13 +166,13 @@ BasePill {
     }
     readonly property var mainBarItemsRaw: visibleSortedTrayItems.slice(0, automaticVisibleItemLimit)
     readonly property var mainBarItems: mainBarItemsRaw.map((item, idx) => ({
-                key: getTrayItemKey(item),
+                key: trayItemKey(item),
                 item: item
             }))
     readonly property var autoOverflowBarItems: visibleSortedTrayItems.slice(automaticVisibleItemLimit)
-    readonly property var manualHiddenBarItems: allSortedTrayItems.filter(item => root.isTrayIdHidden(root.getTrayItemKey(item)))
-    readonly property var hiddenBarItemKeys: manualHiddenBarItems.concat(autoOverflowBarItems).map(item => root.getTrayItemKey(item))
-    readonly property var hiddenBarItems: allSortedTrayItems.filter(item => hiddenBarItemKeys.indexOf(root.getTrayItemKey(item)) !== -1)
+    readonly property var manualHiddenBarItems: allSortedTrayItems.filter(item => root.isTrayIdHidden(root.trayItemKey(item)))
+    readonly property var hiddenBarItemKeys: manualHiddenBarItems.concat(autoOverflowBarItems).map(item => root.trayItemKey(item))
+    readonly property var hiddenBarItems: allSortedTrayItems.filter(item => hiddenBarItemKeys.indexOf(root.trayItemKey(item)) !== -1)
     readonly property string trayIconTintMode: {
         const configuredMode = SettingsData.systemTrayIconTintMode || "none";
         switch (configuredMode) {
@@ -230,7 +230,7 @@ BasePill {
     readonly property bool reverseInlineVertical: !useOverflowPopup && isVerticalOrientation && section === "right"
     readonly property var displayedMainBarItems: reverseInlineHorizontal ? [...mainBarItems].reverse() : mainBarItems
     readonly property var displayedInlineExpandedItems: (reverseInlineHorizontal ? [...hiddenBarItems].reverse() : hiddenBarItems).map(item => ({
-                key: getTrayItemKey(item),
+                key: trayItemKey(item),
                 item: item
             }))
 
@@ -250,7 +250,7 @@ BasePill {
     }
 
     function promoteTrayItemToBar(item) {
-        const itemKey = getTrayItemKey(item);
+        const itemKey = trayItemKey(item);
         if (!itemKey)
             return;
         if (SessionData.isHiddenTrayId(itemKey)) {
@@ -269,12 +269,12 @@ BasePill {
     }
 
     function isManualHiddenTrayItem(item) {
-        return root.isTrayIdHidden(root.getTrayItemKey(item));
+        return root.isTrayIdHidden(root.trayItemKey(item));
     }
 
     function isAutoOverflowTrayItem(item) {
-        const key = getTrayItemKey(item);
-        return key && !isManualHiddenTrayItem(item) && root.autoOverflowBarItems.some(overflowItem => getTrayItemKey(overflowItem) === key);
+        const key = trayItemKey(item);
+        return key && !isManualHiddenTrayItem(item) && root.autoOverflowBarItems.some(overflowItem => trayItemKey(overflowItem) === key);
     }
 
     function dragShiftOffset(index, draggedIndex, dropTargetIndex, shiftAmount) {
@@ -326,7 +326,7 @@ BasePill {
             const fromItem = root.hiddenBarItems[root.popupDraggedIndex];
             const toItem = root.hiddenBarItems[root.popupDropTargetIndex];
             root.suppressShiftAnimation = true;
-            root.moveTrayItemKeyInFullOrder(root.getTrayItemKey(fromItem), root.getTrayItemKey(toItem));
+            root.moveTrayItemKeyInFullOrder(root.trayItemKey(fromItem), root.trayItemKey(toItem));
             Qt.callLater(() => root.suppressShiftAnimation = false);
         }
         root.popupDraggedIndex = -1;
@@ -1086,7 +1086,7 @@ BasePill {
 
         const barPosition = (axisObj?.edge === "left") ? 2 : ((axisObj?.edge === "right") ? 3 : ((axisObj?.edge === "top") ? 0 : 1));
         const tw = triggerWidth || root.width;
-        const pos = SettingsData.getPopupTriggerPosition(point, screen, root.barThickness, tw, root.barSpacing, barPosition, root.barConfig);
+        const pos = SettingsData.popupTriggerPosition(point, screen, root.barThickness, tw, root.barSpacing, barPosition, root.barConfig);
 
         const registration = BarWidgetService.registrationForItem(root);
         if (registration?.context?.owner?.overflowAnchor)

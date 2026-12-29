@@ -48,7 +48,7 @@ Item {
     property bool forceLinearNavigation: false
     property bool explicitQuerySession: false
     property string activeFolderId: ""
-    readonly property var activeFolder: activeFolderId ? SessionData.getLauncherFolder(activeFolderId) : null
+    readonly property var activeFolder: activeFolderId ? SessionData.launcherFolder(activeFolderId) : null
     property bool folderRenamePending: false
     property int folderOriginFlatIndex: -1
     property int folderSelectedIndex: 0
@@ -60,10 +60,10 @@ Item {
         const apps = AppSearchService.searchApplications("");
         const itemsById = {};
         for (let i = 0; i < apps.length; i++) {
-            const item = getOrTransformApp(apps[i]);
+            const item = transformedAppFor(apps[i]);
             itemsById[item.id] = item;
         }
-        const coreApps = AppSearchService.getCoreApps("");
+        const coreApps = AppSearchService.coreAppsFor("");
         for (let i = 0; i < coreApps.length; i++) {
             const item = transformCoreApp(coreApps[i]);
             itemsById[item.id] = item;
@@ -388,7 +388,7 @@ Item {
         const pluginId = selectedItem.pluginId;
         if (!pluginId)
             return;
-        const pasteArgs = AppSearchService.getPluginPasteArgs(pluginId, selectedItem.data);
+        const pasteArgs = AppSearchService.pluginPasteArgs(pluginId, selectedItem.data);
         if (!pasteArgs)
             return;
         ClipboardService.pasteAfterCommand(pasteArgs);
@@ -496,12 +496,12 @@ Item {
     function sectionViewPreference(sectionId) {
         switch (sectionId) {
         case "clipboard":
-            return getPluginViewPref("dms_clipboard_search");
+            return storedPluginView("dms_clipboard_search");
         case "settings":
-            return getPluginViewPref("dms_settings_search");
+            return storedPluginView("dms_settings_search");
         default:
             if (sectionId?.startsWith("plugin_"))
-                return getPluginViewPref(sectionId.substring(7));
+                return storedPluginView(sectionId.substring(7));
             return null;
         }
     }
@@ -510,7 +510,7 @@ Item {
         return sectionId === "dmenu" || (sectionId?.indexOf("dmenu:") === 0);
     }
 
-    function getSectionViewMode(sectionId) {
+    function sectionViewMode(sectionId) {
         if (sectionId === "browse_plugins")
             return "list";
         if (Live.isLive(sectionId))
@@ -598,7 +598,7 @@ Item {
                 };
             }
         } else {
-            pref = PluginService.getPluginViewPreference(pluginId);
+            pref = PluginService.pluginViewPreference(pluginId);
         }
 
         if (pref && pref.mode) {
@@ -702,8 +702,8 @@ Item {
         onTriggered: root.performFileSearch()
     }
 
-    function getOrTransformApp(app) {
-        return AppSearchService.getOrTransformApp(app, transformApp);
+    function transformedAppFor(app) {
+        return AppSearchService.transformedAppFor(app, transformApp);
     }
 
     function setSearchQuery(query) {
@@ -879,7 +879,7 @@ Item {
 
     function showLiveSections() {
         _setSections([]);
-        selectedFlatIndex = getFirstItemIndex();
+        selectedFlatIndex = firstItemIndex();
         updateSelectedItem();
     }
 
@@ -1156,7 +1156,7 @@ Item {
             return;
         }
 
-        const categories = AppSearchService.getPluginLauncherCategories(pluginId);
+        const categories = AppSearchService.pluginLauncherCategories(pluginId);
         if (categories.length === activePluginCategories.length) {
             let same = true;
             for (let i = 0; i < categories.length; i++) {
@@ -1191,7 +1191,7 @@ Item {
     }
 
     function _loadAppCategories() {
-        appCategories = AppSearchService.getAllCategories();
+        appCategories = AppSearchService.allCategories();
     }
 
     function setFileSearchType(type) {
@@ -1236,20 +1236,20 @@ Item {
     function preserveSelectionAfterUpdate(forceFirst) {
         if (forceFirst)
             return function () {
-                return getFirstItemIndex();
+                return firstItemIndex();
             };
         var previousSelectedId = selectedItem?.id || "";
         var previous = flatModel[selectedFlatIndex];
         var previousHeader = selectedFlatIndex - (previous?.indexInSection ?? 0) - 1;
         return function (newFlatModel) {
             if (!previousSelectedId)
-                return getFirstItemIndex();
+                return firstItemIndex();
             for (var i = 0; i < newFlatModel.length; i++) {
                 if (!newFlatModel[i].isHeader && newFlatModel[i].item?.id === previousSelectedId)
                     return i;
             }
             var near = Live.isLive(previous?.sectionId) ? Live.reselect(newFlatModel, previous.sectionId, previous.indexInSection, previousHeader) : -1;
-            return near >= 0 ? near : getFirstItemIndex();
+            return near >= 0 ? near : firstItemIndex();
         };
     }
 
@@ -1262,7 +1262,7 @@ Item {
         _queryDrivenSearch = false;
         var restoreSelection = preserveSelectionAfterUpdate(shouldResetSelection);
 
-        var cachedSections = AppSearchService.getCachedDefaultSections();
+        var cachedSections = AppSearchService.cachedDefaultSections();
         if (!cachedSections && !_diskCacheConsumed && !searchQuery && searchMode === "all" && !pluginFilter) {
             _diskCacheConsumed = true;
             var diskSections = _loadDiskCache();
@@ -1294,7 +1294,7 @@ Item {
             activePluginCategories = [];
             activePluginCategory = "";
             clearActivePluginViewPreference();
-            var modeCache = _getCachedModeData("all");
+            var modeCache = _cachedModeData("all");
             if (modeCache) {
                 _applyHighlights(modeCache.sections, "");
                 _setSections(modeCache.sections);
@@ -1326,18 +1326,18 @@ Item {
         if (triggerMatch.pluginId) {
             var pluginChanged = activePluginId !== triggerMatch.pluginId;
             activePluginId = triggerMatch.pluginId;
-            activePluginName = getPluginName(triggerMatch.pluginId, triggerMatch.isBuiltIn);
+            activePluginName = pluginNameFor(triggerMatch.pluginId, triggerMatch.isBuiltIn);
             applyActivePluginViewPreference(triggerMatch.pluginId, triggerMatch.isBuiltIn);
 
             if (pluginChanged && !triggerMatch.isBuiltIn)
                 loadPluginCategories(triggerMatch.pluginId);
 
-            var pluginItems = getPluginItems(triggerMatch.pluginId, triggerMatch.query);
+            var pluginItems = pluginItemsFor(triggerMatch.pluginId, triggerMatch.query);
             for (var k = 0; k < pluginItems.length; k++)
                 allItems.push(pluginItems[k]);
 
             if (triggerMatch.isBuiltIn) {
-                var builtInItems = AppSearchService.getBuiltInLauncherItems(triggerMatch.pluginId, triggerMatch.query);
+                var builtInItems = AppSearchService.builtInLauncherItems(triggerMatch.pluginId, triggerMatch.query);
                 for (var j = 0; j < builtInItems.length; j++) {
                     builtInItems[j]._preScored = 1000 - j;
                     allItems.push(transformBuiltInSearchItem(builtInItems[j], triggerMatch.pluginId));
@@ -1345,7 +1345,7 @@ Item {
             }
 
             var dynamicDefs = buildDynamicSectionDefs(allItems);
-            var scoredItems = Scorer.scoreItems(allItems, triggerMatch.query, getFrecencyForItem);
+            var scoredItems = Scorer.scoreItems(allItems, triggerMatch.query, frecencyForItem);
             var sortAlpha = !triggerMatch.query && SettingsData.sortAppsAlphabetically;
             var newSections = Scorer.groupBySection(scoredItems, dynamicDefs, sortAlpha, 500);
 
@@ -1411,7 +1411,7 @@ Item {
                 if (grp.items.length === 0)
                     continue;
 
-                var scoredItems = Scorer.scoreItems(grp.items, searchQuery, dmenuFreqKey ? getDmenuFrecencyForItem : null);
+                var scoredItems = Scorer.scoreItems(grp.items, searchQuery, dmenuFreqKey ? dmenuFrecencyForItem : null);
                 if (searchQuery) {
                     var scoredIdx = ({});
                     for (var si = 0; si < scoredItems.length; si++)
@@ -1503,9 +1503,9 @@ Item {
 
         if (searchMode === "apps") {
             var isCategoryFiltered = appCategory && appCategory !== I18n.tr("All");
-            var cachedSections = AppSearchService.getCachedDefaultSections();
+            var cachedSections = AppSearchService.cachedDefaultSections();
             if (cachedSections && !searchQuery && !isCategoryFiltered) {
-                var modeCache = _getCachedModeData("apps");
+                var modeCache = _cachedModeData("apps");
                 if (modeCache) {
                     _applyHighlights(modeCache.sections, "");
                     sections = modeCache.sections;
@@ -1535,13 +1535,13 @@ Item {
             }
 
             if (isCategoryFiltered) {
-                var rawApps = AppSearchService.getAppsInCategory(appCategory);
+                var rawApps = AppSearchService.appsInCategory(appCategory);
                 for (var i = 0; i < rawApps.length; i++) {
-                    allItems.push(getOrTransformApp(rawApps[i]));
+                    allItems.push(transformedAppFor(rawApps[i]));
                 }
-                var allCoreApps = AppSearchService.getCoreApps("");
+                var allCoreApps = AppSearchService.coreAppsFor("");
                 for (var i = 0; i < allCoreApps.length; i++) {
-                    var coreAppCats = AppSearchService.getCategoriesForApp(allCoreApps[i]);
+                    var coreAppCats = AppSearchService.categoriesForApp(allCoreApps[i]);
                     if (coreAppCats.indexOf(appCategory) !== -1)
                         allItems.push(transformCoreApp(allCoreApps[i]));
                 }
@@ -1552,7 +1552,7 @@ Item {
                 }
             }
 
-            var scoredItems = Scorer.scoreItems(allItems, searchQuery, getFrecencyForItem);
+            var scoredItems = Scorer.scoreItems(allItems, searchQuery, frecencyForItem);
             var sortAlpha = !searchQuery && SettingsData.sortAppsAlphabetically;
             var newSections = Scorer.groupBySection(scoredItems, buildDynamicSectionDefs(allItems), sortAlpha, searchQuery ? 50 : 500);
             _placeFolders(newSections, allItems);
@@ -1578,34 +1578,34 @@ Item {
 
         if (searchMode === "plugins") {
             if (!searchQuery && !pluginFilter) {
-                var browseItems = getPluginBrowseItems();
+                var browseItems = pluginBrowseItems();
                 for (var k = 0; k < browseItems.length; k++)
                     allItems.push(browseItems[k]);
             } else if (pluginFilter) {
                 var isBuiltInFilter = !!AppSearchService.builtInPlugins[pluginFilter];
                 applyActivePluginViewPreference(pluginFilter, isBuiltInFilter);
 
-                var filterItems = getPluginItems(pluginFilter, searchQuery);
+                var filterItems = pluginItemsFor(pluginFilter, searchQuery);
                 for (var k = 0; k < filterItems.length; k++)
                     allItems.push(filterItems[k]);
 
-                var builtInItems = AppSearchService.getBuiltInLauncherItems(pluginFilter, searchQuery, true);
+                var builtInItems = AppSearchService.builtInLauncherItems(pluginFilter, searchQuery, true);
                 for (var j = 0; j < builtInItems.length; j++) {
                     allItems.push(transformBuiltInSearchItem(builtInItems[j], pluginFilter));
                 }
             } else {
-                var emptyTriggerPlugins = getEmptyTriggerPlugins();
+                var emptyTriggerPlugins = currentEmptyTriggerPlugins();
                 for (var i = 0; i < emptyTriggerPlugins.length; i++) {
                     var pluginId = emptyTriggerPlugins[i];
-                    var pItems = getPluginItems(pluginId, searchQuery);
+                    var pItems = pluginItemsFor(pluginId, searchQuery);
                     for (var k = 0; k < pItems.length; k++)
                         allItems.push(pItems[k]);
                 }
 
-                var builtInLauncherPlugins = getBuiltInEmptyTriggerLaunchers();
+                var builtInLauncherPlugins = builtInEmptyTriggerLaunchers();
                 for (var i = 0; i < builtInLauncherPlugins.length; i++) {
                     var pluginId = builtInLauncherPlugins[i];
-                    var blItems = AppSearchService.getBuiltInLauncherItems(pluginId, searchQuery);
+                    var blItems = AppSearchService.builtInLauncherItems(pluginId, searchQuery);
                     for (var j = 0; j < blItems.length; j++) {
                         allItems.push(transformBuiltInSearchItem(blItems[j], pluginId));
                     }
@@ -1613,7 +1613,7 @@ Item {
             }
 
             var dynamicDefs = buildDynamicSectionDefs(allItems);
-            var scoredItems = Scorer.scoreItems(allItems, searchQuery, getFrecencyForItem);
+            var scoredItems = Scorer.scoreItems(allItems, searchQuery, frecencyForItem);
             var sortAlpha = !searchQuery && SettingsData.sortAppsAlphabetically;
             var newSections = Scorer.groupBySection(scoredItems, dynamicDefs, sortAlpha, 500);
 
@@ -1668,7 +1668,7 @@ Item {
             return;
         }
 
-        var scoredItems = Scorer.scoreItems(allItems, searchQuery, getFrecencyForItem);
+        var scoredItems = Scorer.scoreItems(allItems, searchQuery, frecencyForItem);
         var sortAlpha = !searchQuery && SettingsData.sortAppsAlphabetically;
         var newSections = Scorer.groupBySection(scoredItems, dynamicDefs, sortAlpha, searchQuery ? 50 : 500);
         _placeFolders(newSections, allItems);
@@ -1708,30 +1708,30 @@ Item {
         _phase1Items = [];
 
         if (!searchQuery) {
-            var emptyTriggerOrdered = getEmptyTriggerPluginsOrdered();
+            var emptyTriggerOrdered = emptyTriggerPluginsOrdered();
             for (var i = 0; i < emptyTriggerOrdered.length; i++) {
                 if (currentVersion !== _searchVersion)
                     return;
                 var plugin = emptyTriggerOrdered[i];
                 if (plugin.isBuiltIn) {
-                    var blItems = AppSearchService.getBuiltInLauncherItems(plugin.id, searchQuery);
+                    var blItems = AppSearchService.builtInLauncherItems(plugin.id, searchQuery);
                     for (var j = 0; j < blItems.length; j++)
                         allItems.push(transformBuiltInSearchItem(blItems[j], plugin.id));
                 } else {
-                    var pItems = getPluginItems(plugin.id, searchQuery);
+                    var pItems = pluginItemsFor(plugin.id, searchQuery);
                     for (var j = 0; j < pItems.length; j++)
                         allItems.push(pItems[j]);
                 }
             }
 
-            var browseItems = getPluginBrowseItems();
+            var browseItems = pluginBrowseItems();
             for (var i = 0; i < browseItems.length; i++)
                 allItems.push(browseItems[i]);
         } else {
             var phase1Items = allItems.slice();
             var pluginItems = {};
             var pluginOrder = [];
-            var allPluginsOrdered = getAllVisiblePluginsOrdered();
+            var allPluginsOrdered = allVisiblePluginsOrdered();
             for (var i = 0; i < allPluginsOrdered.length; i++) {
                 if (currentVersion !== _searchVersion)
                     return;
@@ -1761,7 +1761,7 @@ Item {
         var maxPerPlugin = 10;
         var items = [];
         if (plugin.isBuiltIn) {
-            var blItems = AppSearchService.getBuiltInLauncherItems(plugin.id, searchQuery);
+            var blItems = AppSearchService.builtInLauncherItems(plugin.id, searchQuery);
             var blLimit = Math.min(blItems.length, maxPerPlugin);
             for (var j = 0; j < blLimit; j++) {
                 var item = transformBuiltInSearchItem(blItems[j], plugin.id);
@@ -1770,7 +1770,7 @@ Item {
             }
             return items;
         }
-        var pItems = getPluginItems(plugin.id, searchQuery, maxPerPlugin);
+        var pItems = pluginItemsFor(plugin.id, searchQuery, maxPerPlugin);
         for (var k = 0; k < pItems.length; k++) {
             pItems[k]._preScored = 900 - k;
             items.push(pItems[k]);
@@ -1784,7 +1784,7 @@ Item {
         var updated = Object.assign({}, _lastPluginItems);
         var known = true;
         for (var pluginId of pluginIds) {
-            var plugin = _lastPluginItems[pluginId] === undefined ? null : getAllVisiblePluginsOrdered().find(entry => entry.id === pluginId);
+            var plugin = _lastPluginItems[pluginId] === undefined ? null : allVisiblePluginsOrdered().find(entry => entry.id === pluginId);
             var fresh = plugin ? _pluginQueryItems(plugin) : null;
             known = known && !!plugin;
             if (fresh && !_samePluginItems(updated[pluginId], fresh))
@@ -1815,7 +1815,7 @@ Item {
 
     function _publishPluginResults(allItems, restoreSelection) {
         var dynamicDefs = buildDynamicSectionDefs(allItems);
-        var scoredItems = Scorer.scoreItems(allItems, searchQuery, getFrecencyForItem);
+        var scoredItems = Scorer.scoreItems(allItems, searchQuery, frecencyForItem);
         var sortAlpha = !searchQuery && SettingsData.sortAppsAlphabetically;
         var newSections = Scorer.groupBySection(scoredItems, dynamicDefs, sortAlpha, searchQuery ? 50 : 500);
         _placeFolders(newSections, allItems);
@@ -1954,10 +1954,10 @@ Item {
         var items = [];
 
         for (var i = 0; i < apps.length; i++) {
-            items.push(getOrTransformApp(apps[i]));
+            items.push(transformedAppFor(apps[i]));
         }
 
-        var coreApps = AppSearchService.getCoreApps(query);
+        var coreApps = AppSearchService.coreAppsFor(query);
         for (var i = 0; i < coreApps.length; i++) {
             items.push(transformCoreApp(coreApps[i]));
         }
@@ -1994,7 +1994,7 @@ Item {
     }
 
     function openLauncherFolder(folderId, renamePending = false) {
-        if (!folderId || !SessionData.getLauncherFolder(folderId))
+        if (!folderId || !SessionData.launcherFolder(folderId))
             return;
         if (activeFolderId === folderId) {
             folderRenamePending = renamePending;
@@ -2124,7 +2124,7 @@ Item {
 
     function transformApp(app) {
         var appId = app.id || app.execString || app.exec || "";
-        var override = SessionData.getAppOverride(appId);
+        var override = SessionData.appOverride(appId);
         return Transform.transformApp(app, override, [], I18n.tr("Launch"));
     }
 
@@ -2159,7 +2159,7 @@ Item {
     }
 
     function builtInLauncherVisibleInAll(pluginId) {
-        return SettingsData.getBuiltInPluginSetting(pluginId, "enabled", true) && SettingsData.getPluginAllowWithoutTrigger(pluginId);
+        return SettingsData.builtInPluginSetting(pluginId, "enabled", true) && SettingsData.pluginAllowWithoutTrigger(pluginId);
     }
 
     function clipboardSearchEnabledInAll() {
@@ -2183,7 +2183,7 @@ Item {
         var items = [];
         if (!builtInLauncherVisibleInAll("dms_settings_search"))
             return items;
-        var settingsItems = AppSearchService.getBuiltInLauncherItems("dms_settings_search", query);
+        var settingsItems = AppSearchService.builtInLauncherItems("dms_settings_search", query);
         var settingsLimit = Math.min(settingsItems.length, 8);
         for (var i = 0; i < settingsLimit; i++) {
             settingsItems[i]._preScored = 890 - i;
@@ -2196,7 +2196,7 @@ Item {
         var items = [];
         if (!clipboardSearchEnabledInAll())
             return items;
-        var clipboardItems = AppSearchService.getBuiltInLauncherItems("dms_clipboard_search", query);
+        var clipboardItems = AppSearchService.builtInLauncherItems("dms_clipboard_search", query);
         var clipboardLimit = Math.min(clipboardItems.length, 8);
         for (var j = 0; j < clipboardLimit; j++) {
             clipboardItems[j]._preScored = 840 - j;
@@ -2240,7 +2240,7 @@ Item {
                 query: query
             };
 
-        var pluginTriggers = PluginService.getAllPluginTriggers();
+        var pluginTriggers = PluginService.allPluginTriggers();
         for (var trigger in pluginTriggers) {
             if (trigger && query.startsWith(trigger)) {
                 return {
@@ -2250,7 +2250,7 @@ Item {
             }
         }
 
-        var builtInTriggers = AppSearchService.getBuiltInLauncherTriggers();
+        var builtInTriggers = AppSearchService.builtInLauncherTriggers();
         for (var trigger in builtInTriggers) {
             if (trigger && query.startsWith(trigger)) {
                 return {
@@ -2267,36 +2267,36 @@ Item {
         };
     }
 
-    function getEmptyTriggerPlugins() {
-        var plugins = PluginService.getPluginsWithEmptyTrigger();
+    function currentEmptyTriggerPlugins() {
+        var plugins = PluginService.pluginsWithEmptyTrigger();
         var visible = plugins.filter(function (pluginId) {
-            return SettingsData.getPluginAllowWithoutTrigger(pluginId);
+            return SettingsData.pluginAllowWithoutTrigger(pluginId);
         });
         return sortPluginIdsByOrder(visible);
     }
 
-    function getAllLauncherPluginIds() {
-        var launchers = PluginService.getLauncherPlugins();
+    function allLauncherPluginIds() {
+        var launchers = PluginService.launcherPlugins();
         return Object.keys(launchers);
     }
 
-    function getVisibleLauncherPluginIds() {
-        var launchers = PluginService.getLauncherPlugins();
+    function visibleLauncherPluginIds() {
+        var launchers = PluginService.launcherPlugins();
         var visible = Object.keys(launchers).filter(function (pluginId) {
-            return SettingsData.getPluginAllowWithoutTrigger(pluginId);
+            return SettingsData.pluginAllowWithoutTrigger(pluginId);
         });
         return sortPluginIdsByOrder(visible);
     }
 
-    function getAllBuiltInLauncherIds() {
-        var launchers = AppSearchService.getBuiltInLauncherPlugins();
+    function allBuiltInLauncherIds() {
+        var launchers = AppSearchService.currentBuiltInLauncherPlugins();
         return Object.keys(launchers);
     }
 
-    function getVisibleBuiltInLauncherIds() {
-        var launchers = AppSearchService.getBuiltInLauncherPlugins();
+    function visibleBuiltInLauncherIds() {
+        var launchers = AppSearchService.currentBuiltInLauncherPlugins();
         var visible = Object.keys(launchers).filter(function (pluginId) {
-            return SettingsData.getPluginAllowWithoutTrigger(pluginId);
+            return SettingsData.pluginAllowWithoutTrigger(pluginId);
         });
         return sortPluginIdsByOrder(visible);
     }
@@ -2305,19 +2305,19 @@ Item {
         return Utils.sortPluginIdsByOrder(pluginIds, SettingsData.launcherPluginOrder || []);
     }
 
-    function getAllVisiblePluginsOrdered() {
-        var thirdPartyLaunchers = PluginService.getLauncherPlugins() || {};
-        var builtInLaunchers = AppSearchService.getBuiltInLauncherPlugins() || {};
+    function allVisiblePluginsOrdered() {
+        var thirdPartyLaunchers = PluginService.launcherPlugins() || {};
+        var builtInLaunchers = AppSearchService.currentBuiltInLauncherPlugins() || {};
         var all = [];
         for (var id in thirdPartyLaunchers) {
-            if (SettingsData.getPluginAllowWithoutTrigger(id))
+            if (SettingsData.pluginAllowWithoutTrigger(id))
                 all.push({
                     id: id,
                     isBuiltIn: false
                 });
         }
         for (var id in builtInLaunchers) {
-            if (SettingsData.getPluginAllowWithoutTrigger(id))
+            if (SettingsData.pluginAllowWithoutTrigger(id))
                 all.push({
                     id: id,
                     isBuiltIn: true
@@ -2326,13 +2326,13 @@ Item {
         return Utils.sortPluginsOrdered(all, SettingsData.launcherPluginOrder || []);
     }
 
-    function getEmptyTriggerPluginsOrdered() {
-        var thirdParty = PluginService.getPluginsWithEmptyTrigger() || [];
-        var builtIn = AppSearchService.getBuiltInLauncherPluginsWithEmptyTrigger() || [];
+    function emptyTriggerPluginsOrdered() {
+        var thirdParty = PluginService.pluginsWithEmptyTrigger() || [];
+        var builtIn = AppSearchService.builtInLauncherPluginsWithEmptyTrigger() || [];
         var all = [];
         for (var i = 0; i < thirdParty.length; i++) {
             var id = thirdParty[i];
-            if (SettingsData.getPluginAllowWithoutTrigger(id))
+            if (SettingsData.pluginAllowWithoutTrigger(id))
                 all.push({
                     id: id,
                     isBuiltIn: false
@@ -2340,7 +2340,7 @@ Item {
         }
         for (var i = 0; i < builtIn.length; i++) {
             var id = builtIn[i];
-            if (SettingsData.getPluginAllowWithoutTrigger(id))
+            if (SettingsData.pluginAllowWithoutTrigger(id))
                 all.push({
                     id: id,
                     isBuiltIn: true
@@ -2349,39 +2349,39 @@ Item {
         return Utils.sortPluginsOrdered(all, SettingsData.launcherPluginOrder || []);
     }
 
-    function getPluginBrowseItems() {
+    function pluginBrowseItems() {
         var items = [];
         var browseLabel = I18n.tr("Browse");
         var triggerLabel = I18n.tr("Trigger: %1");
         var noTriggerLabel = I18n.tr("No trigger");
 
-        var launchers = PluginService.getLauncherPlugins();
+        var launchers = PluginService.launcherPlugins();
         for (var pluginId in launchers) {
-            var trigger = PluginService.getPluginTrigger(pluginId);
-            var isAllowed = SettingsData.getPluginAllowWithoutTrigger(pluginId);
+            var trigger = PluginService.pluginTrigger(pluginId);
+            var isAllowed = SettingsData.pluginAllowWithoutTrigger(pluginId);
             items.push(Transform.createPluginBrowseItem(pluginId, launchers[pluginId], trigger, false, isAllowed, browseLabel, triggerLabel, noTriggerLabel));
         }
 
-        var builtInLaunchers = AppSearchService.getBuiltInLauncherPlugins();
+        var builtInLaunchers = AppSearchService.currentBuiltInLauncherPlugins();
         for (var pluginId in builtInLaunchers) {
-            var trigger = AppSearchService.getBuiltInPluginTrigger(pluginId);
-            var isAllowed = SettingsData.getPluginAllowWithoutTrigger(pluginId);
+            var trigger = AppSearchService.builtInPluginTrigger(pluginId);
+            var isAllowed = SettingsData.pluginAllowWithoutTrigger(pluginId);
             items.push(Transform.createPluginBrowseItem(pluginId, builtInLaunchers[pluginId], trigger, true, isAllowed, browseLabel, triggerLabel, noTriggerLabel));
         }
 
         return items;
     }
 
-    function getBuiltInEmptyTriggerLaunchers() {
-        var plugins = AppSearchService.getBuiltInLauncherPluginsWithEmptyTrigger();
+    function builtInEmptyTriggerLaunchers() {
+        var plugins = AppSearchService.builtInLauncherPluginsWithEmptyTrigger();
         var visible = plugins.filter(function (pluginId) {
-            return SettingsData.getPluginAllowWithoutTrigger(pluginId);
+            return SettingsData.pluginAllowWithoutTrigger(pluginId);
         });
         return sortPluginIdsByOrder(visible);
     }
 
-    function getPluginItems(pluginId, query, limit) {
-        var items = AppSearchService.getPluginItemsForPlugin(pluginId, query);
+    function pluginItemsFor(pluginId, query, limit) {
+        var items = AppSearchService.pluginItemsForPlugin(pluginId, query);
         var count = limit > 0 && limit < items.length ? limit : items.length;
         var transformed = [];
 
@@ -2392,19 +2392,19 @@ Item {
         return transformed;
     }
 
-    function getPluginName(pluginId, isBuiltIn) {
+    function pluginNameFor(pluginId, isBuiltIn) {
         if (isBuiltIn) {
             var plugin = AppSearchService.builtInPlugins[pluginId];
             return plugin ? plugin.name : pluginId;
         }
-        var launchers = PluginService.getLauncherPlugins();
+        var launchers = PluginService.launcherPlugins();
         if (launchers[pluginId]) {
             return launchers[pluginId].name || pluginId;
         }
         return pluginId;
     }
 
-    function getPluginMetadata(pluginId) {
+    function pluginMetadataFor(pluginId) {
         var builtIn = AppSearchService.builtInPlugins[pluginId];
         if (builtIn) {
             return {
@@ -2412,7 +2412,7 @@ Item {
                 icon: builtIn.cornerIcon || "extension"
             };
         }
-        var launchers = PluginService.getLauncherPlugins();
+        var launchers = PluginService.launcherPlugins();
         if (launchers[pluginId]) {
             var rawIcon = launchers[pluginId].icon || "extension";
             return {
@@ -2450,8 +2450,8 @@ Item {
             if (pluginSections[section])
                 continue;
             var pluginId = section.substring(7);
-            var meta = getPluginMetadata(pluginId);
-            var viewPref = getPluginViewPref(pluginId);
+            var meta = pluginMetadataFor(pluginId);
+            var viewPref = storedPluginView(pluginId);
             var orderIdx = orderMap[pluginId];
             var defaultPriority = AppSearchService.builtInPlugins[pluginId]?.defaultSectionPriority;
             var priority;
@@ -2488,7 +2488,7 @@ Item {
         return baseDefs;
     }
 
-    function getPluginViewPref(pluginId) {
+    function storedPluginView(pluginId) {
         var builtIn = AppSearchService.builtInPlugins[pluginId];
         if (builtIn && builtIn.viewMode) {
             return {
@@ -2497,7 +2497,7 @@ Item {
             };
         }
 
-        var pref = PluginService.getPluginViewPreference(pluginId);
+        var pref = PluginService.pluginViewPreference(pluginId);
         if (pref && pref.mode) {
             return pref;
         }
@@ -2512,7 +2512,7 @@ Item {
         return Transform.transformPluginItem(item, pluginId, I18n.tr("Select", "verb, primary action label for a launcher plugin item"));
     }
 
-    function getFrecencyForItem(item) {
+    function frecencyForItem(item) {
         if (item.type !== "app")
             return null;
 
@@ -2534,17 +2534,17 @@ Item {
         };
     }
 
-    function getDmenuFrecencyForItem(item) {
+    function dmenuFrecencyForItem(item) {
         if (!dmenuFreqKey || !item || item.type !== "dmenu")
             return null;
-        return DmenuFrequencyData.getUsage(dmenuFreqKey, item.data.text);
+        return DmenuFrequencyData.usageOfEntry(dmenuFreqKey, item.data.text);
     }
 
-    function getFirstItemIndex() {
+    function firstItemIndex() {
         var i = searchQuery ? -1 : flatModel.findIndex(e => !e.isHeader && Live.isLive(e.sectionId) && e.item.data?.preferSelect);
         if (i < 0)
             i = flatModel.findIndex(e => !e.isHeader && !Live.isLive(e.sectionId));
-        return i >= 0 ? i : Nav.getFirstItemIndex(flatModel);
+        return i >= 0 ? i : Nav.firstItemIndex(flatModel);
     }
 
     function _liveSection(pluginId) {
@@ -2557,8 +2557,8 @@ Item {
         var items = place ? _liveItems(pluginId, instance) : [];
         return items.length === 0 ? null : {
             id: Live.sectionOf(pluginId),
-            title: instance.sectionTitle || getPluginMetadata(pluginId).name,
-            icon: instance.sectionIcon || getPluginMetadata(pluginId).icon,
+            title: instance.sectionTitle || pluginMetadataFor(pluginId).name,
+            icon: instance.sectionIcon || pluginMetadataFor(pluginId).icon,
             priority: instance.sectionPriority ?? 1.5,
             order: user.order,
             after: place === "after",
@@ -2618,7 +2618,7 @@ Item {
         var before = sections;
         ids.forEach(id => delete _liveCache[Live.sectionOf(id)]);
         // A plugin loaded after the query ran has no ranked items yet; section-only plugins must not re-run the search
-        if (!_refreshPluginResults(ids) && searchQuery && getAllVisiblePluginsOrdered().some(p => ids.includes(p.id) && _lastPluginItems[p.id] === undefined)) {
+        if (!_refreshPluginResults(ids) && searchQuery && allVisiblePluginsOrdered().some(p => ids.includes(p.id) && _lastPluginItems[p.id] === undefined)) {
             performSearch();
             return;
         }
@@ -2652,7 +2652,7 @@ Item {
     function _setSections(base) {
         if (liveOnly && !searchQuery && searchMode === "all" && !activeFolderId)
             base = [];
-        var merged = Live.merge(base, Object.keys(PluginService.getLauncherPlugins()).map(id => _liveSection(id)).filter(section => section));
+        var merged = Live.merge(base, Object.keys(PluginService.launcherPlugins()).map(id => _liveSection(id)).filter(section => section));
         flatModel = Scorer.flattenSections(merged);
         sections = merged;
     }
@@ -2665,13 +2665,13 @@ Item {
 
     function _rowEntryIndex(index) {
         var sectionId = flatModel[index].sectionId;
-        if (getSectionViewMode(sectionId) !== "row" || sectionId === flatModel[selectedFlatIndex]?.sectionId)
+        if (sectionViewMode(sectionId) !== "row" || sectionId === flatModel[selectedFlatIndex]?.sectionId)
             return index;
         var last = flatModel.findIndex(e => !e.isHeader && e.sectionId === sectionId && e.item.id === _rowLastSelected[sectionId]);
-        return last >= 0 ? last : Nav.getSectionBounds(flatModel, sectionId).start;
+        return last >= 0 ? last : Nav.sectionBounds(flatModel, sectionId).start;
     }
 
-    function _getCachedModeData(mode) {
+    function _cachedModeData(mode) {
         return _modeSectionsCache[mode] || null;
     }
 
@@ -2768,9 +2768,9 @@ Item {
         if (!cached || !Array.isArray(cached) || cached.length === 0)
             return null;
 
-        var browseItems = getPluginBrowseItems();
+        var browseItems = pluginBrowseItems();
         var liveCoreItems = {};
-        var liveCoreApps = AppSearchService.getCoreApps("");
+        var liveCoreApps = AppSearchService.coreAppsFor("");
         for (var c = 0; c < liveCoreApps.length; c++) {
             var coreItem = transformCoreApp(liveCoreApps[c]);
             liveCoreItems[coreItem.id] = coreItem;
@@ -2846,7 +2846,7 @@ Item {
     function updateSelectedItem() {
         var entry = flatModel[selectedFlatIndex];
         selectedItem = entry && !entry.isHeader ? entry.item : null;
-        if (selectedItem && getSectionViewMode(entry.sectionId) === "row")
+        if (selectedItem && sectionViewMode(entry.sectionId) === "row")
             _rowLastSelected[entry.sectionId] = selectedItem.id;
         expandedItemId = Live.expansion(expandedItemId, sections[entry?.sectionIndex]?.items ?? [], selectedItem);
     }
@@ -2894,17 +2894,17 @@ Item {
         return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
-    function getCurrentSectionViewMode() {
+    function currentSectionViewMode() {
         if (selectedFlatIndex < 0 || selectedFlatIndex >= flatModel.length)
             return "list";
         var entry = flatModel[selectedFlatIndex];
         if (!entry || entry.isHeader)
             return "list";
-        return getSectionViewMode(entry.sectionId);
+        return sectionViewMode(entry.sectionId);
     }
 
-    function getGridColumns(sectionId) {
-        return Nav.getGridColumns(getSectionViewMode(sectionId), gridColumns, iconColumns);
+    function gridColumnsFor(sectionId) {
+        return Nav.gridColumnsFor(sectionViewMode(sectionId), gridColumns, iconColumns);
     }
 
     function _cancelPendingSelectionReset() {
@@ -2923,21 +2923,21 @@ Item {
 
     // A row is crossed with Left/Right; Up/Down always leave it, even in linear navigation
     function selectNext() {
-        var linear = forceLinearNavigation && getCurrentSectionViewMode() !== "row";
-        _moveSelection(linear ? Nav.findNextNonHeaderIndex(flatModel, selectedFlatIndex + 1) : Nav.calculateNextIndex(flatModel, selectedFlatIndex, null, null, gridColumns, getSectionViewMode, iconColumns));
+        var linear = forceLinearNavigation && currentSectionViewMode() !== "row";
+        _moveSelection(linear ? Nav.findNextNonHeaderIndex(flatModel, selectedFlatIndex + 1) : Nav.calculateNextIndex(flatModel, selectedFlatIndex, null, null, gridColumns, sectionViewMode, iconColumns));
     }
 
     function selectPrevious() {
-        var linear = forceLinearNavigation && getCurrentSectionViewMode() !== "row";
-        _moveSelection(linear ? Nav.findPrevNonHeaderIndex(flatModel, selectedFlatIndex - 1) : Nav.calculatePrevIndex(flatModel, selectedFlatIndex, null, null, gridColumns, getSectionViewMode, iconColumns));
+        var linear = forceLinearNavigation && currentSectionViewMode() !== "row";
+        _moveSelection(linear ? Nav.findPreviousNonHeaderIndex(flatModel, selectedFlatIndex - 1) : Nav.calculatePreviousIndex(flatModel, selectedFlatIndex, null, null, gridColumns, sectionViewMode, iconColumns));
     }
 
     function selectRight() {
-        _moveSelection(Nav.calculateRightIndex(flatModel, selectedFlatIndex, getSectionViewMode));
+        _moveSelection(Nav.calculateRightIndex(flatModel, selectedFlatIndex, sectionViewMode));
     }
 
     function selectLeft() {
-        _moveSelection(Nav.calculateLeftIndex(flatModel, selectedFlatIndex, getSectionViewMode));
+        _moveSelection(Nav.calculateLeftIndex(flatModel, selectedFlatIndex, sectionViewMode));
     }
 
     function selectNextSection() {
@@ -2945,15 +2945,15 @@ Item {
     }
 
     function selectPreviousSection() {
-        _moveSelection(Nav.calculatePrevSectionIndex(flatModel, selectedFlatIndex));
+        _moveSelection(Nav.calculatePreviousSectionIndex(flatModel, selectedFlatIndex));
     }
 
     function selectPageDown(visibleItems) {
-        _moveSelection(Nav.calculatePageDownIndex(flatModel, selectedFlatIndex, visibleItems, getSectionViewMode));
+        _moveSelection(Nav.calculatePageDownIndex(flatModel, selectedFlatIndex, visibleItems, sectionViewMode));
     }
 
     function selectPageUp(visibleItems) {
-        _moveSelection(Nav.calculatePageUpIndex(flatModel, selectedFlatIndex, visibleItems, getSectionViewMode));
+        _moveSelection(Nav.calculatePageUpIndex(flatModel, selectedFlatIndex, visibleItems, sectionViewMode));
     }
 
     function selectIndex(index) {
@@ -2993,7 +2993,7 @@ Item {
         sections = newSections;
 
         if (selectedFlatIndex >= flatModel.length) {
-            selectedFlatIndex = getFirstItemIndex();
+            selectedFlatIndex = firstItemIndex();
         }
         updateSelectedItem();
 
@@ -3026,7 +3026,7 @@ Item {
     }
 
     // What a person typed that nothing here is called, as a question to Beonux AI.
-    readonly property string question: activePluginId ? "" : Found.question(searchMode, searchQuery, PluginService.getPluginTrigger("beonuxAI"))
+    readonly property string question: activePluginId ? "" : Found.question(searchMode, searchQuery, PluginService.pluginTrigger("beonuxAI"))
 
     function askAssistant() {
         if (question)
@@ -3061,7 +3061,7 @@ Item {
             var browsePluginId = item.data?.pluginId;
             if (!browsePluginId)
                 return;
-            var browseTrigger = item.data.isBuiltIn ? AppSearchService.getBuiltInPluginTrigger(browsePluginId) : PluginService.getPluginTrigger(browsePluginId);
+            var browseTrigger = item.data.isBuiltIn ? AppSearchService.builtInPluginTrigger(browsePluginId) : PluginService.pluginTrigger(browsePluginId);
 
             if (browseTrigger && browseTrigger.length > 0) {
                 searchQueryRequested(browseTrigger);
@@ -3181,7 +3181,7 @@ Item {
         case "toggle_all_visibility":
             if (item.type === "plugin_browse" && item.data?.pluginId) {
                 var pluginId = item.data.pluginId;
-                var currentState = SettingsData.getPluginAllowWithoutTrigger(pluginId);
+                var currentState = SettingsData.pluginAllowWithoutTrigger(pluginId);
                 SettingsData.setPluginAllowWithoutTrigger(pluginId, !currentState);
                 performSearch();
             }

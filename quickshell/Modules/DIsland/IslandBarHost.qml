@@ -126,7 +126,7 @@ Item {
         return SettingsData.islandSetting(root.barConfig, key);
     }
 
-    readonly property var screenNotch: root.embedded || !SettingsData.islandMeetsNotch(root.barConfig) ? null : DMSService.notchCutout(root.screen, CompositorService.getScreenScale(root.screen))
+    readonly property var screenNotch: root.embedded || !SettingsData.islandMeetsNotch(root.barConfig) ? null : DMSService.notchCutout(root.screen, CompositorService.screenScaleFor(root.screen))
     readonly property var islandMetrics: Resolver.islandMetrics(SettingsData.islandSettings(root.barConfig), SettingsData.islandDefaultsFor(root.barConfig), root.screenNotch?.height ?? 0)
     readonly property bool freeMode: SettingsData.islandFreePlacement(root.barConfig)
     readonly property bool dotMode: SettingsData.isDotBarConfig(root.barConfig)

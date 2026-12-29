@@ -220,7 +220,7 @@ Item {
         _hoverReopenSuppressedTrigger = "";
         barContent.cancelQueuedWidgetPopout();
 
-        const activePopout = PopoutManager.getActivePopout(barWindow?.screen);
+        const activePopout = PopoutManager.openPopoutFor(barWindow?.screen);
         const hasTransientSurface = activeHoverTrigger !== "" || activePopout?.hoverDismissEnabled === true;
         if (hasTransientSurface && !isActiveHoverSurfacePinned())
             closeHoverSurfaces();
@@ -276,7 +276,7 @@ Item {
         }
     }
 
-    function _getBarSections() {
+    function _barSections() {
         return root.sections || [];
     }
 
@@ -410,7 +410,7 @@ Item {
 
     function _enumerateWidgetHosts() {
         const hosts = [];
-        const sections = _getBarSections();
+        const sections = _barSections();
         for (let s = 0; s < sections.length; s++) {
             const sectionEntry = sections[s];
             const section = sectionEntry.section;
@@ -446,7 +446,7 @@ Item {
                 return;
             if (!root._widgetSupportsHoverPopout(widgetId, widgetItem))
                 return;
-            if (!root.barContent.getWidgetVisible(widgetId))
+            if (!root.barContent.isWidgetVisible(widgetId))
                 return;
             seen.add(widgetItem);
             candidates.push({
@@ -673,7 +673,7 @@ Item {
     function cursorOverHoverChain(gx, gy, excludedBarWindow) {
         if (PopoutManager.cursorOverBar(gx, gy, undefined, excludedBarWindow))
             return true;
-        const popout = PopoutManager.getActivePopout(barWindow?.screen);
+        const popout = PopoutManager.openPopoutFor(barWindow?.screen);
         if (popout?.hoverSafeContains ? popout.hoverSafeContains(gx, gy) : popout?.containsGlobalPoint?.(gx, gy))
             return true;
         if (notepadContainsGlobalPoint(gx, gy))
@@ -707,7 +707,7 @@ Item {
     }
 
     function _beginSupersededCloseForActive() {
-        const popout = PopoutManager.getActivePopout(barWindow?.screen);
+        const popout = PopoutManager.openPopoutFor(barWindow?.screen);
         if (popout && typeof popout.beginSupersededClose === "function")
             popout.beginSupersededClose();
     }
@@ -777,7 +777,7 @@ Item {
             const screenName = barWindow.screen?.name;
             return !!(screenName && TrayMenuManager.activeTrayMenus[screenName]);
         }
-        const popout = PopoutManager.getActivePopout(barWindow?.screen);
+        const popout = PopoutManager.openPopoutFor(barWindow?.screen);
         if (!popout)
             return false;
         if (popout.dashVisible !== undefined)
@@ -889,7 +889,7 @@ Item {
         if (_safeZoneDwellTimer.running)
             _cancelPendingHover();
 
-        if (triggerKey === activeHoverTrigger && hasOpenHoverSurface() && PopoutManager.getActivePopout(barWindow?.screen)?.isClosing !== true) {
+        if (triggerKey === activeHoverTrigger && hasOpenHoverSurface() && PopoutManager.openPopoutFor(barWindow?.screen)?.isClosing !== true) {
             _cancelPendingHover();
             return;
         }
@@ -926,7 +926,7 @@ Item {
     function pointInActiveHoverSafeZone(gx, gy) {
         if (activeHoverTrigger === "")
             return false;
-        const active = PopoutManager.getActivePopout(barWindow?.screen);
+        const active = PopoutManager.openPopoutFor(barWindow?.screen);
         return !!active && active.isClosing !== true && active.hoverSafeContains?.(gx, gy) === true;
     }
 
@@ -938,7 +938,7 @@ Item {
     }
 
     function _hitTargetsActivePopout(hit) {
-        const active = PopoutManager.getActivePopout(barWindow?.screen);
+        const active = PopoutManager.openPopoutFor(barWindow?.screen);
         if (!active || !hit)
             return false;
         const loader = _loaderForWidgetId(hit.widgetId);
@@ -963,7 +963,7 @@ Item {
             return;
         }
 
-        const activePopout = PopoutManager.getActivePopout(barWindow?.screen);
+        const activePopout = PopoutManager.openPopoutFor(barWindow?.screen);
         const targetLoader = _loaderForWidgetId(hit.widgetId);
         const targetPopout = barContent.resolvePopoutFromLoader(targetLoader);
 

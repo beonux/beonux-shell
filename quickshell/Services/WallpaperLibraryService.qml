@@ -194,7 +194,7 @@ Singleton {
     }
 
     function physicalSize(screen) {
-        const scale = CompositorService.getScreenScale(screen);
+        const scale = CompositorService.screenScaleFor(screen);
         return {
             "width": Math.round(screen.width * scale),
             "height": Math.round(screen.height * scale)
@@ -225,7 +225,7 @@ Singleton {
         if (!display)
             return entries;
         // The wallpaper on screen stays listed, so it can still be shown as current.
-        const current = listedPath(SessionData.perMonitorWallpaper && screenName ? SessionData.getMonitorWallpaper(screenName) : SessionData.wallpaperPath);
+        const current = listedPath(SessionData.perMonitorWallpaper && screenName ? SessionData.monitorWallpaper(screenName) : SessionData.wallpaperPath);
         return entries.filter(item => item.path === current || WallpaperMatch.fits(item, display));
     }
 

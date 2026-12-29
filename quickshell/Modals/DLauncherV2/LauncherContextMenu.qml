@@ -46,7 +46,7 @@ DContextMenu {
             return liveSectionMenuItems();
 
         if (isPluginItem)
-            return getPluginContextMenuActions().map(act => ({
+            return pluginContextMenuActions().map(act => ({
                         type: "item",
                         icon: act.icon || "play_arrow",
                         text: act.text || act.name || "",
@@ -198,7 +198,7 @@ DContextMenu {
             });
         const settings = SettingsData.launcherSectionSettings ?? {};
         const ids = Object.keys(PluginService.availablePlugins).filter(id => PluginService.availablePlugins[id].launcherSection);
-        const show = id => entry("visibility", I18n.tr("Show %1", "launcher live section menu, %1 is a hidden section's plugin name").arg(controller.getPluginMetadata(id).name), set({mode: undefined}, id));
+        const show = id => entry("visibility", I18n.tr("Show %1", "launcher live section menu, %1 is a hidden section's plugin name").arg(controller.pluginMetadataFor(id).name), set({mode: undefined}, id));
         const hidden = ids.filter(id => controller.liveSections && settings[id]?.mode === "hidden").map(show);
         if (!Live.isLive(section.id) || section.when === "hidden")
             return hidden;
@@ -240,7 +240,7 @@ DContextMenu {
         ];
     }
 
-    function getPluginContextMenuActions() {
+    function pluginContextMenuActions() {
         if (!isPluginItem || !item?.pluginId)
             return [];
         const instance = PluginService.pluginInstances[item.pluginId];
@@ -291,7 +291,7 @@ DContextMenu {
     }
 
     function togglePin() {
-        if (!appId || !SettingsData.getDockConfig(pinDockId))
+        if (!appId || !SettingsData.dockConfigWithId(pinDockId))
             return;
         if (!isPinned)
             SettingsData.ensureDockApps(pinDockId);

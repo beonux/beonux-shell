@@ -16,7 +16,7 @@ DIdleSurface {
     property var _currentPopout: null
 
     function _syncCurrentPopout() {
-        _currentPopout = PopoutManager.getActivePopout(root.screen);
+        _currentPopout = PopoutManager.openPopoutFor(root.screen);
     }
 
     Connections {

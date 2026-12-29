@@ -29,9 +29,9 @@ Card {
             return wide ? readingsText : feelsLikeText;
         return showCity && !wide ? cityText : "";
     }
-    readonly property string iconName: available ? WeatherService.getWeatherIcon(WeatherService.weather.wCode, WeatherService.weather.isDay) : "cloud_off"
+    readonly property string iconName: available ? WeatherService.weatherIcon(WeatherService.weather.wCode, WeatherService.weather.isDay) : "cloud_off"
     readonly property string tempText: available ? WeatherService.currentTempText(false) : I18n.tr("No Weather")
-    readonly property string conditionText: available ? WeatherService.getWeatherCondition(WeatherService.weather.wCode) : ""
+    readonly property string conditionText: available ? WeatherService.weatherCondition(WeatherService.weather.wCode) : ""
     readonly property string feelsLikeText: {
         if (!available)
             return "";

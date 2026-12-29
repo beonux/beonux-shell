@@ -160,7 +160,7 @@ Item {
         const widget = BarWidgetCatalog.get(widgetId);
         let where = SettingsData.locateBarWidget(widgetId, SettingsUiState.selectedBarId);
         if (!where && addIfMissing) {
-            const barId = SettingsData.getBarConfig(SettingsUiState.selectedBarId) ? SettingsUiState.selectedBarId : (SettingsData.barConfigs[0]?.id ?? "default");
+            const barId = SettingsData.barConfigFor(SettingsUiState.selectedBarId) ? SettingsUiState.selectedBarId : (SettingsData.barConfigs[0]?.id ?? "default");
             const section = widget?.section ?? "right";
             const index = SettingsData.addBarWidget(barId, section, widgetId);
             if (index >= 0)
@@ -280,7 +280,7 @@ Item {
                 }
                 root.moveHighlight(1);
             }
-            function navPrev() {
+            function navigatePrevious() {
                 if (root.searchActive) {
                     root.navigateSearchResults(-1);
                     return;
@@ -303,7 +303,7 @@ Item {
                 event.accepted = true;
             }
             Keys.onUpPressed: event => {
-                navPrev();
+                navigatePrevious();
                 event.accepted = true;
             }
             // Specific key handlers accept by default; with nothing to cycle, Tab must reach the focus chain
@@ -315,7 +315,7 @@ Item {
             Keys.onBacktabPressed: event => {
                 event.accepted = !(event.modifiers & Qt.ControlModifier) && (root.searchActive || root.keyboardHighlightId !== "");
                 if (event.accepted)
-                    navPrev();
+                    navigatePrevious();
             }
             Keys.onEnterPressed: event => {
                 navSelect();

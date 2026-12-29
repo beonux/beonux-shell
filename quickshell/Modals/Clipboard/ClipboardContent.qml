@@ -49,7 +49,7 @@ Item {
         if (host && !host.shouldBeVisible)
             return;
         _dragInProgress = true;
-        const entryType = clipboardContent.modal.getEntryType(entry);
+        const entryType = clipboardContent.modal.entryTypeFor(entry);
         const isFileOrImage = entryType === "image" || (entry.mimeType ?? "").toLowerCase().startsWith("text/uri-list");
 
         function finishDrag(action) {
@@ -82,7 +82,7 @@ Item {
                 const gnomeCopy = uriList.trim().split(/\r?\n/).filter(Boolean).join("\n");
                 dragGhost.isImage = entryType === "image";
                 dragGhost.imageSource = entryType === "image" ? fileUrl : "";
-                dragGhost.previewText = clipboardContent.modal.getEntryPreview(entry);
+                dragGhost.previewText = clipboardContent.modal.entryPreviewFor(entry);
                 const mimeData = {
                     "text/uri-list": uriList,
                     "x-special/gnome-copied-files": "copy\n" + gnomeCopy + "\n"
@@ -108,7 +108,7 @@ Item {
             }
             dragGhost.isImage = false;
             dragGhost.imageSource = "";
-            dragGhost.previewText = clipboardContent.modal.getEntryPreview(entry);
+            dragGhost.previewText = clipboardContent.modal.entryPreviewFor(entry);
             const mimeData = {
                 "text/plain": text,
                 "text/plain;charset=utf-8": text

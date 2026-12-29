@@ -163,7 +163,7 @@ Item {
     readonly property real screenWidth: effectiveScreen?.width ?? Theme.mediumBreakpoint * 2
     readonly property real screenHeight: effectiveScreen?.height ?? Theme.mediumBreakpoint
     readonly property real freeHeight: effectiveScreen ? NiriService.heightAbove(effectiveScreen) : screenHeight
-    readonly property real dpr: effectiveScreen ? CompositorService.getScreenScale(effectiveScreen) : 1
+    readonly property real dpr: effectiveScreen ? CompositorService.screenScaleFor(effectiveScreen) : 1
     readonly property bool useBackgroundDarken: !connected && !FrameTransitionState.effectiveFrameEnabled && SettingsData.modalDarkenBackground
     readonly property bool usesOverlayLayer: useBackgroundDarken || SettingsData.launcherUseOverlayLayer || triggerUsesOverlayLayer
     readonly property var effectiveLauncherLayer: LayerShell.fromEnv("DMS_MODAL_LAYER", root.usesOverlayLayer ? WlrLayer.Overlay : WlrLayer.Top, {
@@ -513,7 +513,7 @@ Item {
                 _focusSearchField(query);
         }
         if (spotlightContent.controller)
-            spotlightContent.controller.openSession(targetQuery, !!query, mode || SessionData.getLauncherRestoreMode(), !spotlight || spotlightContent.showResultsWithoutQuery === true);
+            spotlightContent.controller.openSession(targetQuery, !!query, mode || SessionData.launcherRestoreMode(), !spotlight || spotlightContent.showResultsWithoutQuery === true);
         if (spotlightContent.resetScroll) {
             spotlightContent.resetScroll();
         }
@@ -555,7 +555,7 @@ Item {
         if (!preserveFluid)
             animationsEnabled = false;
 
-        var focusedScreen = CompositorService.getFocusedScreen();
+        var focusedScreen = CompositorService.currentFocusedScreen();
         if (!contentWindow.visible)
             _overStackedModal = ModalManager.hasStackedModal((focusedScreen ?? effectiveScreen)?.name ?? "");
 
@@ -601,7 +601,7 @@ Item {
     }
 
     function _openFloating(query, mode) {
-        const focusedScreen = CompositorService.getFocusedScreen();
+        const focusedScreen = CompositorService.currentFocusedScreen();
         _requestedScreen = focusedScreen;
         if (focusedScreen && contentWindow.screen !== focusedScreen) {
             spotlightOpen = false;
@@ -809,7 +809,7 @@ Item {
         if (!connected && spotlightOpen)
             hide();
 
-        const newScreen = CompositorService.getFocusedScreen() ?? Quickshell.screens[0];
+        const newScreen = CompositorService.currentFocusedScreen() ?? Quickshell.screens[0];
         if (!newScreen)
             return;
 

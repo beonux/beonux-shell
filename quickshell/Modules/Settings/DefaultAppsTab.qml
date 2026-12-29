@@ -68,22 +68,22 @@ Item {
         return stripDesktopSuffix(appId).startsWith("dev.duxlabs.shell.");
     }
 
-    function getAppDisplayName(appId) {
+    function appDisplayName(appId) {
         if (stripDesktopSuffix(appId) === root.dmsChooserId) {
             return root.dmsChooserLabel;
         }
         return lookupEntry(appId)?.name || appId;
     }
 
-    function getAppIcon(appId) {
+    function appIconFor(appId) {
         return lookupEntry(appId)?.icon || "";
     }
 
     function entryFor(id, name, icon) {
         return {
-            name: name || getAppDisplayName(id),
+            name: name || appDisplayName(id),
             value: stripDesktopSuffix(id),
-            icon: icon || getAppIcon(id)
+            icon: icon || appIconFor(id)
         };
     }
 
@@ -121,7 +121,7 @@ Item {
     }
 
     function categoryEntries(categoryName) {
-        const apps = AppSearchService.getVisibleApplications() || [];
+        const apps = AppSearchService.visibleApplications() || [];
         return apps.filter(app => (app.categories || []).includes(categoryName)).map(app => app.id || app.execString || "").filter(id => id).map(id => entryFor(id));
     }
 
@@ -135,16 +135,16 @@ Item {
             case root.appCategory.WebBrowser:
                 // Menu category only: anything that registers an https handler would otherwise qualify
                 setModel(category, categoryEntries("WebBrowser"));
-                DesktopService.getDefaultApp(root.mimeMapping[category][0], category.toString());
+                DesktopService.loadDefaultApp(root.mimeMapping[category][0], category.toString());
                 return;
             case root.appCategory.FileManager:
                 // Seed from the menu category so Kate does not lead just because it opens folders
                 setModel(category, categoryEntries("FileManager"));
                 break;
             }
-            DesktopService.getDefaultApp(root.mimeMapping[category][0], category.toString());
-            DesktopService.getHandlersForMimeType(root.mimeMapping[category][0], category.toString());
-            DesktopService.getAppsForMimeType(root.mimeMapping[category][0], category.toString());
+            DesktopService.loadDefaultApp(root.mimeMapping[category][0], category.toString());
+            DesktopService.loadHandlersForMimeType(root.mimeMapping[category][0], category.toString());
+            DesktopService.loadAppsForMimeType(root.mimeMapping[category][0], category.toString());
         });
     }
 

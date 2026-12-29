@@ -117,8 +117,8 @@ Singleton {
                 }
             },
             "speaker": {
-                read: () => root.devices(AudioService.getAvailableSinks(), AudioService.sink),
-                write: name => root.useDevice(AudioService.getAvailableSinks(), name, node => AudioService.setSink(node))
+                read: () => root.devices(AudioService.availableSinks(), AudioService.sink),
+                write: name => root.useDevice(AudioService.availableSinks(), name, node => AudioService.setSink(node))
             },
             "recorder": {
                 read: () => root.devices(root.recorders(), AudioService.source),

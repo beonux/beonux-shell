@@ -10,7 +10,7 @@ Item {
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
 
-    function getBarComponentsFromSettings() {
+    function barComponentsFromSettings() {
         const bars = SettingsData.barConfigs || [];
         return bars.map(bar => {
             return {
@@ -21,10 +21,10 @@ Item {
         });
     }
 
-    property var variantComponents: getVariantComponentsList()
+    property var variantComponents: variantComponentsList()
 
-    function getVariantComponentsList() {
-        return [...getBarComponentsFromSettings(),
+    function variantComponentsList() {
+        return [...barComponentsFromSettings(),
             {
                 "id": "notifications",
                 "name": I18n.tr("Notification popups")
@@ -51,14 +51,14 @@ Item {
     Connections {
         target: SettingsData
         function onBarConfigsChanged() {
-            variantComponents = getVariantComponentsList();
+            variantComponents = variantComponentsList();
         }
     }
 
-    function getScreenPreferences(componentId) {
+    function screenPreferencesFor(componentId) {
         if (componentId.startsWith("bar:")) {
             const barId = componentId.substring(4);
-            const barConfig = SettingsData.getBarConfig(barId);
+            const barConfig = SettingsData.barConfigFor(barId);
             return barConfig?.screenPreferences || ["all"];
         }
         return SettingsData.screenPreferences && SettingsData.screenPreferences[componentId] || ["all"];
@@ -78,10 +78,10 @@ Item {
         SettingsData.set("screenPreferences", newPrefs);
     }
 
-    function getShowOnLastDisplay(componentId) {
+    function showsOnLastDisplay(componentId) {
         if (componentId.startsWith("bar:")) {
             const barId = componentId.substring(4);
-            const barConfig = SettingsData.getBarConfig(barId);
+            const barConfig = SettingsData.barConfigFor(barId);
             return barConfig?.showOnLastDisplay ?? true;
         }
         return SettingsData.showOnLastDisplay && SettingsData.showOnLastDisplay[componentId] || false;
@@ -104,11 +104,11 @@ Item {
         SettingsData.set("showOnLastDisplay", newPrefs);
     }
 
-    function getHideOnLastDisplay(componentId) {
+    function hidesOnLastDisplay(componentId) {
         if (!componentId.startsWith("bar:"))
             return false;
         const barId = componentId.substring(4);
-        return SettingsData.getBarConfig(barId)?.hideOnLastDisplay ?? false;
+        return SettingsData.barConfigFor(barId)?.hideOnLastDisplay ?? false;
     }
 
     function setHideOnLastDisplay(componentId, enabled) {
@@ -149,13 +149,13 @@ Item {
 
                     SettingsRow {
                         required property var modelData
-                        readonly property var currentMode: WlrOutputService.wlrOutputAvailable ? WlrOutputService.getOutput(modelData.name)?.currentMode : null
+                        readonly property var currentMode: WlrOutputService.wlrOutputAvailable ? WlrOutputService.outputNamed(modelData.name)?.currentMode : null
 
                         iconName: "desktop_windows"
-                        title: SettingsData.getScreenDisplayName(modelData)
+                        title: SettingsData.screenDisplayName(modelData)
                         subtitle: {
                             const size = currentMode ? currentMode.width + "×" + currentMode.height + "@" + Math.round(currentMode.refresh / 1000) + "Hz" : modelData.width + "×" + modelData.height;
-                            return size + " · " + (SettingsData.displayNameMode === "system" ? (SettingsData.getScreenModel(modelData) || I18n.tr("Unknown Model")) : modelData.name);
+                            return size + " · " + (SettingsData.displayNameMode === "system" ? (SettingsData.screenModelFor(modelData) || I18n.tr("Unknown Model")) : modelData.name);
                         }
                     }
                 }
@@ -172,13 +172,13 @@ Item {
                 title: modelData.name
 
                 SettingsDisplayPicker {
-                    displayPreferences: root.getScreenPreferences(componentCard.modelData.id)
+                    displayPreferences: root.screenPreferencesFor(componentCard.modelData.id)
                     emptyMeansAll: false
                     allowEmpty: true
                     showLastDisplay: ["notifications", "osd", "toast", "notepad"].includes(componentCard.modelData.id) || componentCard.modelData.id.startsWith("bar:")
-                    showOnLastDisplay: root.getShowOnLastDisplay(componentCard.modelData.id)
+                    showOnLastDisplay: root.showsOnLastDisplay(componentCard.modelData.id)
                     allowHideOnLastDisplay: componentCard.modelData.id.startsWith("bar:")
-                    hideOnLastDisplay: root.getHideOnLastDisplay(componentCard.modelData.id)
+                    hideOnLastDisplay: root.hidesOnLastDisplay(componentCard.modelData.id)
                     preferencesHandler: prefs => root.setScreenPreferences(componentCard.modelData.id, prefs)
                     onLastDisplayToggled: checked => root.setShowOnLastDisplay(componentCard.modelData.id, checked)
                     onHideOnLastDisplayToggled: checked => root.setHideOnLastDisplay(componentCard.modelData.id, checked)

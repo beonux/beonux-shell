@@ -200,12 +200,12 @@ Singleton {
         });
     }
 
-    function getDefaultApp(mimeType, callbackId = "") {
+    function loadDefaultApp(mimeType, callbackId = "") {
         DMSService.sendRequest("mime.getDefault", {
             "mimeType": mimeType
         }, response => {
             if (response.error) {
-                log.warn("DesktopService.getDefaultApp failed:", response.error, "mime:", mimeType);
+                log.warn("DesktopService.loadDefaultApp failed:", response.error, "mime:", mimeType);
                 return;
             }
             const result = response.result || {};
@@ -213,12 +213,12 @@ Singleton {
         });
     }
 
-    function getHandlersForMimeType(mimeType, callbackId = "") {
+    function loadHandlersForMimeType(mimeType, callbackId = "") {
         DMSService.sendRequest("mime.handlersForMime", {
             "mimeType": mimeType
         }, response => {
             if (response.error) {
-                log.warn("DesktopService.getHandlersForMimeType failed:", response.error, "mime:", mimeType);
+                log.warn("DesktopService.loadHandlersForMimeType failed:", response.error, "mime:", mimeType);
                 return;
             }
             const result = response.result || {};
@@ -226,12 +226,12 @@ Singleton {
         });
     }
 
-    function getAppsForMimeType(mimeType, callbackId = "") {
+    function loadAppsForMimeType(mimeType, callbackId = "") {
         DMSService.sendRequest("mime.appsForMime", {
             "mimeType": mimeType
         }, response => {
             if (response.error) {
-                log.warn("DesktopService.getAppsForMimeType failed:", response.error, "mime:", mimeType);
+                log.warn("DesktopService.loadAppsForMimeType failed:", response.error, "mime:", mimeType);
                 return;
             }
             const result = response.result || {};

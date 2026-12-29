@@ -45,8 +45,8 @@ BasePill {
     property var _vMic: null
     property var _interactionDelegates: []
     readonly property var defaultControlCenterGroupOrder: ["network", "vpn", "bluetooth", "audio", "microphone", "brightness", "battery", "printer", "screenSharing", "idleInhibitor", "doNotDisturb"]
-    readonly property var effectiveControlCenterGroupOrder: getEffectiveControlCenterGroupOrder()
-    readonly property var controlCenterRenderModel: getControlCenterRenderModel()
+    readonly property var effectiveControlCenterGroupOrder: controlCenterGroupOrderInUse()
+    readonly property var controlCenterRenderModel: currentControlCenterRenderModel()
     readonly property var visibleControlGroups: controlCenterRenderModel.filter(entry => entry.visible)
 
     // Someone who shares their screen sees it here, also when alerts stay on meanwhile.
@@ -135,7 +135,7 @@ BasePill {
         }
     }
 
-    function getNetworkIconName() {
+    function networkIconName() {
         if (NetworkService.wifiToggling)
             return "sync";
         switch (NetworkService.networkStatus) {
@@ -150,7 +150,7 @@ BasePill {
         }
     }
 
-    function getNetworkIconColor() {
+    function networkIconColor() {
         if (NetworkService.wifiToggling)
             return Theme.widgetActiveIconColor;
         if (NetworkService.isConnecting && !NetworkService.ethernetConnected)
@@ -164,17 +164,17 @@ BasePill {
         case "screenSharing":
             return Theme.widgetActiveIconColor;
         case "network":
-            return getNetworkIconColor();
+            return networkIconColor();
         case "bluetooth":
             return BluetoothService.connecting ? Theme.widgetActiveIconColor : Theme.widgetIconColor;
         case "battery":
-            return getBatteryIconColor();
+            return batteryIconColor();
         default:
             return Theme.widgetIconColor;
         }
     }
 
-    function getIconBlinking(id) {
+    function isIconBlinking(id) {
         if (id === "network")
             return NetworkService.isWifiConnecting;
         if (id === "bluetooth")
@@ -182,7 +182,7 @@ BasePill {
         return false;
     }
 
-    function getMicIconName() {
+    function micIconName() {
         if (!AudioService.source?.audio)
             return "mic";
         if (AudioService.source.audio.muted || AudioService.source.audio.volume === 0)
@@ -190,27 +190,27 @@ BasePill {
         return "mic";
     }
 
-    function getAudioIconColor() {
+    function audioIconColor() {
         if (AudioService.sinkSilent)
             return Theme.widgetInactiveIconColor;
         return Theme.widgetIconColor;
     }
 
-    function getBrightnessIconName() {
-        const deviceName = getEffectiveBrightnessDevice();
-        return BrightnessService.brightnessIconName(BrightnessService.getCurrentDeviceInfoByName(deviceName), BrightnessService.getDeviceBrightness(deviceName));
+    function currentBrightnessIconName() {
+        const deviceName = effectiveBrightnessDevice();
+        return BrightnessService.brightnessIconName(BrightnessService.currentDeviceInfoByName(deviceName), BrightnessService.deviceBrightnessFor(deviceName));
     }
 
-    function getBrightnessTargets() {
+    function brightnessTargets() {
         const pinned = BrightnessService.screenPinnedDevices(root.parentScreen ?? root.screenName);
         if (pinned.length > 0)
             return pinned;
         const targets = BrightnessService.screenBrightnessTargets(root.parentScreen ?? root.screenName);
-        return targets.length > 0 ? targets : [BrightnessService.getDefaultDevice()];
+        return targets.length > 0 ? targets : [BrightnessService.defaultBrightnessDevice()];
     }
 
-    function getEffectiveBrightnessDevice() {
-        return getBrightnessTargets()[0];
+    function effectiveBrightnessDevice() {
+        return brightnessTargets()[0];
     }
 
     function stepWheelAccumulator(accumulatorKey, wheelEvent, delta) {
@@ -265,15 +265,15 @@ BasePill {
         return BrightnessService.adjustScreenBrightness(root.parentScreen ?? root.screenName, step, res.sign);
     }
 
-    function getBrightness() {
-        const deviceName = getEffectiveBrightnessDevice();
+    function brightnessShare() {
+        const deviceName = effectiveBrightnessDevice();
         if (!deviceName) {
             return;
         }
-        return BrightnessService.getDeviceBrightness(deviceName) / 100;
+        return BrightnessService.deviceBrightnessFor(deviceName) / 100;
     }
 
-    function getBatteryIconColor() {
+    function batteryIconColor() {
         if (!BatteryService.batteryAvailable)
             return Theme.widgetIconColor;
         if (BatteryService.isLowBattery && !BatteryService.isCharging)
@@ -284,14 +284,14 @@ BasePill {
     }
 
     function hasPrintJobs() {
-        return CupsService.getTotalJobsNum() > 0;
+        return CupsService.totalJobCount() > 0;
     }
 
-    function getControlCenterIconSize() {
+    function controlCenterIconSize() {
         return Theme.barIconSize(root.barThickness, -4, root.barConfig?.maximizeWidgetIcons, root.barConfig?.iconScale);
     }
 
-    function getEffectiveControlCenterGroupOrder() {
+    function controlCenterGroupOrderInUse() {
         const knownIds = root.defaultControlCenterGroupOrder;
         const savedOrder = root.widgetData?.controlCenterGroupOrder;
         const result = [];
@@ -335,7 +335,7 @@ BasePill {
         case "microphone":
             return root.showMicIcon;
         case "brightness":
-            return root.showBrightnessIcon && BrightnessService.brightnessAvailable && root.getEffectiveBrightnessDevice().length > 0;
+            return root.showBrightnessIcon && BrightnessService.brightnessAvailable && root.effectiveBrightnessDevice().length > 0;
         case "battery":
             return root.showBatteryIcon && BatteryService.batteryAvailable;
         case "printer":
@@ -353,7 +353,7 @@ BasePill {
         return groupId === "audio" || groupId === "microphone" || groupId === "brightness";
     }
 
-    function getControlCenterRenderModel() {
+    function currentControlCenterRenderModel() {
         return root.effectiveControlCenterGroupOrder.map(groupId => ({
                     "id": groupId,
                     "visible": root.isGroupVisible(groupId),
@@ -494,13 +494,13 @@ BasePill {
                                 case "screenSharing":
                                     return "screen_record";
                                 case "network":
-                                    return root.getNetworkIconName();
+                                    return root.networkIconName();
                                 case "vpn":
                                     return "vpn_lock";
                                 case "bluetooth":
                                     return BluetoothService.connected ? "bluetooth_connected" : "bluetooth";
                                 case "battery":
-                                    return Theme.getBatteryIcon(BatteryService.displayBatteryLevel, BatteryService.isCharging, BatteryService.batteryAvailable);
+                                    return Theme.batteryIcon(BatteryService.displayBatteryLevel, BatteryService.isCharging, BatteryService.batteryAvailable);
                                 case "printer":
                                     return "print";
                                 case "idleInhibitor":
@@ -516,7 +516,7 @@ BasePill {
 
                             DBlink {
                                 target: vIconOnlyItem
-                                running: root.surfaceLive && root.getIconBlinking(verticalGroupItem.modelData.id)
+                                running: root.surfaceLive && root.isIconBlinking(verticalGroupItem.modelData.id)
                             }
                         }
 
@@ -525,7 +525,7 @@ BasePill {
                             visible: verticalGroupItem.modelData.id === "audio"
                             name: AudioService.sinkVolumeIconName
                             size: root.vIconSize
-                            color: root.getAudioIconColor()
+                            color: root.audioIconColor()
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.top: parent.top
                         }
@@ -545,7 +545,7 @@ BasePill {
                         DIcon {
                             id: micIconV
                             visible: verticalGroupItem.modelData.id === "microphone"
-                            name: root.getMicIconName()
+                            name: root.micIconName()
                             size: root.vIconSize
                             color: Theme.widgetIconColor
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -567,7 +567,7 @@ BasePill {
                         DIcon {
                             id: brightnessIconV
                             visible: verticalGroupItem.modelData.id === "brightness"
-                            name: root.getBrightnessIconName()
+                            name: root.currentBrightnessIconName()
                             size: root.vIconSize
                             color: Theme.widgetIconColor
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -576,8 +576,8 @@ BasePill {
 
                         NumericText {
                             id: brightnessPercentV
-                            visible: verticalGroupItem.modelData.id === "brightness" && root.showBrightnessPercent && isFinite(getBrightness())
-                            text: Math.round(getBrightness() * 100) + "%"
+                            visible: verticalGroupItem.modelData.id === "brightness" && root.showBrightnessPercent && isFinite(brightnessShare())
+                            text: Math.round(brightnessShare() * 100) + "%"
                             reserveText: "100%"
                             font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                             color: Theme.widgetTextColor
@@ -626,11 +626,11 @@ BasePill {
                             case "brightness":
                                 return brightnessGroup.width;
                             default:
-                                return root.getControlCenterIconSize();
+                                return root.controlCenterIconSize();
                             }
                         }
                         implicitWidth: width
-                        height: Math.max(root.contentThickness, root.getControlCenterIconSize())
+                        height: Math.max(root.contentThickness, root.controlCenterIconSize())
                         visible: modelData.visible
 
                         Component.onCompleted: {
@@ -658,13 +658,13 @@ BasePill {
                                 case "screenSharing":
                                     return "screen_record";
                                 case "network":
-                                    return root.getNetworkIconName();
+                                    return root.networkIconName();
                                 case "vpn":
                                     return "vpn_lock";
                                 case "bluetooth":
                                     return BluetoothService.connected ? "bluetooth_connected" : "bluetooth";
                                 case "battery":
-                                    return Theme.getBatteryIcon(BatteryService.displayBatteryLevel, BatteryService.isCharging, BatteryService.batteryAvailable);
+                                    return Theme.batteryIcon(BatteryService.displayBatteryLevel, BatteryService.isCharging, BatteryService.batteryAvailable);
                                 case "printer":
                                     return "print";
                                 case "idleInhibitor":
@@ -675,12 +675,12 @@ BasePill {
                                     return "settings";
                                 }
                             }
-                            size: root.getControlCenterIconSize()
+                            size: root.controlCenterIconSize()
                             color: root.groupIconColor(horizontalGroupItem.modelData.id)
 
                             DBlink {
                                 target: iconOnlyItem
-                                running: root.surfaceLive && root.getIconBlinking(horizontalGroupItem.modelData.id)
+                                running: root.surfaceLive && root.isIconBlinking(horizontalGroupItem.modelData.id)
                             }
                         }
 
@@ -703,8 +703,8 @@ BasePill {
                                 DIcon {
                                     id: audioIcon
                                     name: AudioService.sinkVolumeIconName
-                                    size: root.getControlCenterIconSize()
-                                    color: root.getAudioIconColor()
+                                    size: root.controlCenterIconSize()
+                                    color: root.audioIconColor()
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
 
@@ -739,8 +739,8 @@ BasePill {
 
                                 DIcon {
                                     id: micIcon
-                                    name: root.getMicIconName()
-                                    size: root.getControlCenterIconSize()
+                                    name: root.micIconName()
+                                    size: root.controlCenterIconSize()
                                     color: Theme.widgetIconColor
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
@@ -776,16 +776,16 @@ BasePill {
 
                                 DIcon {
                                     id: brightnessIcon
-                                    name: root.getBrightnessIconName()
-                                    size: root.getControlCenterIconSize()
+                                    name: root.currentBrightnessIconName()
+                                    size: root.controlCenterIconSize()
                                     color: Theme.widgetIconColor
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
 
                                 NumericText {
                                     id: brightnessPercent
-                                    visible: root.showBrightnessPercent && isFinite(getBrightness())
-                                    text: Math.round(getBrightness() * 100) + "%"
+                                    visible: root.showBrightnessPercent && isFinite(brightnessShare())
+                                    text: Math.round(brightnessShare() * 100) + "%"
                                     reserveText: "100%"
                                     font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                                     color: Theme.widgetTextColor
@@ -799,7 +799,7 @@ BasePill {
 
                 DIcon {
                     name: "settings"
-                    size: root.getControlCenterIconSize()
+                    size: root.controlCenterIconSize()
                     color: root.isActive ? Theme.widgetActiveIconColor : Theme.widgetIconColor
                     anchors.verticalCenter: parent.verticalCenter
                     visible: root.hasNoVisibleIcons()

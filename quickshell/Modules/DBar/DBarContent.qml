@@ -376,11 +376,11 @@ Item {
     readonly property bool spacingTight: !_barIsVertical && validLayout && (leftToMediaGap < 150 || clockToRightGap < 100)
     readonly property bool overlapping: !_barIsVertical && validLayout && (leftToMediaGap < 100 || clockToRightGap < 50)
 
-    function getWidgetEnabled(enabled) {
+    function isWidgetEnabled(enabled) {
         return enabled !== false;
     }
 
-    function getWidgetSection(parentItem) {
+    function widgetSectionFor(parentItem) {
         let current = parentItem;
         while (current) {
             if (current.objectName === "leftSection") {
@@ -476,14 +476,14 @@ Item {
     readonly property var allComponents: widgetFactory.componentMap
     readonly property var componentMap: widgetFactory.componentMap
     readonly property var surfaceContext: widgetContext
-    function getWidgetComponent(id) {
-        return widgetFactory.getWidgetComponent(id);
+    function widgetComponentFor(id) {
+        return widgetFactory.widgetComponentFor(id);
     }
-    function getWidgetVisible(id) {
-        return widgetFactory.getWidgetVisible(id);
+    function isWidgetVisible(id) {
+        return widgetFactory.isWidgetVisible(id);
     }
-    function getBarPosition() {
-        return widgetFactory.getBarPosition();
+    function currentBarPosition() {
+        return widgetFactory.currentBarPosition();
     }
     function openWidgetPopout(spec) {
         return widgetFactory.openWidgetPopout(spec);

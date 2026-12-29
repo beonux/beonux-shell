@@ -43,7 +43,7 @@ Singleton {
     function init() {
     }
 
-    function getSystemProfileImage() {
+    function loadSystemProfileImage() {
         if (!freedeskAvailable)
             return;
         const username = Quickshell.env("USER");
@@ -64,7 +64,7 @@ Singleton {
         });
     }
 
-    function getUserProfileImage(username) {
+    function loadUserProfileImage(username) {
         if (!username) {
             profileImage = "";
             return;
@@ -161,7 +161,7 @@ Singleton {
     function gtk3ThemeScript(isLightMode) {
         const schema = "org.gnome.desktop.interface";
         const apply = GSettings.setCmd(schema, "gtk-theme", isLightMode ? "Beonux" : "Beonux-dark");
-        return `case "$(${GSettings.getCmd(schema, "gtk-theme")})" in Beonux|Beonux-dark) ${apply} ;; esac`;
+        return `case "$(${GSettings.commandToRead(schema, "gtk-theme")})" in Beonux|Beonux-dark) ${apply} ;; esac`;
     }
 
     // Requests dispatch concurrently in the core, so only one push is in flight at a time.
@@ -202,7 +202,7 @@ Singleton {
             pushReducedMotion();
     }
 
-    // Pushes and getState replies can arrive in any order; the core bumps the revision only for outside changes.
+    // Pushes and fetchState replies can arrive in any order; the core bumps the revision only for outside changes.
     function applyIconTheme(settings) {
         if (!(settings.iconThemeRevision > iconThemeRevision))
             return;
@@ -254,7 +254,7 @@ Singleton {
             } else {
                 profileImage = pendingProfileImage;
                 pendingProfileImage = "";
-                Qt.callLater(() => getSystemProfileImage());
+                Qt.callLater(() => loadSystemProfileImage());
             }
         });
     }
@@ -357,7 +357,7 @@ Singleton {
             if (response.result && response.result.accounts) {
                 accountsServiceAvailable = response.result.accounts.available || false;
                 if (accountsServiceAvailable) {
-                    getSystemProfileImage();
+                    loadSystemProfileImage();
                 }
             }
         });
@@ -378,6 +378,7 @@ Singleton {
     IpcHandler {
         target: "profile"
 
+        // Name asked for by the command line
         function getImage(): string {
             return root.profileImage;
         }

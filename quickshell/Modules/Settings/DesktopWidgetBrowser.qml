@@ -14,7 +14,7 @@ WidgetPickerWindow {
 
     function addWidget(widget) {
         const widgetType = widget.id;
-        const defaultConfig = DesktopWidgetRegistry.getDefaultConfig(widgetType);
+        const defaultConfig = DesktopWidgetRegistry.defaultConfigFor(widgetType);
         const name = widget.name || widgetType;
         SettingsData.createDesktopWidgetInstance(widgetType, name, defaultConfig, listKey);
         root.widgetAdded(widgetType);
@@ -23,7 +23,7 @@ WidgetPickerWindow {
 
     objectName: "desktopWidgetBrowser"
     title: I18n.tr("Add Desktop Widget")
-    widgets: DesktopWidgetRegistry.getListWidgets(listKey).filter(widget => listKey === "desktopWidgetInstances" ? true : (widget.id !== "lockAuth" && widget.id !== "greeterSession"))
+    widgets: DesktopWidgetRegistry.listWidgets(listKey).filter(widget => listKey === "desktopWidgetInstances" ? true : (widget.id !== "lockAuth" && widget.id !== "greeterSession"))
     featuredFirst: true
     showEmptyState: true
     widgetDelegate: tileDelegate

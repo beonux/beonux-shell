@@ -40,7 +40,7 @@ function service() {
 
 test("the first state save after a plugin reload reaches disk", () => {
     const { context, disk } = service();
-    const path = context.getPluginStatePath("fixture");
+    const path = context.pluginStatePath("fixture");
     for (const existing of [false, true]) {
         disk.clear();
         context._stateCache = {};

@@ -23,9 +23,9 @@ Column {
         if (!root.isConnected)
             return false;
         if (CompositorService.isHyprland)
-            return DisplayConfigState.getHyprlandSetting(root.outputData, root.outputName, "disabled", false);
+            return DisplayConfigState.hyprlandSetting(root.outputData, root.outputName, "disabled", false);
         if (CompositorService.isNiri)
-            return DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "disabled", false);
+            return DisplayConfigState.niriSetting(root.outputData, root.outputName, "disabled", false);
         return false;
     }
     readonly property bool isLeased: {
@@ -41,7 +41,7 @@ Column {
 
     SettingsCard {
         width: parent.width
-        title: DisplayConfigState.getOutputDisplayName(root.outputData, root.outputName)
+        title: DisplayConfigState.outputDisplayName(root.outputData, root.outputName)
 
         SettingsRow {
             iconName: root.isActive ? "desktop_windows" : "desktop_access_disabled"
@@ -79,7 +79,7 @@ Column {
             settingKey: "displayOutputMode"
             text: I18n.tr("Resolution & refresh")
             currentValue: {
-                const pendingMode = DisplayConfigState.getPendingValue(root.outputName, "mode");
+                const pendingMode = DisplayConfigState.pendingValueFor(root.outputName, "mode");
                 if (pendingMode)
                     return pendingMode;
                 const data = DisplayConfigState.outputs[root.outputName];
@@ -109,14 +109,14 @@ Column {
             readonly property string customLabel: I18n.tr("Custom", "dropdown option that opens a custom value input") + "…"
             property bool customMode: false
             readonly property real currentScale: {
-                const pendingScale = DisplayConfigState.getPendingValue(root.outputName, "scale");
+                const pendingScale = DisplayConfigState.pendingValueFor(root.outputName, "scale");
                 if (pendingScale !== undefined)
                     return pendingScale;
                 return root.outputData?.logical?.scale || 1.0;
             }
             readonly property var scaleOptions: {
                 void (DisplayConfigState.pendingChanges);
-                const values = DisplayConfigState.getScalePresetValues(root.outputName, root.outputData).concat([currentScale]);
+                const values = DisplayConfigState.scalePresetValuesFor(root.outputName, root.outputData).concat([currentScale]);
                 const valueByLabel = {};
                 for (const value of values) {
                     const label = DisplayConfigState.formatScaleOption(root.outputName, root.outputData, value);
@@ -200,20 +200,20 @@ Column {
             settingKey: "displayOutputTransform"
             text: I18n.tr("Transform", "noun, display rotation and flip dropdown label")
             currentValue: {
-                const pendingTransform = DisplayConfigState.getPendingValue(root.outputName, "transform");
+                const pendingTransform = DisplayConfigState.pendingValueFor(root.outputName, "transform");
                 if (pendingTransform)
-                    return DisplayConfigState.getTransformLabel(pendingTransform);
-                return DisplayConfigState.getTransformLabel(root.outputData?.logical?.transform ?? "Normal");
+                    return DisplayConfigState.transformLabel(pendingTransform);
+                return DisplayConfigState.transformLabel(root.outputData?.logical?.transform ?? "Normal");
             }
             options: [I18n.tr("Normal", "display rotation option", true), "90°", "180°", "270°", I18n.tr("Flipped", "display transform option, mirrored output"), I18n.tr("Flipped 90°"), I18n.tr("Flipped 180°"), I18n.tr("Flipped 270°")]
-            onValueChanged: value => DisplayConfigState.setPendingChange(root.outputName, "transform", DisplayConfigState.getTransformValue(value))
+            onValueChanged: value => DisplayConfigState.setPendingChange(root.outputName, "transform", DisplayConfigState.transformValue(value))
         }
 
         SettingsToggleRow {
             visible: root.isActive && root.vrrSupported && !CompositorService.isHyprland && !CompositorService.isNiri
             text: I18n.tr("Variable refresh rate")
             checked: {
-                const pendingVrr = DisplayConfigState.getPendingValue(root.outputName, "vrr");
+                const pendingVrr = DisplayConfigState.pendingValueFor(root.outputName, "vrr");
                 if (pendingVrr !== undefined)
                     return pendingVrr;
                 return DisplayConfigState.outputs[root.outputName]?.vrr_enabled ?? false;
@@ -224,7 +224,7 @@ Column {
         SettingsDropdownRow {
             readonly property var hyprlandCaps: {
                 void (DisplayConfigState.pendingHyprlandChanges);
-                return DisplayConfigState.getHyprlandCaps(root.outputData, root.outputName);
+                return DisplayConfigState.hyprlandCapsOf(root.outputData, root.outputName);
             }
             readonly property bool capable: hyprlandCaps?.vrr ?? true
             // Index - 1 is the Lua vrr value; -1 leaves it unset so misc:vrr applies.
@@ -238,7 +238,7 @@ Column {
             currentValue: {
                 void (DisplayConfigState.pendingHyprlandChanges);
                 void (DisplayConfigState.savedParsedOutputs);
-                const mode = DisplayConfigState.getHyprlandVrrMode(root.outputData, root.outputName);
+                const mode = DisplayConfigState.hyprlandVrrModeFor(root.outputData, root.outputName);
                 return modeLabels[mode === undefined ? 0 : Math.min(mode, 2) + 1];
             }
             onValueChanged: value => DisplayConfigState.setHyprlandVrrMode(root.outputData, root.outputName, modeLabels.indexOf(value) - 1)
@@ -250,9 +250,9 @@ Column {
             options: [I18n.tr("Off"), I18n.tr("On"), I18n.tr("On-demand", "variable refresh rate option on niri")]
             currentValue: {
                 void (DisplayConfigState.pendingNiriChanges);
-                if (DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "vrrOnDemand", false))
+                if (DisplayConfigState.niriSetting(root.outputData, root.outputName, "vrrOnDemand", false))
                     return I18n.tr("On-demand");
-                const pendingVrr = DisplayConfigState.getPendingValue(root.outputName, "vrr");
+                const pendingVrr = DisplayConfigState.pendingValueFor(root.outputName, "vrr");
                 const vrrEnabled = pendingVrr !== undefined ? pendingVrr : (DisplayConfigState.outputs[root.outputName]?.vrr_enabled ?? false);
                 return vrrEnabled ? I18n.tr("On") : I18n.tr("Off");
             }

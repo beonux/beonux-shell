@@ -642,6 +642,7 @@ Singleton {
             return "Contrast set to " + contrast;
         }
 
+        // Name asked for by the command line
         function getCurrentTemp(): string {
             if (!root.gammaControlAvailable)
                 return "Gamma control not available";
@@ -650,10 +651,12 @@ Singleton {
             return root.gammaCurrentTemp.toString();
         }
 
+        // Name asked for by the command line
         function getTargetTemp(): string {
             return SessionData.nightModeTemperature.toString();
         }
 
+        // Name asked for by the command line
         function getDayTemp(): string {
             return SessionData.nightModeHighTemperature.toString();
         }
@@ -712,6 +715,7 @@ Singleton {
             return "Day temperature set to " + rounded + "K";
         }
 
+        // Name asked for by the command line
         function getSchedule(): string {
             if (!SessionData.nightModeAutoEnabled)
                 return "Automation disabled";

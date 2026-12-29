@@ -65,8 +65,8 @@ Loader {
     readonly property bool loadedOnDemand: BarWidgetService.onDemandWidgetIds.includes(widgetId)
     readonly property string componentKey: widgetId === "music" && SettingsData.widgetOption("music", widgetData, "mediaStyle") === "activity" ? "music:activity" : widgetId
 
-    active: (widgetEnabled || loadedOnDemand) && orientationMatches && getWidgetVisible(widgetId, DgopService.dgopAvailable) && (componentKey !== "music:activity" || MprisController.activePlayer !== null || editingBar)
-    sourceComponent: getWidgetComponent(componentKey, components)
+    active: (widgetEnabled || loadedOnDemand) && orientationMatches && isWidgetVisible(widgetId, DgopService.dgopAvailable) && (componentKey !== "music:activity" || MprisController.activePlayer !== null || editingBar)
+    sourceComponent: widgetComponentFor(componentKey, components)
 
     signal contentItemReady(var item)
 
@@ -221,11 +221,11 @@ Loader {
         registration = null;
     }
 
-    function getWidgetComponent(widgetId, components) {
+    function widgetComponentFor(widgetId, components) {
         return components?.[widgetId] || components?.[widgetId.split(":")[0]] || null;
     }
 
-    function getWidgetVisible(widgetId, dgopAvailable) {
+    function isWidgetVisible(widgetId, dgopAvailable) {
         const widgetVisibility = {
             "sysmon": dgopAvailable,
             "layout": CompositorService.isMango && MangoService.available

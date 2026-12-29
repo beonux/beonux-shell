@@ -40,10 +40,10 @@ Item {
     readonly property bool keyboardLayoutSlotEnabled: root.controller.homeLeftGroups.indexOf("keyboardLayout") !== -1 || root.controller.homeRightGroups.indexOf("keyboardLayout") !== -1
     readonly property string keyboardLayoutLabel: KeyboardLayoutService.layoutKnown ? LayoutCodes.layoutCode(KeyboardLayoutService.currentLayout) : ""
     readonly property string brightnessDeviceId: BrightnessService.screenLeadDevice(root.controller.screen)
-    readonly property var brightnessDevice: BrightnessService.getCurrentDeviceInfoByName(root.brightnessDeviceId)
+    readonly property var brightnessDevice: BrightnessService.currentDeviceInfoByName(root.brightnessDeviceId)
     readonly property real brightnessLevel: {
         BrightnessService.brightnessVersion;
-        return BrightnessService.getDeviceBrightness(root.brightnessDeviceId);
+        return BrightnessService.deviceBrightnessFor(root.brightnessDeviceId);
     }
     readonly property real brightnessMaximum: BrightnessService.brightnessMaximum(root.brightnessDevice)
     readonly property int brightnessPercent: root.brightnessMaximum > 0 ? Math.round(root.brightnessLevel / root.brightnessMaximum * 100) : 0
@@ -82,7 +82,7 @@ Item {
     readonly property var allSortedTrayItems: TrayMenuManager.sortByPreferredOrder(allTrayItems, SessionData.trayItemOrder)
     // Same options as the bar's tray widget (a satellite entry on island bars)
     readonly property var trayWidgetData: SettingsData.barWidgetEntry(root.controller.barConfig, "systemTray")
-    readonly property var visibleSortedTrayItems: allSortedTrayItems.filter(item => !SessionData.isHiddenTrayId(TrayMenuManager.getTrayItemKey(item)))
+    readonly property var visibleSortedTrayItems: allSortedTrayItems.filter(item => !SessionData.isHiddenTrayId(TrayMenuManager.trayItemKey(item)))
     readonly property int trayVisibleLimit: {
         const shown = root.visibleSortedTrayItems.length;
         if (!SettingsData.widgetOption("systemTray", root.trayWidgetData, "trayAutoOverflow"))
@@ -95,7 +95,7 @@ Item {
     readonly property var hiddenTrayItems: allSortedTrayItems.filter(item => !root.visibleTrayItems.includes(item))
 
     function isManualHiddenTrayItem(item) {
-        return SessionData.isHiddenTrayId(TrayMenuManager.getTrayItemKey(item));
+        return SessionData.isHiddenTrayId(TrayMenuManager.trayItemKey(item));
     }
 
     function isAutoOverflowTrayItem(item) {
@@ -103,14 +103,14 @@ Item {
     }
 
     function promoteTrayItemToBar(item) {
-        const key = TrayMenuManager.getTrayItemKey(item);
+        const key = TrayMenuManager.trayItemKey(item);
         if (!key)
             return;
         if (SessionData.isHiddenTrayId(key)) {
             SessionData.showTrayId(key);
             return;
         }
-        const order = root.allSortedTrayItems.map(entry => TrayMenuManager.getTrayItemKey(entry));
+        const order = root.allSortedTrayItems.map(entry => TrayMenuManager.trayItemKey(entry));
         const from = order.indexOf(key);
         if (from < 0)
             return;
@@ -145,9 +145,9 @@ Item {
         if (didReorder) {
             const fromItem = root.visibleTrayItems[fromIdx];
             const toItem = root.visibleTrayItems[toIdx];
-            const fromKey = TrayMenuManager.getTrayItemKey(fromItem);
-            const toKey = TrayMenuManager.getTrayItemKey(toItem);
-            const allKeys = root.allSortedTrayItems.map(item => TrayMenuManager.getTrayItemKey(item));
+            const fromKey = TrayMenuManager.trayItemKey(fromItem);
+            const toKey = TrayMenuManager.trayItemKey(toItem);
+            const allKeys = root.allSortedTrayItems.map(item => TrayMenuManager.trayItemKey(item));
             const nextOrder = TrayMenuManager.reorderItemKeys(allKeys, fromKey, toKey);
             if (nextOrder) {
                 root.suppressTrayShiftAnimation = true;
@@ -660,7 +660,7 @@ Item {
 
             DIcon {
                 visible: group.isWeather
-                name: WeatherService.getWeatherIcon(WeatherService.weather.wCode)
+                name: WeatherService.weatherIcon(WeatherService.weather.wCode)
                 size: root.statusIconSize
                 color: root.secondaryForeground
             }

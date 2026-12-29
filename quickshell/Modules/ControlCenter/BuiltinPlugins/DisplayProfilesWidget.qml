@@ -23,7 +23,7 @@ PluginComponent {
         return result;
     }
     readonly property bool autoMode: SettingsData.displayProfileAutoSelect
-    readonly property string activeProfileId: SessionData.getActiveDisplayProfile(CompositorService.compositor)
+    readonly property string activeProfileId: SessionData.chosenDisplayProfile(CompositorService.compositor)
     readonly property var activeProfile: allProfiles[activeProfileId] || null
     readonly property string activeProfileName: activeProfile?.name ?? ""
     readonly property string displayProfileLabel: {

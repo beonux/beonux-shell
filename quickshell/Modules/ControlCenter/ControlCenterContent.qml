@@ -131,7 +131,7 @@ FocusScope {
     // Placed widgets stay listed, marked `added`.
     function addableWidgets(fitSpot = false) {
         const existingIds = placedWidgetIds.split(",");
-        const allWidgets = widgetModel.baseWidgetDefinitions.concat(widgetModel.getPluginWidgets());
+        const allWidgets = widgetModel.baseWidgetDefinitions.concat(widgetModel.pluginWidgets());
         const result = [];
         for (const widget of allWidgets) {
             if (!widget.allowMultiple && existingIds.includes(widget.id)) {

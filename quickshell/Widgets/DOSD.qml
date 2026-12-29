@@ -166,7 +166,7 @@ Item {
         blurRadius: root.surfaceRadius * visibleScale
     }
 
-    readonly property real dpr: CompositorService.getScreenScale(screen)
+    readonly property real dpr: CompositorService.screenScaleFor(screen)
     readonly property real screenWidth: screen?.width ?? 0
     readonly property real screenHeight: screen?.height ?? 0
     readonly property real shadowBuffer: Theme.elevationRenderPadding(Theme.elevationLevel2, Theme.elevationLightDirection, Theme.spacingXS, Theme.spacingS, Theme.spacingL)
@@ -186,7 +186,7 @@ Item {
         const configs = SettingsData.barConfigs;
         if (!screen || !configs)
             return offsets;
-        const defaultBar = SettingsData.getPrimaryBarConfig();
+        const defaultBar = SettingsData.primaryBarConfig();
         for (var i = 0; i < configs.length; i++) {
             const bc = configs[i];
             if (!bc || !(bc.enabled ?? true) || !(bc.visible ?? true))

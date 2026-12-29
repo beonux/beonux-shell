@@ -429,7 +429,7 @@ Item {
 
             var versionTrigger = root.controller?.viewModeVersion ?? 0;
             void (versionTrigger);
-            var mode = root.controller?.getSectionViewMode(sectionId) ?? "list";
+            var mode = root.controller?.sectionViewMode(sectionId) ?? "list";
             var items = section.items ?? [];
             var flatStartIndex = section.flatStartIndex ?? 0;
 
@@ -470,7 +470,7 @@ Item {
                 }
             } else {
                 hasGrid = hasGrid || mode === "grid";
-                var cols = root.controller?.getGridColumns(sectionId) ?? root.gridColumns;
+                var cols = root.controller?.gridColumnsFor(sectionId) ?? root.gridColumns;
                 var cellWidth = Math.floor(root.width / cols);
                 var cellHeight = mode === "tile" ? cellWidth * LauncherMetrics.tileImageRatio : mode === "icons" ? LauncherMetrics.iconsCellHeight : cellWidth + LauncherMetrics.tileLabelHeight;
                 var gridSpace = root._fitSpace - sectionBand;
@@ -646,7 +646,7 @@ Item {
         mainListView.revealIndex(rowIndex);
     }
 
-    function getSelectedItemPosition() {
+    function selectedItemPosition() {
         var fallback = mapToItem(null, width / 2, height / 2);
         if (controllerActiveFolderId.length > 0)
             return root.folderPopup?.selectedCellScenePosition() ?? fallback;
@@ -888,7 +888,7 @@ Item {
                         viewMode: {
                             var vt = root.controller?.viewModeVersion ?? 0;
                             void (vt);
-                            return root.controller?.getSectionViewMode(delegateRoot.rowData?.sectionId ?? "") ?? "list";
+                            return root.controller?.sectionViewMode(delegateRoot.rowData?.sectionId ?? "") ?? "list";
                         }
                         canChangeViewMode: {
                             var vt = root.controller?.viewModeVersion ?? 0;
@@ -1398,7 +1398,7 @@ Item {
             controller: root.controller
             viewMode: {
                 void (stickyHeader.versionTrigger);
-                return root.controller?.getSectionViewMode(stickyHeader.stickyHeaderSection?.id) ?? "list";
+                return root.controller?.sectionViewMode(stickyHeader.stickyHeaderSection?.id) ?? "list";
             }
             canChangeViewMode: {
                 void (stickyHeader.versionTrigger);
@@ -1426,7 +1426,7 @@ Item {
         viewMode: {
             var vt = root.controller?.viewModeVersion ?? 0;
             void (vt);
-            return root.controller?.getSectionViewMode(section?.id ?? "") ?? "list";
+            return root.controller?.sectionViewMode(section?.id ?? "") ?? "list";
         }
         canChangeViewMode: {
             var vt = root.controller?.viewModeVersion ?? 0;
@@ -1544,13 +1544,13 @@ Item {
 
             DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
-                name: getEmptyIcon()
+                name: emptyIcon()
                 size: LauncherMetrics.gridIconSize
                 color: Theme.outlineButton
 
-                function getEmptyIcon() {
+                function emptyIcon() {
                     if (root.controller?.activePluginId)
-                        return root.controller.getPluginMetadata(root.controller.activePluginId).icon;
+                        return root.controller.pluginMetadataFor(root.controller.activePluginId).icon;
                     var mode = root.controller?.searchMode ?? "all";
                     switch (mode) {
                     case "files":
@@ -1575,12 +1575,12 @@ Item {
 
             StyledText {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: getEmptyText()
+                text: currentEmptyText()
                 font.pixelSize: Theme.fontSizeMedium
                 color: Theme.onSurfaceVariant
                 horizontalAlignment: Text.AlignHCenter
 
-                function getEmptyText() {
+                function currentEmptyText() {
                     if (root.controller?.activePluginName)
                         return PluginService.pluginInstances[root.controller.activePluginId]?.waiting || I18n.tr("No results found");
                     if (DSearchService.slow)

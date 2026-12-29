@@ -10,21 +10,21 @@ SettingsCard {
     property var outputData: null
     readonly property bool is10Bit: {
         void (DisplayConfigState.pendingHyprlandChanges);
-        return DisplayConfigState.getHyprlandSetting(root.outputData, root.outputName, "bitdepth", 8) === 10;
+        return DisplayConfigState.hyprlandSetting(root.outputData, root.outputName, "bitdepth", 8) === 10;
     }
     readonly property string colorManagement: {
         void (DisplayConfigState.pendingHyprlandChanges);
-        return DisplayConfigState.getHyprlandSetting(root.outputData, root.outputName, "colorManagement", "auto");
+        return DisplayConfigState.hyprlandSetting(root.outputData, root.outputName, "colorManagement", "auto");
     }
     readonly property bool isHdrMode: colorManagement === "hdr" || colorManagement === "hdredid"
     readonly property var caps: {
         void (DisplayConfigState.pendingHyprlandChanges);
-        return DisplayConfigState.getHyprlandCaps(root.outputData, root.outputName);
+        return DisplayConfigState.hyprlandCapsOf(root.outputData, root.outputName);
     }
     readonly property bool hdrCapable: caps?.hdr ?? true
     readonly property bool isDisabled: {
         void (DisplayConfigState.pendingHyprlandChanges);
-        return DisplayConfigState.getHyprlandSetting(root.outputData, root.outputName, "disabled", false);
+        return DisplayConfigState.hyprlandSetting(root.outputData, root.outputName, "disabled", false);
     }
 
     title: I18n.tr("Compositor")
@@ -49,7 +49,7 @@ SettingsCard {
 
         currentValue: {
             void (DisplayConfigState.pendingChanges);
-            const pending = DisplayConfigState.getPendingValue(root.outputName, "mirror");
+            const pending = DisplayConfigState.pendingValueFor(root.outputName, "mirror");
             const val = pending !== undefined ? pending : (root.outputData.mirror || "");
             return val === "" ? I18n.tr("None") : val;
         }
@@ -119,7 +119,7 @@ SettingsCard {
     SettingsDropdownRow {
         readonly property string eotf: {
             void (DisplayConfigState.pendingHyprlandChanges);
-            return String(DisplayConfigState.getHyprlandSetting(root.outputData, root.outputName, "sdrEotf", ""));
+            return String(DisplayConfigState.hyprlandSetting(root.outputData, root.outputName, "sdrEotf", ""));
         }
         readonly property var eotfValues: ["", "auto", "srgb", "gamma22"]
         readonly property var eotfLabels: [I18n.tr("Default"), I18n.tr("Auto"), "sRGB", "Gamma 2.2"]
@@ -163,7 +163,7 @@ SettingsCard {
                 placeholderText: "1.0 - 2.0"
                 text: {
                     void (DisplayConfigState.pendingHyprlandChanges);
-                    const val = DisplayConfigState.getHyprlandSetting(root.outputData, root.outputName, "sdrBrightness", null);
+                    const val = DisplayConfigState.hyprlandSetting(root.outputData, root.outputName, "sdrBrightness", null);
                     return val !== null ? val.toString() : "";
                 }
                 onEditingFinished: {
@@ -187,7 +187,7 @@ SettingsCard {
                 placeholderText: "0.5 - 1.5"
                 text: {
                     void (DisplayConfigState.pendingHyprlandChanges);
-                    const val = DisplayConfigState.getHyprlandSetting(root.outputData, root.outputName, "sdrSaturation", null);
+                    const val = DisplayConfigState.hyprlandSetting(root.outputData, root.outputName, "sdrSaturation", null);
                     return val !== null ? val.toString() : "";
                 }
                 onEditingFinished: {

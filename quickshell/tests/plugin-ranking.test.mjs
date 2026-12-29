@@ -84,7 +84,7 @@ test("a huge query is cut to its first eight whole words of at most 100 characte
     assert.deepEqual(ids(rank.closest(list, "weather ".repeat(8) + "qqqqqqqq qqqqqqqq", 4)), ["weather"]);
 });
 
-test("a correctly typed word never picks up look-alikes", () => {
+test("a word typed without a mistake never picks up look-alikes", () => {
     const list = [plugin("dark", { name: "Dark Mode" }), plugin("dank", { name: "Dank Clock" }), plugin("lock", { name: "Lock" })];
     assert.deepEqual(found(list, "dark"), ["dark"]);
     assert.deepEqual(found(list, "lock"), ["dank", "lock"]);

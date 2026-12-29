@@ -26,7 +26,7 @@ QtObject {
         }
     }
 
-    function getPrimaryPos(item) {
+    function primaryPos(item) {
         return isVertical ? item.y : item.x;
     }
 

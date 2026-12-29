@@ -12,8 +12,8 @@ Rectangle {
     property bool moon: false
     property var widgetOptions: ({})
     property var currentDate: new Date()
-    readonly property var sunTimes: live && !moon ? WeatherService.getSunTimes(currentDate) : null
-    readonly property var moonTrack: live && moon ? WeatherService.getMoonTrack(currentDate) : null
+    readonly property var sunTimes: live && !moon ? WeatherService.sunTimesFor(currentDate) : null
+    readonly property var moonTrack: live && moon ? WeatherService.moonTrackFor(currentDate) : null
     readonly property string riseText: moon ? (WeatherService.weather.moonrise ? WeatherService.formatTime(WeatherService.weather.moonrise) : "--") : (hasSunTimes ? WeatherService.formatTime(sunTimes.sunrise) : "--")
     readonly property string setText: moon ? (WeatherService.weather.moonset ? WeatherService.formatTime(WeatherService.weather.moonset) : "--") : (hasSunTimes ? WeatherService.formatTime(sunTimes.sunset) : "--")
     readonly property real sunriseTime: sunTimes?.sunrise?.getTime() ?? NaN
@@ -142,7 +142,7 @@ Rectangle {
             readonly property real progress: root.moonTrack?.progress ?? 0
             x: arc.width * (I18n.isRtl ? 1 - progress : progress) - width / 2
             y: arc.height * (1 - (root.moonTrack?.altitude ?? 0)) / 2 - height / 2
-            name: WeatherService.getMoonPhase(root.currentDate)
+            name: WeatherService.moonPhase(root.currentDate)
             size: Theme.iconSize
             color: toneColors.accentColor
             visible: root.moon && root.moonTrack !== null

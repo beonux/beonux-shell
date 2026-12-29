@@ -364,8 +364,8 @@ Item {
                         placeholderIcon: "lock"
                         allowColor: false
                         showMaterial: !hasCustomLockWallpaper
-                        materialComposition: SessionData.getMonitorMaterialWallpaper(previewScreen?.name ?? "")
-                        path: SettingsData.lockScreenWallpaperPath || SessionData.getMonitorWallpaperImage(previewScreen?.name ?? "") || ""
+                        materialComposition: SessionData.monitorMaterialWallpaper(previewScreen?.name ?? "")
+                        path: SettingsData.lockScreenWallpaperPath || SessionData.monitorWallpaperImageFor(previewScreen?.name ?? "") || ""
                         clearable: hasCustomLockWallpaper
                         readonly property var wallpaperPos: {
                             if (hasCustomLockWallpaper)
@@ -373,9 +373,9 @@ Item {
                             SessionData.wallpaperPositions;
                             SettingsUiState.liveWallpaperPosition;
                             SessionData.perMonitorWallpaper;
-                            return SettingsUiState.getLiveWallpaperPosition(previewScreen?.name ?? "", path);
+                            return SettingsUiState.liveWallpaperPositionFor(previewScreen?.name ?? "", path);
                         }
-                        fillModeName: SettingsData.lockScreenWallpaperFillMode || (hasCustomLockWallpaper ? "Fill" : SessionData.getMonitorWallpaperFillMode(previewScreen?.name ?? ""))
+                        fillModeName: SettingsData.lockScreenWallpaperFillMode || (hasCustomLockWallpaper ? "Fill" : SessionData.monitorWallpaperFillMode(previewScreen?.name ?? ""))
                         posX: wallpaperPos.x
                         posY: wallpaperPos.y
                         zoomScale: wallpaperPos.scale

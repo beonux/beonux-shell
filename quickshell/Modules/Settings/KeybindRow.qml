@@ -25,7 +25,7 @@ SettingsRow {
             return I18n.tr("Override", "noun, badge on a keybind that overrides the default", true);
         return "";
     }
-    readonly property string releaseText: bindData.releaseAction ? I18n.tr("Release", "noun, hyprland bind flag toggle, trigger on key release") + ": " + (KeybindsService.getActionLabel(bindData.releaseAction) || bindData.releaseAction) : ""
+    readonly property string releaseText: bindData.releaseAction ? I18n.tr("Release", "noun, hyprland bind flag toggle, trigger on key release") + ": " + (KeybindsService.actionLabelFor(bindData.releaseAction) || bindData.releaseAction) : ""
 
     signal editRequested(int keyIndex)
     signal removeRequested(string key)

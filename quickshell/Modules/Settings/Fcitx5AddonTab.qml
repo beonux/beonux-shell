@@ -26,7 +26,7 @@ Item {
     LayoutMirroring.childrenInherit: true
 
     function load() {
-        Fcitx5Service.getConfig(uri, result => {
+        Fcitx5Service.fetchConfig(uri, result => {
             if (!root.schema)
                 root.schema = result.schema;
             root.values = result.value;
@@ -39,7 +39,7 @@ Item {
     }
 
     function listOf(row) {
-        return Fcitx5Schema.toArray(Fcitx5Schema.getPath(values, row.path));
+        return Fcitx5Schema.toArray(Fcitx5Schema.valueAtPath(values, row.path));
     }
 
     function addItem(row) {
@@ -91,7 +91,7 @@ Item {
 
                             row: modelData
                             keyEditor: root.keyEditorDialog
-                            value: Fcitx5Schema.getPath(root.values, modelData.path)
+                            value: Fcitx5Schema.valueAtPath(root.values, modelData.path)
                             onValueEdited: (path, value) => root.save(path, value)
                             onSubOpened: (addon, title) => {
                                 SettingsUiState.selectedFcitx5SubAddon = addon;
@@ -108,7 +108,7 @@ Item {
                             required property int index
 
                             fields: section.modelData.list.fields
-                            item: Fcitx5Schema.getPath(root.values, section.modelData.list.path.concat(index))
+                            item: Fcitx5Schema.valueAtPath(root.values, section.modelData.list.path.concat(index))
                             onFieldEdited: (fieldPath, value) => root.save(section.modelData.list.path.concat(index, fieldPath), value)
                             onRemoved: root.removeItem(section.modelData.list, index)
                         }

@@ -91,7 +91,7 @@ Singleton {
     property var pluginSettings: ({})
     property var builtInPluginSettings: Spec.SPEC.builtInPluginSettings.def
 
-    function getBuiltInPluginSetting(pluginId, key, defaultValue) {
+    function builtInPluginSetting(pluginId, key, defaultValue) {
         if (!builtInPluginSettings[pluginId])
             return defaultValue;
         return builtInPluginSettings[pluginId][key] !== undefined ? builtInPluginSettings[pluginId][key] : defaultValue;
@@ -133,7 +133,7 @@ Singleton {
 
     property var launcherPluginVisibility: Spec.SPEC.launcherPluginVisibility.def
 
-    function getPluginAllowWithoutTrigger(pluginId) {
+    function pluginAllowWithoutTrigger(pluginId) {
         if (!launcherPluginVisibility[pluginId])
             return true;
         return launcherPluginVisibility[pluginId].allowWithoutTrigger !== false;
@@ -156,7 +156,7 @@ Singleton {
         launcherPluginOrder = order;
     }
 
-    function getOrderedLauncherPlugins(allPlugins) {
+    function orderedLauncherPlugins(allPlugins) {
         if (!launcherPluginOrder || launcherPluginOrder.length === 0)
             return allPlugins;
         const orderMap = {};
@@ -462,7 +462,7 @@ Singleton {
     property string frameLauncherEmergeSide: Spec.SPEC.frameLauncherEmergeSide.def
     function launcherEmergeSide(screen) {
         if (launcherStyle === "dock") {
-            const target = screen ?? CompositorService.getFocusedScreen();
+            const target = screen ?? CompositorService.currentFocusedScreen();
             for (const side of ["bottom", "top", "left", "right"]) {
                 if (dockOccupiesSide(target, side))
                     return side;
@@ -634,7 +634,7 @@ Singleton {
     property bool wellbeingBreakAllowSnooze: Spec.SPEC.wellbeingBreakAllowSnooze.def
     property bool wellbeingBreakAllowSkip: Spec.SPEC.wellbeingBreakAllowSkip.def
 
-    function getDashTabs() {
+    function currentDashTabs() {
         const stored = Array.isArray(dashTabs) ? dashTabs : [];
         const result = [];
         const seen = {};
@@ -660,7 +660,7 @@ Singleton {
     }
 
     function setDashTabOrder(ids) {
-        const current = getDashTabs();
+        const current = currentDashTabs();
         const ordered = [];
         const seen = {};
         for (var i = 0; i < ids.length; i++) {
@@ -682,7 +682,7 @@ Singleton {
     }
 
     function setDashTabEnabled(id, on) {
-        const current = getDashTabs();
+        const current = currentDashTabs();
         if (!current.some(t => t.id === id))
             current.push({
                 "id": id,
@@ -1078,7 +1078,7 @@ Singleton {
     }
 
     function setIslandSettings(barId, patch) {
-        const config = getBarConfig(barId);
+        const config = barConfigFor(barId);
         if (!config)
             return;
         if ("islandRouteDash" in patch) {
@@ -1152,7 +1152,7 @@ Singleton {
     }
 
     function barLayer(bc) {
-        const config = getBarConfig(bc?.id) ?? bc;
+        const config = barConfigFor(bc?.id) ?? bc;
         const island = config?.island === true;
         const overlay = island ? islandSetting(config, "islandUseOverlayLayer") : config?.useOverlayLayer;
         return LayerShell.fromEnv(barLayerEnv(config), overlay ? WlrLayer.Overlay : WlrLayer.Top);
@@ -1161,7 +1161,7 @@ Singleton {
     // Empty when the bar can join its popouts, else what stops it.
     // Popouts hold a snapshot of their bar's config, so this reads the live one.
     function barPopoutsBlocker(bc) {
-        const config = getBarConfig(bc?.id) ?? bc;
+        const config = barConfigFor(bc?.id) ?? bc;
         if (frameEnabled)
             return "frame";
         if (!config || config.enabled === false)
@@ -1186,7 +1186,7 @@ Singleton {
     }
 
     function barConnectsPopouts(bc) {
-        return !!(getBarConfig(bc?.id) ?? bc)?.connectedPopouts && barCanConnectPopouts(bc);
+        return !!(barConfigFor(bc?.id) ?? bc)?.connectedPopouts && barCanConnectPopouts(bc);
     }
 
     function islandStripThickness(bc, notchHeight) {
@@ -1294,7 +1294,7 @@ Singleton {
     }
 
     // Groups only, every group present; a missing one reads as hidden.
-    function getIslandHomeLayout(bc) {
+    function islandHomeLayoutFor(bc) {
         const result = islandWidgetEntries(bc).filter(entry => isIslandHomeGroup(entry.id));
         for (const fallback of _islandHomeLayoutDefault) {
             if (!result.some(group => group.id === fallback.id))
@@ -1307,13 +1307,13 @@ Singleton {
     }
 
     function islandHomeGroupEnabled(bc, id) {
-        const entry = getIslandHomeLayout(bc).find(g => g.id === id);
+        const entry = islandHomeLayoutFor(bc).find(g => g.id === id);
         return entry ? entry.enabled : false;
     }
 
     function setIslandHomeLayoutOrder(barId, ids) {
-        const config = getBarConfig(barId);
-        const current = getIslandHomeLayout(config);
+        const config = barConfigFor(barId);
+        const current = islandHomeLayoutFor(config);
         const ordered = ids.map(id => current.find(g => g.id === id)).filter(g => g);
         setIslandWidgetEntries(barId, ordered.concat(islandWidgetEntries(config).filter(entry => ids.indexOf(entry.id) < 0)));
     }
@@ -1321,7 +1321,7 @@ Singleton {
     function setIslandHomeGroupEnabled(barId, id, on) {
         if (id === "clock")
             return;
-        const entries = islandWidgetEntries(getBarConfig(barId));
+        const entries = islandWidgetEntries(barConfigFor(barId));
         if (!entries.some(entry => entry.id === id))
             entries.push({
                 "id": id,
@@ -1552,7 +1552,7 @@ Singleton {
     }
 
     function duplicateDesktopWidgetInstance(instanceId) {
-        const source = getDesktopWidgetInstance(instanceId);
+        const source = desktopWidgetInstance(instanceId);
         if (!source)
             return null;
         const instance = createDesktopWidgetInstance(source.widgetType, source.name + " (Copy)", JSON.parse(JSON.stringify(source.config || {})), widgetInstanceListKey(instanceId));
@@ -1563,7 +1563,7 @@ Singleton {
         return instance;
     }
 
-    function getDesktopWidgetInstance(instanceId) {
+    function desktopWidgetInstance(instanceId) {
         for (const key of widgetInstanceListKeys) {
             const found = (root[key] || []).find(inst => inst.id === instanceId);
             if (found)
@@ -1870,7 +1870,7 @@ Singleton {
 
     // Hand back the theme DMS replaced, unless something else changed it since.
     function restoreIconTheme() {
-        const current = GSettings.getCmd("org.gnome.desktop.interface", "icon-theme");
+        const current = GSettings.commandToRead("org.gnome.desktop.interface", "icon-theme");
         const script = `b=${_shellQuote(_iconThemeBackup)}; cur=$(${current}); if saved=$(cat "$b" 2>/dev/null); then rm -f "$b"; [ "$cur" = ${_shellQuote(SessionData.lastAppliedIconTheme)} ] && { printf 'restore:%s' "$saved"; exit 0; }; fi; printf '%s' "$cur"`;
         Proc.runCommand("restoreIconTheme", ["sh", "-c", script], output => {
             const out = (output || "").trim();
@@ -1904,7 +1904,7 @@ Singleton {
             followSystemIconTheme(_portalIconTheme());
             return;
         }
-        const script = GSettings.getCmd("org.gnome.desktop.interface", "icon-theme");
+        const script = GSettings.commandToRead("org.gnome.desktop.interface", "icon-theme");
 
         Proc.runCommand("iconThemeDriftCheck", ["sh", "-c", script], output => root.followSystemIconTheme((output || "").trim()));
     }
@@ -1966,7 +1966,7 @@ Singleton {
         const resolved = resolveAppliedIconTheme();
         let cosmicThemeName = (resolved === "System Default") ? systemDefaultIconTheme : resolved;
         if (!cosmicThemeName || cosmicThemeName === "System Default") {
-            const detectScript = GSettings.getCmd("org.gnome.desktop.interface", "icon-theme");
+            const detectScript = GSettings.commandToRead("org.gnome.desktop.interface", "icon-theme");
 
             Proc.runCommand("detectCosmicIconTheme", ["sh", "-c", detectScript], (output, exitCode) => {
                 if (exitCode !== 0)
@@ -2005,7 +2005,7 @@ Singleton {
         }
         const applied = resolveAppliedIconTheme();
         // The platform theme is saved before _writeGtkIconTheme replaces it.
-        const backup = IconFolders.backupScript(_shellQuote(_iconThemeBackup), GSettings.getCmd("org.gnome.desktop.interface", "icon-theme"), _shellQuote(picked));
+        const backup = IconFolders.backupScript(_shellQuote(_iconThemeBackup), GSettings.commandToRead("org.gnome.desktop.interface", "icon-theme"), _shellQuote(picked));
         Proc.runCommand("backupIconTheme", ["sh", "-c", backup], () => root._writeGtkIconTheme(applied));
     }
 
@@ -2300,7 +2300,7 @@ Singleton {
     function _loadSettings(skipTheme) {
         const isInitial = !_hasLoaded || _settingsStage === SettingsData.Stage.Partial;
         let unsavedChanges;
-        let obj = _getSettingsObjectFromFiles();
+        let obj = _settingsObjectFromFiles();
         let loadedSettings = JSON.stringify(obj);
 
         const oldVersion = obj?.configVersion ?? settingsConfigVersion;
@@ -2431,7 +2431,7 @@ Singleton {
         }
     }
 
-    function _getCurrentSettings() {
+    function _currentSettings() {
         const setKeys = new Set();
         for (const path of _settingsFilesPaths) {
             const file = _settingsFiles.get(path);
@@ -2445,8 +2445,8 @@ Singleton {
             settings.displayPreviousRefreshModes = _pendingRefreshModesMigration;
         return settings;
     }
-    function getCurrentSettingsJson() {
-        return JSON.stringify(_getCurrentSettings(), null, 2);
+    function settingsNowAsJson() {
+        return JSON.stringify(_currentSettings(), null, 2);
     }
 
     function _resetPluginSettings() {
@@ -2517,7 +2517,7 @@ Singleton {
         for (let i = _settingsFilesPaths.length - 1; i >= 0; i--) {
             const path = _settingsFilesPaths[i];
             const file = _settingsFiles.get(path);
-            const fileSettings = file.getSettings();
+            const fileSettings = file.settingsOfFile();
             for (const setting in fileSettings) {
                 if (isManaged(setting))
                     continue;
@@ -2558,7 +2558,7 @@ Singleton {
             log.warn("Refusing to save settings, recent changes may be lost: " + reason);
             return;
         }
-        const settings = _getCurrentSettings();
+        const settings = _currentSettings();
         const splitSettings = _splitSettingsByFile(settings);
         for (const path in splitSettings) {
             const fileSettings = splitSettings[path];
@@ -2593,7 +2593,7 @@ Singleton {
             for (const key in file.settings)
                 held.add(key);
         }
-        const next = _getCurrentSettings();
+        const next = _currentSettings();
         const before = {};
         const incoming = key => keys.includes(key) ? values[key] ?? Spec.SPEC[key].def : root[key];
         for (const key of keys) {
@@ -2733,7 +2733,7 @@ Singleton {
         const iconPaths = dataDirs.map(d => d + "/icons").concat([homeDir + "/.icons"]);
         const pathsArg = iconPaths.join(" ");
 
-        const sampleDefault = _portalIconTheme() ? "" : `echo "SYSDEFAULT:$(${GSettings.getCmd("org.gnome.desktop.interface", "icon-theme")})"`;
+        const sampleDefault = _portalIconTheme() ? "" : `echo "SYSDEFAULT:$(${GSettings.commandToRead("org.gnome.desktop.interface", "icon-theme")})"`;
         const script = `
             ${sampleDefault}
             {
@@ -2769,7 +2769,7 @@ Singleton {
         const pathsArg = cursorPaths.join(" ");
 
         const script = `
-            echo "SYSDEFAULT:$(${GSettings.getCmd("org.gnome.desktop.interface", "cursor-theme")})"
+            echo "SYSDEFAULT:$(${GSettings.commandToRead("org.gnome.desktop.interface", "cursor-theme")})"
             for dir in ${pathsArg}; do
                 [ -d "$dir" ] || continue
                 for theme in "$dir"/*/; do
@@ -2802,21 +2802,21 @@ Singleton {
         });
     }
 
-    function getEffectiveTimeFormat() {
+    function effectiveTimeFormat() {
         const seconds = showSeconds ? ":ss" : "";
         if (use24HourClock)
             return "hh:mm" + seconds;
         return (padHours12Hour ? "hh" : "h") + ":mm" + seconds + (showAmPm ? " AP" : "");
     }
 
-    function getEffectiveDateFormat(fallback) {
+    function effectiveDateFormat(fallback) {
         if (clockDateFormat && clockDateFormat.length > 0)
             return clockDateFormat;
         return fallback || "ddd d";
     }
 
     function initializeListModels() {
-        const defaultBar = getPrimaryBarConfig();
+        const defaultBar = primaryBarConfig();
         if (defaultBar) {
             Lists.init(leftWidgetsModel, centerWidgetsModel, rightWidgetsModel, defaultBar.leftWidgets, defaultBar.centerWidgets, defaultBar.rightWidgets);
         }
@@ -2827,15 +2827,15 @@ Singleton {
         widgetDataChanged();
     }
 
-    function getPopupTriggerPosition(pos, screen, barThickness, widgetWidth, barSpacing, barPosition, barConfig) {
+    function popupTriggerPosition(pos, screen, barThickness, widgetWidth, barSpacing, barPosition, barConfig) {
         return ShellLayout.popupTrigger(pos, screen, barThickness, widgetWidth, barSpacing, barPosition, barConfig);
     }
 
-    function getAdjacentBarInfo(screen, barPosition, barConfig, includeAutoHide) {
+    function adjacentBarInfoFor(screen, barPosition, barConfig, includeAutoHide) {
         return ShellLayout.adjacentInfo(screen, barConfig, includeAutoHide);
     }
 
-    function getBarBounds(screen, barThickness, barPosition, barConfig) {
+    function barBoundsFor(screen, barThickness, barPosition, barConfig) {
         return ShellLayout.barBounds(screen, barThickness, barPosition, barConfig);
     }
 
@@ -2921,7 +2921,7 @@ Singleton {
 
     // A dock only clashes with something sharing both a screen and an edge; other edges stay free.
     function dockAssignmentConflict(id, preferences, position) {
-        const edge = position ?? getDockConfig(id)?.position ?? SettingsData.Position.Bottom;
+        const edge = position ?? dockConfigWithId(id)?.position ?? SettingsData.Position.Bottom;
         const covered = _screensCoveredBy(preferences);
         for (const other of dockConfigs) {
             if (other.id === id || other.position !== edge || !other.enabled)
@@ -2940,13 +2940,13 @@ Singleton {
 
     // Edges this configuration could still be moved to, with its current edge always offered.
     function dockAvailableEdges(id, preferences) {
-        const current = getDockConfig(id)?.position;
+        const current = dockConfigWithId(id)?.position;
         return [SettingsData.Position.Top, SettingsData.Position.Bottom, SettingsData.Position.Left, SettingsData.Position.Right].filter(edge => edge === current || !dockAssignmentConflict(id, preferences, edge));
     }
 
     function dockConfigForAction(screen, selector) {
         if (selector)
-            return getDockConfig(selector) || dockConfigs.find(config => config.name === selector) || null;
+            return dockConfigWithId(selector) || dockConfigs.find(config => config.name === selector) || null;
         if (typeof screen === "string")
             screen = Quickshell.screens.find(item => item.name === screen);
         const resolved = dockConfigForScreen(screen);
@@ -2955,12 +2955,12 @@ Singleton {
         return dockConfigs.find(config => !config.screenPreferences.includes("all") && screen && isScreenInPreferences(screen, config.screenPreferences)) || dockConfigs.find(config => config.screenPreferences.includes("all")) || dockConfigs[0] || null;
     }
 
-    function getDockConfig(id) {
+    function dockConfigWithId(id) {
         return dockConfigs.find(config => config.id === id) ?? null;
     }
 
     function updateDockConfig(id, updates) {
-        const current = getDockConfig(id);
+        const current = dockConfigWithId(id);
         if (!current)
             return;
         const next = DockConfig.normalize([Object.assign({}, current, updates, {
@@ -3001,7 +3001,7 @@ Singleton {
         saveSettings();
     }
     function updateDockWidget(id, instanceId, updates) {
-        const config = getDockConfig(id);
+        const config = dockConfigWithId(id);
         if (!config)
             return;
         updateDockConfig(id, {
@@ -3011,7 +3011,7 @@ Singleton {
 
     // Pinning an app to a dock whose Apps row was removed would otherwise pin into nothing.
     function ensureDockApps(id) {
-        const config = getDockConfig(id);
+        const config = dockConfigWithId(id);
         if (!config)
             return;
         const apps = config.widgets.find(item => item.widgetId === "appsDock");
@@ -3034,7 +3034,7 @@ Singleton {
         });
     }
 
-    function getBarConfig(barId) {
+    function barConfigFor(barId) {
         return barConfigs.find(cfg => cfg.id === barId) || null;
     }
 
@@ -3085,7 +3085,7 @@ Singleton {
     }
 
     function addBarWidget(barId, sectionId, widgetId, index = -1) {
-        const config = getBarConfig(barId);
+        const config = barConfigFor(barId);
         if (!config)
             return -1;
         const entry = {
@@ -3118,7 +3118,7 @@ Singleton {
     }
 
     function removeBarWidget(barId, sectionId, index) {
-        const list = barSectionWidgets(getBarConfig(barId), sectionId).slice();
+        const list = barSectionWidgets(barConfigFor(barId), sectionId).slice();
         if (index < 0 || index >= list.length)
             return;
         list.splice(index, 1);
@@ -3127,7 +3127,7 @@ Singleton {
 
     // toIndex counts slots in the target section before the widget is lifted out.
     function moveBarWidget(barId, fromSection, fromIndex, toSection, toIndex) {
-        const config = getBarConfig(barId);
+        const config = barConfigFor(barId);
         const source = barSectionWidgets(config, fromSection).slice();
         if (fromIndex < 0 || fromIndex >= source.length)
             return;
@@ -3177,7 +3177,7 @@ Singleton {
     }
 
     function updateBarWidget(barId, sectionId, index, updates) {
-        const config = getBarConfig(barId);
+        const config = barConfigFor(barId);
         const list = barSectionWidgets(config, sectionId).slice();
         if (index < 0 || index >= list.length)
             return;
@@ -3191,7 +3191,7 @@ Singleton {
     }
 
     function setBarIsland(barId, on, dot) {
-        const config = getBarConfig(barId);
+        const config = barConfigFor(barId);
         const wantIsland = on === true && dot !== true;
         const wantDot = on === true && dot === true;
         if (!config || ((config.island === true) === wantIsland && (config.dot === true) === wantDot))
@@ -3226,7 +3226,7 @@ Singleton {
     }
 
     function setBarIpcReveal(barId, revealed) {
-        if (!barId || isIslandBarConfig(getBarConfig(barId)))
+        if (!barId || isIslandBarConfig(barConfigFor(barId)))
             return;
         const nextRevealed = !!revealed;
         if (!!barIpcRevealStates[barId] === nextRevealed)
@@ -3287,16 +3287,16 @@ Singleton {
         updateBarConfigs();
     }
 
-    function getBarKindConfigs() {
+    function barKindConfigs() {
         return barConfigs.filter(cfg => !isIslandBarConfig(cfg));
     }
 
     // Style and popup fallbacks never treat the island as "the bar".
-    function getPrimaryBarConfig() {
-        const bars = getBarKindConfigs();
+    function primaryBarConfig() {
+        const bars = barKindConfigs();
         if (bars.length > 0)
             return bars[0];
-        const fallback = getBarConfig("default");
+        const fallback = barConfigFor("default");
         return isIslandBarConfig(fallback) ? null : fallback;
     }
 
@@ -3318,20 +3318,20 @@ Singleton {
         return !!config?.enabled;
     }
 
-    function getScreenModel(screen) {
+    function screenModelFor(screen) {
         return ShellLayout.screenModel(screen);
     }
 
-    function getScreenModelIndex(screen) {
+    function screenModelIndexFor(screen) {
         return LayoutResolver.screenModelIndex(ShellLayout.screenIdentity(screen), ShellLayout.screens);
     }
 
-    function getScreenDisplayName(screen) {
+    function screenDisplayName(screen) {
         if (!screen)
             return "";
-        const model = getScreenModel(screen);
+        const model = screenModelFor(screen);
         if (displayNameMode === "model" && model) {
-            const modelIndex = getScreenModelIndex(screen);
+            const modelIndex = screenModelIndexFor(screen);
             if (modelIndex >= 0) {
                 return model + "-" + modelIndex;
             }
@@ -3340,22 +3340,22 @@ Singleton {
         return screen.name;
     }
 
-    function getScreenKeys(screen) {
+    function screenKeysFor(screen) {
         if (!screen)
             return [];
         return LayoutResolver.screenKeys(ShellLayout.screenIdentity(screen), ShellLayout.screens, displayNameMode);
     }
 
-    function getScreenMigrationKeys(screen) {
+    function screenMigrationKeys(screen) {
         if (!screen)
             return [];
-        const keys = getScreenKeys(screen);
+        const keys = screenKeysFor(screen);
         const info = LayoutResolver.screenInfo(ShellLayout.screenIdentity(screen), ShellLayout.screens);
         const shared = new Set();
         for (const other of ShellLayout.realScreens) {
             if (!other || other.name === screen.name)
                 continue;
-            for (const key of getScreenKeys(other))
+            for (const key of screenKeysFor(other))
                 shared.add(key);
         }
         return keys.filter(key => {
@@ -3372,18 +3372,18 @@ Singleton {
     function screenPreference(screen) {
         const pref = {
             name: screen.name,
-            model: getScreenModel(screen)
+            model: screenModelFor(screen)
         };
-        const modelIndex = getScreenModelIndex(screen);
+        const modelIndex = screenModelIndexFor(screen);
         if (modelIndex >= 0)
             pref.modelIndex = modelIndex;
         return pref;
     }
 
-    function getStoredScreenKey(map, screen) {
+    function storedScreenKey(map, screen) {
         if (!map || !screen)
             return "";
-        for (const key of getScreenKeys(screen)) {
+        for (const key of screenKeysFor(screen)) {
             if (map[key] !== undefined)
                 return key;
         }
@@ -3394,7 +3394,7 @@ Singleton {
         return LayoutResolver.screenMatches(ShellLayout.screenIdentity(screen), prefs, ShellLayout.screens, displayNameMode);
     }
 
-    function getFilteredScreens(componentId) {
+    function filteredScreens(componentId) {
         var prefs = screenPreferences && screenPreferences[componentId] || ["all"];
         if (componentId === "wallpaper" && Array.isArray(prefs) && prefs.length === 0) {
             return [];
@@ -3526,8 +3526,8 @@ Singleton {
         }
         if (!enabled)
             return;
-        const base = getBarConfig(baseId);
-        const source = base && !isDotBarConfig(base) ? base : getBarConfig("default");
+        const base = barConfigFor(baseId);
+        const source = base && !isDotBarConfig(base) ? base : barConfigFor("default");
         if (!source)
             return;
         const config = Object.assign(JSON.parse(JSON.stringify(source)), {
@@ -3655,7 +3655,7 @@ Singleton {
             if (fixed)
                 return fixed;
         }
-        if (getActiveBarEdgesForScreen(screen).length > 0 || active.some(cfg => islandSatelliteHosts(cfg, activity)))
+        if (activeBarEdgesForScreen(screen).length > 0 || active.some(cfg => islandSatelliteHosts(cfg, activity)))
             return null;
         return configs.find(cfg => !isDotBarConfig(cfg)) ?? configs[0] ?? null;
     }
@@ -3722,7 +3722,7 @@ Singleton {
         return ShellLayout.edge(screen, edge)?.islandThickness ?? 0;
     }
 
-    function getActiveBarEdgesForScreen(screen) {
+    function activeBarEdgesForScreen(screen) {
         return ShellLayout.barEdges(screen, false);
     }
 
@@ -3779,7 +3779,7 @@ Singleton {
         if (normalized !== "2021") {
             if (matugenContrast < 0)
                 set("matugenContrast", 0);
-            if (typeof Theme !== "undefined" && !Theme.getMatugenScheme(matugenScheme).spec2025)
+            if (typeof Theme !== "undefined" && !Theme.matugenSchemeFor(matugenScheme).spec2025)
                 set("matugenScheme", "scheme-tonal-spot");
         }
         set("matugenSpec", normalized);
@@ -3957,7 +3957,7 @@ Singleton {
         exit 0`;
     }
 
-    function getCursorEnvironment() {
+    function cursorEnvironment() {
         const isSystemDefault = cursorSettings.theme === "System Default";
         const isDefaultSize = !cursorSettings.size || cursorSettings.size === 24;
         const themeName = isSystemDefault ? "" : cursorSettings.theme;
@@ -3977,7 +3977,7 @@ Singleton {
     }
 
     function setDankBarLeftWidgets(order) {
-        const defaultBar = getPrimaryBarConfig();
+        const defaultBar = primaryBarConfig();
         if (defaultBar) {
             updateBarConfig(defaultBar.id, {
                 "leftWidgets": order
@@ -3987,7 +3987,7 @@ Singleton {
     }
 
     function setDankBarCenterWidgets(order) {
-        const defaultBar = getPrimaryBarConfig();
+        const defaultBar = primaryBarConfig();
         if (defaultBar) {
             updateBarConfig(defaultBar.id, {
                 "centerWidgets": order
@@ -3997,7 +3997,7 @@ Singleton {
     }
 
     function setDankBarRightWidgets(order) {
-        const defaultBar = getPrimaryBarConfig();
+        const defaultBar = primaryBarConfig();
         if (defaultBar) {
             updateBarConfig(defaultBar.id, {
                 "rightWidgets": order
@@ -4022,7 +4022,7 @@ Singleton {
         workspaceIconsUpdated();
     }
 
-    function getWorkspaceNameIcon(workspaceName) {
+    function workspaceNameIcon(workspaceName) {
         return workspaceNameIcons[workspaceName] || null;
     }
 
@@ -4344,7 +4344,7 @@ Singleton {
         saveSettings();
     }
 
-    function getDefaultNotificationRules() {
+    function defaultNotificationRules() {
         return Spec.SPEC.notificationRules.def;
     }
 
@@ -4353,7 +4353,7 @@ Singleton {
         saveSettings();
     }
 
-    function getDefaultAppIdSubstitutions() {
+    function defaultAppIdSubstitutions() {
         return Spec.SPEC.appIdSubstitutions.def;
     }
 
@@ -4362,7 +4362,7 @@ Singleton {
         saveSettings();
     }
 
-    function getRegistryThemeVariant(themeId, defaultVariant) {
+    function registryThemeVariant(themeId, defaultVariant) {
         var stored = registryThemeVariants[themeId];
         if (typeof stored === "string")
             return stored || defaultVariant || "";
@@ -4378,7 +4378,7 @@ Singleton {
             Theme.reloadCustomThemeVariant();
     }
 
-    function getRegistryThemeMultiVariant(themeId, defaults, mode) {
+    function registryThemeMultiVariant(themeId, defaults, mode) {
         var stored = registryThemeVariants[themeId];
         if (!stored || typeof stored !== "object")
             return defaults || {};
@@ -4418,6 +4418,7 @@ Singleton {
             Theme.reloadCustomThemeVariant();
     }
 
+    // Name asked for by plugins
     function getPluginSetting(pluginId, key, defaultValue) {
         if (!pluginSettings[pluginId]) {
             return defaultValue;
@@ -4447,7 +4448,7 @@ Singleton {
         return true;
     }
 
-    function getPluginSettingsForPlugin(pluginId) {
+    function pluginSettingsForPlugin(pluginId) {
         const settings = pluginSettings[pluginId];
         return settings ? JSON.parse(JSON.stringify(settings)) : {};
     }
@@ -4521,7 +4522,7 @@ Singleton {
             selfWrite = true;
             settingsFileView.setText(newSettingsJson);
         }
-        function getSettings() {
+        function settingsOfFile() {
             return JSON.parse(JSON.stringify(settings));
         }
 
@@ -4689,11 +4690,11 @@ Singleton {
             _saveSettings(false);
         }
     }
-    function _getSettingsObjectFromFiles() {
+    function _settingsObjectFromFiles() {
         const settingsObject = {};
         for (const path of _settingsFilesPaths) {
             const settingsFile = _settingsFiles.get(path);
-            Object.assign(settingsObject, settingsFile.getSettings());
+            Object.assign(settingsObject, settingsFile.settingsOfFile());
         }
         return settingsObject;
     }

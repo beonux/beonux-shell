@@ -43,7 +43,7 @@ Item {
         active: {
             if (root.bakedNow() || root.hasCustomWallpaper)
                 return false;
-            var currentWallpaper = SessionData.getMonitorWallpaperImage(screenName);
+            var currentWallpaper = SessionData.monitorWallpaperImageFor(screenName);
             return !currentWallpaper || (currentWallpaper && currentWallpaper.startsWith("#"));
         }
         asynchronous: root.asynchronous
@@ -59,13 +59,13 @@ Item {
         id: wallpaperBackground
         anchors.fill: parent
 
-        readonly property string monitorWallpaperImage: root.hasCustomWallpaper ? "" : (SessionData.getMonitorWallpaperImage(root.screenName) || "")
+        readonly property string monitorWallpaperImage: root.hasCustomWallpaper ? "" : (SessionData.monitorWallpaperImageFor(root.screenName) || "")
         readonly property var wallpaperPos: {
             if (root.hasCustomWallpaper)
                 return { x: 50, y: 50, scale: 1 };
             SessionData.wallpaperPositions;
             SessionData.perMonitorWallpaper;
-            return SessionData.getWallpaperPosition(root.screenName, monitorWallpaperImage);
+            return SessionData.wallpaperPositionFor(root.screenName, monitorWallpaperImage);
         }
         readonly property string wallpaperSource: {
             if (root.hasCustomWallpaper)
@@ -75,10 +75,10 @@ Item {
         readonly property string fillModeName: {
             if (SettingsData.lockScreenWallpaperFillMode !== "")
                 return SettingsData.lockScreenWallpaperFillMode;
-            return root.hasCustomWallpaper ? "Fill" : SessionData.getMonitorWallpaperFillMode(root.screenName);
+            return root.hasCustomWallpaper ? "Fill" : SessionData.monitorWallpaperFillMode(root.screenName);
         }
 
-        readonly property real screenScale: CompositorService.getScreenScale(Quickshell.screens.find(s => s.name === root.screenName) ?? null)
+        readonly property real screenScale: CompositorService.screenScaleFor(Quickshell.screens.find(s => s.name === root.screenName) ?? null)
         readonly property size decodeSize: Qt.size(Math.round(width * screenScale), Math.round(height * screenScale))
 
         active: !root.bakedNow() && wallpaperSource !== "" && width > 0 && height > 0
@@ -149,12 +149,12 @@ Item {
             ShaderEffect {
                 anchors.fill: parent
 
-                readonly property var scrollPos: SessionData.getMonitorScrollPosition(screenName)
+                readonly property var scrollPos: SessionData.monitorScrollPosition(screenName)
 
                 property variant source1: scrollSrc
                 property variant source2: scrollSrc
                 property real progress: 0.0
-                property real fillMode: Theme.getShaderFillMode(wallpaperBackground.fillModeName)
+                property real fillMode: Theme.shaderFillModeFor(wallpaperBackground.fillModeName)
                 property real scrollX: scrollPos.scrollX
                 property real scrollY: scrollPos.scrollY
                 property real imageWidth1: scrollSource.implicitWidth > 0 ? scrollSource.implicitWidth : 1

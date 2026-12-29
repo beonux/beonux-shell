@@ -188,7 +188,7 @@ Item {
         onClicked: mouse => {
             if (root.barWindow.handleEmptyBarClick(mouse.button, emptySurfaceClickArea, mouse.x, mouse.y))
                 return;
-            const activePopout = PopoutManager.getActivePopout(root.barWindow.screen);
+            const activePopout = PopoutManager.openPopoutFor(root.barWindow.screen);
             if (activePopout) {
                 if (activePopout.dashVisible !== undefined) {
                     activePopout.dashVisible = false;
@@ -261,7 +261,7 @@ Item {
 
     Loader {
         id: border
-        readonly property real thickness: Theme.snap(Math.max(Theme.outlineWidth, barConfig?.borderThickness ?? Theme.outlineWidth), CompositorService.getScreenScale(root.barWindow.screen))
+        readonly property real thickness: Theme.snap(Math.max(Theme.outlineWidth, barConfig?.borderThickness ?? Theme.outlineWidth), CompositorService.screenScaleFor(root.barWindow.screen))
         readonly property string colorKey: barConfig?.borderColor || "surfaceText"
         readonly property color baseColor: colorKey === "surfaceText" ? Theme.surfaceText : colorKey === "primary" ? Theme.primary : Theme.secondary
         readonly property bool showFullBorder: (barConfig?.spacing ?? 4) > 0

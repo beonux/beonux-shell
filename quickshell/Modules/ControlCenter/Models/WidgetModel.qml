@@ -504,7 +504,7 @@ QtObject {
         }
     ]
 
-    function getPluginWidgets() {
+    function pluginWidgets() {
         if (_pluginWidgetsCache.widgets)
             return _pluginWidgetsCache.widgets;
         const plugins = [];
@@ -555,7 +555,7 @@ QtObject {
         return plugins;
     }
 
-    function getWidgetForId(widgetId) {
+    function widgetForId(widgetId) {
         return baseWidgetDefinitions.find(w => w.id === widgetId);
     }
 

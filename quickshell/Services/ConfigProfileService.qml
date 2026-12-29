@@ -1110,6 +1110,7 @@ Singleton {
             return root._ipcCycle(1);
         }
 
+        // Name asked for by the command line
         function prev(): string {
             if (!root._ipcReady())
                 return "ERROR: Profiles are not loaded yet";

@@ -39,22 +39,22 @@ test("focus discovery keeps compositor names separate from first-screen fallback
         NiriService: { currentOutput: "second" }, I3: { workspaces: { values: [{ focused: true, monitor: { name: "second" } }] } },
         MangoService: { activeOutput: "second" }, Quickshell: { screens: [{ name: "first" }, { name: "second" }] }
     });
-    vm.runInContext(method(source, "getFocusedScreenName") + method(source, "getFocusedScreen"), context);
-    assert.equal(context.getFocusedScreenName(), "");
-    assert.equal(context.getFocusedScreen().name, "first");
+    vm.runInContext(method(source, "nameOfFocusedScreen") + method(source, "currentFocusedScreen"), context);
+    assert.equal(context.nameOfFocusedScreen(), "");
+    assert.equal(context.currentFocusedScreen().name, "first");
     for (const compositor of ["isHyprland", "isNiri", "isSway", "isScroll", "isMiracle", "isMango"]) {
         context[compositor] = true;
-        assert.equal(context.getFocusedScreenName(), "second", compositor);
-        assert.equal(context.getFocusedScreen().name, "second", compositor);
+        assert.equal(context.nameOfFocusedScreen(), "second", compositor);
+        assert.equal(context.currentFocusedScreen().name, "second", compositor);
         context[compositor] = false;
     }
     context.isNiri = true;
     context.NiriService.currentOutput = "unmapped";
-    assert.equal(context.getFocusedScreenName(), "unmapped");
-    assert.equal(context.getFocusedScreen().name, "first");
+    assert.equal(context.nameOfFocusedScreen(), "unmapped");
+    assert.equal(context.currentFocusedScreen().name, "first");
     context.isNiri = false;
     context.Quickshell.screens = [];
-    assert.equal(context.getFocusedScreen(), null);
+    assert.equal(context.currentFocusedScreen(), null);
 });
 
 test("center placement preserves configured anchors, visible fallbacks and geometric extents", () => {
@@ -90,7 +90,7 @@ test("center placement yields to side sections without overlapping them", () => 
 test("moving a bar widget lands on the slot that was pointed at", () => {
     const config = { id: "bar", leftWidgets: ["a", "b", "c", "d"], centerWidgets: ["x"] };
     const settings = vm.createContext({
-        getBarConfig: () => config,
+        barConfigFor: () => config,
         barSectionWidgets: (cfg, section) => cfg[section + "Widgets"],
         updateBarConfig: (id, updates) => Object.assign(config, updates)
     });

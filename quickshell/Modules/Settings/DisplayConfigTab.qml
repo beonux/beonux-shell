@@ -34,15 +34,15 @@ Item {
     property string renameProfileName: ""
     property var editMonitorSelection: ({})
 
-    function getProfileOptions() {
+    function profileOptions() {
         return Object.values(DisplayConfigState.validatedProfiles).filter(p => p.name !== "").map(p => p.name);
     }
 
-    function getProfileIds() {
+    function profileIds() {
         return Object.keys(DisplayConfigState.validatedProfiles);
     }
 
-    function getProfileIdByName(name) {
+    function profileIdByName(name) {
         const profiles = DisplayConfigState.validatedProfiles;
         for (const id in profiles) {
             if (profiles[id].name === name)
@@ -51,7 +51,7 @@ Item {
         return "";
     }
 
-    function getProfileNameById(id) {
+    function profileNameById(id) {
         const profiles = DisplayConfigState.validatedProfiles;
         return profiles[id]?.name || "";
     }
@@ -59,7 +59,7 @@ Item {
     function openEditMonitorsDialog() {
         if (!root.selectedProfileId)
             return;
-        editMonitorSelection = DisplayConfigState.getProfileMonitorInclusion(root.selectedProfileId);
+        editMonitorSelection = DisplayConfigState.profileMonitorInclusion(root.selectedProfileId);
         showEditMonitorsDialog = true;
     }
 
@@ -134,11 +134,11 @@ Item {
                             width: parent.width - newButton.width - editMonitorsButton.width - deleteButton.width - Theme.spacingS * 3
                             compactMode: true
                             dropdownWidth: width
-                            options: root.getProfileOptions()
+                            options: root.profileOptions()
                             emptyText: I18n.tr("No profiles")
                             enabled: !SettingsData.displayProfileAutoSelect
                             onValueChanged: value => {
-                                const profileId = root.getProfileIdByName(value);
+                                const profileId = root.profileIdByName(value);
                                 if (profileId && profileId !== root.selectedProfileId)
                                     DisplayConfigState.activateProfile(profileId);
                             }
@@ -147,7 +147,7 @@ Item {
                         Binding {
                             target: profileDropdown
                             property: "currentValue"
-                            value: SettingsData.displayProfileAutoSelect ? I18n.tr("Auto") : root.getProfileNameById(root.selectedProfileId)
+                            value: SettingsData.displayProfileAutoSelect ? I18n.tr("Auto") : root.profileNameById(root.selectedProfileId)
                         }
 
                         DButton {
@@ -235,7 +235,7 @@ Item {
 
                 SettingsRow {
                     visible: root.showDeleteConfirmDialog
-                    title: I18n.tr("Delete profile \"%1\"?", "delete confirmation, %1 is the display profile name").arg(root.getProfileNameById(root.selectedProfileId))
+                    title: I18n.tr("Delete profile \"%1\"?", "delete confirmation, %1 is the display profile name").arg(root.profileNameById(root.selectedProfileId))
 
                     DButton {
                         text: I18n.tr("Delete")
@@ -256,7 +256,7 @@ Item {
 
                 SettingsRow {
                     visible: root.showEditMonitorsDialog
-                    title: I18n.tr("Displays in \"%1\"", "monitor list heading, %1 is the display profile name").arg(root.getProfileNameById(root.selectedProfileId)) + ":"
+                    title: I18n.tr("Displays in \"%1\"", "monitor list heading, %1 is the display profile name").arg(root.profileNameById(root.selectedProfileId)) + ":"
                 }
 
                 Repeater {
@@ -268,7 +268,7 @@ Item {
                         visible: root.showEditMonitorsDialog
                         text: {
                             const od = DisplayConfigState.allOutputs[modelData];
-                            return DisplayConfigState.getOutputDisplayName(od, modelData);
+                            return DisplayConfigState.outputDisplayName(od, modelData);
                         }
                         description: DisplayConfigState.allOutputs[modelData]?.connected ? I18n.tr("Connected") : I18n.tr("Disconnected")
                         descriptionColor: DisplayConfigState.allOutputs[modelData]?.connected ? Theme.success : Theme.surfaceVariantText

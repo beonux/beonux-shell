@@ -63,10 +63,10 @@ test("niri workspaces follow the bar screen, focus and occupied filter", () => {
     assert.deepEqual(pick(followed, "name"), ["", "web"]);
     assert.deepEqual(pick(model.niriWorkspacesForScreen(raw, "", false, false, {}), "id"), [1, 2]);
     assert.deepEqual(pick(model.niriWorkspacesForScreen(raw, "DP-9", false, true, {}), "id"), [2]);
-    assert.equal(model.niriCurrentIdx(raw, "HDMI-A-1", false), 1);
-    assert.equal(model.niriCurrentIdx(raw, "HDMI-A-1", true), 2);
-    assert.equal(model.niriCurrentIdx(raw, "", false), 2);
-    assert.equal(model.niriCurrentIdx(raw, "DP-9", false), 1);
+    assert.equal(model.niriCurrentIndex(raw, "HDMI-A-1", false), 1);
+    assert.equal(model.niriCurrentIndex(raw, "HDMI-A-1", true), 2);
+    assert.equal(model.niriCurrentIndex(raw, "", false), 2);
+    assert.equal(model.niriCurrentIndex(raw, "DP-9", false), 1);
 });
 
 test("niri empty backend keeps both placeholder workspaces, unfiltered", () => {
@@ -78,7 +78,7 @@ test("niri empty backend keeps both placeholder workspaces, unfiltered", () => {
             { id: 2, idx: 1, name: "", output: "", active: false, placeholder: false }
         ]);
     }
-    assert.equal(model.niriCurrentIdx(raw, "HDMI-A-1", true), 1);
+    assert.equal(model.niriCurrentIndex(raw, "HDMI-A-1", true), 1);
     assert.equal(model.niriActiveWorkspace(raw, "DP-1"), null);
 });
 

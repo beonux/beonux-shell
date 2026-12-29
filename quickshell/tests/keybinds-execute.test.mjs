@@ -59,7 +59,7 @@ test("the shell field reads and writes the backslash escaping core uses", () => 
     for (const [command, action] of cases) {
         assert.equal(Actions.parseShellCommand(action), command, action);
         assert.equal(Actions.buildShellAction("niri", command, "sh"), action, command);
-        assert.equal(Actions.getActionLabel(action, "niri"), command, action);
+        assert.equal(Actions.actionLabelFor(action, "niri"), command, action);
     }
 });
 
@@ -91,6 +91,6 @@ test("niri argument fields keep quoted workspace names and land edits in the fie
 
 test("dms actions gated on a list of compositors show on each of them only", () => {
     const Actions = loadScript(new URL("../Common/KeybindActions.js", import.meta.url));
-    const offered = (isNiri, isHyprland) => Actions.getDmsActions(isNiri, isHyprland).some(action => action.id === 'spawn dms ipc call scratchpad toggle ""');
+    const offered = (isNiri, isHyprland) => Actions.dmsActionsFor(isNiri, isHyprland).some(action => action.id === 'spawn dms ipc call scratchpad toggle ""');
     assert.deepEqual([offered(true, false), offered(false, true), offered(false, false)], [true, true, false]);
 });

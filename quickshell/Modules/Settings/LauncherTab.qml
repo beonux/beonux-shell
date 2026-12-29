@@ -616,7 +616,7 @@ Item {
 
                         iconName: plugin?.cornerIcon ?? "extension"
                         text: plugin?.name ?? modelData
-                        checked: SettingsData.getBuiltInPluginSetting(modelData, "enabled", true)
+                        checked: SettingsData.builtInPluginSetting(modelData, "enabled", true)
                         onToggled: checked => SettingsData.setBuiltInPluginSetting(modelData, "enabled", checked)
                     }
                 }
@@ -636,7 +636,7 @@ Item {
                     SettingsData.dankLauncherV2IncludeFilesInAll;
                     SettingsData.dankLauncherV2IncludeFoldersInAll;
                     var plugins = [];
-                    var builtIn = AppSearchService.getBuiltInLauncherPlugins() || {};
+                    var builtIn = AppSearchService.currentBuiltInLauncherPlugins() || {};
                     for (var pluginId in builtIn) {
                         var plugin = builtIn[pluginId];
                         plugins.push({
@@ -646,10 +646,10 @@ Item {
                             iconType: "material",
                             isBuiltIn: true,
                             isVirtual: false,
-                            trigger: AppSearchService.getBuiltInPluginTrigger(pluginId) || ""
+                            trigger: AppSearchService.builtInPluginTrigger(pluginId) || ""
                         });
                     }
-                    var thirdParty = PluginService.getLauncherPlugins() || {};
+                    var thirdParty = PluginService.launcherPlugins() || {};
                     for (var pluginId in thirdParty) {
                         var plugin = thirdParty[pluginId];
                         var rawIcon = plugin.icon || "extension";
@@ -660,7 +660,7 @@ Item {
                             iconType: rawIcon.startsWith("unicode:") ? "unicode" : "material",
                             isBuiltIn: false,
                             isVirtual: false,
-                            trigger: PluginService.getPluginTrigger(pluginId) || ""
+                            trigger: PluginService.pluginTrigger(pluginId) || ""
                         });
                     }
                     if (SettingsData.dankLauncherV2IncludeFilesInAll) {
@@ -685,7 +685,7 @@ Item {
                             trigger: "/"
                         });
                     }
-                    return SettingsData.getOrderedLauncherPlugins(plugins);
+                    return SettingsData.orderedLauncherPlugins(plugins);
                 }
 
                 SettingsRow {
@@ -724,7 +724,7 @@ Item {
                             case "__folders":
                                 return SettingsData.dankLauncherV2IncludeFoldersInAll;
                             default:
-                                return SettingsData.getPluginAllowWithoutTrigger(modelData.id);
+                                return SettingsData.pluginAllowWithoutTrigger(modelData.id);
                             }
                         }
 
@@ -792,13 +792,13 @@ Item {
                             width: Theme.fontSizeMedium * 6 + Theme.iconButtonSize
                             anchors.verticalCenter: parent.verticalCenter
                             onTextEdited: SettingsData.setBuiltInPluginSetting(builtInRow.modelData, "trigger", text)
-                            Component.onCompleted: text = SettingsData.getBuiltInPluginSetting(builtInRow.modelData, "trigger", builtInRow.plugin?.defaultTrigger ?? "")
+                            Component.onCompleted: text = SettingsData.builtInPluginSetting(builtInRow.modelData, "trigger", builtInRow.plugin?.defaultTrigger ?? "")
                         }
 
                         DToggle {
                             hideText: true
                             anchors.verticalCenter: parent.verticalCenter
-                            checked: SettingsData.getBuiltInPluginSetting(builtInRow.modelData, "enabled", true)
+                            checked: SettingsData.builtInPluginSetting(builtInRow.modelData, "enabled", true)
                             onToggled: checked => SettingsData.setBuiltInPluginSetting(builtInRow.modelData, "enabled", checked)
                         }
                     }

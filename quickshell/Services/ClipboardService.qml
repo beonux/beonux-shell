@@ -294,7 +294,7 @@ Singleton {
         });
     }
 
-    function getCachedLauncherSearchEntries(query, limit) {
+    function cachedLauncherSearchEntries(query, limit) {
         if (!clipboardAvailable) {
             return [];
         }
@@ -493,7 +493,7 @@ Singleton {
         });
     }
 
-    function getEntryPreview(entry) {
+    function entryPreviewFor(entry) {
         return entry.preview || "";
     }
 
@@ -527,7 +527,7 @@ Singleton {
         return "data:" + mimeType + ";base64," + rawData;
     }
 
-    function getEntryType(entry) {
+    function entryTypeFor(entry) {
         if (entry.isImage) {
             return "image";
         }
@@ -537,7 +537,7 @@ Singleton {
         return "text";
     }
 
-    function getPinnedEntryByHash(entryHash) {
+    function pinnedEntryByHash(entryHash) {
         if (!entryHash) {
             return null;
         }
@@ -545,7 +545,7 @@ Singleton {
     }
 
     function hashedPinnedEntry(entryHash) {
-        return getPinnedEntryByHash(entryHash) !== null;
+        return pinnedEntryByHash(entryHash) !== null;
     }
 
     onClipboardAvailableChanged: {

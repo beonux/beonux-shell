@@ -16,7 +16,7 @@ IconOSD {
 
         function onProfileChanged(profile) {
             root.currentProfile = profile;
-            root.profileIcon = Theme.getPowerProfileIcon(profile);
+            root.profileIcon = Theme.powerProfileIcon(profile);
             root.show();
         }
     }
@@ -24,7 +24,7 @@ IconOSD {
     Component.onCompleted: {
         if (typeof PowerProfileWatcher !== "undefined") {
             root.currentProfile = PowerProfileWatcher.currentProfile;
-            root.profileIcon = Theme.getPowerProfileIcon(PowerProfileWatcher.currentProfile);
+            root.profileIcon = Theme.powerProfileIcon(PowerProfileWatcher.currentProfile);
         }
     }
 }

@@ -164,19 +164,19 @@ Singleton {
         return ids.sort();
     }
 
-    function getMicrophoneStatus() {
+    function microphoneStatus() {
         return microphoneActive ? "active" : "inactive";
     }
 
-    function getCameraStatus() {
+    function cameraStatus() {
         return cameraActive ? "active" : "inactive";
     }
 
-    function getScreensharingStatus() {
+    function screensharingStatus() {
         return screensharingActive ? "active" : "inactive";
     }
 
-    function getPrivacySummary() {
+    function privacySummary() {
         const active = [];
         if (microphoneActive) {
             active.push("microphone");

@@ -21,11 +21,11 @@ DIdleSurface {
     property real frozenWidth: 0
     readonly property string copiedText: I18n.tr("Copied!", "toast feedback after copying text to clipboard")
 
-    readonly property real dpr: modelData ? CompositorService.getScreenScale(modelData) : 1
+    readonly property real dpr: modelData ? CompositorService.screenScaleFor(modelData) : 1
     readonly property real shadowBuffer: 5
     // Toasts always drop from the top edge, so they clear whichever chrome owns it.
     readonly property real islandTopOffset: SettingsData.dankIslandEdgeOffset(modelData, "top")
-    readonly property real toastY: islandTopOffset > 0 ? islandTopOffset + Theme.spacingS : Theme.barHeight - 4 + (SettingsData.getPrimaryBarConfig()?.spacing ?? 4) + 2
+    readonly property real toastY: islandTopOffset > 0 ? islandTopOffset + Theme.spacingS : Theme.barHeight - 4 + (SettingsData.primaryBarConfig()?.spacing ?? 4) + 2
 
     readonly property bool serviceToastVisible: ToastService.toastVisible
 

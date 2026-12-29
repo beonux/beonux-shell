@@ -6,7 +6,7 @@ import "../../Common/SettingsValues.js" as SettingsValues
 TestCase {
     name: "SettingsEngine"
 
-    function test_values() {
+    function test_onlySettledValuesAreCollected() {
         const table = {
             volume: {
                 read: () => 43
@@ -22,7 +22,7 @@ TestCase {
         compare(JSON.stringify(values), '{"fontScale":1,"volume":43}');
     }
 
-    function test_search() {
+    function test_searchFindsTitlesTextsAndWords() {
         const all = [
             {
                 title: "Night light",

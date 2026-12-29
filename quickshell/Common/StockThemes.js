@@ -430,15 +430,15 @@ const ThemeNames = {
   DYNAMIC: "dynamic",
 };
 
-function getAvailableThemes(isLight = false) {
+function availableThemesFor(isLight = false) {
   return isLight ? StockThemes.LIGHT : StockThemes.DARK;
 }
 
-function getThemeByName(themeName, isLight = false) {
-  const themes = getAvailableThemes(isLight);
+function themeByName(themeName, isLight = false) {
+  const themes = availableThemesFor(isLight);
   return themes[themeName] || themes.blue;
 }
 
-function getAllThemeNames() {
+function allThemeNames() {
   return Object.keys(StockThemes.DARK);
 }

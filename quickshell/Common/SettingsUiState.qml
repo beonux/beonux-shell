@@ -40,7 +40,7 @@ Singleton {
         return WallpaperPosition.historyKey(targetPath, monitorKey, SessionData.perMonitorWallpaper);
     }
 
-    function getLiveWallpaperPosition(screenName, path) {
+    function liveWallpaperPositionFor(screenName, path) {
         const targetPath = SessionData.targetWallpaperPath(screenName, path);
         return WallpaperPosition.resolveWithLive(SessionData.wallpaperPositions, liveWallpaperPosition, targetPath, SessionData.screenMonitorKeys(screenName), SessionData.perMonitorWallpaper);
     }
@@ -80,7 +80,7 @@ Singleton {
         const hKey = _wallpaperHistoryKey(screenName, targetPath);
         if (!hKey)
             return;
-        const prev = SessionData.getWallpaperPosition(screenName, targetPath);
+        const prev = SessionData.wallpaperPositionFor(screenName, targetPath);
         const nextState = {
             x: WallpaperPosition.clamp(x, WallpaperPosition.DEFAULT_X),
             y: WallpaperPosition.clamp(y, WallpaperPosition.DEFAULT_Y),
@@ -110,7 +110,7 @@ Singleton {
         const hKey = _wallpaperHistoryKey(screenName, targetPath);
         if (!hKey)
             return;
-        const prev = SessionData.getWallpaperPosition(screenName, targetPath);
+        const prev = SessionData.wallpaperPositionFor(screenName, targetPath);
         if (!WallpaperPosition.isDefault(prev.x, prev.y, prev.scale))
             wallpaperPositionUndoStack = WallpaperPosition.pushUndo(wallpaperPositionUndoStack, hKey, prev);
         liveWallpaperPosition = null;
@@ -192,7 +192,7 @@ Singleton {
 
     // The dot has its own page, so bar selection never lands on it.
     function normalizeSelectedBar() {
-        const config = SettingsData.getBarConfig(selectedBarId);
+        const config = SettingsData.barConfigFor(selectedBarId);
         if (config && !SettingsData.isDotBarConfig(config))
             return;
         selectedBarId = SettingsData.barConfigs.find(cfg => !SettingsData.isDotBarConfig(cfg))?.id ?? "default";

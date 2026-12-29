@@ -75,7 +75,7 @@ Item {
             DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: root.hasAppCategories || (labelContent._iconVisible && labelContent._iconType !== "image")
-                name: root.hasAppCategories ? AppSearchService.getCategoryIcon(root.categoryLabel) : (root.section?.icon ?? "folder")
+                name: root.hasAppCategories ? AppSearchService.categoryIconFor(root.categoryLabel) : (root.section?.icon ?? "folder")
                 size: Theme.iconSizeSmall
                 color: Theme.primary
             }
@@ -136,7 +136,7 @@ Item {
                 popupWidth: Math.min(Theme.fieldDefaultWidth, root.width)
                 compactMode: true
                 options: root.controller?.appCategories ?? []
-                optionIcons: options.map(category => AppSearchService.getCategoryIcon(category))
+                optionIcons: options.map(category => AppSearchService.categoryIconFor(category))
                 currentValue: root.categoryLabel
                 openUpwards: root.popupAbove
                 popupAnchorItem: root.popupAbove ? root.popupAboveItem : labelContent

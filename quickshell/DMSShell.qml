@@ -33,13 +33,13 @@ Item {
 
     property bool osdSurfacesLoaded: false
     readonly property var notificationPopupScreens: {
-        const screens = SettingsData.notificationFocusedMonitor ? ShellLayout.realScreens : SettingsData.getFilteredScreens("notifications");
+        const screens = SettingsData.notificationFocusedMonitor ? ShellLayout.realScreens : SettingsData.filteredScreens("notifications");
         if (!SettingsData.dankIslandEnabled)
             return screens;
         return screens.filter(screen => !SettingsData.dankIslandHandlesNotifications(screen));
     }
     readonly property var legacySystemLevelOsdScreens: {
-        const screens = SettingsData.getFilteredScreens("osd");
+        const screens = SettingsData.filteredScreens("osd");
         if (!SettingsData.dankIslandEnabled)
             return screens;
         return screens.filter(screen => !SettingsData.dankIslandHandlesSystemOsd(screen));
@@ -1031,7 +1031,7 @@ Item {
 
     Variants {
         id: notepadSlideoutVariants
-        model: SettingsData.getFilteredScreens("notepad")
+        model: SettingsData.filteredScreens("notepad")
 
         delegate: DSlideout {
             id: notepadSlideout
@@ -1298,7 +1298,7 @@ Item {
     }
 
     Variants {
-        model: SettingsData.getFilteredScreens("toast")
+        model: SettingsData.filteredScreens("toast")
 
         delegate: Toast {}
     }
@@ -1351,7 +1351,7 @@ Item {
         sourceComponent: Component {
             Item {
                 Variants {
-                    model: SettingsData.getFilteredScreens("osd")
+                    model: SettingsData.filteredScreens("osd")
 
                     DOSDSurface {
                         required property var modelData
@@ -1456,7 +1456,7 @@ Item {
                 }
 
                 Variants {
-                    model: SettingsData.osdWorkspaceEnabled ? SettingsData.getFilteredScreens("osd") : []
+                    model: SettingsData.osdWorkspaceEnabled ? SettingsData.filteredScreens("osd") : []
 
                     delegate: WorkspaceOSD {}
                 }

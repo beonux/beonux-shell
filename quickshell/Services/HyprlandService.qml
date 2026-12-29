@@ -155,7 +155,7 @@ Singleton {
         target: SettingsData
         enabled: CompositorService.isHyprland
         function onBarConfigsChanged() {
-            const newGaps = Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4));
+            const newGaps = Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4));
             if (newGaps === root._lastGapValue)
                 return;
             root._lastGapValue = newGaps;
@@ -186,7 +186,7 @@ Singleton {
         }
     }
 
-    function getOutputIdentifier(output, outputName) {
+    function outputIdentifier(output, outputName) {
         if (output.explicitIdentifier)
             return OutputModel.hyprlandProfileOutputIdentifier(output, outputName);
         return OutputModel.hyprlandIdentifier(output, outputName, SettingsData.displayNameMode);
@@ -341,7 +341,7 @@ Singleton {
         for (const outputName in outputsData) {
             const output = outputsData[outputName];
             if (output?.make && output?.model)
-                liveIdentifiers[getOutputIdentifier(output, outputName).trim()] = true;
+                liveIdentifiers[outputIdentifier(output, outputName).trim()] = true;
         }
 
         for (const outputName in outputsData) {
@@ -349,7 +349,7 @@ Singleton {
             if (!output)
                 continue;
 
-            const identifier = getOutputIdentifier(output, outputName);
+            const identifier = outputIdentifier(output, outputName);
             if (!identifier.trim())
                 continue;
             if (!(output.make && output.model) && liveIdentifiers[identifier.trim()])
@@ -556,7 +556,7 @@ Singleton {
         }
         layoutGenerationRunning = true;
 
-        const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)) : 4;
+        const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4)) : 4;
         const defaultBorderSize = 2;
 
         const cornerRadius = Theme.windowRadius;
@@ -596,7 +596,7 @@ Singleton {
         const binds = bindsLines(SettingsData);
         if (binds.length)
             sections.push(luaSection("binds", binds));
-        const misc = miscLines(SettingsData);
+        const misc = miscellaneousLines(SettingsData);
         if (misc.length)
             sections.push(luaSection("misc", misc));
 
@@ -844,7 +844,7 @@ ${stackLoop}\tend,
         return lines;
     }
 
-    function miscLines(s) {
+    function miscellaneousLines(s) {
         const lines = [];
         if (s.hyprlandExitWindowRetainsFullscreen > 0 && hyprSupports("misc:exit_window_retains_fullscreen"))
             lines.push(`exit_window_retains_fullscreen = ${hyprMode(s.hyprlandExitWindowRetainsFullscreen)},`);

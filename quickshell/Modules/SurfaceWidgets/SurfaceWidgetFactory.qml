@@ -17,7 +17,7 @@ Item {
     readonly property string _barScreenName: surfaceContext.screen?.name ?? ""
     property bool spacingTight: false
     property bool overlapping: false
-    function getWidgetSection(item) {
+    function widgetSectionFor(item) {
         for (let current = item; current; current = current.parent) {
             if (typeof current.section === "string")
                 return current.section;
@@ -33,7 +33,7 @@ Item {
     function _dashTriggerSource(section, tabId) {
         return surfaceContext.configId + "-" + section + "-" + tabId;
     }
-    function getBarPosition() {
+    function currentBarPosition() {
         return surfaceContext.axis?.edge === "left" ? 2 : (surfaceContext.axis?.edge === "right" ? 3 : (surfaceContext.axis?.edge === "top" ? 0 : 1));
     }
 
@@ -93,7 +93,7 @@ Item {
         if (spec.registration && !BarWidgetService.registrationActive(spec.registration, true))
             return false;
         const effectiveBarConfig = barConfig;
-        const barPosition = getBarPosition();
+        const barPosition = currentBarPosition();
         const widgetSection = spec.section || "right";
         const mode = spec.mode || "click";
 
@@ -131,7 +131,7 @@ Item {
             "sysmon": DgopService.dgopAvailable
         })
 
-    function getWidgetVisible(widgetId) {
+    function isWidgetVisible(widgetId) {
         return widgetVisibility[widgetId] ?? true;
     }
 
@@ -172,7 +172,7 @@ Item {
         return Object.assign(baseMap, pluginMap);
     }
 
-    function getWidgetComponent(widgetId) {
+    function widgetComponentFor(widgetId) {
         return componentMap[widgetId] || componentMap[widgetId.split(":")[0]] || null;
     }
 
@@ -186,7 +186,7 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent)
+            section: root.widgetSectionFor(parent)
             parentScreen: surfaceContext.screen
             popoutTarget: PopoutService.clipboardHistoryPopoutLoader?.item ?? null
 
@@ -194,7 +194,7 @@ Item {
                 openWidgetPopout({
                     loader: PopoutService.clipboardHistoryPopoutLoader,
                     widgetItem: clipboardWidget,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "clipboard",
                     islandActivity: "clipboard",
                     mode: mode || "click",
@@ -237,14 +237,14 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent)
+            section: root.widgetSectionFor(parent)
             parentScreen: surfaceContext.screen
             isActive: PopoutService.powerMenuPopoutLoader?.item ? PopoutService.powerMenuPopoutLoader?.item.shouldBeVisible : false
             onClicked: {
                 root.openWidgetPopout({
                     loader: PopoutService.powerMenuPopoutLoader,
                     widgetItem: powerMenuWidget,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "powerMenu",
                     islandActivity: "powermenu",
                     mode: "click"
@@ -263,7 +263,7 @@ Item {
             isActive: false
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
-            section: root.getWidgetSection(parent)
+            section: root.widgetSectionFor(parent)
             popoutTarget: PopoutService.appDrawerLoader?.item
             parentScreen: surfaceContext.screen
             hyprlandOverviewLoader: surfaceContext.hyprlandOverviewLoader
@@ -352,7 +352,7 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             barSpacing: barConfig?.spacing ?? 4
-            section: root.getWidgetSection(parent)
+            section: root.widgetSectionFor(parent)
             parentScreen: surfaceContext.screen
             topBar: root
             barConfig: root.surfaceContext.config
@@ -368,7 +368,7 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             barSpacing: barConfig?.spacing ?? 4
-            section: root.getWidgetSection(parent)
+            section: root.widgetSectionFor(parent)
             parentScreen: surfaceContext.screen
             topBar: root
             barConfig: root.surfaceContext.config
@@ -387,7 +387,7 @@ Item {
             compactMode: root.overlapping
             barThickness: root.surfaceContext.thickness
             widgetThickness: root.surfaceContext.widgetThickness
-            section: root.getWidgetSection(parent) || "center"
+            section: root.widgetSectionFor(parent) || "center"
             parentScreen: root.surfaceContext.screen
 
             Component.onCompleted: {
@@ -417,7 +417,7 @@ Item {
                 }
                 // A disabled Overview opens as a tabless detail page, so it only wins when no tab is enabled.
                 const tabId = DashRegistry.isSelectable(DashRegistry.overviewId) ? DashRegistry.overviewId : DashRegistry.defaultTabId || DashRegistry.overviewId;
-                const section = root.getWidgetSection(parent) || "center";
+                const section = root.widgetSectionFor(parent) || "center";
                 root.openWidgetPopout({
                     loader: PopoutService.dankDashPopoutLoader,
                     widgetItem: clockWidget,
@@ -438,7 +438,7 @@ Item {
         MediaActivity {
             id: activityWidget
             onClicked: {
-                const section = root.getWidgetSection(parent);
+                const section = root.widgetSectionFor(parent);
                 root.openWidgetPopout({
                     loader: PopoutService.dankDashPopoutLoader,
                     widgetItem: activityWidget,
@@ -463,10 +463,10 @@ Item {
             compactMode: root.spacingTight || root.overlapping
             barThickness: root.surfaceContext.thickness
             widgetThickness: root.surfaceContext.widgetThickness
-            section: root.getWidgetSection(parent) || "center"
+            section: root.widgetSectionFor(parent) || "center"
             parentScreen: root.surfaceContext.screen
             onClicked: {
-                const section = root.getWidgetSection(parent) || "center";
+                const section = root.widgetSectionFor(parent) || "center";
                 root.openWidgetPopout({
                     loader: PopoutService.dankDashPopoutLoader,
                     widgetItem: mediaWidget,
@@ -490,10 +490,10 @@ Item {
             axis: surfaceContext.axis
             barThickness: surfaceContext.thickness
             widgetThickness: surfaceContext.widgetThickness
-            section: root.getWidgetSection(parent) || "center"
+            section: root.widgetSectionFor(parent) || "center"
             parentScreen: surfaceContext.screen
             onClicked: {
-                const section = root.getWidgetSection(parent) || "center";
+                const section = root.widgetSectionFor(parent) || "center";
                 root.openWidgetPopout({
                     loader: PopoutService.dankDashPopoutLoader,
                     widgetItem: weatherWidget,
@@ -523,7 +523,7 @@ Item {
             widgetData: parent.widgetData
             isAutoHideBar: root.surfaceContext.config?.autoHide ?? false
             isAtBottom: surfaceContext.axis?.edge === "bottom"
-            visible: SettingsData.getFilteredScreens("systemTray").includes(surfaceContext.screen) && (allTrayItems.length > 0 || editingPlaceholder)
+            visible: SettingsData.filteredScreens("systemTray").includes(surfaceContext.screen) && (allTrayItems.length > 0 || editingPlaceholder)
         }
     }
 
@@ -532,7 +532,7 @@ Item {
 
         PrivacyIndicator {
             widgetThickness: surfaceContext.widgetThickness
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             parentScreen: surfaceContext.screen
         }
     }
@@ -545,7 +545,7 @@ Item {
             barThickness: surfaceContext.thickness
             widgetThickness: surfaceContext.widgetThickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             popoutTarget: PopoutService.processListPopoutLoader?.item ?? null
             parentScreen: surfaceContext.screen
             widgetData: parent.widgetData
@@ -553,7 +553,7 @@ Item {
             isAutoHideBar: root.surfaceContext.config?.autoHide ?? false
 
             function openPopout(row, mode) {
-                const section = root.getWidgetSection(parent) || "right";
+                const section = root.widgetSectionFor(parent) || "right";
                 // A row without a listed device (no data yet, an interface down, a drive removed) falls back to its metric's device.
                 const key = rows[row]?.key || shownMetrics[row]?.device || "";
                 const type = rows[row]?.type || SysmonCatalog.typeOf(key);
@@ -599,14 +599,14 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             popoutTarget: PopoutService.notificationCenterLoader?.item ?? null
             parentScreen: surfaceContext.screen
             onClicked: {
                 root.openWidgetPopout({
                     loader: PopoutService.notificationCenterLoader,
                     widgetItem: notificationButton,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "notifications",
                     islandActivity: "notificationcenter",
                     mode: "click",
@@ -617,7 +617,7 @@ Item {
                 root.openWidgetPopout({
                     loader: PopoutService.durationPopoutLoader,
                     widgetItem: notificationButton,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "dndDuration",
                     mode: "click",
                     setTriggerScreen: true
@@ -635,7 +635,7 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             barSpacing: barConfig?.spacing ?? 4
             barConfig: root.surfaceContext.config
             popoutTarget: PopoutService.batteryPopoutLoader?.item ?? null
@@ -644,7 +644,7 @@ Item {
                 root.openWidgetPopout({
                     loader: PopoutService.batteryPopoutLoader,
                     widgetItem: batteryWidget,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "battery",
                     mode: "click"
                 });
@@ -661,14 +661,14 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "center"
+            section: root.widgetSectionFor(parent) || "center"
             popoutTarget: PopoutService.layoutPopoutLoader?.item ?? null
             parentScreen: surfaceContext.screen
             onToggleLayoutPopup: {
                 root.openWidgetPopout({
                     loader: PopoutService.layoutPopoutLoader,
                     widgetItem: layoutWidget,
-                    section: root.getWidgetSection(parent) || "center",
+                    section: root.widgetSectionFor(parent) || "center",
                     triggerSource: "layout",
                     mode: "click"
                 });
@@ -684,7 +684,7 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             barSpacing: barConfig?.spacing ?? 4
             barConfig: root.surfaceContext.config
             isAutoHideBar: root.surfaceContext.config?.autoHide ?? false
@@ -694,7 +694,7 @@ Item {
                 root.openWidgetPopout({
                     loader: PopoutService.vpnPopoutLoader,
                     widgetItem: vpnWidget,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "vpn",
                     mode: "click"
                 });
@@ -713,7 +713,7 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             popoutTarget: PopoutService.controlCenterLoader?.item ?? null
             parentScreen: surfaceContext.screen
             screenName: surfaceContext.screen?.name || ""
@@ -734,7 +734,7 @@ Item {
                 root.openWidgetPopout({
                     loader: PopoutService.controlCenterLoader,
                     widgetItem: controlCenterButton,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "controlCenter",
                     islandActivity: "controlcenter",
                     mode: "click",
@@ -751,7 +751,7 @@ Item {
 
         CapsLockIndicator {
             widgetThickness: surfaceContext.widgetThickness
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             parentScreen: surfaceContext.screen
         }
     }
@@ -764,13 +764,13 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             parentScreen: surfaceContext.screen
             onRightClicked: {
                 root.openWidgetPopout({
                     loader: PopoutService.durationPopoutLoader,
                     widgetItem: idleInhibitorWidget,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "idleInhibit",
                     mode: "click",
                     setTriggerScreen: true
@@ -868,14 +868,14 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             popoutTarget: PopoutService.inputMethodPopoutLoader?.item ?? null
             parentScreen: surfaceContext.screen
             onClicked: {
                 root.openWidgetPopout({
                     loader: PopoutService.inputMethodPopoutLoader,
                     widgetItem: inputMethodWidget,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "inputMethod",
                     mode: "click",
                     setTriggerScreen: true
@@ -891,7 +891,7 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             parentScreen: surfaceContext.screen
         }
     }
@@ -904,13 +904,13 @@ Item {
             isActive: PopoutService.colorPickerPopoutLoader?.item ? PopoutService.colorPickerPopoutLoader?.item.shouldBeVisible : false
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             parentScreen: surfaceContext.screen
             onColorPickerRequested: {
                 root.openWidgetPopout({
                     loader: PopoutService.colorPickerPopoutLoader,
                     widgetItem: colorPickerWidget,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "colorPicker",
                     mode: "click"
                 });
@@ -927,7 +927,7 @@ Item {
             widgetThickness: surfaceContext.widgetThickness
             barThickness: surfaceContext.thickness
             axis: surfaceContext.axis
-            section: root.getWidgetSection(parent) || "right"
+            section: root.widgetSectionFor(parent) || "right"
             popoutTarget: PopoutService.systemUpdateLoader?.item ?? null
             parentScreen: surfaceContext.screen
 
@@ -945,7 +945,7 @@ Item {
                 root.openWidgetPopout({
                     loader: PopoutService.systemUpdateLoader,
                     widgetItem: systemUpdateWidget,
-                    section: root.getWidgetSection(parent) || "right",
+                    section: root.widgetSectionFor(parent) || "right",
                     triggerSource: "systemUpdate",
                     mode: "click",
                     visualItem: systemUpdateWidget

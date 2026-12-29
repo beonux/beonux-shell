@@ -193,7 +193,7 @@ Singleton {
         "2": "partly_cloudy_night"
     })
 
-    function getWeatherIcon(code, isDay) {
+    function weatherIcon(code, isDay) {
         if (typeof isDay === "undefined") {
             isDay = weather.isDay;
         }
@@ -201,7 +201,7 @@ Singleton {
         return iconMap[String(code)] || "cloud";
     }
 
-    function getWeatherCondition(code) {
+    function weatherCondition(code) {
         const conditions = {
             "0": I18n.tr("Clear Sky"),
             "1": I18n.tr("Clear Sky"),
@@ -237,46 +237,46 @@ Singleton {
 
     property var moonPhaseNames: ["moon_new", "moon_waxing_crescent", "moon_first_quarter", "moon_waxing_gibbous", "moon_full", "moon_waning_gibbous", "moon_last_quarter", "moon_waning_crescent"]
 
-    function getMoonPhase(date) {
+    function moonPhase(date) {
         const phases = moonPhaseNames;
         const iconCount = phases.length;
-        const moon = SunCalc.getMoonIllumination(date);
+        const moon = SunCalc.moonIllumination(date);
         const index = ((Math.floor(moon.phase * iconCount + 0.5) % iconCount) + iconCount) % iconCount;
 
         return phases[index];
     }
 
-    function getMoonAngle(date) {
+    function moonAngle(date) {
         if (!location) {
             return;
         }
-        const pos = SunCalc.getMoonPosition(date, location.latitude, location.longitude);
+        const pos = SunCalc.moonPosition(date, location.latitude, location.longitude);
         return pos.parralacticAngle;
     }
 
-    function getLocation() {
+    function knownLocation() {
         return location;
     }
 
-    function getSunDeclination(date) {
+    function sunDeclinationFor(date) {
         return SunCalc.sunCoords(SunCalc.toDays(date)).dec * 180 / Math.PI;
     }
 
-    function getSunTimes(date) {
+    function sunTimesFor(date) {
         if (!location) {
             return null;
         }
-        return SunCalc.getTimes(date, location.latitude, location.longitude, location.elevation);
+        return SunCalc.sunTimesOn(date, location.latitude, location.longitude, location.elevation);
     }
 
-    function getMoonTrack(date) {
+    function moonTrackFor(date) {
         if (!location)
             return null;
         const offset = (weather.utcOffsetSeconds ?? -date.getTimezoneOffset() * 60) * 1000;
         const localDate = new Date(date.getTime() + offset);
         const start = Date.UTC(localDate.getUTCFullYear(), localDate.getUTCMonth(), localDate.getUTCDate()) - offset;
         const hour = 60 * 60 * 1000;
-        const altitude = time => Math.sin(SunCalc.getMoonPosition(new Date(time), location.latitude, location.longitude).altitude);
+        const altitude = time => Math.sin(SunCalc.moonPosition(new Date(time), location.latitude, location.longitude).altitude);
         const values = [];
         for (let i = 0; i <= 24; i++)
             values.push(altitude(start + i * hour));
@@ -287,23 +287,23 @@ Singleton {
         };
     }
 
-    function getEcliptic(date, points = 60) {
+    function eclipticPath(date, points = 60) {
         if (!location) {
             return null;
         }
         const lat = location.latitude;
         const lon = location.longitude;
-        const times = SunCalc.getTimes(date, lat, lon);
+        const times = SunCalc.sunTimesOn(date, lat, lon);
         const solarNoon = times.solarNoon;
 
         const eclipticPoints = [];
 
-        const sunIsNorth = getSunDeclination(date) > lat;
+        const sunIsNorth = sunDeclinationFor(date) > lat;
         const transitAzimuth = sunIsNorth ? 0 : Math.PI;
 
         for (let i = 0; i <= points; i++) {
             const t = new Date(solarNoon.getTime() + (i / points) * 24 * 60 * 60 * 1000);
-            const pos = SunCalc.getPosition(t, lat, lon);
+            const pos = SunCalc.placeOfSun(t, lat, lon);
 
             let h = (((pos.azimuth - transitAzimuth) / (2 * Math.PI)) + 1) % 1;
             h = Math.max(0, Math.min(1, h));
@@ -320,8 +320,8 @@ Singleton {
         return sortedEntries;
     }
 
-    function getCurrentSunTime(date) {
-        const times = getSunTimes(date);
+    function currentSunTime(date) {
+        const times = sunTimesFor(date);
         if (!times) {
             return;
         }
@@ -419,16 +419,16 @@ Singleton {
         };
     }
 
-    function getSkyArcPosition(date, isSun) {
+    function skyArcPosition(date, isSun) {
         if (!location) {
             return null;
         }
         const lat = location.latitude;
         const lon = location.longitude;
 
-        const pos = isSun ? SunCalc.getPosition(date, lat, lon) : SunCalc.getMoonPosition(date, lat, lon);
+        const pos = isSun ? SunCalc.placeOfSun(date, lat, lon) : SunCalc.moonPosition(date, lat, lon);
 
-        const sunIsNorth = getSunDeclination(date) > lat;
+        const sunIsNorth = sunDeclinationFor(date) > lat;
         const transitAzimuth = sunIsNorth ? 0 : Math.PI;
 
         let h = (((pos.azimuth - transitAzimuth) / (2 * Math.PI)) + 1) % 1;
@@ -557,11 +557,11 @@ Singleton {
         return locale.dayName(date.getDay(), Locale.ShortFormat);
     }
 
-    function getGeocodingUrl(query) {
+    function geocodingUrl(query) {
         return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(query) + "&count=1&format=json&language=" + (I18n.locale().name.startsWith("fr") ? "fr" : "en");
     }
 
-    function getConfiguredLocationName() {
+    function configuredLocationName() {
         return SettingsData.weatherLocation;
     }
 
@@ -612,7 +612,7 @@ Singleton {
         const cityName = SettingsData.weatherLocation;
 
         if (useAuto) {
-            getLocationFromService();
+            findLocationByService();
             return;
         }
 
@@ -627,7 +627,7 @@ Singleton {
                         setLocation(lat, lon, cityName, "");
                         fetchWeather(lat, lon);
                     } else {
-                        getLocationFromCoords(lat, lon);
+                        findLocationOfCoordinates(lat, lon);
                     }
                     return;
                 }
@@ -635,7 +635,7 @@ Singleton {
         }
 
         if (cityName) {
-            getLocationFromCity(cityName);
+            findLocationOfCity(cityName);
         } else {
             root.handleWeatherFailure();
         }
@@ -648,7 +648,7 @@ Singleton {
         return Math.abs(coords.latitude - lat) > 0.01 || Math.abs(coords.longitude - lon) * Math.cos(lat * Math.PI / 180) > 0.01;
     }
 
-    function getLocationFromCoords(lat, lon) {
+    function findLocationOfCoordinates(lat, lon) {
         if (root.location && !root.movedFrom(root.location, lat, lon))
             return;
         // Use coordinates immediately for weather; resolve city name in parallel with fallbacks
@@ -657,14 +657,14 @@ Singleton {
         resolveCityName(lat, lon);
     }
 
-    function getLocationFromCity(city) {
-        cityGeocodeFetcher.command = lowPriorityCmd.concat(fetchCmd, [getGeocodingUrl(city)]);
+    function findLocationOfCity(city) {
+        cityGeocodeFetcher.command = lowPriorityCmd.concat(fetchCmd, [geocodingUrl(city)]);
         cityGeocodeFetcher.running = true;
     }
 
-    function getLocationFromService() {
+    function findLocationByService() {
         if (!LocationService.valid) {
-            getLocationFromIP();
+            findLocationByAddress();
             return;
         }
 
@@ -672,14 +672,14 @@ Singleton {
         const lon = LocationService.longitude;
 
         if (lat === 0 && lon === 0) {
-            getLocationFromIP();
+            findLocationByAddress();
             return;
         }
 
-        getLocationFromCoords(lat, lon);
+        findLocationOfCoordinates(lat, lon);
     }
 
-    function getLocationFromIP() {
+    function findLocationByAddress() {
         ipLocationFetcher.running = true;
     }
 
@@ -1084,10 +1084,10 @@ Singleton {
             if (!SettingsData.useAutoLocation)
                 return;
             if (data.latitude === 0 && data.longitude === 0) {
-                root.getLocationFromIP();
+                root.findLocationByAddress();
                 return;
             }
-            root.getLocationFromCoords(data.latitude, data.longitude);
+            root.findLocationOfCoordinates(data.latitude, data.longitude);
         }
     }
 

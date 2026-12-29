@@ -161,7 +161,7 @@ Singleton {
         return SessionData.deviceMaxVolumes[name] ?? 100;
     }
 
-    readonly property int sinkVolumePercent: Math.min(sinkMaxVolume, Math.round(getNodeVolume(sink) * 100))
+    readonly property int sinkVolumePercent: Math.min(sinkMaxVolume, Math.round(nodeVolume(sink) * 100))
     readonly property int sourceVolumePercent: Math.round((source?.audio?.volume ?? 0) * 100)
     readonly property int wheelVolumeStep: SettingsData.audioWheelScrollAmount
 
@@ -175,7 +175,7 @@ Singleton {
     signal wireplumberReloadStarted
     signal wireplumberReloadCompleted(bool success)
 
-    function getMaxVolumePercent(node) {
+    function maxVolumePercentFor(node) {
         if (freebsdAudio)
             return 100;
         if (!node?.name)
@@ -183,10 +183,10 @@ Singleton {
         return SessionData.deviceMaxVolumes[node.name] ?? 100;
     }
 
-    function getDeviceBalance(node) {
+    function deviceBalance(node) {
         if (freebsdAudio || !node?.name || !node.isSink || node.isStream)
             return 0;
-        return SessionData.getDeviceBalance(node.name);
+        return SessionData.deviceBalance(node.name);
     }
 
     function supportsBalance(node) {
@@ -209,11 +209,11 @@ Singleton {
         return false;
     }
 
-    function getNodeVolume(node) {
+    function nodeVolume(node) {
         const audio = node?.audio;
         if (!audio)
             return 0;
-        const balance = getDeviceBalance(node);
+        const balance = deviceBalance(node);
         if (balance === 0 || !pipewireBackend)
             return audio.volume ?? 0;
         const channels = audio.channels;
@@ -237,7 +237,7 @@ Singleton {
         if (!audio)
             return;
         const clamped = Math.max(0, volumeRatio);
-        const balance = getDeviceBalance(node);
+        const balance = deviceBalance(node);
         if ((balance === 0 && !forceChannelWrite) || !pipewireBackend) {
             audio.volume = clamped;
             return;
@@ -263,7 +263,7 @@ Singleton {
         if (freebsdAudio || !node?.name || !node.isSink || node.isStream)
             return;
         SessionData.suppressOSDTemporarily();
-        const baseVolume = getNodeVolume(node);
+        const baseVolume = nodeVolume(node);
         SessionData.setDeviceBalance(node.name, balancePercent);
         setNodeVolume(node, baseVolume, true);
     }
@@ -271,14 +271,14 @@ Singleton {
     function applySavedBalance(node) {
         if (freebsdAudio || !node?.audio || !node.isSink || node.isStream || !pipewireBackend)
             return;
-        const balance = getDeviceBalance(node);
+        const balance = deviceBalance(node);
         if (balance === 0)
             return;
         const channels = node.audio.channels;
         const volumes = node.audio.volumes;
         if (!channels || !volumes || channels.length === 0 || volumes.length !== channels.length)
             return;
-        const baseVolume = getNodeVolume(node);
+        const baseVolume = nodeVolume(node);
         const b = balance / 100;
         const leftScale = b > 0 ? 1 - b : 1;
         const rightScale = b < 0 ? 1 + b : 1;
@@ -301,7 +301,7 @@ Singleton {
             return;
         for (let i = 0; i < pipewireNodes.length; i++) {
             const node = pipewireNodes[i];
-            if (node?.isSink && !node.isStream && getDeviceBalance(node) !== 0)
+            if (node?.isSink && !node.isStream && deviceBalance(node) !== 0)
                 applySavedBalance(node);
         }
     }
@@ -312,7 +312,7 @@ Singleton {
             if (!root.sink?.audio)
                 return;
             const maxVol = root.sinkMaxVolume;
-            const currentPercent = Math.round(root.getNodeVolume(root.sink) * 100);
+            const currentPercent = Math.round(root.nodeVolume(root.sink) * 100);
             if (currentPercent > maxVol)
                 root.setNodeVolume(root.sink, maxVol / 100);
         }
@@ -327,7 +327,7 @@ Singleton {
         }
     }
 
-    function getAvailableSinks() {
+    function availableSinks() {
         if (freebsdAudio) {
             const hidden = SessionData.hiddenOutputDeviceNames ?? [];
             return nativeSinks.filter(node => !hidden.includes(node.name));
@@ -844,7 +844,7 @@ Singleton {
     }
 
     function cycleAudioOutputDirection(forward) {
-        const sinks = getAvailableSinks();
+        const sinks = availableSinks();
         if (sinks.length < 2)
             return null;
 
@@ -867,7 +867,7 @@ Singleton {
         return cycleAudioOutputDirection(true);
     }
 
-    function getDeviceAlias(nodeName) {
+    function deviceAlias(nodeName) {
         if (!nodeName)
             return null;
         return deviceAliases[nodeName] || null;
@@ -1126,14 +1126,14 @@ EOFCONFIG
     }
 
     function checkSoundThemeSupport() {
-        Proc.runCommand("checkSoundThemeSupport", ["sh", "-c", GSettings.getCmd("org.gnome.desktop.sound", "theme-name")], (output, exitCode) => {
+        Proc.runCommand("checkSoundThemeSupport", ["sh", "-c", GSettings.commandToRead("org.gnome.desktop.sound", "theme-name")], (output, exitCode) => {
             soundThemeSupported = (output || "").trim().length > 0;
             if (!soundThemeSupported) {
                 markSoundThemeResolved();
                 return;
             }
             scanSoundThemes();
-            getCurrentSoundTheme();
+            loadCurrentSoundTheme();
         }, 0);
     }
 
@@ -1162,8 +1162,8 @@ EOFCONFIG
         }, 0);
     }
 
-    function getCurrentSoundTheme() {
-        Proc.runCommand("getCurrentSoundTheme", ["sh", "-c", GSettings.getCmd("org.gnome.desktop.sound", "theme-name")], (output, exitCode) => {
+    function loadCurrentSoundTheme() {
+        Proc.runCommand("loadCurrentSoundTheme", ["sh", "-c", GSettings.commandToRead("org.gnome.desktop.sound", "theme-name")], (output, exitCode) => {
             currentSoundTheme = output.trim();
             log.debug("Current system sound theme:", currentSoundTheme || "none");
             if (currentSoundTheme && SettingsData.useSystemSoundTheme) {
@@ -1299,7 +1299,7 @@ EOFCONFIG
             playSound(player);
     }
 
-    function getSoundPath(soundEvent) {
+    function soundPath(soundEvent) {
         const soundMap = {
             "audio-volume-change": "../assets/sounds/freedesktop/audio-volume-change.wav",
             "power-plug": "../assets/sounds/plasma/power-plug.wav",
@@ -1342,7 +1342,7 @@ EOFCONFIG
             discoverSoundFiles(currentSoundTheme);
             return;
         }
-        getCurrentSoundTheme();
+        loadCurrentSoundTheme();
     }
 
     function isMediaPlaying() {
@@ -1444,7 +1444,7 @@ EOFCONFIG
         const audio = node?.audio;
         if (!audio)
             return false;
-        return audio.muted || root.getNodeVolume(node) === 0;
+        return audio.muted || root.nodeVolume(node) === 0;
     }
 
     function volumeIcon(volume, muted) {
@@ -1459,7 +1459,7 @@ EOFCONFIG
         const audio = node?.audio;
         if (!audio)
             return noDeviceIcon;
-        return volumeIcon(root.getNodeVolume(node), audio.muted);
+        return volumeIcon(root.nodeVolume(node), audio.muted);
     }
 
     function sinkIcon(node) {
@@ -1874,7 +1874,7 @@ EOFCONFIG
     function handleSinkVolumeEcho() {
         if (root.writingSinkVolume || root.sinkVolumeWrites.length === 0)
             return;
-        const idx = root.sinkVolumeWrites.indexOf(Math.round(root.getNodeVolume(root.sink) * 100));
+        const idx = root.sinkVolumeWrites.indexOf(Math.round(root.nodeVolume(root.sink) * 100));
         root.sinkVolumeWrites = idx < 0 ? [] : root.sinkVolumeWrites.slice(idx + 1);
     }
 
@@ -1905,7 +1905,7 @@ EOFCONFIG
         const maxVol = root.sinkMaxVolume;
         const stepValue = outputVolumeStep(step);
         const pending = root.sinkVolumeWrites;
-        const currentVolume = pending.length > 0 ? pending[pending.length - 1] : Math.round(root.getNodeVolume(root.sink) * 100);
+        const currentVolume = pending.length > 0 ? pending[pending.length - 1] : Math.round(root.nodeVolume(root.sink) * 100);
         const newVolume = Math.max(0, Math.min(maxVol, currentVolume + direction * stepValue));
 
         if (audio.muted)
@@ -2129,7 +2129,7 @@ EOFCONFIG
             let result = "Audio Status:\n";
 
             if (root.sink?.audio) {
-                const volume = Math.round(root.getNodeVolume(root.sink) * 100);
+                const volume = Math.round(root.nodeVolume(root.sink) * 100);
                 const muteStatus = root.sink.audio.muted ? " (muted)" : "";
                 const maxVol = root.sinkMaxVolume;
                 result += `Output: ${volume}%${muteStatus} (max: ${maxVol}%)\n`;
@@ -2159,13 +2159,13 @@ EOFCONFIG
             if (isNaN(val))
                 return "Invalid percentage";
             SessionData.setDeviceMaxVolume(root.sink.name, val);
-            return `Max volume set to ${SessionData.getDeviceMaxVolume(root.sink.name)}%`;
+            return `Max volume set to ${SessionData.deviceMaxVolume(root.sink.name)}%`;
         }
 
         function getmaxvolumefor(nodeName: string): string {
             if (!nodeName)
                 return "No node name specified";
-            return `${SessionData.getDeviceMaxVolume(nodeName)}`;
+            return `${SessionData.deviceMaxVolume(nodeName)}`;
         }
 
         function setmaxvolumefor(nodeName: string, percent: string): string {
@@ -2175,7 +2175,7 @@ EOFCONFIG
             if (isNaN(val))
                 return "Invalid percentage";
             SessionData.setDeviceMaxVolume(nodeName, val);
-            return `Max volume for ${nodeName} set to ${SessionData.getDeviceMaxVolume(nodeName)}%`;
+            return `Max volume for ${nodeName} set to ${SessionData.deviceMaxVolume(nodeName)}%`;
         }
 
         function cycleoutput(): string {
@@ -2209,7 +2209,7 @@ EOFCONFIG
         rebuildTypedNodeLists();
         loadDeviceAliases();
         if (SettingsData.soundsEnabled && SettingsData.useSystemSoundTheme)
-            getCurrentSoundTheme();
+            loadCurrentSoundTheme();
         root.applyMonoStartupPreference();
     }
 }

@@ -10,7 +10,7 @@ function pick(transition, included) {
     return included[Math.floor(Math.random() * included.length)];
 }
 
-function params(type) {
+function transitionParametersFor(type) {
     switch (type) {
     case "wipe":
         return {

@@ -19,7 +19,7 @@ Item {
         function play() {
             if (running)
                 return;
-            command = ["pw-play", "--volume", AudioService.notificationsVolume.toFixed(3), "-P", `{ node.name = "${AudioService.soundNodeName}" }`, Paths.strip(AudioService.getSoundPath(soundEvent))];
+            command = ["pw-play", "--volume", AudioService.notificationsVolume.toFixed(3), "-P", `{ node.name = "${AudioService.soundNodeName}" }`, Paths.strip(AudioService.soundPath(soundEvent))];
             running = true;
         }
     }

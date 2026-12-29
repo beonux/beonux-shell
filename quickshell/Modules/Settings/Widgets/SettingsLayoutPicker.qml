@@ -59,7 +59,7 @@ GridLayout {
         SettingsData.barConfigs;
         SettingsUiState.selectedBarId;
         const configs = (SettingsData.barConfigs || []).filter(cfg => !SettingsData.isDotBarConfig(cfg));
-        const selected = SettingsData.getBarConfig(SettingsUiState.selectedBarId);
+        const selected = SettingsData.barConfigFor(SettingsUiState.selectedBarId);
         return (selected && !SettingsData.isDotBarConfig(selected) ? selected : null) ?? configs.find(cfg => cfg.enabled) ?? configs[0] ?? null;
     }
     readonly property string activeBarMode: SettingsData.frameEnabled ? "frame" : (SettingsData.isIslandBarConfig(root.targetConfig) ? "island" : "standard")

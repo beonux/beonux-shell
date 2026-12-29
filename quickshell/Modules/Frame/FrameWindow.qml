@@ -113,10 +113,10 @@ PanelWindow {
 
     readonly property var barEdges: {
         SettingsData.barConfigs;
-        return SettingsData.getActiveBarEdgesForScreen(win.targetScreen);
+        return SettingsData.activeBarEdgesForScreen(win.targetScreen);
     }
 
-    readonly property real _dpr: CompositorService.getScreenScale(win.targetScreen)
+    readonly property real _dpr: CompositorService.screenScaleFor(win.targetScreen)
     readonly property bool _frameActive: FrameTransitionState.effectiveFrameEnabled && SettingsData.isScreenInPreferences(win.targetScreen, SettingsData.frameScreenPreferences)
     readonly property int _windowRegionWidth: win._regionInt(win.width)
     readonly property int _windowRegionHeight: win._regionInt(win.height)
