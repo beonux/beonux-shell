@@ -91,7 +91,7 @@ func NewModel(version string, logFilePath string) Model {
 	}
 }
 
-func (m Model) GetLogChan() <-chan string {
+func (m Model) LogLines() <-chan string {
 	return m.logChan
 }
 

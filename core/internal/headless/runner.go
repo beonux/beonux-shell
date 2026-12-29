@@ -70,8 +70,8 @@ func NewRunner(cfg Config) *Runner {
 	}
 }
 
-// GetLogChan returns the log channel for file logging.
-func (r *Runner) GetLogChan() <-chan string {
+// LogLines carries each line of the log, for the log file.
+func (r *Runner) LogLines() <-chan string {
 	return r.logChan
 }
 

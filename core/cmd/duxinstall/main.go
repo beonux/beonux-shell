@@ -162,14 +162,14 @@ func runHeadless() error {
 
 	if fileLogger != nil {
 		fmt.Printf("Logging to: %s\n", fileLogger.GetLogPath())
-		fileLogger.StartListening(runner.GetLogChan())
+		fileLogger.StartListening(runner.LogLines())
 		defer func() {
 			if err := fileLogger.Close(); err != nil {
 				fmt.Fprintf(os.Stderr, "Warning: Failed to close log file: %v\n", err)
 			}
 		}()
 	} else {
-		defer drainLogChan(runner.GetLogChan())()
+		defer drainLogChan(runner.LogLines())()
 	}
 
 	if err := runner.Run(); err != nil {
@@ -206,9 +206,9 @@ func runTUI() error {
 	model := tui.NewModel(Version, logFilePath)
 
 	if fileLogger != nil {
-		fileLogger.StartListening(model.GetLogChan())
+		fileLogger.StartListening(model.LogLines())
 	} else {
-		defer drainLogChan(model.GetLogChan())()
+		defer drainLogChan(model.LogLines())()
 	}
 
 	p := tea.NewProgram(model, tea.WithAltScreen())
