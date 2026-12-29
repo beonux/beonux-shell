@@ -45,7 +45,6 @@ Item {
     property int iconColumns: SettingsData.appLauncherIconColumns
     property int viewModeVersion: 0
     property string viewModeContext: "spotlight"
-    property bool forceLinearNavigation: false
     property bool explicitQuerySession: false
     property string activeFolderId: ""
     readonly property var activeFolder: activeFolderId ? SessionData.launcherFolder(activeFolderId) : null
@@ -2946,15 +2945,13 @@ Item {
         updateSelectedItem();
     }
 
-    // A row is crossed with Left/Right; Up/Down always leave it, even in linear navigation
+    // A row is crossed with Left/Right; Up/Down always leave it
     function selectNext() {
-        var linear = forceLinearNavigation && currentSectionViewMode() !== "row";
-        _moveSelection(linear ? Nav.findNextNonHeaderIndex(flatModel, selectedFlatIndex + 1) : Nav.calculateNextIndex(flatModel, selectedFlatIndex, null, null, gridColumns, sectionViewMode, iconColumns));
+        _moveSelection(Nav.calculateNextIndex(flatModel, selectedFlatIndex, null, null, gridColumns, sectionViewMode, iconColumns));
     }
 
     function selectPrevious() {
-        var linear = forceLinearNavigation && currentSectionViewMode() !== "row";
-        _moveSelection(linear ? Nav.findPreviousNonHeaderIndex(flatModel, selectedFlatIndex - 1) : Nav.calculatePreviousIndex(flatModel, selectedFlatIndex, null, null, gridColumns, sectionViewMode, iconColumns));
+        _moveSelection(Nav.calculatePreviousIndex(flatModel, selectedFlatIndex, null, null, gridColumns, sectionViewMode, iconColumns));
     }
 
     function selectRight() {

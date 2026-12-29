@@ -1,5 +1,10 @@
 # beonux shell 0.0.1 (unreleased)
 
+- What a browser extension copies, mostly a password, stays out of the clipboard history (Dux Shell issue 4858).
+- The key that turns the screen on is no longer the first letter of the password (issue 3007).
+- A volume key at the end of the scale shows the volume, so you see that it was heard (issue 1938).
+- Down goes down in the launcher of the island too, and not to the right (issue 4811).
+- Some moving album covers were missing: they are found by their songs now (from Dux Shell pull request 4868).
 - Where the weather is for has its name in your language. When two services did not answer, the third one gave a Chinese name.
 - While you share the screen, others never see the window that asks for your password, nor those with a Wi-Fi password or a Bluetooth code.
 - The menu of a message works by keyboard: the arrows, Return and Escape.

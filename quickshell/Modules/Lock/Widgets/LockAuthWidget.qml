@@ -732,6 +732,12 @@ Item {
 
                         root.pam.retryFprintOnActivity();
 
+                        // This key only turns the screen on. It would be a wrong first letter of the password.
+                        if (IdleService.isWaking()) {
+                            event.accepted = true;
+                            return;
+                        }
+
                         if (root.unlocking) {
                             event.accepted = true;
                             return;

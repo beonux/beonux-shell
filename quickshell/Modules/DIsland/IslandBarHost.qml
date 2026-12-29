@@ -485,7 +485,6 @@ Item {
         active: controller.launcherSessionActive
         retainResultsOnClose: !SettingsData.dankLauncherV2UnloadOnClose
         viewModeContext: "spotlight"
-        forceLinearNavigation: true
     }
 
     TransientSurfaceTracker {
