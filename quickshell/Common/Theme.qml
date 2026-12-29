@@ -260,7 +260,9 @@ Singleton {
     readonly property var ceramicGeometry: Beonux.tokens.geometry
     readonly property var ceramic: Beonux.tokens[isLightMode ? "light" : "dark"]
     readonly property Core.Settings ceramicPreferences: Core.Settings {
-        category: "beonux"
+        // Without a place of its own Qt makes a folder "Unknown Organization".
+        location: Paths.toFileUrl(root.configDir + "/beonux/accessibility.conf")
+        category: "accessibility"
         property bool increaseContrast: Beonux.tokens.accessibility.increase_contrast
         property bool reduceTransparency: Beonux.tokens.accessibility.reduce_transparency
         property bool reduceMotion: Beonux.tokens.accessibility.reduce_motion

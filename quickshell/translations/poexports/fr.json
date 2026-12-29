@@ -9363,14 +9363,14 @@
   "Security-key support was detected, but no registered key was found yet. You can enable this now and register one later.": {
     "Security-key support was detected, but no registered key was found yet. You can enable this now and register one later.": "Le support pour la clé de sécurité a été détecté, mais aucune clé n’a été enregistrée pour le moment. Vous pouvez activer cette option maintenant et en enregistrer une plus tard."
   },
-  "See all your windows": {
-    "See all your windows": "Voir toutes vos fenêtres"
-  },
   "See the shortcuts, or set your own.": {
     "See the shortcuts, or set your own.": "Affichez les raccourcis, ou choisissez les vôtres."
   },
   "See what uses your processor and memory": {
     "See what uses your processor and memory": "Voir ce qui utilise votre processeur et votre mémoire"
+  },
+  "See your open windows": {
+    "See your open windows": "Voir vos fenêtres ouvertes"
   },
   "Seed color": {
     "Seed color": "Couleur de base"

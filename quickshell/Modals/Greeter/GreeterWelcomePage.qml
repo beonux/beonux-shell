@@ -26,7 +26,7 @@ Item {
         },
         {
             "icon": "apps",
-            "title": I18n.tr("See all your windows", "welcome window tip title"),
+            "title": I18n.tr("See your open windows", "welcome window tip title"),
             "about": I18n.tr("Press Super and Tab.", "welcome window tip")
         },
         {

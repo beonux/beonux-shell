@@ -26,6 +26,12 @@ type ColorsFile struct {
 	Colors ColorScheme `json:"colors"`
 }
 
+// The colours of Beonux, Dusk and Porcelain. No file holds them, because they come from no wallpaper.
+var ourColors = ColorScheme{
+	Dark:  ThemeColors{Background: "#161523", OnSurface: "#F1F0F8", Primary: "#ACB2FF"},
+	Light: ThemeColors{Background: "#FAF6F0", OnSurface: "#2A2320", Primary: "#3E429A"},
+}
+
 var (
 	styleOnce   sync.Once
 	cachedStyle OverlayStyle
@@ -45,7 +51,7 @@ func loadOverlayStyle() OverlayStyle {
 	style := DefaultOverlayStyle
 	colors := loadColorsFile()
 	if colors == nil {
-		return style
+		colors = &ourColors
 	}
 
 	theme := &colors.Dark

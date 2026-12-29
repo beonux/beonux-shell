@@ -193,7 +193,8 @@ Singleton {
     }
 
     function devices(nodes, current) {
-        return nodes.map(node => ({
+        // PipeWire makes this one up when there is no sound card.
+        return nodes.filter(node => node.name !== "auto_null").map(node => ({
                     id: node.name,
                     name: AudioService.displayName(node) || node.name,
                     used: node.name === current?.name
