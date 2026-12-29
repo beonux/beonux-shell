@@ -12,6 +12,9 @@ QtObject {
 
     property int selectionVersion: 0
 
+    // Beonux: the message that is chosen opens its menu.
+    signal menuRequested
+
     property bool keyboardNavigationActive: false
     property int selectedFlatIndex: 0
     property var flatNavigation: []
@@ -201,6 +204,21 @@ QtObject {
         isTogglingGroup = false;
     }
 
+    // Like the arrows, it chooses the first message when none is chosen yet.
+    function openSelectedMenu() {
+        if (!keyboardNavigationActive) {
+            keyboardNavigationActive = true;
+            rebuildFlatNavigation();
+            selectedFlatIndex = 0;
+            updateSelectedIdFromIndex();
+            if (listView)
+                listView.keyboardActive = true;
+            selectionVersion++;
+        }
+        ensureVisible();
+        menuRequested();
+    }
+
     function handleEnterKey() {
         const currentItem = targetItem();
         const group = NotificationService.groupedNotifications[currentItem?.groupIndex ?? -1];
@@ -346,6 +364,11 @@ QtObject {
     }
 
     function handleKey(event) {
+        if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+            openSelectedMenu();
+            event.accepted = true;
+            return;
+        }
         if ((event.key === Qt.Key_Delete || event.key === Qt.Key_Backspace) && (event.modifiers & Qt.ShiftModifier)) {
             NotificationService.clearAllNotifications();
             rebuildFlatNavigation();

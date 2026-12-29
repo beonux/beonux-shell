@@ -194,6 +194,7 @@ DListView {
             implicitTarget: index === 0 && listView.focusAllowed && !(keyboardController?.keyboardNavigationActive ?? false)
             animateExpansion: listView.cardAnimateExpansion
             transientSurfaceTracker: listView.transientSurfaceTracker
+            menuSource: listView.keyboardController
             onIsAnimatingChanged: {
                 if (!isAnimating) {
                     expansionStateTimer.restart();

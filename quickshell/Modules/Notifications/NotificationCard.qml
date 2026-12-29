@@ -63,6 +63,18 @@ Rectangle {
     signal groupToggleRequested
     signal bodyClicked
 
+    // Beonux: what asks the chosen message for its menu, as the menu key does.
+    property QtObject menuSource: null
+
+    Connections {
+        target: root.menuSource
+
+        function onMenuRequested() {
+            if (root.keyboardSelected)
+                root.openMenu(root);
+        }
+    }
+
     function openMenu(anchor, x, y) {
         menuLoader.active = true;
         menuLoader.item.openAt(anchor, root.popupSurface, x, y);

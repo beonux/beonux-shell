@@ -1,24 +1,17 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import vm from "node:vm";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
-const found = read("../Services/NiriService.qml").match(/^    function privateRules\(\) \{\n[\s\S]*?^    \}/m);
-assert.ok(found, "privateRules not found in NiriService.qml");
+const service = read("../Services/NiriService.qml");
 
-const rules = (hide, title = "Authentication") => vm.runInNewContext(`${found[0]}\nprivateRules();`, {
-    SettingsData: { notificationHideFromScreenShare: hide },
-    I18n: { tr: () => title }
-});
-const panels = hide => Array.from(rules(hide).matchAll(/^    match namespace="\^dms:([a-z-]+)\$"$/gm), match => match[1]);
-const secret = ["polkit-auth-surface", "wifi-password", "wifi-qrcode", "bluetooth-pairing"];
-
-test("what asks for a password or shows one is never shared, whatever the switch says", () => {
-    assert.deepEqual(panels(false), secret);
-    assert.deepEqual(panels(true), [...secret, "notification-popup", "notification-center-modal", "clipboard", "popout-private"]);
-    for (const hide of [true, false])
-        assert.match(rules(hide), /^window-rule \{\n    match app-id="\^dev\\\\\.duxlabs\\\\\.shell\$" title="\^Authentication\$"\n    block-out-from "screencast"\n\}\nlayer-rule \{\n[\s\S]*\n    block-out-from "screencast"\n\}\n$/);
+// What the rules say is tested in unit/tst_NiriPrivateRules.qml.
+test("the rules are written at every change of theirs, and wait for nothing", () => {
+    assert.match(service, /NiriPrivateRules \{\n        id: privateRules\n        hideMessages: [^\n]*SettingsData\.notificationHideFromScreenShare\n        passwordTitle: I18n\.tr\("Authentication", "noun, polkit dialog title and settings section title"\)\n        onContentChanged: root\.writePrivateRules\(\)\n    \}/);
+    const write = service.match(/^    function writePrivateRules\(\) \{\n([\s\S]*?)^    \}/m)[1];
+    assert.deepEqual(write.match(/\bif \(.*\)/g), ["if (!CompositorService.isNiri)"]);
+    assert.match(write, /replaceFileCommand\(path, privateRules\.content\)/);
+    assert.equal(service.match(/^ +writePrivateRules\(\);$/gm).length, 2, "at the start, and once the window manager is known");
 });
 
 test("the title of the password window is plain in every language, as the window manager needs it", () => {
