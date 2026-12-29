@@ -38,7 +38,7 @@ func TestLocalClient_Wire(t *testing.T) {
 	c := newLocalClient(sock)
 	ctx := context.Background()
 
-	p, err := c.GetPrefs(ctx)
+	p, err := c.ReadPrefs(ctx)
 	require.NoError(t, err)
 	assert.True(t, p.ExitNodeAllowLANAccess)
 	assert.Equal(t, call{"GET", "/localapi/v0/prefs", ""}, <-calls)

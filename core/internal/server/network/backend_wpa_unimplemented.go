@@ -2,11 +2,11 @@ package network
 
 import "fmt"
 
-func (b *WpaSupplicantBackend) GetCellularDevices() []CellularDevice {
+func (b *WpaSupplicantBackend) CellularDevices() []CellularDevice {
 	return []CellularDevice{}
 }
 
-func (b *WpaSupplicantBackend) GetCellularEnabled() (bool, error) {
+func (b *WpaSupplicantBackend) CellularEnabled() (bool, error) {
 	return false, fmt.Errorf("cellular radio control not supported by wpa_supplicant backend")
 }
 
@@ -14,7 +14,7 @@ func (b *WpaSupplicantBackend) SetCellularEnabled(enabled bool) error {
 	return fmt.Errorf("cellular radio control not supported by wpa_supplicant backend")
 }
 
-func (b *WpaSupplicantBackend) GetCellularConnections() ([]WiredConnection, error) {
+func (b *WpaSupplicantBackend) CellularConnections() ([]WiredConnection, error) {
 	return nil, fmt.Errorf("cellular connections not supported by wpa_supplicant backend")
 }
 
@@ -66,7 +66,7 @@ func (b *WpaSupplicantBackend) ImportVPN(filePath string, name string) (*VPNImpo
 	return nil, fmt.Errorf("VPN not supported by wpa_supplicant backend")
 }
 
-func (b *WpaSupplicantBackend) GetVPNConfig(uuidOrName string) (*VPNConfig, error) {
+func (b *WpaSupplicantBackend) VPNConfig(uuidOrName string) (*VPNConfig, error) {
 	return nil, fmt.Errorf("VPN not supported by wpa_supplicant backend")
 }
 
@@ -90,13 +90,13 @@ func (b *WpaSupplicantBackend) DisconnectWiFiDevice(device string) error {
 	return b.DisconnectWiFi()
 }
 
-func (b *WpaSupplicantBackend) GetWiFiDevices() []WiFiDevice {
+func (b *WpaSupplicantBackend) WiFiDevices() []WiFiDevice {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
-	return b.getWiFiDevicesLocked()
+	return b.wifiDevicesLocked()
 }
 
-func (b *WpaSupplicantBackend) getWiFiDevicesLocked() []WiFiDevice {
+func (b *WpaSupplicantBackend) wifiDevicesLocked() []WiFiDevice {
 	if b.state.WiFiDevice == "" {
 		return nil
 	}

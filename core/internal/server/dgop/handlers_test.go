@@ -8,7 +8,7 @@ import (
 )
 
 func TestMetaParamsFromAllKeys(t *testing.T) {
-	got := metaParamsFrom(map[string]any{
+	got := metaParametersFrom(map[string]any{
 		"sort":                 "memory",
 		"limit":                float64(5),
 		"noCpu":                true,
@@ -32,10 +32,10 @@ func TestMetaParamsFromAllKeys(t *testing.T) {
 }
 
 func TestMetaParamsFromGPUPciIdsEmptyIsNotNil(t *testing.T) {
-	if got := metaParamsFrom(map[string]any{"gpuPciIds": []any{}}).GPUPciIds; got == nil || len(got) != 0 {
+	if got := metaParametersFrom(map[string]any{"gpuPciIds": []any{}}).GPUPciIds; got == nil || len(got) != 0 {
 		t.Fatalf("empty list must stay non-nil (monitor none), got %#v", got)
 	}
-	if got := metaParamsFrom(map[string]any{}).GPUPciIds; got != nil {
+	if got := metaParametersFrom(map[string]any{}).GPUPciIds; got != nil {
 		t.Fatalf("absent key must stay nil (monitor all), got %#v", got)
 	}
 }

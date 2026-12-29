@@ -472,7 +472,7 @@ func TestSwapVariantsDisablesLegacyCOPR(t *testing.T) {
 	t.Cleanup(func() { privescExec, repoPathExists = origExec, origExists })
 
 	f := NewFedoraDistribution(Registry["fedora"], nil)
-	swaps := []VariantSwap{{Dep: "dms (Dux Shell)", From: f.getDmsMapping(0), To: f.getDmsMapping(1)}}
+	swaps := []VariantSwap{{Dep: "dms (Dux Shell)", From: f.dmsMapping(0), To: f.dmsMapping(1)}}
 	progress := make(chan InstallProgressMsg, 100)
 	if err := f.SwapVariants(context.Background(), swaps, "", progress); err != nil {
 		t.Fatal(err)

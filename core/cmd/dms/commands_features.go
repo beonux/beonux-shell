@@ -60,7 +60,7 @@ func runUpdateCheck() {
 		os.Exit(0)
 	}
 
-	versionInfo, err := version.GetDMSVersionInfo()
+	versionInfo, err := version.DMSVersionInfo()
 	if err != nil {
 		log.Fatalf("Error checking for updates: %v", err)
 	}
@@ -81,7 +81,7 @@ func runUpdateCheck() {
 }
 
 func runUpdate() {
-	osInfo, err := distros.GetOSInfo()
+	osInfo, err := distros.ReadOSInfo()
 	if err != nil {
 		log.Fatalf("Error detecting OS: %v", err)
 	}
@@ -201,7 +201,7 @@ func updateOtherDistros() error {
 	_, statErr := os.Stat(dmsPath)
 	hasClone := statErr == nil
 
-	versionInfo, err := version.GetDMSVersionInfo()
+	versionInfo, err := version.DMSVersionInfo()
 	if err == nil && !versionInfo.HasUpdate {
 		fmt.Println()
 		fmt.Printf("Current version: %s\n", versionInfo.Current)

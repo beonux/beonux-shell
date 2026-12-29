@@ -46,7 +46,7 @@ func TestIsUnsupportedDistro_LinuxMint(t *testing.T) {
 func TestUbuntuSeries_LinuxMintUsesUbuntuCodename(t *testing.T) {
 	fs := afero.NewMemMapFs()
 	writeOSRelease(t, fs, "ID=linuxmint\nID_LIKE=\"ubuntu debian\"\nVERSION_ID=\"27\"\nVERSION_CODENAME=adrien\nUBUNTU_CODENAME=resolute\n")
-	info, err := getOSInfo(fs, "amd64")
+	info, err := readOSInfo(fs, "amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -66,7 +66,7 @@ func TestGetOSInfo_Derivatives(t *testing.T) {
 	for _, c := range cases {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, c.osRelease)
-		info, err := getOSInfo(fs, "amd64")
+		info, err := readOSInfo(fs, "amd64")
 		if c.want == "" {
 			if err == nil {
 				t.Errorf("%s: resolved to %q, want unsupported", c.name, info.Distribution.ID)
@@ -85,7 +85,7 @@ func TestGetOSInfo_FallsBackToUsrLibOSRelease(t *testing.T) {
 	if err := afero.WriteFile(fs, "/usr/lib/os-release", []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	info, err := getOSInfo(fs, "amd64")
+	info, err := readOSInfo(fs, "amd64")
 	if err != nil || info.Distribution.ID != "aerynos" {
 		t.Fatalf("got %+v, %v, want aerynos", info, err)
 	}

@@ -11,7 +11,7 @@ func TestPprofAddr(t *testing.T) {
 		"[::1]:6060":     "[::1]:6060",
 	}
 	for in, want := range tests {
-		if got := pprofAddr(in); got != want {
+		if got := profilerAddress(in); got != want {
 			t.Errorf("pprofAddr(%q) = %q, want %q", in, got, want)
 		}
 	}

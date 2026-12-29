@@ -36,7 +36,7 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	conn.Respond(req.ID, manager.GetState())
+	conn.Respond(req.ID, manager.State())
 }
 
 func handleSetIconFile(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
@@ -121,7 +121,7 @@ func handleGetUserIconFile(conn *ipc.ConnWriter, req ipc.Request, manager *Manag
 		return
 	}
 
-	iconFile, err := manager.GetUserIconFile(username)
+	iconFile, err := manager.UserIconFile(username)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -136,7 +136,7 @@ func handleGetColorScheme(conn *ipc.ConnWriter, req ipc.Request, manager *Manage
 		return
 	}
 
-	state := manager.GetState()
+	state := manager.State()
 	conn.Respond(req.ID, map[string]uint32{"colorScheme": state.Settings.ColorScheme})
 }
 

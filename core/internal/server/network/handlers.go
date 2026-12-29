@@ -183,7 +183,7 @@ func handleCredentialsCancel(conn *ipc.ConnWriter, req ipc.Request, manager *Man
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	conn.Respond(req.ID, manager.GetState())
+	conn.Respond(req.ID, manager.State())
 }
 
 func handleScanWiFi(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
@@ -202,7 +202,7 @@ func handleScanWiFi(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetWiFiNetworks(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	conn.Respond(req.ID, manager.GetWiFiNetworks())
+	conn.Respond(req.ID, manager.WiFiNetworks())
 }
 
 func handleConnectWiFi(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
@@ -230,13 +230,13 @@ func handleConnectWiFi(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) 
 	if interactive, ok := req.Get[bool]("interactive"); ok {
 		connReq.Interactive = interactive
 	} else if !connReq.SaveOnly {
-		state := manager.GetState()
+		state := manager.State()
 		alreadyConnected := state.WiFiConnected && state.WiFiSSID == ssid
 
 		if alreadyConnected && connReq.Device == "" {
 			connReq.Interactive = false
 		} else {
-			networkInfo, err := manager.GetNetworkInfo(ssid)
+			networkInfo, err := manager.NetworkInfo(ssid)
 			isSaved := err == nil && networkInfo.Saved
 
 			if isSaved {
@@ -348,7 +348,7 @@ func handleToggleWiFi(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 		return
 	}
 
-	state := manager.GetState()
+	state := manager.State()
 	conn.Respond(req.ID, map[string]bool{"enabled": state.WiFiEnabled})
 }
 
@@ -453,7 +453,7 @@ func handleToggleCellular(conn *ipc.ConnWriter, req ipc.Request, manager *Manage
 		return
 	}
 
-	state := manager.GetState()
+	state := manager.State()
 	conn.Respond(req.ID, map[string]bool{"enabled": state.CellularEnabled})
 }
 
@@ -495,7 +495,7 @@ func handleGetNetworkInfo(conn *ipc.ConnWriter, req ipc.Request, manager *Manage
 		return
 	}
 
-	network, err := manager.GetNetworkInfoDetailed(ssid)
+	network, err := manager.DetailedNetworkInfo(ssid)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -511,7 +511,7 @@ func handleGetNetworkQRCode(conn *ipc.ConnWriter, req ipc.Request, manager *Mana
 		return
 	}
 
-	content, err := manager.GetNetworkQRCode(ssid)
+	content, err := manager.NetworkQRCode(ssid)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -527,7 +527,7 @@ func handleGetNetworkQRCodeContent(conn *ipc.ConnWriter, req ipc.Request, manage
 		return
 	}
 
-	content, err := manager.GetWiFiQRContent(ssid)
+	content, err := manager.WiFiQRContent(ssid)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -579,7 +579,7 @@ func handleGetWiredNetworkInfo(conn *ipc.ConnWriter, req ipc.Request, manager *M
 		return
 	}
 
-	network, err := manager.GetWiredNetworkInfoDetailed(uuid)
+	network, err := manager.DetailedWiredNetworkInfo(uuid)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -792,7 +792,7 @@ func handleStopHotspot(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) 
 }
 
 func handleGetHotspotSecrets(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	password, err := manager.GetHotspotSecrets()
+	password, err := manager.HotspotSecrets()
 	if err != nil {
 		conn.RespondError(req.ID, fmt.Sprintf("failed to get hotspot secrets: %v", err))
 		return
@@ -838,7 +838,7 @@ func handleGetVPNConfig(conn *ipc.ConnWriter, req ipc.Request, manager *Manager)
 		return
 	}
 
-	config, err := manager.GetVPNConfig(uuidOrName)
+	config, err := manager.VPNConfig(uuidOrName)
 	if err != nil {
 		log.Warnf("handleGetVPNConfig: failed to get config: %v", err)
 		conn.RespondError(req.ID, fmt.Sprintf("failed to get VPN config: %v", err))
@@ -951,7 +951,7 @@ func handleGetConnection(conn *ipc.ConnWriter, req ipc.Request, manager *Manager
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
-	settings, err := manager.GetConnectionSettings(uuid, params.BoolOpt(req.Params, "secrets", false))
+	settings, err := manager.ConnectionSettings(uuid, params.BoolOpt(req.Params, "secrets", false))
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -1098,7 +1098,7 @@ func handleGetConnectionEnterprise(conn *ipc.ConnWriter, req ipc.Request, manage
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
-	cfg, err := manager.GetConnectionEnterprise(uuid)
+	cfg, err := manager.EnterpriseConfigOf(uuid)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return

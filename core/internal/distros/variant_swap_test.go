@@ -13,7 +13,7 @@ type swapFake struct {
 	swapped   []VariantSwap
 }
 
-func (f *swapFake) GetPackageMappingWithVariants(_ deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+func (f *swapFake) PackageMappingWithVariants(_ deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
 	return map[string]PackageMapping{
 		"dux-greeter": variantMapping("dux-greeter", variants["dux-greeter"], RepoTypeCOPR, "duxlabs/dux-repo"),
 		"matugen":     {Name: "matugen", Repository: RepoTypeSystem},

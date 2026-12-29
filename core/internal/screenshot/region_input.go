@@ -899,7 +899,7 @@ func (r *RegionSelector) finishSelection() {
 		return
 	}
 
-	srcBuf := r.getSourceBuffer(os)
+	srcBuf := r.sourceBuffer(os)
 
 	cropped, err := CreateShmBuffer(w, h, w*4)
 	if err != nil {
@@ -1050,7 +1050,7 @@ func (r *RegionSelector) finishSelectionAcrossOutputs() {
 	primary := ext.surface
 	minX, minY, maxX, maxY := ext.logical()
 	for _, os := range r.surfaces {
-		src := r.getSourceBuffer(os)
+		src := r.sourceBuffer(os)
 		if src == nil || os.output == nil || os.logicalW <= 0 || os.logicalH <= 0 || !ext.intersects(os) {
 			continue
 		}

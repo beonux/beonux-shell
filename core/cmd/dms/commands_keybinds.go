@@ -39,7 +39,7 @@ var keybindsShowCmd = &cobra.Command{
 		if len(args) != 0 {
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
-		registry := keybinds.GetDefaultRegistry()
+		registry := keybinds.DefaultRegistry()
 		return registry.List(), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: runKeybindsShow,
@@ -110,7 +110,7 @@ func init() {
 }
 
 func initializeProviders() {
-	registry := keybinds.GetDefaultRegistry()
+	registry := keybinds.DefaultRegistry()
 
 	hyprlandProvider := providers.NewHyprlandProvider("")
 	if err := registry.Register(hyprlandProvider); err != nil {
@@ -155,7 +155,7 @@ func initializeProviders() {
 }
 
 func runKeybindsList(cmd *cobra.Command, _ []string) {
-	providerList := keybinds.GetDefaultRegistry().List()
+	providerList := keybinds.DefaultRegistry().List()
 	asJSON, _ := cmd.Flags().GetBool("json")
 
 	if asJSON {
@@ -222,7 +222,7 @@ func makeProviderWithPath(name, path string) keybinds.Provider {
 }
 
 func printCheatSheet(provider keybinds.Provider) {
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		log.Fatalf("Error getting cheatsheet: %v", err)
 	}
@@ -246,7 +246,7 @@ func runKeybindsShow(cmd *cobra.Command, args []string) {
 		return
 	}
 
-	provider, err := keybinds.GetDefaultRegistry().Get(providerName)
+	provider, err := keybinds.DefaultRegistry().Get(providerName)
 	if err != nil {
 		log.Fatalf("Error: %v", err)
 	}
@@ -269,7 +269,7 @@ func runKeybindsEdit(cmd *cobra.Command, args []string) {
 }
 
 func editKeybind(cmd *cobra.Command, args []string) (map[string]any, error) {
-	provider, err := keybinds.GetDefaultRegistry().Get(args[0])
+	provider, err := keybinds.DefaultRegistry().Get(args[0])
 	if err != nil {
 		return nil, err
 	}

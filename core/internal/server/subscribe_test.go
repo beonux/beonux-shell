@@ -66,16 +66,16 @@ func TestSubscribeStreams(t *testing.T) {
 					require.JSONEq(t, string(data), string(response.Result.Data))
 				}
 
-				readEvent("server", getServerInfo())
+				readEvent("server", serverInfo())
 				if snapshot {
-					readEvent("wlroutput", wlrOutputManager.GetState())
+					readEvent("wlroutput", wlrOutputManager.State())
 				}
 				event := apppicker.OpenEvent{Target: "https://example.com", RequestType: "url"}
 				appPickerManager.RequestOpen(event)
 				readEvent("browser.open_requested", event)
 
 				notifyCapabilityChange()
-				readEvent("server", getServerInfo())
+				readEvent("server", serverInfo())
 				require.NoError(t, clientConn.Close())
 				appPickerManager.RequestOpen(event)
 				<-done
@@ -241,7 +241,7 @@ func TestCupsConstructionOutlivesItsSubscriber(t *testing.T) {
 	probed := make(chan struct{})
 	go func() {
 		defer close(probed)
-		getServerInfo()
+		serverInfo()
 	}()
 	select {
 	case <-probed:

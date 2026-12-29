@@ -237,7 +237,7 @@ func variantInt64(variant dbus.Variant) (int64, bool) {
 	}
 }
 
-func (m *Manager) GetConnectionPreference() ConnectionPreference {
+func (m *Manager) ConnectionPreference() ConnectionPreference {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	return m.state.Preference

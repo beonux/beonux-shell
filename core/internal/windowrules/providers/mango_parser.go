@@ -234,11 +234,11 @@ func NewMangoWritableProvider(configDir string) *MangoWritableProvider {
 
 func (p *MangoWritableProvider) Name() string { return "mango" }
 
-func (p *MangoWritableProvider) GetOverridePath() string {
+func (p *MangoWritableProvider) OverridePath() string {
 	return mangoOverridePath(p.configDir)
 }
 
-func (p *MangoWritableProvider) GetRuleSet() (*windowrules.RuleSet, error) {
+func (p *MangoWritableProvider) RuleSet() (*windowrules.RuleSet, error) {
 	result, err := ParseMangoWindowRules(p.configDir)
 	if err != nil {
 		return nil, err
@@ -270,7 +270,7 @@ func (p *MangoWritableProvider) ReorderRules(ids []string) error {
 
 // LoadDMSRules parses only the DMS override file, preserving @id/@name metadata.
 func (p *MangoWritableProvider) LoadDMSRules() ([]windowrules.WindowRule, error) {
-	data, err := os.ReadFile(p.GetOverridePath())
+	data, err := os.ReadFile(p.OverridePath())
 	if err != nil {
 		if os.IsNotExist(err) {
 			return []windowrules.WindowRule{}, nil
@@ -316,7 +316,7 @@ func (p *MangoWritableProvider) LoadDMSRules() ([]windowrules.WindowRule, error)
 }
 
 func (p *MangoWritableProvider) WriteDMSRules(rules []windowrules.WindowRule) error {
-	overridePath := p.GetOverridePath()
+	overridePath := p.OverridePath()
 	if err := os.MkdirAll(filepath.Dir(overridePath), 0o755); err != nil {
 		return err
 	}

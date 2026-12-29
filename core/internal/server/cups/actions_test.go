@@ -41,13 +41,13 @@ func TestManager_GetPrinters(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			mockClient := mocks_cups.NewMockCUPSClientInterface(t)
-			mockClient.EXPECT().GetPrinters(mock.Anything).Return(tt.mockRet, tt.mockErr)
+			mockClient.EXPECT().Printers(mock.Anything).Return(tt.mockRet, tt.mockErr)
 
 			m := &Manager{
 				client: mockClient,
 			}
 
-			got, err := m.GetPrinters()
+			got, err := m.Printers()
 			if tt.wantErr {
 				assert.Error(t, err)
 			} else {
@@ -94,14 +94,14 @@ func TestManager_GetJobs(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			mockClient := mocks_cups.NewMockCUPSClientInterface(t)
-			mockClient.EXPECT().GetJobs("printer1", "", "not-completed", false, 0, 0, mock.Anything).
+			mockClient.EXPECT().Jobs("printer1", "", "not-completed", false, 0, 0, mock.Anything).
 				Return(tt.mockRet, tt.mockErr)
 
 			m := &Manager{
 				client: mockClient,
 			}
 
-			got, err := m.GetJobs("printer1", "not-completed")
+			got, err := m.Jobs("printer1", "not-completed")
 			if tt.wantErr {
 				assert.Error(t, err)
 			} else {
@@ -123,7 +123,7 @@ func TestManager_GetJobs(t *testing.T) {
 
 func TestManager_GetDevices(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
-	mockClient.EXPECT().GetDevices().Return(map[string]ipp.Attributes{
+	mockClient.EXPECT().Devices().Return(map[string]ipp.Attributes{
 		"usb://HP/LaserJet": {
 			"device-class":          []ipp.Attribute{{Value: "direct"}},
 			"device-info":           []ipp.Attribute{{Value: "HP LaserJet"}},
@@ -132,7 +132,7 @@ func TestManager_GetDevices(t *testing.T) {
 	}, nil)
 
 	m := &Manager{client: mockClient}
-	got, err := m.GetDevices()
+	got, err := m.Devices()
 	assert.NoError(t, err)
 	assert.Len(t, got, 1)
 	assert.Equal(t, "usb://HP/LaserJet", got[0].URI)
@@ -165,11 +165,11 @@ func TestManager_GetClasses(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			mockClient := mocks_cups.NewMockCUPSClientInterface(t)
-			mockClient.EXPECT().GetClasses(mock.Anything).Return(tt.mockRet, tt.mockErr)
+			mockClient.EXPECT().Classes(mock.Anything).Return(tt.mockRet, tt.mockErr)
 
 			m := &Manager{client: mockClient}
 
-			got, err := m.GetClasses()
+			got, err := m.Classes()
 			if tt.wantErr {
 				assert.Error(t, err)
 				return

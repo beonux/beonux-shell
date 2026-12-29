@@ -69,12 +69,12 @@ func (_c *MockClient_Close_Call) RunAndReturn(run func()) *MockClient_Close_Call
 	return _c
 }
 
-// GetLocation provides a mock function for the type MockClient
-func (_mock *MockClient) GetLocation() (geolocation.Location, error) {
+// Location provides a mock function for the type MockClient
+func (_mock *MockClient) Location() (geolocation.Location, error) {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetLocation")
+		panic("no return value specified for Location")
 	}
 
 	var r0 geolocation.Location
@@ -95,29 +95,29 @@ func (_mock *MockClient) GetLocation() (geolocation.Location, error) {
 	return r0, r1
 }
 
-// MockClient_GetLocation_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetLocation'
-type MockClient_GetLocation_Call struct {
+// MockClient_Location_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Location'
+type MockClient_Location_Call struct {
 	*mock.Call
 }
 
-// GetLocation is a helper method to define mock.On call
-func (_e *MockClient_Expecter) GetLocation() *MockClient_GetLocation_Call {
-	return &MockClient_GetLocation_Call{Call: _e.mock.On("GetLocation")}
+// Location is a helper method to define mock.On call
+func (_e *MockClient_Expecter) Location() *MockClient_Location_Call {
+	return &MockClient_Location_Call{Call: _e.mock.On("Location")}
 }
 
-func (_c *MockClient_GetLocation_Call) Run(run func()) *MockClient_GetLocation_Call {
+func (_c *MockClient_Location_Call) Run(run func()) *MockClient_Location_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockClient_GetLocation_Call) Return(location geolocation.Location, err error) *MockClient_GetLocation_Call {
+func (_c *MockClient_Location_Call) Return(location geolocation.Location, err error) *MockClient_Location_Call {
 	_c.Call.Return(location, err)
 	return _c
 }
 
-func (_c *MockClient_GetLocation_Call) RunAndReturn(run func() (geolocation.Location, error)) *MockClient_GetLocation_Call {
+func (_c *MockClient_Location_Call) RunAndReturn(run func() (geolocation.Location, error)) *MockClient_Location_Call {
 	_c.Call.Return(run)
 	return _c
 }

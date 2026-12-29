@@ -54,12 +54,12 @@ var sensitiveMimeTypes = []string{
 
 func NewManager(wlCtx wlcontext.WaylandContext, config Config) (*Manager, error) {
 	display := wlCtx.Display()
-	dbPath, err := clipboardstore.GetDBPath()
+	dbPath, err := clipboardstore.DatabasePath()
 	if err != nil {
 		return nil, fmt.Errorf("failed to get db path: %w", err)
 	}
 
-	configPath, _ := getConfigPath()
+	configPath, _ := configPath()
 
 	db, err := openDB(dbPath)
 	if err != nil {
@@ -301,7 +301,7 @@ func (m *Manager) setupRegistry() error {
 
 // Runs on the dispatcher goroutine; a disabled manager must hold no device so it receives no offers.
 func (m *Manager) syncTracking() {
-	if m.getConfig().Disabled {
+	if m.currentConfig().Disabled {
 		m.releaseDataDevice()
 		return
 	}
@@ -400,7 +400,7 @@ func (m *Manager) bindDataDevice() bool {
 		}
 
 		// An event can land between a runtime disable and the posted release.
-		if m.getConfig().Disabled {
+		if m.currentConfig().Disabled {
 			return
 		}
 
@@ -519,7 +519,7 @@ func readPipeTimeout(r *os.File, maxSize int64) []byte {
 func (m *Manager) readAndStore(r *os.File, mimeType string, altR *os.File, altMime string) {
 	defer r.Close()
 
-	cfg := m.getConfig()
+	cfg := m.currentConfig()
 
 	altCh := make(chan []byte, 1)
 	switch altR {
@@ -597,7 +597,7 @@ func (m *Manager) buildEntry(data []byte, mimeType string) Entry {
 }
 
 func (m *Manager) storeEntry(entry Entry) error {
-	cfg := m.getConfig()
+	cfg := m.currentConfig()
 	if cfg.Disabled {
 		return errTrackingDisabled
 	}
@@ -928,7 +928,7 @@ func (m *Manager) uriListPreview(data []byte) (string, bool) {
 			return m.textPreview(data), false
 		}
 
-		cfg := m.getConfig()
+		cfg := m.currentConfig()
 		if info.Size() <= cfg.MaxEntrySize {
 			if imgData, err := os.ReadFile(filePath); err == nil {
 				if config, imgFmt, err := image.DecodeConfig(bytes.NewReader(imgData)); err == nil {
@@ -959,7 +959,7 @@ func (m *Manager) tryReadImageFromURI(data []byte) ([]byte, string, bool) {
 		return nil, "", false
 	}
 
-	cfg := m.getConfig()
+	cfg := m.currentConfig()
 	if info.Size() > cfg.MaxEntrySize {
 		return nil, "", false
 	}
@@ -1009,7 +1009,7 @@ func (m *Manager) notifier() {
 	defer m.notifierWg.Done()
 
 	for range m.dirty {
-		state := m.GetState()
+		state := m.State()
 
 		if m.lastState != nil && stateEqual(m.lastState, &state) {
 			continue
@@ -1028,11 +1028,11 @@ func stateEqual(a, b *State) bool {
 	return a.Enabled == b.Enabled && a.Revision == b.Revision
 }
 
-func (m *Manager) GetHistory() []Entry {
+func (m *Manager) History() []Entry {
 	return m.Search(SearchParams{Limit: -1}).Entries
 }
 
-func (m *Manager) GetEntry(id uint64) (*Entry, error) {
+func (m *Manager) Entry(id uint64) (*Entry, error) {
 	if m.db == nil {
 		return nil, fmt.Errorf("database not available")
 	}
@@ -1103,7 +1103,7 @@ func (m *Manager) DeleteEntries(ids []uint64) (int, error) {
 }
 
 func (m *Manager) DeleteMatching(params SearchParams) (int, error) {
-	return m.deleteUnpinnedWhere(params.matcher(m.getConfig().AutoClearDays))
+	return m.deleteUnpinnedWhere(params.matcher(m.currentConfig().AutoClearDays))
 }
 
 func (m *Manager) deleteUnpinnedWhere(pred entryMatcher) (int, error) {
@@ -1248,7 +1248,7 @@ func (m *Manager) historyFiles() map[string]bool {
 
 	files := make(map[string]bool, len(ids))
 	for _, id := range ids {
-		entry, err := m.GetEntry(id)
+		entry, err := m.Entry(id)
 		if err != nil {
 			continue
 		}
@@ -1325,14 +1325,14 @@ var (
 // A disabled manager still serves copy requests; failing here lets callers
 // such as dms screenshot fall back to their own copy.
 func (m *Manager) canTakeSelection() bool {
-	return m.deviceBound.Load() && !m.getConfig().Disabled
+	return m.deviceBound.Load() && !m.currentConfig().Disabled
 }
 
 func (m *Manager) SetClipboard(ctx context.Context, data []byte, mimeType string) error {
 	if !m.canTakeSelection() {
 		return errSelectionUnavailable
 	}
-	if int64(len(data)) > m.getConfig().MaxEntrySize {
+	if int64(len(data)) > m.currentConfig().MaxEntrySize {
 		return fmt.Errorf("data too large")
 	}
 
@@ -1349,7 +1349,7 @@ func (m *Manager) SetClipboardEntry(ctx context.Context, entry *Entry) error {
 	if !m.canTakeSelection() {
 		return errSelectionUnavailable
 	}
-	if int64(len(entry.Data)) > m.getConfig().MaxEntrySize {
+	if int64(len(entry.Data)) > m.currentConfig().MaxEntrySize {
 		return fmt.Errorf("data too large")
 	}
 
@@ -1523,7 +1523,7 @@ func (m *Manager) CopyFileContents(ctx context.Context, filePath, mimeType strin
 	if !info.Mode().IsRegular() {
 		return fmt.Errorf("not a regular file")
 	}
-	if info.Size() > m.getConfig().MaxEntrySize {
+	if info.Size() > m.currentConfig().MaxEntrySize {
 		return fmt.Errorf("data too large")
 	}
 	data, err := os.ReadFile(filePath)
@@ -1534,14 +1534,14 @@ func (m *Manager) CopyFileContents(ctx context.Context, filePath, mimeType strin
 }
 
 func (m *Manager) PasteText() (string, error) {
-	history := m.GetHistory()
+	history := m.History()
 	if len(history) == 0 {
 		return "", fmt.Errorf("no clipboard data available")
 	}
 
 	entry := history[0]
 
-	fullEntry, err := m.GetEntry(entry.ID)
+	fullEntry, err := m.Entry(entry.ID)
 	if err != nil {
 		return "", err
 	}
@@ -1691,7 +1691,7 @@ func (m *Manager) Search(params SearchParams) SearchResult {
 	}
 	params.Offset = max(params.Offset, 0)
 
-	match := params.matcher(m.getConfig().AutoClearDays)
+	match := params.matcher(m.currentConfig().AutoClearDays)
 	result := SearchResult{Entries: []Entry{}}
 
 	m.readHistory(func(h *historyIndex) {
@@ -1732,7 +1732,7 @@ func (m *Manager) SetConfig(cfg Config) error {
 	return nil
 }
 
-func (m *Manager) getConfig() Config {
+func (m *Manager) currentConfig() Config {
 	m.configMutex.RLock()
 	defer m.configMutex.RUnlock()
 	return m.config
@@ -1802,7 +1802,7 @@ func (m *Manager) applyConfigChange(newCfg Config) {
 }
 
 func (m *Manager) StoreData(data []byte, mimeType string) error {
-	cfg := m.getConfig()
+	cfg := m.currentConfig()
 
 	if cfg.Disabled {
 		return errTrackingDisabled
@@ -1837,7 +1837,7 @@ func (m *Manager) StoreData(data []byte, mimeType string) error {
 // Import stores many entries in one transaction. An entry keeps its timestamp
 // and pin when given; a duplicate of a newer unpinned row is skipped.
 func (m *Manager) Import(items []ImportEntry) (int, error) {
-	cfg := m.getConfig()
+	cfg := m.currentConfig()
 	if cfg.Disabled {
 		return 0, errTrackingDisabled
 	}
@@ -1915,7 +1915,7 @@ func (m *Manager) Import(items []ImportEntry) (int, error) {
 	return imported, nil
 }
 
-func (m *Manager) GetEntries(ids []uint64) ([]Entry, error) {
+func (m *Manager) Entries(ids []uint64) ([]Entry, error) {
 	entries := make([]Entry, 0, len(ids))
 	err := m.dbView(func(tx *bolt.Tx) error {
 		b := tx.Bucket(bucketName)
@@ -1941,7 +1941,7 @@ func (m *Manager) GetEntries(ids []uint64) ([]Entry, error) {
 // OpenStore opens the history without a Wayland connection, for CLI writes
 // while no daemon holds the database lock.
 func OpenStore() (*Manager, error) {
-	dbPath, err := clipboardstore.GetDBPath()
+	dbPath, err := clipboardstore.DatabasePath()
 	if err != nil {
 		return nil, err
 	}
@@ -1961,7 +1961,7 @@ func (m *Manager) CloseStore() {
 }
 
 func (m *Manager) PinEntry(id uint64) error {
-	maxPinned := m.getConfig().MaxPinned
+	maxPinned := m.currentConfig().MaxPinned
 
 	err := m.writeHistory(func(w *historyWriter) error {
 		entry, err := w.get(id)
@@ -2036,7 +2036,7 @@ func (m *Manager) EditEntry(ctx context.Context, id uint64, text string) error {
 		return fmt.Errorf("cannot save empty entry")
 	}
 
-	cfg := m.getConfig()
+	cfg := m.currentConfig()
 	if int64(len(data)) > cfg.MaxEntrySize {
 		return fmt.Errorf("data too large")
 	}
@@ -2103,12 +2103,12 @@ func (m *Manager) EditEntry(ctx context.Context, id uint64, text string) error {
 	return clipErr
 }
 
-func (m *Manager) GetPinnedEntries() []Entry {
+func (m *Manager) PinnedEntries() []Entry {
 	pinned := true
 	return m.Search(SearchParams{Pinned: &pinned, Limit: -1}).Entries
 }
 
-func (m *Manager) GetPinnedCount() int {
+func (m *Manager) PinnedCount() int {
 	count := 0
 	m.readHistory(func(h *historyIndex) {
 		count = len(h.pinned)
@@ -2136,7 +2136,7 @@ func (m *Manager) CopyFile(ctx context.Context, filePaths []string, cut bool) er
 		}
 	}
 
-	cfg := m.getConfig()
+	cfg := m.currentConfig()
 	// Files over MaxEntrySize are no longer read into memory (this used to
 	// fail the copy outright): the uri-list / plain path offers below let the
 	// paste target read the file itself, and the image probe size-guards
@@ -2153,7 +2153,7 @@ func (m *Manager) CopyFile(ctx context.Context, filePaths []string, cut bool) er
 	exportedPaths := filePaths
 	if !cut {
 		exportedPaths = make([]string, len(filePaths))
-		apps := getInstalledFlatpaks()
+		apps := installedFlatpaks()
 		for i, filePath := range filePaths {
 			if err := ctx.Err(); err != nil {
 				return err
@@ -2330,7 +2330,7 @@ func (m *Manager) ExportFileForFlatpak(filePath string, apps []string) (string, 
 	return exportedPath, nil
 }
 
-func getInstalledFlatpaks() []string {
+func installedFlatpaks() []string {
 	out, err := exec.Command("flatpak", "list", "--app", "--columns=application").Output()
 	if err != nil {
 		return nil

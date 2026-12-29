@@ -69,19 +69,19 @@ func NewFedoraDistribution(config DistroConfig, logChan chan<- string) *FedoraDi
 	}
 }
 
-func (f *FedoraDistribution) GetID() string {
+func (f *FedoraDistribution) ID() string {
 	return f.config.ID
 }
 
-func (f *FedoraDistribution) GetColorHex() string {
+func (f *FedoraDistribution) ColorHex() string {
 	return f.config.ColorHex
 }
 
-func (f *FedoraDistribution) GetFamily() DistroFamily {
+func (f *FedoraDistribution) Family() DistroFamily {
 	return f.config.Family
 }
 
-func (f *FedoraDistribution) GetPackageManager() PackageManagerType {
+func (f *FedoraDistribution) PackageManager() PackageManagerType {
 	return PackageManagerDNF
 }
 
@@ -283,11 +283,11 @@ func (f *FedoraDistribution) ImageRepoMoveCommands(moves []RepoMove) []string {
 	return commands
 }
 
-func (f *FedoraDistribution) GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping {
-	return f.GetPackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
+func (f *FedoraDistribution) PackageMapping(wm deps.WindowManager) map[string]PackageMapping {
+	return f.PackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
 }
 
-func (f *FedoraDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+func (f *FedoraDistribution) PackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
 	packages := map[string]PackageMapping{
 		// Standard DNF packages
 		"git":                    {Name: "git", Repository: RepoTypeSystem},
@@ -301,7 +301,7 @@ func (f *FedoraDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		"dux-qt-runtime":  variantMapping("dux-qt-runtime", variants["dux-qt-runtime"], RepoTypeCOPR, coprDeps),
 		"dux-greeter":     variantMapping("dux-greeter", variants["dux-greeter"], RepoTypeCOPR, coprDeps),
 		"matugen":         {Name: "matugen", Repository: RepoTypeCOPR, RepoURL: coprDeps},
-		"dms (Dux Shell)": f.getDmsMapping(variants["dms (Dux Shell)"]),
+		"dms (Dux Shell)": f.dmsMapping(variants["dms (Dux Shell)"]),
 		"dux-search":      {Name: "dux-search", Repository: RepoTypeCOPR, RepoURL: coprDeps},
 		"dux-calendar":    variantMapping("dux-calendar", variants["dux-calendar"], RepoTypeCOPR, coprDeps),
 		"dux-files":       variantMapping("dux-files", variants["dux-files"], RepoTypeCOPR, coprDeps),
@@ -309,12 +309,12 @@ func (f *FedoraDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 
 	switch wm {
 	case deps.WindowManagerHyprland:
-		packages["hyprland"] = f.getHyprlandMapping(variants["hyprland"])
-		packages["hyprctl"] = f.getHyprlandMapping(variants["hyprland"])
+		packages["hyprland"] = f.hyprlandMapping(variants["hyprland"])
+		packages["hyprctl"] = f.hyprlandMapping(variants["hyprland"])
 		packages["jq"] = PackageMapping{Name: "jq", Repository: RepoTypeSystem}
 		packages["hyprland-guiutils"] = PackageMapping{Name: "hyprland-guiutils", Repository: RepoTypeCOPR, RepoURL: "lionheartp/Hyprland"}
 	case deps.WindowManagerNiri:
-		packages["niri"] = f.getNiriMapping(variants["niri"])
+		packages["niri"] = f.niriMapping(variants["niri"])
 		packages["xwayland-satellite"] = PackageMapping{Name: "xwayland-satellite", Repository: RepoTypeSystem}
 	case deps.WindowManagerMango:
 		// mangowm resolves via Terra, enabled automatically by enableTerraRepo.
@@ -334,18 +334,18 @@ func (f *FedoraDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 	return packages
 }
 
-func (f *FedoraDistribution) getDmsMapping(variant deps.PackageVariant) PackageMapping {
+func (f *FedoraDistribution) dmsMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dms", Repository: RepoTypeCOPR, RepoURL: coprDMSGit}
 	}
 	return PackageMapping{Name: "dms", Repository: RepoTypeCOPR, RepoURL: coprDMS}
 }
 
-func (f *FedoraDistribution) getHyprlandMapping(_ deps.PackageVariant) PackageMapping {
+func (f *FedoraDistribution) hyprlandMapping(_ deps.PackageVariant) PackageMapping {
 	return PackageMapping{Name: "hyprland", Repository: RepoTypeCOPR, RepoURL: "lionheartp/Hyprland"}
 }
 
-func (f *FedoraDistribution) getNiriMapping(variant deps.PackageVariant) PackageMapping {
+func (f *FedoraDistribution) niriMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "niri", Repository: RepoTypeCOPR, RepoURL: "yalter/niri-git"}
 	}
@@ -380,7 +380,7 @@ func (f *FedoraDistribution) detectAccountsService() deps.Dependency {
 	}
 }
 
-func (f *FedoraDistribution) getPrerequisites() []string {
+func (f *FedoraDistribution) prerequisites() []string {
 	return []string{
 		"dnf-plugins-core",
 		"make",
@@ -427,7 +427,7 @@ func (f *FedoraDistribution) InstallPrerequisites(ctx context.Context, sudoPassw
 		}
 	}
 
-	prerequisites := f.getPrerequisites()
+	prerequisites := f.prerequisites()
 	var missingPkgs []string
 
 	progressChan <- InstallProgressMsg{
@@ -622,7 +622,7 @@ func (f *FedoraDistribution) categorizePackages(dependencies []deps.Dependency, 
 		variantMap[dep.Name] = dep.Variant
 	}
 
-	packageMap := f.GetPackageMappingWithVariants(wm, variantMap)
+	packageMap := f.PackageMappingWithVariants(wm, variantMap)
 
 	for _, dep := range dependencies {
 		if disabledFlags[dep.Name] {

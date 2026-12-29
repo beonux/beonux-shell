@@ -522,16 +522,16 @@ func TestPlayerSnapshotFromParamsRequiresCompleteIntegralSnapshot(t *testing.T) 
 		"canGoPrevious":  false,
 	}
 
-	snapshot, err := playerSnapshotFromParams(params)
+	snapshot, err := playerSnapshotFrom(params)
 	require.NoError(t, err)
 	assert.Equal(t, int64(10_000_000), snapshot.Length)
 	assert.Equal(t, int64(1_000_000), snapshot.Position)
 
 	delete(params, "album")
-	_, err = playerSnapshotFromParams(params)
+	_, err = playerSnapshotFrom(params)
 	require.ErrorContains(t, err, "album")
 	params["album"] = "Album"
 	params["position"] = 1.5
-	_, err = playerSnapshotFromParams(params)
+	_, err = playerSnapshotFrom(params)
 	require.ErrorContains(t, err, "position")
 }

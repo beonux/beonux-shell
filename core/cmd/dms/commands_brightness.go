@@ -33,7 +33,7 @@ var brightnessSetCmd = &cobra.Command{
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
 		includeDDC, _ := cmd.Flags().GetBool("ddc")
-		return getBrightnessDevices(includeDDC), cobra.ShellCompDirectiveNoFileComp
+		return brightnessDeviceIDs(includeDDC), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: runBrightnessSet,
 }
@@ -48,7 +48,7 @@ var brightnessGetCmd = &cobra.Command{
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
 		includeDDC, _ := cmd.Flags().GetBool("ddc")
-		return getBrightnessDevices(includeDDC), cobra.ShellCompDirectiveNoFileComp
+		return brightnessDeviceIDs(includeDDC), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: runBrightnessGet,
 }
@@ -119,14 +119,14 @@ Global Flags:
 	brightnessCmd.AddCommand(brightnessListCmd, brightnessSetCmd, brightnessGetCmd)
 }
 
-func getAllBrightnessDevices(includeDDC bool) []brightness.Device {
+func findBrightnessDevices(includeDDC bool) []brightness.Device {
 	allDevices := []brightness.Device{}
 
 	sysfs, err := brightness.NewSysfsBackend()
 	if err != nil {
 		log.Debugf("Failed to initialize sysfs backend: %v", err)
 	} else {
-		devices, err := sysfs.GetDevices()
+		devices, err := sysfs.Devices()
 		if err != nil {
 			log.Debugf("Failed to get sysfs devices: %v", err)
 		} else {
@@ -140,7 +140,7 @@ func getAllBrightnessDevices(includeDDC bool) []brightness.Device {
 			fmt.Printf("Warning: Failed to initialize DDC backend: %v\n", err)
 		} else {
 			time.Sleep(100 * time.Millisecond)
-			devices, err := ddc.GetDevices()
+			devices, err := ddc.Devices()
 			if err != nil {
 				fmt.Printf("Warning: Failed to get DDC devices: %v\n", err)
 			} else {
@@ -155,7 +155,7 @@ func getAllBrightnessDevices(includeDDC bool) []brightness.Device {
 
 func runBrightnessList(cmd *cobra.Command, args []string) {
 	includeDDC, _ := cmd.Flags().GetBool("ddc")
-	allDevices := getAllBrightnessDevices(includeDDC)
+	allDevices := findBrightnessDevices(includeDDC)
 
 	if len(allDevices) == 0 {
 		fmt.Println("No brightness devices found")
@@ -263,7 +263,7 @@ func tryLogindBrightness(subsystem, name, deviceID string, percent int, exponent
 	}
 	defer logind.Close()
 
-	dev, err := sysfs.GetDevice(deviceID)
+	dev, err := sysfs.DeviceByID(deviceID)
 	if err != nil {
 		log.Debugf("sysfs.GetDeviceByID failed: %v", err)
 		return false
@@ -280,8 +280,8 @@ func tryLogindBrightness(subsystem, name, deviceID string, percent int, exponent
 	return true
 }
 
-func getBrightnessDevices(includeDDC bool) []string {
-	allDevices := getAllBrightnessDevices(includeDDC)
+func brightnessDeviceIDs(includeDDC bool) []string {
+	allDevices := findBrightnessDevices(includeDDC)
 
 	var deviceIDs []string
 	for _, device := range allDevices {
@@ -293,7 +293,7 @@ func getBrightnessDevices(includeDDC bool) []string {
 func runBrightnessGet(cmd *cobra.Command, args []string) {
 	deviceID := args[0]
 	includeDDC, _ := cmd.Flags().GetBool("ddc")
-	allDevices := getAllBrightnessDevices(includeDDC)
+	allDevices := findBrightnessDevices(includeDDC)
 
 	for _, device := range allDevices {
 		if device.ID == deviceID {

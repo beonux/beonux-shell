@@ -52,7 +52,7 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	conn.Respond(req.ID, manager.GetState())
+	conn.Respond(req.ID, manager.State())
 }
 
 func handleApplyConfiguration(conn *ipc.ConnWriter, req ipc.Request, manager *Manager, test bool) {

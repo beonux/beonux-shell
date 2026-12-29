@@ -40,15 +40,15 @@ func NewIPPClientWithAdapter(username string, adapter Adapter) *IPPClient {
 	}
 }
 
-func (c *IPPClient) getPrinterUri(printer string) string {
+func (c *IPPClient) printerUri(printer string) string {
 	return fmt.Sprintf("ipp://localhost/printers/%s", printer)
 }
 
-func (c *IPPClient) getJobUri(jobID int) string {
+func (c *IPPClient) jobUri(jobID int) string {
 	return fmt.Sprintf("ipp://localhost/jobs/%d", jobID)
 }
 
-func (c *IPPClient) getClassUri(printer string) string {
+func (c *IPPClient) classUri(printer string) string {
 	return fmt.Sprintf("ipp://localhost/classes/%s", printer)
 }
 
@@ -63,7 +63,7 @@ func (c *IPPClient) SendRequest(url string, req *Request, additionalResponseData
 
 // PrintDocuments prints one or more documents using a Create-Job operation followed by one or more Send-Document operation(s). custom job settings can be specified via the jobAttributes parameter
 func (c *IPPClient) PrintDocuments(docs []Document, printer string, jobAttributes map[string]any) (int, error) {
-	printerURI := c.getPrinterUri(printer)
+	printerURI := c.printerUri(printer)
 
 	req := NewRequest(OperationCreateJob, 1)
 	req.OperationAttributes[AttributePrinterURI] = printerURI
@@ -78,7 +78,7 @@ func (c *IPPClient) PrintDocuments(docs []Document, printer string, jobAttribute
 		req.JobAttributes[key] = value
 	}
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("printers", printer), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("printers", printer), req, nil)
 	if err != nil {
 		return -1, err
 	}
@@ -102,7 +102,7 @@ func (c *IPPClient) PrintDocuments(docs []Document, printer string, jobAttribute
 		req.File = doc.Document
 		req.FileSize = doc.Size
 
-		_, err = c.SendRequest(c.adapter.GetHttpUri("printers", printer), req, nil)
+		_, err = c.SendRequest(c.adapter.HttpUri("printers", printer), req, nil)
 		if err != nil {
 			return -1, err
 		}
@@ -113,7 +113,7 @@ func (c *IPPClient) PrintDocuments(docs []Document, printer string, jobAttribute
 
 // PrintJob prints a document using a Print-Job operation. custom job settings can be specified via the jobAttributes parameter
 func (c *IPPClient) PrintJob(doc Document, printer string, jobAttributes map[string]any) (int, error) {
-	printerURI := c.getPrinterUri(printer)
+	printerURI := c.printerUri(printer)
 
 	req := NewRequest(OperationPrintJob, 1)
 	req.OperationAttributes[AttributePrinterURI] = printerURI
@@ -132,7 +132,7 @@ func (c *IPPClient) PrintJob(doc Document, printer string, jobAttributes map[str
 	req.File = doc.Document
 	req.FileSize = doc.Size
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("printers", printer), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("printers", printer), req, nil)
 	if err != nil {
 		return -1, err
 	}
@@ -173,10 +173,10 @@ func (c *IPPClient) PrintFile(filePath, printer string, jobAttributes map[string
 	}, printer, jobAttributes)
 }
 
-// GetPrinterAttributes returns the requested attributes for the specified printer, if attributes is nil the default attributes will be used
-func (c *IPPClient) GetPrinterAttributes(printer string, attributes []string) (Attributes, error) {
+// PrinterAttributes returns the requested attributes for the specified printer, if attributes is nil the default attributes will be used
+func (c *IPPClient) PrinterAttributes(printer string, attributes []string) (Attributes, error) {
 	req := NewRequest(OperationGetPrinterAttributes, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	req.OperationAttributes[AttributeRequestingUserName] = c.username
 
 	if attributes == nil {
@@ -185,7 +185,7 @@ func (c *IPPClient) GetPrinterAttributes(printer string, attributes []string) (A
 		req.OperationAttributes[AttributeRequestedAttributes] = attributes
 	}
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("printers", printer), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("printers", printer), req, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -200,25 +200,25 @@ func (c *IPPClient) GetPrinterAttributes(printer string, attributes []string) (A
 // ResumePrinter resumes a printer
 func (c *IPPClient) ResumePrinter(printer string) error {
 	req := NewRequest(OperationResumePrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // PausePrinter pauses a printer
 func (c *IPPClient) PausePrinter(printer string) error {
 	req := NewRequest(OperationPausePrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
-// GetJobAttributes returns the requested attributes for the specified job, if attributes is nil the default job will be used
-func (c *IPPClient) GetJobAttributes(jobID int, attributes []string) (Attributes, error) {
+// JobAttributes returns the requested attributes for the specified job, if attributes is nil the default job will be used
+func (c *IPPClient) JobAttributes(jobID int, attributes []string) (Attributes, error) {
 	req := NewRequest(OperationGetJobAttributes, 1)
-	req.OperationAttributes[AttributeJobURI] = c.getJobUri(jobID)
+	req.OperationAttributes[AttributeJobURI] = c.jobUri(jobID)
 
 	if attributes == nil {
 		req.OperationAttributes[AttributeRequestedAttributes] = DefaultJobAttributes
@@ -226,7 +226,7 @@ func (c *IPPClient) GetJobAttributes(jobID int, attributes []string) (Attributes
 		req.OperationAttributes[AttributeRequestedAttributes] = attributes
 	}
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("jobs", jobID), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("jobs", jobID), req, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -238,16 +238,16 @@ func (c *IPPClient) GetJobAttributes(jobID int, attributes []string) (Attributes
 	return resp.JobAttributes[0], nil
 }
 
-// GetJobs returns jobs from a printer or class
-func (c *IPPClient) GetJobs(printer, class string, whichJobs string, myJobs bool, firstJobId, limit int, attributes []string) (map[int]Attributes, error) {
+// Jobs returns jobs from a printer or class
+func (c *IPPClient) Jobs(printer, class string, whichJobs string, myJobs bool, firstJobId, limit int, attributes []string) (map[int]Attributes, error) {
 	req := NewRequest(OperationGetJobs, 1)
 	req.OperationAttributes[AttributeWhichJobs] = whichJobs
 	req.OperationAttributes[AttributeMyJobs] = myJobs
 
 	if printer != "" {
-		req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+		req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	} else if class != "" {
-		req.OperationAttributes[AttributePrinterURI] = c.getClassUri(printer)
+		req.OperationAttributes[AttributePrinterURI] = c.classUri(printer)
 	} else {
 		req.OperationAttributes[AttributePrinterURI] = "ipp://localhost/"
 	}
@@ -270,7 +270,7 @@ func (c *IPPClient) GetJobs(printer, class string, whichJobs string, myJobs bool
 		req.OperationAttributes[AttributeRequestedAttributes] = append(attributes, AttributeJobID)
 	}
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("", nil), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("", nil), req, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -287,43 +287,43 @@ func (c *IPPClient) GetJobs(printer, class string, whichJobs string, myJobs bool
 // CancelJob cancels a job. if purge is true, the job will also be removed
 func (c *IPPClient) CancelJob(jobID int, purge bool) error {
 	req := NewRequest(OperationCancelJob, 1)
-	req.OperationAttributes[AttributeJobURI] = c.getJobUri(jobID)
+	req.OperationAttributes[AttributeJobURI] = c.jobUri(jobID)
 	req.OperationAttributes[AttributePurgeJobs] = purge
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("jobs", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("jobs", ""), req, nil)
 	return err
 }
 
 // CancelAllJob cancels all jobs for a specified printer. if purge is true, the jobs will also be removed
 func (c *IPPClient) CancelAllJob(printer string, purge bool) error {
 	req := NewRequest(OperationCancelJobs, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	req.OperationAttributes[AttributePurgeJobs] = purge
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // RestartJob restarts a job
 func (c *IPPClient) RestartJob(jobID int) error {
 	req := NewRequest(OperationRestartJob, 1)
-	req.OperationAttributes[AttributeJobURI] = c.getJobUri(jobID)
+	req.OperationAttributes[AttributeJobURI] = c.jobUri(jobID)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("jobs", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("jobs", ""), req, nil)
 	return err
 }
 
 // HoldJobUntil holds a job
 func (c *IPPClient) HoldJobUntil(jobID int, holdUntil string) error {
 	req := NewRequest(OperationRestartJob, 1)
-	req.OperationAttributes[AttributeJobURI] = c.getJobUri(jobID)
+	req.OperationAttributes[AttributeJobURI] = c.jobUri(jobID)
 	req.JobAttributes[AttributeHoldJobUntil] = holdUntil
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("jobs", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("jobs", ""), req, nil)
 	return err
 }
 
-// TestConnection tests if a tcp connection to the remote server is possible
-func (c *IPPClient) TestConnection() error {
-	return c.adapter.TestConnection()
+// CheckConnection tests if a tcp connection to the remote server is possible
+func (c *IPPClient) CheckConnection() error {
+	return c.adapter.CheckConnection()
 }

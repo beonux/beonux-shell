@@ -152,7 +152,7 @@ bindsym $mod+w layout tabbed
 	}
 
 	provider := NewSwayProvider(tmpDir)
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -195,7 +195,7 @@ bindsym $mod+1 workspace number 1
 	}
 
 	provider := NewSwayProvider(tmpDir)
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}

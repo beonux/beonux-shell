@@ -37,7 +37,7 @@ func DefaultConfig() Config {
 	}
 }
 
-func getConfigPath() (string, error) {
+func configPath() (string, error) {
 	configDir, err := os.UserConfigDir()
 	if err != nil {
 		return "", err
@@ -56,7 +56,7 @@ func LoadConfig() Config {
 func readConfig() (Config, error) {
 	cfg := DefaultConfig()
 
-	path, err := getConfigPath()
+	path, err := configPath()
 	if err != nil {
 		return cfg, err
 	}
@@ -73,7 +73,7 @@ func readConfig() (Config, error) {
 }
 
 func SaveConfig(cfg Config) error {
-	path, err := getConfigPath()
+	path, err := configPath()
 	if err != nil {
 		return err
 	}
@@ -186,7 +186,7 @@ type Manager struct {
 	dbusConnMutex sync.Mutex
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	if m.state == nil {

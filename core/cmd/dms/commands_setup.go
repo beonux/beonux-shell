@@ -195,7 +195,7 @@ func installedTerminals() []string {
 }
 
 func installedHyprlandVersion() string {
-	_, ver := getVersionFromCommand("Hyprland", "--version", distros.ParseHyprlandVersion)
+	_, ver := versionFromCommand("Hyprland", "--version", distros.ParseHyprlandVersion)
 	return ver
 }
 
@@ -457,7 +457,7 @@ func runSetup() error {
 }
 
 func isVoidSetup() bool {
-	osInfo, err := distros.GetOSInfo()
+	osInfo, err := distros.ReadOSInfo()
 	if err != nil {
 		return false
 	}

@@ -224,7 +224,7 @@ func HandleListInstalled(conn *ipc.ConnWriter, req ipc.Request) {
 			info.Palette = paletteInfo(&theme)
 			result = append(result, info)
 		} else {
-			installed, err := manager.GetInstalledTheme(id)
+			installed, err := manager.InstalledTheme(id)
 			if err != nil {
 				result = append(result, ThemeInfo{
 					ID:        id,

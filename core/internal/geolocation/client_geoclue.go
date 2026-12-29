@@ -250,7 +250,7 @@ func (c *GeoClueClient) seedLocation(loc Location) Location {
 	return loc
 }
 
-func (c *GeoClueClient) GetLocation() (Location, error) {
+func (c *GeoClueClient) Location() (Location, error) {
 	if loc := c.currentLocation(); loc.known() {
 		return loc, nil
 	}

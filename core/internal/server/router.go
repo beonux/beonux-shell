@@ -59,7 +59,7 @@ func newRequestMux(readiness *systemd.Readiness) *ipc.Mux {
 		conn.Respond(req.ID, "pong")
 	}))
 	mux.Handle("getServerInfo", requestHandler(func(conn *ipc.ConnWriter, req ipc.Request) {
-		conn.Respond(req.ID, getServerInfo())
+		conn.Respond(req.ID, serverInfo())
 	}))
 	mux.Handle("shell.ready", requestHandler(func(conn *ipc.ConnWriter, req ipc.Request) {
 		pid, err := params.Int(req.Params, "pid")

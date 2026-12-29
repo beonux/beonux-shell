@@ -23,14 +23,14 @@ type VersionInfo struct {
 
 // VersionFetcher is an interface for fetching version information
 type VersionFetcher interface {
-	GetCurrentVersion(dmsPath string) (string, error)
-	GetLatestVersion(dmsPath string) (string, error)
+	CurrentVersion(dmsPath string) (string, error)
+	LatestVersion(dmsPath string) (string, error)
 }
 
 // DefaultVersionFetcher is the default implementation that uses git and the GitHub API
 type DefaultVersionFetcher struct{}
 
-func (d *DefaultVersionFetcher) GetCurrentVersion(dmsPath string) (string, error) {
+func (d *DefaultVersionFetcher) CurrentVersion(dmsPath string) (string, error) {
 	if _, err := os.Stat(filepath.Join(dmsPath, ".git")); err == nil {
 		originalDir, err := os.Getwd()
 		if err != nil {
@@ -71,7 +71,7 @@ func (d *DefaultVersionFetcher) GetCurrentVersion(dmsPath string) (string, error
 	return "unknown", nil
 }
 
-func (d *DefaultVersionFetcher) GetLatestVersion(dmsPath string) (string, error) {
+func (d *DefaultVersionFetcher) LatestVersion(dmsPath string) (string, error) {
 	if _, err := os.Stat(filepath.Join(dmsPath, ".git")); err == nil {
 		originalDir, err := os.Getwd()
 		if err != nil {
@@ -142,7 +142,7 @@ func (d *DefaultVersionFetcher) GetLatestVersion(dmsPath string) (string, error)
 // defaultFetcher is used by the public functions
 var defaultFetcher VersionFetcher = &DefaultVersionFetcher{}
 
-func GetCurrentDMSVersion() (string, error) {
+func CurrentDMSVersion() (string, error) {
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
 		return "", fmt.Errorf("failed to get home directory: %w", err)
@@ -153,24 +153,24 @@ func GetCurrentDMSVersion() (string, error) {
 		return "", fmt.Errorf("DMS not installed")
 	}
 
-	return defaultFetcher.GetCurrentVersion(dmsPath)
+	return defaultFetcher.CurrentVersion(dmsPath)
 }
 
-func GetLatestDMSVersion() (string, error) {
+func LatestDMSVersion() (string, error) {
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
 		return "", fmt.Errorf("failed to get home directory: %w", err)
 	}
 
 	dmsPath := filepath.Join(homeDir, ".config", "quickshell", "dms")
-	return defaultFetcher.GetLatestVersion(dmsPath)
+	return defaultFetcher.LatestVersion(dmsPath)
 }
 
-func GetDMSVersionInfo() (*VersionInfo, error) {
-	return GetDMSVersionInfoWithFetcher(defaultFetcher)
+func DMSVersionInfo() (*VersionInfo, error) {
+	return DMSVersionInfoFrom(defaultFetcher)
 }
 
-func GetDMSVersionInfoWithFetcher(fetcher VersionFetcher) (*VersionInfo, error) {
+func DMSVersionInfoFrom(fetcher VersionFetcher) (*VersionInfo, error) {
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
 		return nil, fmt.Errorf("failed to get home directory: %w", err)
@@ -181,12 +181,12 @@ func GetDMSVersionInfoWithFetcher(fetcher VersionFetcher) (*VersionInfo, error) 
 		return nil, fmt.Errorf("DMS not installed")
 	}
 
-	current, err := fetcher.GetCurrentVersion(dmsPath)
+	current, err := fetcher.CurrentVersion(dmsPath)
 	if err != nil {
 		return nil, err
 	}
 
-	latest, err := fetcher.GetLatestVersion(dmsPath)
+	latest, err := fetcher.LatestVersion(dmsPath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get latest version: %w", err)
 	}

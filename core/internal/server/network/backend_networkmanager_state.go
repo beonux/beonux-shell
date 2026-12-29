@@ -94,7 +94,7 @@ func (b *NetworkManagerBackend) updateEthernetState() error {
 		if state == gonetworkmanager.NmDeviceStateActivated {
 			anyConnected = true
 			connectedDevice = info.name
-			connectedIP = b.getDeviceIP(info.device)
+			connectedIP = b.deviceIP(info.device)
 			break
 		}
 	}
@@ -122,7 +122,7 @@ func (b *NetworkManagerBackend) updateCellularState() error {
 		if state == gonetworkmanager.NmDeviceStateActivated {
 			anyConnected = true
 			connectedDevice = name
-			connectedIP = b.getDeviceIP(info.device)
+			connectedIP = b.deviceIP(info.device)
 			break
 		}
 	}
@@ -142,7 +142,7 @@ func (b *NetworkManagerBackend) updateCellularState() error {
 	return nil
 }
 
-func (b *NetworkManagerBackend) getDeviceStateReason(dev gonetworkmanager.Device) uint32 {
+func (b *NetworkManagerBackend) deviceStateReason(dev gonetworkmanager.Device) uint32 {
 	path := dev.GetPath()
 	obj := b.dbusConn.Object("org.freedesktop.NetworkManager", path)
 
@@ -263,7 +263,7 @@ func (b *NetworkManagerBackend) updateWiFiState() error {
 			}
 		}
 
-		ip = b.getDeviceIP(dev)
+		ip = b.deviceIP(dev)
 	}
 
 	b.stateMutex.RLock()
@@ -273,7 +273,7 @@ func (b *NetworkManagerBackend) updateWiFiState() error {
 
 	var reasonCode string
 	if wasConnecting && connectingSSID != "" && (failed || (disconnected && !connected)) {
-		reason := b.getDeviceStateReason(dev)
+		reason := b.deviceStateReason(dev)
 
 		if reason == NmDeviceStateReasonNewActivation || reason == 0 {
 			return nil
@@ -353,7 +353,7 @@ func (b *NetworkManagerBackend) updateWiFiState() error {
 	return nil
 }
 
-func (b *NetworkManagerBackend) getDeviceIP(dev gonetworkmanager.Device) string {
+func (b *NetworkManagerBackend) deviceIP(dev gonetworkmanager.Device) string {
 	ip4Config, err := dev.GetPropertyIP4Config()
 	if err != nil || ip4Config == nil {
 		return ""

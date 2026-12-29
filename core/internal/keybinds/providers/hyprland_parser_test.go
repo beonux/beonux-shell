@@ -117,7 +117,7 @@ func TestHyprlandLuaBindRoundTripHelpers(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.expr, func(t *testing.T) {
-			gotDispatcher, gotParams := luaExprToDispatcherParams(tt.expr)
+			gotDispatcher, gotParams := dispatcherFromLua(tt.expr)
 			if gotDispatcher != tt.wantDispatcher || gotParams != tt.wantParams {
 				t.Fatalf("luaExprToDispatcherParams() = %q, %q; want %q, %q", gotDispatcher, gotParams, tt.wantDispatcher, tt.wantParams)
 			}
@@ -239,7 +239,7 @@ func TestLuaActionStringFromHyprlangActionUsesNativeDispatchers(t *testing.T) {
 				t.Fatalf("luaActionStringFromHyprlangAction(%q) = %q, %v; want %q", tt.action, got, ok, tt.want)
 			}
 			// each mapping must parse back to the same action
-			if again, _ := luaActionStringFromHyprlangAction(strings.Join(nonEmpty(luaExprToDispatcherParams(got)), " ")); again != got {
+			if again, _ := luaActionStringFromHyprlangAction(strings.Join(nonEmpty(dispatcherFromLua(got)), " ")); again != got {
 				t.Fatalf("round trip of %q produced %q", got, again)
 			}
 		})
@@ -761,7 +761,7 @@ hl.bind("SUPER + Z", hl.dsp.exec_cmd("custom"))`,
 	}
 
 	provider := NewHyprlandProvider(tmpDir)
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatal(err)
 	}

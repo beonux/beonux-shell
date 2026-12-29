@@ -32,7 +32,7 @@ func isAuthError(err error) bool {
 	return false
 }
 
-func (m *Manager) GetPrinters() ([]Printer, error) {
+func (m *Manager) Printers() ([]Printer, error) {
 	attributes := []string{
 		ipp.AttributePrinterName,
 		ipp.AttributePrinterUriSupported,
@@ -44,7 +44,7 @@ func (m *Manager) GetPrinters() ([]Printer, error) {
 		ipp.AttributePrinterIsAcceptingJobs,
 	}
 
-	printerAttrs, err := m.client.GetPrinters(attributes)
+	printerAttrs, err := m.client.Printers(attributes)
 	if err != nil {
 		if isNoPrintersError(err) {
 			return []Printer{}, nil
@@ -55,14 +55,14 @@ func (m *Manager) GetPrinters() ([]Printer, error) {
 	printers := make([]Printer, 0, len(printerAttrs))
 	for _, attrs := range printerAttrs {
 		printer := Printer{
-			Name:        getStringAttr(attrs, ipp.AttributePrinterName),
-			URI:         getStringAttr(attrs, ipp.AttributePrinterUriSupported),
+			Name:        stringAttribute(attrs, ipp.AttributePrinterName),
+			URI:         stringAttribute(attrs, ipp.AttributePrinterUriSupported),
 			State:       parsePrinterState(attrs),
-			StateReason: getStringAttr(attrs, ipp.AttributePrinterStateReasons),
-			Location:    getStringAttr(attrs, ipp.AttributePrinterLocation),
-			Info:        getStringAttr(attrs, ipp.AttributePrinterInfo),
-			MakeModel:   getStringAttr(attrs, ipp.AttributePrinterMakeAndModel),
-			Accepting:   getBoolAttr(attrs, ipp.AttributePrinterIsAcceptingJobs),
+			StateReason: stringAttribute(attrs, ipp.AttributePrinterStateReasons),
+			Location:    stringAttribute(attrs, ipp.AttributePrinterLocation),
+			Info:        stringAttribute(attrs, ipp.AttributePrinterInfo),
+			MakeModel:   stringAttribute(attrs, ipp.AttributePrinterMakeAndModel),
+			Accepting:   boolAttribute(attrs, ipp.AttributePrinterIsAcceptingJobs),
 		}
 
 		if printer.Name != "" {
@@ -75,7 +75,7 @@ func (m *Manager) GetPrinters() ([]Printer, error) {
 	return printers, nil
 }
 
-func (m *Manager) GetJobs(printerName string, whichJobs string) ([]Job, error) {
+func (m *Manager) Jobs(printerName string, whichJobs string) ([]Job, error) {
 	attributes := []string{
 		ipp.AttributeJobID,
 		ipp.AttributeJobName,
@@ -86,7 +86,7 @@ func (m *Manager) GetJobs(printerName string, whichJobs string) ([]Job, error) {
 		"time-at-creation",
 	}
 
-	jobAttrs, err := m.client.GetJobs(printerName, "", whichJobs, false, 0, 0, attributes)
+	jobAttrs, err := m.client.Jobs(printerName, "", whichJobs, false, 0, 0, attributes)
 	if err != nil {
 		return nil, err
 	}
@@ -94,21 +94,21 @@ func (m *Manager) GetJobs(printerName string, whichJobs string) ([]Job, error) {
 	jobs := make([]Job, 0, len(jobAttrs))
 	for _, attrs := range jobAttrs {
 		job := Job{
-			ID:    getIntAttr(attrs, ipp.AttributeJobID),
-			Name:  getStringAttr(attrs, ipp.AttributeJobName),
+			ID:    intAttribute(attrs, ipp.AttributeJobID),
+			Name:  stringAttribute(attrs, ipp.AttributeJobName),
 			State: parseJobState(attrs),
-			User:  getStringAttr(attrs, ipp.AttributeJobOriginatingUserName),
-			Size:  getIntAttr(attrs, ipp.AttributeJobKilobyteOctets) * 1024,
+			User:  stringAttribute(attrs, ipp.AttributeJobOriginatingUserName),
+			Size:  intAttribute(attrs, ipp.AttributeJobKilobyteOctets) * 1024,
 		}
 
-		if uri := getStringAttr(attrs, ipp.AttributeJobPrinterURI); uri != "" {
+		if uri := stringAttribute(attrs, ipp.AttributeJobPrinterURI); uri != "" {
 			parts := strings.Split(uri, "/")
 			if len(parts) > 0 {
 				job.Printer = parts[len(parts)-1]
 			}
 		}
 
-		if ts := getIntAttr(attrs, "time-at-creation"); ts > 0 {
+		if ts := intAttribute(attrs, "time-at-creation"); ts > 0 {
 			job.TimeCreated = time.Unix(int64(ts), 0)
 		}
 
@@ -185,7 +185,7 @@ func resolveIPFromURI(uri string) string {
 	return addrs[0].String()
 }
 
-func (m *Manager) GetDevices() ([]Device, error) {
+func (m *Manager) Devices() ([]Device, error) {
 	if m.pkHelper != nil {
 		devices, err := m.pkHelper.DevicesGet(10, 0, nil, nil)
 		if err != nil {
@@ -199,7 +199,7 @@ func (m *Manager) GetDevices() ([]Device, error) {
 		return devices, nil
 	}
 
-	deviceAttrs, err := m.client.GetDevices()
+	deviceAttrs, err := m.client.Devices()
 	if err != nil {
 		return nil, err
 	}
@@ -208,11 +208,11 @@ func (m *Manager) GetDevices() ([]Device, error) {
 	for uri, attrs := range deviceAttrs {
 		device := Device{
 			URI:       uri,
-			Class:     getStringAttr(attrs, "device-class"),
-			Info:      getStringAttr(attrs, "device-info"),
-			MakeModel: getStringAttr(attrs, "device-make-and-model"),
-			ID:        getStringAttr(attrs, "device-id"),
-			Location:  getStringAttr(attrs, "device-location"),
+			Class:     stringAttribute(attrs, "device-class"),
+			Info:      stringAttribute(attrs, "device-info"),
+			MakeModel: stringAttribute(attrs, "device-make-and-model"),
+			ID:        stringAttribute(attrs, "device-id"),
+			Location:  stringAttribute(attrs, "device-location"),
 		}
 		if device.Class == "network" {
 			device.IP = resolveIPFromURI(uri)
@@ -223,8 +223,8 @@ func (m *Manager) GetDevices() ([]Device, error) {
 	return devices, nil
 }
 
-func (m *Manager) GetPPDs() ([]PPD, error) {
-	ppdAttrs, err := m.client.GetPPDs()
+func (m *Manager) PPDs() ([]PPD, error) {
+	ppdAttrs, err := m.client.PPDs()
 	if err != nil {
 		return nil, err
 	}
@@ -233,12 +233,12 @@ func (m *Manager) GetPPDs() ([]PPD, error) {
 	for name, attrs := range ppdAttrs {
 		ppd := PPD{
 			Name:            name,
-			NaturalLanguage: getStringAttr(attrs, "ppd-natural-language"),
-			MakeModel:       getStringAttr(attrs, ipp.AttributePPDMakeAndModel),
-			DeviceID:        getStringAttr(attrs, "ppd-device-id"),
-			Product:         getStringAttr(attrs, "ppd-product"),
-			PSVersion:       getStringAttr(attrs, "ppd-psversion"),
-			Type:            getStringAttr(attrs, "ppd-type"),
+			NaturalLanguage: stringAttribute(attrs, "ppd-natural-language"),
+			MakeModel:       stringAttribute(attrs, ipp.AttributePPDMakeAndModel),
+			DeviceID:        stringAttribute(attrs, "ppd-device-id"),
+			Product:         stringAttribute(attrs, "ppd-product"),
+			PSVersion:       stringAttribute(attrs, "ppd-psversion"),
+			Type:            stringAttribute(attrs, "ppd-type"),
 		}
 		ppds = append(ppds, ppd)
 	}
@@ -246,7 +246,7 @@ func (m *Manager) GetPPDs() ([]PPD, error) {
 	return ppds, nil
 }
 
-func (m *Manager) GetClasses() ([]PrinterClass, error) {
+func (m *Manager) Classes() ([]PrinterClass, error) {
 	attributes := []string{
 		ipp.AttributePrinterName,
 		ipp.AttributePrinterUriSupported,
@@ -257,7 +257,7 @@ func (m *Manager) GetClasses() ([]PrinterClass, error) {
 		ipp.AttributePrinterInfo,
 	}
 
-	classAttrs, err := m.client.GetClasses(attributes)
+	classAttrs, err := m.client.Classes(attributes)
 	if err != nil {
 		return nil, err
 	}
@@ -265,12 +265,12 @@ func (m *Manager) GetClasses() ([]PrinterClass, error) {
 	classes := make([]PrinterClass, 0, len(classAttrs))
 	for _, attrs := range classAttrs {
 		class := PrinterClass{
-			Name:     getStringAttr(attrs, ipp.AttributePrinterName),
-			URI:      getStringAttr(attrs, ipp.AttributePrinterUriSupported),
+			Name:     stringAttribute(attrs, ipp.AttributePrinterName),
+			URI:      stringAttribute(attrs, ipp.AttributePrinterUriSupported),
 			State:    parsePrinterState(attrs),
-			Location: getStringAttr(attrs, ipp.AttributePrinterLocation),
-			Info:     getStringAttr(attrs, ipp.AttributePrinterInfo),
-			Members:  getStringSliceAttr(attrs, ipp.AttributeMemberNames),
+			Location: stringAttribute(attrs, ipp.AttributePrinterLocation),
+			Info:     stringAttribute(attrs, ipp.AttributePrinterInfo),
+			Members:  stringAttributes(attrs, ipp.AttributeMemberNames),
 		}
 		classes = append(classes, class)
 	}

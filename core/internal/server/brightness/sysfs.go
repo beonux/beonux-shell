@@ -124,7 +124,7 @@ func (b *SysfsBackend) Rescan() error {
 	return b.scanDevices()
 }
 
-func (b *SysfsBackend) GetDevices() ([]Device, error) {
+func (b *SysfsBackend) Devices() ([]Device, error) {
 	devices := make([]Device, 0)
 
 	b.deviceCache.Range(func(key string, dev *sysfsDevice) bool {
@@ -172,7 +172,7 @@ func (b *SysfsBackend) GetDevices() ([]Device, error) {
 	return devices, nil
 }
 
-func (b *SysfsBackend) GetDevice(id string) (*sysfsDevice, error) {
+func (b *SysfsBackend) DeviceByID(id string) (*sysfsDevice, error) {
 	dev, ok := b.deviceCache.Load(id)
 	if !ok {
 		return nil, fmt.Errorf("device not found: %s", id)
@@ -186,7 +186,7 @@ func (b *SysfsBackend) SetBrightness(id string, percent int, exponential bool) e
 }
 
 func (b *SysfsBackend) SetBrightnessWithExponent(id string, percent int, exponential bool, exponent float64) error {
-	dev, err := b.GetDevice(id)
+	dev, err := b.DeviceByID(id)
 	if err != nil {
 		return err
 	}

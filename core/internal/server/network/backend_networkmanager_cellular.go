@@ -12,17 +12,17 @@ func isCellularConnectionType(connType string) bool {
 	return connType == "gsm" || connType == "cdma"
 }
 
-func (b *NetworkManagerBackend) GetCellularConnections() ([]WiredConnection, error) {
+func (b *NetworkManagerBackend) CellularConnections() ([]WiredConnection, error) {
 	return b.listCellularConnections()
 }
 
-func (b *NetworkManagerBackend) GetCellularDevices() []CellularDevice {
+func (b *NetworkManagerBackend) CellularDevices() []CellularDevice {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 	return append([]CellularDevice(nil), b.state.CellularDevices...)
 }
 
-func (b *NetworkManagerBackend) GetCellularEnabled() (bool, error) {
+func (b *NetworkManagerBackend) CellularEnabled() (bool, error) {
 	nm := b.nmConn.(gonetworkmanager.NetworkManager)
 	return nm.GetPropertyWwanEnabled()
 }
@@ -237,7 +237,7 @@ func (b *NetworkManagerBackend) listCellularConnections() ([]WiredConnection, er
 		return nil, fmt.Errorf("failed to get connections: %w", err)
 	}
 
-	activeUUIDs, err := b.getActiveConnections()
+	activeUUIDs, err := b.activeConnections()
 	if err != nil {
 		return nil, fmt.Errorf("failed to get active cellular connections: %w", err)
 	}
@@ -290,7 +290,7 @@ func (b *NetworkManagerBackend) updateAllCellularDevices() {
 
 		var ip string
 		if connected {
-			ip = b.getDeviceIP(info.device)
+			ip = b.deviceIP(info.device)
 		}
 
 		stateStr := "disconnected"
@@ -340,7 +340,7 @@ func (b *NetworkManagerBackend) updateAllCellularDevices() {
 }
 
 func (b *NetworkManagerBackend) ensureCellularEnabled() error {
-	enabled, err := b.GetCellularEnabled()
+	enabled, err := b.CellularEnabled()
 	if err != nil {
 		return fmt.Errorf("failed to get cellular radio state: %w", err)
 	}

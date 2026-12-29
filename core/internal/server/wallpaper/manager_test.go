@@ -83,17 +83,17 @@ func TestActiveSchedules(t *testing.T) {
 func TestPrevDailyTime(t *testing.T) {
 	now := time.Date(2026, 6, 30, 12, 0, 0, 0, time.UTC)
 
-	earlier, ok := prevDailyTime(now, "06:00")
+	earlier, ok := previousDailyTime(now, "06:00")
 	if !ok || !earlier.Equal(time.Date(2026, 6, 30, 6, 0, 0, 0, time.UTC)) {
 		t.Errorf("prev (today) = %v, %v", earlier, ok)
 	}
 
-	later, ok := prevDailyTime(now, "18:00")
+	later, ok := previousDailyTime(now, "18:00")
 	if !ok || !later.Equal(time.Date(2026, 6, 29, 18, 0, 0, 0, time.UTC)) {
 		t.Errorf("prev (yesterday) = %v, %v", later, ok)
 	}
 
-	if _, ok := prevDailyTime(now, "bad"); ok {
+	if _, ok := previousDailyTime(now, "bad"); ok {
 		t.Error("prev (invalid) should not be ok")
 	}
 }

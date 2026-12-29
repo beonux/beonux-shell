@@ -32,12 +32,12 @@ func (c *lazyClient) start() (Client, error) {
 	return c.client, nil
 }
 
-func (c *lazyClient) GetLocation() (Location, error) {
+func (c *lazyClient) Location() (Location, error) {
 	client, err := c.start()
 	if err != nil {
 		return Location{}, err
 	}
-	return client.GetLocation()
+	return client.Location()
 }
 
 func (c *lazyClient) Subscribe(id string) chan Location {

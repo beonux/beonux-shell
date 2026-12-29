@@ -43,7 +43,7 @@ func (h *HyprlandProvider) Name() string {
 	return "hyprland"
 }
 
-func (h *HyprlandProvider) GetCheatSheet() (*keybinds.CheatSheet, error) {
+func (h *HyprlandProvider) CheatSheet() (*keybinds.CheatSheet, error) {
 	result, err := ParseHyprlandKeysWithDMS(h.configPath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse hyprland config: %w", err)
@@ -277,7 +277,7 @@ func (h *HyprlandProvider) ModKey() keybinds.ModKey {
 	return keybinds.ConfiguredModKey("", result.MainMod)
 }
 
-func (h *HyprlandProvider) GetOverridePath() string {
+func (h *HyprlandProvider) OverridePath() string {
 	expanded, err := utils.ExpandPath(h.configPath)
 	if err != nil {
 		return filepath.Join(h.configPath, "dms", "binds-user.lua")
@@ -351,7 +351,7 @@ func (h *HyprlandProvider) SetBind(key, action, description string, options map[
 		return err
 	}
 
-	overridePath := h.GetOverridePath()
+	overridePath := h.OverridePath()
 
 	if err := os.MkdirAll(filepath.Dir(overridePath), 0o755); err != nil {
 		return fmt.Errorf("failed to create dms directory: %w", err)
@@ -477,7 +477,7 @@ func (h *HyprlandProvider) ReplaceBindsByActionPrefix(prefix string, binds []Bin
 	if !removed && len(binds) == 0 {
 		return nil
 	}
-	if err := os.MkdirAll(filepath.Dir(h.GetOverridePath()), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(h.OverridePath()), 0o755); err != nil {
 		return fmt.Errorf("failed to create dms directory: %w", err)
 	}
 	mainBinds := h.mainConfigBinds()
@@ -515,7 +515,7 @@ func (h *HyprlandProvider) ensureWritableConfig() error {
 }
 
 func (h *HyprlandProvider) loadOverrideBinds() (map[string]*hyprlandOverrideBind, error) {
-	return readLuaOverride(h.GetOverridePath())
+	return readLuaOverride(h.OverridePath())
 }
 
 func canonicalHyprlandOverrideKey(key string) string {
@@ -531,7 +531,7 @@ func hyprlandOverrideMapKey(key string) string {
 	return strings.ToLower(canonicalHyprlandOverrideKey(key))
 }
 
-func (h *HyprlandProvider) getBindSortPriority(action string) int {
+func (h *HyprlandProvider) bindSortPriority(action string) int {
 	switch {
 	case strings.HasPrefix(action, "exec") && strings.Contains(action, "dms"):
 		return 0
@@ -553,7 +553,7 @@ func (h *HyprlandProvider) getBindSortPriority(action string) int {
 }
 
 func (h *HyprlandProvider) writeOverrideBinds(binds map[string]*hyprlandOverrideBind) error {
-	overridePath := h.GetOverridePath()
+	overridePath := h.OverridePath()
 	content := h.generateBindsContent(binds)
 	return os.WriteFile(overridePath, []byte(content), 0o644)
 }
@@ -569,7 +569,7 @@ func (h *HyprlandProvider) generateBindsContent(binds map[string]*hyprlandOverri
 	}
 
 	sort.Slice(bindList, func(i, j int) bool {
-		pi, pj := h.getBindSortPriority(bindList[i].Action), h.getBindSortPriority(bindList[j].Action)
+		pi, pj := h.bindSortPriority(bindList[i].Action), h.bindSortPriority(bindList[j].Action)
 		if pi != pj {
 			return pi < pj
 		}
@@ -691,7 +691,7 @@ func splitHyprlandAction(action string) (dispatcher, params string) {
 	return strings.ToLower(strings.TrimSpace(action[:idx])), strings.TrimSpace(action[idx+1:])
 }
 
-func firstParam(params string) (head, rest string) {
+func firstParameter(params string) (head, rest string) {
 	params = strings.TrimSpace(params)
 	if params == "" {
 		return "", ""
@@ -705,7 +705,7 @@ func firstParam(params string) (head, rest string) {
 	return head, rest
 }
 
-func xyParams(params string) (x, y string, relative bool, ok bool) {
+func xyParameters(params string) (x, y string, relative bool, ok bool) {
 	fields := strings.Fields(params)
 	if len(fields) > 0 && strings.EqualFold(fields[0], "exact") {
 		relative = false
@@ -720,7 +720,7 @@ func xyParams(params string) (x, y string, relative bool, ok bool) {
 }
 
 func dispatcherWorkspaceMove(params string, follow *bool) string {
-	workspace, window := firstParam(params)
+	workspace, window := firstParameter(params)
 	if workspace == "" {
 		return ""
 	}
@@ -735,7 +735,7 @@ func dispatcherWorkspaceMove(params string, follow *bool) string {
 }
 
 func dispatcherActiveMoveResize(funcName, params string) string {
-	x, y, relative, ok := xyParams(params)
+	x, y, relative, ok := xyParameters(params)
 	if !ok {
 		return ""
 	}
@@ -750,8 +750,8 @@ func dispatcherActiveMoveResize(funcName, params string) string {
 }
 
 func dispatcherWindowMoveResize(funcName, params string) string {
-	geometry, window := splitCommaParams(params)
-	x, y, relative, ok := xyParams(geometry)
+	geometry, window := splitAtComma(params)
+	x, y, relative, ok := xyParameters(geometry)
 	if !ok {
 		return ""
 	}
@@ -769,7 +769,7 @@ func dispatcherWindowMoveResize(funcName, params string) string {
 	return luaDispatcherTableCall(funcName, fields...)
 }
 
-func splitCommaParams(params string) (left, right string) {
+func splitAtComma(params string) (left, right string) {
 	left = strings.TrimSpace(params)
 	if idx := strings.Index(left, ","); idx >= 0 {
 		right = strings.TrimSpace(left[idx+1:])
@@ -779,8 +779,8 @@ func splitCommaParams(params string) (left, right string) {
 }
 
 func dispatcherFullscreen(params string) string {
-	mode, rest := firstParam(params)
-	action, _ := firstParam(rest)
+	mode, rest := firstParameter(params)
+	action, _ := firstParameter(rest)
 	// the editor drops an empty mode, leaving "fullscreen set"
 	if action == "" && (mode == "toggle" || mode == "set" || mode == "unset") {
 		mode, action = "", mode
@@ -891,7 +891,7 @@ func dispatcherMoveGroupWindow(params string) string {
 }
 
 func dispatcherCursorMove(params string) string {
-	x, y, _, ok := xyParams(params)
+	x, y, _, ok := xyParameters(params)
 	if !ok || !isBareLuaNumber(x) || !isBareLuaNumber(y) {
 		return ""
 	}
@@ -899,7 +899,7 @@ func dispatcherCursorMove(params string) string {
 }
 
 func dispatcherSignal(params string) string {
-	signal, window := firstParam(params)
+	signal, window := firstParameter(params)
 	if signal == "" || !isBareLuaNumber(signal) {
 		return ""
 	}
@@ -911,8 +911,8 @@ func dispatcherSignal(params string) string {
 }
 
 func dispatcherSignalWindow(params string) string {
-	window, rest := firstParam(params)
-	signal, _ := firstParam(rest)
+	window, rest := firstParameter(params)
+	signal, _ := firstParameter(rest)
 	if signal == "" || !isBareLuaNumber(signal) {
 		return ""
 	}
@@ -924,7 +924,7 @@ func dispatcherSignalWindow(params string) string {
 }
 
 func dispatcherTagWindow(params string) string {
-	tag, window := firstParam(params)
+	tag, window := firstParameter(params)
 	if tag == "" {
 		return ""
 	}
@@ -971,8 +971,8 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 			return expr, true
 		}
 	case "fullscreenstate":
-		internal, rest := firstParam(params)
-		client, _ := firstParam(rest)
+		internal, rest := firstParameter(params)
+		client, _ := firstParameter(rest)
 		// hl.dsp.window.fullscreen_state requires both fields; -1 is "keep current"
 		if internal == "" {
 			internal = "-1"
@@ -1051,7 +1051,7 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 		}
 		return fmt.Sprintf(`hl.dsp.workspace.toggle_special(%s)`, strconv.Quote(params)), true
 	case "renameworkspace":
-		workspace, name := firstParam(params)
+		workspace, name := firstParameter(params)
 		if workspace != "" {
 			fields := []luaField{luaStringField("workspace", workspace)}
 			if name != "" {
@@ -1064,13 +1064,13 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 			return luaDispatcherTableCall("hl.dsp.workspace.move", luaStringField("monitor", params)), true
 		}
 	case "moveworkspacetomonitor":
-		workspace, monitor := firstParam(params)
+		workspace, monitor := firstParameter(params)
 		if workspace != "" && monitor != "" {
 			return luaDispatcherTableCall("hl.dsp.workspace.move", luaStringField("workspace", workspace), luaStringField("monitor", monitor)), true
 		}
 	case "swapactiveworkspaces":
-		monitor1, rest := firstParam(params)
-		monitor2, _ := firstParam(rest)
+		monitor1, rest := firstParameter(params)
+		monitor2, _ := firstParameter(rest)
 		if monitor1 != "" && monitor2 != "" {
 			return luaDispatcherTableCall("hl.dsp.workspace.swap_monitors", luaStringField("monitor1", monitor1), luaStringField("monitor2", monitor2)), true
 		}
@@ -1103,7 +1103,7 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 			return expr, true
 		}
 	case "alterzorder":
-		mode, window := firstParam(params)
+		mode, window := firstParameter(params)
 		if mode != "" {
 			fields := []luaField{luaStringField("mode", mode)}
 			if window != "" {
@@ -1112,8 +1112,8 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 			return luaDispatcherTableCall("hl.dsp.window.alter_zorder", fields...), true
 		}
 	case "setprop":
-		window, rest := firstParam(params)
-		prop, value := firstParam(rest)
+		window, rest := firstParameter(params)
+		prop, value := firstParameter(rest)
 		if window != "" && prop != "" && value != "" {
 			return luaDispatcherTableCall("hl.dsp.window.set_prop",
 				luaStringField("window", window),
@@ -1138,7 +1138,7 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 			return expr, true
 		}
 	case "dpms":
-		dpmsAction, monitor := firstParam(params)
+		dpmsAction, monitor := firstParameter(params)
 		switch dpmsAction {
 		case "":
 			return `hl.dsp.dpms({})`, true
@@ -1167,8 +1167,8 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 		}
 		return luaDispatcherTableCall("hl.dsp.pass", luaStringField("window", params)), true
 	case "sendshortcut":
-		mod, rest := firstParam(params)
-		key, window := firstParam(rest)
+		mod, rest := firstParameter(params)
+		key, window := firstParameter(rest)
 		if mod != "" && key != "" {
 			fields := []luaField{luaStringField("mods", mod), luaStringField("key", key)}
 			if window != "" {
@@ -1177,9 +1177,9 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 			return luaDispatcherTableCall("hl.dsp.send_shortcut", fields...), true
 		}
 	case "sendkeystate":
-		mod, rest := firstParam(params)
-		key, rest := firstParam(rest)
-		state, window := firstParam(rest)
+		mod, rest := firstParameter(params)
+		key, rest := firstParameter(rest)
+		state, window := firstParameter(rest)
 		if mod != "" && key != "" && state != "" {
 			fields := []luaField{luaStringField("mods", mod), luaStringField("key", key), luaStringField("state", state)}
 			if window != "" {
@@ -1224,7 +1224,7 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 		// 0.57 locks only the active group without all; 0.56 ignores the field
 		return luaDispatcherTableCall("hl.dsp.group.lock", luaBoolField("all", true), luaStringField("action", luaToggleActionValue(params))), true
 	case "lockactivegroup":
-		lockArg, window := firstParam(params)
+		lockArg, window := firstParameter(params)
 		if window != "" {
 			return luaDispatcherTableCall("hl.dsp.group.lock", luaStringField("action", luaToggleActionValue(lockArg)), luaStringField("window", window)), true
 		}
@@ -1251,7 +1251,7 @@ func luaActionStringFromHyprlangAction(action string) (string, bool) {
 // "dispatcher params" text. isRawLua reports that expr matched no known hl.*
 // shape and must be re-emitted verbatim as Lua on write-back.
 func luaExprToInternalAction(expr string) (action string, isRawLua bool) {
-	d, p := luaExprToDispatcherParams(expr)
+	d, p := dispatcherFromLua(expr)
 	if d == expr && p == "" {
 		return expr, true
 	}

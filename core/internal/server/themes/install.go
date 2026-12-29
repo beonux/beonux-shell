@@ -21,7 +21,7 @@ func HandleInstall(conn *ipc.ConnWriter, req ipc.Request) {
 		return
 	}
 
-	theme, err := registry.GetOrRefresh(idOrName)
+	theme, err := registry.FindOrRefresh(idOrName)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -33,7 +33,7 @@ func HandleInstall(conn *ipc.ConnWriter, req ipc.Request) {
 		return
 	}
 
-	registryThemeDir := registry.GetThemeDir(theme.SourceDir)
+	registryThemeDir := registry.ThemeDir(theme.SourceDir)
 	if err := manager.Install(*theme, registryThemeDir); err != nil {
 		conn.RespondError(req.ID, fmt.Sprintf("failed to install theme: %v", err))
 		return

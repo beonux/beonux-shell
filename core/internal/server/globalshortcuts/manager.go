@@ -128,7 +128,7 @@ func (m *Manager) Cancel(token string) error {
 	return nil
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 
@@ -230,7 +230,7 @@ func (m *Manager) notifyRebinder(app App) {
 }
 
 func (m *Manager) publish() {
-	m.subscribers.Publish(m.GetState())
+	m.subscribers.Publish(m.State())
 }
 
 func (m *Manager) appIndexLocked(appID string) int {

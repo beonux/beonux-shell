@@ -58,7 +58,7 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	conn.Respond(req.ID, manager.GetState())
+	conn.Respond(req.ID, manager.State())
 }
 
 func handleMPRISPublish(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
@@ -67,7 +67,7 @@ func handleMPRISPublish(conn *ipc.ConnWriter, req ipc.Request, manager *Manager)
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
-	snapshot, err := playerSnapshotFromParams(req.Params)
+	snapshot, err := playerSnapshotFrom(req.Params)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -79,7 +79,7 @@ func handleMPRISPublish(conn *ipc.ConnWriter, req ipc.Request, manager *Manager)
 	conn.Respond(req.ID, models.SuccessResult{Success: true, Message: "MPRIS state published"})
 }
 
-func playerSnapshotFromParams(values map[string]any) (PlayerSnapshot, error) {
+func playerSnapshotFrom(values map[string]any) (PlayerSnapshot, error) {
 	var snapshot PlayerSnapshot
 	var err error
 	if snapshot.Enabled, err = params.Bool(values, "enabled"); err != nil {
@@ -100,10 +100,10 @@ func playerSnapshotFromParams(values map[string]any) (PlayerSnapshot, error) {
 	if snapshot.Album, err = params.String(values, "album"); err != nil {
 		return PlayerSnapshot{}, err
 	}
-	if snapshot.Length, err = int64Param(values, "length"); err != nil {
+	if snapshot.Length, err = int64Value(values, "length"); err != nil {
 		return PlayerSnapshot{}, err
 	}
-	if snapshot.Position, err = int64Param(values, "position"); err != nil {
+	if snapshot.Position, err = int64Value(values, "position"); err != nil {
 		return PlayerSnapshot{}, err
 	}
 	if snapshot.CanControl, err = params.Bool(values, "canControl"); err != nil {
@@ -127,7 +127,7 @@ func playerSnapshotFromParams(values map[string]any) (PlayerSnapshot, error) {
 	return snapshot, nil
 }
 
-func int64Param(values map[string]any, key string) (int64, error) {
+func int64Value(values map[string]any, key string) (int64, error) {
 	value, ok := values[key]
 	if !ok {
 		return 0, fmt.Errorf("missing or invalid '%s' parameter", key)

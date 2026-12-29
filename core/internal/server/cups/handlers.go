@@ -77,7 +77,7 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetPrinters(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	printers, err := manager.GetPrinters()
+	printers, err := manager.Printers()
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -92,7 +92,7 @@ func handleGetJobs(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 		return
 	}
 
-	jobs, err := manager.GetJobs(printerName, "not-completed")
+	jobs, err := manager.Jobs(printerName, "not-completed")
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -163,7 +163,7 @@ func handleSubscribe(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetDevices(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	devices, err := manager.GetDevices()
+	devices, err := manager.Devices()
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -172,7 +172,7 @@ func handleGetDevices(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetPPDs(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	ppds, err := manager.GetPPDs()
+	ppds, err := manager.PPDs()
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -181,7 +181,7 @@ func handleGetPPDs(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetClasses(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	classes, err := manager.GetClasses()
+	classes, err := manager.Classes()
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -451,7 +451,7 @@ func handleTestConnection(conn *ipc.ConnWriter, req ipc.Request, manager *Manage
 	port := params.IntOpt(req.Params, "port", 631)
 	protocol := params.StringOpt(req.Params, "protocol", "ipp")
 
-	result, err := manager.TestRemotePrinter(host, port, protocol)
+	result, err := manager.CheckRemotePrinter(host, port, protocol)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return

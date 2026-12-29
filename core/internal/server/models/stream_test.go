@@ -18,7 +18,7 @@ type stubManager struct {
 
 func (m *stubManager) Subscribe(id string) chan int       { return m.broker.Subscribe(id) }
 func (m *stubManager) Unsubscribe(id string, ch chan int) { m.broker.Unsubscribe(id, ch) }
-func (m *stubManager) GetState() int                      { return m.state }
+func (m *stubManager) State() int                         { return m.state }
 
 func TestStreamMappedSubscription_IncludeIDAndUnsubscribe(t *testing.T) {
 	mgr := &stubManager{state: 10}

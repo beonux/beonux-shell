@@ -102,7 +102,7 @@ func (h *HttpAdapter) SendRequest(url string, req *Request, additionalResponseDa
 	return ippResp, nil
 }
 
-func (h *HttpAdapter) GetHttpUri(namespace string, object any) string {
+func (h *HttpAdapter) HttpUri(namespace string, object any) string {
 	proto := "http"
 	if h.useTLS {
 		proto = "https"
@@ -121,7 +121,7 @@ func (h *HttpAdapter) GetHttpUri(namespace string, object any) string {
 	return uri
 }
 
-func (h *HttpAdapter) TestConnection() error {
+func (h *HttpAdapter) CheckConnection() error {
 	conn, err := net.Dial("tcp", net.JoinHostPort(h.host, fmt.Sprintf("%d", h.port)))
 	if err != nil {
 		return err

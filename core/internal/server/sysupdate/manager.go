@@ -145,7 +145,7 @@ func (m *Manager) nextCheckLocked() int64 {
 	return max(m.state.LastCheckUnix+interval, now+startupGraceSeconds)
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	return cloneState(m.state)
@@ -754,7 +754,7 @@ func (m *Manager) notifier() {
 		case <-m.stopChan:
 			return
 		case <-m.notifyDirty:
-			state := m.GetState()
+			state := m.State()
 			m.subscribers.PublishLatest(state)
 			if state.Phase != PhaseUpgrading {
 				continue
@@ -772,7 +772,7 @@ func (m *Manager) notifier() {
 func (m *Manager) publishPending() {
 	select {
 	case <-m.notifyDirty:
-		m.subscribers.PublishLatest(m.GetState())
+		m.subscribers.PublishLatest(m.State())
 	default:
 	}
 }

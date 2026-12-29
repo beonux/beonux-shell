@@ -86,9 +86,9 @@ func dispatch(req ipc.Request) (any, error) {
 	case "fcitx5.currentIM":
 		return currentIM()
 	case "fcitx5.getGroups":
-		return getGroups()
+		return readGroups()
 	case "fcitx5.getGroup":
-		return withName(req, getGroup)
+		return withName(req, readGroup)
 	case "fcitx5.setGroup":
 		return setGroup(req)
 	case "fcitx5.addGroup":
@@ -106,13 +106,13 @@ func dispatch(req ipc.Request) (any, error) {
 	case "fcitx5.availableLayouts":
 		return availableLayouts()
 	case "fcitx5.getAddons":
-		return getAddons()
+		return readAddons()
 	case "fcitx5.setAddonEnabled":
 		return setAddonEnabled(req)
 	case "fcitx5.restart":
 		return restart()
 	case "fcitx5.getConfig":
-		return getConfig(req)
+		return currentConfig(req)
 	case "fcitx5.setConfig":
 		return setConfig(req)
 	default:
@@ -185,7 +185,7 @@ func currentIM() (any, error) {
 	return map[string]any{"name": name}, nil
 }
 
-func getGroups() (any, error) {
+func readGroups() (any, error) {
 	names, err := groupNames()
 	if err != nil {
 		return nil, err
@@ -197,7 +197,7 @@ func getGroups() (any, error) {
 	return map[string]any{"groups": names, "current": cur}, nil
 }
 
-func getGroup(name string) (any, error) {
+func readGroup(name string) (any, error) {
 	defaultLayout, raw, err := groupInfo(name)
 	if err != nil {
 		return nil, err
@@ -357,7 +357,7 @@ func fetchConfig(uri string) (map[string]any, Schema, error) {
 	return typed, schema, nil
 }
 
-func getConfig(req ipc.Request) (any, error) {
+func currentConfig(req ipc.Request) (any, error) {
 	uri, err := configURI(req)
 	if err != nil {
 		return nil, err
@@ -389,7 +389,7 @@ func setConfig(req ipc.Request) (any, error) {
 	return ok(call("SetConfig", uri, payload))
 }
 
-func getAddons() (any, error) {
+func readAddons() (any, error) {
 	c, err := call("GetAddonsV2")
 	if err != nil {
 		return nil, err

@@ -109,7 +109,7 @@ func TestDDCBackend_GetDevicesReportsRequestedBrightness(t *testing.T) {
 	}
 	b.devices.Store(id, &ddcDevice{bus: 9001, max: 200, lastBrightness: 100})
 	reported := func() [2]int {
-		devices, err := b.GetDevices()
+		devices, err := b.Devices()
 		require.NoError(t, err)
 		require.Len(t, devices, 1)
 		return [2]int{devices[0].Current, devices[0].CurrentPercent}

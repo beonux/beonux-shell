@@ -507,7 +507,7 @@ func TestFailedRestorePutsSharedRepositoryBack(t *testing.T) {
 			lock, err := manager.lockStore().Load()
 			require.NoError(t, err)
 			require.Equal(t, base, lock.Plugins["other"].Commit)
-			require.Equal(t, base, headOf(t, filepath.Join(manager.pluginsDir, ".repos", manager.getRepoName(suite))))
+			require.Equal(t, base, headOf(t, filepath.Join(manager.pluginsDir, ".repos", manager.repoName(suite))))
 		})
 	}
 }
@@ -887,7 +887,7 @@ func TestUpdateCheckByNameUsesTheLockedRepository(t *testing.T) {
 	_, _, err := manager.HasUpdates("Mono Name", nil)
 
 	require.NoError(t, err)
-	assert.Equal(t, filepath.Join(pluginsDir, ".repos", manager.getRepoName(repo)), checked)
+	assert.Equal(t, filepath.Join(pluginsDir, ".repos", manager.repoName(repo)), checked)
 }
 
 func TestWriteToAnIDInTwoAppsIsRefused(t *testing.T) {

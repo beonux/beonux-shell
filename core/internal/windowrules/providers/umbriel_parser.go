@@ -792,7 +792,7 @@ func NewUmbrielWritableProvider(configDir string) *UmbrielWritableProvider {
 
 func (p *UmbrielWritableProvider) Name() string { return "umbriel" }
 
-func (p *UmbrielWritableProvider) GetOverridePath() string {
+func (p *UmbrielWritableProvider) OverridePath() string {
 	return umbrielDMSRulesPath(p.configDir)
 }
 
@@ -810,7 +810,7 @@ func (p *UmbrielWritableProvider) ReorderRules(ids []string) error {
 	return windowrules.Reorder(p, ids)
 }
 
-func (p *UmbrielWritableProvider) GetRuleSet() (*windowrules.RuleSet, error) {
+func (p *UmbrielWritableProvider) RuleSet() (*windowrules.RuleSet, error) {
 	result, err := ParseUmbrielWindowRules(p.configDir)
 	if err != nil {
 		return nil, err
@@ -825,7 +825,7 @@ func (p *UmbrielWritableProvider) GetRuleSet() (*windowrules.RuleSet, error) {
 }
 
 func (p *UmbrielWritableProvider) LoadDMSRules() ([]windowrules.WindowRule, error) {
-	rulesPath := p.GetOverridePath()
+	rulesPath := p.OverridePath()
 	data, err := os.ReadFile(rulesPath)
 	if os.IsNotExist(err) {
 		return []windowrules.WindowRule{}, nil
@@ -961,7 +961,7 @@ func umbrielWriteTarget(path string) string {
 }
 
 func (p *UmbrielWritableProvider) WriteDMSRules(rules []windowrules.WindowRule) error {
-	rulesPath := p.GetOverridePath()
+	rulesPath := p.OverridePath()
 	target := umbrielWriteTarget(rulesPath)
 	dir := filepath.Dir(target)
 	if err := os.MkdirAll(dir, 0o755); err != nil {

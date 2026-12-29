@@ -91,7 +91,7 @@ func (m *Manager) WatchWatcherOwner() {
 
 	m.wg.Go(func() {
 		defer m.conn.RemoveSignal(ch)
-		hadOwner := m.getNameOwner(sniWatcherDest) != ""
+		hadOwner := m.nameOwner(sniWatcherDest) != ""
 		for {
 			select {
 			case <-m.stopChan:

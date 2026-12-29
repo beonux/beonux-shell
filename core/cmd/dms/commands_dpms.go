@@ -20,7 +20,7 @@ var dpmsOnCmd = &cobra.Command{
 		if len(args) != 0 {
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
-		return getDPMSOutputs(), cobra.ShellCompDirectiveNoFileComp
+		return dpmsOutputs(), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: runDPMSOn,
 }
@@ -33,7 +33,7 @@ var dpmsOffCmd = &cobra.Command{
 		if len(args) != 0 {
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
-		return getDPMSOutputs(), cobra.ShellCompDirectiveNoFileComp
+		return dpmsOutputs(), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: runDPMSOff,
 }
@@ -83,7 +83,7 @@ func runDPMSOff(cmd *cobra.Command, args []string) {
 	}
 }
 
-func getDPMSOutputs() []string {
+func dpmsOutputs() []string {
 	client, err := newDPMSClient()
 	if err != nil {
 		return nil

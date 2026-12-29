@@ -174,12 +174,12 @@ func (p *HyprlandWritableProvider) Name() string {
 	return "hyprland"
 }
 
-func (p *HyprlandWritableProvider) GetOverridePath() string {
+func (p *HyprlandWritableProvider) OverridePath() string {
 	expanded, _ := utils.ExpandPath(p.configDir)
 	return filepath.Join(expanded, "dms", "windowrules.lua")
 }
 
-func (p *HyprlandWritableProvider) GetRuleSet() (*windowrules.RuleSet, error) {
+func (p *HyprlandWritableProvider) RuleSet() (*windowrules.RuleSet, error) {
 	result, err := ParseHyprlandWindowRules(p.configDir)
 	if err != nil {
 		return nil, err
@@ -419,7 +419,7 @@ func formatLuaManagedHyprRule(rule windowrules.WindowRule) []string {
 }
 
 func (p *HyprlandWritableProvider) LoadDMSRules() ([]windowrules.WindowRule, error) {
-	luaPath := p.GetOverridePath()
+	luaPath := p.OverridePath()
 	data, err := os.ReadFile(luaPath)
 	if os.IsNotExist(err) {
 		return []windowrules.WindowRule{}, nil
@@ -499,7 +499,7 @@ func (p *HyprlandWritableProvider) loadDMSRulesFromLua(data []byte, rulesPath st
 }
 
 func (p *HyprlandWritableProvider) WriteDMSRules(rules []windowrules.WindowRule) error {
-	rulesPath := p.GetOverridePath()
+	rulesPath := p.OverridePath()
 
 	if err := os.MkdirAll(filepath.Dir(rulesPath), 0755); err != nil {
 		return err
@@ -766,7 +766,7 @@ func splitTopLevelCommaLua(s string) []string {
 	return out
 }
 
-func splitLuaKeyVal(seg string) (key, val string, ok bool) {
+func splitLuaKeyValue(seg string) (key, val string, ok bool) {
 	seg = strings.TrimSpace(seg)
 	if seg == "" {
 		return "", "", false
@@ -847,7 +847,7 @@ func luaBoolLike(s string) (val bool, ok bool) {
 func parseMatchLua(val string, m *windowrules.MatchCriteria) {
 	body := trimOuterBraces(val)
 	for _, seg := range splitTopLevelCommaLua(body) {
-		if k, v, ok := splitLuaKeyVal(seg); ok {
+		if k, v, ok := splitLuaKeyValue(seg); ok {
 			applyLuaMatchKey(m, strings.TrimSpace(strings.ToLower(k)), v)
 		}
 	}
@@ -1106,7 +1106,7 @@ func parseHlWindowRuleLuaTable(inner string) (*windowrules.Actions, windowrules.
 	haveActions := false
 
 	for _, seg := range splitTopLevelCommaLua(body) {
-		k, v, ok := splitLuaKeyVal(seg)
+		k, v, ok := splitLuaKeyValue(seg)
 		if !ok {
 			continue
 		}

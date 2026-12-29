@@ -32,7 +32,7 @@ func newIpClient() *IpClient {
 
 func (c *IpClient) Subscribe(id string) chan Location {
 	ch := make(chan Location, 1)
-	if location, err := c.GetLocation(); err == nil {
+	if location, err := c.Location(); err == nil {
 		ch <- location
 	}
 	return ch
@@ -42,7 +42,7 @@ func (c *IpClient) Unsubscribe(id string) {}
 
 func (c *IpClient) Close() {}
 
-func (c *IpClient) GetLocation() (Location, error) {
+func (c *IpClient) Location() (Location, error) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.currLocation.known() {

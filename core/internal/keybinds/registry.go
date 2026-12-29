@@ -62,7 +62,7 @@ func (r *Registry) List() []string {
 
 var defaultRegistry = NewRegistry()
 
-func GetDefaultRegistry() *Registry {
+func DefaultRegistry() *Registry {
 	return defaultRegistry
 }
 

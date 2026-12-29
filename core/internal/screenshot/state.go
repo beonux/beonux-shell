@@ -11,7 +11,7 @@ type PersistentState struct {
 	LastRegion Region `json:"last_region"`
 }
 
-func getStateFilePath() string {
+func stateFilePath() string {
 	cacheDir, err := os.UserCacheDir()
 	if err != nil {
 		cacheDir = path.Join(os.Getenv("HOME"), ".cache")
@@ -20,7 +20,7 @@ func getStateFilePath() string {
 }
 
 func LoadState() (*PersistentState, error) {
-	path := getStateFilePath()
+	path := stateFilePath()
 	data, err := os.ReadFile(path)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -37,7 +37,7 @@ func LoadState() (*PersistentState, error) {
 }
 
 func SaveState(state *PersistentState) error {
-	path := getStateFilePath()
+	path := stateFilePath()
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
@@ -50,7 +50,7 @@ func SaveState(state *PersistentState) error {
 	return os.WriteFile(path, data, 0o644)
 }
 
-func GetLastRegion() Region {
+func LastRegion() Region {
 	state, err := LoadState()
 	if err != nil {
 		return Region{}

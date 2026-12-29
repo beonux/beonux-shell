@@ -219,7 +219,7 @@ func TestReadinessReportsTimeoutWithoutUI(t *testing.T) {
 func TestReadinessLogsNotificationFailure(t *testing.T) {
 	t.Setenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent")
 	var output bytes.Buffer
-	logger := log.GetLogger()
+	logger := log.SharedLogger()
 	level := logger.GetLevel()
 	logger.SetOutput(&output)
 	log.SetLevel("warn")

@@ -66,7 +66,7 @@ func TestValidateTestConnectionParams(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			err := validateTestConnectionParams(tt.host, tt.port, tt.protocol)
+			err := validateConnection(tt.host, tt.port, tt.protocol)
 			if tt.wantErr == "" {
 				assert.NoError(t, err)
 			} else {
@@ -134,7 +134,7 @@ func TestManager_TestRemotePrinter_IPP(t *testing.T) {
 				return tt.probeRet, tt.probeErr
 			}
 
-			result, err := m.TestRemotePrinter("192.168.0.5", 631, tt.protocol)
+			result, err := m.CheckRemotePrinter("192.168.0.5", 631, tt.protocol)
 			if tt.probeErr != nil {
 				assert.Error(t, err)
 				return
@@ -161,13 +161,13 @@ func TestManager_TestRemotePrinter_NonIPPProtocol(t *testing.T) {
 		return nil, errors.New("connection refused")
 	}
 
-	info, err := m.TestRemotePrinter("192.168.0.5", 9100, "socket")
+	info, err := m.CheckRemotePrinter("192.168.0.5", 9100, "socket")
 	assert.NoError(t, err)
 	assert.False(t, info.Reachable)
 	assert.Contains(t, info.Error, "192.168.0.5:9100")
 	assert.False(t, probeCalled, "probe function should not be called for socket protocol")
 
-	info, err = m.TestRemotePrinter("192.168.0.5", 515, "lpd")
+	info, err = m.CheckRemotePrinter("192.168.0.5", 515, "lpd")
 	assert.NoError(t, err)
 	assert.False(t, info.Reachable)
 	assert.False(t, probeCalled, "probe function should not be called for lpd protocol")
@@ -182,7 +182,7 @@ func TestManager_TestRemotePrinter_NonIPPReachable(t *testing.T) {
 		return client, nil
 	}
 
-	info, err := m.TestRemotePrinter("192.168.0.5", 9100, "socket")
+	info, err := m.CheckRemotePrinter("192.168.0.5", 9100, "socket")
 	assert.NoError(t, err)
 	assert.True(t, info.Reachable)
 	assert.Equal(t, "socket://192.168.0.5:9100", info.URI)

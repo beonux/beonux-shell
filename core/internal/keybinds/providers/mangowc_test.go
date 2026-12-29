@@ -134,7 +134,7 @@ bind=ALT+SHIFT,X,incgaps,1
 	}
 
 	provider := NewMangoWCProvider(tmpDir)
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -343,7 +343,7 @@ func TestMangoWCCheatSheetFirstBindWins(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	sheet, err := NewMangoWCProvider(tmpDir).GetCheatSheet()
+	sheet, err := NewMangoWCProvider(tmpDir).CheatSheet()
 	if err != nil {
 		t.Fatal(err)
 	}

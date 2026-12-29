@@ -9,6 +9,8 @@ import (
 // count: with commit.gpgsign on, go-git refuses to commit without a signer.
 //
 // Name asked for by go test
+//
+// Name asked for by go test.
 func TestMain(m *testing.M) {
 	home, err := os.MkdirTemp("", "plugins-home")
 	if err != nil {

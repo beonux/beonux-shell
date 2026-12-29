@@ -14,7 +14,7 @@ func (m *Manager) LyricsProvider(pluginID string) (LyricsProvider, bool) {
 	if err != nil || path == "" {
 		return LyricsProvider{}, false
 	}
-	manifest := m.getPluginManifest(path)
+	manifest := m.readPluginManifest(path)
 	if manifest == nil || manifest.Lyrics == nil || manifest.Lyrics.Command == "" {
 		return LyricsProvider{}, false
 	}

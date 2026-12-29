@@ -88,10 +88,10 @@ func TestUpdateMultiRegistry(t *testing.T) {
 		}
 	}
 
-	if dir := r.GetThemeDir("two"); dir != base+"/extra/themes/two" {
+	if dir := r.ThemeDir("two"); dir != base+"/extra/themes/two" {
 		t.Fatalf("expected theme dir under extra registry, got %q", dir)
 	}
-	if path := r.GetThemeSourcePath("one"); path != base+"/official/themes/one/theme.json" {
+	if path := r.ThemeSourcePath("one"); path != base+"/official/themes/one/theme.json" {
 		t.Fatalf("expected theme source under official registry, got %q", path)
 	}
 }

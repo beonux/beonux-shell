@@ -35,12 +35,12 @@ func (_m *MockVersionFetcher) EXPECT() *MockVersionFetcher_Expecter {
 	return &MockVersionFetcher_Expecter{mock: &_m.Mock}
 }
 
-// GetCurrentVersion provides a mock function for the type MockVersionFetcher
-func (_mock *MockVersionFetcher) GetCurrentVersion(dmsPath string) (string, error) {
+// CurrentVersion provides a mock function for the type MockVersionFetcher
+func (_mock *MockVersionFetcher) CurrentVersion(dmsPath string) (string, error) {
 	ret := _mock.Called(dmsPath)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetCurrentVersion")
+		panic("no return value specified for CurrentVersion")
 	}
 
 	var r0 string
@@ -61,18 +61,18 @@ func (_mock *MockVersionFetcher) GetCurrentVersion(dmsPath string) (string, erro
 	return r0, r1
 }
 
-// MockVersionFetcher_GetCurrentVersion_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCurrentVersion'
-type MockVersionFetcher_GetCurrentVersion_Call struct {
+// MockVersionFetcher_CurrentVersion_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CurrentVersion'
+type MockVersionFetcher_CurrentVersion_Call struct {
 	*mock.Call
 }
 
-// GetCurrentVersion is a helper method to define mock.On call
+// CurrentVersion is a helper method to define mock.On call
 //   - dmsPath string
-func (_e *MockVersionFetcher_Expecter) GetCurrentVersion(dmsPath any) *MockVersionFetcher_GetCurrentVersion_Call {
-	return &MockVersionFetcher_GetCurrentVersion_Call{Call: _e.mock.On("GetCurrentVersion", dmsPath)}
+func (_e *MockVersionFetcher_Expecter) CurrentVersion(dmsPath any) *MockVersionFetcher_CurrentVersion_Call {
+	return &MockVersionFetcher_CurrentVersion_Call{Call: _e.mock.On("CurrentVersion", dmsPath)}
 }
 
-func (_c *MockVersionFetcher_GetCurrentVersion_Call) Run(run func(dmsPath string)) *MockVersionFetcher_GetCurrentVersion_Call {
+func (_c *MockVersionFetcher_CurrentVersion_Call) Run(run func(dmsPath string)) *MockVersionFetcher_CurrentVersion_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 string
 		if args[0] != nil {
@@ -85,22 +85,22 @@ func (_c *MockVersionFetcher_GetCurrentVersion_Call) Run(run func(dmsPath string
 	return _c
 }
 
-func (_c *MockVersionFetcher_GetCurrentVersion_Call) Return(s string, err error) *MockVersionFetcher_GetCurrentVersion_Call {
+func (_c *MockVersionFetcher_CurrentVersion_Call) Return(s string, err error) *MockVersionFetcher_CurrentVersion_Call {
 	_c.Call.Return(s, err)
 	return _c
 }
 
-func (_c *MockVersionFetcher_GetCurrentVersion_Call) RunAndReturn(run func(dmsPath string) (string, error)) *MockVersionFetcher_GetCurrentVersion_Call {
+func (_c *MockVersionFetcher_CurrentVersion_Call) RunAndReturn(run func(dmsPath string) (string, error)) *MockVersionFetcher_CurrentVersion_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetLatestVersion provides a mock function for the type MockVersionFetcher
-func (_mock *MockVersionFetcher) GetLatestVersion(dmsPath string) (string, error) {
+// LatestVersion provides a mock function for the type MockVersionFetcher
+func (_mock *MockVersionFetcher) LatestVersion(dmsPath string) (string, error) {
 	ret := _mock.Called(dmsPath)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetLatestVersion")
+		panic("no return value specified for LatestVersion")
 	}
 
 	var r0 string
@@ -121,18 +121,18 @@ func (_mock *MockVersionFetcher) GetLatestVersion(dmsPath string) (string, error
 	return r0, r1
 }
 
-// MockVersionFetcher_GetLatestVersion_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetLatestVersion'
-type MockVersionFetcher_GetLatestVersion_Call struct {
+// MockVersionFetcher_LatestVersion_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'LatestVersion'
+type MockVersionFetcher_LatestVersion_Call struct {
 	*mock.Call
 }
 
-// GetLatestVersion is a helper method to define mock.On call
+// LatestVersion is a helper method to define mock.On call
 //   - dmsPath string
-func (_e *MockVersionFetcher_Expecter) GetLatestVersion(dmsPath any) *MockVersionFetcher_GetLatestVersion_Call {
-	return &MockVersionFetcher_GetLatestVersion_Call{Call: _e.mock.On("GetLatestVersion", dmsPath)}
+func (_e *MockVersionFetcher_Expecter) LatestVersion(dmsPath any) *MockVersionFetcher_LatestVersion_Call {
+	return &MockVersionFetcher_LatestVersion_Call{Call: _e.mock.On("LatestVersion", dmsPath)}
 }
 
-func (_c *MockVersionFetcher_GetLatestVersion_Call) Run(run func(dmsPath string)) *MockVersionFetcher_GetLatestVersion_Call {
+func (_c *MockVersionFetcher_LatestVersion_Call) Run(run func(dmsPath string)) *MockVersionFetcher_LatestVersion_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 string
 		if args[0] != nil {
@@ -145,12 +145,12 @@ func (_c *MockVersionFetcher_GetLatestVersion_Call) Run(run func(dmsPath string)
 	return _c
 }
 
-func (_c *MockVersionFetcher_GetLatestVersion_Call) Return(s string, err error) *MockVersionFetcher_GetLatestVersion_Call {
+func (_c *MockVersionFetcher_LatestVersion_Call) Return(s string, err error) *MockVersionFetcher_LatestVersion_Call {
 	_c.Call.Return(s, err)
 	return _c
 }
 
-func (_c *MockVersionFetcher_GetLatestVersion_Call) RunAndReturn(run func(dmsPath string) (string, error)) *MockVersionFetcher_GetLatestVersion_Call {
+func (_c *MockVersionFetcher_LatestVersion_Call) RunAndReturn(run func(dmsPath string) (string, error)) *MockVersionFetcher_LatestVersion_Call {
 	_c.Call.Return(run)
 	return _c
 }

@@ -60,7 +60,7 @@ func NewFileLogger() (*FileLogger, error) {
 	return logger, nil
 }
 
-func (l *FileLogger) GetLogPath() string {
+func (l *FileLogger) LogPath() string {
 	return l.logPath
 }
 

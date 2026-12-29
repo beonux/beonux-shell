@@ -149,7 +149,7 @@ func TestManager_NotifySubscribersNonBlocking(t *testing.T) {
 func TestManager_GetStateNilState(t *testing.T) {
 	m := &Manager{}
 
-	s := m.GetState()
+	s := m.State()
 	assert.NotNil(t, s.Outputs)
 	assert.Equal(t, uint32(0), s.Serial)
 }

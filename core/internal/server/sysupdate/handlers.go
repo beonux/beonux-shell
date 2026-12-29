@@ -12,7 +12,7 @@ import (
 func HandleRequest(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 	switch req.Method {
 	case "sysupdate.getState":
-		conn.Respond(req.ID, m.GetState())
+		conn.Respond(req.ID, m.State())
 	case "sysupdate.refresh":
 		force := params.BoolOpt(req.Params, "force", false)
 		background := params.BoolOpt(req.Params, "background", false)
@@ -21,12 +21,12 @@ func HandleRequest(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request, m
 			m.SetExcluded(stringSliceOpt(req.Params, "excluded"))
 		}
 		m.Refresh(RefreshOptions{Force: force, Background: background})
-		conn.Respond(req.ID, m.GetState())
+		conn.Respond(req.ID, m.State())
 	case "sysupdate.upgrade":
 		handleUpgrade(conn, req, m)
 	case "sysupdate.cancel":
 		m.Cancel()
-		conn.Respond(req.ID, m.GetState())
+		conn.Respond(req.ID, m.State())
 	case "sysupdate.acquire":
 		m.Acquire(ctx, conn)
 		conn.Respond(req.ID, models.SuccessResult{Success: true})
@@ -40,7 +40,7 @@ func HandleRequest(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request, m
 		conn.Respond(req.ID, hostRepoStatus())
 	case "sysupdate.setExcluded":
 		m.SetExcluded(stringSliceOpt(req.Params, "excluded"))
-		conn.Respond(req.ID, m.GetState())
+		conn.Respond(req.ID, m.State())
 	case "sysupdate.setInterval":
 		seconds, err := params.Int(req.Params, "seconds")
 		if err != nil {
@@ -48,7 +48,7 @@ func HandleRequest(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request, m
 			return
 		}
 		m.SetInterval(seconds)
-		conn.Respond(req.ID, m.GetState())
+		conn.Respond(req.ID, m.State())
 	default:
 		conn.RespondError(req.ID, "unknown method: "+req.Method)
 	}
@@ -70,7 +70,7 @@ func handleUpgrade(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
-	conn.Respond(req.ID, m.GetState())
+	conn.Respond(req.ID, m.State())
 }
 
 type RepoStatus struct {
@@ -82,7 +82,7 @@ const repoMigrateCommand = "dms migrate dux"
 
 // Per call and file stats only: the shell asks once per connect.
 func hostRepoStatus() RepoStatus {
-	osInfo, err := distros.GetOSInfo()
+	osInfo, err := distros.ReadOSInfo()
 	if err != nil {
 		return repoStatus(nil)
 	}

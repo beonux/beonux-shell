@@ -133,7 +133,7 @@ func (m *Manager) updateState() {
 	allDevices := make([]Device, 0)
 
 	if m.nativeReady && m.nativeBackend != nil {
-		devices, err := m.nativeBackend.GetDevices()
+		devices, err := m.nativeBackend.Devices()
 		if err != nil {
 			log.Debugf("Failed to get native backend devices: %v", err)
 		}
@@ -143,7 +143,7 @@ func (m *Manager) updateState() {
 	}
 
 	if m.ddcReady && m.ddcBackend != nil {
-		devices, err := m.ddcBackend.GetDevices()
+		devices, err := m.ddcBackend.Devices()
 		if err != nil {
 			log.Debugf("Failed to get DDC devices: %v", err)
 		}
@@ -297,7 +297,7 @@ func (m *Manager) setViaSysfsWithLogindWithExponent(deviceID string, percent int
 	subsystem := parts[0]
 	name := parts[1]
 
-	dev, err := m.sysfsBackend.GetDevice(deviceID)
+	dev, err := m.sysfsBackend.DeviceByID(deviceID)
 	if err != nil {
 		return err
 	}

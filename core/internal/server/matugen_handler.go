@@ -61,7 +61,7 @@ func handleMatugenQueue(conn *ipc.ConnWriter, req ipc.Request) {
 	opts := matugenQueueOptions(req)
 	wait := req.GetOr("wait", true)
 
-	queue := matugen.GetQueue()
+	queue := matugen.SharedQueue()
 	resultCh := queue.Submit(opts)
 
 	if !wait {
@@ -98,7 +98,7 @@ func handleMatugenQueue(conn *ipc.ConnWriter, req ipc.Request) {
 }
 
 func handleMatugenStatus(conn *ipc.ConnWriter, req ipc.Request) {
-	queue := matugen.GetQueue()
+	queue := matugen.SharedQueue()
 	conn.Respond(req.ID, map[string]bool{
 		"running":        queue.IsRunning(),
 		"pending":        queue.HasPending(),

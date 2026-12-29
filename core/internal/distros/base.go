@@ -204,7 +204,7 @@ func (b *BaseDistribution) detectDMS() deps.Dependency {
 		status = deps.StatusInstalled
 
 		// Only get current version, don't check for updates (lazy loading)
-		current, err := version.GetCurrentDMSVersion()
+		current, err := version.CurrentDMSVersion()
 		if err == nil {
 			currentVersion = current
 		}

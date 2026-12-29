@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 )
 
-func GetDBPath() (string, error) {
+func DatabasePath() (string, error) {
 	cacheDir, err := os.UserCacheDir()
 	if err != nil {
 		homeDir, err := os.UserHomeDir()

@@ -525,7 +525,7 @@ func (m *Manager) notifySubscribers() {
 	}
 }
 
-func (m *Manager) GetState() BluetoothState {
+func (m *Manager) State() BluetoothState {
 	return m.snapshotState()
 }
 

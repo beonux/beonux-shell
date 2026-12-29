@@ -149,7 +149,7 @@ func (b *testHotspotBackend) StopHotspot() error {
 	return nil
 }
 
-func (b *testHotspotBackend) GetHotspotSecrets() (string, error) {
+func (b *testHotspotBackend) HotspotSecrets() (string, error) {
 	b.getSecretsCalled = true
 	return b.secrets, nil
 }
@@ -170,7 +170,7 @@ func TestManager_HotspotUnsupportedBackend(t *testing.T) {
 	manager := NewTestManager(backend, &NetworkState{})
 	assert.NoError(t, manager.syncStateFromBackend())
 
-	state := manager.GetState()
+	state := manager.State()
 	assert.False(t, state.HotspotSupported)
 	assert.False(t, state.HotspotAvailable)
 	assert.False(t, state.HotspotConfigured)
@@ -183,7 +183,7 @@ func TestManager_HotspotUnsupportedBackend(t *testing.T) {
 	assert.ErrorIs(t, manager.StartHotspot(), ErrHotspotNotSupported)
 	assert.ErrorIs(t, manager.StopHotspot(), ErrHotspotNotSupported)
 
-	_, err = manager.GetHotspotSecrets()
+	_, err = manager.HotspotSecrets()
 	assert.ErrorIs(t, err, ErrHotspotNotSupported)
 }
 
@@ -206,7 +206,7 @@ func TestManager_HotspotSupportedBackend(t *testing.T) {
 	assert.True(t, backend.configureCalled)
 	assert.Equal(t, req, backend.configureReq)
 
-	state := manager.GetState()
+	state := manager.State()
 	assert.True(t, state.HotspotSupported)
 	assert.True(t, state.HotspotAvailable)
 	assert.True(t, state.HotspotConfigured)
@@ -217,15 +217,15 @@ func TestManager_HotspotSupportedBackend(t *testing.T) {
 	err = manager.StartHotspot()
 	assert.NoError(t, err)
 	assert.True(t, backend.startCalled)
-	assert.True(t, manager.GetState().HotspotEnabled)
+	assert.True(t, manager.State().HotspotEnabled)
 
 	err = manager.StopHotspot()
 	assert.NoError(t, err)
 	assert.True(t, backend.stopCalled)
-	assert.False(t, manager.GetState().HotspotEnabled)
+	assert.False(t, manager.State().HotspotEnabled)
 
 	backend.secrets = "hunter2-password"
-	password, err := manager.GetHotspotSecrets()
+	password, err := manager.HotspotSecrets()
 	assert.NoError(t, err)
 	assert.True(t, backend.getSecretsCalled)
 	assert.Equal(t, "hunter2-password", password)

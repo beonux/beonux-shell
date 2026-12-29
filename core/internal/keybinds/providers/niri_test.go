@@ -36,7 +36,7 @@ binds {
 	niriNested = func() bool { return false }
 	t.Cleanup(func() { niriNested = detectNiriNested })
 	provider := NewNiriProvider(tmpDir)
-	cheatSheet, err := provider.GetCheatSheet()
+	cheatSheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -611,7 +611,7 @@ func TestNiriBoundActionsCheatSheet(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	sheet, err := NewNiriProvider(dir).GetCheatSheet()
+	sheet, err := NewNiriProvider(dir).CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet: %v", err)
 	}
@@ -759,7 +759,7 @@ func TestNiriEditorSaveKeepsReleaseArgs(t *testing.T) {
 	}
 	provider := NewNiriProvider(dir)
 
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -821,7 +821,7 @@ func TestNiriEditorSaveKeepsPressArgs(t *testing.T) {
 		"Mod+Z": {"my ws", "focus=false"},
 	}
 
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatal(err)
 	}

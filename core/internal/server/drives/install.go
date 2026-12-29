@@ -35,7 +35,7 @@ func smartctlPath() string {
 }
 
 func installCommand() string {
-	info, err := distros.GetOSInfo()
+	info, err := distros.ReadOSInfo()
 	if err != nil || info.Immutable {
 		return ""
 	}

@@ -155,7 +155,7 @@ func (s *Screenshoter) captureNiriWindow() (*CaptureResult, error) {
 	}
 
 	scale := 1.0
-	if output := s.findOutputByName(GetFocusedMonitor()); output != nil {
+	if output := s.findOutputByName(FocusedMonitor()); output != nil {
 		scale = output.effectiveScale()
 	}
 

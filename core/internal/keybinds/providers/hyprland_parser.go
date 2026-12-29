@@ -162,7 +162,7 @@ func hyprlandAutogenerateComment(dispatcher, params string) string {
 		return "Close window"
 
 	case "fullscreen":
-		mode, action := firstParam(params)
+		mode, action := firstParameter(params)
 		fsMap := map[string]string{
 			"":  "fullscreen",
 			"0": "fullscreen",
@@ -212,7 +212,7 @@ func hyprlandAutogenerateComment(dispatcher, params string) string {
 		return "swap window " + params
 
 	case "movetoworkspace":
-		ws, _ := firstParam(params)
+		ws, _ := firstParameter(params)
 		switch ws {
 		case "+1":
 			return "move to right workspace (non-silent)"
@@ -222,7 +222,7 @@ func hyprlandAutogenerateComment(dispatcher, params string) string {
 		return "move to " + describeHyprlandWorkspace(ws) + " (non-silent)"
 
 	case "movetoworkspacesilent":
-		ws, _ := firstParam(params)
+		ws, _ := firstParameter(params)
 		switch ws {
 		case "+1":
 			return "move to right workspace"
@@ -283,7 +283,7 @@ func hyprlandSignedAmount(value string) (sign int, magnitude string, ok bool) {
 }
 
 func describeHyprlandResize(params string) string {
-	x, y, relative, ok := xyParams(params)
+	x, y, relative, ok := xyParameters(params)
 	if !ok {
 		return "Resize window by " + params
 	}
@@ -317,7 +317,7 @@ func describeHyprlandResize(params string) string {
 }
 
 func describeHyprlandMove(params string) string {
-	x, y, relative, ok := xyParams(params)
+	x, y, relative, ok := xyParameters(params)
 	if !ok {
 		return "Move window by " + params
 	}
@@ -897,7 +897,7 @@ func parseLuaBindInvocation(line string) (keyCombo, actionExpr, optSuffix string
 func luaKeyComboToBinding(keyCombo, actionExpr, source, lineComment string) *HyprlandKeyBinding {
 	keyCombo = strings.TrimSpace(keyCombo)
 	mods, leaf := luaKeyComboToModsKey(keyCombo)
-	dispatcher, params := luaExprToDispatcherParams(actionExpr)
+	dispatcher, params := dispatcherFromLua(actionExpr)
 	comment := lineComment
 	if comment == "" {
 		comment = hyprlandAutogenerateComment(dispatcher, params)
@@ -928,7 +928,7 @@ func luaKeyComboToModsKey(combo string) (mods []string, leaf string) {
 	}
 }
 
-func luaExprToDispatcherParams(expr string) (dispatcher, params string) {
+func dispatcherFromLua(expr string) (dispatcher, params string) {
 	expr = strings.TrimSpace(expr)
 	switch {
 	case strings.HasPrefix(expr, "hl.dsp.exec_cmd("):
@@ -992,7 +992,7 @@ func luaExprToDispatcherParams(expr string) (dispatcher, params string) {
 	case strings.HasPrefix(expr, "hl.dsp.window.fullscreen_state("):
 		internal := luaStringValue(luaTableScalarField(expr, "internal"))
 		client := luaStringValue(luaTableScalarField(expr, "client"))
-		return joinDispatcherParams("fullscreenstate", internal, client)
+		return joinDispatcherParameters("fullscreenstate", internal, client)
 	case strings.HasPrefix(expr, "hl.dsp.window.float("):
 		switch luaToggleActionToLegacy(luaTableStringField(expr, "action")) {
 		case "on":
@@ -1041,7 +1041,7 @@ func luaExprToDispatcherParams(expr string) (dispatcher, params string) {
 		if all, _ := luaTableBoolField(expr, "all"); window == "" && (all || !luaconfig.HyprlandAtLeast(0, 57)) {
 			return "lockgroups", lockArg
 		}
-		return joinDispatcherParams("lockactivegroup", lockArg, window)
+		return joinDispatcherParameters("lockactivegroup", lockArg, window)
 	case strings.HasPrefix(expr, "hl.dsp.window.deny_from_group("):
 		return "denywindowfromgroup", luaToggleActionToLegacy(luaTableStringField(expr, "action"))
 	case strings.HasPrefix(expr, "hl.dsp.focus("):
@@ -1102,7 +1102,7 @@ func luaExprToDispatcherParams(expr string) (dispatcher, params string) {
 			if follow, ok := luaTableBoolField(expr, "follow"); ok && !follow {
 				action = "movetoworkspacesilent"
 			}
-			return joinDispatcherParams(action, luaTableStringField(expr, "workspace"), luaTableStringField(expr, "window"))
+			return joinDispatcherParameters(action, luaTableStringField(expr, "workspace"), luaTableStringField(expr, "window"))
 		}
 	case expr == "hl.dsp.window.drag()":
 		return "movewindow", ""
@@ -1152,34 +1152,34 @@ func luaExprToDispatcherParams(expr string) (dispatcher, params string) {
 		signal := luaStringValue(luaTableScalarField(expr, "signal"))
 		window := luaTableStringField(expr, "window")
 		if window != "" {
-			return joinDispatcherParams("signalwindow", window, signal)
+			return joinDispatcherParameters("signalwindow", window, signal)
 		}
 		return "signal", signal
 	case strings.HasPrefix(expr, "hl.dsp.window.tag("):
-		return joinDispatcherParams("tagwindow", luaTableStringField(expr, "tag"), luaTableStringField(expr, "window"))
+		return joinDispatcherParameters("tagwindow", luaTableStringField(expr, "tag"), luaTableStringField(expr, "window"))
 	case strings.HasPrefix(expr, "hl.dsp.window.alter_zorder("):
 		mode := luaTableStringField(expr, "mode")
 		if mode == "" {
 			mode = luaTableStringField(expr, "zheight")
 		}
-		return joinDispatcherParams("alterzorder", mode, luaTableStringField(expr, "window"))
+		return joinDispatcherParameters("alterzorder", mode, luaTableStringField(expr, "window"))
 	case strings.HasPrefix(expr, "hl.dsp.window.set_prop("):
 		prop := luaTableStringField(expr, "prop")
 		if prop == "" {
 			prop = luaTableStringField(expr, "property")
 		}
-		return joinDispatcherParams("setprop", luaTableStringField(expr, "window"), prop, luaTableStringField(expr, "value"))
+		return joinDispatcherParameters("setprop", luaTableStringField(expr, "window"), prop, luaTableStringField(expr, "value"))
 	case strings.HasPrefix(expr, "hl.dsp.workspace.rename("):
-		return joinDispatcherParams("renameworkspace", luaTableStringField(expr, "workspace"), luaTableStringField(expr, "name"))
+		return joinDispatcherParameters("renameworkspace", luaTableStringField(expr, "workspace"), luaTableStringField(expr, "name"))
 	case strings.HasPrefix(expr, "hl.dsp.workspace.move("):
 		workspace := luaTableStringField(expr, "workspace")
 		monitor := luaTableStringField(expr, "monitor")
 		if workspace != "" {
-			return joinDispatcherParams("moveworkspacetomonitor", workspace, monitor)
+			return joinDispatcherParameters("moveworkspacetomonitor", workspace, monitor)
 		}
 		return "movecurrentworkspacetomonitor", monitor
 	case strings.HasPrefix(expr, "hl.dsp.workspace.swap_monitors("):
-		return joinDispatcherParams("swapactiveworkspaces", luaTableStringField(expr, "monitor1"), luaTableStringField(expr, "monitor2"))
+		return joinDispatcherParameters("swapactiveworkspaces", luaTableStringField(expr, "monitor1"), luaTableStringField(expr, "monitor2"))
 	case strings.HasPrefix(expr, "hl.dsp.workspace.toggle_special("):
 		return "togglespecialworkspace", luaCallStringArgValue(expr, "hl.dsp.workspace.toggle_special")
 	case strings.HasPrefix(expr, "hl.dsp.layout("):
@@ -1198,7 +1198,7 @@ func luaExprToDispatcherParams(expr string) (dispatcher, params string) {
 		if action == "" && monitor != "" {
 			action = "toggle"
 		}
-		return joinDispatcherParams("dpms", action, monitor)
+		return joinDispatcherParameters("dpms", action, monitor)
 	case strings.HasPrefix(expr, "hl.dsp.submap("):
 		return "submap", luaCallStringArgValue(expr, "hl.dsp.submap")
 	case strings.HasPrefix(expr, "hl.dsp.global("):
@@ -1211,13 +1211,13 @@ func luaExprToDispatcherParams(expr string) (dispatcher, params string) {
 		}
 		return "pass", luaCallStringArgValue(expr, "hl.dsp.pass")
 	case strings.HasPrefix(expr, "hl.dsp.send_shortcut("):
-		return joinDispatcherParams("sendshortcut", luaTableModsField(expr), luaTableStringField(expr, "key"), luaTableStringField(expr, "window"))
+		return joinDispatcherParameters("sendshortcut", luaTableModsField(expr), luaTableStringField(expr, "key"), luaTableStringField(expr, "window"))
 	case strings.HasPrefix(expr, "hl.dsp.send_key_state("):
-		return joinDispatcherParams("sendkeystate", luaTableModsField(expr), luaTableStringField(expr, "key"), luaTableStringField(expr, "state"), luaTableStringField(expr, "window"))
+		return joinDispatcherParameters("sendkeystate", luaTableModsField(expr), luaTableStringField(expr, "key"), luaTableStringField(expr, "state"), luaTableStringField(expr, "window"))
 	case strings.HasPrefix(expr, "hl.dsp.cursor.move_to_corner("):
 		return "movecursortocorner", luaStringValue(luaTableScalarField(expr, "corner"))
 	case strings.HasPrefix(expr, "hl.dsp.cursor.move("):
-		return joinDispatcherParams("movecursor", luaStringValue(luaTableScalarField(expr, "x")), luaStringValue(luaTableScalarField(expr, "y")))
+		return joinDispatcherParameters("movecursor", luaStringValue(luaTableScalarField(expr, "x")), luaStringValue(luaTableScalarField(expr, "y")))
 	case expr == "hl.dsp.release_input_capture()":
 		return "releaseinputcapture", ""
 	case strings.Contains(expr, "hl.dsp.force_renderer_reload()"):
@@ -1246,7 +1246,7 @@ func splitDispatchCommand(command string) (dispatcher, params string) {
 	return parts[0], strings.TrimSpace(parts[1])
 }
 
-func joinDispatcherParams(dispatcher string, values ...string) (string, string) {
+func joinDispatcherParameters(dispatcher string, values ...string) (string, string) {
 	parts := make([]string, 0, len(values))
 	for _, value := range values {
 		value = strings.TrimSpace(value)

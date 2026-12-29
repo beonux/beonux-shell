@@ -111,7 +111,7 @@ func (c *mockClient) Status(ctx context.Context) (*tsapi.Status, error) {
 	return c.statusFn(ctx)
 }
 
-func (c *mockClient) GetPrefs(ctx context.Context) (*prefs, error) {
+func (c *mockClient) ReadPrefs(ctx context.Context) (*prefs, error) {
 	if c.getPrefsFn != nil {
 		return c.getPrefsFn(ctx)
 	}
@@ -162,7 +162,7 @@ func TestWatchLoop_StateChange(t *testing.T) {
 	defer m.Close()
 
 	require.Eventually(t, func() bool {
-		s := m.GetState()
+		s := m.State()
 		return s.Connected && s.BackendState == "Running" && s.Self.Hostname == "cachyos"
 	}, 2*time.Second, 10*time.Millisecond)
 }
@@ -215,7 +215,7 @@ func TestWatchLoop_Reconnect(t *testing.T) {
 	defer m.Close()
 
 	require.Eventually(t, func() bool {
-		state := m.GetState()
+		state := m.State()
 		return state.BackendState == "Unreachable"
 	}, 2*time.Second, 10*time.Millisecond)
 
@@ -302,7 +302,7 @@ func TestManager_RefreshState_MergesPrefs(t *testing.T) {
 
 	m.RefreshState()
 
-	assert.True(t, m.GetState().ExitNodeAllowLANAccess)
+	assert.True(t, m.State().ExitNodeAllowLANAccess)
 }
 
 func TestManager_Actions_EditPrefs(t *testing.T) {

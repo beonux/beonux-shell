@@ -17,7 +17,7 @@ func (m *mockProvider) ModKey() ModKey {
 	return DefaultModKey()
 }
 
-func (m *mockProvider) GetCheatSheet() (*CheatSheet, error) {
+func (m *mockProvider) CheatSheet() (*CheatSheet, error) {
 	if m.err != nil {
 		return nil, m.err
 	}

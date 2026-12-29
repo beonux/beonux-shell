@@ -75,12 +75,12 @@ type WindowGeometry struct {
 	OutputY int32
 }
 
-func GetActiveWindow() (*WindowGeometry, error) {
+func ActiveWindow() (*WindowGeometry, error) {
 	switch DetectCompositor() {
 	case CompositorHyprland:
-		return getHyprlandActiveWindow()
+		return hyprlandActiveWindow()
 	case CompositorMango:
-		return getMangoActiveWindow()
+		return mangoActiveWindow()
 	default:
 		return nil, fmt.Errorf("window capture requires Hyprland, Mango, or niri")
 	}
@@ -91,7 +91,7 @@ type hyprlandWindow struct {
 	Size [2]int32 `json:"size"`
 }
 
-func getHyprlandActiveWindow() (*WindowGeometry, error) {
+func hyprlandActiveWindow() (*WindowGeometry, error) {
 	output, err := exec.Command("hyprctl", "-j", "activewindow").Output()
 	if err != nil {
 		return nil, fmt.Errorf("hyprctl activewindow: %w", err)
@@ -125,7 +125,7 @@ type hyprlandMonitor struct {
 	Focused   bool    `json:"focused"`
 }
 
-func GetHyprlandMonitorScale(name string) float64 {
+func HyprlandMonitorScale(name string) float64 {
 	output, err := exec.Command("hyprctl", "-j", "monitors").Output()
 	if err != nil {
 		return 0
@@ -169,7 +169,7 @@ func hyprlandVersionAtLeast(major, minor int) bool {
 	return haveMinor >= minor
 }
 
-func getHyprlandFocusedMonitor() string {
+func hyprlandFocusedMonitor() string {
 	output, err := exec.Command("hyprctl", "-j", "monitors").Output()
 	if err != nil {
 		return ""
@@ -188,7 +188,7 @@ func getHyprlandFocusedMonitor() string {
 	return ""
 }
 
-func GetHyprlandMonitorGeometry(name string) (x, y, w, h int32, ok bool) {
+func HyprlandMonitorGeometry(name string) (x, y, w, h int32, ok bool) {
 	output, err := exec.Command("hyprctl", "-j", "monitors").Output()
 	if err != nil {
 		return 0, 0, 0, 0, false
@@ -223,7 +223,7 @@ type swayWorkspace struct {
 	Focused bool   `json:"focused"`
 }
 
-func getSwayFocusedMonitor() string {
+func swayFocusedMonitor() string {
 	output, err := exec.Command("swaymsg", "-t", "get_workspaces").Output()
 	if err != nil {
 		return ""
@@ -242,7 +242,7 @@ func getSwayFocusedMonitor() string {
 	return ""
 }
 
-func getScrollFocusedMonitor() string {
+func scrollFocusedMonitor() string {
 	output, err := exec.Command("scrollmsg", "-t", "get_workspaces").Output()
 	if err != nil {
 		return ""
@@ -261,7 +261,7 @@ func getScrollFocusedMonitor() string {
 	return ""
 }
 
-func getMiracleFocusedMonitor() string {
+func miracleFocusedMonitor() string {
 	output, err := exec.Command("miraclemsg", "-t", "get_workspaces").Output()
 	if err != nil {
 		return ""
@@ -288,7 +288,7 @@ type mangoMonitor struct {
 	Scale  float64 `json:"scale"`
 }
 
-func getMangoMonitors() []mangoMonitor {
+func mangoMonitors() []mangoMonitor {
 	output, err := exec.Command("mmsg", "get", "all-monitors").Output()
 	if err != nil {
 		return nil
@@ -303,8 +303,8 @@ func getMangoMonitors() []mangoMonitor {
 	return data.Monitors
 }
 
-func getMangoFocusedMonitor() string {
-	for _, m := range getMangoMonitors() {
+func mangoFocusedMonitor() string {
+	for _, m := range mangoMonitors() {
 		if m.Active {
 			return m.Name
 		}
@@ -321,7 +321,7 @@ type mangoClient struct {
 	Height    int32  `json:"height"`
 }
 
-func getMangoActiveWindow() (*WindowGeometry, error) {
+func mangoActiveWindow() (*WindowGeometry, error) {
 	output, err := exec.Command("mmsg", "get", "all-clients").Output()
 	if err != nil {
 		return nil, fmt.Errorf("mmsg get all-clients: %w", err)
@@ -350,7 +350,7 @@ func getMangoActiveWindow() (*WindowGeometry, error) {
 			Output: c.Monitor,
 			Scale:  1.0,
 		}
-		for _, m := range getMangoMonitors() {
+		for _, m := range mangoMonitors() {
 			if m.Name != c.Monitor {
 				continue
 			}
@@ -372,7 +372,7 @@ type niriWorkspace struct {
 	IsFocused bool   `json:"is_focused"`
 }
 
-func getNiriFocusedMonitor() string {
+func niriFocusedMonitor() string {
 	output, err := exec.Command("niri", "msg", "-j", "workspaces").Output()
 	if err != nil {
 		return ""
@@ -396,7 +396,7 @@ type umbrielWorkspace struct {
 	Focused bool   `json:"focused"`
 }
 
-func getUmbrielFocusedMonitor() string {
+func umbrielFocusedMonitor() string {
 	output, err := exec.Command("umbriel", "workspaces", "--json").Output()
 	if err != nil {
 		return ""
@@ -415,22 +415,22 @@ func getUmbrielFocusedMonitor() string {
 	return ""
 }
 
-func GetFocusedMonitor() string {
+func FocusedMonitor() string {
 	switch DetectCompositor() {
 	case CompositorHyprland:
-		return getHyprlandFocusedMonitor()
+		return hyprlandFocusedMonitor()
 	case CompositorSway:
-		return getSwayFocusedMonitor()
+		return swayFocusedMonitor()
 	case CompositorScroll:
-		return getScrollFocusedMonitor()
+		return scrollFocusedMonitor()
 	case CompositorMiracle:
-		return getMiracleFocusedMonitor()
+		return miracleFocusedMonitor()
 	case CompositorNiri:
-		return getNiriFocusedMonitor()
+		return niriFocusedMonitor()
 	case CompositorMango:
-		return getMangoFocusedMonitor()
+		return mangoFocusedMonitor()
 	case CompositorUmbriel:
-		return getUmbrielFocusedMonitor()
+		return umbrielFocusedMonitor()
 	}
 	return ""
 }
@@ -446,7 +446,7 @@ func applyOutputLayout(outputs map[uint32]*WaylandOutput) {
 	if len(outputs) < 2 || DetectCompositor() == CompositorHyprland {
 		return
 	}
-	infos := getAllOutputInfos()
+	infos := outputInfos()
 	for _, o := range outputs {
 		info, ok := infos[o.name]
 		if !ok {
@@ -456,7 +456,7 @@ func applyOutputLayout(outputs map[uint32]*WaylandOutput) {
 	}
 }
 
-func getAllOutputInfos() map[string]*outputInfo {
+func outputInfos() map[string]*outputInfo {
 	display, err := client.Connect("")
 	if err != nil {
 		return nil

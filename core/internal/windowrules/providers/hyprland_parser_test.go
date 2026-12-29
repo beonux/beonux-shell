@@ -451,7 +451,7 @@ func TestHyprlandEndToEndWriterOrderAndKeys(t *testing.T) {
 	}
 
 	read := func() string {
-		b, err := os.ReadFile(provider.GetOverridePath())
+		b, err := os.ReadFile(provider.OverridePath())
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -509,7 +509,7 @@ func TestNiriEndToEndOpaqueLast(t *testing.T) {
 			t.Fatalf("SetRule %s: %v", r.ID, err)
 		}
 	}
-	b, err := os.ReadFile(provider.GetOverridePath())
+	b, err := os.ReadFile(provider.OverridePath())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -568,7 +568,7 @@ func TestHyprlandLuaRoundTripCatalogKeys(t *testing.T) {
 			if err := provider.SetRule(rule); err != nil {
 				t.Fatalf("SetRule: %v", err)
 			}
-			written, err := os.ReadFile(provider.GetOverridePath())
+			written, err := os.ReadFile(provider.OverridePath())
 			if err != nil {
 				t.Fatal(err)
 			}

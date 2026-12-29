@@ -574,7 +574,7 @@ func TestBackendSelection(t *testing.T) {
 			if tt.ufw != nil {
 				ufw = tt.ufw
 			}
-			state := newManager(tt.fw, ufw).GetState()
+			state := newManager(tt.fw, ufw).State()
 			assert.Equal(t, tt.wantBackend, state.Backend)
 			assert.Equal(t, tt.wantConflict, state.Conflict)
 		})
@@ -769,12 +769,12 @@ func TestUFWReadFailureIsNotLocked(t *testing.T) {
 	helper := &scriptedHelper{status: "Status: active\n", stateErr: errors.New("ufw exploded")}
 	b := newUnlockedUFW(t, helper, "ENABLED=yes\n")
 
-	state := newManager(nil, b).GetState()
+	state := newManager(nil, b).State()
 	assert.False(t, state.Locked)
 	assert.Equal(t, "ufw exploded", state.Error)
 
 	helper.stateErr = errHelperGone
-	state = newManager(nil, b).GetState()
+	state = newManager(nil, b).State()
 	assert.True(t, state.Locked)
 	assert.Empty(t, state.Error)
 }

@@ -77,7 +77,7 @@ func (c *localClient) WatchIPNBus(ctx context.Context, mask tsapi.NotifyWatchOpt
 	return w, nil
 }
 
-func (c *localClient) GetPrefs(ctx context.Context) (*prefs, error) {
+func (c *localClient) ReadPrefs(ctx context.Context) (*prefs, error) {
 	var p prefs
 	if err := c.GetJSON(ctx, "/localapi/v0/prefs", &p); err != nil {
 		return nil, err

@@ -28,7 +28,7 @@ func (m *mockConn) SetWriteDeadline(t time.Time) error { return nil }
 
 func TestHandleGetJobs(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
-	mockClient.EXPECT().GetJobs("printer1", "", "not-completed", false, 0, 0, mock.Anything).
+	mockClient.EXPECT().Jobs("printer1", "", "not-completed", false, 0, 0, mock.Anything).
 		Return(map[int]ipp.Attributes{
 			1: {
 				ipp.AttributeJobID:    []ipp.Attribute{{Value: 1}},
@@ -64,7 +64,7 @@ func TestHandleGetJobs(t *testing.T) {
 func TestHandlePausePrinter(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().PausePrinter("printer1").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 
@@ -91,7 +91,7 @@ func TestHandlePausePrinter(t *testing.T) {
 func TestHandleResumePrinter(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().ResumePrinter("printer1").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 
@@ -118,7 +118,7 @@ func TestHandleResumePrinter(t *testing.T) {
 func TestHandleCancelJob(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().CancelJob(1, false).Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 
@@ -145,7 +145,7 @@ func TestHandleCancelJob(t *testing.T) {
 func TestHandlePurgeJobs(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().CancelAllJob("printer1", true).Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 
@@ -198,7 +198,7 @@ func TestHandleCreatePrinter(t *testing.T) {
 	mockClient.EXPECT().CreatePrinter("newprinter", "usb://HP", "generic.ppd", false, "", "", "").Return(nil)
 	mockClient.EXPECT().ResumePrinter("newprinter").Return(nil)
 	mockClient.EXPECT().AcceptJobs("newprinter").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -225,7 +225,7 @@ func TestHandleCreatePrinter(t *testing.T) {
 func TestHandleDeletePrinter(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().DeletePrinter("printer1").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -248,7 +248,7 @@ func TestHandleDeletePrinter(t *testing.T) {
 func TestHandleAcceptJobs(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().AcceptJobs("printer1").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -271,7 +271,7 @@ func TestHandleAcceptJobs(t *testing.T) {
 func TestHandleRejectJobs(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().RejectJobs("printer1").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -294,7 +294,7 @@ func TestHandleRejectJobs(t *testing.T) {
 func TestHandleSetPrinterShared(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().SetPrinterIsShared("printer1", true).Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -317,7 +317,7 @@ func TestHandleSetPrinterShared(t *testing.T) {
 func TestHandleSetPrinterLocation(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().SetPrinterLocation("printer1", "Office").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -340,7 +340,7 @@ func TestHandleSetPrinterLocation(t *testing.T) {
 func TestHandleSetPrinterInfo(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().SetPrinterInformation("printer1", "Main Printer").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -363,7 +363,7 @@ func TestHandleSetPrinterInfo(t *testing.T) {
 func TestHandleMoveJob(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().MoveJob(1, "printer2").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -386,7 +386,7 @@ func TestHandleMoveJob(t *testing.T) {
 func TestHandlePrintTestPage(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().PrintTestPage("printer1", mock.Anything, mock.Anything).Return(42, nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -410,7 +410,7 @@ func TestHandlePrintTestPage(t *testing.T) {
 func TestHandleAddPrinterToClass(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().AddPrinterToClass("office", "printer1").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -433,7 +433,7 @@ func TestHandleAddPrinterToClass(t *testing.T) {
 func TestHandleRemovePrinterFromClass(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().DeletePrinterFromClass("office", "printer1").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -456,7 +456,7 @@ func TestHandleRemovePrinterFromClass(t *testing.T) {
 func TestHandleDeleteClass(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().DeleteClass("office").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -479,7 +479,7 @@ func TestHandleDeleteClass(t *testing.T) {
 func TestHandleRestartJob(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().RestartJob(1).Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -502,7 +502,7 @@ func TestHandleRestartJob(t *testing.T) {
 func TestHandleHoldJob(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().HoldJobUntil(1, "indefinite").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}
@@ -525,7 +525,7 @@ func TestHandleHoldJob(t *testing.T) {
 func TestHandleHoldJob_WithHoldUntil(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().HoldJobUntil(1, "no-hold").Return(nil)
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	m := NewTestManager(mockClient, nil)
 	buf := &bytes.Buffer{}

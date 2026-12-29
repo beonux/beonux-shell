@@ -14,7 +14,7 @@ import (
 	"github.com/godbus/dbus/v5"
 )
 
-func (b *NetworkManagerBackend) GetWiFiEnabled() (bool, error) {
+func (b *NetworkManagerBackend) WiFiEnabled() (bool, error) {
 	nm := b.nmConn.(gonetworkmanager.NetworkManager)
 	return nm.GetPropertyWirelessEnabled()
 }
@@ -68,7 +68,7 @@ func (b *NetworkManagerBackend) ScanWiFi() error {
 	return err
 }
 
-func (b *NetworkManagerBackend) GetWiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
+func (b *NetworkManagerBackend) WiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
 	w, err := b.ensureWiFiDevice()
 	if err != nil {
 		return nil, err
@@ -207,7 +207,7 @@ func (b *NetworkManagerBackend) GetWiFiNetworkDetails(ssid string) (*NetworkInfo
 	}, nil
 }
 
-func (b *NetworkManagerBackend) GetWiFiQRCodeContent(ssid string) (string, error) {
+func (b *NetworkManagerBackend) WiFiQRCodeContent(ssid string) (string, error) {
 	if conn, settings := b.activeHotspotProfile(ssid); conn != nil {
 		return qrContentForConnection(conn, settings, ssid)
 	}
@@ -298,7 +298,7 @@ func (b *NetworkManagerBackend) ConnectWiFi(req ConnectionRequest) error {
 		return b.saveWiFiProfile(req)
 	}
 
-	devInfo, err := b.getWifiDeviceForConnection(req.Device)
+	devInfo, err := b.wifiDeviceForConnection(req.Device)
 	if err != nil {
 		return err
 	}
@@ -460,7 +460,7 @@ func apNeedsCredentials(flags, wpaFlags, rsnFlags uint32) bool {
 		rsnFlags != uint32(gonetworkmanager.Nm80211APSecNone)
 }
 
-func getSavedWiFiProfiles(connections []gonetworkmanager.Connection) map[string]savedWiFiProfile {
+func savedWiFiProfiles(connections []gonetworkmanager.Connection) map[string]savedWiFiProfile {
 	profiles := make(map[string]savedWiFiProfile)
 
 	for _, conn := range connections {
@@ -546,7 +546,7 @@ func (b *NetworkManagerBackend) updateWiFiNetworks() ([]WiFiNetwork, error) {
 		return nil, fmt.Errorf("failed to get connections: %w", err)
 	}
 
-	savedProfiles := getSavedWiFiProfiles(connections)
+	savedProfiles := savedWiFiProfiles(connections)
 
 	b.stateMutex.RLock()
 	currentSSID := b.state.WiFiSSID
@@ -706,7 +706,7 @@ func (b *NetworkManagerBackend) updateSavedWiFiNetworks() error {
 		return fmt.Errorf("failed to get connections: %w", err)
 	}
 
-	savedProfiles := getSavedWiFiProfiles(connections)
+	savedProfiles := savedWiFiProfiles(connections)
 
 	b.stateMutex.Lock()
 	b.state.WiFiNetworks = mergeSavedProfilesIntoWiFiNetworks(b.state.WiFiNetworks, savedProfiles, b.state.WiFiSSID, b.state.WiFiConnected)
@@ -1149,7 +1149,7 @@ func (b *NetworkManagerBackend) DisconnectWiFiDevice(device string) error {
 	return nil
 }
 
-func (b *NetworkManagerBackend) GetWiFiDevices() []WiFiDevice {
+func (b *NetworkManagerBackend) WiFiDevices() []WiFiDevice {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 	return append([]WiFiDevice(nil), b.state.WiFiDevices...)
@@ -1172,7 +1172,7 @@ func (b *NetworkManagerBackend) updateAllWiFiDevices() {
 		return
 	}
 
-	savedProfiles := getSavedWiFiProfiles(connections)
+	savedProfiles := savedWiFiProfiles(connections)
 
 	var devices []WiFiDevice
 	var apModeDevicePaths map[string]bool
@@ -1197,7 +1197,7 @@ func (b *NetworkManagerBackend) updateAllWiFiDevices() {
 				signal, _ = activeAP.GetPropertyStrength()
 				bssid, _ = activeAP.GetPropertyHWAddress()
 			}
-			ip = b.getDeviceIP(devInfo.device)
+			ip = b.deviceIP(devInfo.device)
 		}
 
 		stateStr := "disconnected"
@@ -1251,7 +1251,7 @@ func (b *NetworkManagerBackend) updateAllWiFiDevices() {
 	b.stateMutex.Unlock()
 }
 
-func (b *NetworkManagerBackend) getWifiDeviceForConnection(deviceName string) (*wifiDeviceInfo, error) {
+func (b *NetworkManagerBackend) wifiDeviceForConnection(deviceName string) (*wifiDeviceInfo, error) {
 	if deviceName != "" {
 		devInfo, ok := b.wifiDeviceByIface(deviceName)
 		if !ok {

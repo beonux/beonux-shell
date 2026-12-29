@@ -248,14 +248,14 @@ func TestLedLockState(t *testing.T) {
 		m, err := NewLedManager(writeLeds(t, map[string]string{"input3::capslock": "1", "input3::numlock": "0"}), noWatcher)
 		require.NoError(t, err)
 		defer m.Close()
-		assert.Equal(t, State{Available: true, CapsLock: true, NumLock: false}, m.GetState())
+		assert.Equal(t, State{Available: true, CapsLock: true, NumLock: false}, m.State())
 	})
 
 	t.Run("manager accepts numlock only", func(t *testing.T) {
 		m, err := NewLedManager(writeLeds(t, map[string]string{"input3::numlock": "1"}), noWatcher)
 		require.NoError(t, err)
 		defer m.Close()
-		assert.Equal(t, State{Available: true, NumLock: true}, m.GetState())
+		assert.Equal(t, State{Available: true, NumLock: true}, m.State())
 	})
 
 	awaitState := func(t *testing.T, ch chan State) State {

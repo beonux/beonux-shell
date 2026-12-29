@@ -125,7 +125,7 @@ func TestSwayGetKeybindAtLine(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			parser := NewSwayParser()
 			parser.contentLines = []string{tt.line}
-			result := parser.getKeybindAtLine(0)
+			result := parser.keybindAtLine(0)
 
 			if tt.expected == nil {
 				if result != nil {

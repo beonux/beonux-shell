@@ -15,6 +15,8 @@ import (
 )
 
 // Tests never reach the user's systemd; stubAddWants counts the add-wants calls a deploy makes.
+//
+// Name asked for by go test.
 func TestMain(m *testing.M) {
 	systemctlUser = func(...string) error { return nil }
 	systemdBooted = func() bool { return true }

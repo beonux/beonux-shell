@@ -108,7 +108,7 @@ func (m *Manager) eventHandler() {
 }
 
 func (m *Manager) updateState() error {
-	printers, err := m.GetPrinters()
+	printers, err := m.Printers()
 	if err != nil {
 		if isNoPrintersError(err) {
 			m.stateMutex.Lock()
@@ -121,7 +121,7 @@ func (m *Manager) updateState() error {
 
 	printerMap := make(map[string]*Printer, len(printers))
 	for _, printer := range printers {
-		jobs, err := m.GetJobs(printer.Name, "not-completed")
+		jobs, err := m.Jobs(printer.Name, "not-completed")
 		if err != nil {
 			return err
 		}
@@ -176,7 +176,7 @@ func (m *Manager) RefreshState() {
 	m.notifySubscribers()
 }
 
-func (m *Manager) GetState() CUPSState {
+func (m *Manager) State() CUPSState {
 	return m.snapshotState()
 }
 
@@ -308,7 +308,7 @@ func parseJobState(attrs ipp.Attributes) string {
 	return "unknown"
 }
 
-func getStringAttr(attrs ipp.Attributes, key string) string {
+func stringAttribute(attrs ipp.Attributes, key string) string {
 	if attr, ok := attrs[key]; ok && len(attr) > 0 {
 		if val, ok := attr[0].Value.(string); ok {
 			return val
@@ -318,7 +318,7 @@ func getStringAttr(attrs ipp.Attributes, key string) string {
 	return ""
 }
 
-func getIntAttr(attrs ipp.Attributes, key string) int {
+func intAttribute(attrs ipp.Attributes, key string) int {
 	if attr, ok := attrs[key]; ok && len(attr) > 0 {
 		if val, ok := attr[0].Value.(int); ok {
 			return val
@@ -327,7 +327,7 @@ func getIntAttr(attrs ipp.Attributes, key string) int {
 	return 0
 }
 
-func getBoolAttr(attrs ipp.Attributes, key string) bool {
+func boolAttribute(attrs ipp.Attributes, key string) bool {
 	if attr, ok := attrs[key]; ok && len(attr) > 0 {
 		if val, ok := attr[0].Value.(bool); ok {
 			return val
@@ -336,7 +336,7 @@ func getBoolAttr(attrs ipp.Attributes, key string) bool {
 	return false
 }
 
-func getStringSliceAttr(attrs ipp.Attributes, key string) []string {
+func stringAttributes(attrs ipp.Attributes, key string) []string {
 	attr, ok := attrs[key]
 	if !ok {
 		return nil

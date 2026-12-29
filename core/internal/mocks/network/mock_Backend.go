@@ -1008,12 +1008,12 @@ func (_c *MockBackend_ForgetWiFiNetwork_Call) RunAndReturn(run func(ssid string)
 	return _c
 }
 
-// GetCellularConnections provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetCellularConnections() ([]network.WiredConnection, error) {
+// CellularConnections provides a mock function for the type MockBackend
+func (_mock *MockBackend) CellularConnections() ([]network.WiredConnection, error) {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetCellularConnections")
+		panic("no return value specified for CellularConnections")
 	}
 
 	var r0 []network.WiredConnection
@@ -1036,39 +1036,39 @@ func (_mock *MockBackend) GetCellularConnections() ([]network.WiredConnection, e
 	return r0, r1
 }
 
-// MockBackend_GetCellularConnections_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCellularConnections'
-type MockBackend_GetCellularConnections_Call struct {
+// MockBackend_CellularConnections_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CellularConnections'
+type MockBackend_CellularConnections_Call struct {
 	*mock.Call
 }
 
-// GetCellularConnections is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetCellularConnections() *MockBackend_GetCellularConnections_Call {
-	return &MockBackend_GetCellularConnections_Call{Call: _e.mock.On("GetCellularConnections")}
+// CellularConnections is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) CellularConnections() *MockBackend_CellularConnections_Call {
+	return &MockBackend_CellularConnections_Call{Call: _e.mock.On("CellularConnections")}
 }
 
-func (_c *MockBackend_GetCellularConnections_Call) Run(run func()) *MockBackend_GetCellularConnections_Call {
+func (_c *MockBackend_CellularConnections_Call) Run(run func()) *MockBackend_CellularConnections_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetCellularConnections_Call) Return(wiredConnections []network.WiredConnection, err error) *MockBackend_GetCellularConnections_Call {
+func (_c *MockBackend_CellularConnections_Call) Return(wiredConnections []network.WiredConnection, err error) *MockBackend_CellularConnections_Call {
 	_c.Call.Return(wiredConnections, err)
 	return _c
 }
 
-func (_c *MockBackend_GetCellularConnections_Call) RunAndReturn(run func() ([]network.WiredConnection, error)) *MockBackend_GetCellularConnections_Call {
+func (_c *MockBackend_CellularConnections_Call) RunAndReturn(run func() ([]network.WiredConnection, error)) *MockBackend_CellularConnections_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetCellularDevices provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetCellularDevices() []network.CellularDevice {
+// CellularDevices provides a mock function for the type MockBackend
+func (_mock *MockBackend) CellularDevices() []network.CellularDevice {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetCellularDevices")
+		panic("no return value specified for CellularDevices")
 	}
 
 	var r0 []network.CellularDevice
@@ -1082,39 +1082,39 @@ func (_mock *MockBackend) GetCellularDevices() []network.CellularDevice {
 	return r0
 }
 
-// MockBackend_GetCellularDevices_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCellularDevices'
-type MockBackend_GetCellularDevices_Call struct {
+// MockBackend_CellularDevices_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CellularDevices'
+type MockBackend_CellularDevices_Call struct {
 	*mock.Call
 }
 
-// GetCellularDevices is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetCellularDevices() *MockBackend_GetCellularDevices_Call {
-	return &MockBackend_GetCellularDevices_Call{Call: _e.mock.On("GetCellularDevices")}
+// CellularDevices is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) CellularDevices() *MockBackend_CellularDevices_Call {
+	return &MockBackend_CellularDevices_Call{Call: _e.mock.On("CellularDevices")}
 }
 
-func (_c *MockBackend_GetCellularDevices_Call) Run(run func()) *MockBackend_GetCellularDevices_Call {
+func (_c *MockBackend_CellularDevices_Call) Run(run func()) *MockBackend_CellularDevices_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetCellularDevices_Call) Return(cellularDevices []network.CellularDevice) *MockBackend_GetCellularDevices_Call {
+func (_c *MockBackend_CellularDevices_Call) Return(cellularDevices []network.CellularDevice) *MockBackend_CellularDevices_Call {
 	_c.Call.Return(cellularDevices)
 	return _c
 }
 
-func (_c *MockBackend_GetCellularDevices_Call) RunAndReturn(run func() []network.CellularDevice) *MockBackend_GetCellularDevices_Call {
+func (_c *MockBackend_CellularDevices_Call) RunAndReturn(run func() []network.CellularDevice) *MockBackend_CellularDevices_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetCellularEnabled provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetCellularEnabled() (bool, error) {
+// CellularEnabled provides a mock function for the type MockBackend
+func (_mock *MockBackend) CellularEnabled() (bool, error) {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetCellularEnabled")
+		panic("no return value specified for CellularEnabled")
 	}
 
 	var r0 bool
@@ -1135,39 +1135,39 @@ func (_mock *MockBackend) GetCellularEnabled() (bool, error) {
 	return r0, r1
 }
 
-// MockBackend_GetCellularEnabled_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCellularEnabled'
-type MockBackend_GetCellularEnabled_Call struct {
+// MockBackend_CellularEnabled_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CellularEnabled'
+type MockBackend_CellularEnabled_Call struct {
 	*mock.Call
 }
 
-// GetCellularEnabled is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetCellularEnabled() *MockBackend_GetCellularEnabled_Call {
-	return &MockBackend_GetCellularEnabled_Call{Call: _e.mock.On("GetCellularEnabled")}
+// CellularEnabled is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) CellularEnabled() *MockBackend_CellularEnabled_Call {
+	return &MockBackend_CellularEnabled_Call{Call: _e.mock.On("CellularEnabled")}
 }
 
-func (_c *MockBackend_GetCellularEnabled_Call) Run(run func()) *MockBackend_GetCellularEnabled_Call {
+func (_c *MockBackend_CellularEnabled_Call) Run(run func()) *MockBackend_CellularEnabled_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetCellularEnabled_Call) Return(b bool, err error) *MockBackend_GetCellularEnabled_Call {
+func (_c *MockBackend_CellularEnabled_Call) Return(b bool, err error) *MockBackend_CellularEnabled_Call {
 	_c.Call.Return(b, err)
 	return _c
 }
 
-func (_c *MockBackend_GetCellularEnabled_Call) RunAndReturn(run func() (bool, error)) *MockBackend_GetCellularEnabled_Call {
+func (_c *MockBackend_CellularEnabled_Call) RunAndReturn(run func() (bool, error)) *MockBackend_CellularEnabled_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetCurrentState provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetCurrentState() (*network.BackendState, error) {
+// CurrentState provides a mock function for the type MockBackend
+func (_mock *MockBackend) CurrentState() (*network.BackendState, error) {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetCurrentState")
+		panic("no return value specified for CurrentState")
 	}
 
 	var r0 *network.BackendState
@@ -1190,39 +1190,39 @@ func (_mock *MockBackend) GetCurrentState() (*network.BackendState, error) {
 	return r0, r1
 }
 
-// MockBackend_GetCurrentState_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetCurrentState'
-type MockBackend_GetCurrentState_Call struct {
+// MockBackend_CurrentState_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CurrentState'
+type MockBackend_CurrentState_Call struct {
 	*mock.Call
 }
 
-// GetCurrentState is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetCurrentState() *MockBackend_GetCurrentState_Call {
-	return &MockBackend_GetCurrentState_Call{Call: _e.mock.On("GetCurrentState")}
+// CurrentState is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) CurrentState() *MockBackend_CurrentState_Call {
+	return &MockBackend_CurrentState_Call{Call: _e.mock.On("CurrentState")}
 }
 
-func (_c *MockBackend_GetCurrentState_Call) Run(run func()) *MockBackend_GetCurrentState_Call {
+func (_c *MockBackend_CurrentState_Call) Run(run func()) *MockBackend_CurrentState_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetCurrentState_Call) Return(backendState *network.BackendState, err error) *MockBackend_GetCurrentState_Call {
+func (_c *MockBackend_CurrentState_Call) Return(backendState *network.BackendState, err error) *MockBackend_CurrentState_Call {
 	_c.Call.Return(backendState, err)
 	return _c
 }
 
-func (_c *MockBackend_GetCurrentState_Call) RunAndReturn(run func() (*network.BackendState, error)) *MockBackend_GetCurrentState_Call {
+func (_c *MockBackend_CurrentState_Call) RunAndReturn(run func() (*network.BackendState, error)) *MockBackend_CurrentState_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetEthernetDevices provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetEthernetDevices() []network.EthernetDevice {
+// EthernetDevices provides a mock function for the type MockBackend
+func (_mock *MockBackend) EthernetDevices() []network.EthernetDevice {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetEthernetDevices")
+		panic("no return value specified for EthernetDevices")
 	}
 
 	var r0 []network.EthernetDevice
@@ -1236,39 +1236,39 @@ func (_mock *MockBackend) GetEthernetDevices() []network.EthernetDevice {
 	return r0
 }
 
-// MockBackend_GetEthernetDevices_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetEthernetDevices'
-type MockBackend_GetEthernetDevices_Call struct {
+// MockBackend_EthernetDevices_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'EthernetDevices'
+type MockBackend_EthernetDevices_Call struct {
 	*mock.Call
 }
 
-// GetEthernetDevices is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetEthernetDevices() *MockBackend_GetEthernetDevices_Call {
-	return &MockBackend_GetEthernetDevices_Call{Call: _e.mock.On("GetEthernetDevices")}
+// EthernetDevices is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) EthernetDevices() *MockBackend_EthernetDevices_Call {
+	return &MockBackend_EthernetDevices_Call{Call: _e.mock.On("EthernetDevices")}
 }
 
-func (_c *MockBackend_GetEthernetDevices_Call) Run(run func()) *MockBackend_GetEthernetDevices_Call {
+func (_c *MockBackend_EthernetDevices_Call) Run(run func()) *MockBackend_EthernetDevices_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetEthernetDevices_Call) Return(ethernetDevices []network.EthernetDevice) *MockBackend_GetEthernetDevices_Call {
+func (_c *MockBackend_EthernetDevices_Call) Return(ethernetDevices []network.EthernetDevice) *MockBackend_EthernetDevices_Call {
 	_c.Call.Return(ethernetDevices)
 	return _c
 }
 
-func (_c *MockBackend_GetEthernetDevices_Call) RunAndReturn(run func() []network.EthernetDevice) *MockBackend_GetEthernetDevices_Call {
+func (_c *MockBackend_EthernetDevices_Call) RunAndReturn(run func() []network.EthernetDevice) *MockBackend_EthernetDevices_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetPromptBroker provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetPromptBroker() network.PromptBroker {
+// PromptBroker provides a mock function for the type MockBackend
+func (_mock *MockBackend) PromptBroker() network.PromptBroker {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetPromptBroker")
+		panic("no return value specified for PromptBroker")
 	}
 
 	var r0 network.PromptBroker
@@ -1282,39 +1282,39 @@ func (_mock *MockBackend) GetPromptBroker() network.PromptBroker {
 	return r0
 }
 
-// MockBackend_GetPromptBroker_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetPromptBroker'
-type MockBackend_GetPromptBroker_Call struct {
+// MockBackend_PromptBroker_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'PromptBroker'
+type MockBackend_PromptBroker_Call struct {
 	*mock.Call
 }
 
-// GetPromptBroker is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetPromptBroker() *MockBackend_GetPromptBroker_Call {
-	return &MockBackend_GetPromptBroker_Call{Call: _e.mock.On("GetPromptBroker")}
+// PromptBroker is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) PromptBroker() *MockBackend_PromptBroker_Call {
+	return &MockBackend_PromptBroker_Call{Call: _e.mock.On("PromptBroker")}
 }
 
-func (_c *MockBackend_GetPromptBroker_Call) Run(run func()) *MockBackend_GetPromptBroker_Call {
+func (_c *MockBackend_PromptBroker_Call) Run(run func()) *MockBackend_PromptBroker_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetPromptBroker_Call) Return(promptBroker network.PromptBroker) *MockBackend_GetPromptBroker_Call {
+func (_c *MockBackend_PromptBroker_Call) Return(promptBroker network.PromptBroker) *MockBackend_PromptBroker_Call {
 	_c.Call.Return(promptBroker)
 	return _c
 }
 
-func (_c *MockBackend_GetPromptBroker_Call) RunAndReturn(run func() network.PromptBroker) *MockBackend_GetPromptBroker_Call {
+func (_c *MockBackend_PromptBroker_Call) RunAndReturn(run func() network.PromptBroker) *MockBackend_PromptBroker_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetVPNConfig provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetVPNConfig(uuidOrName string) (*network.VPNConfig, error) {
+// VPNConfig provides a mock function for the type MockBackend
+func (_mock *MockBackend) VPNConfig(uuidOrName string) (*network.VPNConfig, error) {
 	ret := _mock.Called(uuidOrName)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetVPNConfig")
+		panic("no return value specified for VPNConfig")
 	}
 
 	var r0 *network.VPNConfig
@@ -1337,18 +1337,18 @@ func (_mock *MockBackend) GetVPNConfig(uuidOrName string) (*network.VPNConfig, e
 	return r0, r1
 }
 
-// MockBackend_GetVPNConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetVPNConfig'
-type MockBackend_GetVPNConfig_Call struct {
+// MockBackend_VPNConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VPNConfig'
+type MockBackend_VPNConfig_Call struct {
 	*mock.Call
 }
 
-// GetVPNConfig is a helper method to define mock.On call
+// VPNConfig is a helper method to define mock.On call
 //   - uuidOrName string
-func (_e *MockBackend_Expecter) GetVPNConfig(uuidOrName any) *MockBackend_GetVPNConfig_Call {
-	return &MockBackend_GetVPNConfig_Call{Call: _e.mock.On("GetVPNConfig", uuidOrName)}
+func (_e *MockBackend_Expecter) VPNConfig(uuidOrName any) *MockBackend_VPNConfig_Call {
+	return &MockBackend_VPNConfig_Call{Call: _e.mock.On("VPNConfig", uuidOrName)}
 }
 
-func (_c *MockBackend_GetVPNConfig_Call) Run(run func(uuidOrName string)) *MockBackend_GetVPNConfig_Call {
+func (_c *MockBackend_VPNConfig_Call) Run(run func(uuidOrName string)) *MockBackend_VPNConfig_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 string
 		if args[0] != nil {
@@ -1361,22 +1361,22 @@ func (_c *MockBackend_GetVPNConfig_Call) Run(run func(uuidOrName string)) *MockB
 	return _c
 }
 
-func (_c *MockBackend_GetVPNConfig_Call) Return(vPNConfig *network.VPNConfig, err error) *MockBackend_GetVPNConfig_Call {
+func (_c *MockBackend_VPNConfig_Call) Return(vPNConfig *network.VPNConfig, err error) *MockBackend_VPNConfig_Call {
 	_c.Call.Return(vPNConfig, err)
 	return _c
 }
 
-func (_c *MockBackend_GetVPNConfig_Call) RunAndReturn(run func(uuidOrName string) (*network.VPNConfig, error)) *MockBackend_GetVPNConfig_Call {
+func (_c *MockBackend_VPNConfig_Call) RunAndReturn(run func(uuidOrName string) (*network.VPNConfig, error)) *MockBackend_VPNConfig_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetWiFiDevices provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetWiFiDevices() []network.WiFiDevice {
+// WiFiDevices provides a mock function for the type MockBackend
+func (_mock *MockBackend) WiFiDevices() []network.WiFiDevice {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetWiFiDevices")
+		panic("no return value specified for WiFiDevices")
 	}
 
 	var r0 []network.WiFiDevice
@@ -1390,39 +1390,39 @@ func (_mock *MockBackend) GetWiFiDevices() []network.WiFiDevice {
 	return r0
 }
 
-// MockBackend_GetWiFiDevices_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetWiFiDevices'
-type MockBackend_GetWiFiDevices_Call struct {
+// MockBackend_WiFiDevices_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WiFiDevices'
+type MockBackend_WiFiDevices_Call struct {
 	*mock.Call
 }
 
-// GetWiFiDevices is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetWiFiDevices() *MockBackend_GetWiFiDevices_Call {
-	return &MockBackend_GetWiFiDevices_Call{Call: _e.mock.On("GetWiFiDevices")}
+// WiFiDevices is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) WiFiDevices() *MockBackend_WiFiDevices_Call {
+	return &MockBackend_WiFiDevices_Call{Call: _e.mock.On("WiFiDevices")}
 }
 
-func (_c *MockBackend_GetWiFiDevices_Call) Run(run func()) *MockBackend_GetWiFiDevices_Call {
+func (_c *MockBackend_WiFiDevices_Call) Run(run func()) *MockBackend_WiFiDevices_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetWiFiDevices_Call) Return(wiFiDevices []network.WiFiDevice) *MockBackend_GetWiFiDevices_Call {
+func (_c *MockBackend_WiFiDevices_Call) Return(wiFiDevices []network.WiFiDevice) *MockBackend_WiFiDevices_Call {
 	_c.Call.Return(wiFiDevices)
 	return _c
 }
 
-func (_c *MockBackend_GetWiFiDevices_Call) RunAndReturn(run func() []network.WiFiDevice) *MockBackend_GetWiFiDevices_Call {
+func (_c *MockBackend_WiFiDevices_Call) RunAndReturn(run func() []network.WiFiDevice) *MockBackend_WiFiDevices_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetWiFiEnabled provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetWiFiEnabled() (bool, error) {
+// WiFiEnabled provides a mock function for the type MockBackend
+func (_mock *MockBackend) WiFiEnabled() (bool, error) {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetWiFiEnabled")
+		panic("no return value specified for WiFiEnabled")
 	}
 
 	var r0 bool
@@ -1443,39 +1443,39 @@ func (_mock *MockBackend) GetWiFiEnabled() (bool, error) {
 	return r0, r1
 }
 
-// MockBackend_GetWiFiEnabled_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetWiFiEnabled'
-type MockBackend_GetWiFiEnabled_Call struct {
+// MockBackend_WiFiEnabled_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WiFiEnabled'
+type MockBackend_WiFiEnabled_Call struct {
 	*mock.Call
 }
 
-// GetWiFiEnabled is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetWiFiEnabled() *MockBackend_GetWiFiEnabled_Call {
-	return &MockBackend_GetWiFiEnabled_Call{Call: _e.mock.On("GetWiFiEnabled")}
+// WiFiEnabled is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) WiFiEnabled() *MockBackend_WiFiEnabled_Call {
+	return &MockBackend_WiFiEnabled_Call{Call: _e.mock.On("WiFiEnabled")}
 }
 
-func (_c *MockBackend_GetWiFiEnabled_Call) Run(run func()) *MockBackend_GetWiFiEnabled_Call {
+func (_c *MockBackend_WiFiEnabled_Call) Run(run func()) *MockBackend_WiFiEnabled_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetWiFiEnabled_Call) Return(b bool, err error) *MockBackend_GetWiFiEnabled_Call {
+func (_c *MockBackend_WiFiEnabled_Call) Return(b bool, err error) *MockBackend_WiFiEnabled_Call {
 	_c.Call.Return(b, err)
 	return _c
 }
 
-func (_c *MockBackend_GetWiFiEnabled_Call) RunAndReturn(run func() (bool, error)) *MockBackend_GetWiFiEnabled_Call {
+func (_c *MockBackend_WiFiEnabled_Call) RunAndReturn(run func() (bool, error)) *MockBackend_WiFiEnabled_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetWiFiNetworkDetails provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetWiFiNetworkDetails(ssid string) (*network.NetworkInfoResponse, error) {
+// WiFiNetworkDetails provides a mock function for the type MockBackend
+func (_mock *MockBackend) WiFiNetworkDetails(ssid string) (*network.NetworkInfoResponse, error) {
 	ret := _mock.Called(ssid)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetWiFiNetworkDetails")
+		panic("no return value specified for WiFiNetworkDetails")
 	}
 
 	var r0 *network.NetworkInfoResponse
@@ -1498,18 +1498,18 @@ func (_mock *MockBackend) GetWiFiNetworkDetails(ssid string) (*network.NetworkIn
 	return r0, r1
 }
 
-// MockBackend_GetWiFiNetworkDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetWiFiNetworkDetails'
-type MockBackend_GetWiFiNetworkDetails_Call struct {
+// MockBackend_WiFiNetworkDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WiFiNetworkDetails'
+type MockBackend_WiFiNetworkDetails_Call struct {
 	*mock.Call
 }
 
-// GetWiFiNetworkDetails is a helper method to define mock.On call
+// WiFiNetworkDetails is a helper method to define mock.On call
 //   - ssid string
-func (_e *MockBackend_Expecter) GetWiFiNetworkDetails(ssid any) *MockBackend_GetWiFiNetworkDetails_Call {
-	return &MockBackend_GetWiFiNetworkDetails_Call{Call: _e.mock.On("GetWiFiNetworkDetails", ssid)}
+func (_e *MockBackend_Expecter) WiFiNetworkDetails(ssid any) *MockBackend_WiFiNetworkDetails_Call {
+	return &MockBackend_WiFiNetworkDetails_Call{Call: _e.mock.On("WiFiNetworkDetails", ssid)}
 }
 
-func (_c *MockBackend_GetWiFiNetworkDetails_Call) Run(run func(ssid string)) *MockBackend_GetWiFiNetworkDetails_Call {
+func (_c *MockBackend_WiFiNetworkDetails_Call) Run(run func(ssid string)) *MockBackend_WiFiNetworkDetails_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 string
 		if args[0] != nil {
@@ -1522,22 +1522,22 @@ func (_c *MockBackend_GetWiFiNetworkDetails_Call) Run(run func(ssid string)) *Mo
 	return _c
 }
 
-func (_c *MockBackend_GetWiFiNetworkDetails_Call) Return(networkInfoResponse *network.NetworkInfoResponse, err error) *MockBackend_GetWiFiNetworkDetails_Call {
+func (_c *MockBackend_WiFiNetworkDetails_Call) Return(networkInfoResponse *network.NetworkInfoResponse, err error) *MockBackend_WiFiNetworkDetails_Call {
 	_c.Call.Return(networkInfoResponse, err)
 	return _c
 }
 
-func (_c *MockBackend_GetWiFiNetworkDetails_Call) RunAndReturn(run func(ssid string) (*network.NetworkInfoResponse, error)) *MockBackend_GetWiFiNetworkDetails_Call {
+func (_c *MockBackend_WiFiNetworkDetails_Call) RunAndReturn(run func(ssid string) (*network.NetworkInfoResponse, error)) *MockBackend_WiFiNetworkDetails_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetWiFiQRCodeContent provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetWiFiQRCodeContent(ssid string) (string, error) {
+// WiFiQRCodeContent provides a mock function for the type MockBackend
+func (_mock *MockBackend) WiFiQRCodeContent(ssid string) (string, error) {
 	ret := _mock.Called(ssid)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetWiFiQRCodeContent")
+		panic("no return value specified for WiFiQRCodeContent")
 	}
 
 	var r0 string
@@ -1558,18 +1558,18 @@ func (_mock *MockBackend) GetWiFiQRCodeContent(ssid string) (string, error) {
 	return r0, r1
 }
 
-// MockBackend_GetWiFiQRCodeContent_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetWiFiQRCodeContent'
-type MockBackend_GetWiFiQRCodeContent_Call struct {
+// MockBackend_WiFiQRCodeContent_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WiFiQRCodeContent'
+type MockBackend_WiFiQRCodeContent_Call struct {
 	*mock.Call
 }
 
-// GetWiFiQRCodeContent is a helper method to define mock.On call
+// WiFiQRCodeContent is a helper method to define mock.On call
 //   - ssid string
-func (_e *MockBackend_Expecter) GetWiFiQRCodeContent(ssid any) *MockBackend_GetWiFiQRCodeContent_Call {
-	return &MockBackend_GetWiFiQRCodeContent_Call{Call: _e.mock.On("GetWiFiQRCodeContent", ssid)}
+func (_e *MockBackend_Expecter) WiFiQRCodeContent(ssid any) *MockBackend_WiFiQRCodeContent_Call {
+	return &MockBackend_WiFiQRCodeContent_Call{Call: _e.mock.On("WiFiQRCodeContent", ssid)}
 }
 
-func (_c *MockBackend_GetWiFiQRCodeContent_Call) Run(run func(ssid string)) *MockBackend_GetWiFiQRCodeContent_Call {
+func (_c *MockBackend_WiFiQRCodeContent_Call) Run(run func(ssid string)) *MockBackend_WiFiQRCodeContent_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 string
 		if args[0] != nil {
@@ -1582,22 +1582,22 @@ func (_c *MockBackend_GetWiFiQRCodeContent_Call) Run(run func(ssid string)) *Moc
 	return _c
 }
 
-func (_c *MockBackend_GetWiFiQRCodeContent_Call) Return(s string, err error) *MockBackend_GetWiFiQRCodeContent_Call {
+func (_c *MockBackend_WiFiQRCodeContent_Call) Return(s string, err error) *MockBackend_WiFiQRCodeContent_Call {
 	_c.Call.Return(s, err)
 	return _c
 }
 
-func (_c *MockBackend_GetWiFiQRCodeContent_Call) RunAndReturn(run func(ssid string) (string, error)) *MockBackend_GetWiFiQRCodeContent_Call {
+func (_c *MockBackend_WiFiQRCodeContent_Call) RunAndReturn(run func(ssid string) (string, error)) *MockBackend_WiFiQRCodeContent_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetWiredConnections provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetWiredConnections() ([]network.WiredConnection, error) {
+// WiredConnections provides a mock function for the type MockBackend
+func (_mock *MockBackend) WiredConnections() ([]network.WiredConnection, error) {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetWiredConnections")
+		panic("no return value specified for WiredConnections")
 	}
 
 	var r0 []network.WiredConnection
@@ -1620,39 +1620,39 @@ func (_mock *MockBackend) GetWiredConnections() ([]network.WiredConnection, erro
 	return r0, r1
 }
 
-// MockBackend_GetWiredConnections_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetWiredConnections'
-type MockBackend_GetWiredConnections_Call struct {
+// MockBackend_WiredConnections_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WiredConnections'
+type MockBackend_WiredConnections_Call struct {
 	*mock.Call
 }
 
-// GetWiredConnections is a helper method to define mock.On call
-func (_e *MockBackend_Expecter) GetWiredConnections() *MockBackend_GetWiredConnections_Call {
-	return &MockBackend_GetWiredConnections_Call{Call: _e.mock.On("GetWiredConnections")}
+// WiredConnections is a helper method to define mock.On call
+func (_e *MockBackend_Expecter) WiredConnections() *MockBackend_WiredConnections_Call {
+	return &MockBackend_WiredConnections_Call{Call: _e.mock.On("WiredConnections")}
 }
 
-func (_c *MockBackend_GetWiredConnections_Call) Run(run func()) *MockBackend_GetWiredConnections_Call {
+func (_c *MockBackend_WiredConnections_Call) Run(run func()) *MockBackend_WiredConnections_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockBackend_GetWiredConnections_Call) Return(wiredConnections []network.WiredConnection, err error) *MockBackend_GetWiredConnections_Call {
+func (_c *MockBackend_WiredConnections_Call) Return(wiredConnections []network.WiredConnection, err error) *MockBackend_WiredConnections_Call {
 	_c.Call.Return(wiredConnections, err)
 	return _c
 }
 
-func (_c *MockBackend_GetWiredConnections_Call) RunAndReturn(run func() ([]network.WiredConnection, error)) *MockBackend_GetWiredConnections_Call {
+func (_c *MockBackend_WiredConnections_Call) RunAndReturn(run func() ([]network.WiredConnection, error)) *MockBackend_WiredConnections_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetWiredNetworkDetails provides a mock function for the type MockBackend
-func (_mock *MockBackend) GetWiredNetworkDetails(uuid string) (*network.WiredNetworkInfoResponse, error) {
+// WiredNetworkDetails provides a mock function for the type MockBackend
+func (_mock *MockBackend) WiredNetworkDetails(uuid string) (*network.WiredNetworkInfoResponse, error) {
 	ret := _mock.Called(uuid)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetWiredNetworkDetails")
+		panic("no return value specified for WiredNetworkDetails")
 	}
 
 	var r0 *network.WiredNetworkInfoResponse
@@ -1675,18 +1675,18 @@ func (_mock *MockBackend) GetWiredNetworkDetails(uuid string) (*network.WiredNet
 	return r0, r1
 }
 
-// MockBackend_GetWiredNetworkDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetWiredNetworkDetails'
-type MockBackend_GetWiredNetworkDetails_Call struct {
+// MockBackend_WiredNetworkDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WiredNetworkDetails'
+type MockBackend_WiredNetworkDetails_Call struct {
 	*mock.Call
 }
 
-// GetWiredNetworkDetails is a helper method to define mock.On call
+// WiredNetworkDetails is a helper method to define mock.On call
 //   - uuid string
-func (_e *MockBackend_Expecter) GetWiredNetworkDetails(uuid any) *MockBackend_GetWiredNetworkDetails_Call {
-	return &MockBackend_GetWiredNetworkDetails_Call{Call: _e.mock.On("GetWiredNetworkDetails", uuid)}
+func (_e *MockBackend_Expecter) WiredNetworkDetails(uuid any) *MockBackend_WiredNetworkDetails_Call {
+	return &MockBackend_WiredNetworkDetails_Call{Call: _e.mock.On("WiredNetworkDetails", uuid)}
 }
 
-func (_c *MockBackend_GetWiredNetworkDetails_Call) Run(run func(uuid string)) *MockBackend_GetWiredNetworkDetails_Call {
+func (_c *MockBackend_WiredNetworkDetails_Call) Run(run func(uuid string)) *MockBackend_WiredNetworkDetails_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 string
 		if args[0] != nil {
@@ -1699,12 +1699,12 @@ func (_c *MockBackend_GetWiredNetworkDetails_Call) Run(run func(uuid string)) *M
 	return _c
 }
 
-func (_c *MockBackend_GetWiredNetworkDetails_Call) Return(wiredNetworkInfoResponse *network.WiredNetworkInfoResponse, err error) *MockBackend_GetWiredNetworkDetails_Call {
+func (_c *MockBackend_WiredNetworkDetails_Call) Return(wiredNetworkInfoResponse *network.WiredNetworkInfoResponse, err error) *MockBackend_WiredNetworkDetails_Call {
 	_c.Call.Return(wiredNetworkInfoResponse, err)
 	return _c
 }
 
-func (_c *MockBackend_GetWiredNetworkDetails_Call) RunAndReturn(run func(uuid string) (*network.WiredNetworkInfoResponse, error)) *MockBackend_GetWiredNetworkDetails_Call {
+func (_c *MockBackend_WiredNetworkDetails_Call) RunAndReturn(run func(uuid string) (*network.WiredNetworkInfoResponse, error)) *MockBackend_WiredNetworkDetails_Call {
 	_c.Call.Return(run)
 	return _c
 }

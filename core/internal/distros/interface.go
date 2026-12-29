@@ -89,10 +89,10 @@ type PackageMapping struct {
 // Distribution defines a Linux distribution with all its specific configurations
 type Distribution interface {
 	// Metadata
-	GetID() string
-	GetColorHex() string
-	GetFamily() DistroFamily
-	GetPackageManager() PackageManagerType
+	ID() string
+	ColorHex() string
+	Family() DistroFamily
+	PackageManager() PackageManagerType
 
 	// Dependency Detection
 	DetectDependencies(ctx context.Context, wm deps.WindowManager) ([]deps.Dependency, error)
@@ -102,8 +102,8 @@ type Distribution interface {
 	InstallPackages(ctx context.Context, dependencies []deps.Dependency, wm deps.WindowManager, sudoPassword string, reinstallFlags map[string]bool, disabledFlags map[string]bool, skipGlobalUseFlags bool, progressChan chan<- InstallProgressMsg) error
 
 	// Package Mapping
-	GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping
-	GetPackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping
+	PackageMapping(wm deps.WindowManager) map[string]PackageMapping
+	PackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping
 
 	// Prerequisites
 	InstallPrerequisites(ctx context.Context, sudoPassword string, progressChan chan<- InstallProgressMsg) error
@@ -130,8 +130,8 @@ func Register(id, colorHex string, family DistroFamily, constructor func(config 
 	}
 }
 
-// GetSupportedDistros returns a list of all supported distribution IDs
-func GetSupportedDistros() []string {
+// SupportedDistros returns a list of all supported distribution IDs
+func SupportedDistros() []string {
 	ids := make([]string, 0, len(Registry))
 	for id := range Registry {
 		ids = append(ids, id)

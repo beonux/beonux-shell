@@ -39,7 +39,7 @@ type DeviceUpdate struct {
 
 type Backend interface {
 	Rescan() error
-	GetDevices() ([]Device, error)
+	Devices() ([]Device, error)
 	SetBrightnessWithExponent(id string, percent int, exponential bool, exponent float64) error
 }
 
@@ -159,7 +159,7 @@ func (m *Manager) NotifySubscribers() {
 	m.subscribers.Publish(state)
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	return m.state

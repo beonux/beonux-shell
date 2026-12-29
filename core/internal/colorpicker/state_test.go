@@ -86,7 +86,7 @@ func TestSurfaceState_RedrawIncremental(t *testing.T) {
 		defer ref.Close()
 		ref.CopyFrom(screen)
 		if overlay {
-			c := GetPixelColorWithFormat(screen, px, py, s.screenFormat)
+			c := PixelColorInFormat(screen, px, py, s.screenFormat)
 			drawMagnifierWithInversion(ref.Data(), ref.Stride, w, h, screen.Data(), screen.Stride, w, h, px, py, c, false, s.screenFormat)
 			drawColorPreview(ref.Data(), ref.Stride, w, h, px, py, c, FormatHex, false, s.screenFormat)
 		}

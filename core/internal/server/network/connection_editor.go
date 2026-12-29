@@ -25,7 +25,7 @@ type ConnectionProfile struct {
 // saved profiles. Detect it with a type assertion.
 type ConnectionEditorBackend interface {
 	ListConnectionProfiles() ([]ConnectionProfile, error)
-	GetConnectionSettings(uuid string, withSecrets bool) (map[string]map[string]any, error)
+	ConnectionSettings(uuid string, withSecrets bool) (map[string]map[string]any, error)
 	UpdateConnectionSettings(uuid string, patch SettingsPatch, persist bool) error
 	AddConnectionProfile(settings SettingsPatch, persist bool) (string, error)
 	DeleteConnectionProfile(uuid string) error

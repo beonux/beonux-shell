@@ -138,12 +138,12 @@ func (m *Manager) ListConnectionProfiles() ([]ConnectionProfile, error) {
 	return backend.ListConnectionProfiles()
 }
 
-func (m *Manager) GetConnectionSettings(uuid string, withSecrets bool) (map[string]map[string]any, error) {
+func (m *Manager) ConnectionSettings(uuid string, withSecrets bool) (map[string]map[string]any, error) {
 	backend, ok := m.editorBackend()
 	if !ok {
 		return nil, ErrConnectionEditorNotSupported
 	}
-	return backend.GetConnectionSettings(uuid, withSecrets)
+	return backend.ConnectionSettings(uuid, withSecrets)
 }
 
 // withEnterprise makes cfg authoritative for the 802-1x section.
@@ -198,8 +198,8 @@ func (m *Manager) AddConnectionProfile(settings SettingsPatch, persist bool, ent
 	return uuid, nil
 }
 
-func (m *Manager) GetConnectionEnterprise(uuid string) (EnterpriseConfig, error) {
-	s, err := m.GetConnectionSettings(uuid, false)
+func (m *Manager) EnterpriseConfigOf(uuid string) (EnterpriseConfig, error) {
+	s, err := m.ConnectionSettings(uuid, false)
 	if err != nil {
 		return EnterpriseConfig{}, err
 	}
@@ -306,7 +306,7 @@ func (m *Manager) hotspotBackend() (HotspotBackend, bool) {
 }
 
 func (m *Manager) syncStateFromBackend() error {
-	backendState, err := m.backend.GetCurrentState()
+	backendState, err := m.backend.CurrentState()
 	if err != nil {
 		return err
 	}
@@ -708,7 +708,7 @@ func stateChangedMeaningfully(old, new *NetworkState) bool {
 	return false
 }
 
-func (m *Manager) GetState() NetworkState {
+func (m *Manager) State() NetworkState {
 	return m.snapshotState()
 }
 
@@ -775,8 +775,8 @@ func (m *Manager) CancelCredentials(token string) error {
 	return m.backend.CancelCredentials(token)
 }
 
-func (m *Manager) GetPromptBroker() PromptBroker {
-	return m.backend.GetPromptBroker()
+func (m *Manager) PromptBroker() PromptBroker {
+	return m.backend.PromptBroker()
 }
 
 func (m *Manager) Close() {
@@ -796,7 +796,7 @@ func (m *Manager) ScanWiFi() error {
 	return m.backend.ScanWiFi()
 }
 
-func (m *Manager) GetWiFiNetworks() []WiFiNetwork {
+func (m *Manager) WiFiNetworks() []WiFiNetwork {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	networks := make([]WiFiNetwork, len(m.state.WiFiNetworks))
@@ -804,7 +804,7 @@ func (m *Manager) GetWiFiNetworks() []WiFiNetwork {
 	return networks
 }
 
-func (m *Manager) GetNetworkInfo(ssid string) (*WiFiNetwork, error) {
+func (m *Manager) NetworkInfo(ssid string) (*WiFiNetwork, error) {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 
@@ -817,16 +817,16 @@ func (m *Manager) GetNetworkInfo(ssid string) (*WiFiNetwork, error) {
 	return nil, fmt.Errorf("network not found: %s", ssid)
 }
 
-func (m *Manager) GetNetworkInfoDetailed(ssid string) (*NetworkInfoResponse, error) {
-	return m.backend.GetWiFiNetworkDetails(ssid)
+func (m *Manager) DetailedNetworkInfo(ssid string) (*NetworkInfoResponse, error) {
+	return m.backend.WiFiNetworkDetails(ssid)
 }
 
-func (m *Manager) GetWiFiQRContent(ssid string) (string, error) {
-	return m.backend.GetWiFiQRCodeContent(ssid)
+func (m *Manager) WiFiQRContent(ssid string) (string, error) {
+	return m.backend.WiFiQRCodeContent(ssid)
 }
 
-func (m *Manager) GetNetworkQRCode(ssid string) ([2]string, error) {
-	content, err := m.backend.GetWiFiQRCodeContent(ssid)
+func (m *Manager) NetworkQRCode(ssid string) ([2]string, error) {
+	content, err := m.backend.WiFiQRCodeContent(ssid)
 	if err != nil {
 		return [2]string{}, err
 	}
@@ -848,7 +848,7 @@ func (m *Manager) GetNetworkQRCode(ssid string) ([2]string, error) {
 }
 
 func (m *Manager) ToggleWiFi() error {
-	enabled, err := m.backend.GetWiFiEnabled()
+	enabled, err := m.backend.WiFiEnabled()
 	if err != nil {
 		return fmt.Errorf("failed to get WiFi state: %w", err)
 	}
@@ -880,7 +880,7 @@ func (m *Manager) DisableWiFi() error {
 }
 
 func (m *Manager) ToggleCellular() error {
-	enabled, err := m.backend.GetCellularEnabled()
+	enabled, err := m.backend.CellularEnabled()
 	if err != nil {
 		return fmt.Errorf("failed to get cellular state: %w", err)
 	}
@@ -976,20 +976,20 @@ func (m *Manager) StopHotspot() error {
 	return nil
 }
 
-func (m *Manager) GetHotspotSecrets() (string, error) {
+func (m *Manager) HotspotSecrets() (string, error) {
 	backend, ok := m.hotspotBackend()
 	if !ok {
 		return "", ErrHotspotNotSupported
 	}
 
-	return backend.GetHotspotSecrets()
+	return backend.HotspotSecrets()
 }
 
 func (m *Manager) ForgetWiFiNetwork(ssid string) error {
 	return m.backend.ForgetWiFiNetwork(ssid)
 }
 
-func (m *Manager) GetWiredConfigs() []WiredConnection {
+func (m *Manager) WiredConfigs() []WiredConnection {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	configs := make([]WiredConnection, len(m.state.WiredConnections))
@@ -997,8 +997,8 @@ func (m *Manager) GetWiredConfigs() []WiredConnection {
 	return configs
 }
 
-func (m *Manager) GetWiredNetworkInfoDetailed(uuid string) (*WiredNetworkInfoResponse, error) {
-	return m.backend.GetWiredNetworkDetails(uuid)
+func (m *Manager) DetailedWiredNetworkInfo(uuid string) (*WiredNetworkInfoResponse, error) {
+	return m.backend.WiredNetworkDetails(uuid)
 }
 
 func (m *Manager) ConnectEthernet() error {
@@ -1017,7 +1017,7 @@ func (m *Manager) DisconnectEthernetDevice(device string) error {
 	return m.backend.DisconnectEthernetDevice(device)
 }
 
-func (m *Manager) GetEthernetDevices() []EthernetDevice {
+func (m *Manager) EthernetDevices() []EthernetDevice {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	devices := make([]EthernetDevice, len(m.state.EthernetDevices))
@@ -1037,7 +1037,7 @@ func (m *Manager) DisconnectCellularDevice(device string) error {
 	return m.backend.DisconnectCellularDevice(device)
 }
 
-func (m *Manager) GetCellularDevices() []CellularDevice {
+func (m *Manager) CellularDevices() []CellularDevice {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	devices := make([]CellularDevice, len(m.state.CellularDevices))
@@ -1085,8 +1085,8 @@ func (m *Manager) ImportVPN(filePath string, name string) (*VPNImportResult, err
 	return m.backend.ImportVPN(filePath, name)
 }
 
-func (m *Manager) GetVPNConfig(uuidOrName string) (*VPNConfig, error) {
-	return m.backend.GetVPNConfig(uuidOrName)
+func (m *Manager) VPNConfig(uuidOrName string) (*VPNConfig, error) {
+	return m.backend.VPNConfig(uuidOrName)
 }
 
 func (m *Manager) UpdateVPNConfig(uuid string, updates map[string]any) error {
@@ -1105,7 +1105,7 @@ func (m *Manager) SetWiFiAutoconnect(ssid string, autoconnect bool) error {
 	return m.backend.SetWiFiAutoconnect(ssid, autoconnect)
 }
 
-func (m *Manager) GetWiFiDevices() []WiFiDevice {
+func (m *Manager) WiFiDevices() []WiFiDevice {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	devices := make([]WiFiDevice, len(m.state.WiFiDevices))

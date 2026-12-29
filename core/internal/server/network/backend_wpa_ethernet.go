@@ -221,18 +221,18 @@ func (b *WpaSupplicantBackend) ActivateWiredConnection(uuid, _ string) error {
 	return b.connectEthernetDevice(device)
 }
 
-func (b *WpaSupplicantBackend) GetEthernetDevices() []EthernetDevice {
+func (b *WpaSupplicantBackend) EthernetDevices() []EthernetDevice {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 
 	return append([]EthernetDevice(nil), b.state.EthernetDevices...)
 }
 
-func (b *WpaSupplicantBackend) GetWiredConnections() ([]WiredConnection, error) {
+func (b *WpaSupplicantBackend) WiredConnections() ([]WiredConnection, error) {
 	return wiredConnectionsFromEthernetDevices(b.ethernetDevices()), nil
 }
 
-func (b *WpaSupplicantBackend) GetWiredNetworkDetails(id string) (*WiredNetworkInfoResponse, error) {
+func (b *WpaSupplicantBackend) WiredNetworkDetails(id string) (*WiredNetworkInfoResponse, error) {
 	ifname := strings.TrimPrefix(id, "wired:")
 
 	iface, err := net.InterfaceByName(ifname)

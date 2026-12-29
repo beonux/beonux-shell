@@ -23,7 +23,7 @@ hl.bind("SUPER + 1", hl.dsp.focus({ workspace = "1" }))
 	}
 
 	p := NewHyprlandProvider(tmpDir)
-	sheet, err := p.GetCheatSheet()
+	sheet, err := p.CheatSheet()
 
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
@@ -77,7 +77,7 @@ func TestFormatKey(t *testing.T) {
 			}
 
 			p := NewHyprlandProvider(tmpDir)
-			sheet, err := p.GetCheatSheet()
+			sheet, err := p.CheatSheet()
 			if err != nil {
 				t.Fatalf("GetCheatSheet failed: %v", err)
 			}
@@ -132,7 +132,7 @@ func TestDescriptionFallback(t *testing.T) {
 			}
 
 			p := NewHyprlandProvider(tmpDir)
-			sheet, err := p.GetCheatSheet()
+			sheet, err := p.CheatSheet()
 			if err != nil {
 				t.Fatalf("GetCheatSheet failed: %v", err)
 			}
@@ -166,7 +166,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
 		t.Fatalf("Failed to write test config: %v", err)
 	}
 
-	sheet, err := NewHyprlandProvider(tmpDir).GetCheatSheet()
+	sheet, err := NewHyprlandProvider(tmpDir).CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -221,7 +221,7 @@ func TestHyprlandCheatSheetIgnoresLegacyConf(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "hyprland.conf"), []byte("bind = SUPER, Q, killactive\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if sheet, err := NewHyprlandProvider(dir).GetCheatSheet(); err == nil {
+	if sheet, err := NewHyprlandProvider(dir).CheatSheet(); err == nil {
 		t.Fatalf("GetCheatSheet read hyprland.conf: %+v", sheet.Binds)
 	}
 }
@@ -240,7 +240,7 @@ hl.bind("SUPER + C", cycle_ws, { description = "Next workspace" })
 	if err := os.WriteFile(filepath.Join(dir, "hyprland.lua"), []byte(config), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	sheet, err := NewHyprlandProvider(dir).GetCheatSheet()
+	sheet, err := NewHyprlandProvider(dir).CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet: %v", err)
 	}
@@ -268,7 +268,7 @@ hl.bind("SUPER + G", window_grow)
 	if err := os.WriteFile(filepath.Join(dir, "hyprland.lua"), []byte(config), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	sheet, err := NewHyprlandProvider(dir).GetCheatSheet()
+	sheet, err := NewHyprlandProvider(dir).CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet: %v", err)
 	}

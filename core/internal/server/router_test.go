@@ -75,7 +75,7 @@ func TestRouteRequestExactMethods(t *testing.T) {
 	require.NoError(t, json.Unmarshal(conn.written, &info))
 	require.Equal(t, 19, info.ID)
 	require.NotNil(t, info.Result)
-	require.Equal(t, getServerInfo(), *info.Result)
+	require.Equal(t, serverInfo(), *info.Result)
 
 	conn.written = nil
 	RouteRequest(context.Background(), writer, ipc.Request{ID: 20, Method: "clipboard.setConfig", Params: map[string]any{"maxHistory": float64(42)}})

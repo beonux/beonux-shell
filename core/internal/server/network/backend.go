@@ -4,17 +4,17 @@ type Backend interface {
 	Initialize() error
 	Close()
 
-	GetWiFiEnabled() (bool, error)
+	WiFiEnabled() (bool, error)
 	SetWiFiEnabled(enabled bool) error
 
-	GetCellularEnabled() (bool, error)
+	CellularEnabled() (bool, error)
 	SetCellularEnabled(enabled bool) error
 
 	ScanWiFi() error
 	ScanWiFiDevice(device string) error
-	GetWiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error)
-	GetWiFiQRCodeContent(ssid string) (string, error)
-	GetWiFiDevices() []WiFiDevice
+	WiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error)
+	WiFiQRCodeContent(ssid string) (string, error)
+	WiFiDevices() []WiFiDevice
 
 	ConnectWiFi(req ConnectionRequest) error
 	DisconnectWiFi() error
@@ -22,9 +22,9 @@ type Backend interface {
 	ForgetWiFiNetwork(ssid string) error
 	SetWiFiAutoconnect(ssid string, autoconnect bool) error
 
-	GetEthernetDevices() []EthernetDevice
-	GetWiredConnections() ([]WiredConnection, error)
-	GetWiredNetworkDetails(uuid string) (*WiredNetworkInfoResponse, error)
+	EthernetDevices() []EthernetDevice
+	WiredConnections() ([]WiredConnection, error)
+	WiredNetworkDetails(uuid string) (*WiredNetworkInfoResponse, error)
 	ConnectEthernet() error
 	ConnectEthernetDevice(device string) error
 	DisconnectEthernet() error
@@ -32,8 +32,8 @@ type Backend interface {
 	// ActivateWiredConnection lets NM pick the device when device is "".
 	ActivateWiredConnection(uuid, device string) error
 
-	GetCellularDevices() []CellularDevice
-	GetCellularConnections() ([]WiredConnection, error)
+	CellularDevices() []CellularDevice
+	CellularConnections() ([]WiredConnection, error)
 	ConnectCellular() error
 	DisconnectCellular() error
 	DisconnectCellularDevice(device string) error
@@ -47,17 +47,17 @@ type Backend interface {
 	ClearVPNCredentials(uuidOrName string) error
 	ListVPNPlugins() ([]VPNPlugin, error)
 	ImportVPN(filePath string, name string) (*VPNImportResult, error)
-	GetVPNConfig(uuidOrName string) (*VPNConfig, error)
+	VPNConfig(uuidOrName string) (*VPNConfig, error)
 	UpdateVPNConfig(uuid string, updates map[string]any) error
 	SetVPNCredentials(uuid string, username string, password string, save bool) error
 	DeleteVPN(uuidOrName string) error
 
-	GetCurrentState() (*BackendState, error)
+	CurrentState() (*BackendState, error)
 
 	StartMonitoring(onStateChange func()) error
 	StopMonitoring()
 
-	GetPromptBroker() PromptBroker
+	PromptBroker() PromptBroker
 	SetPromptBroker(broker PromptBroker) error
 	SubmitCredentials(token string, secrets map[string]string, save bool) error
 	CancelCredentials(token string) error
@@ -67,7 +67,7 @@ type HotspotBackend interface {
 	ConfigureHotspot(req HotspotRequest) error
 	StartHotspot() error
 	StopHotspot() error
-	GetHotspotSecrets() (string, error)
+	HotspotSecrets() (string, error)
 }
 
 type BackendState struct {

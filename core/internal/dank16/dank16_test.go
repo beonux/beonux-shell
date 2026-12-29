@@ -604,7 +604,7 @@ func TestEnsureContrastDPSLightModeStaysLight(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			lstar := getLstar(tt.result)
+			lstar := lightnessOf(tt.result)
 			if lstar < tt.minLstar {
 				t.Errorf("result %s has L* %.2f on light bg %s, expected >= %.2f (collapsed to near-black)",
 					tt.result, lstar, tt.bg, tt.minLstar)
@@ -638,7 +638,7 @@ func TestGeneratePaletteColor8Dim(t *testing.T) {
 func TestGeneratePaletteLightColor8StaysLight(t *testing.T) {
 	palette := GeneratePalette("#f59e0b", PaletteOptions{IsLight: true, UseDPS: true})
 
-	lstar := getLstar(palette.Color8.Hex)
+	lstar := lightnessOf(palette.Color8.Hex)
 	if lstar < 60.0 {
 		t.Errorf("light mode Color8 %s has L* %.2f, expected >= 60 (dim grey, not near-black)",
 			palette.Color8.Hex, lstar)
@@ -687,7 +687,7 @@ func TestGenerateVariantPaletteUsesPerVariantBackground(t *testing.T) {
 	}
 
 	lightDim := variants.Color8.Light.Hex
-	if lstar := getLstar(lightDim); lstar < 60.0 {
+	if lstar := lightnessOf(lightDim); lstar < 60.0 {
 		t.Errorf("light Color8 %s has L* %.2f, expected >= 60 (derived from the dark surface it collapses to near-black)",
 			lightDim, lstar)
 	}

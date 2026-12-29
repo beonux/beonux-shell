@@ -97,7 +97,7 @@ func mergePolicyFile(base *immutableCommandPolicy, path string) error {
 	return nil
 }
 
-func getImmutablePolicy() (*immutableCommandPolicy, error) {
+func loadImmutablePolicy() (*immutableCommandPolicy, error) {
 	immutablePolicyOnce.Do(func() {
 		detectedImmutable, reason := distros.DetectImmutable()
 		immutablePolicy = immutableCommandPolicy{
@@ -139,7 +139,7 @@ func getImmutablePolicy() (*immutableCommandPolicy, error) {
 }
 
 func requireMutableSystemCommand(cmd *cobra.Command, _ []string) error {
-	policy, err := getImmutablePolicy()
+	policy, err := loadImmutablePolicy()
 	if err != nil {
 		return err
 	}

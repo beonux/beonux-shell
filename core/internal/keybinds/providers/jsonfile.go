@@ -42,7 +42,7 @@ func (j *JSONFileProvider) ModKey() keybinds.ModKey {
 	return keybinds.DefaultModKey()
 }
 
-func (j *JSONFileProvider) GetCheatSheet() (*keybinds.CheatSheet, error) {
+func (j *JSONFileProvider) CheatSheet() (*keybinds.CheatSheet, error) {
 	data, err := os.ReadFile(j.filePath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read file: %w", err)

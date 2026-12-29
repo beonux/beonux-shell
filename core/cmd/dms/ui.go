@@ -8,10 +8,10 @@ import (
 )
 
 func printASCII() {
-	fmt.Print(getThemedASCII())
+	fmt.Print(themedASCII())
 }
 
-func getThemedASCII() string {
+func themedASCII() string {
 	theme := tui.TerminalTheme()
 
 	logo := `
@@ -29,8 +29,8 @@ func getThemedASCII() string {
 	return style.Render(logo) + "\n"
 }
 
-func getHelpTemplate() string {
-	return getThemedASCII() + `
+func helpTemplate() string {
+	return themedASCII() + `
 {{.Long}}
 
 Usage:

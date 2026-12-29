@@ -108,7 +108,7 @@ func (b *BacklightBackend) Rescan() error {
 	return b.scanDevices()
 }
 
-func (b *BacklightBackend) GetDevices() ([]Device, error) {
+func (b *BacklightBackend) Devices() ([]Device, error) {
 	devices := make([]Device, 0)
 
 	b.devices.Range(func(id, path string) bool {

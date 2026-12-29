@@ -14,7 +14,7 @@ func (m *Manager) WeatherProvider(pluginID string) (WeatherProvider, bool) {
 	if err != nil || path == "" {
 		return WeatherProvider{}, false
 	}
-	manifest := m.getPluginManifest(path)
+	manifest := m.readPluginManifest(path)
 	if manifest == nil || manifest.Weather == nil || manifest.Weather.Command == "" {
 		return WeatherProvider{}, false
 	}

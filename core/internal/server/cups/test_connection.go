@@ -17,7 +17,7 @@ var validProtocols = map[string]bool{
 	"socket": true,
 }
 
-func validateTestConnectionParams(host string, port int, protocol string) error {
+func validateConnection(host string, port int, protocol string) error {
 	if host == "" {
 		return errors.New("host is required")
 	}
@@ -129,22 +129,22 @@ func probeIPPEndpoint(client *ipp.IPPClient, host string, port int, useTLS bool,
 
 	return &RemotePrinterInfo{
 		Reachable: true,
-		MakeModel: getStringAttr(attrs, ipp.AttributePrinterMakeAndModel),
-		Name:      getStringAttr(attrs, ipp.AttributePrinterName),
-		Info:      getStringAttr(attrs, ipp.AttributePrinterInfo),
+		MakeModel: stringAttribute(attrs, ipp.AttributePrinterMakeAndModel),
+		Name:      stringAttribute(attrs, ipp.AttributePrinterName),
+		Info:      stringAttribute(attrs, ipp.AttributePrinterInfo),
 		State:     parsePrinterState(attrs),
 		URI:       printerURI,
 	}, nil
 }
 
-// TestRemotePrinter validates inputs and probes a remote printer via IPP.
+// CheckRemotePrinter validates inputs and probes a remote printer via IPP.
 // For lpd/socket protocols, only TCP reachability is tested.
-func (m *Manager) TestRemotePrinter(host string, port int, protocol string) (*RemotePrinterInfo, error) {
+func (m *Manager) CheckRemotePrinter(host string, port int, protocol string) (*RemotePrinterInfo, error) {
 	if protocol == "" {
 		protocol = "ipp"
 	}
 
-	if err := validateTestConnectionParams(host, port, protocol); err != nil {
+	if err := validateConnection(host, port, protocol); err != nil {
 		return nil, err
 	}
 

@@ -5,7 +5,7 @@ import "github.com/duxlabs-dev/dux-go/ipc"
 type Subscriber[S any] interface {
 	Subscribe(id string) chan S
 	Unsubscribe(id string, ch chan S)
-	GetState() S
+	State() S
 }
 
 // StreamSubscription subscribes to mgr, sends the initial state with req.ID,
@@ -20,7 +20,7 @@ func StreamMappedSubscription[S, E any](conn *ipc.ConnWriter, req ipc.Request, m
 	ch := mgr.Subscribe(clientID)
 	defer mgr.Unsubscribe(clientID, ch)
 
-	initial := mapFn(mgr.GetState())
+	initial := mapFn(mgr.State())
 	if err := conn.WriteResponse(ipc.Response[E]{
 		ID:     req.ID,
 		Result: &initial,

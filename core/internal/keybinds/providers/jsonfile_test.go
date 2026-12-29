@@ -88,7 +88,7 @@ func TestJSONFileProviderGetCheatSheet(t *testing.T) {
 		t.Fatalf("NewJSONFileProvider failed: %v", err)
 	}
 
-	sheet, err := p.GetCheatSheet()
+	sheet, err := p.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -142,7 +142,7 @@ func TestJSONFileProviderGetCheatSheetNoProvider(t *testing.T) {
 		t.Fatalf("NewJSONFileProvider failed: %v", err)
 	}
 
-	sheet, err := p.GetCheatSheet()
+	sheet, err := p.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -188,7 +188,7 @@ func TestJSONFileProviderFlatArrayBackwardsCompat(t *testing.T) {
 		t.Fatalf("NewJSONFileProvider failed: %v", err)
 	}
 
-	sheet, err := p.GetCheatSheet()
+	sheet, err := p.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}

@@ -18,7 +18,7 @@ func authErr() error {
 func TestManager_CancelJob_WithPkHelper(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().CancelJob(1, false).Return(authErr())
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	mockPk := mocks_pkhelper.NewMockPkHelper(t)
 	mockPk.EXPECT().JobCancelPurge(1, false).Return(nil)
@@ -41,7 +41,7 @@ func TestManager_CancelJob_PkHelperError(t *testing.T) {
 func TestManager_PausePrinter_WithPkHelper(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().PausePrinter("printer1").Return(authErr())
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	mockPk := mocks_pkhelper.NewMockPkHelper(t)
 	mockPk.EXPECT().PrinterSetEnabled("printer1", false).Return(nil)
@@ -53,7 +53,7 @@ func TestManager_PausePrinter_WithPkHelper(t *testing.T) {
 func TestManager_ResumePrinter_WithPkHelper(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().ResumePrinter("printer1").Return(authErr())
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	mockPk := mocks_pkhelper.NewMockPkHelper(t)
 	mockPk.EXPECT().PrinterSetEnabled("printer1", true).Return(nil)
@@ -65,7 +65,7 @@ func TestManager_ResumePrinter_WithPkHelper(t *testing.T) {
 func TestManager_CreatePrinter_WithPkHelper(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().CreatePrinter("newprinter", "usb://HP", "generic.ppd", true, "stop-printer", "info", "location").Return(authErr())
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	mockPk := mocks_pkhelper.NewMockPkHelper(t)
 	mockPk.EXPECT().PrinterAdd("newprinter", "usb://HP", "generic.ppd", "info", "location").Return(nil)
@@ -79,7 +79,7 @@ func TestManager_CreatePrinter_WithPkHelper(t *testing.T) {
 func TestManager_AcceptJobs_WithPkHelper(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().AcceptJobs("printer1").Return(authErr())
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	mockPk := mocks_pkhelper.NewMockPkHelper(t)
 	mockPk.EXPECT().PrinterSetAcceptJobs("printer1", true, "").Return(nil)
@@ -91,7 +91,7 @@ func TestManager_AcceptJobs_WithPkHelper(t *testing.T) {
 func TestManager_RejectJobs_WithPkHelper(t *testing.T) {
 	mockClient := mocks_cups.NewMockCUPSClientInterface(t)
 	mockClient.EXPECT().RejectJobs("printer1").Return(authErr())
-	mockClient.EXPECT().GetPrinters(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
+	mockClient.EXPECT().Printers(mock.Anything).Return(map[string]ipp.Attributes{}, nil)
 
 	mockPk := mocks_pkhelper.NewMockPkHelper(t)
 	mockPk.EXPECT().PrinterSetAcceptJobs("printer1", false, "").Return(nil)

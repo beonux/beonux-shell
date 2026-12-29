@@ -271,7 +271,7 @@ func (m *Manager) removeInhibitorsByPeer(peer string) {
 	go m.NotifyScreensaverSubscribers()
 }
 
-func (m *Manager) GetScreensaverState() ScreensaverState {
+func (m *Manager) ScreensaverState() ScreensaverState {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	return m.state.Screensaver
@@ -286,9 +286,10 @@ func (m *Manager) UnsubscribeScreensaver(id string, ch chan ScreensaverState) {
 }
 
 func (m *Manager) NotifyScreensaverSubscribers() {
-	m.screensaverSubscribers.Publish(m.GetScreensaverState())
+	m.screensaverSubscribers.Publish(m.ScreensaverState())
 }
 
+// Name asked for by D-Bus (org.freedesktop.ScreenSaver).
 func (h *screensaverHandler) GetActive() (bool, *dbus.Error) {
 	h.manager.stateMutex.RLock()
 	active := h.manager.state.Screensaver.Active

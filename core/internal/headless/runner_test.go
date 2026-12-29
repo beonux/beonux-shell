@@ -566,7 +566,7 @@ func TestDuxFilesFromGitNeedAGitPackageOfTheDistro(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			got := distro.GetPackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-files": d[0].Variant})["dux-files"].Name
+			got := distro.PackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-files": d[0].Variant})["dux-files"].Name
 			if got != tc.wantPkg {
 				t.Errorf("installs %q, want %q", got, tc.wantPkg)
 			}

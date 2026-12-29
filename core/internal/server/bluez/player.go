@@ -426,6 +426,7 @@ func (p *mprisProperties) Get(iface, property string) (dbus.Variant, *dbus.Error
 	return value, nil
 }
 
+// Name asked for by D-Bus (org.freedesktop.DBus.Properties).
 func (p *mprisProperties) GetAll(iface string) (map[string]dbus.Variant, *dbus.Error) {
 	if iface != mprisPlayerIface {
 		return nil, dbus.NewError("org.freedesktop.DBus.Error.UnknownInterface", []any{iface})

@@ -36,7 +36,7 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_MergesState(t *testing.T) {
 	l3.state.WiFiIP = "192.168.1.100"
 	l3.state.EthernetConnected = false
 
-	state, err := hybrid.GetCurrentState()
+	state, err := hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.NotNil(t, state)
 	assert.Equal(t, "iwd+networkd", state.Backend)
@@ -65,7 +65,7 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_EthernetPriority(t *testing.T)
 	l3.state.EthernetIP = "192.168.1.50"
 	l3.state.EthernetDevice = "eth0"
 
-	state, err := hybrid.GetCurrentState()
+	state, err := hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, StatusEthernet, state.NetworkStatus)
 	assert.Equal(t, "192.168.1.50", state.EthernetIP)
@@ -83,7 +83,7 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_WiFiNoIP(t *testing.T) {
 	l3.state.WiFiIP = ""
 	l3.state.EthernetConnected = false
 
-	state, err := hybrid.GetCurrentState()
+	state, err := hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, StatusDisconnected, state.NetworkStatus)
 	assert.True(t, state.WiFiConnected)
@@ -106,7 +106,7 @@ func TestHybridIwdNetworkdBackend_StartsWithoutWiFiDevice(t *testing.T) {
 	l3.state.EthernetIP = "192.168.1.50"
 	l3.state.EthernetDevice = "enp1s0"
 
-	state, err := hybrid.GetCurrentState()
+	state, err := hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, StatusEthernet, state.NetworkStatus)
 	assert.Equal(t, "enp1s0", state.EthernetDevice)
@@ -118,7 +118,7 @@ func TestHybridIwdNetworkdBackend_StartsWithoutWiFiDevice(t *testing.T) {
 		"Powered": dbus.MakeVariant(true),
 	})
 	assert.True(t, changed)
-	state, err = hybrid.GetCurrentState()
+	state, err = hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, "wlan0", state.WiFiDevice)
 	assert.True(t, state.WiFiEnabled)

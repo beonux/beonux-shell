@@ -202,7 +202,7 @@ func TestHandleGetEntry_ReturnsExistingEntry(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 
 	mc := newClipboardTestConn()
@@ -248,7 +248,7 @@ func storeTestEntry(t *testing.T, m *Manager, text string) uint64 {
 		IsImage:   false,
 	}))
 
-	for _, entry := range m.GetHistory() {
+	for _, entry := range m.History() {
 		if entry.Preview == text {
 			return entry.ID
 		}
@@ -269,7 +269,7 @@ func TestDeleteEntries_DeletesRequestedKeepsRest(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, 2, deleted)
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, second, history[0].ID)
 }
@@ -285,7 +285,7 @@ func TestDeleteEntries_SkipsPinnedEntries(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, 1, deleted)
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.True(t, history[0].Pinned)
 }
@@ -298,7 +298,7 @@ func TestDeleteEntries_IgnoresUnknownIDs(t *testing.T) {
 	deleted, err := m.DeleteEntries([]uint64{only, only + 1000})
 	require.NoError(t, err)
 	assert.Equal(t, 1, deleted)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
 func TestHandleDeleteEntries_ReportsDeletedCount(t *testing.T) {
@@ -319,7 +319,7 @@ func TestHandleDeleteEntries_ReportsDeletedCount(t *testing.T) {
 	assert.Empty(t, resp.Error)
 	require.NotNil(t, resp.Result)
 	assert.Equal(t, 2, (*resp.Result)["deleted"])
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
 func TestHandleDeleteEntries_RejectsBadParams(t *testing.T) {
@@ -346,7 +346,7 @@ func TestHandleDeleteEntries_RejectsBadParams(t *testing.T) {
 			require.NoError(t, json.NewDecoder(mc.writeBuf).Decode(&resp))
 			assert.NotEmpty(t, resp.Error)
 
-			history := m.GetHistory()
+			history := m.History()
 			require.Len(t, history, 1)
 			assert.Equal(t, kept, history[0].ID)
 		})
@@ -365,12 +365,12 @@ func TestUnpinEntry_KeepsTopUnpinnedDuplicate(t *testing.T) {
 		IsImage:   false,
 	}))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	pinnedID := history[0].ID
 	require.NoError(t, m.PinEntry(pinnedID))
 
-	pinnedEntry, err := m.GetEntry(pinnedID)
+	pinnedEntry, err := m.Entry(pinnedID)
 	require.NoError(t, err)
 	require.True(t, pinnedEntry.Pinned)
 
@@ -411,14 +411,14 @@ func TestUnpinEntry_KeepsTopUnpinnedDuplicate(t *testing.T) {
 	require.Greater(t, topHistoryDuplicate.ID, olderHistoryDuplicate.ID)
 	require.True(t, olderHistoryDuplicate.Timestamp.After(topHistoryDuplicate.Timestamp))
 
-	history = m.GetHistory()
+	history = m.History()
 	require.Len(t, history, 3)
 	// GetHistory sorts by timestamp, so the newer row leads even though its
 	// id is lower.
 	require.Equal(t, olderHistoryDuplicate.ID, history[0].ID)
 	require.NoError(t, m.UnpinEntry(pinnedID))
 
-	history = m.GetHistory()
+	history = m.History()
 	require.Len(t, history, 1)
 	assert.False(t, history[0].Pinned)
 	assert.Equal(t, pinnedEntry.Hash, history[0].Hash)
@@ -437,21 +437,21 @@ func TestCreateHistoryEntryFromPinned_KeepsLatestUnpinnedDuplicate(t *testing.T)
 		IsImage:   false,
 	}))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	pinnedID := history[0].ID
 	require.NoError(t, m.PinEntry(pinnedID))
 
-	pinnedEntry, err := m.GetEntry(pinnedID)
+	pinnedEntry, err := m.Entry(pinnedID)
 	require.NoError(t, err)
 	require.True(t, pinnedEntry.Pinned)
 	require.NoError(t, m.CreateHistoryEntryFromPinned(pinnedEntry))
-	firstDuplicate := m.GetHistory()[0]
+	firstDuplicate := m.History()[0]
 	require.NotEqual(t, pinnedID, firstDuplicate.ID)
 	require.NoError(t, m.CreateHistoryEntryFromPinned(pinnedEntry))
-	latestDuplicate := m.GetHistory()[0]
+	latestDuplicate := m.History()[0]
 
-	history = m.GetHistory()
+	history = m.History()
 	require.Len(t, history, 2)
 	assert.Equal(t, latestDuplicate.ID, history[0].ID)
 	assert.False(t, history[0].Pinned)
@@ -466,14 +466,14 @@ func TestEditEntry_UnpinnedEntry(t *testing.T) {
 	id := storeTestEntry(t, m, "original unpinned")
 	require.NoError(t, m.EditEntry(t.Context(), id, "edited unpinned"))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "edited unpinned", history[0].Preview)
 	assert.False(t, history[0].Pinned)
 	assert.NotEqual(t, id, history[0].ID)
 
 	// Old entry should not exist
-	oldEntry, err := m.GetEntry(id)
+	oldEntry, err := m.Entry(id)
 	assert.ErrorIs(t, err, errEntryNotFound)
 	assert.Nil(t, oldEntry)
 }
@@ -483,22 +483,22 @@ func TestEditEntry_PinnedEntryRemainsPinned(t *testing.T) {
 
 	id := storeTestEntry(t, m, "original pinned")
 	require.NoError(t, m.PinEntry(id))
-	assert.Equal(t, 1, m.GetPinnedCount())
+	assert.Equal(t, 1, m.PinnedCount())
 
 	require.NoError(t, m.EditEntry(t.Context(), id, "edited pinned"))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "edited pinned", history[0].Preview)
 	assert.True(t, history[0].Pinned)
 
-	pinnedEntries := m.GetPinnedEntries()
+	pinnedEntries := m.PinnedEntries()
 	require.Len(t, pinnedEntries, 1)
 	assert.Equal(t, "edited pinned", pinnedEntries[0].Preview)
-	assert.Equal(t, 1, m.GetPinnedCount())
+	assert.Equal(t, 1, m.PinnedCount())
 
 	// Old pinned entry should be deleted
-	oldEntry, err := m.GetEntry(id)
+	oldEntry, err := m.Entry(id)
 	assert.ErrorIs(t, err, errEntryNotFound)
 	assert.Nil(t, oldEntry)
 }
@@ -522,7 +522,7 @@ func TestEditEntry_ImageReturnsError(t *testing.T) {
 		IsImage:   true,
 	}
 	require.NoError(t, m.storeEntry(imgEntry))
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	id := history[0].ID
 
@@ -543,7 +543,7 @@ func TestEditEntry_NonTextReturnsError(t *testing.T) {
 		IsImage:   false,
 	}
 	require.NoError(t, m.storeEntry(uriEntry))
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	id := history[0].ID
 
@@ -563,7 +563,7 @@ func TestEditEntry_AltTextMimeTypesAllowed(t *testing.T) {
 		IsImage:   false,
 	}
 	require.NoError(t, m.storeEntry(entry))
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 
 	assert.NoError(t, m.EditEntry(t.Context(), history[0].ID, "replacement text"))
@@ -577,7 +577,7 @@ func TestEditEntry_EmptyOrWhitespaceReturnsError(t *testing.T) {
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "cannot save empty entry")
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "keep me", history[0].Preview)
 }
@@ -591,7 +591,7 @@ func TestEditEntry_DataTooLargeReturnsError(t *testing.T) {
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "data too large")
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "small", history[0].Preview)
 }
@@ -616,7 +616,7 @@ func TestHandleEditEntry_SuccessAndValidation(t *testing.T) {
 	require.NotNil(t, resp.Result)
 	assert.True(t, resp.Result.Success)
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "after edit", history[0].Preview)
 }
@@ -774,7 +774,7 @@ func TestOpenDB_HealsCorruptedBucketPage(t *testing.T) {
 
 			m := &Manager{config: DefaultConfig(), db: db, dbPath: path}
 			require.NoError(t, m.storeEntry(Entry{Data: []byte("x"), MimeType: "text/plain"}))
-			assert.Len(t, m.GetHistory(), 1)
+			assert.Len(t, m.History(), 1)
 		})
 	}
 }
@@ -806,7 +806,7 @@ func TestOpenDB_LockedByAnotherProcessKeepsHistory(t *testing.T) {
 	require.NoError(t, err)
 	defer reopened.Close()
 	m = &Manager{config: DefaultConfig(), db: reopened, dbPath: path}
-	assert.Len(t, m.GetHistory(), 1)
+	assert.Len(t, m.History(), 1)
 }
 
 func TestStoreEntry_CorruptDBReturnsErrorNotPanic(t *testing.T) {
@@ -820,7 +820,7 @@ func TestStoreEntry_CorruptDBReturnsErrorNotPanic(t *testing.T) {
 
 			m := &Manager{config: DefaultConfig(), db: db, dbPath: path}
 			assert.Error(t, m.storeEntry(Entry{Data: []byte("x"), MimeType: "text/plain"}))
-			assert.Empty(t, m.GetHistory())
+			assert.Empty(t, m.History())
 		})
 	}
 }
@@ -854,11 +854,11 @@ func TestCopyFile_OversizedEntryRoundTrips(t *testing.T) {
 
 	require.NoError(t, m.CopyFile(t.Context(), []string{path}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	require.Equal(t, "text/uri-list", history[0].MimeType)
 	// GetHistory only carries metadata; the stored body lives in GetEntry.
-	entry, err := m.GetEntry(history[0].ID)
+	entry, err := m.Entry(history[0].ID)
 	require.NoError(t, err)
 	assert.Equal(t, []string{path}, m.EntryToFiles(entry))
 }
@@ -873,10 +873,10 @@ func TestCopyFile_DirectoryStoresURI(t *testing.T) {
 
 	require.NoError(t, m.CopyFile(t.Context(), []string{dir}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	require.Equal(t, "text/uri-list", history[0].MimeType)
-	entry, err := m.GetEntry(history[0].ID)
+	entry, err := m.Entry(history[0].ID)
 	require.NoError(t, err)
 	assert.Equal(t, []string{dir}, m.EntryToFiles(entry))
 }
@@ -894,7 +894,7 @@ func TestCopyFile_EncodedImageNameStaysImage(t *testing.T) {
 
 	require.NoError(t, m.CopyFile(t.Context(), []string{path}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	require.True(t, history[0].IsImage)
 	assert.Equal(t, "image/png", history[0].MimeType)
@@ -923,7 +923,7 @@ func TestHandleCopyEntry_OversizedFileEntryRestoresExactPath(t *testing.T) {
 	require.NoError(t, os.WriteFile(path, []byte("0123456789abcdef"), 0o644))
 	require.NoError(t, m.CopyFile(t.Context(), []string{path}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 
 	mc := newClipboardTestConn()
@@ -960,7 +960,7 @@ func TestCopyFile_DisabledTrackingRefusesCopy(t *testing.T) {
 	require.NoError(t, os.WriteFile(path, []byte("png-bytes"), 0o644))
 
 	require.ErrorIs(t, m.CopyFile(t.Context(), []string{path}, false), errSelectionUnavailable)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
 func TestApplyConfigChange_DisableReleasesDataDevice(t *testing.T) {
@@ -987,7 +987,7 @@ func TestApplyConfigChange_DisableReleasesDataDevice(t *testing.T) {
 	assert.True(t, device.IsZombie())
 	assert.Nil(t, m.dataDevice)
 	require.ErrorIs(t, m.CopyText(t.Context(), "secret"), errSelectionUnavailable)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
 func TestTouchEntry_SurvivesTrimWhenHistoryFull(t *testing.T) {
@@ -1002,7 +1002,7 @@ func TestTouchEntry_SurvivesTrimWhenHistoryFull(t *testing.T) {
 		}))
 	}
 
-	oldest := m.GetHistory()[2]
+	oldest := m.History()[2]
 	require.NoError(t, m.TouchEntry(oldest.ID))
 
 	// A new copy trims the bucket back to MaxHistory.
@@ -1012,7 +1012,7 @@ func TestTouchEntry_SurvivesTrimWhenHistoryFull(t *testing.T) {
 		Timestamp: time.Now(),
 	}))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 3)
 	ids := make([]uint64, len(history))
 	for i, e := range history {
@@ -1037,10 +1037,10 @@ func TestGetHistory_SameSecondOrdersByID(t *testing.T) {
 
 	// Touching the oldest row rewrites it in place, so the bucket now yields
 	// it first even though every row shares a timestamp.
-	oldest := m.GetHistory()[2]
+	oldest := m.History()[2]
 	require.NoError(t, m.TouchEntry(oldest.ID))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 3)
 	assert.Equal(t, oldest.ID, history[0].ID, "the touched row must lead: its timestamp is newer")
 	assert.Greater(t, history[1].ID, history[2].ID, "rows still tied on timestamp break on newest id")
@@ -1103,7 +1103,7 @@ func TestCopyFileContents(t *testing.T) {
 
 			err := m.CopyFileContents(t.Context(), tt.path, "image/png")
 
-			history := m.GetHistory()
+			history := m.History()
 			if tt.wantErr != "" {
 				require.ErrorContains(t, err, tt.wantErr)
 				assert.Empty(t, history)
@@ -1126,7 +1126,7 @@ func TestCopyData_SensitiveTypeSkipsHistory(t *testing.T) {
 	require.NoError(t, m.CopyData(t.Context(), []byte("secret"), "x-kde-passwordManagerHint"))
 
 	assert.True(t, m.isOwner)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
 // A cancel can arrive for a source the daemon already replaced; only the live
@@ -1208,7 +1208,7 @@ func TestTakeSelection_ExpiredRequestNeverTakesSelection(t *testing.T) {
 	require.ErrorIs(t, m.CopyText(ctx, "late"), context.Canceled)
 	assert.False(t, m.isOwner)
 	assert.Nil(t, m.currentSource)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
 func TestEditEntry_ReportsFailedCopyButKeepsEdit(t *testing.T) {
@@ -1221,7 +1221,7 @@ func TestEditEntry_ReportsFailedCopyButKeepsEdit(t *testing.T) {
 	withDispatch(t, m, func(func()) {})
 
 	require.ErrorIs(t, m.EditEntry(t.Context(), id, "edited"), errDispatcherTimeout)
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "edited", history[0].Preview)
 }
@@ -1270,7 +1270,7 @@ func TestHandleCopyEntry_TextOnlyFileEntrySkipsFileCopy(t *testing.T) {
 	require.NoError(t, os.WriteFile(path, []byte("body"), 0o644))
 	require.NoError(t, m.CopyFile(t.Context(), []string{path}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 
 	mc := newClipboardTestConn()
@@ -1297,13 +1297,13 @@ func TestCopyFile_Several(t *testing.T) {
 	require.ErrorContains(t, m.CopyFile(t.Context(), nil, true), "no files")
 	missing := filepath.Join(dir, "gone.txt")
 	require.ErrorContains(t, m.CopyFile(t.Context(), []string{paths[0], missing}, true), missing)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 
 	require.NoError(t, m.CopyFile(t.Context(), paths, true))
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "[[ 3 files ]]", history[0].Preview)
-	entry, err := m.GetEntry(history[0].ID)
+	entry, err := m.Entry(history[0].ID)
 	require.NoError(t, err)
 	assert.Equal(t, "text/uri-list", entry.MimeType)
 	assert.Equal(t, encodeFileURI(paths[0])+"\r\n"+encodeFileURI(paths[1])+"\r\n"+encodeFileURI(paths[2])+"\r\n", string(entry.Data))
@@ -1327,10 +1327,10 @@ func TestHandleCopyFile_FilePaths(t *testing.T) {
 
 	assert.Contains(t, call(map[string]any{"filePath": a, "filePaths": []any{}}).Error, "filePaths")
 	assert.Contains(t, call(map[string]any{"filePaths": []any{a, 3.0}}).Error, "filePaths")
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 
 	require.Empty(t, call(map[string]any{"filePath": a, "filePaths": []any{a, b}}).Error)
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "[[ 2 files ]]", history[0].Preview)
 }

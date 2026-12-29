@@ -201,7 +201,7 @@ func TestMangoWCGetKeybindAtLine(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			parser := NewMangoWCParser("")
 			parser.contentLines = []string{tt.line}
-			result := parser.getKeybindAtLine(0, tt.precedingComment)
+			result := parser.keybindAtLine(0, tt.precedingComment)
 
 			if tt.expected == nil {
 				if result != nil {
@@ -369,7 +369,7 @@ func TestMangoWCInvalidBindLines(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			parser := NewMangoWCParser("")
 			parser.contentLines = []string{tt.line}
-			result := parser.getKeybindAtLine(0, "")
+			result := parser.keybindAtLine(0, "")
 
 			if result != nil {
 				t.Errorf("expected nil for invalid line, got %+v", result)
@@ -546,7 +546,7 @@ func TestMangoWCCheatSheetConflictsPerMode(t *testing.T) {
 		"dms/binds.conf": "bind=SUPER,x,spawn,dmsx\nbind=SUPER,q,spawn,dmsq\nbind=SUPER,c,spawn,dmsc\nkey_mode=resize\nbind=SUPER,x,spawn,dmsx-resize\nbind=SUPER,q,spawn,dmsq-resize\nbind=SUPER,r,spawn,dmsr-resize\n",
 	})
 
-	sheet, err := NewMangoWCProvider(dir).GetCheatSheet()
+	sheet, err := NewMangoWCProvider(dir).CheatSheet()
 	if err != nil {
 		t.Fatal(err)
 	}

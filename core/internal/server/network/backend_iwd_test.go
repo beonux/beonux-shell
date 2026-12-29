@@ -300,7 +300,7 @@ func TestIWDBackend_ApplyManagedObjects_DeviceWithoutStation(t *testing.T) {
 	assert.Equal(t, dbus.ObjectPath("/net/connman/iwd/0/1"), backend.devicePath)
 	assert.Empty(t, backend.stationPath)
 
-	state, err := backend.GetCurrentState()
+	state, err := backend.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, "wlan0", state.WiFiDevice)
 	assert.False(t, state.WiFiEnabled)
@@ -318,7 +318,7 @@ func TestIWDBackend_ApplyManagedObjects_NoDevice(t *testing.T) {
 
 	assert.ErrorIs(t, err, errNoWiFiDevice)
 
-	state, err := backend.GetCurrentState()
+	state, err := backend.CurrentState()
 	assert.NoError(t, err)
 	assert.False(t, state.WiFiEnabled)
 	assert.Empty(t, state.WiFiDevices)
@@ -597,7 +597,7 @@ func TestIWDBackend_SetDevice_FollowsRecreatedDevice(t *testing.T) {
 	assert.Empty(t, prev)
 	assert.Equal(t, dbus.ObjectPath("/net/connman/iwd/0/7"), backend.devicePath)
 
-	enabled, _ := backend.GetWiFiEnabled()
+	enabled, _ := backend.WiFiEnabled()
 	assert.True(t, enabled, "Wi-Fi must be enabled again once the recreated device reports Powered")
 }
 
@@ -637,7 +637,7 @@ func TestIWDBackend_ClearDevice(t *testing.T) {
 	assert.True(t, backend.clearDevice("/net/connman/iwd/0/3"))
 	assert.Empty(t, backend.devicePath)
 
-	enabled, _ := backend.GetWiFiEnabled()
+	enabled, _ := backend.WiFiEnabled()
 	assert.False(t, enabled)
 	assert.ErrorContains(t, backend.SetWiFiEnabled(true), "no WiFi device available")
 }

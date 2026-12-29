@@ -391,7 +391,7 @@ func TestManager_GetICCStatusDescribesProfile(t *testing.T) {
 	m.outputNames.Store(1, "DP-2")
 	m.publishICCState()
 
-	status := m.GetICCStatus()["DP-2"]
+	status := m.ICCStatus()["DP-2"]
 	if status == nil {
 		t.Fatal("no status for DP-2")
 	}
@@ -417,21 +417,21 @@ func TestManager_ICCStatusServesPublishedSnapshot(t *testing.T) {
 	m.outputs.Store(1, out)
 	m.outputNames.Store(1, "DP-1")
 
-	assert.Empty(t, m.GetICCStatus(), "nothing is published before the first publish")
-	assert.Empty(t, m.GetOutputTemps())
+	assert.Empty(t, m.ICCStatus(), "nothing is published before the first publish")
+	assert.Empty(t, m.OutputTemperatures())
 
 	m.publishICCState()
-	assert.Contains(t, m.GetICCStatus(), "DP-1")
-	assert.Equal(t, 7000, m.GetOutputTemps()["DP-1"])
+	assert.Contains(t, m.ICCStatus(), "DP-1")
+	assert.Equal(t, 7000, m.OutputTemperatures()["DP-1"])
 
 	// A mutation the actor has not published yet is invisible to callers.
 	out.outputTemp = 5000
 	out.iccPath = ""
-	assert.Equal(t, 7000, m.GetOutputTemps()["DP-1"])
+	assert.Equal(t, 7000, m.OutputTemperatures()["DP-1"])
 
 	m.publishICCState()
-	assert.Equal(t, 5000, m.GetOutputTemps()["DP-1"])
-	assert.Empty(t, m.GetICCStatus(), "the removed profile is gone from the snapshot")
+	assert.Equal(t, 5000, m.OutputTemperatures()["DP-1"])
+	assert.Empty(t, m.ICCStatus(), "the removed profile is gone from the snapshot")
 }
 
 // Outputs that go away (unplugged, monitor sleep) must not stay in the name
@@ -456,8 +456,8 @@ func TestManager_RemoveOutputByRegistryNamePrunesNames(t *testing.T) {
 	_, regNameStored := m.outputRegNames.Load(7)
 	assert.False(t, regNameStored, "the registry name should be gone")
 	assert.Empty(t, m.ListOutputs(), "a disconnected monitor must not be listed")
-	assert.Empty(t, m.GetICCStatus(), "nor reported as a profiled output")
-	assert.Empty(t, m.GetOutputTemps())
+	assert.Empty(t, m.ICCStatus(), "nor reported as a profiled output")
+	assert.Empty(t, m.OutputTemperatures())
 	assert.False(t, m.controlsInitialized, "the last output going away clears the controls")
 
 	// A registry name that no output uses is a no-op.
@@ -485,8 +485,8 @@ func TestManager_ICCStatusConcurrentPublishAndRead(t *testing.T) {
 	}()
 
 	for range 500 {
-		_ = m.GetICCStatus()
-		_ = m.GetOutputTemps()
+		_ = m.ICCStatus()
+		_ = m.OutputTemperatures()
 		_ = m.ListOutputs()
 	}
 	wg.Wait()
@@ -570,7 +570,7 @@ func TestManager_SetOutputTempWithoutControlsPublishesValue(t *testing.T) {
 	m.post(func() { close(done) })
 	<-done
 
-	assert.Equal(t, 7000, m.GetOutputTemps()["DP-1"], "the value is reported even without gamma controls")
+	assert.Equal(t, 7000, m.OutputTemperatures()["DP-1"], "the value is reported even without gamma controls")
 
 	path := iccConfigPath()
 	data, err := os.ReadFile(path)
@@ -670,7 +670,7 @@ func TestManager_SetOutputTempZeroClearsTheOverride(t *testing.T) {
 	m.post(func() { close(done) })
 	<-done
 
-	assert.NotContains(t, m.GetOutputTemps(), "DP-1", "the published override has to disappear")
+	assert.NotContains(t, m.OutputTemperatures(), "DP-1", "the published override has to disappear")
 	assert.NotContains(t, m.config.OutputTemps, "DP-1", "and so has the stored one")
 }
 
@@ -709,7 +709,7 @@ func TestManager_ClearingLastOverrideReleasesControls(t *testing.T) {
 	assert.False(t, m.controlsInitialized, "nothing needs the controls once the last override is gone")
 	_, kept := m.outputs.Load(1)
 	assert.False(t, kept, "the output state goes with the controls")
-	assert.Empty(t, m.GetOutputTemps())
+	assert.Empty(t, m.OutputTemperatures())
 }
 
 func TestManager_ClearingOverrideWithoutControlsCreatesNone(t *testing.T) {
@@ -742,7 +742,7 @@ func TestManager_RemovingLastProfileReleasesControls(t *testing.T) {
 	drain()
 
 	assert.False(t, m.controlsInitialized, "nothing needs the controls once the last profile is gone")
-	assert.Empty(t, m.GetICCStatus())
+	assert.Empty(t, m.ICCStatus())
 }
 
 func TestManager_RemovingProfileKeepsControlsForNightLight(t *testing.T) {
@@ -773,7 +773,7 @@ func TestManager_StateCarriesSortedOutputs(t *testing.T) {
 
 	m.updateStateFromSchedule()
 
-	assert.Equal(t, []string{"DP-1", "HDMI-A-1"}, m.GetState().Outputs)
+	assert.Equal(t, []string{"DP-1", "HDMI-A-1"}, m.State().Outputs)
 }
 
 func TestRampCurrentUsesEffectiveTarget(t *testing.T) {
@@ -853,7 +853,7 @@ func TestManager_SetOutputBrightnessClampsAndPersists(t *testing.T) {
 	}
 	for _, tt := range tests {
 		assert.NoError(t, m.SetOutputBrightness("eDP-1", tt.percent))
-		assert.True(t, maps.Equal(tt.want, m.GetOutputBrightness()), "percent %d", tt.percent)
+		assert.True(t, maps.Equal(tt.want, m.OutputBrightness()), "percent %d", tt.percent)
 		assert.True(t, maps.Equal(tt.want, LoadConfig().OutputBrightness), "percent %d persisted", tt.percent)
 	}
 	assert.False(t, m.needsControls(), "full brightness must release the gamma controls")
@@ -938,12 +938,12 @@ func TestLateGeoClientAppliesSchedule(t *testing.T) {
 	}()
 
 	requireCmd(t, m, "no startup apply")
-	require.Eventually(t, func() bool { return !m.GetState().NextTransition.IsZero() }, 5*time.Second, time.Millisecond)
+	require.Eventually(t, func() bool { return !m.State().NextTransition.IsZero() }, 5*time.Second, time.Millisecond)
 
 	looking := make(chan struct{})
 	release := make(chan struct{})
 	client := mocks_geolocation.NewMockClient(t)
-	client.EXPECT().GetLocation().RunAndReturn(func() (geolocation.Location, error) {
+	client.EXPECT().Location().RunAndReturn(func() (geolocation.Location, error) {
 		close(looking)
 		<-release
 		return geolocation.Location{Latitude: 40, Longitude: -80}, nil
@@ -967,7 +967,7 @@ func TestLateGeoClientAppliesSchedule(t *testing.T) {
 func TestFailedLocationLookupBacksOff(t *testing.T) {
 	m := locationTestManager()
 	client := mocks_geolocation.NewMockClient(t)
-	client.EXPECT().GetLocation().Return(geolocation.Location{}, errors.New("offline")).Once()
+	client.EXPECT().Location().Return(geolocation.Location{}, errors.New("offline")).Once()
 	m.geoClient = client
 
 	m.lookupLocation(client)

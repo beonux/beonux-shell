@@ -58,7 +58,7 @@ func TestWhitepointProgression(t *testing.T) {
 
 	var prevBlue float64
 	for i, temp := range temps {
-		wp := calcWhitepoint(temp)
+		wp := whitepointOf(temp)
 		if i > 0 && wp.b < prevBlue {
 			t.Errorf("blue should increase with temperature, %d->%d: %f->%f",
 				temps[i-1], temp, prevBlue, wp.b)
@@ -70,7 +70,7 @@ func TestWhitepointProgression(t *testing.T) {
 func TestGenerateGammaRamp_NeutralContrastMatchesLegacy(t *testing.T) {
 	legacy := GenerateGammaRamp(256, 4000, 1.2, 1.0)
 	for i := range legacy.Red {
-		want := uint16(clamp01(math.Pow(float64(i)/255.0*calcWhitepoint(4000).r, 1.0/1.2)) * 65535.0)
+		want := uint16(clamp01(math.Pow(float64(i)/255.0*whitepointOf(4000).r, 1.0/1.2)) * 65535.0)
 		if legacy.Red[i] != want {
 			t.Fatalf("index %d: got %d want %d", i, legacy.Red[i], want)
 		}

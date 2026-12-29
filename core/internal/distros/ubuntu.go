@@ -40,19 +40,19 @@ func NewUbuntuDistribution(config DistroConfig, logChan chan<- string) *UbuntuDi
 	}
 }
 
-func (u *UbuntuDistribution) GetID() string {
+func (u *UbuntuDistribution) ID() string {
 	return u.config.ID
 }
 
-func (u *UbuntuDistribution) GetColorHex() string {
+func (u *UbuntuDistribution) ColorHex() string {
 	return u.config.ColorHex
 }
 
-func (u *UbuntuDistribution) GetFamily() DistroFamily {
+func (u *UbuntuDistribution) Family() DistroFamily {
 	return u.config.Family
 }
 
-func (u *UbuntuDistribution) GetPackageManager() PackageManagerType {
+func (u *UbuntuDistribution) PackageManager() PackageManagerType {
 	return PackageManagerAPT
 }
 
@@ -184,11 +184,11 @@ func ubuntuRepoMoveCommands(moves []RepoMove, renames []string) []string {
 	return commands
 }
 
-func (u *UbuntuDistribution) GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping {
-	return u.GetPackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
+func (u *UbuntuDistribution) PackageMapping(wm deps.WindowManager) map[string]PackageMapping {
+	return u.PackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
 }
 
-func (u *UbuntuDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+func (u *UbuntuDistribution) PackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
 	packages := map[string]PackageMapping{
 		// Standard APT packages
 		"git":                    {Name: "git", Repository: RepoTypeSystem},
@@ -198,7 +198,7 @@ func (u *UbuntuDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		"accountsservice":        {Name: "accountsservice", Repository: RepoTypeSystem},
 
 		// DMS packages from PPAs
-		"dms (Dux Shell)": u.getDmsMapping(variants["dms (Dux Shell)"]),
+		"dms (Dux Shell)": u.dmsMapping(variants["dms (Dux Shell)"]),
 		"dux-qt-runtime":  variantMapping("libdux-qt-runtime0", variants["dux-qt-runtime"], RepoTypePPA, ppaDeps),
 		"dux-greeter":     variantMapping("dux-greeter", variants["dux-greeter"], RepoTypePPA, ppaDeps),
 		"matugen":         {Name: "matugen", Repository: RepoTypePPA, RepoURL: ppaDeps},
@@ -217,28 +217,28 @@ func (u *UbuntuDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		packages["hyprland-guiutils"] = PackageMapping{Name: "hyprland-guiutils", Repository: RepoTypePPA, RepoURL: hyprlandPPA}
 	case deps.WindowManagerNiri:
 		niriVariant := variants["niri"]
-		packages["niri"] = u.getNiriMapping(niriVariant)
-		packages["xwayland-satellite"] = u.getXwaylandSatelliteMapping(niriVariant)
+		packages["niri"] = u.niriMapping(niriVariant)
+		packages["xwayland-satellite"] = u.xwaylandSatelliteMapping(niriVariant)
 	}
 
 	return packages
 }
 
-func (u *UbuntuDistribution) getDmsMapping(variant deps.PackageVariant) PackageMapping {
+func (u *UbuntuDistribution) dmsMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dms-git", Repository: RepoTypePPA, RepoURL: ppaDMSGit}
 	}
 	return PackageMapping{Name: "dms", Repository: RepoTypePPA, RepoURL: ppaDMS}
 }
 
-func (u *UbuntuDistribution) getNiriMapping(variant deps.PackageVariant) PackageMapping {
+func (u *UbuntuDistribution) niriMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "niri-git", Repository: RepoTypePPA, RepoURL: ppaDeps}
 	}
 	return PackageMapping{Name: "niri", Repository: RepoTypePPA, RepoURL: ppaDeps}
 }
 
-func (u *UbuntuDistribution) getXwaylandSatelliteMapping(variant deps.PackageVariant) PackageMapping {
+func (u *UbuntuDistribution) xwaylandSatelliteMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "xwayland-satellite-git", Repository: RepoTypePPA, RepoURL: ppaDeps}
 	}
@@ -435,7 +435,7 @@ func (u *UbuntuDistribution) categorizePackages(dependencies []deps.Dependency, 
 		variantMap[dep.Name] = dep.Variant
 	}
 
-	packageMap := u.GetPackageMappingWithVariants(wm, variantMap)
+	packageMap := u.PackageMappingWithVariants(wm, variantMap)
 
 	for _, dep := range dependencies {
 		if disabledFlags[dep.Name] {
@@ -483,7 +483,7 @@ func (u *UbuntuDistribution) fallbackUnpublishedPPAs(ctx context.Context, system
 		return systemPkgs, ppaPkgs
 	}
 
-	osInfo, err := GetOSInfo()
+	osInfo, err := ReadOSInfo()
 	if err != nil {
 		return systemPkgs, ppaPkgs
 	}

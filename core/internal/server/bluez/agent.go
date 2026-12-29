@@ -248,7 +248,7 @@ func (a *BluezAgent) promptFor(device dbus.ObjectPath, requestType string, field
 		return nil, fmt.Errorf("broker not initialized")
 	}
 
-	deviceName, deviceAddr := a.getDeviceInfo(device)
+	deviceName, deviceAddr := a.readDeviceInfo(device)
 	hints := []string{}
 	if displayValue != nil {
 		hints = append(hints, *displayValue)
@@ -299,7 +299,7 @@ func (a *BluezAgent) promptFor(device dbus.ObjectPath, requestType string, field
 	return reply.Secrets, nil
 }
 
-func (a *BluezAgent) getDeviceInfo(device dbus.ObjectPath) (string, string) {
+func (a *BluezAgent) readDeviceInfo(device dbus.ObjectPath) (string, string) {
 	obj := a.conn.Object(bluezService, device)
 
 	var name, alias, addr string

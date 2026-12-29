@@ -47,10 +47,10 @@ func TestGetDMSVersionInfo_Structure(t *testing.T) {
 
 	// Create mock fetcher
 	mockFetcher := mocks_version.NewMockVersionFetcher(t)
-	mockFetcher.EXPECT().GetCurrentVersion(dmsPath).Return("v0.1.0", nil)
-	mockFetcher.EXPECT().GetLatestVersion(dmsPath).Return("v0.1.1", nil)
+	mockFetcher.EXPECT().CurrentVersion(dmsPath).Return("v0.1.0", nil)
+	mockFetcher.EXPECT().LatestVersion(dmsPath).Return("v0.1.1", nil)
 
-	info, err := GetDMSVersionInfoWithFetcher(mockFetcher)
+	info, err := DMSVersionInfoFrom(mockFetcher)
 	if err != nil {
 		t.Fatalf("GetDMSVersionInfoWithFetcher() failed: %v", err)
 	}
@@ -75,10 +75,10 @@ func TestGetDMSVersionInfo_BranchVersion(t *testing.T) {
 	os.Setenv("HOME", tempDir)
 
 	mockFetcher := mocks_version.NewMockVersionFetcher(t)
-	mockFetcher.EXPECT().GetCurrentVersion(dmsPath).Return("master@abc1234", nil)
-	mockFetcher.EXPECT().GetLatestVersion(dmsPath).Return("master@def5678", nil)
+	mockFetcher.EXPECT().CurrentVersion(dmsPath).Return("master@abc1234", nil)
+	mockFetcher.EXPECT().LatestVersion(dmsPath).Return("master@def5678", nil)
 
-	info, err := GetDMSVersionInfoWithFetcher(mockFetcher)
+	info, err := DMSVersionInfoFrom(mockFetcher)
 	if err != nil {
 		t.Fatalf("GetDMSVersionInfoWithFetcher() failed: %v", err)
 	}
@@ -107,10 +107,10 @@ func TestGetDMSVersionInfo_NoUpdate(t *testing.T) {
 	os.Setenv("HOME", tempDir)
 
 	mockFetcher := mocks_version.NewMockVersionFetcher(t)
-	mockFetcher.EXPECT().GetCurrentVersion(dmsPath).Return("v0.1.0", nil)
-	mockFetcher.EXPECT().GetLatestVersion(dmsPath).Return("v0.1.0", nil)
+	mockFetcher.EXPECT().CurrentVersion(dmsPath).Return("v0.1.0", nil)
+	mockFetcher.EXPECT().LatestVersion(dmsPath).Return("v0.1.0", nil)
 
-	info, err := GetDMSVersionInfoWithFetcher(mockFetcher)
+	info, err := DMSVersionInfoFrom(mockFetcher)
 	if err != nil {
 		t.Fatalf("GetDMSVersionInfoWithFetcher() failed: %v", err)
 	}
@@ -127,7 +127,7 @@ func TestGetCurrentDMSVersion_NotInstalled(t *testing.T) {
 	tempDir := t.TempDir()
 	os.Setenv("HOME", tempDir)
 
-	_, err := GetCurrentDMSVersion()
+	_, err := CurrentDMSVersion()
 	if err == nil {
 		t.Error("Expected error when DMS not installed, got nil")
 	}

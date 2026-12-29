@@ -88,7 +88,7 @@ func init() {
 	chromaCmd.AddCommand(chromaListStylesCmd)
 }
 
-func getCachedLexer(key string, fallbackFunc func() chroma.Lexer) chroma.Lexer {
+func cachedLexer(key string, fallbackFunc func() chroma.Lexer) chroma.Lexer {
 	cacheMutex.RLock()
 	if lexer, ok := lexerCache[key]; ok {
 		cacheMutex.RUnlock()
@@ -105,7 +105,7 @@ func getCachedLexer(key string, fallbackFunc func() chroma.Lexer) chroma.Lexer {
 	return lexer
 }
 
-func getCachedStyle(name string) *chroma.Style {
+func cachedStyle(name string) *chroma.Style {
 	cacheMutex.RLock()
 	if style, ok := styleCache[name]; ok {
 		cacheMutex.RUnlock()
@@ -125,7 +125,7 @@ func getCachedStyle(name string) *chroma.Style {
 	return style
 }
 
-func getCachedFormatter(inline bool, lineNumbers bool) *html.Formatter {
+func cachedFormatter(inline bool, lineNumbers bool) *html.Formatter {
 	key := fmt.Sprintf("inline=%t,lineNumbers=%t", inline, lineNumbers)
 
 	cacheMutex.RLock()
@@ -235,7 +235,7 @@ func runChroma(cmd *cobra.Command, args []string) {
 	// Detect or use specified lexer
 	var lexer chroma.Lexer
 	if chromaLanguage != "" {
-		lexer = getCachedLexer(chromaLanguage, func() chroma.Lexer {
+		lexer = cachedLexer(chromaLanguage, func() chroma.Lexer {
 			l := lexers.Get(chromaLanguage)
 			if l == nil {
 				fmt.Fprintf(os.Stderr, "Unknown language: %s\n", chromaLanguage)
@@ -244,7 +244,7 @@ func runChroma(cmd *cobra.Command, args []string) {
 			return l
 		})
 	} else if filename != "" {
-		lexer = getCachedLexer("file:"+filename, func() chroma.Lexer {
+		lexer = cachedLexer("file:"+filename, func() chroma.Lexer {
 			return lexers.Match(filename)
 		})
 	}
@@ -266,10 +266,10 @@ func runChroma(cmd *cobra.Command, args []string) {
 	lexer = chroma.Coalesce(lexer)
 
 	// Get cached style
-	style := getCachedStyle(chromaStyle)
+	style := cachedStyle(chromaStyle)
 
 	// Get cached formatter
-	formatter := getCachedFormatter(chromaInline, chromaLineNumbers)
+	formatter := cachedFormatter(chromaInline, chromaLineNumbers)
 
 	// Tokenize
 	iterator, err := lexer.Tokenise(nil, source)

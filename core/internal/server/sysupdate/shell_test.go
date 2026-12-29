@@ -162,7 +162,7 @@ func TestRefreshReleasesFetchesAndCaches(t *testing.T) {
 	if err != nil || feed.Latest == nil || feed.Latest.Version != "1.7.1" || feed.ETag != `"abc"` {
 		t.Fatalf("first fetch = %+v, %v", feed, err)
 	}
-	state := m.GetState()
+	state := m.State()
 	if state.Shell.CommitsBehind == nil || *state.Shell.CommitsBehind != 5 {
 		t.Errorf("shell after fetch = %+v", state.Shell)
 	}
@@ -218,7 +218,7 @@ func TestSetIntervalSchedulesFromLastCheck(t *testing.T) {
 	m.state.LastCheckUnix = now - 3600
 	m.state.LastSuccessUnix = m.state.LastCheckUnix
 	m.SetInterval(86400)
-	if next := m.GetState().NextCheckUnix; next < now+86400-3600-5 || next > now+86400-3600+5 {
+	if next := m.State().NextCheckUnix; next < now+86400-3600-5 || next > now+86400-3600+5 {
 		t.Errorf("next = now+%d, want now+%d", next-now, 86400-3600)
 	}
 
@@ -226,19 +226,19 @@ func TestSetIntervalSchedulesFromLastCheck(t *testing.T) {
 	m.state.LastCheckUnix = now - 60
 	m.state.LastSuccessUnix = now - 3600
 	m.SetInterval(86400)
-	if next := m.GetState().NextCheckUnix; next < now+retryIntervalSeconds-60-5 || next > now+retryIntervalSeconds-60+5 {
+	if next := m.State().NextCheckUnix; next < now+retryIntervalSeconds-60-5 || next > now+retryIntervalSeconds-60+5 {
 		t.Errorf("failed next = now+%d, want now+%d", next-now, retryIntervalSeconds-60)
 	}
 
 	// Overdue checks wait out the startup grace instead of firing into login.
 	m.state.LastCheckUnix = now - 2*86400
 	m.SetInterval(86400)
-	if next := m.GetState().NextCheckUnix; next < now+startupGraceSeconds-5 || next > now+startupGraceSeconds+5 {
+	if next := m.State().NextCheckUnix; next < now+startupGraceSeconds-5 || next > now+startupGraceSeconds+5 {
 		t.Errorf("overdue next = now+%d, want now+%d", next-now, startupGraceSeconds)
 	}
 
 	m.SetInterval(0)
-	if state := m.GetState(); state.IntervalSeconds != 0 || state.NextCheckUnix != 0 {
+	if state := m.State(); state.IntervalSeconds != 0 || state.NextCheckUnix != 0 {
 		t.Errorf("never: interval = %d, next = %d, want both 0", state.IntervalSeconds, state.NextCheckUnix)
 	}
 }
@@ -250,7 +250,7 @@ func TestRefreshWithoutBackendsAdvancesDeadline(t *testing.T) {
 	now := time.Now().Unix()
 	m.runRefresh(context.Background(), false)
 
-	state := m.GetState()
+	state := m.State()
 	if state.NextCheckUnix < now+3600-5 || state.NextCheckUnix > now+3600+5 {
 		t.Errorf("next = now+%d, want now+3600 (an unmoved deadline spins the scheduler)", state.NextCheckUnix-now)
 	}
@@ -264,7 +264,7 @@ func TestRefreshDuringUpgradeAdvancesDeadline(t *testing.T) {
 
 	now := time.Now().Unix()
 	m.runRefresh(context.Background(), false)
-	if next := m.GetState().NextCheckUnix; next < now+retryIntervalSeconds-5 {
+	if next := m.State().NextCheckUnix; next < now+retryIntervalSeconds-5 {
 		t.Errorf("next = now+%d, want >= now+%d", next-now, retryIntervalSeconds)
 	}
 }
@@ -327,7 +327,7 @@ func TestRebootHintPersistsAcrossRestartNotReboot(t *testing.T) {
 	t.Cleanup(func() { postUpgradeCompleteDelay = orig })
 
 	m.finishSuccessfulUpgrade(true, []Package{{Name: "systemd", Repo: RepoSystem}})
-	if !m.GetState().Reboot.Recommended {
+	if !m.State().Reboot.Recommended {
 		t.Fatal("systemd upgrade did not recommend a reboot")
 	}
 	p := loadPersisted()
@@ -342,7 +342,7 @@ func TestRebootHintPersistsAcrossRestartNotReboot(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer m2.Close()
-	if m2.GetState().Reboot.Recommended {
+	if m2.State().Reboot.Recommended {
 		t.Error("reboot hint survived a reboot")
 	}
 }

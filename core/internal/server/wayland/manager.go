@@ -660,7 +660,7 @@ func (m *Manager) recalcSchedule(now time.Time) {
 		}
 		cond = SunNormal
 	} else {
-		lat, lon := m.getLocation()
+		lat, lon := m.configuredLocation()
 		if lat == nil || lon == nil {
 			m.gammaState = StateStatic
 			// stale times from a previous config must not drive applies
@@ -698,8 +698,8 @@ func (m *Manager) SetGeoClient(client geolocation.Client) {
 	m.triggerUpdate()
 }
 
-// getLocation must not block, it runs under scheduleMutex and on the wayland actor.
-func (m *Manager) getLocation() (*float64, *float64) {
+// configuredLocation must not block, it runs under scheduleMutex and on the wayland actor.
+func (m *Manager) configuredLocation() (*float64, *float64) {
 	config := m.configSnapshot()
 
 	if config.Latitude != nil && config.Longitude != nil {
@@ -754,7 +754,7 @@ func (m *Manager) resetLocationRetry() {
 
 func (m *Manager) lookupLocation(client geolocation.Client) {
 	defer m.triggerUpdate()
-	location, err := client.GetLocation()
+	location, err := client.Location()
 
 	m.locationMutex.Lock()
 	defer m.locationMutex.Unlock()
@@ -776,7 +776,7 @@ func (m *Manager) hasValidSchedule() bool {
 	return !m.schedule.times.Sunrise.IsZero()
 }
 
-func (m *Manager) getSunPosition(now time.Time) float64 {
+func (m *Manager) sunPosition(now time.Time) float64 {
 	m.scheduleMutex.RLock()
 	sched := m.schedule
 	state := m.gammaState
@@ -793,7 +793,7 @@ func (m *Manager) getSunPosition(now time.Time) float64 {
 		}
 		return 0.0
 	case StateNormal:
-		return m.getSunPositionNormal(now, sched.times)
+		return m.sunPositionOnNormalDay(now, sched.times)
 	}
 	return 1.0
 }
@@ -816,7 +816,7 @@ func activeCycle(now time.Time, times SunTimes) SunTimes {
 	return times
 }
 
-func (m *Manager) getSunPositionNormal(now time.Time, times SunTimes) float64 {
+func (m *Manager) sunPositionOnNormalDay(now time.Time, times SunTimes) float64 {
 	times = activeCycle(now, times)
 	if now.Before(times.Dawn) {
 		return 0.0
@@ -848,14 +848,14 @@ func interpolate(now time.Time, start, stop time.Time) float64 {
 	}
 }
 
-func (m *Manager) getTempFromPosition(pos float64) int {
+func (m *Manager) temperatureAt(pos float64) int {
 	m.configMutex.RLock()
 	low, high := m.config.LowTemp, m.config.HighTemp
 	m.configMutex.RUnlock()
 	return low + int(float64(high-low)*pos)
 }
 
-func (m *Manager) getNextDeadline(now time.Time) time.Time {
+func (m *Manager) nextDeadline(now time.Time) time.Time {
 	m.scheduleMutex.RLock()
 	sched := m.schedule
 	state := m.gammaState
@@ -865,13 +865,13 @@ func (m *Manager) getNextDeadline(now time.Time) time.Time {
 	case StateStatic:
 		return m.tomorrow(now)
 	case StateNormal:
-		return m.getDeadlineNormal(now, sched)
+		return m.deadlineOnNormalDay(now, sched)
 	default:
 		return m.tomorrow(now)
 	}
 }
 
-func (m *Manager) getDeadlineNormal(now time.Time, sched sunSchedule) time.Time {
+func (m *Manager) deadlineOnNormalDay(now time.Time, sched sunSchedule) time.Time {
 	times := activeCycle(now, sched.times)
 	switch {
 	case now.Before(times.Dawn):
@@ -901,7 +901,7 @@ func (m *Manager) tomorrowDawn(now time.Time) time.Time {
 			config.ManualSunrise.Hour(), config.ManualSunrise.Minute(), config.ManualSunrise.Second(), 0, tomorrow.Location()).Add(-dur)
 	}
 
-	lat, lon := m.getLocation()
+	lat, lon := m.configuredLocation()
 	if lat == nil || lon == nil {
 		return tomorrow
 	}
@@ -940,7 +940,7 @@ func (m *Manager) schedulerLoop() {
 
 		waitDur := 24 * time.Hour
 		if enabled {
-			deadline := m.getNextDeadline(now)
+			deadline := m.nextDeadline(now)
 			if waitDur = time.Until(deadline); waitDur < time.Second {
 				waitDur = time.Second
 			}
@@ -1019,8 +1019,8 @@ func (m *Manager) applyScheduledTemp() {
 	}
 
 	now := time.Now()
-	pos := m.getSunPosition(now)
-	temp := m.getTempFromPosition(pos)
+	pos := m.sunPosition(now)
+	temp := m.temperatureAt(pos)
 
 	m.applyGamma(temp)
 	m.updateStateFromSchedule()
@@ -1205,9 +1205,9 @@ func (m *Manager) updateStateFromSchedule() {
 		isDay = true
 		deadline = m.tomorrow(now)
 	} else {
-		pos = m.getSunPosition(now)
-		temp = m.getTempFromPosition(pos)
-		deadline = m.getNextDeadline(now)
+		pos = m.sunPosition(now)
+		temp = m.temperatureAt(pos)
+		deadline = m.nextDeadline(now)
 		cycle := activeCycle(now, times)
 		isDay = now.After(cycle.Sunrise) && now.Before(cycle.Sunset)
 	}
@@ -1222,8 +1222,8 @@ func (m *Manager) updateStateFromSchedule() {
 		NightTime:      times.Night,
 		IsDay:          isDay,
 		SunPosition:    pos,
-		ICCProfiles:    m.GetICCStatus(),
-		OutputTemps:    m.GetOutputTemps(),
+		ICCProfiles:    m.ICCStatus(),
+		OutputTemps:    m.OutputTemperatures(),
 		GammaRefused:   m.GammaRefusedOutputs(),
 		Outputs:        m.ListOutputs(),
 	}
@@ -1241,7 +1241,7 @@ func (m *Manager) notifier() {
 		MinGap:   100 * time.Millisecond,
 		Stop:     m.stopChan,
 		Dirty:    m.dirty,
-		Snapshot: m.GetState,
+		Snapshot: m.State,
 		Changed:  stateChanged,
 		Broker:   &m.subscribers,
 	})
@@ -1886,8 +1886,8 @@ func describeICCProfile(path string, profile *icc.Profile) *ICCStatus {
 	return status
 }
 
-// GetICCStatus returns the published ICC status for all outputs.
-func (m *Manager) GetICCStatus() map[string]*ICCStatus {
+// ICCStatus returns the published ICC status for all outputs.
+func (m *Manager) ICCStatus() map[string]*ICCStatus {
 	m.iccStateMutex.RLock()
 	defer m.iccStateMutex.RUnlock()
 	return maps.Clone(m.iccStatus)
@@ -2034,9 +2034,9 @@ func (m *Manager) SetOutputBrightness(outputName string, percent int) error {
 	return nil
 }
 
-// GetOutputBrightness returns the configured software brightness per output;
+// OutputBrightness returns the configured software brightness per output;
 // outputs at full brightness are absent.
-func (m *Manager) GetOutputBrightness() map[string]int {
+func (m *Manager) OutputBrightness() map[string]int {
 	m.configMutex.RLock()
 	defer m.configMutex.RUnlock()
 	return maps.Clone(m.config.OutputBrightness)
@@ -2050,8 +2050,8 @@ func (m *Manager) GammaRefusedOutputs() []string {
 	return slices.Clone(m.iccRefused)
 }
 
-// GetOutputTemps returns the published per-output temperatures.
-func (m *Manager) GetOutputTemps() map[string]int {
+// OutputTemperatures returns the published per-output temperatures.
+func (m *Manager) OutputTemperatures() map[string]int {
 	m.iccStateMutex.RLock()
 	defer m.iccStateMutex.RUnlock()
 	return maps.Clone(m.iccTemps)

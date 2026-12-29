@@ -30,7 +30,7 @@ func TestAFileOfColoursWins(t *testing.T) {
 	cache := t.TempDir()
 	t.Setenv("HOME", cache)
 	t.Setenv("XDG_CACHE_HOME", cache)
-	path := getColorsFilePath()
+	path := colorsFilePath()
 	require.NoError(t, os.MkdirAll(path[:len(path)-len("/dms-colors.json")], 0o755))
 	same := ThemeColors{Background: "#010203", OnSurface: "#040506", Primary: "#070809"}
 	data, err := json.Marshal(ColorsFile{Colors: ColorScheme{Dark: same, Light: same}})

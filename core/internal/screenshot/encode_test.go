@@ -55,7 +55,7 @@ func TestGetOutputDirWithoutUserDirs(t *testing.T) {
 	t.Setenv("DMS_SCREENSHOT_DIR", "")
 
 	want := filepath.Join(home, "Pictures", "Screenshots")
-	if got := GetOutputDir(); got != want {
+	if got := OutputDir(); got != want {
 		t.Fatalf("GetOutputDir() = %q, want %q", got, want)
 	}
 }

@@ -117,7 +117,7 @@ var cupsInitMu sync.Mutex
 
 var appPaths = utils.App()
 
-func GetSocketPath() string {
+func SocketPath() string {
 	return appPaths.SocketPath()
 }
 
@@ -299,7 +299,7 @@ func subscribeFirewall(wg *sync.WaitGroup, events chan<- ServiceEvent, stop <-ch
 		forwardSubscription(wg, events, stop, "firewall", states, func() {
 			mgr.Unsubscribe(id)
 			releaseFirewallSubscriber()
-		}, mgr.GetState)
+		}, mgr.State)
 	})
 }
 
@@ -613,7 +613,7 @@ func routeRequestRecovered(ctx context.Context, conn *ipc.ConnWriter, req ipc.Re
 	mux.ServeIPC(ctx, conn, req, nil)
 }
 
-func getCapabilities() Capabilities {
+func capabilities() Capabilities {
 	caps := []string{"plugins", "dgop", "drives", "lyrics", "lyrics.plugins", "weather", "weather.plugins", "fcitx5"}
 
 	if fcitx5.Running() {
@@ -716,18 +716,18 @@ func getCapabilities() Capabilities {
 // Probed once per process, so these never change after the first getServerInfo.
 var niriCapabilities = config.NiriCapabilities
 
-func getServerInfo() ServerInfo {
+func serverInfo() ServerInfo {
 	return ServerInfo{
 		APIVersion:   APIVersion,
 		CLIVersion:   CLIVersion,
-		Capabilities: getCapabilities().Capabilities,
+		Capabilities: capabilities().Capabilities,
 		Compatible:   deviceCompatible(),
 		Cutouts:      panelCutouts(),
 	}
 }
 
 func notifyCapabilityChange() {
-	capabilitySubscribers.Publish(getServerInfo())
+	capabilitySubscribers.Publish(serverInfo())
 }
 
 func serviceSubscribed(services []string, service string, includeAll bool) bool {
@@ -785,7 +785,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		states := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "network", states, func() {
 			mgr.Unsubscribe(id, states)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("network.credentials") && networkManager != nil {
@@ -809,7 +809,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "loginctl", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("freedesktop") && freedesktopManager != nil {
@@ -818,7 +818,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "freedesktop", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("freedesktop.screensaver") && freedesktopManager != nil {
@@ -827,7 +827,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.SubscribeScreensaver(id)
 		forwardSubscription(&wg, eventChan, stopChan, "freedesktop.screensaver", source, func() {
 			mgr.UnsubscribeScreensaver(id, source)
-		}, mgr.GetScreensaverState)
+		}, mgr.ScreensaverState)
 	}
 
 	if shouldSubscribe("gamma") && waylandManager != nil {
@@ -836,7 +836,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "gamma", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("theme.auto") && themeModeManager != nil {
@@ -845,7 +845,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "theme.auto", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("wallpaper") && wallpaperManager != nil {
@@ -854,7 +854,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "wallpaper", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("bluetooth") && bluezManager != nil {
@@ -863,7 +863,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "bluetooth", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if serviceSubscribed(services, "mpris.command", false) && bluezManager != nil {
@@ -907,7 +907,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "tailscale", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	// Explicit only: an "all" subscriber must not keep firewall watchers running.
@@ -923,7 +923,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		updates := mgr.SubscribeUpdates(updateID)
 		forwardSubscription(&wg, eventChan, stopChan, "brightness", states, func() {
 			mgr.Unsubscribe(stateID, states)
-		}, mgr.GetState)
+		}, mgr.State)
 		forwardSubscription(&wg, eventChan, stopChan, "brightness.update", updates, func() {
 			mgr.UnsubscribeUpdates(updateID, updates)
 		}, nil)
@@ -935,7 +935,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "wlroutput", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("evdev") && evdevManager != nil {
@@ -944,7 +944,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "evdev", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("rfkill") && rfkillManager != nil {
@@ -953,7 +953,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "rfkill", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("clipboard") && clipboardManager != nil {
@@ -962,7 +962,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "clipboard", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("location") && locationManager != nil {
@@ -971,7 +971,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "location", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("wellbeing") && wellbeingManager != nil {
@@ -989,7 +989,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "sysupdate", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("globalshortcuts") && globalShortcutsManager != nil {
@@ -998,7 +998,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		source := mgr.Subscribe(id)
 		forwardSubscription(&wg, eventChan, stopChan, "globalshortcuts", source, func() {
 			mgr.Unsubscribe(id, source)
-		}, mgr.GetState)
+		}, mgr.State)
 	}
 
 	if shouldSubscribe("files") && filesService != nil {
@@ -1022,7 +1022,7 @@ func handleSubscribe(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request)
 		close(eventChan)
 	}()
 
-	info := getServerInfo()
+	info := serverInfo()
 	if err := conn.WriteResponse(ipc.Response[ServiceEvent]{
 		ID:     req.ID,
 		Result: &ServiceEvent{Service: "server", Data: info},
@@ -1071,7 +1071,7 @@ func subscribeCups(wg *sync.WaitGroup, events chan<- ServiceEvent, stop <-chan s
 		states := mgr.Subscribe(id)
 		// DMSService re-dials when the capability arrives before the state.
 		select {
-		case events <- ServiceEvent{Service: "cups", Data: mgr.GetState()}:
+		case events <- ServiceEvent{Service: "cups", Data: mgr.State()}:
 			announceCupsAvailable()
 		case <-stop:
 		}
@@ -1191,7 +1191,7 @@ func New() *Server {
 	s.ipc = ipc.NewServer(ipc.Config{
 		AppName:          appPaths.Name,
 		APIVersion:       APIVersion,
-		CapabilitiesFunc: func() []string { return getCapabilities().Capabilities },
+		CapabilitiesFunc: func() []string { return capabilities().Capabilities },
 		MaxLineSize:      64 * 1024 * 1024, // large clipboard payloads
 		SubscribeHandler: subscribeHandler,
 	}, routeHandler(newRequestMux(s.readiness)))
@@ -1535,7 +1535,7 @@ func (s *Server) Serve(printDocs bool) error {
 		ch := loginctlManager.Subscribe("dms-lock-bridge")
 		defer loginctlManager.Unsubscribe("dms-lock-bridge", ch)
 
-		initial := loginctlManager.GetState()
+		initial := loginctlManager.State()
 		lastLocked := initial.Locked
 		freedesktopManager.SetScreenLockActive(lastLocked)
 
@@ -1720,7 +1720,7 @@ func (s *Server) Serve(printDocs bool) error {
 	}
 
 	log.Info("")
-	log.Infof("Ready! Capabilities: %v", getCapabilities().Capabilities)
+	log.Infof("Ready! Capabilities: %v", capabilities().Capabilities)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()

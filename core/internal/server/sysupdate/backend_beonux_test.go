@@ -212,7 +212,7 @@ func TestRefreshTellsNoReleaseFromFailure(t *testing.T) {
 		m := newTestManager(t)
 		m.selection = Selection{Overlay: []Backend{answeringBackend{err: tt.err}}}
 		m.runRefresh(context.Background(), true)
-		state := m.GetState()
+		state := m.State()
 		code := ErrCodeNone
 		if state.Error != nil {
 			code = state.Error.Code

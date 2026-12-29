@@ -286,7 +286,7 @@ func paintDimmedFrame(dst, src *ShmBuffer) {
 
 // paintRect copies area from the capture into dst, dimmed or bright.
 func (r *RegionSelector) paintRect(os *OutputSurface, dst *ShmBuffer, area dirtyRect, dim bool) {
-	src := r.getSourceBuffer(os)
+	src := r.sourceBuffer(os)
 	if src == nil {
 		return
 	}
@@ -314,7 +314,7 @@ func (r *RegionSelector) selectionRenderBounds(os *OutputSurface) (selectionRend
 
 	if (!r.selection.hasSelection || r.selection.fromPreSelect) && r.hoveredTarget != nil {
 		t := r.hoveredTarget
-		srcBuf := r.getSourceBuffer(os)
+		srcBuf := r.sourceBuffer(os)
 		if srcBuf == nil {
 			return selectionRenderBounds{}, false
 		}
@@ -364,7 +364,7 @@ func (r *RegionSelector) selectionRenderBounds(os *OutputSurface) (selectionRend
 		return selectionRenderBounds{}, false
 	}
 
-	srcBuf := r.getSourceBuffer(os)
+	srcBuf := r.sourceBuffer(os)
 	if srcBuf == nil {
 		return selectionRenderBounds{}, false
 	}

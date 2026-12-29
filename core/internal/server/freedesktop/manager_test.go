@@ -56,7 +56,7 @@ func TestManager_IconThemeChange_NotifiesOnlyOnChange(t *testing.T) {
 	defer manager.subscribers.Unsubscribe("test", updates)
 
 	manager.handleIconThemeChange(dbus.MakeVariant("Papirus"))
-	assert.Equal(t, "Papirus", manager.GetState().Settings.IconTheme)
+	assert.Equal(t, "Papirus", manager.State().Settings.IconTheme)
 	select {
 	case state := <-updates:
 		assert.Equal(t, "Papirus", state.Settings.IconTheme)
@@ -71,7 +71,7 @@ func TestManager_IconThemeChange_NotifiesOnlyOnChange(t *testing.T) {
 		t.Fatal("an unchanged or malformed icon theme was pushed")
 	default:
 	}
-	assert.Equal(t, "Papirus", manager.GetState().Settings.IconTheme)
+	assert.Equal(t, "Papirus", manager.State().Settings.IconTheme)
 }
 
 func TestManager_SettingChangedMatch_ScopedToPortal(t *testing.T) {

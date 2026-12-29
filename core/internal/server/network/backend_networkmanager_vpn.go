@@ -1492,12 +1492,12 @@ func parseVPNPluginFile(path string) (*VPNPlugin, error) {
 		return nil, fmt.Errorf("plugin file missing service type")
 	}
 
-	plugin.FileExtensions = getVPNFileExtensions(plugin.ServiceType)
+	plugin.FileExtensions = vpnFileExtensions(plugin.ServiceType)
 
 	return plugin, nil
 }
 
-func getVPNFileExtensions(serviceType string) []string {
+func vpnFileExtensions(serviceType string) []string {
 	switch {
 	case strings.Contains(serviceType, "openvpn"):
 		return []string{".ovpn", ".conf"}
@@ -1720,7 +1720,7 @@ func (b *NetworkManagerBackend) renameConnection(uuid, name string) error {
 	})
 }
 
-func (b *NetworkManagerBackend) GetVPNConfig(uuidOrName string) (*VPNConfig, error) {
+func (b *NetworkManagerBackend) VPNConfig(uuidOrName string) (*VPNConfig, error) {
 	s := b.settings
 	if s == nil {
 		var err error

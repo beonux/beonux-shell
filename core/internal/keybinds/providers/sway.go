@@ -57,7 +57,7 @@ func (s *SwayProvider) Name() string {
 	return "sway"
 }
 
-func (s *SwayProvider) GetCheatSheet() (*keybinds.CheatSheet, error) {
+func (s *SwayProvider) CheatSheet() (*keybinds.CheatSheet, error) {
 	parser := NewSwayParser()
 	if err := parser.ReadContent(s.configPath); err != nil {
 		return nil, fmt.Errorf("failed to parse sway config: %w", err)

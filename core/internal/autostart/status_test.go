@@ -11,6 +11,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+// Name asked for by go test.
 func TestMain(m *testing.M) {
 	systemctl = func(context.Context, ...string) (string, error) {
 		panic("test reached systemctl")

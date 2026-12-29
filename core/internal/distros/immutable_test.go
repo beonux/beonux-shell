@@ -57,7 +57,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 		if err := afero.WriteFile(fs, "/run/ostree-booted", nil, 0o644); err != nil {
 			t.Fatal(err)
 		}
-		info, err := getOSInfo(fs, "amd64")
+		info, err := readOSInfo(fs, "amd64")
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
@@ -69,7 +69,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 	t.Run("fedora derivative resolves through id_like", func(t *testing.T) {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, "ID=bazzite\nID_LIKE=fedora\nPRETTY_NAME=Bazzite\nVERSION_ID=44\n")
-		info, err := getOSInfo(fs, "amd64")
+		info, err := readOSInfo(fs, "amd64")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -81,7 +81,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 	t.Run("unregistered mutable id still errors", func(t *testing.T) {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, "ID=slackware\nPRETTY_NAME=Slackware\n")
-		if _, err := getOSInfo(fs, "amd64"); err == nil {
+		if _, err := readOSInfo(fs, "amd64"); err == nil {
 			t.Fatal("expected unsupported distribution error")
 		}
 	})
@@ -89,7 +89,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 	t.Run("silverblue resolves to fedora but is flagged", func(t *testing.T) {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, "ID=fedora\nVARIANT_ID=silverblue\nPRETTY_NAME=\"Fedora Linux 44 (Silverblue)\"\nVERSION_ID=44\n")
-		info, err := getOSInfo(fs, "amd64")
+		info, err := readOSInfo(fs, "amd64")
 		if err != nil {
 			t.Fatal(err)
 		}

@@ -60,7 +60,7 @@ func TestHandleUdevBrightnessChange_UpdatesState(t *testing.T) {
 
 	m.handleUdevBrightnessChange("backlight:intel_backlight", 750)
 
-	state := m.GetState()
+	state := m.State()
 	if len(state.Devices) != 1 {
 		t.Fatalf("expected 1 device, got %d", len(state.Devices))
 	}
@@ -120,7 +120,7 @@ func TestHandleUdevBrightnessChange_DeviceNotInState(t *testing.T) {
 
 	m.handleUdevBrightnessChange("backlight:other_device", 50)
 
-	state := m.GetState()
+	state := m.State()
 	for _, d := range state.Devices {
 		if d.ID == "backlight:other_device" {
 			t.Error("device should not be added to state via udev change event")
@@ -147,7 +147,7 @@ func TestHandleEvent_ChangeAction(t *testing.T) {
 
 	um.handleEvent(m, event)
 
-	state := m.GetState()
+	state := m.State()
 	if state.Devices[0].Current != 800 {
 		t.Errorf("expected Current=800 after change event, got %d", state.Devices[0].Current)
 	}
@@ -164,7 +164,7 @@ func TestHandleChange_InvalidBrightnessValue(t *testing.T) {
 
 	um.handleChange(m, "backlight", "intel_backlight")
 
-	state := m.GetState()
+	state := m.State()
 	if state.Devices[0].Current != 500 {
 		t.Error("state should be unchanged with invalid brightness value")
 	}

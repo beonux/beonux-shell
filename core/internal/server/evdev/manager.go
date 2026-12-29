@@ -51,7 +51,7 @@ func NewManager() (*Manager, error) {
 	}
 
 	initialCapsLock, _ := capsLockFromDevices(devices)
-	initialNumLock, _ := numLockFromDevices(devices)
+	initialNumLock, _ := numlockFromDevices(devices)
 
 	watcher := watchInputDir()
 
@@ -109,7 +109,7 @@ func capsLockFromDevices(devices []EvdevDevice) (bool, bool) {
 	return lockStateFromDevices(devices, ledCapslockKey)
 }
 
-func numLockFromDevices(devices []EvdevDevice) (bool, bool) {
+func numlockFromDevices(devices []EvdevDevice) (bool, bool) {
 	return lockStateFromDevices(devices, ledNumlockKey)
 }
 
@@ -389,7 +389,7 @@ func (m *Manager) updateLockStateDirect(ledCode int, enabled bool) {
 	m.notifySubscribers(newState)
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	return m.state

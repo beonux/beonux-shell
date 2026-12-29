@@ -82,7 +82,7 @@ func TestNetworkManagerBackend_ScanWiFi_RecoversDevice(t *testing.T) {
 			}
 			assert.Same(t, wifi, backend.wifiDevice)
 			assert.Same(t, wifi, backend.wifiDevices["wlan0"].wireless)
-			state, err := backend.GetCurrentState()
+			state, err := backend.CurrentState()
 			require.NoError(t, err)
 			assert.Equal(t, "wlan0", state.WiFiDevice)
 			require.Len(t, state.WiFiDevices, 1)

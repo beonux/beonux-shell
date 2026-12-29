@@ -254,7 +254,7 @@ func ContrastRatio(hexFg, hexBg string) float64 {
 	return (lighter + 0.05) / (darker + 0.05)
 }
 
-func getLstar(hex string) float64 {
+func lightnessOf(hex string) float64 {
 	rgb := HexToRGB(hex)
 	col := colorful.Color{R: rgb.R, G: rgb.G, B: rgb.B}
 	L, _, _ := col.Lab()
@@ -270,8 +270,8 @@ func labToHex(L, a, b float64) string {
 }
 
 func DeltaPhiStar(hexFg, hexBg string, negativePolarity bool) float64 {
-	Lf := getLstar(hexFg)
-	Lb := getLstar(hexBg)
+	Lf := lightnessOf(hexFg)
+	Lb := lightnessOf(hexBg)
 
 	phi := 1.618
 	inv := 0.618
@@ -579,7 +579,7 @@ func DeriveDim(bgHex string, hue, sat float64, isLight bool) string {
 		offset = -offset
 	}
 
-	bgL := getLstar(bgHex)
+	bgL := lightnessOf(bgHex)
 	targetL := math.Max(0, math.Min(100, bgL+offset))
 
 	tint := HSVToRGB(HSV{H: hue, S: sat, V: 0.5})

@@ -181,7 +181,7 @@ func TestNetworkManagerBackend_EthernetDeviceSurvivesNetworkManagerRestart(t *te
 	backend.handleDBusSignal(nameOwnerChanged("org.freedesktop.NetworkManager", "", ":1.10987"))
 
 	assert.Contains(t, backend.trackedDevicePaths(), path)
-	state, err := backend.GetCurrentState()
+	state, err := backend.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, "enp5s0", state.EthernetDevice)
 	assert.True(t, state.EthernetConnected)

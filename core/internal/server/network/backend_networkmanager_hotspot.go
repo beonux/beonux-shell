@@ -54,7 +54,7 @@ func (b *NetworkManagerBackend) ConfigureHotspot(req HotspotRequest) error {
 	if req.Device != "" {
 		// An unplugged adapter stays the profile's interface-name so the settings remain saveable.
 		if _, present := b.wifiDeviceByIface(req.Device); present {
-			if _, err := b.getAPCapableWiFiDevice(req.Device, req.Band); err != nil {
+			if _, err := b.accessPointDevice(req.Device, req.Band); err != nil {
 				return err
 			}
 		}
@@ -100,7 +100,7 @@ func (b *NetworkManagerBackend) StartHotspot() error {
 		return fmt.Errorf("hotspot is not configured")
 	}
 
-	devInfo, err := b.getAPCapableWiFiDevice(hotspotDeviceFromSettings(settings), hotspotBandFromSettings(settings))
+	devInfo, err := b.accessPointDevice(hotspotDeviceFromSettings(settings), hotspotBandFromSettings(settings))
 	if err != nil {
 		return err
 	}
@@ -155,7 +155,7 @@ func (b *NetworkManagerBackend) StopHotspot() error {
 	return nil
 }
 
-func (b *NetworkManagerBackend) GetHotspotSecrets() (string, error) {
+func (b *NetworkManagerBackend) HotspotSecrets() (string, error) {
 	conn, settings, err := b.findDMSHotspotConnection()
 	if err != nil {
 		return "", err
@@ -432,7 +432,7 @@ func (b *NetworkManagerBackend) activeAPModeWiFiDevicePaths() map[string]bool {
 	return paths
 }
 
-func (b *NetworkManagerBackend) getAPCapableWiFiDevice(deviceName string, band string) (*wifiDeviceInfo, error) {
+func (b *NetworkManagerBackend) accessPointDevice(deviceName string, band string) (*wifiDeviceInfo, error) {
 	if err := validateHotspotBandName(band); err != nil {
 		return nil, err
 	}
@@ -751,7 +751,7 @@ func (b *NetworkManagerBackend) updateHotspotState() error {
 	failureCode := ""
 	if wasStarting && !enabled && !activating {
 		if devInfo, ok := b.wifiDeviceByIface(pendingDevice); ok && devInfo.device != nil && b.dbusConn != nil {
-			reason := b.getDeviceStateReason(devInfo.device)
+			reason := b.deviceStateReason(devInfo.device)
 			// A fresh activation briefly reports no reason; don't misread it as failure.
 			if reason == gonetworkmanager.NmDeviceStateReasonNewActivation || reason == gonetworkmanager.NmDeviceStateReasonNone {
 				activating = true

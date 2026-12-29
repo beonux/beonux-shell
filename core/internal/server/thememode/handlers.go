@@ -37,7 +37,7 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	conn.Respond(req.ID, manager.GetState())
+	conn.Respond(req.ID, manager.State())
 }
 
 func handleSetEnabled(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
@@ -95,7 +95,7 @@ func handleSetSchedule(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) 
 	}
 
 	manager.SetSchedule(startHour, startMinute, endHour, endMinute)
-	conn.Respond(req.ID, manager.GetState())
+	conn.Respond(req.ID, manager.State())
 }
 
 func handleSetLocation(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {

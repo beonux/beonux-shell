@@ -24,7 +24,7 @@ func TestAerynOSMapsEveryDetectedDependency(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		mapping := d.GetPackageMapping(wm)
+		mapping := d.PackageMapping(wm)
 		for _, dep := range dependencies {
 			pkg, ok := mapping[dep.Name]
 			if !ok {

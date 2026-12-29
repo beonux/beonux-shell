@@ -180,7 +180,7 @@ func TestSysfsBackend_GetDevicesHidesIndicatorLEDs(t *testing.T) {
 		t.Fatalf("scanDevices() error = %v", err)
 	}
 
-	devices, err := b.GetDevices()
+	devices, err := b.Devices()
 	if err != nil {
 		t.Fatalf("GetDevices() error = %v", err)
 	}

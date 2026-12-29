@@ -390,7 +390,7 @@ func (s *SurfaceState) Redraw() (*ShmBuffer, []rect) {
 		sampleY = s.screenBuf.Height - 1 - py
 	}
 
-	picked := GetPixelColorWithFormat(s.screenBuf, px, sampleY, s.screenFormat)
+	picked := PixelColorInFormat(s.screenBuf, px, sampleY, s.screenFormat)
 	text := formatColorForPreview(picked, s.displayFormat, s.lowercase)
 	damage := s.restore(dst, []rect{magnifierRect(px, py), previewRect(dst.Width, dst.Height, px, py, text)})
 
@@ -441,7 +441,7 @@ func (s *SurfaceState) PickColor() (Color, bool) {
 		sy = s.screenBuf.Height - 1 - sy
 	}
 
-	return GetPixelColorWithFormat(s.screenBuf, sx, sy, s.screenFormat), true
+	return PixelColorInFormat(s.screenBuf, sx, sy, s.screenFormat), true
 }
 
 func (s *SurfaceState) Destroy() {

@@ -268,7 +268,7 @@ func (m *Manager) handleUdevBrightnessChange(deviceID string, rawBrightness int)
 		return
 	}
 
-	dev, err := m.sysfsBackend.GetDevice(deviceID)
+	dev, err := m.sysfsBackend.DeviceByID(deviceID)
 	if err != nil {
 		log.Debugf("Udev event for unknown device %s: %v", deviceID, err)
 		return

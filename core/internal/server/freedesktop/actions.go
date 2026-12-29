@@ -150,7 +150,7 @@ func (m *Manager) SetLocation(location string) error {
 	return nil
 }
 
-func (m *Manager) GetUserIconFile(username string) (string, error) {
+func (m *Manager) UserIconFile(username string) (string, error) {
 	if m.systemConn == nil {
 		return "", fmt.Errorf("accounts service not available")
 	}

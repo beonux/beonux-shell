@@ -27,7 +27,7 @@ func NewManager(client geolocation.Client) (*Manager, error) {
 func (m *Manager) ensureStarted() {
 	m.startOnce.Do(func() {
 		go func() {
-			currLocation, err := m.client.GetLocation()
+			currLocation, err := m.client.Location()
 			if err != nil {
 				log.Warnf("Failed to get initial location: %v", err)
 			} else {
@@ -94,7 +94,7 @@ func (m *Manager) notifySubscribers() {
 	}
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.ensureStarted()
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
@@ -114,7 +114,7 @@ func (m *Manager) notifier() {
 		MinGap:   200 * time.Millisecond,
 		Stop:     m.stopChan,
 		Dirty:    m.dirty,
-		Snapshot: m.GetState,
+		Snapshot: m.State,
 		Changed:  stateChanged,
 		Broker:   &m.subscribers,
 	})
