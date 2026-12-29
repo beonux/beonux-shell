@@ -49,7 +49,7 @@ func setupConfigHome(t *testing.T) string {
 	return home
 }
 
-func TestRestoreRoundTrip(t *testing.T) {
+func TestRestoringABackupBringsBackSettingsAndLinks(t *testing.T) {
 	home := setupConfigHome(t)
 	configDir := filepath.Join(home, ".config", "dms")
 	writeFile(t, filepath.Join(configDir, "plugins", "a.json"), "a")

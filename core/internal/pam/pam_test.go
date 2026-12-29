@@ -37,7 +37,7 @@ func readFileString(t *testing.T, path string) string {
 	return string(data)
 }
 
-func TestHasManagedLockscreenPamFile(t *testing.T) {
+func TestAManagedLockscreenPAMFileNeedsBothMarkers(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
@@ -77,7 +77,7 @@ func TestHasManagedLockscreenPamFile(t *testing.T) {
 	}
 }
 
-func TestBuildManagedLockscreenPamContent(t *testing.T) {
+func TestManagedPAMContentStripsU2FAndFprintOrFails(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
@@ -249,7 +249,7 @@ func TestBuildManagedLockscreenPamContent(t *testing.T) {
 }
 
 // Real /etc/pam.d layouts of the non-Arch-shaped distros (#2789).
-func TestBuildManagedLockscreenPamContent_DistroShapes(t *testing.T) {
+func TestManagedPAMContentResolvesTheStacksOfManyDistros(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
@@ -396,7 +396,7 @@ func TestBuildManagedLockscreenPamContent_DistroShapes(t *testing.T) {
 	}
 }
 
-func TestBuildManagedLockscreenPamContent_VendorDirFallback(t *testing.T) {
+func TestPAMIncludesResolveInTheVendorDirectory(t *testing.T) {
 	t.Parallel()
 
 	// Stateless/vendored-PAM systems (Clear Linux) ship the stack in
@@ -417,7 +417,7 @@ func TestBuildManagedLockscreenPamContent_VendorDirFallback(t *testing.T) {
 	}
 }
 
-func TestSyncLockscreenPamConfigWithDeps(t *testing.T) {
+func TestLockscreenPAMSyncRewritesOnlyManagedFiles(t *testing.T) {
 	t.Parallel()
 
 	t.Run("custom dankshell file is skipped untouched", func(t *testing.T) {
@@ -512,7 +512,7 @@ func TestSyncLockscreenPamConfigWithDeps(t *testing.T) {
 	})
 }
 
-func TestSyncLockscreenU2FPamConfigWithDeps(t *testing.T) {
+func TestLockscreenU2FSyncCreatesAndRemovesOnlyManagedFiles(t *testing.T) {
 	t.Parallel()
 
 	t.Run("enabled creates managed file", func(t *testing.T) {
@@ -595,7 +595,7 @@ func TestSyncLockscreenU2FPamConfigWithDeps(t *testing.T) {
 	})
 }
 
-func TestListLockscreenPamServices(t *testing.T) {
+func TestListedPAMServicesTakeTheFirstDirAndFollowIncludes(t *testing.T) {
 	t.Parallel()
 
 	t.Run("dedupes by name with earlier base dir winning", func(t *testing.T) {
@@ -654,7 +654,7 @@ func TestListLockscreenPamServices(t *testing.T) {
 	})
 }
 
-func TestValidateLockscreenPam(t *testing.T) {
+func TestValidateLockscreenPAMTellsErrorsFromWarnings(t *testing.T) {
 	t.Parallel()
 
 	t.Run("valid service with resolved auth", func(t *testing.T) {
@@ -794,7 +794,7 @@ func TestValidateLockscreenPam(t *testing.T) {
 	})
 }
 
-func TestValidateLockscreenU2fPam(t *testing.T) {
+func TestU2FValidationAcceptsOnlyADedicatedU2FStack(t *testing.T) {
 	t.Parallel()
 
 	t.Run("accepts a dedicated U2F stack with custom options", func(t *testing.T) {
@@ -969,7 +969,7 @@ func (e *pamTestEnv) validateDeps() lockscreenPamValidateDeps {
 	}
 }
 
-func TestSyncAuthConfigWithDeps(t *testing.T) {
+func TestAuthSyncCreatesOrRemovesTheU2FServiceAsSet(t *testing.T) {
 	t.Parallel()
 
 	t.Run("creates lockscreen targets", func(t *testing.T) {

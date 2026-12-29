@@ -56,7 +56,7 @@ func TestReadinessUsesServiceStartupTimeout(t *testing.T) {
 	require.Equal(t, "READY=1\nSTATUS=Shell started with a readiness warning: shell readiness timed out: UI did not report readiness", readNotification(t, socket))
 }
 
-func TestRemainingStartupTimeout(t *testing.T) {
+func TestRemainingStartupTimeoutLeavesAMargin(t *testing.T) {
 	for _, tc := range []struct {
 		name      string
 		timeoutUS uint64
@@ -79,7 +79,7 @@ func TestRemainingStartupTimeout(t *testing.T) {
 	}
 }
 
-func TestReadinessUnlimitedTimeout(t *testing.T) {
+func TestReadinessWithoutATimeoutWaitsUntilCancelled(t *testing.T) {
 	for _, uiReady := range []bool{false, true} {
 		synctest.Test(t, func(t *testing.T) {
 			r := NewReadiness()

@@ -83,7 +83,7 @@ func (m *mockGitClient) LocalChanges(string) (bool, bool, error) {
 	return false, false, nil
 }
 
-func TestRealGitClientRevisionCheckout(t *testing.T) {
+func TestRealGitClientChecksOutAnEarlierRevision(t *testing.T) {
 	t.Setenv("GIT_CONFIG_GLOBAL", "")
 	t.Setenv("GIT_CONFIG_SYSTEM", "")
 
@@ -147,7 +147,7 @@ func createTestPlugin(t *testing.T, fs afero.Fs, dir string, filename string, pl
 	require.NoError(t, err)
 }
 
-func TestLoadPlugins(t *testing.T) {
+func TestRegistryLoadsValidPluginFilesAndSkipsTheRest(t *testing.T) {
 	t.Run("loads valid plugin files", func(t *testing.T) {
 		registry, fs, tmpDir := setupTestRegistry(t)
 
@@ -269,7 +269,7 @@ func TestLoadPluginsReadsEditorEntries(t *testing.T) {
 	}, byID)
 }
 
-func TestList(t *testing.T) {
+func TestRegistryListFillsAnEmptyCacheAndSurvivesABrokenSource(t *testing.T) {
 	t.Run("updates and loads plugins when cache is empty", func(t *testing.T) {
 		registry, fs, _ := setupTestRegistry(t)
 
@@ -331,7 +331,7 @@ func setupDisabledRegistry(t *testing.T) (*Registry, afero.Fs) {
 	return registry, fs
 }
 
-func TestRegistriesDisabledByPolicy(t *testing.T) {
+func TestRegistriesDisabledByPolicyAreNeverClonedOrPulled(t *testing.T) {
 	t.Run("does not clone", func(t *testing.T) {
 		registry, _ := setupDisabledRegistry(t)
 
@@ -386,7 +386,7 @@ func TestRegistriesDisabledByPolicy(t *testing.T) {
 	})
 }
 
-func TestUpdate(t *testing.T) {
+func TestRegistryUpdateClonesPullsOrReclonesAsTheCacheNeeds(t *testing.T) {
 	t.Run("skips the pull while the clone is fresh", func(t *testing.T) {
 		registry, fs, tmpDir := setupTestRegistry(t)
 		dir := filepath.Join(tmpDir, "test")
@@ -811,7 +811,7 @@ func TestNewRegistryCachesPerUser(t *testing.T) {
 	assert.Equal(t, filepath.Join(cache, "dms", "registries"), registry.cacheDir)
 }
 
-func TestRealGitClientShallowRegistrySync(t *testing.T) {
+func TestRealGitClientClonesRegistriesShallowAndPluginsInFull(t *testing.T) {
 	gitBin, err := exec.LookPath("git")
 	if err != nil {
 		t.Skip("git binary not available")

@@ -75,7 +75,7 @@ xkb_symbols "(unnamed)" {
 };
 };`
 
-func TestKeycode(t *testing.T) {
+func TestKeymapKeycodesFollowTheLayoutAndFallBackToPC105(t *testing.T) {
 	tests := []struct {
 		name   string
 		keymap string
@@ -101,7 +101,7 @@ func TestKeycode(t *testing.T) {
 	}
 }
 
-func TestKeysym(t *testing.T) {
+func TestKeymapKeysymsFollowTheLayoutAndFallBackToPC105(t *testing.T) {
 	tests := []struct {
 		name   string
 		keymap string

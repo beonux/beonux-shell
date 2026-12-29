@@ -52,7 +52,7 @@ func TestTryLockSeparatesWaylandDisplays(t *testing.T) {
 	second.Release()
 }
 
-func TestTryLockWithoutWaylandDisplay(t *testing.T) {
+func TestTryLockWithoutAWaylandDisplayUsesWaylandZero(t *testing.T) {
 	t.Setenv("XDG_RUNTIME_DIR", t.TempDir())
 	t.Setenv("WAYLAND_DISPLAY", "")
 	os.Unsetenv("WAYLAND_DISPLAY")

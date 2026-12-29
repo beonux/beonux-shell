@@ -16,7 +16,7 @@ func writeICD(t *testing.T, dir, name, library string) string {
 	return path
 }
 
-func TestFindEGLVendorICDs(t *testing.T) {
+func TestMesaAndNvidiaEGLVendorFilesAreFoundInPriorityOrder(t *testing.T) {
 	etc := t.TempDir()
 	usr := t.TempDir()
 	writeICD(t, usr, "10_nvidia.json", "libEGL_nvidia.so.0")
@@ -40,7 +40,7 @@ func TestFindEGLVendorICDs(t *testing.T) {
 	}
 }
 
-func TestDrmDeviceDriver(t *testing.T) {
+func TestTheDRMDeviceDriverIsReadFromItsSysfsLink(t *testing.T) {
 	root := t.TempDir()
 	charDir := filepath.Join(root, "char")
 	deviceDir := filepath.Join(charDir, "226:128", "device")
@@ -63,7 +63,7 @@ func TestDrmDeviceDriver(t *testing.T) {
 	}
 }
 
-func TestMainDeviceFromEvent(t *testing.T) {
+func TestTheMainDeviceIsReadFromTheEventAndShortOnesFail(t *testing.T) {
 	raw := make([]byte, 8)
 	binary.NativeEndian.PutUint64(raw, 226<<8|128)
 	dev, err := mainDeviceFromEvent(raw)
@@ -78,7 +78,7 @@ func TestMainDeviceFromEvent(t *testing.T) {
 	}
 }
 
-func TestShellEnvFor(t *testing.T) {
+func TestTheShellEnvironmentFollowsTheGPUAndUserOverrides(t *testing.T) {
 	unset := func(string) (string, bool) { return "", false }
 	mesa := "/usr/share/glvnd/egl_vendor.d/50_mesa.json"
 	if got := shellEnvFor("nvidia", mesa, unset); len(got) != 1 || got[0] != "QT_FFMPEG_DECODING_HW_DEVICE_TYPES=cuda" {

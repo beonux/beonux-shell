@@ -2,7 +2,7 @@ package lexers
 
 import "testing"
 
-func TestLazyRegistry(t *testing.T) {
+func TestTheLexerRegistryIsBuiltOnlyOnFirstUse(t *testing.T) {
 	if built {
 		t.Fatal("registry built at import time")
 	}

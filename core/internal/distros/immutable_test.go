@@ -17,7 +17,7 @@ func writeOSRelease(t *testing.T, fs afero.Fs, body string) {
 	}
 }
 
-func TestDetectImmutable(t *testing.T) {
+func TestDetectImmutableKnowsImageBasedHostsFromOthers(t *testing.T) {
 	cases := []struct {
 		name      string
 		files     []string
@@ -50,7 +50,7 @@ func TestDetectImmutable(t *testing.T) {
 	}
 }
 
-func TestGetOSInfoImmutable(t *testing.T) {
+func TestImmutableDerivativesAreAcceptedAndFlagged(t *testing.T) {
 	t.Run("unregistered image id is accepted when immutable", func(t *testing.T) {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, "ID=\"zirconium\"\nID_LIKE=\"zirconium\"\nPRETTY_NAME=\"Zirconium\"\nVERSION_ID=44\n")
@@ -99,7 +99,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 	})
 }
 
-func TestPendingDependencies(t *testing.T) {
+func TestPendingDependenciesAreMissingOrMarkedForReinstall(t *testing.T) {
 	all := []deps.Dependency{
 		{Name: "dms (Dux Shell)", Status: deps.StatusMissing},
 		{Name: "niri", Status: deps.StatusInstalled},
@@ -112,7 +112,7 @@ func TestPendingDependencies(t *testing.T) {
 	}
 }
 
-func TestApplyImmutableDetection(t *testing.T) {
+func TestADMSBinaryOnThePathCountsAsInstalled(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "dms"), []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
@@ -124,7 +124,7 @@ func TestApplyImmutableDetection(t *testing.T) {
 	}
 }
 
-func TestFedoraLayerCommands(t *testing.T) {
+func TestFedoraLayerCommandsInstallOnlyWhatIsMissing(t *testing.T) {
 	f := NewFedoraDistribution(Registry["fedora"], nil)
 	f.ostreeRequested = func() []string { return nil }
 	dependencies := []deps.Dependency{
@@ -158,7 +158,7 @@ func TestFedoraLayerCommands(t *testing.T) {
 	}
 }
 
-func TestFedoraLayerCommandsSwapVariants(t *testing.T) {
+func TestFedoraLayerCommandsSwapTheOldVariantOut(t *testing.T) {
 	f := NewFedoraDistribution(Registry["fedora"], nil)
 	installed := map[string]bool{"dms-greeter": true, "dms": true}
 	f.rpmInstalled = func(pkg string) bool { return installed[pkg] }
@@ -188,7 +188,7 @@ func TestFedoraLayerCommandsSwapVariants(t *testing.T) {
 	}
 }
 
-func TestFedoraLayerCommandsRenamedRequests(t *testing.T) {
+func TestFedoraLayerCommandsUninstallOldPackageRequests(t *testing.T) {
 	cases := []struct {
 		name      string
 		rpm       string

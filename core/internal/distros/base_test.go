@@ -9,7 +9,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/deps"
 )
 
-func TestParseHyprlandVersion(t *testing.T) {
+func TestParseHyprlandVersionPrefersTheTagLine(t *testing.T) {
 	tests := []struct{ name, out, want string }{
 		{
 			name: "0.56 main build reports the tag, not the first line",
@@ -90,7 +90,7 @@ func TestRenamedPackagesInstallNewNames(t *testing.T) {
 	}
 }
 
-func TestDuxQtRuntimeVariant(t *testing.T) {
+func TestDuxQtRuntimePackageNameFollowsDistroAndVariant(t *testing.T) {
 	cases := map[string]struct {
 		d           Distribution
 		stable, git string
@@ -122,7 +122,7 @@ func TestDuxQtRuntimeVariant(t *testing.T) {
 	}
 }
 
-func TestMatchQtRuntimeVariant(t *testing.T) {
+func TestQtRuntimeVariantFollowsDMSUnlessInstalled(t *testing.T) {
 	list := func(runtime deps.DependencyStatus, dms deps.PackageVariant) []deps.Dependency {
 		return []deps.Dependency{
 			{Name: "dux-qt-runtime", Status: runtime, CanToggle: true},

@@ -47,7 +47,7 @@ func TestDearmorPGPAcceptsCRLF(t *testing.T) {
 	}
 }
 
-func TestDearmorPGPRejects(t *testing.T) {
+func TestDearmorPGPRefusesMalformedKeyBlocks(t *testing.T) {
 	tests := map[string]string{
 		"no header":         "mQINBAAA\n",
 		"unterminated":      "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nmQINBAAA\n",

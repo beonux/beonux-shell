@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestTOMLEntries(t *testing.T) {
+func TestMangoTOMLEntriesBecomeTheLinesMangoReads(t *testing.T) {
 	for name, tc := range map[string]struct {
 		toml string
 		want []string
@@ -88,7 +88,7 @@ source = "$dir/binds.conf"`,
 	}
 }
 
-func TestTOMLEntriesComment(t *testing.T) {
+func TestMangoTOMLEntriesCarryTheirComments(t *testing.T) {
 	got := TOMLEntries(`[bind.default]
 # Terminal
 "SUPER+t" = "spawn,foot"
@@ -129,7 +129,7 @@ func walkSources(t *testing.T, files map[string]string, root string) []string {
 	return out
 }
 
-func TestWalkSources(t *testing.T) {
+func TestWalkingMangoSourcesFollowsIncludesAndVariables(t *testing.T) {
 	for name, tc := range map[string]struct {
 		files map[string]string
 		want  []string

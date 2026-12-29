@@ -95,7 +95,7 @@ func TestShellServicesWaitForNotificationsAndTray(t *testing.T) {
 	check(true)
 }
 
-func TestReadinessExternalNotifications(t *testing.T) {
+func TestReadinessReportsAnExternalNotificationProcess(t *testing.T) {
 	bus := shellReadyBus(t)
 	shellReadyTray(t, bus)
 	pid := shellReadyForeignOwner(t, "org.freedesktop.Notifications")
@@ -106,7 +106,7 @@ func TestReadinessExternalNotifications(t *testing.T) {
 	assert.Equal(t, fmt.Sprintf("READY=1\nSTATUS=Ready; notifications handled by external process (PID %d)", pid), readNotification(t, socket))
 }
 
-func TestReadinessForeignOwner(t *testing.T) {
+func TestReadinessWarnsWhenAnotherProcessOwnsTheTrayHost(t *testing.T) {
 	if name := os.Getenv("DMS_TEST_TRAY_HOST"); name != "" {
 		bus, err := dbus.ConnectSessionBus()
 		require.NoError(t, err)
@@ -309,7 +309,7 @@ func readNotification(t *testing.T, socket *net.UnixConn) string {
 
 func shellReadyForeignOwner(t *testing.T, name string) int {
 	t.Helper()
-	cmd := exec.Command(os.Args[0], "-test.run=^TestReadinessForeignOwner$")
+	cmd := exec.Command(os.Args[0], "-test.run=^TestReadinessWarnsWhenAnotherProcessOwnsTheTrayHost$")
 	cmd.Env = append(os.Environ(), "DMS_TEST_TRAY_HOST="+name)
 	stdin, err := cmd.StdinPipe()
 	require.NoError(t, err)

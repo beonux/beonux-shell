@@ -21,7 +21,7 @@ func TestMain(m *testing.M) {
 	os.Exit(m.Run())
 }
 
-func TestDecide(t *testing.T) {
+func TestDecideNamesWhoStartsTheAutostartApps(t *testing.T) {
 	hypr := Facts{Systemd: true, Compositor: deps.WindowManagerHyprland, CompositorOK: true, Unit: "hyprland-session.target", UnitLoaded: true}
 	with := func(f Facts, edit func(*Facts)) Facts { edit(&f); return f }
 
@@ -67,7 +67,7 @@ func TestDecide(t *testing.T) {
 	}
 }
 
-func TestGet(t *testing.T) {
+func TestAutostartStatusFollowsWhatSystemdAndUWSMReport(t *testing.T) {
 	const loadedUnit = "Id=niri.service\nLoadState=loaded\nActiveState=%s\nWants=%s\n\n" +
 		"Id=xdg-desktop-autostart.target\nLoadState=loaded\nActiveState=inactive\nWants=\n"
 	show := func(state, wants string) string {

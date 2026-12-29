@@ -31,7 +31,7 @@ func (f *swapFake) SwapVariants(_ context.Context, swaps []VariantSwap, _ string
 	return nil
 }
 
-func TestPlanVariantSwap(t *testing.T) {
+func TestPlanVariantSwapFindsThePackagesToExchange(t *testing.T) {
 	cases := []struct {
 		name      string
 		dep       string

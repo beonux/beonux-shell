@@ -6,7 +6,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/deps"
 )
 
-func TestPikaPackageMapping_SystemRepoOnly(t *testing.T) {
+func TestPikaMapsEveryPackageToTheSystemRepo(t *testing.T) {
 	d := NewDebianDistribution(Registry["pika"], nil)
 	variants := map[string]deps.PackageVariant{
 		"dms (Dux Shell)": deps.VariantGit,

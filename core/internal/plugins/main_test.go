@@ -8,7 +8,7 @@ import (
 // The tests make commits, so the settings of the person who runs them must not
 // count: with commit.gpgsign on, go-git refuses to commit without a signer.
 //
-// Name asked for by go test
+// # Name asked for by go test
 //
 // Name asked for by go test.
 func TestMain(m *testing.M) {

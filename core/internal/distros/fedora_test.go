@@ -6,7 +6,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/deps"
 )
 
-func TestFedoraPackageMapping_EnterpriseLinuxUsesCOPRForMissingEPELPackages(t *testing.T) {
+func TestEnterpriseLinuxTakesMissingEPELPackagesFromCOPR(t *testing.T) {
 	el := NewFedoraDistribution(Registry["rhel"], nil).PackageMapping(deps.WindowManagerNiri)
 	for _, name := range []string{"alacritty", "xwayland-satellite"} {
 		if el[name].Repository != RepoTypeCOPR || el[name].RepoURL != "duxlabs/dux-repo" {

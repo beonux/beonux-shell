@@ -14,7 +14,7 @@ func setupFs(t *testing.T) afero.Fs {
 	return afero.NewMemMapFs()
 }
 
-func TestAddAndLoad(t *testing.T) {
+func TestAddedRegistriesLoadAfterTheOfficialOne(t *testing.T) {
 	fs := setupFs(t)
 
 	require.NoError(t, Add(fs, "extra", "https://example.com/extra.git"))
@@ -28,7 +28,7 @@ func TestAddAndLoad(t *testing.T) {
 	assert.False(t, sources[1].Official())
 }
 
-func TestAddValidation(t *testing.T) {
+func TestAddRefusesBadReservedAndDuplicateRegistries(t *testing.T) {
 	fs := setupFs(t)
 
 	assert.Error(t, Add(fs, "", "https://example.com/x.git"))
@@ -43,7 +43,7 @@ func TestAddValidation(t *testing.T) {
 	assert.Error(t, Add(fs, "extra2", "https://example.com/x.git"), "duplicate URL rejected")
 }
 
-func TestRemove(t *testing.T) {
+func TestOnlyAnAddedRegistryCanBeRemovedOnce(t *testing.T) {
 	fs := setupFs(t)
 
 	require.NoError(t, Add(fs, "extra", "https://example.com/x.git"))
@@ -69,7 +69,7 @@ func TestLoadIgnoresInvalidConfig(t *testing.T) {
 	assert.Equal(t, officialURL, sources[0].URL, "official cannot be spoofed from config")
 }
 
-func TestActive(t *testing.T) {
+func TestAPolicyCanTurnOffEveryActiveRegistry(t *testing.T) {
 	fs := setupFs(t)
 	require.NoError(t, Add(fs, "extra", "https://example.com/extra.git"))
 

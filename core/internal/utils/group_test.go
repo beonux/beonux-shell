@@ -92,7 +92,7 @@ test:x:1003:
 empower:x:933:
 `
 
-func TestHasGroupData(t *testing.T) {
+func TestGroupDataHasOnlyExactlyNamedGroups(t *testing.T) {
 	tests := []struct {
 		group string
 		want  bool
@@ -111,7 +111,7 @@ func TestHasGroupData(t *testing.T) {
 	}
 }
 
-func TestFindGroupData(t *testing.T) {
+func TestFindGroupDataReturnsTheFirstCandidateThatExists(t *testing.T) {
 	tests := []struct {
 		name       string
 		candidates []string

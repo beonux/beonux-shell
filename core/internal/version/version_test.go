@@ -8,7 +8,7 @@ import (
 	mocks_version "github.com/duxlabs-dev/dux-shell/core/internal/mocks/version"
 )
 
-func TestCompareVersions(t *testing.T) {
+func TestCompareVersionsOrdersNumbersAndIgnoresTheVPrefix(t *testing.T) {
 	tests := []struct {
 		v1       string
 		v2       string
@@ -32,7 +32,7 @@ func TestCompareVersions(t *testing.T) {
 	}
 }
 
-func TestGetDMSVersionInfo_Structure(t *testing.T) {
+func TestANewerTagMeansThatDMSHasAnUpdate(t *testing.T) {
 	// Create a temp directory with a fake DMS installation
 	tempDir := t.TempDir()
 	dmsPath := filepath.Join(tempDir, ".config", "quickshell", "dms")
@@ -64,7 +64,7 @@ func TestGetDMSVersionInfo_Structure(t *testing.T) {
 	}
 }
 
-func TestGetDMSVersionInfo_BranchVersion(t *testing.T) {
+func TestANewerCommitOnABranchMeansThatDMSHasAnUpdate(t *testing.T) {
 	tempDir := t.TempDir()
 	dmsPath := filepath.Join(tempDir, ".config", "quickshell", "dms")
 	os.MkdirAll(dmsPath, 0o755)
@@ -96,7 +96,7 @@ func TestGetDMSVersionInfo_BranchVersion(t *testing.T) {
 	}
 }
 
-func TestGetDMSVersionInfo_NoUpdate(t *testing.T) {
+func TestTheSameVersionMeansThatDMSHasNoUpdate(t *testing.T) {
 	tempDir := t.TempDir()
 	dmsPath := filepath.Join(tempDir, ".config", "quickshell", "dms")
 	os.MkdirAll(dmsPath, 0o755)
@@ -120,7 +120,7 @@ func TestGetDMSVersionInfo_NoUpdate(t *testing.T) {
 	}
 }
 
-func TestGetCurrentDMSVersion_NotInstalled(t *testing.T) {
+func TestGettingTheDMSVersionFailsWhenNotInstalled(t *testing.T) {
 	originalHome := os.Getenv("HOME")
 	defer os.Setenv("HOME", originalHome)
 

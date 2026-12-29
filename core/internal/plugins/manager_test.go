@@ -28,7 +28,7 @@ func setupTestManager(t *testing.T) (*Manager, afero.Fs, string) {
 	return manager, fs, pluginsDir
 }
 
-func TestInstall(t *testing.T) {
+func TestInstallingAnInstalledPluginFails(t *testing.T) {
 	t.Run("returns error when plugin already installed", func(t *testing.T) {
 		manager, fs, pluginsDir := setupTestManager(t)
 
@@ -43,7 +43,7 @@ func TestInstall(t *testing.T) {
 	})
 }
 
-func TestManagerUpdate(t *testing.T) {
+func TestUpdatingAPluginThatIsNotInstalledFails(t *testing.T) {
 	t.Run("returns error when plugin not installed", func(t *testing.T) {
 		manager, _, _ := setupTestManager(t)
 
@@ -53,7 +53,7 @@ func TestManagerUpdate(t *testing.T) {
 	})
 }
 
-func TestUninstall(t *testing.T) {
+func TestUninstallRemovesThePluginAndFailsForUnknownOnes(t *testing.T) {
 	t.Run("uninstalls plugin successfully", func(t *testing.T) {
 		manager, fs, pluginsDir := setupTestManager(t)
 
@@ -78,7 +78,7 @@ func TestUninstall(t *testing.T) {
 	})
 }
 
-func TestListInstalled(t *testing.T) {
+func TestInstalledPluginListIgnoresFilesAndTheReposFolder(t *testing.T) {
 	t.Run("ignores files and .repos directory", func(t *testing.T) {
 		manager, fs, pluginsDir := setupTestManager(t)
 
@@ -850,7 +850,7 @@ func TestInstallRefusesAnIDTheFolderUsesItself(t *testing.T) {
 	requireExists(t, fs, "/test-edit-plugins/tagger.meta", false)
 }
 
-func TestUninstallByANameWithASlash(t *testing.T) {
+func TestUninstallByANameWithASlashRemovesThePlugin(t *testing.T) {
 	manager, fs, pluginsDir := setupTestManager(t)
 	path := filepath.Join(pluginsDir, "ioMonitor")
 	writeManifest(t, fs, path, `{"id":"ioMonitor","name":"I/O Monitor"}`)

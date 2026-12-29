@@ -60,7 +60,7 @@ func TestWelcomeEnterBlockedOnUnsupportedDistro(t *testing.T) {
 	}
 }
 
-func TestSelectionFlowAndEscape(t *testing.T) {
+func TestSelectionFlowPicksDesktopAndTerminalAndEscGoesBack(t *testing.T) {
 	m := archModel()
 	m = pressKey(t, m, enterKey)
 	m = pressKey(t, m, downKey)
@@ -108,7 +108,7 @@ func TestTerminalChoicesOmitGhosttyOnGentoo(t *testing.T) {
 	}
 }
 
-func TestToggleSelectedDependency(t *testing.T) {
+func TestTogglingADependencyMarksItExceptDMS(t *testing.T) {
 	m := archModel()
 	m.dependencies = []deps.Dependency{
 		{Name: dmsDepName, Required: true, Status: deps.StatusMissing},
@@ -135,7 +135,7 @@ func TestToggleSelectedDependency(t *testing.T) {
 	}
 }
 
-func TestDetectedDepsPartitionAndOptOut(t *testing.T) {
+func TestRequiredDepsSortFirstAndOptionalOnesStartDisabled(t *testing.T) {
 	m := archModel()
 	m.state = StateDetectingDeps
 	updated, _ := m.Update(depsDetectedMsg{deps: []deps.Dependency{
@@ -169,7 +169,7 @@ func TestStableDMSInstallsTheStableRuntime(t *testing.T) {
 	}
 }
 
-func TestPasswordPromptValidation(t *testing.T) {
+func TestPasswordPromptStaysUntilThePasswordIsValid(t *testing.T) {
 	m := archModel()
 	m.state = StatePasswordPrompt
 

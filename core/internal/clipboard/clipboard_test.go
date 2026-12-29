@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestFileOffers(t *testing.T) {
+func TestFileOffersIncludeImageDataOnlyWhenItIsAnImage(t *testing.T) {
 	var buf bytes.Buffer
 	assert.NoError(t, png.Encode(&buf, image.NewRGBA(image.Rect(0, 0, 2, 2))))
 	pngData := buf.Bytes()
@@ -31,7 +31,7 @@ func TestFileOffers(t *testing.T) {
 	assert.Equal(t, offers, FileOffers([]string{"/tmp/my notes#.txt"}, []string{"/tmp/my notes#.txt"}, []byte("hello"), false))
 }
 
-func TestFileOffersMany(t *testing.T) {
+func TestFileOffersListEveryPathAndMarkACut(t *testing.T) {
 	three := []string{"/a/one.txt", "/b/my notes#2.txt", "/c/dir"}
 	threeURIs := "file:///a/one.txt\nfile:///b/my%20notes%232.txt\nfile:///c/dir"
 	tests := []struct {
