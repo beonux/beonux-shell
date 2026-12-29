@@ -33,14 +33,14 @@ Item {
             return found;
         }
 
-        function test_a_password_is_never_shared_and_on_no_picture() {
+        function test_aPasswordIsNeverSharedAndOnNoPicture() {
             const secret = [["window-rule", ["dev\\\\.duxlabs\\\\.shell", "Authentication"], "screen-capture"], ["layer-rule", ["dms:polkit-auth-surface", "dms:wifi-password", "dms:wifi-qrcode", "dms:bluetooth-pairing"], "screen-capture"]];
             compare(read(), secret);
             rules.hideMessages = true;
             compare(read().slice(0, 2), secret);
         }
 
-        function test_messages_follow_the_switch_each_time() {
+        function test_messagesFollowTheSwitchEachTime() {
             for (let turn = 1; turn <= 3; turn++) {
                 rules.hideMessages = true;
                 compare(read()[2], ["layer-rule", ["dms:notification-popup", "dms:notification-center-modal", "dms:clipboard", "dms:popout-private"], "screencast"]);
@@ -50,7 +50,7 @@ Item {
             }
         }
 
-        function test_the_window_is_known_before_and_after_the_language_is_loaded() {
+        function test_theWindowIsKnownBeforeAndAfterTheLanguageIsLoaded() {
             rules.passwordTitle = "Authentification";
             compare(changes.count, 1);
             const app = "dev\\\\.duxlabs\\\\.shell";
