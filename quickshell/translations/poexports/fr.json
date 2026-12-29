@@ -4853,6 +4853,9 @@
   "Hide popups from screen shares": {
     "Hide popups from screen shares": ""
   },
+  "Hide private content from screen shares": {
+    "Hide private content from screen shares": "Masquer le contenu privé pendant le partage d’écran"
+  },
   "Hide until typing": {
     "Hide until typing": "Masquer jusqu’à la saisie"
   },
@@ -7208,6 +7211,12 @@
   },
   "Notification popups": {
     "Notification popups": "Popups de notification"
+  },
+  "Notification popups, the notification center and the clipboard history stay on your screen but are blacked out in screen shares and recordings": {
+    "Notification popups, the notification center and the clipboard history stay on your screen but are blacked out in screen shares and recordings": "Les notifications, leur centre et l’historique du presse-papiers restent sur votre écran, mais apparaissent en noir dans les partages d’écran et les enregistrements"
+  },
+  "Notification popups, the notification center and the clipboard history stay on your screen but are left out of screen shares and recordings": {
+    "Notification popups, the notification center and the clipboard history stay on your screen but are left out of screen shares and recordings": "Les notifications, leur centre et l’historique du presse-papiers restent sur votre écran, mais sont absents des partages d’écran et des enregistrements"
   },
   "Notification rules": {
     "Notification rules": "Règles de notification"

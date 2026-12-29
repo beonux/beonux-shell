@@ -65,7 +65,7 @@ DIdleSurface {
     active: hostCount > 0
     maskItem: activeHost?.maskItem ?? null
 
-    WlrLayershell.namespace: "dms:popout"
+    WlrLayershell.namespace: "dms:" + root.kind
     WlrLayershell.layer: activeHost?.effectivePopoutLayer ?? WlrLayer.Top
     WlrLayershell.keyboardFocus: {
         const hostFocus = activeHost?.surfaceKeyboardFocus ?? WlrKeyboardFocus.None;

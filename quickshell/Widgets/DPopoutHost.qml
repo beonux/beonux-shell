@@ -25,7 +25,8 @@ Item {
     property Component overlayContent: popoutHandle.overlayContent
     property alias overlayLoader: overlayLoader
     property string _attachedScreenName: ""
-    readonly property var surface: IdleSurfaces.surfaceFor("popout", _attachedScreenName)
+    readonly property string surfaceKind: popoutHandle.privateContent ? "popout-private" : "popout"
+    readonly property var surface: IdleSurfaces.surfaceFor(surfaceKind, _attachedScreenName)
     readonly property bool attached: _attachedScreenName !== ""
     readonly property var contentWindow: attached ? surface : null
     readonly property bool dragPassthrough: popoutHandle?.dragPassthrough ?? false
@@ -621,7 +622,7 @@ Item {
         _presentPending = false;
         if (morphTravelEnabled)
             _retargetMorphTravel();
-        const targetSurface = IdleSurfaces.surfaceFor("popout", root.screen?.name ?? "");
+        const targetSurface = IdleSurfaces.surfaceFor(surfaceKind, root.screen?.name ?? "");
         if (targetSurface && targetSurface.WlrLayershell.keyboardFocus !== WlrKeyboardFocus.None) {
             root._keyboardReady = true;
         } else {
@@ -1351,7 +1352,7 @@ Item {
             _detach();
             return;
         }
-        const target = IdleSurfaces.surfaceFor("popout", name);
+        const target = IdleSurfaces.surfaceFor(surfaceKind, name);
         if (!target)
             return;
         if (_attachedScreenName !== name)

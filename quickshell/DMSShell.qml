@@ -57,6 +57,16 @@ Item {
     Variants {
         model: ShellLayout.realScreens
 
+        DPopoutSurface {
+            required property var modelData
+            screen: modelData
+            kind: "popout-private"
+        }
+    }
+
+    Variants {
+        model: ShellLayout.realScreens
+
         DTooltipSurface {
             required property var modelData
             screen: modelData
