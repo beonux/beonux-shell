@@ -226,7 +226,7 @@ Item {
                 iconSize: Theme.iconSize
                 dragging: dragArea.pressed
                 removable: root.removable
-                hasOptions: true
+                hasOptions: root.widgetType !== "greeterSession"
                 cornerResize: content.contentResizable
                 sizeText: Math.round(root.width) + "×" + Math.round(root.height)
                 snapped: geometry.squareSnapped
