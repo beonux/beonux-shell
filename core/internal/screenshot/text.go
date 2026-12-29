@@ -20,6 +20,8 @@ var french = map[string]string{
 	"Copied to clipboard": "Copiée dans le presse-papiers",
 	"Open":                "Ouvrir",
 	"window":              "fenêtre",
+	// The beginning of a file's name.
+	"screenshot": "capture",
 }
 
 // say gives a text in the language of the person.

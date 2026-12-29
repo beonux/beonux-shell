@@ -1153,7 +1153,7 @@ Singleton {
         }
 
         const notif = notifications[index];
-        testNotificationProcess.command = ["notify-send", "-h", "int:transient:1", "-a", "beonux", "-i", notif[2], notif[0], notif[1]];
+        testNotificationProcess.command = ["notify-send", "-h", "int:transient:1", "-a", "Beonux", "-i", notif[2], notif[0], notif[1]];
         testNotificationProcess.running = true;
     }
 

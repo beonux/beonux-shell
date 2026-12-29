@@ -34,7 +34,7 @@ func init() {
 type beonuxBackend struct{}
 
 func (beonuxBackend) ID() string                         { return "beonux" }
-func (beonuxBackend) DisplayName() string                { return "beonux" }
+func (beonuxBackend) DisplayName() string                { return "Beonux" }
 func (beonuxBackend) Repo() RepoKind                     { return RepoSystem }
 func (beonuxBackend) NeedsAuth() bool                    { return true }
 func (beonuxBackend) RunsInTerminal() bool               { return false }

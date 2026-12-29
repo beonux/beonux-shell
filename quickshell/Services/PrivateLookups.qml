@@ -37,7 +37,7 @@ Item {
 
     Process {
         id: notice
-        command: ["notify-send", "-a", "beonux", "-i", "network-error", "-A", "open=" + I18n.tr("Open Settings"), I18n.tr("This network does not allow private lookups"), I18n.tr("Websites open again when you turn private lookups off in System Settings, Privacy & security.")]
+        command: ["notify-send", "-a", "Beonux", "-i", "network-error", "-A", "open=" + I18n.tr("Open Settings"), I18n.tr("This network does not allow private lookups"), I18n.tr("Websites open again when you turn private lookups off in System Settings, Privacy & security.")]
         stdout: StdioCollector {
             onStreamFinished: if (this.text.trim() === "open")
                 SystemSettings.open("privacy")

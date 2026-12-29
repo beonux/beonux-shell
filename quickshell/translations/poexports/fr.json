@@ -872,6 +872,9 @@
   "An Island bar already covers a display this bar is on": {
     "An Island bar already covers a display this bar is on": "Une barre Island couvre déjà un écran sur lequel se trouve cette barre"
   },
+  "An administrator password is needed to run %1": {
+    "An administrator password is needed to run %1": "Le mot de passe d’un administrateur est nécessaire pour exécuter %1"
+  },
   "An uninstallation is already in progress": {
     "An uninstallation is already in progress": "Une désinstallation est déjà en cours"
   },
@@ -7793,6 +7796,9 @@
   },
   "Password must be 8 to 63 characters, or a 64-digit hex key.": {
     "Password must be 8 to 63 characters, or a 64-digit hex key.": "Le mot de passe doit comporter de 8 à 63 caractères, ou être une clé hexadécimale de 64 chiffres."
+  },
+  "Password of %1": {
+    "Password of %1": "Mot de passe de %1"
   },
   "Password set": {
     "Password set": "Mot de passe défini"
