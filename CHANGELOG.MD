@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- Nobody on the internet is asked where this computer is. The automatic place of the weather and of the evening colours
+  is the city of your time zone. It was a question to ip-api.com without encryption.
 - The launcher opens a file or folder whose whole path you type, such as `~/Notes` or `/etc/hosts`, also when it may not
   search your files (idea of Dux Shell pull request 4819, written anew).
 - An unlock is never lost: if the background service was away, it hears of it when it is back, and the screen does not

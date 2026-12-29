@@ -29,6 +29,15 @@ Singleton {
         setter.running = true;
     }
 
+    // The city of the time zone and where it is, or nothing as long as nobody has chosen one.
+    function here(): var {
+        const point = zone === "" ? "" : ClockPlace.pointOf(zone, table.text());
+        if (!point)
+            return null;
+        const [latitude, longitude] = point.split(",").map(Number);
+        return { city: ClockPlace.cityOf(zone), latitude, longitude };
+    }
+
     // The weather starts with London. It follows the clock as long as nobody has given it a place.
     function moveWeather(chosen: string) {
         const point = ClockPlace.pointOf(chosen, table.text());

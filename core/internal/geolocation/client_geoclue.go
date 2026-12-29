@@ -238,14 +238,14 @@ func (c *GeoClueClient) notifySubscribers() {
 	})
 }
 
-// seedLocation keeps a GeoClue fix that arrived during the IP lookup.
+// seedLocation keeps a GeoClue fix that arrived in the meantime.
 func (c *GeoClueClient) seedLocation(loc Location) Location {
 	c.locationMutex.Lock()
 	defer c.locationMutex.Unlock()
 	if c.currLocation.known() {
 		return *c.currLocation
 	}
-	log.Info("Seeded GeoClue2 with IP location")
+	log.Info("Seeded GeoClue2 with the city of the time zone")
 	*c.currLocation = loc
 	return loc
 }
@@ -267,11 +267,11 @@ func (c *GeoClueClient) Location() (Location, error) {
 		return loc, nil
 	}
 
-	ipLoc, err := fetchIPLocation()
+	place, err := zoneLocation(clockLink, zoneTable)
 	if err != nil {
-		return Location{}, fmt.Errorf("GeoClue2 has no fix, IP location seed failed: %w", err)
+		return Location{}, fmt.Errorf("GeoClue2 has no fix, and the time zone gives none: %w", err)
 	}
-	return c.seedLocation(ipLoc.Location), nil
+	return c.seedLocation(place), nil
 }
 
 func (c *GeoClueClient) currentLocation() Location {

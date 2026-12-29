@@ -664,7 +664,7 @@ Singleton {
 
     function findLocationByService() {
         if (!LocationService.valid) {
-            findLocationByAddress();
+            findLocationByClock();
             return;
         }
 
@@ -672,15 +672,22 @@ Singleton {
         const lon = LocationService.longitude;
 
         if (lat === 0 && lon === 0) {
-            findLocationByAddress();
+            findLocationByClock();
             return;
         }
 
         findLocationOfCoordinates(lat, lon);
     }
 
-    function findLocationByAddress() {
-        ipLocationFetcher.running = true;
+    // The city of the time zone. No service on the internet is asked where this computer is.
+    function findLocationByClock() {
+        const place = ClockPlaceService.here();
+        if (!place) {
+            handleWeatherFailure();
+            return;
+        }
+        setLocation(place.latitude, place.longitude, place.city, "");
+        fetchWeather(place.latitude, place.longitude);
     }
 
     // The name of a place, in the language of the desktop.
@@ -971,40 +978,12 @@ Singleton {
         }
     }
 
-    Process {
-        id: ipLocationFetcher
-        running: false
-        command: lowPriorityCmd.concat(fetchCmd, ["http://ip-api.com/json/"])
+    Connections {
+        target: SettingsData.useAutoLocation ? ClockPlaceService : null
 
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const raw = text.trim();
-                if (!raw || raw[0] !== "{") {
-                    root.handleWeatherFailure();
-                    return;
-                }
-
-                try {
-                    const data = JSON.parse(raw);
-
-                    if (data.status === "fail") {
-                        throw new Error("IP location lookup failed");
-                    }
-
-                    const lat = parseFloat(data.lat);
-                    const lon = parseFloat(data.lon);
-                    const city = data.city;
-
-                    if (!city || isNaN(lat) || isNaN(lon)) {
-                        throw new Error("Missing or invalid location data");
-                    }
-
-                    setLocation(lat, lon, city, data.country || "");
-                    fetchWeather(lat, lon);
-                } catch (e) {
-                    root.handleWeatherFailure();
-                }
-            }
+        function onZoneChanged() {
+            if (SettingsData.weatherEnabled && root.refCount > 0 && !LocationService.valid)
+                root.findLocationByClock();
         }
     }
 
@@ -1089,7 +1068,7 @@ Singleton {
             if (!SettingsData.useAutoLocation)
                 return;
             if (data.latitude === 0 && data.longitude === 0) {
-                root.findLocationByAddress();
+                root.findLocationByClock();
                 return;
             }
             root.findLocationOfCoordinates(data.latitude, data.longitude);
