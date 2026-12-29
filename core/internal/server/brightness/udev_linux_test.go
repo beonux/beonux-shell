@@ -6,8 +6,6 @@ import (
 	"syscall"
 	"testing"
 	"time"
-
-	"github.com/pilebones/go-udev/netlink"
 )
 
 func setupTestManager(t *testing.T) (*Manager, string) {
@@ -137,12 +135,10 @@ func TestAUdevChangeEventReadsTheNewBrightness(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	event := netlink.UEvent{
-		Action: netlink.CHANGE,
-		Env: map[string]string{
-			"SUBSYSTEM": "backlight",
-			"DEVPATH":   "/devices/pci0000:00/0000:00:02.0/drm/card0/card0-eDP-1/intel_backlight",
-		},
+	event := uevent{
+		action:    "change",
+		subsystem: "backlight",
+		devpath:   "/devices/pci0000:00/0000:00:02.0/drm/card0/card0-eDP-1/intel_backlight",
 	}
 
 	um.handleEvent(m, event)
@@ -173,15 +169,14 @@ func TestAnInvalidBrightnessValueLeavesTheStateUnchanged(t *testing.T) {
 func TestClosingTheUdevMonitorEndsItsWait(t *testing.T) {
 	m, _ := setupTestManager(t)
 	um := &UdevMonitor{stop: make(chan struct{})}
-	fds, err := syscall.Socketpair(syscall.AF_UNIX, syscall.SOCK_DGRAM, 0)
+	fds, err := syscall.Socketpair(syscall.AF_UNIX, syscall.SOCK_DGRAM|syscall.SOCK_NONBLOCK, 0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer syscall.Close(fds[1])
 
 	done := make(chan error, 1)
-	conn := &netlink.UEventConn{NetlinkConn: netlink.NetlinkConn{Fd: fds[0]}}
-	go func() { done <- um.readEvents(m, conn, &netlink.RuleDefinitions{}) }()
+	go func() { done <- um.readEvents(m, os.NewFile(uintptr(fds[0]), "udev")) }()
 
 	// Not from udev, so it is dropped and the monitor goes on waiting.
 	if err := syscall.Sendto(fds[1], []byte("forged"), 0, nil); err != nil {
