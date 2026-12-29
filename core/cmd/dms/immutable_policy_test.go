@@ -9,7 +9,7 @@ import (
 
 // The greeter commands forward to dms-greeter, which applies its own policy;
 // a packaged /usr/share/dms/cli-policy.json can still block them here.
-func TestDefaultImmutablePolicyBlocksNothing(t *testing.T) {
+func TestTheDefaultImmutablePolicyAllowsGreeterAndSetupCommands(t *testing.T) {
 	var policyFile clipolicy.File
 	if err := json.Unmarshal(defaultCLIPolicyJSON, &policyFile); err != nil {
 		t.Fatalf("failed to parse embedded CLI policy: %v", err)

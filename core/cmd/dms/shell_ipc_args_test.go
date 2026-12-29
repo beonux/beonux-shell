@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestFillOptionalIPCArgs(t *testing.T) {
+func TestBrightnessIPCCallsGetAnEmptyDeviceWhenItIsLeftOut(t *testing.T) {
 	tests := []struct {
 		name string
 		args []string

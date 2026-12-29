@@ -39,7 +39,7 @@ func TestRunWithProgressOutputPrintsRepeatedLinesOnce(t *testing.T) {
 	}
 }
 
-func TestCheckPackageRepos(t *testing.T) {
+func TestDoctorWarnsAboutLegacyPackageRepositories(t *testing.T) {
 	legacy := distros.RepoMove{Kind: distros.RepoTypeCOPR, Old: "avengemedia/dms", New: "duxlabs/dms", OldPath: "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:avengemedia:dms.repo", OldPresent: true}
 	legacyDeps := distros.RepoMove{Kind: distros.RepoTypeCOPR, Old: "avengemedia/danklinux", New: "duxlabs/dux-repo", OldPath: "/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:avengemedia:danklinux.repo", OldPresent: true}
 	current := distros.RepoMove{Kind: distros.RepoTypeCOPR, Old: "avengemedia/dms", New: "duxlabs/dms", NewPresent: true}
@@ -81,7 +81,7 @@ func TestCheckPackageRepos(t *testing.T) {
 	}
 }
 
-func TestRepoMoveRows(t *testing.T) {
+func TestRepoMoveRowsListOnlyPresentOrNewRepositories(t *testing.T) {
 	moves := []distros.RepoMove{
 		{Kind: distros.RepoTypeCOPR, Old: "avengemedia/dms", New: "duxlabs/dms", OldPath: "/etc/yum.repos.d/a.repo", NewPath: "/etc/yum.repos.d/b.repo", OldPresent: true},
 		{Kind: distros.RepoTypeCOPR, Old: "avengemedia/dms-git", New: "duxlabs/dms-git", OldPath: "/etc/yum.repos.d/c.repo", NewPath: "/etc/yum.repos.d/d.repo"},

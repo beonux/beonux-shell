@@ -20,7 +20,7 @@ func thumbnailTestBuffer(t testing.TB, width, height int) *screenshot.ShmBuffer 
 	return buf
 }
 
-func TestBufferToRGBAThumbnailPixels(t *testing.T) {
+func TestAThumbnailAveragesPixelsInEveryFormatAndKeepsTheSource(t *testing.T) {
 	formats := []struct {
 		name   string
 		format screenshot.PixelFormat
@@ -76,7 +76,7 @@ func TestBufferToRGBAThumbnailPixels(t *testing.T) {
 	}
 }
 
-func TestBufferToRGBAThumbnailDimensions(t *testing.T) {
+func TestAThumbnailFitsIn640PixelsAndKeepsItsShape(t *testing.T) {
 	for _, tc := range []struct {
 		width, height         int
 		wantWidth, wantHeight int
@@ -98,7 +98,7 @@ func TestBufferToRGBAThumbnailDimensions(t *testing.T) {
 	}
 }
 
-func TestBufferToRGBAThumbnailOddWidthRows(t *testing.T) {
+func TestAThumbnailKeepsEveryPixelOfOddWidthRows(t *testing.T) {
 	for _, width := range []int{319, 321, 361} {
 		t.Run(fmt.Sprint(width), func(t *testing.T) {
 			buf := thumbnailTestBuffer(t, width, 64)
@@ -126,7 +126,7 @@ func TestBufferToRGBAThumbnailOddWidthRows(t *testing.T) {
 	}
 }
 
-func TestBufferToRGBAThumbnailEmpty(t *testing.T) {
+func TestAnEmptyBufferMakesNoThumbnail(t *testing.T) {
 	for _, buf := range []*screenshot.ShmBuffer{nil, {}} {
 		data, width, height := bufferToRGBAThumbnail(buf, 640, uint32(screenshot.FormatXRGB8888))
 		if data != nil || width != 0 || height != 0 {
@@ -147,7 +147,7 @@ func BenchmarkBufferToRGBAThumbnail(b *testing.B) {
 	}
 }
 
-func TestApplyScreenshotSettings(t *testing.T) {
+func TestScreenshotSettingsFillOnlyTheFlagsNotGiven(t *testing.T) {
 	newFlags := func(args ...string) *pflag.FlagSet {
 		fs := pflag.NewFlagSet("screenshot", pflag.ContinueOnError)
 		fs.String("dir", "", "")

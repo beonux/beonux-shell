@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-func TestQuickshellVersionFailureDetails(t *testing.T) {
+func TestAQtSymbolMismatchIsToldApartFromOtherQuickshellErrors(t *testing.T) {
 	tests := []struct {
 		name   string
 		stderr string
@@ -40,7 +40,7 @@ func TestQuickshellVersionFailureDetails(t *testing.T) {
 
 // Parsing a full property dump as a bare value would yield a bogus plugin root,
 // making the qtengine check warn at a user whose install is fine.
-func TestQtQueryValue(t *testing.T) {
+func TestQtQueryValueReadsBareAndKeyedOutput(t *testing.T) {
 	const dumpAll = `QT_INSTALL_PREFIX:/usr
 QT_INSTALL_PLUGINS:/usr/lib/qt/plugins
 QT_VERSION:5.15.19`
@@ -150,7 +150,7 @@ func writeQtPluginELF(t *testing.T, pluginsDir, file string, major, minor byte) 
 	}
 }
 
-func TestCheckQtPlatformThemePlugin(t *testing.T) {
+func TestDoctorReportsMissingOrStaleQtPlatformThemePlugins(t *testing.T) {
 	t.Run("qt6ct-kde is flagged as a package name, not a theme", func(t *testing.T) {
 		t.Setenv("QT_QPA_PLATFORMTHEME", "qt6ct-kde")
 		t.Setenv("PATH", t.TempDir()) // no Qt tools reachable
@@ -315,7 +315,7 @@ func TestCheckQtPlatformThemePlugin(t *testing.T) {
 	})
 }
 
-func TestCheckQtengineConfig(t *testing.T) {
+func TestDoctorTellsWhetherQtengineUsesDMSColors(t *testing.T) {
 	configHome, dataHome := t.TempDir(), t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", configHome)
 	t.Setenv("XDG_DATA_HOME", dataHome)
@@ -360,7 +360,7 @@ func TestCheckQtengineConfig(t *testing.T) {
 	}
 }
 
-func TestCheckXDGMenuFile(t *testing.T) {
+func TestTheXDGMenuFileIsFoundInUserAndSystemFolders(t *testing.T) {
 	configHome, systemDir := t.TempDir(), t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", configHome)
 	t.Setenv("XDG_CONFIG_DIRS", systemDir)
@@ -384,7 +384,7 @@ func TestCheckXDGMenuFile(t *testing.T) {
 	}
 }
 
-func TestXDGMenuPrefixUnderSystemd(t *testing.T) {
+func TestDoctorWarnsWhenTheXDGMenuPrefixWillNotReachTheShell(t *testing.T) {
 	configHome, binDir := t.TempDir(), t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", configHome)
 	t.Setenv("XDG_CONFIG_DIRS", t.TempDir())
@@ -428,7 +428,7 @@ func TestXDGMenuPrefixUnderSystemd(t *testing.T) {
 	}
 }
 
-func TestCheckMangoConfigReportsUnknownKeysAndOverviewBinds(t *testing.T) {
+func TestDoctorReportsUnknownMangoKeysAndOverviewBinds(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(dir, "dms"), 0o755); err != nil {
 		t.Fatal(err)
@@ -453,7 +453,7 @@ func TestCheckMangoConfigReportsUnknownKeysAndOverviewBinds(t *testing.T) {
 	}
 }
 
-func TestCheckMangoConfigReadsOverviewBindsFromToml(t *testing.T) {
+func TestDoctorFindsMangoOverviewBindsInConfigToml(t *testing.T) {
 	dir := t.TempDir()
 	_ = os.WriteFile(filepath.Join(dir, "config.toml"), []byte("[mousebind.default]\n\"NONE+btn_left\" = \"toggleoverview,1\"\n"), 0o644)
 	prev := mangoParseConfig
@@ -465,7 +465,7 @@ func TestCheckMangoConfigReadsOverviewBindsFromToml(t *testing.T) {
 	}
 }
 
-func TestCheckNiriConfig(t *testing.T) {
+func TestDoctorFindsNiriKeepMaxBPCOnlyInAnActiveDebugBlock(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(dir, "dms"), 0o755); err != nil {
 		t.Fatal(err)
@@ -500,7 +500,7 @@ include optional=true "dms/binds.kdl"
 	}
 }
 
-func TestCheckHyprlandQuickshellFloor(t *testing.T) {
+func TestDoctorWarnsOnlyWhenQuickshellIsTooOldForHyprland(t *testing.T) {
 	for _, tc := range []struct {
 		hypr, qs string
 		warn     bool
@@ -516,7 +516,7 @@ func TestCheckHyprlandQuickshellFloor(t *testing.T) {
 	}
 }
 
-func TestHyprlandDeprecatedConfigResults(t *testing.T) {
+func TestDoctorWarnsAboutDeprecatedHyprlandConfigKeys(t *testing.T) {
 	got := hyprlandDeprecatedConfigResults([]byte(`["general:no_border_on_floating", "decoration:shadow:range"]`))
 	if len(got) != 1 || got[0].status != statusWarn || !strings.Contains(got[0].details, "decoration:shadow:range") {
 		t.Fatalf("got %+v, want one warning listing both keys", got)
@@ -528,7 +528,7 @@ func TestHyprlandDeprecatedConfigResults(t *testing.T) {
 	}
 }
 
-func TestCheckGreetdSession(t *testing.T) {
+func TestDoctorWarnsAboutOldGreeterWrappersAndHyprlangConfigs(t *testing.T) {
 	dir := t.TempDir()
 	wrapper := filepath.Join(dir, "dms-greeter")
 	if err := os.WriteFile(wrapper, []byte("#!/bin/sh\n"), 0o755); err != nil {
@@ -565,7 +565,7 @@ func TestCheckGreetdSession(t *testing.T) {
 	}
 }
 
-func TestRetiredGreeterPackagesInstalled(t *testing.T) {
+func TestOnlyRetiredGreeterPackagesStillInstalledAreReported(t *testing.T) {
 	tests := map[string]struct {
 		query string
 		want  []string

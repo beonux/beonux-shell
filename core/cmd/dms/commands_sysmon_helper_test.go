@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestTreeOrderChildrenFirstAndSkipsSubtrees(t *testing.T) {
+func TestTheProcessTreeListsChildrenFirstAndSkipsSubtrees(t *testing.T) {
 	parents := map[int]int{10: 1, 11: 10, 12: 11, 13: 10, 14: 13, 20: 1}
 	names := map[int]string{11: "bash", 12: "sleep", 13: "Hyprland", 14: "kitty"}
 	order := treeOrder(10, parents, func(p int) string { return names[p] }, []string{"hyprland"}, 0)
@@ -41,7 +41,7 @@ func TestSysmonHelperCallRejectsUnknownAndNonServices(t *testing.T) {
 	assert.Error(t, err)
 }
 
-func TestServeSysmonHelperAnswersEachLine(t *testing.T) {
+func TestTheSysmonHelperAnswersEachRequestWithItsID(t *testing.T) {
 	in := strings.NewReader("{\"id\":1,\"method\":\"ok\"}\nnot json\n{\"id\":2,\"method\":\"bad\"}\n")
 	var out bytes.Buffer
 	serveSysmonHelper(in, &out, func(method string, _ map[string]any) (any, error) {
@@ -60,7 +60,7 @@ func TestServeSysmonHelperAnswersEachLine(t *testing.T) {
 	assert.Equal(t, "nope", got[2]["error"])
 }
 
-func TestIsRootHelper(t *testing.T) {
+func TestOnlyTheSysmonHelperCommandRunsAsRootHelper(t *testing.T) {
 	assert.True(t, isRootHelper([]string{"dms", "sysmon-helper"}))
 	assert.False(t, isRootHelper([]string{"dms", "run"}))
 	assert.False(t, isRootHelper([]string{"dms", "ipc", "sysmon-helper"}))
@@ -72,7 +72,7 @@ func TestTreeOrderSurvivesParentCycle(t *testing.T) {
 	assert.NotPanics(t, func() { treeOrder(11, parents, func(int) string { return "" }, nil, 0) })
 }
 
-func TestHelperPidSignal(t *testing.T) {
+func TestTheHelperTakesFourSignalsAndNeverStopsItself(t *testing.T) {
 	for name, want := range map[string]syscall.Signal{"": syscall.SIGTERM, "TERM": syscall.SIGTERM, "KILL": syscall.SIGKILL, "STOP": syscall.SIGSTOP, "CONT": syscall.SIGCONT} {
 		p := map[string]any{"pid": float64(4242)}
 		if name != "" {
@@ -92,7 +92,7 @@ func TestHelperPidSignal(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestSignalOrder(t *testing.T) {
+func TestOnlyAStopSignalReachesParentsBeforeTheirChildren(t *testing.T) {
 	parents := map[int]int{11: 10, 12: 11, 13: 10}
 	children := treeOrder(10, parents, func(int) string { return "" }, nil, 0)
 	before := func(order []int, first, second int) bool {
@@ -108,7 +108,7 @@ func TestSignalOrder(t *testing.T) {
 	}
 }
 
-func TestHelperNice(t *testing.T) {
+func TestTheHelperRefusesNiceValuesOutsideMinus20To19(t *testing.T) {
 	for _, n := range []float64{-20, 19} {
 		_, err := helperNice(map[string]any{"nice": n})
 		assert.NoError(t, err, n)
@@ -119,7 +119,7 @@ func TestHelperNice(t *testing.T) {
 	}
 }
 
-func TestMergedChildren(t *testing.T) {
+func TestOnlyChildrenWithTheSameExecutableAreMerged(t *testing.T) {
 	// 12 runs another exe, so its same-exe child 13 is its own row; 14 has no readable exe.
 	parents := map[int]int{11: 10, 12: 10, 13: 12, 14: 10, 15: 11, 30: 1, 16: 14}
 	exes := map[int]string{10: "/bin/bash", 11: "/bin/bash", 12: "/bin/python", 13: "/bin/bash", 15: "/bin/bash", 30: "/bin/bash"}

@@ -17,7 +17,7 @@ func writeConfigFile(t *testing.T, path, content string) {
 	}
 }
 
-func TestNiriFindIncludeNestedRelativeToIncludingFile(t *testing.T) {
+func TestNiriNestedIncludesResolveFromTheIncludingFile(t *testing.T) {
 	dir := t.TempDir()
 	writeConfigFile(t, filepath.Join(dir, "config.kdl"), "include \"dms/dms.kdl\"\n")
 	writeConfigFile(t, filepath.Join(dir, "dms", "dms.kdl"), "include \"binds.kdl\"\ninclude \"./outputs.kdl\"\n")
@@ -34,7 +34,7 @@ func TestNiriFindIncludeNestedRelativeToIncludingFile(t *testing.T) {
 	}
 }
 
-func TestMangowcFindIncludeResolvesLikeMango(t *testing.T) {
+func TestMangoIncludesResolveFromTheConfigFolderLikeMango(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	dir := filepath.Join(home, ".config", "mango")
@@ -55,7 +55,7 @@ func TestMangowcFindIncludeResolvesLikeMango(t *testing.T) {
 	}
 }
 
-func TestCheckHyprlandIncludeIgnoresLegacyConf(t *testing.T) {
+func TestHyprlandIncludeCheckIgnoresTheLegacyConfFile(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	writeConfigFile(t, filepath.Join(xdg, "hypr", "hyprland.conf"), "source = ./dms/colors.conf\n")
@@ -70,7 +70,7 @@ func TestCheckHyprlandIncludeIgnoresLegacyConf(t *testing.T) {
 	}
 }
 
-func TestCheckMangoWCIncludeReadsConfigToml(t *testing.T) {
+func TestMangoIncludeCheckReadsConfigToml(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	dir := filepath.Join(home, ".config", "mango")
@@ -99,7 +99,7 @@ source = "./dms/outputs.conf"
 	}
 }
 
-func TestCheckMangoWCIncludeFollowsMangoVars(t *testing.T) {
+func TestMangoIncludeCheckFollowsMangoVariables(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	dir := filepath.Join(home, ".config", "mango")
@@ -123,7 +123,7 @@ source = ["./vars.conf", "$dms/${name}.conf"]
 	}
 }
 
-func TestCheckUmbrielIncludeReadsOptionalFilesAndIgnoresComments(t *testing.T) {
+func TestUmbrielIncludeCheckReadsOptionalFilesAndSkipsComments(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -147,7 +147,7 @@ files = [
 	}
 }
 
-func TestCheckUmbrielIncludeFollowsNestedAndExpandedPaths(t *testing.T) {
+func TestUmbrielIncludeCheckFollowsNestedAndExpandedPaths(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -169,7 +169,7 @@ files = ["$XDG_CONFIG_HOME/umbriel/dms/layout.toml", "~/missing.toml"]
 	}
 }
 
-func TestCheckUmbrielIncludeReportsFragmentExists(t *testing.T) {
+func TestUmbrielIncludeCheckReportsThatTheFragmentExists(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -185,7 +185,7 @@ func TestCheckUmbrielIncludeReportsFragmentExists(t *testing.T) {
 	}
 }
 
-func TestCheckUmbrielIncludeRootDottedAndSymlinkedPath(t *testing.T) {
+func TestUmbrielIncludeCheckFollowsDottedKeysAndSymlinks(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -223,7 +223,7 @@ files = ["dms/cursor.toml"]
 	}
 }
 
-func TestMangoMonitorRulesReadsConfigToml(t *testing.T) {
+func TestMangoMonitorRulesAreReadFromConfigToml(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "config.toml")
 	writeConfigFile(t, path, `[[rule.monitor_rule]]
 name = "^DP-1$"

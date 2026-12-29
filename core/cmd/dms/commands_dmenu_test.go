@@ -7,7 +7,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/dmenuipc"
 )
 
-func TestParseIndexSpec(t *testing.T) {
+func TestDmenuIndexSpecsBecomeRangesAndNonNumbersFail(t *testing.T) {
 	for _, tc := range []struct {
 		spec    string
 		want    []dmenuipc.Range
@@ -41,7 +41,7 @@ func TestParseIndexSpec(t *testing.T) {
 	}
 }
 
-func TestParseDmenuKeybinds(t *testing.T) {
+func TestDmenuKeybindSpecsAreParsedAndBadOnesFail(t *testing.T) {
 	for _, tc := range []struct {
 		name    string
 		specs   []string
@@ -75,7 +75,7 @@ func TestParseDmenuKeybinds(t *testing.T) {
 	}
 }
 
-func TestDmenuParseBool(t *testing.T) {
+func TestDmenuReadsFalseAsFalseAndOtherTextAsTrue(t *testing.T) {
 	for _, tc := range []struct {
 		val  string
 		want bool
@@ -89,7 +89,7 @@ func TestDmenuParseBool(t *testing.T) {
 	}
 }
 
-func TestParseDmenuRow(t *testing.T) {
+func TestADmenuRowSplitsIntoTextAndKnownMetadata(t *testing.T) {
 	t.Run("plain text, no metadata", func(t *testing.T) {
 		text, meta := parseDmenuRow("apple")
 		if text != "apple" || meta != nil {
@@ -134,7 +134,7 @@ func TestParseDmenuRow(t *testing.T) {
 	})
 }
 
-func TestDmenuShellQuote(t *testing.T) {
+func TestDmenuQuotesTextForTheShell(t *testing.T) {
 	for _, tc := range []struct {
 		in   string
 		want string
@@ -149,7 +149,7 @@ func TestDmenuShellQuote(t *testing.T) {
 	}
 }
 
-func TestDmenuFormatOutput(t *testing.T) {
+func TestDmenuWritesTheSelectionInTheAskedFormat(t *testing.T) {
 	for _, tc := range []struct {
 		format     string
 		index      int
@@ -185,7 +185,7 @@ func TestDmenuFormatOutput(t *testing.T) {
 	}
 }
 
-func TestDmenuDumpLines(t *testing.T) {
+func TestDmenuDumpSkipsHeadersAndRowsThatCannotBeSelected(t *testing.T) {
 	rows := []dmenuRow{
 		{Text: "Header", Meta: &dmenuipc.ItemMeta{Header: true}},
 		{Text: "Firefox", Meta: &dmenuipc.ItemMeta{Info: "firefox.desktop"}},
@@ -234,7 +234,7 @@ func TestDmenuDumpLines(t *testing.T) {
 	})
 }
 
-func TestNormalizeDmenuArgv(t *testing.T) {
+func TestRofiStyleDmenuFlagsGetASecondDash(t *testing.T) {
 	for _, tc := range []struct {
 		name string
 		args []string
@@ -283,7 +283,7 @@ func TestNormalizeDmenuArgv(t *testing.T) {
 	}
 }
 
-func TestValidateDmenuView(t *testing.T) {
+func TestAnUnknownDmenuViewIsRefused(t *testing.T) {
 	for _, view := range []string{"", "list", "grid", "icons", "tile"} {
 		if err := validateDmenuView(view); err != nil {
 			t.Errorf("validateDmenuView(%q): unexpected error: %v", view, err)
