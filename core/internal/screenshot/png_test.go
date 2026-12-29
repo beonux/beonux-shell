@@ -31,7 +31,7 @@ func decodeInto(t *testing.T, data []byte, dst draw.Image) {
 	draw.Draw(dst, dst.Bounds(), dec, dec.Bounds().Min, draw.Src)
 }
 
-func TestEncodePNGRoundTrip(t *testing.T) {
+func TestEncodedPNGsDecodeToTheSamePixels(t *testing.T) {
 	sizes := []image.Point{{1, 1}, {1, 200}, {640, 500}, {257, 130}}
 
 	for _, sz := range sizes {
@@ -117,13 +117,13 @@ func TestEncodePNGRoundTrip(t *testing.T) {
 	}
 }
 
-func TestEncodePNGEmpty(t *testing.T) {
+func TestEncodePNGRefusesAnEmptyImage(t *testing.T) {
 	if err := EncodePNG(&bytes.Buffer{}, image.NewRGBA(image.Rect(0, 0, 0, 0))); err == nil {
 		t.Error("expected error for empty image")
 	}
 }
 
-func TestAdlerCombine(t *testing.T) {
+func TestAdlerCombineEqualsTheChecksumOfTheWholeData(t *testing.T) {
 	data := make([]byte, 200000)
 	fillNoise(data, 5)
 	for _, split := range []int{0, 1, 65520, 65521, 65522, 100000, len(data)} {
@@ -138,7 +138,7 @@ func TestAdlerCombine(t *testing.T) {
 	}
 }
 
-func TestEncodeBufferPNG(t *testing.T) {
+func TestEncodeBufferPNGKeepsColorsAndBitDepth(t *testing.T) {
 	const w, h = 5, 3
 	const r10, g10, b10 = uint32(1023), uint32(512), uint32(0)
 	cases := []struct {

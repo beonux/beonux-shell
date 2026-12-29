@@ -6,13 +6,13 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestSurfaceState_ZeroScale(t *testing.T) {
+func TestColorPickerSurfaceTreatsAZeroScaleAsOne(t *testing.T) {
 	s := NewSurfaceState(FormatHex, false)
 	s.SetScale(0)
 	assert.Equal(t, int32(1), s.Scale())
 }
 
-func TestSurfaceState_ZeroDimensionConfigure(t *testing.T) {
+func TestColorPickerSurfaceIgnoresEmptyLayerSizes(t *testing.T) {
 	s := NewSurfaceState(FormatHex, false)
 
 	err := s.OnLayerConfigure(0, 100)
@@ -29,7 +29,7 @@ func TestSurfaceState_ZeroDimensionConfigure(t *testing.T) {
 	assert.Equal(t, 0, h)
 }
 
-func TestBlendColors(t *testing.T) {
+func TestBlendingColorsClampsTheRatioBetweenZeroAndOne(t *testing.T) {
 	bg := Color{R: 0, G: 0, B: 0, A: 255}
 	fg := Color{R: 255, G: 255, B: 255, A: 255}
 
@@ -73,7 +73,7 @@ func newReadyState(t *testing.T, w, h int) *SurfaceState {
 	return s
 }
 
-func TestSurfaceState_RedrawIncremental(t *testing.T) {
+func TestIncrementalColorPickerRedrawMatchesAFullRender(t *testing.T) {
 	const w, h = 400, 300
 	s := newReadyState(t, w, h)
 	screen := s.ScreenBuffer()

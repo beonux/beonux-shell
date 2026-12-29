@@ -80,7 +80,7 @@ func TestHandleKeyConfirmWaitsForRelease(t *testing.T) {
 	}
 }
 
-func TestHandleKeyConfirmEdgeCases(t *testing.T) {
+func TestConfirmKeysNeedAnAreaAndScrollingTakesOnlyReturn(t *testing.T) {
 	// Confirm press without a selection or hovered target must not arm.
 	empty := &RegionSelector{running: true}
 	empty.handleKey("space", 1)

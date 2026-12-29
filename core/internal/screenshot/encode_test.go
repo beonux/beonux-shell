@@ -20,7 +20,7 @@ func newTenBitBuffer(t *testing.T, format PixelFormat, v uint32) *ShmBuffer {
 	return buf
 }
 
-func TestBufferToImageWithFormat10Bit(t *testing.T) {
+func TestTenBitBuffersBecomeEightBitPixelsInRGBOrder(t *testing.T) {
 	const r10, g10, b10 = uint32(1023), uint32(512), uint32(0)
 
 	cases := []struct {
@@ -47,7 +47,7 @@ func TestBufferToImageWithFormat10Bit(t *testing.T) {
 	}
 }
 
-func TestGetOutputDirWithoutUserDirs(t *testing.T) {
+func TestScreenshotsGoToPicturesScreenshotsWithoutUserDirs(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
@@ -60,7 +60,7 @@ func TestGetOutputDirWithoutUserDirs(t *testing.T) {
 	}
 }
 
-func TestReadPPM(t *testing.T) {
+func TestReadPPMKeepsPixelBytesThatLookLikeWhitespace(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "in.ppm")
 	// Pixel bytes that are themselves whitespace must not be eaten as header padding.
 	if err := os.WriteFile(path, []byte("P6\n2 1\n255\n\n\x01\x02\x10\x20\x30"), 0o600); err != nil {

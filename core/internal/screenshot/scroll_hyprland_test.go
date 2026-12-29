@@ -4,7 +4,7 @@ import "testing"
 
 // Hyprland scales the region by the monitor scale itself; device pixels here
 // captured a box offset and enlarged by the scale on fractional outputs
-func TestScrollCaptureRect(t *testing.T) {
+func TestScrollCaptureRectIsUnscaledOnlyForHyprland(t *testing.T) {
 	cases := []struct {
 		comp  Compositor
 		scale float64

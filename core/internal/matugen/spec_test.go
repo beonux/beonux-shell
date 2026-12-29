@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestNormalizeHexColor(t *testing.T) {
+func TestMatugenHexColorsAreNormalizedAndBadOnesAreRefused(t *testing.T) {
 	for _, in := range []string{"#FF3D00", "ff3d00", " #ff3d00 "} {
 		got, err := NormalizeHexColor(in)
 		require.NoError(t, err, in)
@@ -87,7 +87,7 @@ func decodeSpecColorsMode(t *testing.T, seed, scheme, version string, mode Color
 	return roles
 }
 
-func TestGenerateSpecColorsDMSKeepsVibrantAccentsOnTonalSpotSurfaces(t *testing.T) {
+func TestDMSSpecKeepsVibrantAccentsOnTonalSpotSurfaces(t *testing.T) {
 	dms := decodeSpecColors(t, "#1c7ecc", "scheme-vibrant", SpecDMS)
 	vibrant := decodeSpecColors(t, "#1c7ecc", "scheme-vibrant", Spec2025)
 	tonalSpot := decodeSpecColors(t, "#1c7ecc", "scheme-tonal-spot", Spec2025)

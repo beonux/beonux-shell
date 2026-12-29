@@ -101,7 +101,7 @@ func addFixedChrome(rng *rand.Rand, frame []byte, stride, frameH int, sidebar []
 }
 
 // starting at the page bottom and scrolling up must prepend, never stall
-func TestScrollSimulationBottomUp(t *testing.T) {
+func TestScrollingUpPrependsRowsToTheCapture(t *testing.T) {
 	const stride = 2048
 	const frameH = 240
 	rng := rand.New(rand.NewSource(99))
@@ -171,7 +171,7 @@ func rowMatchesPage(canvas, page []byte, stride, canvasRow, pageRow int) bool {
 }
 
 // a fling past a full frame height must seam a new segment, not go dead
-func TestScrollSimulationFastFlingRecovers(t *testing.T) {
+func TestScrollCaptureRecoversAfterAFastFling(t *testing.T) {
 	const stride = 2048
 	const frameH = 240
 	rng := rand.New(rand.NewSource(7))
@@ -212,7 +212,7 @@ func TestScrollSimulationFastFlingRecovers(t *testing.T) {
 }
 
 // eased glides with up/down scrubbing must cover the range exactly once
-func TestScrollSimulationSmoothGlide(t *testing.T) {
+func TestASmoothGlideLeavesNoDuplicateRowsOrGaps(t *testing.T) {
 	const stride = 2048
 	const frameH = 240
 	rng := rand.New(rand.NewSource(99))

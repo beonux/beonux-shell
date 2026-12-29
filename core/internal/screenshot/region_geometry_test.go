@@ -4,7 +4,7 @@ import (
 	"testing"
 )
 
-func TestSelectedLogicalGeometry(t *testing.T) {
+func TestSelectedGeometryIncludesBothEdgesOfTheDrag(t *testing.T) {
 	mockSurface := &OutputSurface{
 		logicalW: 3840,
 		logicalH: 2160,
@@ -121,7 +121,7 @@ func TestSelectedLogicalGeometry(t *testing.T) {
 	}
 }
 
-func TestSelectedLogicalGeometryPreSelection(t *testing.T) {
+func TestAPreSelectionKeepsItsLogicalGeometry(t *testing.T) {
 	mockSurface := &OutputSurface{
 		logicalW: 1920,
 		logicalH: 1080,
@@ -163,7 +163,7 @@ func TestSelectedLogicalGeometryPreSelection(t *testing.T) {
 	}
 }
 
-func TestSelectedLogicalGeometryPreSelectionScaled(t *testing.T) {
+func TestAScaledPreSelectionKeepsItsLogicalGeometry(t *testing.T) {
 	surface := &OutputSurface{
 		logicalW: 1920,
 		logicalH: 1080,
@@ -198,7 +198,7 @@ func TestSelectedLogicalGeometryPreSelectionScaled(t *testing.T) {
 	}
 }
 
-func TestLogicalRegionFromDevicePixels(t *testing.T) {
+func TestDevicePixelsBecomeALogicalRegionAtTheOutputScale(t *testing.T) {
 	out := &WaylandOutput{
 		name:            "eDP-1",
 		x:               0,
@@ -216,7 +216,7 @@ func TestLogicalRegionFromDevicePixels(t *testing.T) {
 	}
 }
 
-func TestRegionCaptureScales(t *testing.T) {
+func TestRegionCaptureScaleIsOneExceptOnMango(t *testing.T) {
 	tests := []struct {
 		name                    string
 		compositor              Compositor
@@ -236,7 +236,7 @@ func TestRegionCaptureScales(t *testing.T) {
 	}
 }
 
-func TestWaylandOutputBoundsScaled(t *testing.T) {
+func TestWaylandOutputBoundsAreDividedByTheScale(t *testing.T) {
 	// DetectCompositor caches its result, so inside a live Hyprland session the test would exec hyprctl
 	prev := detectedCompositor
 	detectedCompositor = CompositorUnknown

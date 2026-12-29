@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestAddImportOrder(t *testing.T) {
+func TestGeckoImportIsAddedAfterCharsetAndCanBeRemoved(t *testing.T) {
 	cases := map[string]struct{ in, want string }{
 		"empty":     {"", zenImportLine + "\n"},
 		"namespace": {"@namespace url(x);\n", zenImportLine + "\n@namespace url(x);\n"},
@@ -38,7 +38,7 @@ func TestGeckoProfilesReadsRelativeAndAbsolute(t *testing.T) {
 	assert.Equal(t, []string{filepath.Join(root, "abc.default-release"), abs}, geckoProfiles(root))
 }
 
-func TestZenProfileWireAndUnwire(t *testing.T) {
+func TestZenProfileUnwiringLeavesTheUsersOwnStylesAndPrefs(t *testing.T) {
 	profile := t.TempDir()
 	chrome := filepath.Join(profile, "chrome")
 	require.NoError(t, os.MkdirAll(chrome, 0o755))

@@ -66,7 +66,7 @@ func TestEncodeBufferJPEGMatchesSerial(t *testing.T) {
 	}
 }
 
-func TestEncodeBufferJPEGEmpty(t *testing.T) {
+func TestEncodeBufferJPEGRefusesAnEmptyBuffer(t *testing.T) {
 	buf := &ShmBuffer{}
 	if err := EncodeBufferJPEG(io.Discard, buf, uint32(FormatXRGB8888), 90); err == nil {
 		t.Error("expected error for empty buffer")

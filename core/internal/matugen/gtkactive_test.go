@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestIsDMSGTKActive(t *testing.T) {
+func TestDMSGTKIsActiveOnlyWhenAStylesheetImportsDankColors(t *testing.T) {
 	const dankImport = "@import url(\"dank-colors.css\");\n"
 
 	tests := []struct {
@@ -56,7 +56,7 @@ func TestIsDMSGTKActive(t *testing.T) {
 	}
 }
 
-func TestColorSchemeTarget(t *testing.T) {
+func TestColorSchemeChangesOnlyWhenItDisagreesWithTheMode(t *testing.T) {
 	tests := []struct {
 		mode    ColorMode
 		current string

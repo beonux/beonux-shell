@@ -13,7 +13,7 @@ func rectArea(r dirtyRect) int {
 	return (r.x2 - r.x1) * (r.y2 - r.y1)
 }
 
-func TestDirtyRectMinus(t *testing.T) {
+func TestDirtyRectMinusLeavesThePartsOutsideTheOtherRect(t *testing.T) {
 	a := dirtyRect{0, 0, 10, 10}
 	cases := []struct {
 		name  string
@@ -102,7 +102,7 @@ func inRects(x, y int, rects []dirtyRect) bool {
 	return false
 }
 
-func TestDrawOverlayIncremental(t *testing.T) {
+func TestIncrementalOverlayFramesEqualFullRenders(t *testing.T) {
 	const w, h = 160, 120
 	r, os := newOverlayFixture(t, w, h)
 	incr := newFrameBuffer(t, r, os)
@@ -171,7 +171,7 @@ func BenchmarkDrawOverlayFull(b *testing.B) {
 	}
 }
 
-func TestCornerHandleInnerFallback(t *testing.T) {
+func TestCornerHandlesAtScreenEdgesFillTheirInnerQuarter(t *testing.T) {
 	const w, h = 100, 80
 	r, os := newOverlayFixture(t, w, h)
 	r.ctrlHeld = true

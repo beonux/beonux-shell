@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestWhitePointCCT(t *testing.T) {
+func TestWhitePointGivesItsColorTemperatureAndName(t *testing.T) {
 	cases := []struct {
 		name     string
 		wp       [3]float64
@@ -37,7 +37,7 @@ func TestWhitePointCCT(t *testing.T) {
 	}
 }
 
-func TestTRCKind(t *testing.T) {
+func TestTRCKindTellsIdentityGammaTableAndMixedApart(t *testing.T) {
 	identity := Curve{Type: CurveIdentity}
 	gamma22 := Curve{Type: CurveParametric, Gamma: 2.2}
 	gamma18 := Curve{Type: CurveParametric, Gamma: 1.8}

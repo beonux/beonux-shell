@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestEncodePNGTagged(t *testing.T) {
+func TestTaggedPNGCarriesACICPChunkAndStillDecodes(t *testing.T) {
 	img := image.NewNRGBA64(image.Rect(0, 0, 2, 2))
 	cicp := &CICP{Primaries: 9, TF: 16} // BT.2020 PQ
 
@@ -36,7 +36,7 @@ func TestEncodePNGTagged(t *testing.T) {
 	}
 }
 
-func TestEncodePNGTaggedNil(t *testing.T) {
+func TestTaggedPNGWithoutCICPEqualsAPlainPNG(t *testing.T) {
 	var tagged, plain bytes.Buffer
 	img := image.NewRGBA(image.Rect(0, 0, 1, 1))
 
@@ -51,7 +51,7 @@ func TestEncodePNGTaggedNil(t *testing.T) {
 	}
 }
 
-func TestCICPFromNamed(t *testing.T) {
+func TestCICPFromNamedTagsOnlyWideGamutAndHDRColors(t *testing.T) {
 	cases := []struct {
 		name          string
 		primaries, tf uint32
@@ -76,7 +76,7 @@ func TestCICPFromNamed(t *testing.T) {
 	}
 }
 
-func TestCapturedResultDeep(t *testing.T) {
+func TestCapturedResultIsDeepOnlyForTenBitSources(t *testing.T) {
 	surface := func(deep bool) *OutputSurface {
 		return &OutputSurface{output: &WaylandOutput{}, screenFormat: uint32(FormatXRGB8888), screenDeep: deep}
 	}

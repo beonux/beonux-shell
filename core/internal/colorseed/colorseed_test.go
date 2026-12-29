@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestPixelsAlpha(t *testing.T) {
+func TestColorSeedPixelsFilterByAlphaAndAreUnpremultiplied(t *testing.T) {
 	img := image.NewNRGBA(image.Rect(0, 0, 3, 1))
 	img.SetNRGBA(0, 0, imgcolor.NRGBA{R: 200, G: 40, B: 40, A: 255})
 	img.SetNRGBA(1, 0, imgcolor.NRGBA{R: 200, G: 40, B: 40, A: 160})
@@ -27,7 +27,7 @@ func TestPixelsAlpha(t *testing.T) {
 	}
 }
 
-func TestPixelsDownscale(t *testing.T) {
+func TestColorSeedPixelsAreDownscaledToTheRequestedSize(t *testing.T) {
 	img := image.NewNRGBA(image.Rect(0, 0, 400, 200))
 	for y := range 200 {
 		for x := range 400 {
@@ -37,7 +37,7 @@ func TestPixelsDownscale(t *testing.T) {
 	assert.Len(t, Pixels(img, 100, Opaque), 100*50)
 }
 
-func TestScoreAndCommon(t *testing.T) {
+func TestColorSeedCommonAndScorePickColorsTheSameEveryRun(t *testing.T) {
 	red := color.NewARGB(255, 0xe5, 0x39, 0x35)
 	gray := color.NewARGB(255, 0x80, 0x80, 0x80)
 	teal := color.NewARGB(255, 0x00, 0x89, 0x7b)
@@ -79,7 +79,7 @@ func TestScoreAndCommon(t *testing.T) {
 	}
 }
 
-func TestScoreIconChromeLikeCenterFocus(t *testing.T) {
+func TestScoreIconPrefersTheCenterColorOfAChromeLikeIcon(t *testing.T) {
 	const size = 128
 	img := image.NewNRGBA(image.Rect(0, 0, size, size))
 	blue := imgcolor.NRGBA{R: 0x1A, G: 0x73, B: 0xE8, A: 255}
@@ -164,7 +164,7 @@ func TestScoreIconPrefersVividAccentOverPaleHighlight(t *testing.T) {
 	assert.Equal(t, vividGreen.ToHct(), got)
 }
 
-func TestScoreIconPureGrayReturnsFalse(t *testing.T) {
+func TestScoreIconFindsNoColorInPureGray(t *testing.T) {
 	img := image.NewNRGBA(image.Rect(0, 0, 32, 32))
 	gray := imgcolor.NRGBA{R: 0x80, G: 0x80, B: 0x80, A: 255}
 	for y := range 32 {

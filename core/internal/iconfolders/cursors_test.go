@@ -119,7 +119,7 @@ func TestListCursorsFindsEachThemesPointer(t *testing.T) {
 	}, found, "a theme with no cursors directory is not a cursor theme")
 }
 
-func TestListCursorsRemovableAndSymlinked(t *testing.T) {
+func TestListCursorsMarksUserAndLinkedCursorsRemovable(t *testing.T) {
 	e := newEnv(t)
 	pointer := string(xcursor("Xcur", solid(8, 8, 5, 5, 5, 255)))
 	put(t, e.sys, map[string]string{
@@ -165,7 +165,7 @@ func TestListCursorsCollectsMultipleStates(t *testing.T) {
 	assert.NotEqual(t, found["Multi"].Cursors[1], found["Multi"].Cursors[2])
 }
 
-func TestInstallCursor(t *testing.T) {
+func TestInstallCursorUnpacksCursorThemesAndRefusesOtherPacks(t *testing.T) {
 	e := newEnv(t)
 	pointer := string(xcursor("Xcur", solid(8, 8, 5, 5, 5, 255)))
 
@@ -212,7 +212,7 @@ func TestInstallCursor(t *testing.T) {
 	assert.Equal(t, CodeNoTheme, refusal.Code)
 }
 
-func TestRemoveCursorGuards(t *testing.T) {
+func TestRemoveCursorRefusesCursorsInUseOrNotTheUsers(t *testing.T) {
 	setup := func(t *testing.T) env {
 		e := newEnv(t)
 		put(t, e.sys, map[string]string{

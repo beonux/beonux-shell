@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestSampleCurve(t *testing.T) {
+func TestSampleCurveFollowsTheCurveAndClampsItsInput(t *testing.T) {
 	t.Run("Identity", func(t *testing.T) {
 		c := Curve{Type: CurveIdentity}
 		for _, tt := range []float64{0, 0.25, 0.5, 0.75, 1.0} {
@@ -70,7 +70,7 @@ func TestSampleCurve(t *testing.T) {
 	})
 }
 
-func TestParseBytes(t *testing.T) {
+func TestICCDataThatIsTooShortFailsToParse(t *testing.T) {
 	t.Run("TooShort", func(t *testing.T) {
 		_, err := ParseBytes([]byte{0, 1, 2})
 		if err == nil {
@@ -178,7 +178,7 @@ func buildSyntheticProfile(desc string, gamma float64) []byte {
 	return buf
 }
 
-func TestParseBytesSynthetic(t *testing.T) {
+func TestASyntheticICCProfileParsesWithAllItsFields(t *testing.T) {
 	const desc = "Synthetic Test Display"
 	data := buildSyntheticProfile(desc, 2.2)
 
@@ -219,7 +219,7 @@ func TestParseBytesSynthetic(t *testing.T) {
 	}
 }
 
-func TestGenerateGammaRampSynthetic(t *testing.T) {
+func TestGammaRampHasTheAskedSizeAndRises(t *testing.T) {
 	p, err := ParseBytes(buildSyntheticProfile("Synthetic Test Display", 2.2))
 	if err != nil {
 		t.Fatalf("ParseBytes failed: %v", err)
@@ -267,12 +267,12 @@ func TestGenerateGammaRampRequiresVCGT(t *testing.T) {
 	}
 }
 
-// TestParseDescriptionMalformed feeds desc/mluc tags whose offsets or lengths
+// TestTruncatedICCDescriptionsAreClampedOrRefused feeds desc/mluc tags whose offsets or lengths
 // point outside the buffer. These must return an error or a clamped string
 // instead of a slice-bounds panic: `dms icc list` parses every file in the
 // profile directory and the daemon parses user-picked files in-process, so a
 // panic here takes the whole daemon down.
-func TestParseDescriptionMalformed(t *testing.T) {
+func TestTruncatedICCDescriptionsAreClampedOrRefused(t *testing.T) {
 	descSig := [4]byte{'d', 'e', 's', 'c'}
 	mlucSig := [4]byte{'m', 'l', 'u', 'c'}
 
@@ -326,13 +326,13 @@ func TestParseDescriptionMalformed(t *testing.T) {
 	})
 }
 
-// TestParseBytesTagTableBounds feeds tag counts that do not fit in the file.
+// TestICCTagCountsThatDoNotFitAreRefused feeds tag counts that do not fit in the file.
 // The count sizes a slice before any entry is read, so a wrapping count has to
 // be rejected up front: with tagCount*12 wrapping in uint32, a 140-byte profile
 // passed the old bounds check, allocated a ~4 GB tag slice and then panicked
 // with slice bounds out of range. ParseFile runs on the wayland actor goroutine,
 // which has no recover(), so that panic took the dms daemon down at startup.
-func TestParseBytesTagTableBounds(t *testing.T) {
+func TestICCTagCountsThatDoNotFitAreRefused(t *testing.T) {
 	t.Run("count wraps in uint32 arithmetic", func(t *testing.T) {
 		data := buildSyntheticProfile("Wrapping tag count", 2.2)
 		binary.BigEndian.PutUint32(data[128:132], 0x15555556) // *12 == 8
@@ -383,7 +383,7 @@ func vcgtTableTag(channels int, entries []uint16) []byte {
 	return tag
 }
 
-func TestParseVCGTChannelCount(t *testing.T) {
+func TestVCGTTablesNeedOneOrThreeChannels(t *testing.T) {
 	entries := []uint16{0, 21845, 43690, 65535}
 
 	t.Run("one channel is replicated to all three", func(t *testing.T) {
