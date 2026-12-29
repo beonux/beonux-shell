@@ -56,3 +56,20 @@ test("a group with the word itself comes before one that only has its letters in
     assert.deepEqual(groups([viewer, { ...sound, name: "Le son", _preScored: 900 }], "son", null), ["settings", "apps"]);
     assert.deepEqual(groups([viewer, sound], ""), ["apps", "settings"], "nothing is typed");
 });
+
+test("a stale favourite loses to an app in current use", () => {
+    const scorer = loadScript(scorerUrl);
+    const usage = { old: { usageCount: 100, recency: 0.1 }, current: { usageCount: 8, recency: 1 } };
+    const apps = [item("Files Old", "old"), item("Files New", "current")];
+    const ranked = scorer.scoreItems(apps, "files", app => usage[app.id]);
+    assert.deepEqual(Array.from(ranked, row => row.item.id), ["current", "old"]);
+});
+
+test("items past a section's limit are dropped instead of filed under apps", () => {
+    const scorer = loadScript(scorerUrl);
+    const defs = ["apps", "plugin_x"].map(id => ({ id, title: id, icon: "", priority: 1 }));
+    const scored = [0, 1, 2].map(i => ({ item: { id: "p" + i, name: "p" + i, section: "plugin_x" }, score: 1 }));
+    scored.push({ item: { id: "stray", name: "stray", section: "unknown" }, score: 1 });
+    const sections = scorer.groupBySection(scored, defs, false, 2);
+    assert.deepEqual(Array.from(sections, s => [s.id, Array.from(s.items, i => i.id).join()]), [["apps", "stray"], ["plugin_x", "p0,p1"]]);
+});
