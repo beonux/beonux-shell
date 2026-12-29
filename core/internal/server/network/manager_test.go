@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestStateChangedMeaningfully_HotspotFields(t *testing.T) {
+func TestEveryHotspotFieldChangeIsMeaningful(t *testing.T) {
 	tests := []struct {
 		name string
 		old  NetworkState
@@ -58,7 +58,7 @@ func TestStateChangedMeaningfully_HotspotFields(t *testing.T) {
 	}
 }
 
-func TestStateChangedMeaningfully_WiFiDeviceFields(t *testing.T) {
+func TestWiFiDeviceChangesAreMeaningfulExceptSignalJitter(t *testing.T) {
 	device := func(mutate func(d *WiFiDevice)) []WiFiDevice {
 		d := WiFiDevice{Name: "wlan1", State: "disconnected", Signal: 60}
 		if mutate != nil {
@@ -88,7 +88,7 @@ func TestStateChangedMeaningfully_WiFiDeviceFields(t *testing.T) {
 	}
 }
 
-func TestStateChangedMeaningfully_PrimarySignalJitterDoesNotVetoOtherChanges(t *testing.T) {
+func TestPrimarySignalJitterDoesNotHideADeviceChange(t *testing.T) {
 	old := NetworkState{
 		WiFiSignal:  60,
 		WiFiDevices: []WiFiDevice{{Name: "wlan1", State: "disconnected"}},
@@ -154,7 +154,7 @@ func (b *testHotspotBackend) HotspotSecrets() (string, error) {
 	return b.secrets, nil
 }
 
-func TestManager_HotspotUnsupportedBackend(t *testing.T) {
+func TestNetworkManagementRefusesHotspotsWhenTheBackendHasNone(t *testing.T) {
 	backend, err := NewIWDBackend()
 	assert.NoError(t, err)
 
@@ -187,7 +187,7 @@ func TestManager_HotspotUnsupportedBackend(t *testing.T) {
 	assert.ErrorIs(t, err, ErrHotspotNotSupported)
 }
 
-func TestManager_HotspotSupportedBackend(t *testing.T) {
+func TestNetworkManagementForwardsHotspotCallsToASupportingBackend(t *testing.T) {
 	iwdBackend, err := NewIWDBackend()
 	assert.NoError(t, err)
 
@@ -231,7 +231,7 @@ func TestManager_HotspotSupportedBackend(t *testing.T) {
 	assert.Equal(t, "hunter2-password", password)
 }
 
-func TestManager_NotifySubscribers_Debounce(t *testing.T) {
+func TestNetworkSubscriberNotificationsAreDebouncedIntoOne(t *testing.T) {
 	manager := &Manager{
 		state: &NetworkState{
 			NetworkStatus: StatusWiFi,
@@ -264,7 +264,7 @@ func TestManager_NotifySubscribers_Debounce(t *testing.T) {
 	}
 }
 
-func TestManager_Close(t *testing.T) {
+func TestClosingTheNetworkStateManagerClosesEverySubscriber(t *testing.T) {
 	manager := &Manager{
 		state:      &NetworkState{},
 		stateMutex: sync.RWMutex{},
@@ -290,7 +290,7 @@ func TestManager_Close(t *testing.T) {
 	assert.Equal(t, 0, manager.subscribers.Len())
 }
 
-func TestStateChangedMeaningfully_CellularDeviceFields(t *testing.T) {
+func TestCellularDeviceChangesAreMeaningfulExceptSignalJitter(t *testing.T) {
 	device := func(mutate func(d *CellularDevice)) []CellularDevice {
 		d := CellularDevice{Name: "cdc-wdm0", State: "disconnected", SignalQuality: 60, AccessTech: "lte"}
 		if mutate != nil {

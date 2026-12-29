@@ -17,7 +17,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestNetworkManagerBackend_ScanWiFi_RecoversDevice(t *testing.T) {
+func TestNetworkManagerWiFiScanFindsAMissingOrReplacedDeviceAgain(t *testing.T) {
 	for _, tc := range []struct {
 		name   string
 		stale  bool
@@ -177,7 +177,7 @@ func privateNetworkTestBus(t *testing.T) *dbus.Conn {
 	return conn
 }
 
-func TestNetworkManagerBackend_ScanWiFi_RetriesDiscovery(t *testing.T) {
+func TestNetworkManagerWiFiScanRetriesDeviceDiscoveryAfterFailure(t *testing.T) {
 	nm := mock_gonetworkmanager.NewMockNetworkManager(t)
 	wifi := mock_gonetworkmanager.NewMockDeviceWireless(t)
 	backend, err := NewNetworkManagerBackend(nm)
@@ -201,7 +201,7 @@ func TestNetworkManagerBackend_ScanWiFi_RetriesDiscovery(t *testing.T) {
 	require.NoError(t, backend.ScanWiFi())
 }
 
-func TestNetworkManagerBackend_WiFiReplacementBeforeRemoval(t *testing.T) {
+func TestNetworkManagerRemovingAReplacedWiFiPathKeepsTheNewDevice(t *testing.T) {
 	nm := mock_gonetworkmanager.NewMockNetworkManager(t)
 	old := mock_gonetworkmanager.NewMockDeviceWireless(t)
 	wifi := mock_gonetworkmanager.NewMockDeviceWireless(t)
@@ -238,7 +238,7 @@ func TestNetworkManagerBackend_WiFiReplacementBeforeRemoval(t *testing.T) {
 	assert.Same(t, wifi, wireless)
 }
 
-func TestNetworkManagerBackend_ConnectWiFi_AlreadyConnected(t *testing.T) {
+func TestNetworkManagerConnectingToTheConnectedNetworkSucceeds(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	mockDeviceWireless := mock_gonetworkmanager.NewMockDeviceWireless(t)
 
@@ -269,7 +269,7 @@ func TestNetworkManagerBackend_ConnectWiFi_AlreadyConnected(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestNetworkManagerBackend_UpdateSavedWiFiNetworksPreservesVisibleSavedNetworks(t *testing.T) {
+func TestUpdatingSavedNetworksListsThemWithTheirRangeAndDevice(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	mockSettings := mock_gonetworkmanager.NewMockSettings(t)
 	mockConn := mock_gonetworkmanager.NewMockConnection(t)
@@ -336,7 +336,7 @@ func TestNetworkManagerBackend_UpdateSavedWiFiNetworksPreservesVisibleSavedNetwo
 	assert.True(t, savedNetworks[2].OutOfRange)
 }
 
-func TestAPNeedsCredentials(t *testing.T) {
+func TestOnlyOpenAndOWEAccessPointsNeedNoCredentials(t *testing.T) {
 	const (
 		privacy = uint32(gonetworkmanager.Nm80211APFlagsPrivacy)
 		ccmp    = uint32(gonetworkmanager.Nm80211APSecPairCCMP) | uint32(gonetworkmanager.Nm80211APSecGroupCCMP)
@@ -367,7 +367,7 @@ func TestAPNeedsCredentials(t *testing.T) {
 	}
 }
 
-func TestNetworkManagerBackend_UpdateWiFiNetworksDescribesAssociatedAP(t *testing.T) {
+func TestNetworkManagerDescribesWiFiByTheAssociatedOrStrongestAP(t *testing.T) {
 	type apInfo struct {
 		bssid    string
 		strength uint8

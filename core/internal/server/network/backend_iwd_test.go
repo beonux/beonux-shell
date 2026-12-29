@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestIWDBackend_DisconnectSignalConnectionAttempt(t *testing.T) {
+func TestIWDAttemptFailsOnlyWhenTheTargetNetworkDisconnects(t *testing.T) {
 	conn := privateNetworkTestBus(t)
 	reply, err := conn.RequestName(iwdBusName, dbus.NameFlagDoNotQueue)
 	require.NoError(t, err)
@@ -68,7 +68,7 @@ func TestIWDBackend_DisconnectSignalConnectionAttempt(t *testing.T) {
 	}
 }
 
-func TestIWDBackend_OnPromptRetry(t *testing.T) {
+func TestIWDPromptRetryIsRecordedOnTheCurrentAttempt(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	att := &connectAttempt{
@@ -89,7 +89,7 @@ func TestIWDBackend_OnPromptRetry(t *testing.T) {
 	att.mu.Unlock()
 }
 
-func TestIWDBackend_OnPromptRetry_WrongSSID(t *testing.T) {
+func TestIWDPromptRetryForAnotherSSIDIsIgnored(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	att := &connectAttempt{
@@ -110,7 +110,7 @@ func TestIWDBackend_OnPromptRetry_WrongSSID(t *testing.T) {
 	att.mu.Unlock()
 }
 
-func TestIWDBackend_ClassifyAttempt_BadCredentials_PromptRetry(t *testing.T) {
+func TestIWDAttemptWithAPromptRetryCountsAsBadCredentials(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	att := &connectAttempt{
@@ -125,7 +125,7 @@ func TestIWDBackend_ClassifyAttempt_BadCredentials_PromptRetry(t *testing.T) {
 	assert.Equal(t, "bad-credentials", code)
 }
 
-func TestIWDBackend_ClassifyAttempt_DhcpTimeout(t *testing.T) {
+func TestIWDAuthenticatedAttemptWithoutIPCountsAsDHCPTimeout(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	att := &connectAttempt{
@@ -141,7 +141,7 @@ func TestIWDBackend_ClassifyAttempt_DhcpTimeout(t *testing.T) {
 	assert.Equal(t, "dhcp-timeout", code)
 }
 
-func TestIWDBackend_ClassifyAttempt_AssocTimeout(t *testing.T) {
+func TestIWDAttemptOnAScannedNetworkCountsAsAssocTimeout(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	att := &connectAttempt{
@@ -159,7 +159,7 @@ func TestIWDBackend_ClassifyAttempt_AssocTimeout(t *testing.T) {
 	assert.Equal(t, "assoc-timeout", code)
 }
 
-func TestIWDBackend_ClassifyAttempt_NoSuchSSID(t *testing.T) {
+func TestIWDAttemptOnAnUnseenNetworkCountsAsNoSuchSSID(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	att := &connectAttempt{
@@ -173,7 +173,7 @@ func TestIWDBackend_ClassifyAttempt_NoSuchSSID(t *testing.T) {
 	assert.Equal(t, "no-such-ssid", code)
 }
 
-func TestIWDBackend_MapIwdDBusError(t *testing.T) {
+func TestIWDDBusErrorsMapToConnectionErrorCodes(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	testCases := []struct {
@@ -215,7 +215,7 @@ func (f *fakeIWDStation) ConnectHiddenNetwork(ssid string) *dbus.Error {
 	return f.err
 }
 
-func TestIWDBackend_ConnectWiFi_HiddenNetwork(t *testing.T) {
+func TestIWDHiddenNetworkConnectProvisionsNewOnesAndReportsFailures(t *testing.T) {
 	conn := privateNetworkTestBus(t)
 	reply, err := conn.RequestName(iwdBusName, dbus.NameFlagDoNotQueue)
 	require.NoError(t, err)
@@ -284,7 +284,7 @@ func TestIWDBackend_ConnectWiFi_HiddenNetwork(t *testing.T) {
 	}
 }
 
-func TestIWDBackend_ApplyManagedObjects_DeviceWithoutStation(t *testing.T) {
+func TestIWDDeviceWithoutAStationShowsWiFiAsDisabled(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	err := backend.applyManagedObjects(map[dbus.ObjectPath]map[string]map[string]dbus.Variant{
@@ -307,7 +307,7 @@ func TestIWDBackend_ApplyManagedObjects_DeviceWithoutStation(t *testing.T) {
 	assert.False(t, state.WiFiConnected)
 }
 
-func TestIWDBackend_ApplyManagedObjects_NoDevice(t *testing.T) {
+func TestIWDWithoutADeviceReportsNoWiFiDevice(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	err := backend.applyManagedObjects(map[dbus.ObjectPath]map[string]map[string]dbus.Variant{
@@ -324,7 +324,7 @@ func TestIWDBackend_ApplyManagedObjects_NoDevice(t *testing.T) {
 	assert.Empty(t, state.WiFiDevices)
 }
 
-func TestIWDSavedWiFiProfilesFromManagedObjects(t *testing.T) {
+func TestIWDSavedProfilesComeFromKnownNetworkObjectsOnly(t *testing.T) {
 	objects := map[dbus.ObjectPath]map[string]map[string]dbus.Variant{
 		"/net/connman/iwd/known_network/1": {
 			iwdKnownNetworkInterface: {
@@ -410,7 +410,7 @@ func TestIWDWiFiNetworksFromVisibleIncludesConnectedHiddenFallback(t *testing.T)
 	assert.False(t, savedNetworks[0].OutOfRange)
 }
 
-func TestConnectAttempt_Finalization(t *testing.T) {
+func TestIWDFinalizedAttemptRecordsItsErrorAndStopsConnecting(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	backend.state = &BackendState{}
 
@@ -434,7 +434,7 @@ func TestConnectAttempt_Finalization(t *testing.T) {
 	backend.stateMutex.RUnlock()
 }
 
-func TestIWDBackend_PendingPSK(t *testing.T) {
+func TestIWDPendingPSKIsTakenOnceForItsSSIDBeforeExpiry(t *testing.T) {
 	backend, _ := NewIWDBackend()
 
 	_, ok := backend.takePendingPSK("Home")
@@ -480,7 +480,7 @@ func (f *fakePromptBroker) Resolve(token string, reply PromptReply) error { retu
 
 func (f *fakePromptBroker) Cancel(path string, setting string) error { return nil }
 
-func TestIWDBackend_BadCredentialsSavedNetwork_PromptsReplacement(t *testing.T) {
+func TestIWDBadCredentialsOnASavedNetworkPromptForANewPassword(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	backend.state = &BackendState{}
 	broker := &fakePromptBroker{
@@ -509,7 +509,7 @@ func TestIWDBackend_BadCredentialsSavedNetwork_PromptsReplacement(t *testing.T) 
 	}
 }
 
-func TestIWDBackend_BadCredentialsUnsavedNetwork_NoReplacementPrompt(t *testing.T) {
+func TestIWDUnsavedNetworkGetsNoReplacementPasswordPrompt(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	backend.state = &BackendState{}
 	broker := &fakePromptBroker{
@@ -531,7 +531,7 @@ func TestIWDBackend_BadCredentialsUnsavedNetwork_NoReplacementPrompt(t *testing.
 	assert.Empty(t, broker.asked, "unsaved network should not trigger a replacement prompt")
 }
 
-func TestIWDBackend_BadCredentialsAfterPromptRetry_NoReplacementPrompt(t *testing.T) {
+func TestIWDAttemptThatAlreadyPromptedGetsNoSecondPrompt(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	backend.state = &BackendState{}
 	broker := &fakePromptBroker{
@@ -555,7 +555,7 @@ func TestIWDBackend_BadCredentialsAfterPromptRetry_NoReplacementPrompt(t *testin
 	assert.Empty(t, broker.asked, "attempt that already prompted should not trigger a replacement prompt")
 }
 
-func TestConnectAttempt_DoubleFinalization(t *testing.T) {
+func TestIWDSecondFinalizationKeepsTheFirstError(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	backend.state = &BackendState{}
 
@@ -574,7 +574,7 @@ func TestConnectAttempt_DoubleFinalization(t *testing.T) {
 	backend.stateMutex.RUnlock()
 }
 
-func TestIWDBackend_SetDevice_FollowsRecreatedDevice(t *testing.T) {
+func TestIWDFollowsADeviceRecreatedAtANewPath(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	err := backend.applyManagedObjects(map[dbus.ObjectPath]map[string]map[string]dbus.Variant{
 		"/net/connman/iwd/0/3": {
@@ -601,7 +601,7 @@ func TestIWDBackend_SetDevice_FollowsRecreatedDevice(t *testing.T) {
 	assert.True(t, enabled, "Wi-Fi must be enabled again once the recreated device reports Powered")
 }
 
-func TestIWDBackend_SetDevice_ReplacesPathWithoutRemovalSignal(t *testing.T) {
+func TestIWDNewDevicePathReplacesOneThatWasNeverRemoved(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	backend.devicePath = "/net/connman/iwd/0/3"
 
@@ -614,7 +614,7 @@ func TestIWDBackend_SetDevice_ReplacesPathWithoutRemovalSignal(t *testing.T) {
 	assert.Equal(t, dbus.ObjectPath("/net/connman/iwd/0/7"), backend.devicePath)
 }
 
-func TestIWDBackend_SetDevice_SamePathIsNoop(t *testing.T) {
+func TestIWDSettingTheSameOrAnEmptyDeviceChangesNothing(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	backend.devicePath = "/net/connman/iwd/0/3"
 
@@ -627,7 +627,7 @@ func TestIWDBackend_SetDevice_SamePathIsNoop(t *testing.T) {
 	assert.False(t, changed)
 }
 
-func TestIWDBackend_ClearDevice(t *testing.T) {
+func TestIWDOnlyRemovalOfItsOwnDeviceDisablesWiFi(t *testing.T) {
 	backend, _ := NewIWDBackend()
 	backend.devicePath = "/net/connman/iwd/0/3"
 

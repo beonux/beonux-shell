@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestBuildHotspotSettings(t *testing.T) {
+func TestHotspotSettingsMatchTheRequestedNetworkAndSecurity(t *testing.T) {
 	settings := buildHotspotSettings(HotspotRequest{
 		SSID:     "DMS Hotspot",
 		Password: "hunter2-password",
@@ -62,7 +62,7 @@ func TestBuildHotspotSettings(t *testing.T) {
 	}
 }
 
-func TestIsDMSHotspotConnection(t *testing.T) {
+func TestOnlyTheStableIDMarksADMSHotspotConnection(t *testing.T) {
 	tests := []struct {
 		name     string
 		settings gonetworkmanager.ConnectionSettings
@@ -131,7 +131,7 @@ func TestIsDMSHotspotConnection(t *testing.T) {
 	}
 }
 
-func TestIsAPCapableWiFiDevice(t *testing.T) {
+func TestAManagedAPCapableWiFiDeviceCanHostAHotspot(t *testing.T) {
 	mockWiFi := mock_gonetworkmanager.NewMockDeviceWireless(t)
 	mockWiFi.EXPECT().GetPropertyManaged().Return(true, nil)
 	mockWiFi.EXPECT().GetPropertyWirelessCapabilities().Return(nmWiFiDeviceCapAP, nil)
@@ -141,7 +141,7 @@ func TestIsAPCapableWiFiDevice(t *testing.T) {
 	assert.True(t, ok)
 }
 
-func TestIsAPCapableWiFiDeviceUnmanaged(t *testing.T) {
+func TestAnUnmanagedWiFiDeviceCannotHostAHotspot(t *testing.T) {
 	mockWiFi := mock_gonetworkmanager.NewMockDeviceWireless(t)
 	mockWiFi.EXPECT().GetPropertyManaged().Return(false, nil)
 
@@ -150,7 +150,7 @@ func TestIsAPCapableWiFiDeviceUnmanaged(t *testing.T) {
 	assert.False(t, ok)
 }
 
-func TestValidateHotspotBand(t *testing.T) {
+func TestHotspotBandIsRefusedOnlyWhenTheRadioLacksIt(t *testing.T) {
 	tests := []struct {
 		name    string
 		band    string
@@ -201,7 +201,7 @@ func TestValidateHotspotBand(t *testing.T) {
 	}
 }
 
-func TestGetAPCapableWiFiDeviceSelectsDeviceCompatibleWithRequestedBand(t *testing.T) {
+func TestAccessPointDeviceSelectsDeviceCompatibleWithRequestedBand(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	wlan0 := mock_gonetworkmanager.NewMockDeviceWireless(t)
 	wlan1 := mock_gonetworkmanager.NewMockDeviceWireless(t)
@@ -225,7 +225,7 @@ func TestGetAPCapableWiFiDeviceSelectsDeviceCompatibleWithRequestedBand(t *testi
 	assert.Equal(t, "wlan1", devInfo.name)
 }
 
-func TestGetAPCapableWiFiDeviceAutoPrefersIdleDevice(t *testing.T) {
+func TestAccessPointDeviceAutoPrefersIdleDevice(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	wlan0 := mock_gonetworkmanager.NewMockDeviceWireless(t)
 	wlan1 := mock_gonetworkmanager.NewMockDeviceWireless(t)
@@ -250,7 +250,7 @@ func TestGetAPCapableWiFiDeviceAutoPrefersIdleDevice(t *testing.T) {
 	assert.Equal(t, "wlan1", devInfo.name, "auto selection should prefer the radio without an active connection")
 }
 
-func TestGetAPCapableWiFiDeviceAutoRanksTransitionalAndUnusableStates(t *testing.T) {
+func TestAccessPointDeviceAutoRanksTransitionalAndUnusableStates(t *testing.T) {
 	tests := []struct {
 		name       string
 		wlan0State gonetworkmanager.NmDeviceState
@@ -305,7 +305,7 @@ func TestGetAPCapableWiFiDeviceAutoRanksTransitionalAndUnusableStates(t *testing
 	}
 }
 
-func TestGetAPCapableWiFiDeviceAutoDoesNotEvictForeignHotspot(t *testing.T) {
+func TestAccessPointDeviceAutoDoesNotEvictForeignHotspot(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	wlan0 := mock_gonetworkmanager.NewMockDeviceWireless(t)
 	wlan1 := mock_gonetworkmanager.NewMockDeviceWireless(t)
@@ -345,7 +345,7 @@ func TestGetAPCapableWiFiDeviceAutoDoesNotEvictForeignHotspot(t *testing.T) {
 	assert.Equal(t, "wlan1", devInfo.name, "a radio hosting a foreign hotspot must rank as busy, not preferred")
 }
 
-func TestGetAPCapableWiFiDeviceAutoSticksWithActiveDMSHotspot(t *testing.T) {
+func TestAccessPointDeviceAutoSticksWithActiveDMSHotspot(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	wlan0 := mock_gonetworkmanager.NewMockDeviceWireless(t)
 	wlan1 := mock_gonetworkmanager.NewMockDeviceWireless(t)
@@ -511,7 +511,7 @@ func TestConfigureHotspotCreatesDMSProfile(t *testing.T) {
 	assert.Equal(t, "wlan0", backend.state.HotspotDevice)
 }
 
-func TestGetSavedWiFiProfilesFiltersAPModeProfiles(t *testing.T) {
+func TestSavedWiFiProfilesLeaveOutAPModeProfiles(t *testing.T) {
 	clientConn := mock_gonetworkmanager.NewMockConnection(t)
 	dmsHotspotConn := mock_gonetworkmanager.NewMockConnection(t)
 	userHotspotConn := mock_gonetworkmanager.NewMockConnection(t)
@@ -825,7 +825,7 @@ func TestUpdateHotspotStateReportsActivationFailure(t *testing.T) {
 	assert.Empty(t, backend.hotspotPendingDevice)
 }
 
-func TestClassifyHotspotStateReason(t *testing.T) {
+func TestHotspotStateReasonsMapToHotspotErrorCodes(t *testing.T) {
 	// Raw value pinned on purpose: 5 is what NetworkManager reports for the
 	// missing-dnsmasq failure ('ip-config-unavailable'), and package-local
 	// aliases with the same names carry different, incorrect values.
@@ -835,7 +835,7 @@ func TestClassifyHotspotStateReason(t *testing.T) {
 	assert.Equal(t, "hotspot-failed", classifyHotspotStateReason(gonetworkmanager.NmDeviceStateReasonModemNoCarrier, ""))
 }
 
-func TestHotspotSecuredFromSettings(t *testing.T) {
+func TestHotspotIsSecuredOnlyWhenItsSettingsHaveSecurity(t *testing.T) {
 	secured := buildHotspotSettings(HotspotRequest{SSID: "DMS Hotspot", Password: "hunter2-password"})
 	assert.True(t, hotspotSecuredFromSettings(secured))
 
@@ -845,7 +845,7 @@ func TestHotspotSecuredFromSettings(t *testing.T) {
 	assert.False(t, hotspotSecuredFromSettings(nil))
 }
 
-func TestGetHotspotSecrets(t *testing.T) {
+func TestHotspotPasswordIsReadFromASecuredProfileOnly(t *testing.T) {
 	t.Run("secured profile returns psk", func(t *testing.T) {
 		mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 		mockSettings := mock_gonetworkmanager.NewMockSettings(t)
@@ -902,7 +902,7 @@ func TestGetHotspotSecrets(t *testing.T) {
 	})
 }
 
-func TestValidateHotspotPassword(t *testing.T) {
+func TestHotspotPasswordIsEmptyOr8To63BytesOr64HexDigits(t *testing.T) {
 	hex64 := strings.Repeat("0123456789abcdef", 4)
 	cases := []struct {
 		name     string

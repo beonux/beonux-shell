@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestAccessTechLabel(t *testing.T) {
+func TestModemAccessTechnologyIsLabelledByItsHighestGeneration(t *testing.T) {
 	tests := []struct {
 		name string
 		mask uint32
@@ -30,7 +30,7 @@ func TestAccessTechLabel(t *testing.T) {
 	}
 }
 
-func TestParseModemProps(t *testing.T) {
+func TestModemPropertiesYieldPortSignalAndAccessTechnology(t *testing.T) {
 	type signalQuality struct {
 		Percent uint32
 		Recent  bool
@@ -54,7 +54,7 @@ func TestParseModemProps(t *testing.T) {
 	})
 }
 
-func TestModemForIface(t *testing.T) {
+func TestALoneModemServesALoneCellularDeviceByAnyName(t *testing.T) {
 	b := &NetworkManagerBackend{
 		modems: map[dbus.ObjectPath]modemInfo{
 			"/org/freedesktop/ModemManager1/Modem/0": {primaryPort: "qrtr0", signalQuality: 40},

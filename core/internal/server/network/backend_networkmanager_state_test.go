@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestNetworkManagerBackend_ClassifyNMStateReason(t *testing.T) {
+func TestNetworkManagerStateReasonsMapToConnectionErrors(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 
 	backend, err := NewNetworkManagerBackend(mockNM)
@@ -32,7 +32,7 @@ func TestNetworkManagerBackend_ClassifyNMStateReason(t *testing.T) {
 	}
 }
 
-func TestNetworkManagerBackend_UpdatePrimaryConnection_TypeMapping(t *testing.T) {
+func TestNetworkManagerPrimaryConnectionTypeSetsNetworkStatus(t *testing.T) {
 	testCases := []struct {
 		connType string
 		expected NetworkStatus
@@ -64,7 +64,7 @@ func TestNetworkManagerBackend_UpdatePrimaryConnection_TypeMapping(t *testing.T)
 	}
 }
 
-func TestNetworkManagerBackend_UpdateWiFiState_PicksConnectedDevice(t *testing.T) {
+func TestNetworkManagerWiFiStateComesFromTheConnectedDevice(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	backend, err := NewNetworkManagerBackend(mockNM)
 	assert.NoError(t, err)
@@ -95,7 +95,7 @@ func TestNetworkManagerBackend_UpdateWiFiState_PicksConnectedDevice(t *testing.T
 	assert.Equal(t, "wlan1", backend.state.WiFiDevice)
 }
 
-func TestForgetOnConnectFailure(t *testing.T) {
+func TestOnlyANewProfileWithACancelledPromptIsForgotten(t *testing.T) {
 	tests := []struct {
 		name        string
 		reasonCode  string

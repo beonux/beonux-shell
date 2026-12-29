@@ -13,7 +13,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestUnshellQuote(t *testing.T) {
+func TestUnshellQuoteRemovesOnlyMatchingQuotes(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    string
@@ -59,7 +59,7 @@ func TestUnshellQuote(t *testing.T) {
 	}
 }
 
-func TestParseGPSamlFromCommandLine(t *testing.T) {
+func TestGPSAMLCommandLineFillsOnlyTheFieldsItCarries(t *testing.T) {
 	tests := []struct {
 		name           string
 		line           string
@@ -138,7 +138,7 @@ func TestRunOpenConnectAuthenticateSanitizesFailure(t *testing.T) {
 	assert.Equal(t, "pin-sha256:TEST-FINGERPRINT", authErr.serverCert)
 }
 
-func TestRunOpenConnectPasswordAuth(t *testing.T) {
+func TestOpenConnectPasswordAuthPicksHostAndFallbackByProtocol(t *testing.T) {
 	binDir := t.TempDir()
 	script := `#!/bin/sh
 printf '%s\n' "$@" > "$0.args"

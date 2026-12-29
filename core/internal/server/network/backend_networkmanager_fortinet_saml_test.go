@@ -21,7 +21,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestSplitGatewayHostPort(t *testing.T) {
+func TestFortinetGatewaySplitsIntoHostAndPortDefaultingTo443(t *testing.T) {
 	tests := []struct {
 		name     string
 		gateway  string
@@ -54,7 +54,7 @@ func TestSplitGatewayHostPort(t *testing.T) {
 	}
 }
 
-func TestFortinetSAMLStartURL(t *testing.T) {
+func TestFortinetSAMLStartURLHoldsHostPortAndEscapedRealm(t *testing.T) {
 	assert.Equal(t,
 		"https://vpn.example.com:443/remote/saml/start?redirect=1",
 		fortinetSAMLStartURL("vpn.example.com", 443, ""))
@@ -64,7 +64,7 @@ func TestFortinetSAMLStartURL(t *testing.T) {
 		fortinetSAMLStartURL("vpn.example.com", 10443, "my realm/one"))
 }
 
-func TestFortinetSAMLListenPort(t *testing.T) {
+func TestFortinetSAMLListenPortIsTheCustomOneOrTheDefault(t *testing.T) {
 	tests := []struct {
 		name string
 		data map[string]string
@@ -82,7 +82,7 @@ func TestFortinetSAMLListenPort(t *testing.T) {
 	}
 }
 
-func TestCertDigestTrusted(t *testing.T) {
+func TestCertDigestIsTrustedOnlyWhenListedIgnoringCase(t *testing.T) {
 	digest := "aa11bb22cc33dd44ee55ff6600778899aabbccddeeff00112233445566778899"
 
 	tests := []struct {
@@ -105,7 +105,7 @@ func TestCertDigestTrusted(t *testing.T) {
 	assert.False(t, certDigestTrusted(digest, ""), "an empty digest never matches")
 }
 
-func TestAppendTrustedCert(t *testing.T) {
+func TestTrustedCertIsAppendedOnceAndBlankEntriesAreDropped(t *testing.T) {
 	digest := "aa11bb22cc33dd44ee55ff6600778899aabbccddeeff00112233445566778899"
 
 	tests := []struct {
@@ -126,7 +126,7 @@ func TestAppendTrustedCert(t *testing.T) {
 	}
 }
 
-func TestWaitForFortinetSAMLSession(t *testing.T) {
+func TestFortinetSAMLWaitsForASessionIDUntilItsDeadline(t *testing.T) {
 	t.Run("keeps waiting when a request carries no session id", func(t *testing.T) {
 		listener, err := net.Listen("tcp", "127.0.0.1:0")
 		require.NoError(t, err)
@@ -199,7 +199,7 @@ func TestWaitForFortinetSAMLSession(t *testing.T) {
 	})
 }
 
-func TestBuildFortinetSettings(t *testing.T) {
+func TestFortinetProfileBecomesASAMLOrPasswordConnection(t *testing.T) {
 	const service = "org.freedesktop.NetworkManager.openconnect"
 
 	t.Run("builds a fortinet SAML openconnect profile", func(t *testing.T) {
@@ -305,7 +305,7 @@ func TestBuildFortinetSettings(t *testing.T) {
 	})
 }
 
-func TestExchangeFortinetSAMLSession(t *testing.T) {
+func TestFortinetSessionIsExchangedForACookieOnAPinnedGateway(t *testing.T) {
 	newGateway := func(t *testing.T, handler http.HandlerFunc) (string, int, *x509.Certificate) {
 		t.Helper()
 		server := httptest.NewTLSServer(handler)
@@ -365,7 +365,7 @@ func TestExchangeFortinetSAMLSession(t *testing.T) {
 	})
 }
 
-func TestProbeGatewayCert(t *testing.T) {
+func TestGatewayCertProbeReturnsThePinOfAnUnverifiedCert(t *testing.T) {
 	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
 	defer server.Close()
 
@@ -419,7 +419,7 @@ func TestPinnedTLSConfigRejectsUnparsableCertificate(t *testing.T) {
 	assert.Error(t, cfg.VerifyPeerCertificate([][]byte{{0x01, 0x02}}, nil))
 }
 
-func TestWriteFortinetSAMLPage(t *testing.T) {
+func TestOnlyTheFortinetSAMLSuccessPageClosesItself(t *testing.T) {
 	t.Run("the success page closes itself and degrades to a hint", func(t *testing.T) {
 		rec := httptest.NewRecorder()
 		writeFortinetSAMLPage(rec, "VPN login complete.", true)

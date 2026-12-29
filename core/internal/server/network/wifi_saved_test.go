@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestMergeSavedProfilesIntoWiFiNetworks(t *testing.T) {
+func TestMergingSavedProfilesMarksTheSavedWiFiNetworks(t *testing.T) {
 	networks := []WiFiNetwork{
 		{
 			SSID:        "Home",

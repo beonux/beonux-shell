@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestVPNAuthRouting(t *testing.T) {
+func TestVPNServiceAndDataChooseTheAuthActionAndPluginLogin(t *testing.T) {
 	const nm = "org.freedesktop.NetworkManager."
 	tests := []struct {
 		name, service string
@@ -41,7 +41,7 @@ func TestVPNAuthRouting(t *testing.T) {
 	}
 }
 
-func TestEnsureOpenConnectAgentFlags(t *testing.T) {
+func TestOpenConnectAgentFlagsAreSetOnceOnly(t *testing.T) {
 	data := map[string]string{"protocol": "fortinet"}
 	assert.True(t, setOpenConnectAgentFlags(data))
 	assert.Equal(t, "2", data["cookie-flags"])
@@ -50,7 +50,7 @@ func TestEnsureOpenConnectAgentFlags(t *testing.T) {
 	assert.False(t, setOpenConnectAgentFlags(data))
 }
 
-func TestOpenConnectCertificateConfirmation(t *testing.T) {
+func TestOpenConnectAsksToConfirmAnUnknownCertificate(t *testing.T) {
 	binDir := t.TempDir()
 	openConnectPath := filepath.Join(binDir, "openconnect")
 	script := `#!/bin/sh
@@ -155,7 +155,7 @@ exit 1
 }
 
 // A FortiGate HA cluster answers from either node; once both pins are trusted, neither may prompt.
-func TestOpenConnectTrustedPinsForEveryNode(t *testing.T) {
+func TestOpenConnectAcceptsAnyTrustedPinWithoutPrompting(t *testing.T) {
 	binDir := t.TempDir()
 	openConnectPath := filepath.Join(binDir, "openconnect")
 	script := `#!/bin/sh
@@ -197,7 +197,7 @@ exit 1
 	assert.Nil(t, backend.pendingVPNSave)
 }
 
-func TestAppendServerCertPin(t *testing.T) {
+func TestServerCertPinIsAppendedOnceKeepingCase(t *testing.T) {
 	tests := []struct {
 		name    string
 		trusted string
@@ -232,7 +232,7 @@ func useFakeVPNPlugins(t *testing.T, dir string, services ...string) string {
 	return dialog
 }
 
-func TestAuthDialogPlugin(t *testing.T) {
+func TestVPNAuthDialogPluginsNeedAnExecutableAbsolutePath(t *testing.T) {
 	dir := t.TempDir()
 	exe := useFakeVPNPlugins(t, dir)
 	noexec := filepath.Join(dir, "noexec")
@@ -273,7 +273,7 @@ func TestAuthDialogPlugin(t *testing.T) {
 	}
 }
 
-func TestListVPNProfilesPluginLogin(t *testing.T) {
+func TestListedVPNProfilesMarkVPNCButNotL2TPAsPluginLogin(t *testing.T) {
 	useFakeVPNPlugins(t, t.TempDir(), "vpnc", "l2tp")
 
 	profile := func(name string, data map[string]string) gonetworkmanager.Connection {
@@ -299,7 +299,7 @@ func TestListVPNProfilesPluginLogin(t *testing.T) {
 	assert.Equal(t, map[string]bool{"vpnc": true, "l2tp": false}, got)
 }
 
-func TestMarkSecretsNotSaved(t *testing.T) {
+func TestNewVPNSecretsAreMarkedNotSavedOnce(t *testing.T) {
 	data := map[string]string{"IPSec secret-flags": "1"}
 	secrets := map[string]string{"Xauth password": "x", "IPSec secret": "y", "password": "saved", "group": "new"}
 	stored := map[string]string{"password": "saved", "group": "old"}
