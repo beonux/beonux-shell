@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- While you share the screen, others never see the window that asks for your password, nor those with a Wi-Fi password or a Bluetooth code.
+- The menu of a message works by keyboard: the arrows, Return and Escape.
 - "Hide while sharing the screen" works: messages, the message centre and the clipboard are on your screen and not on the one that others see (with a part from Dux Shell pull request 4726).
 - Every message has a visible button for its menu: silence the app for a time, let it through Do Not Disturb, or clear the message. It opened with the right button of a mouse only (from Dux Shell pull request 4427). There is no Block, because nothing could undo it.
 - The buttons on a message are always seen. They appeared under a mouse pointer only.

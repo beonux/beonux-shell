@@ -1471,11 +1471,14 @@ window-rule {
     property string _lastGeneratedPrivateContent: ""
 
     // Beonux: the image includes this file and not layout.kdl. makiniri takes one plain name for each match.
+    // What asks for a password or shows one is never shared; the rest follows the switch.
     function privateRules() {
-        if (typeof SettingsData === "undefined" || !SettingsData.notificationHideFromScreenShare)
-            return "";
-        const names = ["notification-popup", "notification-center-modal", "clipboard", "popout-private"];
-        return ["layer-rule {", ...names.map(name => `    match namespace="^dms:${name}$"`), '    block-out-from "screencast"', "}\n"].join("\n");
+        const names = ["polkit-auth-surface", "wifi-password", "wifi-qrcode", "bluetooth-pairing"];
+        if (typeof SettingsData !== "undefined" && SettingsData.notificationHideFromScreenShare)
+            names.push("notification-popup", "notification-center-modal", "clipboard", "popout-private");
+        // The password window has the app name of the whole shell, so its title tells it apart.
+        const title = I18n.tr("Authentication", "noun, polkit dialog title and settings section title");
+        return ["window-rule {", `    match app-id="^dev\\\\.duxlabs\\\\.shell$" title="^${title}$"`, '    block-out-from "screencast"', "}", "layer-rule {", ...names.map(name => `    match namespace="^dms:${name}$"`), '    block-out-from "screencast"', "}\n"].join("\n");
     }
 
     property bool _dmsConfigFilesEnsured: false
