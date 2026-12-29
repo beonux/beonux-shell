@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func procWith(t *testing.T, name, content string) (*usageReader, string) {
+func readerWithUsageFile(t *testing.T, name, content string) (*usageReader, string) {
 	root := t.TempDir()
 	path := filepath.Join(root, name)
 	require.NoError(t, os.WriteFile(path, []byte(content), 0o644))
@@ -20,7 +20,7 @@ func procWith(t *testing.T, name, content string) (*usageReader, string) {
 
 func TestCPUUsageIsMeasuredBetweenTwoSamples(t *testing.T) {
 	// 200 ticks later: 40 busy, 10 of the rest waiting for a disk.
-	r, path := procWith(t, "stat", "cpu  1030 0 510 8140 110 0 0 0 0 0\ncpu0 1030 0 510 8140 110 0 0 0 0 0\n")
+	r, path := readerWithUsageFile(t, "stat", "cpu  1030 0 510 8140 110 0 0 0 0 0\ncpu0 1030 0 510 8140 110 0 0 0 0 0\n")
 	cursor, err := json.Marshal(models.CPUCursorData{Total: []float64{10, 0, 5, 79.9, 1, 0, 0, 0}, Cores: [][]float64{{1}}, Timestamp: 1})
 	require.NoError(t, err)
 
@@ -35,7 +35,7 @@ func TestCPUUsageIsMeasuredBetweenTwoSamples(t *testing.T) {
 }
 
 func TestUsageReaderMemoryCountsLikeGops(t *testing.T) {
-	r, _ := procWith(t, "meminfo", `MemTotal:       16000 kB
+	r, _ := readerWithUsageFile(t, "meminfo", `MemTotal:       16000 kB
 MemFree:         2000 kB
 MemAvailable:    9000 kB
 Buffers:          500 kB

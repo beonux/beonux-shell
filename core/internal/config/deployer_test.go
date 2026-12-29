@@ -172,7 +172,7 @@ func TestGhosttyDeploymentBacksUpTheExistingConfig(t *testing.T) {
 
 	t.Run("deploy ghostty config with existing file", func(t *testing.T) {
 		existingContent := "# Old config\nfont-size = 14\n"
-		ghosttyPath := getGhosttyPath()
+		ghosttyPath := ghosttyBinary()
 		err := os.MkdirAll(filepath.Dir(ghosttyPath), 0o755)
 		require.NoError(t, err)
 		err = os.WriteFile(ghosttyPath, []byte(existingContent), 0o644)
@@ -204,7 +204,7 @@ func TestGhosttyDeploymentBacksUpTheExistingConfig(t *testing.T) {
 	})
 }
 
-func getGhosttyPath() string {
+func ghosttyBinary() string {
 	return filepath.Join(os.Getenv("HOME"), ".config", "ghostty", "config")
 }
 

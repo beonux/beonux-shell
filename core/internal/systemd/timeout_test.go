@@ -19,6 +19,7 @@ type readinessSystemdManager struct {
 	unit dbus.ObjectPath
 }
 
+// Name asked for by systemd.
 func (m *readinessSystemdManager) GetUnitByPID(pid uint32) (dbus.ObjectPath, *dbus.Error) {
 	if pid != m.pid {
 		return "", dbus.NewError("org.freedesktop.systemd1.NoSuchUnit", nil)

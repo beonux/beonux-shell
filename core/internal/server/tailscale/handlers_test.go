@@ -20,8 +20,12 @@ type mockConn struct {
 	*bytes.Buffer
 }
 
-func (m *mockConn) Close() error                       { return nil }
-func (m *mockConn) LocalAddr() net.Addr                { return nil }
+func (m *mockConn) Close() error { return nil }
+
+// Name asked for by net.Conn.
+func (m *mockConn) LocalAddr() net.Addr { return nil }
+
+// Name asked for by net.Conn.
 func (m *mockConn) RemoteAddr() net.Addr               { return nil }
 func (m *mockConn) SetDeadline(t time.Time) error      { return nil }
 func (m *mockConn) SetReadDeadline(t time.Time) error  { return nil }

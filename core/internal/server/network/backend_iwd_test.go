@@ -201,6 +201,7 @@ type fakeIWDManager struct {
 	err     *dbus.Error
 }
 
+// Name asked for by D-Bus.
 func (f *fakeIWDManager) GetManagedObjects() (map[dbus.ObjectPath]map[string]map[string]dbus.Variant, *dbus.Error) {
 	return f.objects, f.err
 }

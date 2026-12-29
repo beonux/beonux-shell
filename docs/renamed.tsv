@@ -1633,6 +1633,7 @@ getDmsMapping	dmsMapping	core/internal/distros/ubuntu.go
 getDmsMapping	dmsMapping	core/internal/distros/void.go
 getDuxFilesMapping	duxFilesMapping	core/internal/distros/arch.go
 getDuxQtRuntimeMapping	duxQtRuntimeMapping	core/internal/distros/arch.go
+getGhosttyPath	ghosttyBinary	core/internal/config/deployer_test.go
 getGroup	readGroup	core/internal/server/fcitx5/handlers.go
 getGroups	readGroups	core/internal/server/fcitx5/handlers.go
 getHelpTemplate	helpTemplate	core/cmd/dms/main.go
@@ -1771,6 +1772,7 @@ pprofAddr	profilerAddress	core/internal/server/runtime.go
 pprofAddr	profilerAddress	core/internal/server/runtime_test.go
 prevDailyTime	previousDailyTime	core/internal/server/wallpaper/manager.go
 prevDailyTime	previousDailyTime	core/internal/server/wallpaper/manager_test.go
+procWith	readerWithUsageFile	core/internal/server/dgop/usage_test.go
 process	answerRequests	core/internal/server/globalshortcuts/hyprland_provider.go
 readPrevState	readPreviousState	core/internal/iconfolders/buildkey.go
 readPrevState	readPreviousState	core/internal/iconfolders/selfbuilt.go
@@ -1780,6 +1782,7 @@ splitCommaParams	splitAtComma	core/internal/keybinds/providers/hyprland.go
 splitLuaKeyVal	splitLuaKeyValue	core/internal/windowrules/providers/hyprland_parser.go
 stringParam	stringValue	core/internal/server/firewall/helper.go
 ufwSpecParams	ufwRuleValues	core/internal/server/firewall/ufw.go
+v	variant	core/internal/server/drives/drives_test.go
 validateTestConnectionParams	validateConnection	core/internal/server/cups/test_connection.go
 validateTestConnectionParams	validateConnection	core/internal/server/cups/test_connection_test.go
 writePrevState	writePreviousState	core/internal/iconfolders/buildkey.go
