@@ -25270,6 +25270,13 @@
     "comment": "welcome window, %1 is a city"
   },
   {
+    "term": "The weather service does not answer. Beonux tries again by itself.",
+    "translation": "",
+    "context": "The weather service does not answer. Beonux tries again by itself.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "The window settings have an error",
     "translation": "",
     "context": "The window settings have an error",

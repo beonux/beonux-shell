@@ -773,7 +773,8 @@ Singleton {
             latitude: lat,
             longitude: lon
         };
-        root.weather.loading = true;
+        // Only the first question, and one that a person asks, shows a ring. Later tries are made quietly.
+        root.showLoading(root.lastFetchError === "");
         const token = ++root._weatherSerial;
         root._weatherRequestId = DMSService.sendRequest("weather.get", {
             "latitude": lat,
@@ -827,6 +828,7 @@ Singleton {
 
     function forceRefresh() {
         root.lastFetchTime = 0; // Reset throttle
+        root.lastFetchError = "";
         fetchWeather();
     }
 
@@ -848,18 +850,23 @@ Singleton {
 
     property string lastFetchError: ""
 
+    // A change inside the object would tell nobody, and the ring would turn for ever.
+    function showLoading(loading) {
+        if (root.weather.loading !== loading)
+            root.weather = Object.assign({}, root.weather, {
+                loading: loading
+            });
+    }
+
     function handleWeatherFailure(reason) {
-        if (reason)
-            root.lastFetchError = reason;
+        root.lastFetchError = reason || "no output from fetcher";
+        root.showLoading(false);
         root.retryAttempts++;
         if (root.retryAttempts < root.maxRetryAttempts) {
             retryTimer.start();
         } else {
             root.retryAttempts = 0;
-            log.warn("Weather fetch failed:", root.lastFetchError || "no output from fetcher");
-            if (!root.weather.available) {
-                root.weather.loading = false;
-            }
+            log.warn("Weather fetch failed:", root.lastFetchError);
             const backoffDelay = Math.min(60000 * Math.pow(2, persistentRetryCount), 300000);
             persistentRetryCount++;
             persistentRetryTimer.interval = backoffDelay;
@@ -1055,9 +1062,6 @@ Singleton {
         running: false
         repeat: false
         onTriggered: {
-            if (!root.weather.available) {
-                root.weather.loading = true;
-            }
             root.fetchWeather();
         }
     }

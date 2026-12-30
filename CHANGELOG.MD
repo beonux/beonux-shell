@@ -1,4 +1,8 @@
 # beonux shell 0.0.1 (unreleased)
+- A text field and a switch look and measure as in every app of Beonux. A field says inside what belongs there, and the
+  one with a fault has a thick red line. A question has no x: "Cancel" and Escape leave it.
+- The ring of the weather stops when the service refuses, and the page says so in plain words. It turned for ever beside
+  "openmeteo: HTTP 429".
 - A window of the desktop has no buttons for closing or for its size: its handle does that, and Escape closes it.
 - The pill of a window has six dots to move it by, plain words, and room for a finger on each. "Width" is new.
 - Buttons have one height, one corner and one size of words. All but the main one have a line around them.

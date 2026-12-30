@@ -208,7 +208,7 @@ DDialog {
             maximumWidth: root.actionWidth
             wrapText: true
             text: I18n.tr("Cancel")
-            variant: "text"
+            variant: "tonal"
             onClicked: root.cancelAuth()
         },
         DButton {

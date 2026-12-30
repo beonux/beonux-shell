@@ -7122,6 +7122,9 @@
   "No weather data available": {
     "No weather data available": "Aucune donnée météo disponible"
   },
+  "The weather service does not answer. Beonux tries again by itself.": {
+    "The weather service does not answer. Beonux tries again by itself.": "Le service météo ne répond pas. Beonux réessaie automatiquement."
+  },
   "No widgets": {
     "No widgets": "Aucun widget"
   },

@@ -660,7 +660,7 @@
   {
     "term": "%1 not available or disabled - cannot apply %2 colors",
     "context": "%1 not available or disabled - cannot apply %2 colors",
-    "reference": "Common/Theme.qml:2286, Common/Theme.qml:2309",
+    "reference": "Common/Theme.qml:2287, Common/Theme.qml:2310",
     "comment": "error toast, %1 is matugen, %2 is GTK or Qt",
     "tags": [
       "shell"
@@ -669,7 +669,7 @@
   {
     "term": "%1 not found",
     "context": "%1 not found",
-    "reference": "Common/Theme.qml:1558, Services/KeybindsService.qml:671, Modules/Settings/PluginBrowser.qml:1738, Modules/Settings/KeybindsTab.qml:462, Modules/Settings/Widgets/IncludeSetupBanner.qml:14, Modules/Settings/Widgets/ConfigInclude.qml:67",
+    "reference": "Common/Theme.qml:1559, Services/KeybindsService.qml:671, Modules/Settings/PluginBrowser.qml:1738, Modules/Settings/KeybindsTab.qml:462, Modules/Settings/Widgets/IncludeSetupBanner.qml:14, Modules/Settings/Widgets/ConfigInclude.qml:67",
     "comment": "missing program, %1 is a program name | plugin dependency missing, %1 is a program name",
     "tags": [
       "settings",
@@ -4184,7 +4184,7 @@
   {
     "term": "Balanced",
     "context": "Balanced",
-    "reference": "Common/Theme.qml:1869, Modules/ProcessList/SystemView.qml:101, Modules/Settings/WellbeingBreaksTab.qml:14, Modules/Settings/MotionTab.qml:126, Modules/Settings/Widgets/IslandMotionCard.qml:28",
+    "reference": "Common/Theme.qml:1870, Modules/ProcessList/SystemView.qml:101, Modules/Settings/WellbeingBreaksTab.qml:14, Modules/Settings/MotionTab.qml:126, Modules/Settings/Widgets/IslandMotionCard.qml:28",
     "comment": "power profile option",
     "tags": [
       "settings",
@@ -6079,7 +6079,7 @@
   {
     "term": "Check your internet connection and try again.",
     "context": "Check your internet connection and try again.",
-    "reference": "Services/SystemUpdateService.qml:315",
+    "reference": "Services/SystemUpdateService.qml:315, Modules/DDash/WeatherTab.qml:346",
     "comment": "",
     "tags": [
       "shell"
@@ -10606,7 +10606,7 @@
   {
     "term": "Dynamic colors parse error: %1",
     "context": "Dynamic colors parse error: %1",
-    "reference": "Common/Theme.qml:2573",
+    "reference": "Common/Theme.qml:2574",
     "comment": "error toast, %1 is the error message",
     "tags": [
       "shell"
@@ -11638,7 +11638,7 @@
   {
     "term": "Failed to apply %1 colors",
     "context": "Failed to apply %1 colors",
-    "reference": "Common/Theme.qml:2300, Common/Theme.qml:2329",
+    "reference": "Common/Theme.qml:2301, Common/Theme.qml:2330",
     "comment": "error toast, %1 is GTK or Qt",
     "tags": [
       "shell"
@@ -12073,7 +12073,7 @@
   {
     "term": "Failed to read theme file: %1",
     "context": "Failed to read theme file: %1",
-    "reference": "Common/Theme.qml:2538",
+    "reference": "Common/Theme.qml:2539",
     "comment": "error toast, %1 is the error message",
     "tags": [
       "shell"
@@ -13902,7 +13902,7 @@
   {
     "term": "GTK colors applied successfully",
     "context": "GTK colors applied successfully",
-    "reference": "Common/Theme.qml:2296",
+    "reference": "Common/Theme.qml:2297",
     "comment": "",
     "tags": [
       "shell"
@@ -16360,7 +16360,7 @@
   {
     "term": "Install the %1 package for dynamic theming",
     "context": "Install the %1 package for dynamic theming",
-    "reference": "Common/Theme.qml:1558",
+    "reference": "Common/Theme.qml:1559",
     "comment": "matugen installation hint, %1 is the package name",
     "tags": [
       "shell"
@@ -16597,7 +16597,7 @@
   {
     "term": "Invalid JSON format: %1",
     "context": "Invalid JSON format: %1",
-    "reference": "Common/Theme.qml:2524, Modules/Settings/WallpaperFoldersTab.qml:1105, Modules/Settings/WallpaperColorsTab.qml:785",
+    "reference": "Common/Theme.qml:2525, Modules/Settings/WallpaperFoldersTab.qml:1105, Modules/Settings/WallpaperColorsTab.qml:785",
     "comment": "custom theme file error toast, %1 is the error message",
     "tags": [
       "settings",
@@ -23995,7 +23995,7 @@
   {
     "term": "Performance",
     "context": "Performance",
-    "reference": "Modals/ProcessListModal.qml:262, Common/Theme.qml:1871, Modules/ProcessList/SystemView.qml:99, Modules/Settings/WallpaperColorsTab.qml:743",
+    "reference": "Modals/ProcessListModal.qml:262, Common/Theme.qml:1872, Modules/ProcessList/SystemView.qml:99, Modules/Settings/WallpaperColorsTab.qml:743",
     "comment": "power profile option",
     "tags": [
       "settings",
@@ -24823,7 +24823,7 @@
   {
     "term": "Power Saver",
     "context": "Power Saver",
-    "reference": "Common/Theme.qml:1867, Modules/ProcessList/SystemView.qml:97",
+    "reference": "Common/Theme.qml:1868, Modules/ProcessList/SystemView.qml:97",
     "comment": "power profile option",
     "tags": [
       "shell"
@@ -25668,7 +25668,7 @@
   {
     "term": "Qt colors applied successfully",
     "context": "Qt colors applied successfully",
-    "reference": "Common/Theme.qml:2327",
+    "reference": "Common/Theme.qml:2328",
     "comment": "",
     "tags": [
       "shell"
@@ -26224,7 +26224,7 @@
   {
     "term": "Refresh Weather",
     "context": "Refresh Weather",
-    "reference": "Modules/DDash/WeatherTab.qml:26, Modules/DDash/WeatherTab.qml:355",
+    "reference": "Modules/DDash/WeatherTab.qml:26, Modules/DDash/WeatherTab.qml:356",
     "comment": "",
     "tags": [
       "shell"
@@ -29184,7 +29184,7 @@
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Services/SystemUpdateService.qml:232, Services/SystemUpdateService.qml:437, Services/AppSearchService.qml:495, Services/AppSearchService.qml:776, Modals/Settings/SettingsModal.qml:244, Modals/DLauncherV2/Controller.qml:424, Modals/Clipboard/ClipboardActions.qml:50, Modules/DDash/WeatherTab.qml:32, Modules/DDash/WeatherTab.qml:360, Modules/DDash/WallpaperTab.qml:226, Modules/DDash/DDashPopout.qml:712, Modules/DDash/DashRegistry.qml:254, Modules/DDash/WellbeingTab.qml:23, Modules/Settings/NetworkTailscaleTab.qml:367, Modules/Settings/ThemeSurfacesTab.qml:463, Modules/Settings/PluginSettingsPage.qml:249, Modules/Settings/PluginsHubHeader.qml:837, Modules/Settings/DockWidgetsTab.qml:231, Modules/OSD/OsdDetailSheet.qml:61, Modules/Notepad/NotepadTextEditor.qml:955, Modules/Dock/DockEditChrome.qml:65, Modules/Dock/DockTrashContextMenu.qml:43, Modules/ControlCenter/Details/VpnDetailContent.qml:136, Modules/ControlCenter/Models/WidgetModel.qml:236, Modules/ControlCenter/Widgets/CcSettingsButton.qml:15, Modules/DBar/Popouts/BatteryPopoutContent.qml:451, Modules/DBar/Popouts/BatteryHero.qml:125, Modules/Notifications/Center/NotificationShortcutSlot.qml:50, Modules/Notifications/Center/NotificationShortcutSheet.qml:88",
+    "reference": "Services/SystemUpdateService.qml:232, Services/SystemUpdateService.qml:437, Services/AppSearchService.qml:495, Services/AppSearchService.qml:776, Modals/Settings/SettingsModal.qml:244, Modals/DLauncherV2/Controller.qml:424, Modals/Clipboard/ClipboardActions.qml:50, Modules/DDash/WeatherTab.qml:32, Modules/DDash/WeatherTab.qml:361, Modules/DDash/WallpaperTab.qml:226, Modules/DDash/DDashPopout.qml:712, Modules/DDash/DashRegistry.qml:254, Modules/DDash/WellbeingTab.qml:23, Modules/Settings/NetworkTailscaleTab.qml:367, Modules/Settings/ThemeSurfacesTab.qml:463, Modules/Settings/PluginSettingsPage.qml:249, Modules/Settings/PluginsHubHeader.qml:837, Modules/Settings/DockWidgetsTab.qml:231, Modules/OSD/OsdDetailSheet.qml:61, Modules/Notepad/NotepadTextEditor.qml:955, Modules/Dock/DockEditChrome.qml:65, Modules/Dock/DockTrashContextMenu.qml:43, Modules/ControlCenter/Details/VpnDetailContent.qml:136, Modules/ControlCenter/Models/WidgetModel.qml:236, Modules/ControlCenter/Widgets/CcSettingsButton.qml:15, Modules/DBar/Popouts/BatteryPopoutContent.qml:451, Modules/DBar/Popouts/BatteryHero.qml:125, Modules/Notifications/Center/NotificationShortcutSlot.qml:50, Modules/Notifications/Center/NotificationShortcutSheet.qml:88",
     "comment": "battery popout button that opens the battery settings page | settings window title | wallpaper folder menu option",
     "tags": [
       "settings",
@@ -32912,6 +32912,15 @@
     ]
   },
   {
+    "term": "The weather service does not answer. Beonux tries again by itself.",
+    "context": "The weather service does not answer. Beonux tries again by itself.",
+    "reference": "Modules/DDash/WeatherTab.qml:346",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "The window settings have an error",
     "context": "The window settings have an error",
     "reference": "Services/NiriService.qml:255",
@@ -32969,7 +32978,7 @@
   {
     "term": "Theme worker failed (%1)",
     "context": "Theme worker failed (%1)",
-    "reference": "Common/Theme.qml:2492",
+    "reference": "Common/Theme.qml:2493",
     "comment": "error toast, %1 is a process exit code",
     "tags": [
       "shell"
@@ -32978,7 +32987,7 @@
   {
     "term": "Theme worker failed to start",
     "context": "Theme worker failed to start",
-    "reference": "Common/Theme.qml:2088",
+    "reference": "Common/Theme.qml:2089",
     "comment": "error toast, the dms binary could not be launched",
     "tags": [
       "shell"
@@ -34403,7 +34412,7 @@
   {
     "term": "Unknown",
     "context": "Unknown",
-    "reference": "Common/Theme.qml:1873, Services/WeatherService.qml:235, Services/WeatherService.qml:805, Services/WeatherService.qml:889, Services/WeatherService.qml:890, Services/WeatherService.qml:931, Services/WeatherService.qml:932, Services/WeatherService.qml:967, Services/WeatherService.qml:968, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
+    "reference": "Common/Theme.qml:1874, Services/WeatherService.qml:235, Services/WeatherService.qml:805, Services/WeatherService.qml:889, Services/WeatherService.qml:890, Services/WeatherService.qml:931, Services/WeatherService.qml:932, Services/WeatherService.qml:967, Services/WeatherService.qml:968, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
     "comment": "battery status | power profile option | process network value that could not be measured | unknown author",
     "tags": [
       "settings",
@@ -35883,7 +35892,7 @@
   {
     "term": "Wallpaper processing failed - check wallpaper path",
     "context": "Wallpaper processing failed - check wallpaper path",
-    "reference": "Common/Theme.qml:1562",
+    "reference": "Common/Theme.qml:1563",
     "comment": "wallpaper error",
     "tags": [
       "shell"

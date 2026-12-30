@@ -30,3 +30,33 @@ test("no service of the shell asks for an address without encryption", () => {
     for (const name of services)
         assert.doesNotMatch(read(`Services/${name}`), /"http:\/\/(?!localhost|127\.)\w/, name);
 });
+
+/// The service with only what it needs to tell that it is loading; its screen redraws when "weather" is another object.
+function service() {
+    const redrawn = [];
+    let weather = { available: false, loading: true };
+    const root = {
+        lastFetchError: "", retryAttempts: 0, maxRetryAttempts: 3, persistentRetryCount: 0,
+        get weather() { return weather; },
+        set weather(value) { weather = value; redrawn.push(value.loading); }
+    };
+    const timer = () => ({ start() {} });
+    const state = vm.createContext({ root, log: { warn() {} }, retryTimer: timer(), persistentRetryTimer: timer(), persistentRetryCount: 0 });
+    for (const name of ["showLoading", "handleWeatherFailure"])
+        vm.runInContext(`root.${name} = ${body(read("Services/WeatherService.qml"), name).trim().replace(`function ${name}`, "function")}`, state);
+    return { root, redrawn };
+}
+
+test("the ring of the weather stops as soon as the service refuses", () => {
+    const { root, redrawn } = service();
+    root.handleWeatherFailure("openmeteo: HTTP 429");
+    assert.deepEqual(redrawn, [false]);
+    root.showLoading(root.lastFetchError === "");
+    root.handleWeatherFailure("");
+    assert.deepEqual(redrawn, [false], "a later try shows no ring");
+    assert.notEqual(root.lastFetchError, "");
+});
+
+test("the weather page tells no error in the words of a machine", () => {
+    assert.doesNotMatch(read("Modules/DDash/WeatherTab.qml"), /subtitle: WeatherService\.lastFetchError\n/);
+});

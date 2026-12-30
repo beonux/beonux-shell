@@ -342,7 +342,8 @@ Item {
         CcEmptyState {
             iconName: "cloud_off"
             title: I18n.tr("No weather data available")
-            subtitle: WeatherService.lastFetchError
+            // What went wrong is in the log, in the words of the service. A person needs to know what happens next.
+            subtitle: WeatherService.lastFetchError === "" ? "" : NetworkService.networkStatus === "disconnected" ? I18n.tr("Check your internet connection and try again.") : I18n.tr("The weather service does not answer. Beonux tries again by itself.")
         }
 
         Row {

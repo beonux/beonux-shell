@@ -1364,12 +1364,13 @@ Singleton {
     readonly property real sliderHandleHeightL: 68
     readonly property real sliderTrackHeightXL: 96
     readonly property real sliderHandleHeightXL: 108
-    readonly property real switchTrackWidth: 52
-    readonly property real switchTrackHeight: 32
-    readonly property real switchOutlineWidth: 2
+    // The switch and the field of Beonux, as in all its apps (CONTROLS.md of beonux-common).
+    readonly property real switchTrackWidth: 42
+    readonly property real switchTrackHeight: 26
+    readonly property real switchOutlineWidth: 1
     readonly property real switchThumbUnselected: 16
-    readonly property real switchThumbSelected: 24
-    readonly property real switchThumbPressed: 28
+    readonly property real switchThumbSelected: 20
+    readonly property real switchThumbPressed: 22
     readonly property real sliderStopSize: 4
     readonly property real sliderTickSize: 3
     readonly property real menuItemHeight: Math.max(40, smallestTarget)
@@ -1441,8 +1442,8 @@ Singleton {
     readonly property real launcherScreenMargin: 100
 
     readonly property real fieldDefaultWidth: 200
-    readonly property real fieldHeight: Math.round(fontSizeMedium * 3) + densityStepS
-    readonly property real fieldHeightLarge: 48 + densityStepS
+    readonly property real fieldHeight: Math.max(34, smallestTarget)
+    readonly property real fieldHeightLarge: fieldHeight
     readonly property real outlinedFieldLabelLineHeight: 16
     readonly property real textEditHeight: Math.round(fontSizeMedium * 8)
     readonly property real tooltipMaxWidth: 300

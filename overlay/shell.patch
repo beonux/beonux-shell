@@ -585,7 +585,17 @@
  }
 --- a/DCommon/Widgets/DToggle.qml
 +++ b/DCommon/Widgets/DToggle.qml
-@@ -212,7 +212,6 @@ FocusScope {
+@@ -47,6 +47,9 @@
+         focusPolicy: Qt.ClickFocus
+         Accessible.ignored: toggle.Accessible.ignored
+         anchors.fill: parent
++        // A finger has its room around the switch, and nothing moves for it.
++        anchors.topMargin: Math.min(0, (parent.height - (Style.theme?.smallestTarget ?? 0)) / 2)
++        anchors.bottomMargin: anchors.topMargin
+         enabled: toggle.enabled && !toggle.toggling
+         checkable: true
+         checked: toggle.checked
+@@ -212,7 +215,6 @@
              DIcon {
                  anchors.centerIn: parent
                  anchors.alignWhenCentered: false
@@ -948,3 +958,92 @@
      scale: (enableScaleAnimation && pressed) ? Style.pressScale : 1.0
      Accessible.role: Accessible.Button
      Accessible.name: text || tooltipText || iconName
+--- a/DCommon/Widgets/DTextField.qml
++++ b/DCommon/Widgets/DTextField.qml
+@@ -46,15 +46,19 @@
+     readonly property bool composing: textInput.inputMethodComposing || imeSink.inputMethodComposing
+     readonly property string preeditText: imeShielded ? imeSink.preeditText : textInput.preeditText
+     property bool usePopupTransparency: !Style.isFloatingWindow(root)
+-    property color backgroundColor: Style.chipSurface
+-    property color focusedBorderColor: expressive ? Style.focusRingColor : Style.primary
+-    property color normalBorderColor: expressive ? Style.outlineMedium : outlined ? Style.outline : Style.outlineVariant
++    property color backgroundColor: expressive ? Style.chipSurface : Style.surfaceContainerHigh
++    property color focusedBorderColor: expressive ? Style.focusRingColor : Style.surfaceText
++    property color normalBorderColor: expressive ? Style.outlineMedium : Style.outline
+     property color placeholderColor: Style.onSurfaceVariant
+     property bool hidePlaceholderOnFocus: true
+     property real borderWidth: expressive ? Style.layerOutlineWidth : Style.outlineWidth
+     property real focusedBorderWidth: expressive ? (Style.focusRingWidth > 0 ? Math.max(Style.outlineWidth, Style.focusRingWidth) : Style.layerOutlineWidth) : Style.outlineWidthFocused
+-    property real cornerRadius: expressive ? Style.cornerRadiusXL : Style.cornerRadiusXS
+-    property real controlHeight: expressive ? Style.buttonHeightM : Style.iconButtonSize
++    // The controls of Beonux: a ground, a corner of 8, 34 high to see and 44 for a finger. What belongs in the field
++    // stands inside, and goes when somebody types.
++    readonly property real errorBorderWidth: 3
++    readonly property color ground: Style.foregroundColor(backgroundColor, !usePopupTransparency)
++    property real cornerRadius: expressive ? Style.cornerRadiusXL : Style.spacingS
++    property real controlHeight: expressive ? Style.buttonHeightM : Style.fieldHeight
+     property real fieldHeight: Style.fieldHeight
+     property bool expressive: false
+     property bool morph: false
+@@ -148,17 +152,17 @@
+     }
+
+     readonly property real labelBandHeight: Math.round(Style.fontSizeSmall * 1.4) + Style.spacingXS * 2
+-    readonly property bool labelFloated: root.alwaysFloatLabel || root.inputFocused || text.length > 0 || root.composing
++    readonly property bool labelFloated: false
+     readonly property real labelProgress: Math.max(0, Math.min(1, labelMotion.value))
+-    readonly property real containerTop: outlined && labelText ? Style.outlinedFieldLabelLineHeight / 2 : 0
++    readonly property real containerTop: 0
+     readonly property string shownPlaceholderText: expressive && labelText ? labelText : placeholderText
+     readonly property string shownSupportingText: supportingText || (expressive && labelText ? placeholderText : "")
+     readonly property real supportingHeight: shownSupportingText ? supportingLabel.implicitHeight + Style.spacingXS : 0
+     readonly property real containerHeight: height - containerTop - supportingHeight
+-    readonly property bool placeholderVisible: textInput.text.length === 0 && !root.composing && (outlined ? (!labelText || labelFloated) : expressive || !hidePlaceholderOnFocus || !root.inputFocused)
++    readonly property bool placeholderVisible: textInput.text.length === 0 && !root.composing && (outlined ? !labelText : expressive || !hidePlaceholderOnFocus || !root.inputFocused)
+     readonly property color outlineTargetColor: !enabled ? Style.onSurface_12 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : root.inputFocused ? focusedBorderColor : fieldHover.hovered ? Style.onSurface : normalBorderColor
+-    readonly property real outlineStrokeWidth: !enabled ? borderWidth : borderWidth + (focusedBorderWidth - borderWidth) * Math.max(0, Math.min(1, strokeMotion.value))
+-    readonly property color labelTargetColor: !enabled ? Style.onSurface_38 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : root.inputFocused ? Style.primary : fieldHover.hovered ? Style.onSurface : Style.onSurfaceVariant
++    readonly property real outlineStrokeWidth: !enabled ? borderWidth : isError ? errorBorderWidth : borderWidth + (focusedBorderWidth - borderWidth) * Math.max(0, Math.min(1, strokeMotion.value))
++    readonly property color labelTargetColor: !enabled ? Style.onSurface_38 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : Style.onSurfaceVariant
+
+     width: Style.fieldDefaultWidth
+     implicitHeight: outlined ? Math.max(controlHeight, textInput.contentHeight + topPadding + bottomPadding) + containerTop + supportingHeight : expressive ? controlHeight + supportingHeight : fieldHeight + (labelText ? labelBandHeight : 0)
+@@ -166,7 +170,7 @@
+     radius: cornerRadius
+     color: outlined || expressive ? "transparent" : Style.foregroundColor(backgroundColor, !usePopupTransparency)
+     border.color: isError ? Style.error : root.inputFocused ? focusedBorderColor : normalBorderColor
+-    border.width: outlined || expressive ? 0 : root.inputFocused || isError ? focusedBorderWidth : borderWidth
++    border.width: outlined || expressive ? 0 : isError ? errorBorderWidth : root.inputFocused ? focusedBorderWidth : borderWidth
+
+     Component.onCompleted: {
+         labelMotion.snapTo(labelFloated ? 1 : 0);
+@@ -262,7 +266,7 @@
+         y: root.containerTop - parent.y
+         width: root.width
+         height: root.containerHeight
+-        color: "transparent"
++        color: root.enabled ? root.ground : "transparent"
+         radius: root.cornerRadius
+         border.color: root.outlineColor
+         border.width: root.outlineStrokeWidth
+@@ -432,7 +436,7 @@
+         implicitWidth: labelGlyph.width * textScale
+         width: implicitWidth
+         height: root.outlined ? root.font.pixelSize + Style.spacingS + (Style.outlinedFieldLabelLineHeight - root.font.pixelSize - Style.spacingS) * root.labelProgress : Style.outlinedFieldLabelLineHeight
+-        visible: root.labelText !== "" && !root.expressive
++        visible: root.labelText !== "" && !root.expressive && !(root.outlined && (textInput.text.length > 0 || root.composing))
+
+         StyledText {
+             id: labelGlyph
+--- a/DCommon/Widgets/DDialog.qml
++++ b/DCommon/Widgets/DDialog.qml
+@@ -213,7 +213,8 @@
+                 horizontalPadding: root.nativeWindow ? -1 : 0
+                 verticalPadding: root.nativeWindow ? Style.windowInset : 0
+                 closeEnabled: root.closeEnabled
+-                closeVisible: root.nativeWindow
++                // Beonux: Cancel and Escape leave a question, and no window has an x.
++                closeVisible: false
+                 onCloseRequested: root.rejected()
+             }
+
