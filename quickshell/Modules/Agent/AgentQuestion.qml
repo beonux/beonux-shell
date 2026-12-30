@@ -15,10 +15,11 @@ PanelWindow {
     id: root
 
     required property var agent
+    readonly property bool uses: Agent.uses(agent)
     readonly property int targetHeight: Math.max(Theme.buttonHeightS, Theme.smallestTarget)
 
-    function answer(yes) {
-        NiriService.send(Agent.answer(agent, yes));
+    function answer(yes, use) {
+        NiriService.send(Agent.answer(agent, yes, use));
     }
 
     screen: Quickshell.screens.find(s => s.name === NiriService.currentOutput) ?? Quickshell.screens[0]
@@ -42,7 +43,7 @@ PanelWindow {
     FocusScope {
         anchors.fill: parent
         focus: true
-        Keys.onEscapePressed: root.answer(false)
+        Keys.onEscapePressed: root.answer(false, false)
 
         Rectangle {
             anchors.fill: parent
@@ -64,7 +65,7 @@ PanelWindow {
             spacing: Theme.spacingM
 
             DIcon {
-                name: "visibility"
+                name: root.uses ? "mouse" : "visibility"
                 size: Theme.iconSizeLarge
                 color: Theme.primary
             }
@@ -73,7 +74,7 @@ PanelWindow {
                 width: parent.width
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-                text: I18n.tr("%1 wants to see your screen", "question about an agent, %1 is its name").arg(root.agent.name)
+                text: (root.uses ? I18n.tr("%1 wants to use your computer", "question about an agent, %1 is its name") : I18n.tr("%1 wants to see your screen", "question about an agent, %1 is its name")).arg(root.agent.name)
                 font.pixelSize: Theme.fontSizeXLarge
                 font.weight: Theme.fontWeightMedium
                 color: Theme.surfaceText
@@ -83,7 +84,7 @@ PanelWindow {
                 width: parent.width
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-                text: I18n.tr("It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.")
+                text: root.uses ? I18n.tr("It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.") : I18n.tr("It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.")
                 font.pixelSize: Theme.fontSizeMedium
                 color: Theme.surfaceText
             }
@@ -97,10 +98,35 @@ PanelWindow {
                 color: Theme.surfaceVariantText
             }
 
-            Row {
-                anchors.right: parent.right
+            // Long words in another language go to a second line.
+            Flow {
+                width: parent.width
+                layoutDirection: Qt.RightToLeft
                 topPadding: Theme.spacingS
                 spacing: Theme.spacingS
+
+                DButton {
+                    id: all
+                    visible: root.uses
+                    text: I18n.tr("Allow Use")
+                    variant: "tonal"
+                    buttonHeight: root.targetHeight
+                    enabled: !read.running
+                    KeyNavigation.tab: no
+                    KeyNavigation.left: yes
+                    onClicked: root.answer(true, true)
+                }
+                DButton {
+                    id: yes
+                    text: root.uses ? I18n.tr("Only Look") : I18n.tr("Allow Looking")
+                    variant: "tonal"
+                    buttonHeight: root.targetHeight
+                    enabled: !read.running
+                    KeyNavigation.tab: root.uses ? all : no
+                    KeyNavigation.left: no
+                    KeyNavigation.right: root.uses ? all : null
+                    onClicked: root.answer(true, false)
+                }
 
                 DButton {
                     id: no
@@ -110,17 +136,7 @@ PanelWindow {
                     KeyNavigation.tab: yes
                     KeyNavigation.right: yes
                     Component.onCompleted: forceActiveFocus(Qt.TabFocusReason)
-                    onClicked: root.answer(false)
-                }
-                DButton {
-                    id: yes
-                    text: I18n.tr("Allow Looking")
-                    variant: "tonal"
-                    buttonHeight: root.targetHeight
-                    enabled: !read.running
-                    KeyNavigation.tab: no
-                    KeyNavigation.left: no
-                    onClicked: root.answer(true)
+                    onClicked: root.answer(false, false)
                 }
             }
         }

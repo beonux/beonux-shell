@@ -12566,7 +12566,8 @@
     "Saved": "Enregistré"
   },
   "question about an agent, %1 is its name": {
-    "%1 wants to see your screen": "%1 souhaite voir votre écran"
+    "%1 wants to see your screen": "%1 souhaite voir votre écran",
+    "%1 wants to use your computer": "%1 souhaite utiliser votre ordinateur"
   },
   "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": {
     "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes jusqu’à ce que vous l’arrêtiez. Il ne peut ni cliquer ni écrire. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
@@ -12584,7 +12585,8 @@
     "%1 waits": "%1 attend"
   },
   "an agent, %1 is its name": {
-    "%1 sees your screen": "%1 voit votre écran"
+    "%1 sees your screen": "%1 voit votre écran",
+    "%1 uses your computer": "%1 utilise votre ordinateur"
   },
   "Continue": {
     "Continue": "Continuer"
@@ -12600,5 +12602,14 @@
   },
   "button on a message, no more messages of this app for a while": {
     "Quiet for 1 hour": "En sourdine pendant 1 heure"
+  },
+  "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": {
+    "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes, y cliquera et y écrira jusqu’à ce que vous l’arrêtiez. Il ne peut utiliser ni les terminaux, ni les mots de passe, ni Paramètres système. Il attend dès que vous touchez quelque chose. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
+  },
+  "Allow Use": {
+    "Allow Use": "Autoriser l’utilisation"
+  },
+  "Only Look": {
+    "Only Look": "Voir seulement"
   }
 }

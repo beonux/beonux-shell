@@ -679,6 +679,13 @@
     "comment": "share of a filesystem in use, e.g. 61% used"
   },
   {
+    "term": "%1 uses your computer",
+    "translation": "",
+    "context": "%1 uses your computer",
+    "reference": "",
+    "comment": "an agent, %1 is its name"
+  },
+  {
     "term": "%1 variants",
     "translation": "",
     "context": "%1 variants",
@@ -710,6 +717,13 @@
     "term": "%1 wants to see your screen",
     "translation": "",
     "context": "%1 wants to see your screen",
+    "reference": "",
+    "comment": "question about an agent, %1 is its name"
+  },
+  {
+    "term": "%1 wants to use your computer",
+    "translation": "",
+    "context": "%1 wants to use your computer",
     "reference": "",
     "comment": "question about an agent, %1 is its name"
   },
@@ -1846,6 +1860,13 @@
     "context": "Allow TLS 1.0 and 1.1",
     "reference": "",
     "comment": "802.1X advanced option"
+  },
+  {
+    "term": "Allow Use",
+    "translation": "",
+    "context": "Allow Use",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Allow critical",
@@ -12810,6 +12831,13 @@
     "comment": ""
   },
   {
+    "term": "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
+    "translation": "",
+    "context": "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Italic",
     "translation": "",
     "context": "Italic",
@@ -17176,6 +17204,13 @@
     "context": "Online",
     "reference": "",
     "comment": "Tailscale filter: all online devices | process filter: only processes with internet connections"
+  },
+  {
+    "term": "Only Look",
+    "translation": "",
+    "context": "Only Look",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Only continue if you recognize this server certificate fingerprint.",

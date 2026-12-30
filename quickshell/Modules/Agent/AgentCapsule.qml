@@ -44,14 +44,14 @@ PanelWindow {
 
             DIcon {
                 anchors.verticalCenter: parent.verticalCenter
-                name: Agent.waits(root.agent) ? "pause" : "visibility"
+                name: Agent.waits(root.agent) ? "pause" : Agent.uses(root.agent) ? "mouse" : "visibility"
                 size: Theme.iconSizeSmall
                 color: Agent.waits(root.agent) ? Theme.surfaceText : Theme.warning
             }
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
                 textFormat: Text.PlainText
-                text: (Agent.waits(root.agent) ? I18n.tr("%1 waits", "an agent that may not see the screen now, %1 is its name") : I18n.tr("%1 sees your screen", "an agent, %1 is its name")).arg(root.agent.name)
+                text: (Agent.waits(root.agent) ? I18n.tr("%1 waits", "an agent that may not see the screen now, %1 is its name") : Agent.uses(root.agent) ? I18n.tr("%1 uses your computer", "an agent, %1 is its name") : I18n.tr("%1 sees your screen", "an agent, %1 is its name")).arg(root.agent.name)
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.surfaceText
             }

@@ -877,6 +877,15 @@
     ]
   },
   {
+    "term": "%1 uses your computer",
+    "context": "%1 uses your computer",
+    "reference": "Modules/Agent/AgentCapsule.qml:54",
+    "comment": "an agent, %1 is its name",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "%1 variants",
     "context": "%1 variants",
     "reference": "Modules/Settings/ThemeBrowser.qml:95",
@@ -915,7 +924,16 @@
   {
     "term": "%1 wants to see your screen",
     "context": "%1 wants to see your screen",
-    "reference": "Modules/Agent/AgentQuestion.qml:76",
+    "reference": "Modules/Agent/AgentQuestion.qml:77",
+    "comment": "question about an agent, %1 is its name",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "%1 wants to use your computer",
+    "context": "%1 wants to use your computer",
+    "reference": "Modules/Agent/AgentQuestion.qml:77",
     "comment": "question about an agent, %1 is its name",
     "tags": [
       "shell"
@@ -2382,7 +2400,7 @@
   {
     "term": "Allow Looking",
     "context": "Allow Looking",
-    "reference": "Modules/Agent/AgentQuestion.qml:117",
+    "reference": "Modules/Agent/AgentQuestion.qml:121",
     "comment": "",
     "tags": [
       "shell"
@@ -2393,6 +2411,15 @@
     "context": "Allow TLS 1.0 and 1.1",
     "reference": "Modules/Network/EnterpriseAuthForm.qml:432",
     "comment": "802.1X advanced option",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Allow Use",
+    "context": "Allow Use",
+    "reference": "Modules/Agent/AgentQuestion.qml:111",
+    "comment": "",
     "tags": [
       "shell"
     ]
@@ -10143,7 +10170,7 @@
   {
     "term": "Don't Allow",
     "context": "Don't Allow",
-    "reference": "Modules/Agent/AgentQuestion.qml:108",
+    "reference": "Modules/Agent/AgentQuestion.qml:134",
     "comment": "",
     "tags": [
       "shell"
@@ -16662,7 +16689,16 @@
   {
     "term": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
     "context": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
-    "reference": "Modules/Agent/AgentQuestion.qml:86",
+    "reference": "Modules/Agent/AgentQuestion.qml:87",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
+    "context": "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
+    "reference": "Modules/Agent/AgentQuestion.qml:87",
     "comment": "",
     "tags": [
       "shell"
@@ -22362,6 +22398,15 @@
     "comment": "Tailscale filter: all online devices | process filter: only processes with internet connections",
     "tags": [
       "settings",
+      "shell"
+    ]
+  },
+  {
+    "term": "Only Look",
+    "context": "Only Look",
+    "reference": "Modules/Agent/AgentQuestion.qml:121",
+    "comment": "",
+    "tags": [
       "shell"
     ]
   },
@@ -31096,7 +31141,7 @@
   {
     "term": "Started by %1",
     "context": "Started by %1",
-    "reference": "Modules/Settings/AutoStartTab.qml:517, Modules/Agent/AgentQuestion.qml:95",
+    "reference": "Modules/Settings/AutoStartTab.qml:517, Modules/Agent/AgentQuestion.qml:96",
     "comment": "autostart settings, what launches the entries at login | question about an agent, %1 is the file of a program",
     "tags": [
       "settings",

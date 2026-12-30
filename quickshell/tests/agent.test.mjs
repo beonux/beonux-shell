@@ -16,18 +16,27 @@ test("a question and the stop button are never there without an agent", () => {
 });
 
 test("the window manager is told what the person chose", () => {
-    assert.deepEqual(plain(Agent.answer(agent("asked"), false)), { BeonuxAgent: { Answer: { serial: 3, yes: false } } });
+    const said = (yes, use) => ({ BeonuxAgent: { Answer: { serial: 3, yes, use } } });
+    assert.deepEqual(plain(Agent.answer(agent("asked"), false)), said(false, false));
+    assert.deepEqual(plain(Agent.answer(agent("asked"), true, false)), said(true, false));
+    assert.deepEqual(plain(Agent.answer(agent("asked"), true, true)), said(true, true));
     assert.deepEqual(plain([Agent.stop, Agent.goOn]), [{ BeonuxAgent: "Stop" }, { BeonuxAgent: "Resume" }]);
 });
 
 test("no is the answer that a hasty Return or Escape gives", () => {
     const question = read("Modules/Agent/AgentQuestion.qml");
     assert.match(question, /namespace: "beonux:agent"/, "the window manager looks for this name");
-    assert.match(question, /onEscapePressed: root\.answer\(false\)/);
-    const [no, yes] = question.split("DButton {").slice(1);
-    assert.match(no, /forceActiveFocus[\s\S]*root\.answer\(false\)/);
-    assert.match(yes, /enabled: !read\.running[\s\S]*root\.answer\(true\)/);
-    assert.doesNotMatch(yes, /focus: true/);
+    assert.match(question, /onEscapePressed: root\.answer\(false, false\)/);
+    const [use, look, no] = question.split("DButton {").slice(1);
+    assert.match(no, /forceActiveFocus[\s\S]*root\.answer\(false, false\)/);
+    assert.match(look, /enabled: !read\.running[\s\S]*root\.answer\(true, false\)/);
+    assert.match(use, /visible: root\.uses[\s\S]*enabled: !read\.running[\s\S]*root\.answer\(true, true\)/);
+    for (const yes of [use, look])
+        assert.doesNotMatch(yes, /focus: true/);
+});
+
+test("clicking is offered only to an agent that asked for it", () => {
+    assert.deepEqual([null, agent("asked"), { ...agent("asked"), use: false }, { ...agent("asked"), use: true }].map(Agent.uses), [false, false, false, true]);
 });
 
 test("a name that an agent chose is shown as plain text", () => {
