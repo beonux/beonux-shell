@@ -1384,3 +1384,62 @@ func TestCopyOfABrowserExtensionStaysOutOfHistory(t *testing.T) {
 		})
 	}
 }
+
+func TestTheSecondFormIsTheWordsOfAPictureOrTheFormatOfAText(t *testing.T) {
+	m := &Manager{}
+	for _, tt := range []struct {
+		first, second string
+		mimes         []string
+	}{
+		{"text/plain;charset=utf-8", "text/html", []string{"text/html", "text/plain;charset=utf-8"}},
+		{"UTF8_STRING", "text/html", []string{"UTF8_STRING", "text/html"}},
+		{"text/plain", "", []string{"text/plain"}},
+		{"image/png", "text/plain", []string{"image/png", "text/html", "text/plain"}},
+		{"text/uri-list", "", []string{"text/uri-list", "text/html"}},
+		{"text/plain", "", []string{"text/plain", "text/html", "x-special/gnome-copied-files"}},
+	} {
+		assert.Equal(t, tt.second, m.secondForm(tt.first, tt.mimes), tt.first)
+	}
+}
+
+func TestAFormattedTextStaysReadableAndKeepsItsFormat(t *testing.T) {
+	m := newTestManagerWithDB(t)
+	formatted := []byte("<p>Hello <strong>world</strong></p>")
+	m.storeClipboardEntry([]byte("Hello world"), "text/plain;charset=utf-8", formatted, "text/html")
+
+	history := m.History()
+	require.Len(t, history, 1)
+	assert.Equal(t, "Hello world", history[0].Preview)
+	entry, err := m.Entry(history[0].ID)
+	require.NoError(t, err)
+	assert.Equal(t, formatted, entry.AltData)
+	assert.Equal(t, "text/html", entry.AltMimeType)
+
+	text, err := m.PasteText()
+	require.NoError(t, err)
+	assert.Equal(t, "Hello world", text)
+	words, mime := textOnlyPayload(entry)
+	assert.Equal(t, "Hello world", string(words))
+	assert.Equal(t, "text/plain;charset=utf-8", mime)
+}
+
+func TestTheCodeOfAFormattedTextIsNotKeptTwice(t *testing.T) {
+	m := newTestManagerWithDB(t)
+	code := []byte("<p>Hello</p>")
+	m.storeClipboardEntry(code, "text/plain", code, "text/html")
+
+	history := m.History()
+	require.Len(t, history, 1)
+	assert.Empty(t, history[0].AltMimeType)
+}
+
+func TestATextThatIsEditedLosesItsOldFormat(t *testing.T) {
+	m := newTestManagerWithDB(t)
+	m.storeClipboardEntry([]byte("Hello"), "text/plain", []byte("<b>Hello</b>"), "text/html")
+
+	_ = m.EditEntry(t.Context(), m.History()[0].ID, "Goodbye")
+	entry, err := m.Entry(m.History()[0].ID)
+	require.NoError(t, err)
+	assert.Equal(t, "Goodbye", string(entry.Data))
+	assert.Empty(t, entry.AltMimeType)
+}

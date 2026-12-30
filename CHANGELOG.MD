@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- A text from the clipboard history keeps its bold, its links and its lists where the app can use them. "Paste as text"
+  leaves them out (idea of Dux Shell pull request 4582, written anew without its reader for web pages).
 - One click on the bell of a new message keeps its app quiet for an hour. The menu of its messages in the message centre undoes it.
 - A version of Beonux that did not start well on this computer is not offered again. The one after it is.
 - A message has a fine edge, so you see where it ends when it lies on a window of the same colour.

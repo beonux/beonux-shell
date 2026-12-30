@@ -444,10 +444,7 @@ func (m *Manager) bindDataDevice() bool {
 		}
 		w.Close()
 
-		altMime := ""
-		if m.isImageMimeType(preferredMime) && !slices.Contains(mimes, "x-special/gnome-copied-files") {
-			altMime = selectAltTextMimeType(mimes)
-		}
+		altMime := m.secondForm(preferredMime, mimes)
 		store := m.unlessFromExtension(typedOffer, mimes)
 		if altMime == "" {
 			go store(r, preferredMime, nil, "")
@@ -603,6 +600,11 @@ func (m *Manager) storeClipboardEntry(data []byte, mimeType string, altData []by
 			data = imgData
 			mimeType = imgMime
 		}
+	}
+
+	// Some programs give the code of a formatted text as plain text too. That is one form, not two.
+	if altMime == htmlMimeType && bytes.Equal(altData, data) {
+		altData, altMime = nil, ""
 	}
 
 	entry := m.buildEntry(data, mimeType)
@@ -877,6 +879,22 @@ var altTextMimeTypes = []string{
 	"UTF8_STRING",
 	"STRING",
 	"TEXT",
+}
+
+const htmlMimeType = "text/html"
+
+// The form that is kept beside the first one: the words of a picture, or the bold and the links of a text.
+func (m *Manager) secondForm(first string, mimes []string) string {
+	switch {
+	case slices.Contains(mimes, "x-special/gnome-copied-files"):
+		return ""
+	case m.isImageMimeType(first):
+		return selectAltTextMimeType(mimes)
+	case slices.Contains(altTextMimeTypes, first) && slices.Contains(mimes, htmlMimeType):
+		return htmlMimeType
+	default:
+		return ""
+	}
 }
 
 func selectAltTextMimeType(mimes []string) string {
@@ -2269,7 +2287,7 @@ func (m *Manager) EntryToFiles(entry *Entry) []string {
 // A uri-list is served as plain paths because browsers treat any uri-list
 // offer as dropped files, which text-only editors paste as nothing.
 func textOnlyPayload(entry *Entry) ([]byte, string) {
-	if entry.AltMimeType != "" {
+	if entry.AltMimeType != "" && entry.AltMimeType != htmlMimeType {
 		return entry.AltData, entry.AltMimeType
 	}
 	if entry.MimeType != "text/uri-list" {
