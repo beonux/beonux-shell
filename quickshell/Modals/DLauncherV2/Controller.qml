@@ -247,9 +247,9 @@ Item {
         if (searchMode === "dmenu") {
             _endDmenuSession();
             if (!dmenuDisableHistory)
-                SessionData.addLauncherHistory(searchQuery, explicitQuerySession);
+                remember();
         } else {
-            SessionData.addLauncherHistory(searchQuery, explicitQuerySession);
+            remember();
         }
         _cancelSearch();
         selectedFlatIndex = -1;
@@ -3076,6 +3076,12 @@ Item {
         executeItem(selectedItem, true, newInstance);
     }
 
+    // The history keeps what a person looked for. What they asked Beonux AI is nobody's to keep.
+    function remember() {
+        if (!Found.isQuestion(searchQuery, activePluginId, PluginService.pluginTrigger("beonuxAI")))
+            SessionData.addLauncherHistory(searchQuery, explicitQuerySession);
+    }
+
     // What a person typed that nothing here is called, as a question to Beonux AI.
     readonly property string question: activePluginId ? "" : Found.question(searchMode, searchQuery, PluginService.pluginTrigger("beonuxAI"))
 
@@ -3106,7 +3112,7 @@ Item {
         }
 
         if (!keepsOpen(item) && (searchMode !== "dmenu" || !dmenuDisableHistory))
-            SessionData.addLauncherHistory(searchQuery, explicitQuerySession);
+            remember();
 
         if (item.type === "plugin_browse") {
             var browsePluginId = item.data?.pluginId;
