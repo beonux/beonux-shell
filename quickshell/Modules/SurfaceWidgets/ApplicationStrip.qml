@@ -658,7 +658,7 @@ Item {
     readonly property var pointerButton: mixedStrip?.hoveredButton ?? hoveredButton
     property Item previewButton: null
     readonly property bool previewOpen: previewButton !== null
-    readonly property bool previewAllowed: surfaceContext.live && !surfaceContext.editMode && draggedIndex < 0 && !(contextMenu?.visible ?? false)
+    readonly property bool previewAllowed: surfaceContext.live && !surfaceContext.editMode && draggedIndex < 0 && !(contextMenu?.visible ?? false) && !NiriService.inOverview
     readonly property Item previewTarget: {
         if (!previewAllowed)
             return null;

@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- Escape closes the menu of the dock, and so does any press beside it. The small pictures of windows step aside while all
+  windows are shown.
 - The menu of an app in the dock shows all of its windows side by side, when it has more than one. Hold the icon, or
   press the right button of the mouse.
 - Six known faults in Go and in one of its libraries are out. A bad website or server could have used up memory or
