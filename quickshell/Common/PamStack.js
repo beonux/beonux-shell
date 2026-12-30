@@ -196,3 +196,8 @@ function fingerprintProbeState(exitCode, output, pamFprintDetected) {
         return "missing_pam_support";
     return pamFprintDetected ? "probe_failed" : "missing_pam_support";
 }
+
+// Whether this person has a key in the file that pam_u2f reads: one line each, their name first.
+function hasSecurityKey(text, person) {
+    return !!person && String(text || "").split("\n").some(line => line.startsWith(person + ":") && line.length > person.length + 1);
+}

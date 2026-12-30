@@ -1,6 +1,7 @@
 #%PAM-1.0
+# A person without a key here is refused: never "nouserok", which would open the screen for them.
 
-auth    required    pam_u2f.so  cue nouserok timeout=10
+auth    required    pam_u2f.so  authfile=/etc/beonux/security-keys origin=pam://beonux appid=pam://beonux cue
 account required    pam_permit.so
 password required   pam_deny.so
 session required    pam_permit.so

@@ -63,9 +63,10 @@ Singleton {
     property bool pamProbeFinalized: false
 
     readonly property string homeDir: Quickshell.env("HOME") || ""
-    readonly property string u2fKeysPath: homeDir ? homeDir + "/.config/Yubico/u2f_keys" : ""
+    // Only an administrator's program writes this file, so nobody can add a key to an open session.
+    readonly property string u2fKeysPath: "/etc/beonux/security-keys"
     property bool authProbeRequested: false
-    readonly property bool homeU2fKeysDetected: u2fKeysPath !== "" && (authWatchers.item?.u2fKeys.loaded ?? false) && u2fKeysText.trim() !== ""
+    readonly property bool homeU2fKeysDetected: (authWatchers.item?.u2fKeys.loaded ?? false) && PamStack.hasSecurityKey(u2fKeysText, Quickshell.env("USER"))
     readonly property bool lockU2fCustomConfigDetected: PamStack.moduleEnabled(dankshellU2fPamText, "pam_u2f")
     readonly property bool lockU2fCustomSourceDetected: (settingsRoot?.lockU2fPamPath || "") !== "" && (authWatchers.item?.customU2fPam.loaded ?? false)
     readonly property bool greeterPamHasFprint: greeterPamStackHasModule("pam_fprintd")

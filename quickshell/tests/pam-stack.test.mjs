@@ -130,3 +130,17 @@ test("a locked account says so, with the minutes that are left", () => {
     assert.match(dialog, /text: root\.systemMessage/);
     assert.match(dialog, /labelText: root\.inputPromptLabel \|\| root\.passwordLabel/);
 });
+
+test("only a person with a key of their own is asked for it", () => {
+    const keys = "# ada AAAAAAAAAAAAAAAA 1798642800\nada:handle,public,es256,+presence\nbob:\n";
+    const has = person => pam.hasSecurityKey(keys, person);
+    assert.deepEqual([has("ada"), has("ad"), has("bob"), has("eve"), has(""), has(undefined)], [true, false, false, false, false, false]);
+    assert.equal(pam.hasSecurityKey(undefined, "ada"), false, "no file");
+});
+
+test("the lock screen never opens for a person without a key", () => {
+    const rule = readFileSync(new URL("../assets/pam/u2f", import.meta.url), "utf8").split("\n").filter(line => line.startsWith("auth"));
+    assert.equal(rule.length, 1);
+    assert.match(rule[0], /^auth +required +pam_u2f\.so .*authfile=\/etc\/beonux\/security-keys origin=pam:\/\/beonux appid=pam:\/\/beonux/);
+    assert.doesNotMatch(rule[0], /nouserok|alwaysok|openasuser/);
+});
