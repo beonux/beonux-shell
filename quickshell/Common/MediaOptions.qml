@@ -14,7 +14,8 @@ Singleton {
             albumArtBackdrop: true,
             albumArtAccent: true,
             animatedArt: false,
-            lyrics: true,
+            // It sends the names of songs to others, so a person turns it on.
+            lyrics: false,
             smoothLyrics: true
         })
 
