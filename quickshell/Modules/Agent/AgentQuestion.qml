@@ -16,6 +16,9 @@ PanelWindow {
 
     required property var agent
     readonly property bool uses: Agent.uses(agent)
+    // The question is about this one terminal, which stands in front of the other windows.
+    readonly property string terminal: Agent.terminal(agent)
+    readonly property bool offersUse: uses && terminal === ""
     readonly property int targetHeight: Math.max(Theme.buttonHeightS, Theme.smallestTarget)
 
     function answer(yes, use) {
@@ -65,7 +68,7 @@ PanelWindow {
             spacing: Theme.spacingM
 
             DIcon {
-                name: root.uses ? "mouse" : "visibility"
+                name: root.terminal !== "" ? "terminal" : root.uses ? "mouse" : "visibility"
                 size: Theme.iconSizeLarge
                 color: Theme.primary
             }
@@ -74,7 +77,7 @@ PanelWindow {
                 width: parent.width
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-                text: (root.uses ? I18n.tr("%1 wants to use your computer", "question about an agent, %1 is its name") : I18n.tr("%1 wants to see your screen", "question about an agent, %1 is its name")).arg(root.agent.name)
+                text: (root.terminal !== "" ? (root.uses ? I18n.tr("%1 wants to use a terminal", "question about an agent, %1 is its name") : I18n.tr("%1 wants to see a terminal", "question about an agent, %1 is its name")) : root.uses ? I18n.tr("%1 wants to use your computer", "question about an agent, %1 is its name") : I18n.tr("%1 wants to see your screen", "question about an agent, %1 is its name")).arg(root.agent.name)
                 font.pixelSize: Theme.fontSizeXLarge
                 font.weight: Theme.fontWeightMedium
                 color: Theme.surfaceText
@@ -84,8 +87,20 @@ PanelWindow {
                 width: parent.width
                 wrapMode: Text.Wrap
                 textFormat: Text.PlainText
-                text: root.uses ? I18n.tr("It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.") : I18n.tr("It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.")
+                text: root.terminal !== "" ? (root.uses ? I18n.tr("It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.") : I18n.tr("It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.")) : root.uses ? I18n.tr("It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.") : I18n.tr("It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.")
                 font.pixelSize: Theme.fontSizeMedium
+                color: Theme.surfaceText
+            }
+            StyledText {
+                width: parent.width
+                visible: root.terminal !== ""
+                wrapMode: Text.Wrap
+                maximumLineCount: 2
+                elide: Text.ElideRight
+                textFormat: Text.PlainText
+                text: root.terminal
+                font.pixelSize: Theme.fontSizeMedium
+                font.weight: Theme.fontWeightMedium
                 color: Theme.surfaceText
             }
             StyledText {
@@ -107,7 +122,7 @@ PanelWindow {
 
                 DButton {
                     id: all
-                    visible: root.uses
+                    visible: root.offersUse
                     text: I18n.tr("Allow Use")
                     variant: "tonal"
                     buttonHeight: root.targetHeight
@@ -118,13 +133,13 @@ PanelWindow {
                 }
                 DButton {
                     id: yes
-                    text: root.uses ? I18n.tr("Only Look") : I18n.tr("Allow Looking")
+                    text: root.terminal !== "" ? I18n.tr("Allow This Window") : root.uses ? I18n.tr("Only Look") : I18n.tr("Allow Looking")
                     variant: "tonal"
                     buttonHeight: root.targetHeight
                     enabled: !read.running
-                    KeyNavigation.tab: root.uses ? all : no
+                    KeyNavigation.tab: root.offersUse ? all : no
                     KeyNavigation.left: no
-                    KeyNavigation.right: root.uses ? all : null
+                    KeyNavigation.right: root.offersUse ? all : null
                     onClicked: root.answer(true, false)
                 }
 

@@ -721,9 +721,23 @@
     "comment": "plural, %1 is a count, %2 current page, %3 total pages"
   },
   {
+    "term": "%1 wants to see a terminal",
+    "translation": "",
+    "context": "%1 wants to see a terminal",
+    "reference": "",
+    "comment": "question about an agent, %1 is its name"
+  },
+  {
     "term": "%1 wants to see your screen",
     "translation": "",
     "context": "%1 wants to see your screen",
+    "reference": "",
+    "comment": "question about an agent, %1 is its name"
+  },
+  {
+    "term": "%1 wants to use a terminal",
+    "translation": "",
+    "context": "%1 wants to use a terminal",
     "reference": "",
     "comment": "question about an agent, %1 is its name"
   },
@@ -1867,6 +1881,13 @@
     "context": "Allow TLS 1.0 and 1.1",
     "reference": "",
     "comment": "802.1X advanced option"
+  },
+  {
+    "term": "Allow This Window",
+    "translation": "",
+    "context": "Allow This Window",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Allow Use",
@@ -12831,11 +12852,25 @@
     "comment": ""
   },
   {
+    "term": "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.",
+    "translation": "",
+    "context": "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "It runs in a terminal; restart it from there.",
     "translation": "",
     "context": "It runs in a terminal; restart it from there.",
     "reference": "",
     "comment": "toast body when restarting a terminal program"
+  },
+  {
+    "term": "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.",
+    "translation": "",
+    "context": "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
@@ -12845,9 +12880,9 @@
     "comment": ""
   },
   {
-    "term": "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
+    "term": "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
     "translation": "",
-    "context": "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
+    "context": "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
     "reference": "",
     "comment": ""
   },

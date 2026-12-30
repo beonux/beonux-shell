@@ -30,9 +30,18 @@ test("no is the answer that a hasty Return or Escape gives", () => {
     const [use, look, no] = question.split("DButton {").slice(1);
     assert.match(no, /forceActiveFocus[\s\S]*root\.answer\(false, false\)/);
     assert.match(look, /enabled: !read\.running[\s\S]*root\.answer\(true, false\)/);
-    assert.match(use, /visible: root\.uses[\s\S]*enabled: !read\.running[\s\S]*root\.answer\(true, true\)/);
+    assert.match(use, /visible: root\.offersUse[\s\S]*enabled: !read\.running[\s\S]*root\.answer\(true, true\)/);
     for (const yes of [use, look])
         assert.doesNotMatch(yes, /focus: true/);
+});
+
+test("a terminal is a question of its own, with the stop button still there", () => {
+    const about = { ...agent("asked"), terminal: "~ - fish" };
+    assert.deepEqual([null, agent("asked"), { ...agent("asked"), terminal: null }, about].map(Agent.terminal), ["", "", "", "~ - fish"]);
+    assert.deepEqual([Agent.asks(about), Agent.there(about), Agent.waits(about)], [true, true, false]);
+    const question = read("Modules/Agent/AgentQuestion.qml");
+    assert.match(question, /offersUse: uses && terminal === ""/, "one yes, for this window");
+    assert.match(question, /It can run any command as you/);
 });
 
 test("clicking is offered only to an agent that asked for it", () => {

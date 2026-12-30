@@ -12582,7 +12582,9 @@
   },
   "question about an agent, %1 is its name": {
     "%1 wants to see your screen": "%1 souhaite voir votre écran",
-    "%1 wants to use your computer": "%1 souhaite utiliser votre ordinateur"
+    "%1 wants to use your computer": "%1 souhaite utiliser votre ordinateur",
+    "%1 wants to use a terminal": "%1 souhaite utiliser un terminal",
+    "%1 wants to see a terminal": "%1 souhaite voir un terminal"
   },
   "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": {
     "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes jusqu’à ce que vous l’arrêtiez. Il ne peut ni cliquer ni écrire. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
@@ -12618,9 +12620,6 @@
   "button on a message, no more messages of this app for a while": {
     "Quiet for 1 hour": "En sourdine pendant 1 heure"
   },
-  "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": {
-    "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes, y cliquera et y écrira jusqu’à ce que vous l’arrêtiez. Il ne peut utiliser ni les terminaux, ni les mots de passe, ni Paramètres système. Il attend dès que vous touchez quelque chose. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
-  },
   "Allow Use": {
     "Allow Use": "Autoriser l’utilisation"
   },
@@ -12632,5 +12631,17 @@
   },
   "notepad, a file could not be written": {
     "Your text is still here. Try another name or folder.": "Votre texte est toujours là. Essayez un autre nom ou un autre dossier."
+  },
+  "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": {
+    "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes, y cliquera et y écrira jusqu’à ce que vous l’arrêtiez. Il redemande avant chaque terminal et ne peut utiliser ni les mots de passe ni Paramètres système. Il attend dès que vous touchez quelque chose. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
+  },
+  "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.": {
+    "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.": "Il pourra exécuter n’importe quelle commande en votre nom dans la fenêtre au premier plan, dans tous ses onglets, jusqu’à ce que vous l’arrêtiez. Ce qu’il voit est transmis à cet agent et peut quitter votre ordinateur."
+  },
+  "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.": {
+    "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.": "Il verra la fenêtre au premier plan, avec tous ses onglets, jusqu’à ce que vous l’arrêtiez. Il ne peut pas écrire. Ce qu’il voit est transmis à cet agent et peut quitter votre ordinateur."
+  },
+  "Allow This Window": {
+    "Allow This Window": "Autoriser cette fenêtre"
   }
 }

@@ -931,9 +931,27 @@
     ]
   },
   {
+    "term": "%1 wants to see a terminal",
+    "context": "%1 wants to see a terminal",
+    "reference": "Modules/Agent/AgentQuestion.qml:80",
+    "comment": "question about an agent, %1 is its name",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "%1 wants to see your screen",
     "context": "%1 wants to see your screen",
-    "reference": "Modules/Agent/AgentQuestion.qml:77",
+    "reference": "Modules/Agent/AgentQuestion.qml:80",
+    "comment": "question about an agent, %1 is its name",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "%1 wants to use a terminal",
+    "context": "%1 wants to use a terminal",
+    "reference": "Modules/Agent/AgentQuestion.qml:80",
     "comment": "question about an agent, %1 is its name",
     "tags": [
       "shell"
@@ -942,7 +960,7 @@
   {
     "term": "%1 wants to use your computer",
     "context": "%1 wants to use your computer",
-    "reference": "Modules/Agent/AgentQuestion.qml:77",
+    "reference": "Modules/Agent/AgentQuestion.qml:80",
     "comment": "question about an agent, %1 is its name",
     "tags": [
       "shell"
@@ -1104,7 +1122,7 @@
   {
     "term": "(exit %1)",
     "context": "(exit %1)",
-    "reference": "Common/I18n.qml:287, Services/GreeterService.qml:129, Services/GreeterService.qml:179, Services/GreeterService.qml:223, Services/GreeterService.qml:245, Common/settings/Processes.qml:533, Modules/Settings/GreeterTab.qml:225, Modules/Settings/GreeterTab.qml:251",
+    "reference": "Common/I18n.qml:287, Services/GreeterService.qml:129, Services/GreeterService.qml:179, Services/GreeterService.qml:223, Services/GreeterService.qml:245, Common/settings/Processes.qml:534, Modules/Settings/GreeterTab.qml:225, Modules/Settings/GreeterTab.qml:251",
     "comment": "process exit code",
     "tags": [
       "settings",
@@ -2133,7 +2151,7 @@
   {
     "term": "Administrator access is required. Press Apply changes in Settings → Greeter.",
     "context": "Administrator access is required. Press Apply changes in Settings → Greeter.",
-    "reference": "Common/settings/Processes.qml:371",
+    "reference": "Common/settings/Processes.qml:372",
     "comment": "",
     "tags": [
       "shell"
@@ -2409,7 +2427,7 @@
   {
     "term": "Allow Looking",
     "context": "Allow Looking",
-    "reference": "Modules/Agent/AgentQuestion.qml:121",
+    "reference": "Modules/Agent/AgentQuestion.qml:136",
     "comment": "",
     "tags": [
       "shell"
@@ -2425,9 +2443,18 @@
     ]
   },
   {
+    "term": "Allow This Window",
+    "context": "Allow This Window",
+    "reference": "Modules/Agent/AgentQuestion.qml:136",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Allow Use",
     "context": "Allow Use",
-    "reference": "Modules/Agent/AgentQuestion.qml:111",
+    "reference": "Modules/Agent/AgentQuestion.qml:126",
     "comment": "",
     "tags": [
       "shell"
@@ -3081,7 +3108,7 @@
   {
     "term": "Applying authentication changes...",
     "context": "Applying authentication changes...",
-    "reference": "Common/settings/Processes.qml:510",
+    "reference": "Common/settings/Processes.qml:511",
     "comment": "",
     "tags": [
       "shell"
@@ -3090,7 +3117,7 @@
   {
     "term": "Applying auto-login on startup...",
     "context": "Applying auto-login on startup...",
-    "reference": "Common/settings/Processes.qml:454",
+    "reference": "Common/settings/Processes.qml:455",
     "comment": "",
     "tags": [
       "shell"
@@ -3518,7 +3545,7 @@
   {
     "term": "Authentication changes applied",
     "context": "Authentication changes applied",
-    "reference": "Common/settings/Processes.qml:483, Modules/Settings/LockScreenTab.qml:260, Modules/Settings/LockScreenTab.qml:298",
+    "reference": "Common/settings/Processes.qml:484, Modules/Settings/LockScreenTab.qml:260, Modules/Settings/LockScreenTab.qml:298",
     "comment": "",
     "tags": [
       "settings",
@@ -3537,7 +3564,7 @@
   {
     "term": "Authentication changes need sudo. Opening terminal so you can use password or fingerprint.",
     "context": "Authentication changes need sudo. Opening terminal so you can use password or fingerprint.",
-    "reference": "Common/settings/Processes.qml:322",
+    "reference": "Common/settings/Processes.qml:323",
     "comment": "",
     "tags": [
       "shell"
@@ -3790,7 +3817,7 @@
   {
     "term": "Auto-login change needs a sync",
     "context": "Auto-login change needs a sync",
-    "reference": "Common/settings/Processes.qml:371",
+    "reference": "Common/settings/Processes.qml:372",
     "comment": "",
     "tags": [
       "shell"
@@ -3799,7 +3826,7 @@
   {
     "term": "Auto-login disabled",
     "context": "Auto-login disabled",
-    "reference": "Common/settings/Processes.qml:382",
+    "reference": "Common/settings/Processes.qml:383",
     "comment": "",
     "tags": [
       "shell"
@@ -3808,7 +3835,7 @@
   {
     "term": "Auto-login enabled",
     "context": "Auto-login enabled",
-    "reference": "Common/settings/Processes.qml:380",
+    "reference": "Common/settings/Processes.qml:381",
     "comment": "",
     "tags": [
       "shell"
@@ -4085,7 +4112,7 @@
   {
     "term": "Background authentication sync failed. Trying terminal mode.",
     "context": "Background authentication sync failed. Trying terminal mode.",
-    "reference": "Common/settings/Processes.qml:494",
+    "reference": "Common/settings/Processes.qml:495",
     "comment": "",
     "tags": [
       "shell"
@@ -9685,7 +9712,7 @@
   {
     "term": "Disabling auto-login on startup...",
     "context": "Disabling auto-login on startup...",
-    "reference": "Common/settings/Processes.qml:454",
+    "reference": "Common/settings/Processes.qml:455",
     "comment": "",
     "tags": [
       "shell"
@@ -10188,7 +10215,7 @@
   {
     "term": "Don't Allow",
     "context": "Don't Allow",
-    "reference": "Modules/Agent/AgentQuestion.qml:134",
+    "reference": "Modules/Agent/AgentQuestion.qml:149",
     "comment": "",
     "tags": [
       "shell"
@@ -16696,6 +16723,15 @@
     ]
   },
   {
+    "term": "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.",
+    "context": "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.",
+    "reference": "Modules/Agent/AgentQuestion.qml:90",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "It runs in a terminal; restart it from there.",
     "context": "It runs in a terminal; restart it from there.",
     "reference": "Modules/ProcessList/ProcessActions.qml:266",
@@ -16705,18 +16741,27 @@
     ]
   },
   {
-    "term": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
-    "context": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
-    "reference": "Modules/Agent/AgentQuestion.qml:87",
+    "term": "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.",
+    "context": "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.",
+    "reference": "Modules/Agent/AgentQuestion.qml:90",
     "comment": "",
     "tags": [
       "shell"
     ]
   },
   {
-    "term": "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
-    "context": "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
-    "reference": "Modules/Agent/AgentQuestion.qml:87",
+    "term": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
+    "context": "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.",
+    "reference": "Modules/Agent/AgentQuestion.qml:90",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
+    "context": "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.",
+    "reference": "Modules/Agent/AgentQuestion.qml:90",
     "comment": "",
     "tags": [
       "shell"
@@ -22422,7 +22467,7 @@
   {
     "term": "Only Look",
     "context": "Only Look",
-    "reference": "Modules/Agent/AgentQuestion.qml:121",
+    "reference": "Modules/Agent/AgentQuestion.qml:136",
     "comment": "",
     "tags": [
       "shell"
@@ -31186,7 +31231,7 @@
   {
     "term": "Started by %1",
     "context": "Started by %1",
-    "reference": "Modules/Settings/AutoStartTab.qml:517, Modules/Agent/AgentQuestion.qml:96",
+    "reference": "Modules/Settings/AutoStartTab.qml:517, Modules/Agent/AgentQuestion.qml:111",
     "comment": "autostart settings, what launches the entries at login | question about an agent, %1 is the file of a program",
     "tags": [
       "settings",
@@ -32408,7 +32453,7 @@
   {
     "term": "Terminal fallback failed. Install one of the supported terminal emulators or run '%1' manually.",
     "context": "Terminal fallback failed. Install one of the supported terminal emulators or run '%1' manually.",
-    "reference": "Services/GreeterService.qml:223, Services/GreeterService.qml:245, Common/settings/Processes.qml:533",
+    "reference": "Services/GreeterService.qml:223, Services/GreeterService.qml:245, Common/settings/Processes.qml:534",
     "comment": "terminal fallback status, %1 is a command",
     "tags": [
       "shell"
@@ -32417,7 +32462,7 @@
   {
     "term": "Terminal opened. Complete authentication there; it will close automatically when done.",
     "context": "Terminal opened. Complete authentication there; it will close automatically when done.",
-    "reference": "Services/GreeterService.qml:239, Common/settings/Processes.qml:529",
+    "reference": "Services/GreeterService.qml:239, Common/settings/Processes.qml:530",
     "comment": "",
     "tags": [
       "shell"
@@ -36841,7 +36886,7 @@
   {
     "term": "You'll enter your password at the greeter after the next reboot.",
     "context": "You'll enter your password at the greeter after the next reboot.",
-    "reference": "Common/settings/Processes.qml:382",
+    "reference": "Common/settings/Processes.qml:383",
     "comment": "",
     "tags": [
       "shell"
@@ -36850,7 +36895,7 @@
   {
     "term": "You'll skip the greeter password after the next reboot. The lock screen and signing out still require your password.",
     "context": "You'll skip the greeter password after the next reboot. The lock screen and signing out still require your password.",
-    "reference": "Common/settings/Processes.qml:380",
+    "reference": "Common/settings/Processes.qml:381",
     "comment": "",
     "tags": [
       "shell"

@@ -8,9 +8,14 @@ function asks(agent) {
     return agent?.state === "asked";
 }
 
-// Whether an agent has a yes: it works, or it waits because the person uses the computer.
+// The terminal that the question is about: its title. Empty when it is about the whole desktop.
+function terminal(agent) {
+    return agent?.terminal ?? "";
+}
+
+// Whether an agent has a yes: it works, it waits because the person uses the computer, or it asks for a terminal too.
 function there(agent) {
-    return agent?.state === "working" || agent?.state === "paused";
+    return agent?.state === "working" || agent?.state === "paused" || asks(agent) && terminal(agent) !== "";
 }
 
 function waits(agent) {

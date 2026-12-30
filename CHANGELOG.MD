@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- An agent asks before it sees or uses a terminal, for each window anew. The question says what a yes means: it can run
+  any command as you.
 - Light and dark can follow the sun, with a wallpaper for each. The night light goes down to deep red. When no place was
   chosen, both take the sun of the city of the time zone. The night light took that of London.
 - Escape closes the menu of the dock, and so does any press beside it. The small pictures of windows step aside while all
