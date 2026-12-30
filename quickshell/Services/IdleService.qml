@@ -106,7 +106,8 @@ Singleton {
         const connected = screens.some(screen => !_knownScreens.includes(screen));
         const disconnected = _knownScreens.some(screen => !screens.includes(screen));
         _knownScreens = screens;
-        if (!monitorsOff)
+        // Our window manager keeps a screen that connects dark until a person comes. From here it could go dark under their hands.
+        if (!monitorsOff || CompositorService.isNiri)
             return;
         if (disconnected && _hotplugPowerOffSent) {
             _hotplugPowerOffSent = false;
