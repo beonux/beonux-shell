@@ -245,8 +245,10 @@ Card {
     }
 
     onLiveChanged: {
-        if (live)
-            CalendarService.retryDankCalendar();
+        if (!live)
+            return;
+        CalendarService.retryDankCalendar();
+        CalendarService.refresh();
     }
 
     onSelectedDateChanged: {
@@ -438,10 +440,17 @@ Card {
             NavButton {
                 id: addEventButton
                 anchors.right: parent.right
-                iconName: "add"
-                visible: root.canCreate
-                Accessible.name: I18n.tr("New event")
-                onClicked: root.openEditor(null)
+                iconName: root.canCreate ? "add" : "open_in_new"
+                visible: root.canCreate || CalendarService.isBeonuxActive
+                Accessible.name: root.canCreate ? I18n.tr("New event") : I18n.tr("Open Calendar")
+                onClicked: {
+                    if (root.canCreate) {
+                        root.openEditor(null);
+                        return;
+                    }
+                    PopoutService.closeDankDash();
+                    CalendarService.openCalendar();
+                }
             }
         }
     }

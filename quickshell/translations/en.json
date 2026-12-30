@@ -841,7 +841,7 @@
   {
     "term": "%1 tasks",
     "context": "%1 tasks",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:428",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:430",
     "comment": "task count next to a date, %1 is the number of tasks",
     "tags": [
       "shell"
@@ -1168,7 +1168,7 @@
   {
     "term": "1 task",
     "context": "1 task",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:428",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:430",
     "comment": "task count next to a date",
     "tags": [
       "shell"
@@ -1786,7 +1786,7 @@
   {
     "term": "Add a task...",
     "context": "Add a task...",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:693",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:702",
     "comment": "placeholder in the new-task input field",
     "tags": [
       "shell"
@@ -5357,7 +5357,7 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "DMSShell.qml:373, DMSShell.qml:397, Modals/BluetoothPairingModal.qml:269, Modals/WorkspaceRenameModal.qml:90, Modals/GlobalShortcutsModal.qml:138, Modals/PolkitAuthContent.qml:210, Modals/WifiPasswordModal.qml:87, Modules/ProfileCaptureBar.qml:74, Modals/Common/ConfirmModal.qml:14, Modals/Common/ConfirmModal.qml:32, Modals/Common/ConfirmDialogOverlay.qml:13, Modals/Common/ConfirmDialogOverlay.qml:36, Modals/Common/InputModal.qml:17, Modals/Common/InputModal.qml:28, Modals/Common/InputModal.qml:41, Modals/DLauncherV2/AppEditView.qml:325, Modals/Clipboard/ClipboardEditor.qml:290, Modules/ProcessList/ProcessActionDialog.qml:77, Modules/Settings/WindowRuleEditorDialog.qml:886, Modules/Settings/WeatherSettingsTab.qml:248, Modules/Settings/DockHubHeader.qml:121, Modules/Settings/BarHubHeader.qml:177, Modules/Settings/KeybindEditorDialog.qml:716, Modules/Settings/NetworkWifiConnectTab.qml:74, Modules/Settings/PluginUpdatesDialog.qml:156, Modules/Settings/NetworkHotspotTab.qml:365, Modules/Settings/NetworkTailscaleAddTab.qml:71, Modules/Settings/SoftwareUpdatesTab.qml:209, Modules/Settings/PluginBrowser.qml:799, Modules/Settings/PluginBrowser.qml:883, Modules/Settings/Fcitx5Tab.qml:229, Modules/Settings/WallpaperFoldersTab.qml:272, Modules/Settings/ThemeBrowser.qml:248, Modules/Settings/WallpaperColorsTab.qml:183, Modules/Settings/NotificationRuleEditorDialog.qml:109, Modules/Settings/GreeterTab.qml:37, Modules/Settings/GreeterTab.qml:49, Modules/Settings/GreeterTab.qml:167, Modules/Settings/PrinterTab.qml:177, Modules/Settings/PrinterTab.qml:692, Modules/Settings/NetworkConnectionsTab.qml:162, Modules/Settings/DisplayConfigTab.qml:228, Modules/Settings/DisplayConfigTab.qml:250, Modules/Settings/DisplayConfigTab.qml:298, Modules/Markup/MarkupOverlay.qml:613, Modules/SystemUpdate/SystemUpdatePanel.qml:431, Modules/DDash/Overview/CalendarOverviewCard.qml:1000, Modules/DDash/Overview/CalendarEventEditor.qml:251, Modules/Settings/BarWidgetOptions/ClockOptions.qml:280, Modules/Settings/Widgets/SettingsShortcutDialog.qml:112, Modules/Settings/Widgets/SettingsPositionDialog.qml:81, Modules/Settings/Widgets/ThemePackManager.qml:83, Modules/Settings/Widgets/ThemePackManager.qml:95, Modules/Settings/Widgets/SettingsRenameDialog.qml:79, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:142, Modules/ControlCenter/Details/VpnProfileDelegate.qml:94, Modules/ControlCenter/Details/VpnProfileDelegate.qml:95",
+    "reference": "DMSShell.qml:373, DMSShell.qml:397, Modals/BluetoothPairingModal.qml:269, Modals/WorkspaceRenameModal.qml:90, Modals/GlobalShortcutsModal.qml:138, Modals/PolkitAuthContent.qml:210, Modals/WifiPasswordModal.qml:87, Modules/ProfileCaptureBar.qml:74, Modals/Common/ConfirmModal.qml:14, Modals/Common/ConfirmModal.qml:32, Modals/Common/ConfirmDialogOverlay.qml:13, Modals/Common/ConfirmDialogOverlay.qml:36, Modals/Common/InputModal.qml:17, Modals/Common/InputModal.qml:28, Modals/Common/InputModal.qml:41, Modals/DLauncherV2/AppEditView.qml:325, Modals/Clipboard/ClipboardEditor.qml:290, Modules/ProcessList/ProcessActionDialog.qml:77, Modules/Settings/WindowRuleEditorDialog.qml:886, Modules/Settings/WeatherSettingsTab.qml:248, Modules/Settings/DockHubHeader.qml:121, Modules/Settings/BarHubHeader.qml:177, Modules/Settings/KeybindEditorDialog.qml:716, Modules/Settings/NetworkWifiConnectTab.qml:74, Modules/Settings/PluginUpdatesDialog.qml:156, Modules/Settings/NetworkHotspotTab.qml:365, Modules/Settings/NetworkTailscaleAddTab.qml:71, Modules/Settings/SoftwareUpdatesTab.qml:209, Modules/Settings/PluginBrowser.qml:799, Modules/Settings/PluginBrowser.qml:883, Modules/Settings/Fcitx5Tab.qml:229, Modules/Settings/WallpaperFoldersTab.qml:272, Modules/Settings/ThemeBrowser.qml:248, Modules/Settings/WallpaperColorsTab.qml:183, Modules/Settings/NotificationRuleEditorDialog.qml:109, Modules/Settings/GreeterTab.qml:37, Modules/Settings/GreeterTab.qml:49, Modules/Settings/GreeterTab.qml:167, Modules/Settings/PrinterTab.qml:177, Modules/Settings/PrinterTab.qml:692, Modules/Settings/NetworkConnectionsTab.qml:162, Modules/Settings/DisplayConfigTab.qml:228, Modules/Settings/DisplayConfigTab.qml:250, Modules/Settings/DisplayConfigTab.qml:298, Modules/Markup/MarkupOverlay.qml:613, Modules/SystemUpdate/SystemUpdatePanel.qml:431, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:251, Modules/Settings/BarWidgetOptions/ClockOptions.qml:280, Modules/Settings/Widgets/SettingsShortcutDialog.qml:112, Modules/Settings/Widgets/SettingsPositionDialog.qml:81, Modules/Settings/Widgets/ThemePackManager.qml:83, Modules/Settings/Widgets/ThemePackManager.qml:95, Modules/Settings/Widgets/SettingsRenameDialog.qml:79, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:142, Modules/ControlCenter/Details/VpnProfileDelegate.qml:94, Modules/ControlCenter/Details/VpnProfileDelegate.qml:95",
     "comment": "cancel a pending VPN connection | cancel hotspot editing action | screenshot draw, closes without capturing",
     "tags": [
       "settings",
@@ -9069,7 +9069,7 @@
   {
     "term": "Delete",
     "context": "Delete",
-    "reference": "Modals/MuxModal.qml:456, Modals/Clipboard/ClipboardEntry.qml:200, Modals/Clipboard/ClipboardKeyboardHints.qml:63, Modals/Clipboard/ClipboardContextMenu.qml:52, Modules/Settings/Fcitx5StructItemRow.qml:67, Modules/Settings/ProfileDeleteConfirm.qml:15, Modules/Settings/NetworkVpnTab.qml:108, Modules/Settings/UsersTab.qml:167, Modules/Settings/KeybindRow.qml:92, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:154, Modules/Settings/WallpaperFoldersTab.qml:269, Modules/Settings/WallpaperFoldersTab.qml:271, Modules/Settings/PrinterTab.qml:515, Modules/Settings/PrinterTab.qml:520, Modules/Settings/PrinterTab.qml:740, Modules/Settings/PrinterTab.qml:745, Modules/Settings/DisplayConfigTab.qml:241, Modules/Settings/DesktopWidgetsTab.qml:173, Modules/Notepad/NotepadTextEditor.qml:1171, Modules/DDash/Overview/CalendarEventDetail.qml:199, Modules/DDash/Overview/CalendarOverviewCard.qml:1000, Modules/Settings/DisplayConfig/OutputCard.qml:71, Modules/Settings/Widgets/SettingsSwatchGrid.qml:165, Modules/Settings/Widgets/SettingsDeleteButton.qml:14, Modules/Settings/Widgets/MaterialWallpaperPresets.qml:118, Modules/Settings/Widgets/SettingsKeyList.qml:62, Modules/ControlCenter/Details/VpnDetailContent.qml:63, Modules/ControlCenter/Details/VpnProfileDelegate.qml:131",
+    "reference": "Modals/MuxModal.qml:456, Modals/Clipboard/ClipboardEntry.qml:200, Modals/Clipboard/ClipboardKeyboardHints.qml:63, Modals/Clipboard/ClipboardContextMenu.qml:52, Modules/Settings/Fcitx5StructItemRow.qml:67, Modules/Settings/ProfileDeleteConfirm.qml:15, Modules/Settings/NetworkVpnTab.qml:108, Modules/Settings/UsersTab.qml:167, Modules/Settings/KeybindRow.qml:92, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:154, Modules/Settings/WallpaperFoldersTab.qml:269, Modules/Settings/WallpaperFoldersTab.qml:271, Modules/Settings/PrinterTab.qml:515, Modules/Settings/PrinterTab.qml:520, Modules/Settings/PrinterTab.qml:740, Modules/Settings/PrinterTab.qml:745, Modules/Settings/DisplayConfigTab.qml:241, Modules/Settings/DesktopWidgetsTab.qml:173, Modules/Notepad/NotepadTextEditor.qml:1171, Modules/DDash/Overview/CalendarEventDetail.qml:199, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/Settings/DisplayConfig/OutputCard.qml:71, Modules/Settings/Widgets/SettingsSwatchGrid.qml:165, Modules/Settings/Widgets/SettingsDeleteButton.qml:14, Modules/Settings/Widgets/MaterialWallpaperPresets.qml:118, Modules/Settings/Widgets/SettingsKeyList.qml:62, Modules/ControlCenter/Details/VpnDetailContent.qml:63, Modules/ControlCenter/Details/VpnProfileDelegate.qml:131",
     "comment": "verb, delete button and confirm action",
     "tags": [
       "settings",
@@ -10525,7 +10525,7 @@
   {
     "term": "Dux Calendar isn't installed",
     "context": "Dux Calendar isn't installed",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:325",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:327",
     "comment": "",
     "tags": [
       "shell"
@@ -10534,7 +10534,7 @@
   {
     "term": "Dux Calendar isn't running",
     "context": "Dux Calendar isn't running",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:325",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:327",
     "comment": "",
     "tags": [
       "shell"
@@ -10660,7 +10660,7 @@
   {
     "term": "Edit",
     "context": "Edit",
-    "reference": "Modals/Clipboard/ClipboardEntry.qml:183, Modals/Clipboard/ClipboardKeyboardHints.qml:55, Modals/Clipboard/ClipboardContextMenu.qml:46, Modules/DDash/DashPageTitle.qml:26, Modules/DDash/DashSheetHandle.qml:25, Modules/Settings/NetworkWifiTab.qml:407, Modules/Settings/NetworkWifiTab.qml:600, Modules/Settings/KeybindRow.qml:76, Modules/Settings/NetworkCellularTab.qml:271, Modules/Settings/NetworkHotspotTab.qml:374, Modules/Settings/NetworkEthernetTab.qml:198, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:133, Modules/Settings/DDashTab.qml:209, Modules/Settings/GlobalShortcutRow.qml:47, Modules/Settings/ProfileCard.qml:145, Modules/DDash/Overview/CalendarEventDetail.qml:209, Modules/DDash/Overview/CalendarOverviewCard.qml:1020, Modules/Settings/BarWidgetOptions/ClockOptions.qml:147, Modules/Settings/Widgets/SettingsKeyList.qml:52, Modules/ControlCenter/Details/VpnProfileDelegate.qml:107, Modules/ControlCenter/Details/VpnProfileDelegate.qml:108, Modules/ControlCenter/Details/NetworkDetail.qml:169, Modules/ControlCenter/Details/NetworkDetail.qml:205, Modules/ControlCenter/Models/WidgetModel.qml:263",
+    "reference": "Modals/Clipboard/ClipboardEntry.qml:183, Modals/Clipboard/ClipboardKeyboardHints.qml:55, Modals/Clipboard/ClipboardContextMenu.qml:46, Modules/DDash/DashPageTitle.qml:26, Modules/DDash/DashSheetHandle.qml:25, Modules/Settings/NetworkWifiTab.qml:407, Modules/Settings/NetworkWifiTab.qml:600, Modules/Settings/KeybindRow.qml:76, Modules/Settings/NetworkCellularTab.qml:271, Modules/Settings/NetworkHotspotTab.qml:374, Modules/Settings/NetworkEthernetTab.qml:198, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:133, Modules/Settings/DDashTab.qml:209, Modules/Settings/GlobalShortcutRow.qml:47, Modules/Settings/ProfileCard.qml:145, Modules/DDash/Overview/CalendarEventDetail.qml:209, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/Settings/BarWidgetOptions/ClockOptions.qml:147, Modules/Settings/Widgets/SettingsKeyList.qml:52, Modules/ControlCenter/Details/VpnProfileDelegate.qml:107, Modules/ControlCenter/Details/VpnProfileDelegate.qml:108, Modules/ControlCenter/Details/NetworkDetail.qml:169, Modules/ControlCenter/Details/NetworkDetail.qml:205, Modules/ControlCenter/Models/WidgetModel.qml:263",
     "comment": "edit hotspot action",
     "tags": [
       "settings",
@@ -17298,7 +17298,7 @@
   {
     "term": "Launch",
     "context": "Launch",
-    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:117, Modals/DLauncherV2/Controller.qml:2184, Modals/DLauncherV2/Controller.qml:2871, Modules/Settings/LauncherTab.qml:361, Modules/DDash/Overview/CalendarOverviewCard.qml:335",
+    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:117, Modals/DLauncherV2/Controller.qml:2184, Modals/DLauncherV2/Controller.qml:2871, Modules/Settings/LauncherTab.qml:361, Modules/DDash/Overview/CalendarOverviewCard.qml:337",
     "comment": "verb, start an application",
     "tags": [
       "settings",
@@ -18704,7 +18704,7 @@
   {
     "term": "Mark complete",
     "context": "Mark complete",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:911",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:920",
     "comment": "",
     "tags": [
       "shell"
@@ -18713,7 +18713,7 @@
   {
     "term": "Mark incomplete",
     "context": "Mark incomplete",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:911",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:920",
     "comment": "",
     "tags": [
       "shell"
@@ -20388,7 +20388,7 @@
   {
     "term": "New event",
     "context": "New event",
-    "reference": "Modules/DDash/OverviewTab.qml:244, Modules/DDash/Overview/CalendarOverviewCard.qml:443",
+    "reference": "Modules/DDash/OverviewTab.qml:244, Modules/DDash/Overview/CalendarOverviewCard.qml:445",
     "comment": "",
     "tags": [
       "shell"
@@ -20461,7 +20461,7 @@
   {
     "term": "Next",
     "context": "Next",
-    "reference": "Widgets/MediaTransportButton.qml:68, Modules/Settings/WallpaperCyclingTab.qml:180, Modules/OSD/MediaPlaybackContent.qml:147, Modules/OSD/MediaPlaybackContent.qml:278, Modules/Lock/LockStatusRow.qml:232, Modules/Notepad/NotepadSettings.qml:266, Modules/Notepad/NotepadTextEditor.qml:471, Modules/DDash/Weather/WeatherForecastWidget.qml:100, Modules/DDash/Overview/CalendarOverviewCard.qml:397, Modules/DDash/Overview/CalendarEventEditor.qml:173, Modules/DDash/Wellbeing/WeeklyChart.qml:186, Modules/DBar/Popouts/BatteryHistoryChart.qml:155",
+    "reference": "Widgets/MediaTransportButton.qml:68, Modules/Settings/WallpaperCyclingTab.qml:180, Modules/OSD/MediaPlaybackContent.qml:147, Modules/OSD/MediaPlaybackContent.qml:278, Modules/Lock/LockStatusRow.qml:232, Modules/Notepad/NotepadSettings.qml:266, Modules/Notepad/NotepadTextEditor.qml:471, Modules/DDash/Weather/WeatherForecastWidget.qml:100, Modules/DDash/Overview/CalendarOverviewCard.qml:399, Modules/DDash/Overview/CalendarEventEditor.qml:173, Modules/DDash/Wellbeing/WeeklyChart.qml:186, Modules/DBar/Popouts/BatteryHistoryChart.qml:155",
     "comment": "",
     "tags": [
       "settings",
@@ -20965,7 +20965,7 @@
   {
     "term": "No events",
     "context": "No events",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:627",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:636",
     "comment": "calendar agenda empty state for selected day",
     "tags": [
       "shell"
@@ -22536,6 +22536,15 @@
     "comment": "settings: button that opens the bar Appearance tab",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Open Calendar",
+    "context": "Open Calendar",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:445",
+    "comment": "",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -25069,7 +25078,7 @@
   {
     "term": "Previous",
     "context": "Previous",
-    "reference": "Widgets/MediaTransportButton.qml:64, Modules/Settings/WallpaperCyclingTab.qml:168, Modules/OSD/MediaPlaybackContent.qml:114, Modules/OSD/MediaPlaybackContent.qml:244, Modules/Lock/LockStatusRow.qml:179, Modules/Notepad/NotepadSettings.qml:270, Modules/Notepad/NotepadTextEditor.qml:460, Modules/DDash/Weather/WeatherForecastWidget.qml:84, Modules/DDash/Overview/CalendarOverviewCard.qml:362, Modules/DDash/Overview/CalendarEventEditor.qml:167, Modules/DDash/Wellbeing/WeeklyChart.qml:176, Modules/DBar/Popouts/BatteryHistoryChart.qml:139",
+    "reference": "Widgets/MediaTransportButton.qml:64, Modules/Settings/WallpaperCyclingTab.qml:168, Modules/OSD/MediaPlaybackContent.qml:114, Modules/OSD/MediaPlaybackContent.qml:244, Modules/Lock/LockStatusRow.qml:179, Modules/Notepad/NotepadSettings.qml:270, Modules/Notepad/NotepadTextEditor.qml:460, Modules/DDash/Weather/WeatherForecastWidget.qml:84, Modules/DDash/Overview/CalendarOverviewCard.qml:364, Modules/DDash/Overview/CalendarEventEditor.qml:167, Modules/DDash/Wellbeing/WeeklyChart.qml:176, Modules/DBar/Popouts/BatteryHistoryChart.qml:139",
     "comment": "button going to the previous track, page, day, month or match",
     "tags": [
       "settings",
@@ -27663,7 +27672,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:332, Modals/Clipboard/ClipboardEditor.qml:302, Modals/Clipboard/ClipboardEditor.qml:309, Modals/Clipboard/ClipboardEditor.qml:321, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:704, Modules/Notepad/NotepadTextEditor.qml:876, Modules/DDash/Overview/CalendarOverviewCard.qml:1020, Modules/DDash/Overview/CalendarEventEditor.qml:244, Modules/Settings/BarWidgetOptions/ClockOptions.qml:271, Modules/Settings/BarWidgetOptions/ClockOptions.qml:272, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
+    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:332, Modals/Clipboard/ClipboardEditor.qml:302, Modals/Clipboard/ClipboardEditor.qml:309, Modals/Clipboard/ClipboardEditor.qml:321, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:704, Modules/Notepad/NotepadTextEditor.qml:876, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:244, Modules/Settings/BarWidgetOptions/ClockOptions.qml:271, Modules/Settings/BarWidgetOptions/ClockOptions.qml:272, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
     "comment": "save hotspot configuration action | screenshot markup, saves the annotated image to a file",
     "tags": [
       "settings",
@@ -33498,7 +33507,7 @@
   {
     "term": "Today",
     "context": "Today",
-    "reference": "Services/WellbeingService.qml:151, Modules/Settings/NetworkConnectionsTab.qml:82, Modules/Settings/WellbeingStatsTab.qml:56, Modules/DDash/Weather/WeatherForecastWidget.qml:92, Modules/DDash/Weather/WeatherMetricCard.qml:45, Modules/DDash/Overview/CalendarOverviewCard.qml:390, Modules/DDash/Wellbeing/WeeklyChart.qml:54, Modules/DDash/Wellbeing/WeeklyChart.qml:196, Modules/DBar/Popouts/BatteryHistoryChart.qml:147, Modules/Notifications/Center/HistoryNotificationList.qml:109",
+    "reference": "Services/WellbeingService.qml:151, Modules/Settings/NetworkConnectionsTab.qml:82, Modules/Settings/WellbeingStatsTab.qml:56, Modules/DDash/Weather/WeatherForecastWidget.qml:92, Modules/DDash/Weather/WeatherMetricCard.qml:45, Modules/DDash/Overview/CalendarOverviewCard.qml:392, Modules/DDash/Wellbeing/WeeklyChart.qml:54, Modules/DDash/Wellbeing/WeeklyChart.qml:196, Modules/DBar/Popouts/BatteryHistoryChart.qml:147, Modules/Notifications/Center/HistoryNotificationList.qml:109",
     "comment": "notification history filter",
     "tags": [
       "settings",
@@ -34634,7 +34643,7 @@
   {
     "term": "Upcoming",
     "context": "Upcoming",
-    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:627",
+    "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:636",
     "comment": "calendar agenda section header for upcoming events",
     "tags": [
       "shell"

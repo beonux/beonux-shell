@@ -21,6 +21,8 @@ Singleton {
         default:
             if (dankBackend.connected)
                 return "dankcal";
+            if (beonuxBackend.installed)
+                return "beonux";
             if (khalBackend.installed)
                 return "khal";
             return "none";
@@ -28,6 +30,7 @@ Singleton {
     }
 
     readonly property bool calendarAvailable: activeBackend !== "none"
+    readonly property bool isBeonuxActive: activeBackend === "beonux"
     readonly property bool isDankActive: activeBackend === "dankcal"
     readonly property bool canCreateEvents: isDankActive && dankBackend.connected
     property bool khalAvailable: true // compatibility alias - calendar card UI gate
@@ -52,6 +55,12 @@ Singleton {
         mergeEvents();
         if (_rangeSet)
             loadEvents(lastStartDate, lastEndDate);
+    }
+
+    CalendarBeonuxBackend {
+        id: beonuxBackend
+        enabled: root.isBeonuxActive
+        onEventsByDateChanged: root.mergeEvents()
     }
 
     CalendarKhalBackend {
@@ -80,6 +89,9 @@ Singleton {
         case "dankcal":
             dankBackend.loadEvents(startDate, endDate);
             break;
+        case "beonux":
+            beonuxBackend.loadEvents(startDate, endDate);
+            break;
         case "khal":
             khalBackend.loadEvents(startDate, endDate);
             break;
@@ -90,6 +102,8 @@ Singleton {
         switch (activeBackend) {
         case "dankcal":
             return dankBackend.eventsByDate;
+        case "beonux":
+            return beonuxBackend.eventsByDate;
         case "khal":
             return khalBackend.eventsByDate;
         default:
@@ -112,6 +126,16 @@ Singleton {
 
     function defaultCalendar() {
         return isDankActive ? dankBackend.defaultCalendar() : null;
+    }
+
+    function openCalendar() {
+        beonuxBackend.open();
+    }
+
+    // The days on the screen, once more: a person may have written in the app since.
+    function refresh() {
+        if (isBeonuxActive && _rangeSet)
+            beonuxBackend.loadEvents(lastStartDate, lastEndDate);
     }
 
     function retryDankCalendar() {
