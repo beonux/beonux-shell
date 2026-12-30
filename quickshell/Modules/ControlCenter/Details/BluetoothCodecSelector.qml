@@ -23,7 +23,7 @@ CcSheetDialog {
 
     signal codecSelected(string deviceAddress, string codecName)
 
-    iconName: device ? BluetoothService.getDeviceIcon(device) : "headset"
+    iconName: device ? BluetoothService.deviceIconFor(device) : "headset"
     title: device ? (device.name || device.deviceName) : ""
     subtitle: I18n.tr("Audio Codec Selection")
     statusText: {
@@ -56,7 +56,7 @@ CcSheetDialog {
         }
         const capturedDevice = device;
         const capturedAddress = device.address;
-        BluetoothService.getAvailableCodecs(capturedDevice, (codecs, current, index) => {
+        BluetoothService.loadAvailableCodecs(capturedDevice, (codecs, current, index) => {
             if (!root.deviceValid || root.device?.address !== capturedAddress)
                 return;
             availableCodecs = codecs;

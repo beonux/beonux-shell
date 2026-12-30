@@ -23,7 +23,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestSubscribeStreams(t *testing.T) {
+func TestSubscribeStreamsServerStateAndEventsUntilClosed(t *testing.T) {
 	for _, snapshot := range []bool{false, true} {
 		t.Run(fmt.Sprintf("snapshot=%t", snapshot), func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
@@ -66,16 +66,16 @@ func TestSubscribeStreams(t *testing.T) {
 					require.JSONEq(t, string(data), string(response.Result.Data))
 				}
 
-				readEvent("server", getServerInfo())
+				readEvent("server", serverInfo())
 				if snapshot {
-					readEvent("wlroutput", wlrOutputManager.GetState())
+					readEvent("wlroutput", wlrOutputManager.State())
 				}
 				event := apppicker.OpenEvent{Target: "https://example.com", RequestType: "url"}
 				appPickerManager.RequestOpen(event)
 				readEvent("browser.open_requested", event)
 
 				notifyCapabilityChange()
-				readEvent("server", getServerInfo())
+				readEvent("server", serverInfo())
 				require.NoError(t, clientConn.Close())
 				appPickerManager.RequestOpen(event)
 				<-done
@@ -86,7 +86,7 @@ func TestSubscribeStreams(t *testing.T) {
 	}
 }
 
-func TestSubscribeInitialWriteFailure(t *testing.T) {
+func TestAFailedFirstWriteLeavesNoCapabilitySubscriber(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		serverConn, clientConn := net.Pipe()
 		defer serverConn.Close()
@@ -241,7 +241,7 @@ func TestCupsConstructionOutlivesItsSubscriber(t *testing.T) {
 	probed := make(chan struct{})
 	go func() {
 		defer close(probed)
-		getServerInfo()
+		serverInfo()
 	}()
 	select {
 	case <-probed:

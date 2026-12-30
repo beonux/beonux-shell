@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestManager_HandleDBusSignal_Lock(t *testing.T) {
+func TestALogindLockSignalLocksTheSession(t *testing.T) {
 	manager := &Manager{
 		state: &SessionState{
 			Locked:     false,
@@ -36,7 +36,7 @@ func TestManager_HandleDBusSignal_Lock(t *testing.T) {
 	assert.True(t, manager.state.LockedHint)
 }
 
-func TestManager_HandleDBusSignal_Unlock(t *testing.T) {
+func TestALogindUnlockSignalKeepsTheLockOnlyUnderPolicy(t *testing.T) {
 	tests := []struct {
 		name           string
 		keepLock       bool
@@ -84,7 +84,7 @@ func TestManager_HandleDBusSignal_Unlock(t *testing.T) {
 	}
 }
 
-func TestManager_LockMergedWithRefusalIsAChange(t *testing.T) {
+func TestALockAfterARefusedOneStillCountsAsAChange(t *testing.T) {
 	manager := &Manager{
 		state: &SessionState{},
 		dirty: make(chan struct{}, 1),
@@ -108,7 +108,7 @@ func lockedHintCall(lockedHint bool) *dbus.Call {
 	}}}
 }
 
-func TestManager_HandleDBusSignal_PrepareForSleep(t *testing.T) {
+func TestAPrepareForSleepSignalSetsThePreparingFlag(t *testing.T) {
 	t.Run("preparing for sleep - true", func(t *testing.T) {
 		manager := &Manager{
 			state: &SessionState{
@@ -173,7 +173,7 @@ func TestManager_HandleDBusSignal_PrepareForSleep(t *testing.T) {
 	})
 }
 
-func TestManager_PrepareForSleep_LockedHintKeepsInhibitor(t *testing.T) {
+func TestPrepareForSleepHoldsTheInhibitorUntilALockedScreenIsReady(t *testing.T) {
 	f, err := os.CreateTemp(t.TempDir(), "inhibit")
 	require.NoError(t, err)
 
@@ -203,7 +203,7 @@ func TestManager_PrepareForSleep_LockedHintKeepsInhibitor(t *testing.T) {
 	assert.Nil(t, released)
 }
 
-func TestManager_PrepareForSleep_PrelockedReadySurvivesAnotherSleep(t *testing.T) {
+func TestAReadyPrelockedScreenSurvivesAnotherSleep(t *testing.T) {
 	f, err := os.CreateTemp(t.TempDir(), "inhibit")
 	require.NoError(t, err)
 
@@ -240,7 +240,7 @@ func TestManager_PrepareForSleep_PrelockedReadySurvivesAnotherSleep(t *testing.T
 	assert.True(t, manager.prelockedReady.Load())
 }
 
-func TestManager_PrepareForSleep_KeepsInhibitorUntilLockerReady(t *testing.T) {
+func TestPrepareForSleepReleasesTheInhibitorWhenTheLockerSignals(t *testing.T) {
 	f, err := os.CreateTemp(t.TempDir(), "inhibit")
 	require.NoError(t, err)
 
@@ -270,7 +270,7 @@ func TestManager_PrepareForSleep_KeepsInhibitorUntilLockerReady(t *testing.T) {
 	}, time.Second, 5*time.Millisecond)
 }
 
-func TestManager_MarkLockerReady_ClearedOnUnlock(t *testing.T) {
+func TestUnlockingClearsTheReadyLockerMark(t *testing.T) {
 	manager := &Manager{
 		state: &SessionState{
 			Locked:     true,
@@ -290,7 +290,7 @@ func TestManager_MarkLockerReady_ClearedOnUnlock(t *testing.T) {
 	assert.False(t, manager.state.Locked)
 }
 
-func TestManager_HandlePropertiesChanged(t *testing.T) {
+func TestOnlyLogindSessionPropertyChangesUpdateTheState(t *testing.T) {
 	t.Run("active property changed", func(t *testing.T) {
 		manager := &Manager{
 			state: &SessionState{
@@ -398,7 +398,7 @@ func TestManager_HandlePropertiesChanged(t *testing.T) {
 	})
 }
 
-func TestManager_SetKeepAwakeFalseReleasesInhibitor(t *testing.T) {
+func TestTurningKeepAwakeOffReleasesTheInhibitor(t *testing.T) {
 	f, err := os.CreateTemp(t.TempDir(), "inhibit")
 	require.NoError(t, err)
 	m := &Manager{keepAwakeFile: f}

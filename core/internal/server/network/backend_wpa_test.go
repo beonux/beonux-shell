@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestParseWpaScanResults(t *testing.T) {
+func TestWPAScanResultsParsingSkipsTheHeaderAndMalformedLines(t *testing.T) {
 	text := "bssid / frequency / signal level / flags / ssid\n" +
 		"02:00:01:02:03:04\t2412\t-45\t[WPA2-PSK-CCMP][ESS]\tHome\n" +
 		"02:00:01:02:03:05\t5180\t-60\t[WPA2-EAP-CCMP][ESS]\tOffice\n" +
@@ -31,7 +31,7 @@ func TestParseWpaScanResults(t *testing.T) {
 	assert.Equal(t, "Tab\tNet", results[4].SSID)
 }
 
-func TestWpaWiFiNetworksFromScanResults(t *testing.T) {
+func TestWPAScanResultsBecomeOneNetworkPerNamedSSID(t *testing.T) {
 	results := []wpaScanResult{
 		{BSSID: "02:00:01:02:03:04", Frequency: 2412, Level: -45, Flags: "[WPA2-PSK-CCMP][ESS]", SSID: "Home"},
 		{BSSID: "02:00:01:02:03:05", Frequency: 5180, Level: -80, Flags: "[WPA2-PSK-CCMP][ESS]", SSID: "Home"},
@@ -87,7 +87,7 @@ func TestWpaWiFiNetworksFromScanResultsPrefersAssociatedBSS(t *testing.T) {
 	}
 }
 
-func TestSignalPercentFromDbm(t *testing.T) {
+func TestWPASignalPercentIsClampedBetween0And100(t *testing.T) {
 	testCases := []struct {
 		dbm      int
 		expected uint8
@@ -102,7 +102,7 @@ func TestSignalPercentFromDbm(t *testing.T) {
 	}
 }
 
-func TestParseWpaStatus(t *testing.T) {
+func TestWPAStatusReportsTheConnectedNetwork(t *testing.T) {
 	text := "bssid=02:00:01:02:03:04\n" +
 		"freq=2412\n" +
 		"ssid=Home Network\n" +
@@ -121,7 +121,7 @@ func TestParseWpaStatus(t *testing.T) {
 	assert.Equal(t, 3, st.networkID)
 }
 
-func TestParseWpaStatus_Disconnected(t *testing.T) {
+func TestWPADisconnectedStatusHasNoSSIDOrNetworkID(t *testing.T) {
 	st := parseWpaStatus("wpa_state=DISCONNECTED\naddress=02:00:01:02:03:04\n")
 
 	assert.Equal(t, "DISCONNECTED", st.wpaState)
@@ -129,7 +129,7 @@ func TestParseWpaStatus_Disconnected(t *testing.T) {
 	assert.Equal(t, -1, st.networkID)
 }
 
-func TestParseWpaSignalPollRSSI(t *testing.T) {
+func TestWPASignalPollYieldsRSSIOnlyWhenPresent(t *testing.T) {
 	rssi, ok := parseWpaSignalPollRSSI("RSSI=-62\nLINKSPEED=433\nNOISE=9999\nFREQUENCY=5180\n")
 	assert.True(t, ok)
 	assert.Equal(t, -62, rssi)
@@ -138,7 +138,7 @@ func TestParseWpaSignalPollRSSI(t *testing.T) {
 	assert.False(t, ok)
 }
 
-func TestParseWpaListNetworks(t *testing.T) {
+func TestWPANetworkListMarksCurrentAndDisabledEntries(t *testing.T) {
 	text := "network id / ssid / bssid / flags\n" +
 		"0\tHome\tany\t[CURRENT]\n" +
 		"1\tOffice\tany\t[DISABLED]\n" +
@@ -160,7 +160,7 @@ func TestParseWpaListNetworks(t *testing.T) {
 	assert.True(t, networks[3].tempDisabled)
 }
 
-func TestParseWpaEventLine(t *testing.T) {
+func TestWPAEventLinesNeedAPriorityPrefix(t *testing.T) {
 	testCases := []struct {
 		line     string
 		ok       bool
@@ -187,7 +187,7 @@ func TestParseWpaEventLine(t *testing.T) {
 	}
 }
 
-func TestParseWpaTempDisabled(t *testing.T) {
+func TestWPATempDisabledEventYieldsSSIDAndReason(t *testing.T) {
 	ssid, reason := parseWpaTempDisabled(`id=1 ssid="Home Net" auth_failures=1 duration=10 reason=WRONG_KEY`)
 	assert.Equal(t, "Home Net", ssid)
 	assert.Equal(t, "WRONG_KEY", reason)
@@ -201,7 +201,7 @@ func TestParseWpaTempDisabled(t *testing.T) {
 	assert.Empty(t, reason)
 }
 
-func TestDecodeWpaSSIDText(t *testing.T) {
+func TestWPASSIDEscapesAreDecodedAndBrokenOnesAreKept(t *testing.T) {
 	testCases := []struct {
 		encoded  string
 		expected string
@@ -220,7 +220,7 @@ func TestDecodeWpaSSIDText(t *testing.T) {
 	}
 }
 
-func TestWpaQuotedString(t *testing.T) {
+func TestWPAQuotedStringsRefuseQuotesAndNewlines(t *testing.T) {
 	quoted, err := wpaQuotedString("passphrase")
 	assert.NoError(t, err)
 	assert.Equal(t, `"passphrase"`, quoted)
@@ -232,7 +232,7 @@ func TestWpaQuotedString(t *testing.T) {
 	assert.Error(t, err)
 }
 
-func TestParseWpaConfigPassphrase(t *testing.T) {
+func TestWPAConfigYieldsAPassphraseButNotARawKey(t *testing.T) {
 	config := "ctrl_interface=/var/run/wpa_supplicant\n" +
 		"update_config=1\n" +
 		"\n" +
@@ -292,7 +292,7 @@ func startFakeWpaSocket(t *testing.T, handler func(cmd string) []string) string 
 	return sockPath
 }
 
-func TestWpaCtrlConn_Request(t *testing.T) {
+func TestWPAControlRequestsSkipUnsolicitedEvents(t *testing.T) {
 	sockPath := startFakeWpaSocket(t, func(cmd string) []string {
 		switch cmd {
 		case "PING":
@@ -323,7 +323,7 @@ func TestWpaCtrlConn_Request(t *testing.T) {
 	assert.Equal(t, "FAIL", reply)
 }
 
-func TestWpaSupplicantBackend_ClassifyAttempt(t *testing.T) {
+func TestWPAFailedAttemptsAreClassifiedByWhatWasSeen(t *testing.T) {
 	backend, _ := NewWpaSupplicantBackend()
 
 	att := &wpaConnectAttempt{ssid: "Home", sawTempDisabled: true}

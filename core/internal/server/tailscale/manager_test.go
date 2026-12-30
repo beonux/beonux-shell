@@ -111,7 +111,7 @@ func (c *mockClient) Status(ctx context.Context) (*tsapi.Status, error) {
 	return c.statusFn(ctx)
 }
 
-func (c *mockClient) GetPrefs(ctx context.Context) (*prefs, error) {
+func (c *mockClient) ReadPrefs(ctx context.Context) (*prefs, error) {
 	if c.getPrefsFn != nil {
 		return c.getPrefsFn(ctx)
 	}
@@ -142,7 +142,7 @@ func runningStatus() *tsapi.Status {
 	}
 }
 
-func TestWatchLoop_StateChange(t *testing.T) {
+func TestTailscaleWatchLoopPublishesTheRunningState(t *testing.T) {
 	var watchCount int32
 
 	client := &mockClient{
@@ -162,12 +162,12 @@ func TestWatchLoop_StateChange(t *testing.T) {
 	defer m.Close()
 
 	require.Eventually(t, func() bool {
-		s := m.GetState()
+		s := m.State()
 		return s.Connected && s.BackendState == "Running" && s.Self.Hostname == "cachyos"
 	}, 2*time.Second, 10*time.Millisecond)
 }
 
-func TestWatchLoop_CoalescesNotifies(t *testing.T) {
+func TestTailscaleWatchLoopCoalescesRapidNotifications(t *testing.T) {
 	var statusCalls atomic.Int32
 
 	client := &mockClient{
@@ -192,7 +192,7 @@ func TestWatchLoop_CoalescesNotifies(t *testing.T) {
 	assert.Greater(t, int(calls), 0, "expected at least one Status RPC")
 }
 
-func TestWatchLoop_Reconnect(t *testing.T) {
+func TestTailscaleWatchLoopReconnectsAfterAFailedWatch(t *testing.T) {
 	watchCalled := make(chan struct{}, 4)
 
 	client := &mockClient{
@@ -215,7 +215,7 @@ func TestWatchLoop_Reconnect(t *testing.T) {
 	defer m.Close()
 
 	require.Eventually(t, func() bool {
-		state := m.GetState()
+		state := m.State()
 		return state.BackendState == "Unreachable"
 	}, 2*time.Second, 10*time.Millisecond)
 
@@ -224,7 +224,7 @@ func TestWatchLoop_Reconnect(t *testing.T) {
 	}, 3*time.Second, 50*time.Millisecond)
 }
 
-func TestWatchLoop_BacksOffOnPersistentBusError(t *testing.T) {
+func TestTailscaleWatchLoopBacksOffOnAPersistentBusError(t *testing.T) {
 	var watchCalls atomic.Int32
 
 	client := &mockClient{
@@ -247,7 +247,7 @@ func TestWatchLoop_BacksOffOnPersistentBusError(t *testing.T) {
 		"a persistent bus read error should back off, not reconnect in a hot loop; got %d attempts", calls)
 }
 
-func TestManager_Availability(t *testing.T) {
+func TestTailscaleBecomesAvailableOnceTheWatchConnects(t *testing.T) {
 	var watchAttempts atomic.Int32
 
 	client := &mockClient{
@@ -288,7 +288,7 @@ func TestManager_Availability(t *testing.T) {
 	}
 }
 
-func TestManager_RefreshState_MergesPrefs(t *testing.T) {
+func TestTailscaleStateRefreshMergesThePreferences(t *testing.T) {
 	client := &mockClient{
 		watchFn:  blockingWatch,
 		statusFn: func(ctx context.Context) (*tsapi.Status, error) { return runningStatus(), nil },
@@ -302,10 +302,10 @@ func TestManager_RefreshState_MergesPrefs(t *testing.T) {
 
 	m.RefreshState()
 
-	assert.True(t, m.GetState().ExitNodeAllowLANAccess)
+	assert.True(t, m.State().ExitNodeAllowLANAccess)
 }
 
-func TestManager_Actions_EditPrefs(t *testing.T) {
+func TestTailscaleActionsEditTheMatchingPreferences(t *testing.T) {
 	var captured *maskedPrefs
 	client := &mockClient{
 		watchFn:  blockingWatch,
@@ -367,7 +367,7 @@ func (w *dynamicWatcher) Close() error {
 	return nil
 }
 
-func TestWatchLoop_LateNotifyRefetches(t *testing.T) {
+func TestTailscaleLateNotificationFetchesTheStatusAgain(t *testing.T) {
 	var statusCalls atomic.Int32
 	notifyCh := make(chan tsapi.Notify, 1)
 

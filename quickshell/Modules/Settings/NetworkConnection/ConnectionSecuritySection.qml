@@ -72,7 +72,7 @@ SettingsCard {
             "privateKey": stored?.["private-key"] === "blob"
         };
         form.caDisplayName = eo?.caCertPath ?? "";
-        // getConnectionEnterprise omits secrets; the original was loaded with them.
+        // connectionEnterprise omits secrets; the original was loaded with them.
         const cfg = eo ? Object.assign({}, eo) : null;
         if (cfg && stored?.password)
             cfg.password = stored.password;

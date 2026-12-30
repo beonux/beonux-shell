@@ -77,7 +77,7 @@ Item {
                 charging: BatteryService.isCharging,
                 pluggedIn: BatteryService.isPluggedIn,
                 limit: root.chargeLimit,
-                icon: unknown ? "battery_unknown" : BatteryService.isCharging ? "bolt" : root.levelLow ? "battery_alert" : BatteryService.getBatteryIcon(),
+                icon: unknown ? "battery_unknown" : BatteryService.isCharging ? "bolt" : root.levelLow ? "battery_alert" : BatteryService.batteryIcon(),
                 rate: root.powerRate()
             };
         }

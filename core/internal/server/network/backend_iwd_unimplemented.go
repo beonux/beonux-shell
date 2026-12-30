@@ -5,11 +5,11 @@ import (
 	"os"
 )
 
-func (b *IWDBackend) GetWiredConnections() ([]WiredConnection, error) {
+func (b *IWDBackend) WiredConnections() ([]WiredConnection, error) {
 	return nil, fmt.Errorf("wired connections not supported by iwd")
 }
 
-func (b *IWDBackend) GetWiredNetworkDetails(uuid string) (*WiredNetworkInfoResponse, error) {
+func (b *IWDBackend) WiredNetworkDetails(uuid string) (*WiredNetworkInfoResponse, error) {
 	return nil, fmt.Errorf("wired connections not supported by iwd")
 }
 
@@ -29,7 +29,7 @@ func (b *IWDBackend) DisconnectEthernetDevice(device string) error {
 	return fmt.Errorf("wired connections not supported by iwd")
 }
 
-func (b *IWDBackend) GetEthernetDevices() []EthernetDevice {
+func (b *IWDBackend) EthernetDevices() []EthernetDevice {
 	return []EthernetDevice{}
 }
 
@@ -37,11 +37,11 @@ func (b *IWDBackend) ActivateWiredConnection(uuid, device string) error {
 	return fmt.Errorf("wired connections not supported by iwd")
 }
 
-func (b *IWDBackend) GetCellularDevices() []CellularDevice {
+func (b *IWDBackend) CellularDevices() []CellularDevice {
 	return []CellularDevice{}
 }
 
-func (b *IWDBackend) GetCellularEnabled() (bool, error) {
+func (b *IWDBackend) CellularEnabled() (bool, error) {
 	return false, fmt.Errorf("cellular radio control not supported by iwd")
 }
 
@@ -49,7 +49,7 @@ func (b *IWDBackend) SetCellularEnabled(enabled bool) error {
 	return fmt.Errorf("cellular radio control not supported by iwd")
 }
 
-func (b *IWDBackend) GetCellularConnections() ([]WiredConnection, error) {
+func (b *IWDBackend) CellularConnections() ([]WiredConnection, error) {
 	return nil, fmt.Errorf("cellular connections not supported by iwd")
 }
 
@@ -101,7 +101,7 @@ func (b *IWDBackend) ImportVPN(filePath string, name string) (*VPNImportResult, 
 	return nil, fmt.Errorf("VPN not supported by iwd backend")
 }
 
-func (b *IWDBackend) GetVPNConfig(uuidOrName string) (*VPNConfig, error) {
+func (b *IWDBackend) VPNConfig(uuidOrName string) (*VPNConfig, error) {
 	return nil, fmt.Errorf("VPN not supported by iwd backend")
 }
 
@@ -125,13 +125,13 @@ func (b *IWDBackend) DisconnectWiFiDevice(device string) error {
 	return b.DisconnectWiFi()
 }
 
-func (b *IWDBackend) GetWiFiDevices() []WiFiDevice {
+func (b *IWDBackend) WiFiDevices() []WiFiDevice {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
-	return b.getWiFiDevicesLocked()
+	return b.wifiDevicesLocked()
 }
 
-func (b *IWDBackend) getWiFiDevicesLocked() []WiFiDevice {
+func (b *IWDBackend) wifiDevicesLocked() []WiFiDevice {
 	if b.state.WiFiDevice == "" {
 		return nil
 	}
@@ -152,7 +152,7 @@ func (b *IWDBackend) getWiFiDevicesLocked() []WiFiDevice {
 	}}
 }
 
-func (b *IWDBackend) GetWiFiQRCodeContent(ssid string) (string, error) {
+func (b *IWDBackend) WiFiQRCodeContent(ssid string) (string, error) {
 	path := iwdConfigPath(ssid)
 
 	data, err := os.ReadFile(path)

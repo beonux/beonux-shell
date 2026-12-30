@@ -86,7 +86,7 @@ function score(item, query, frecencyData) {
     if (textScore === 0)
         return 0;
 
-    var usageBonus = frecencyData ? Math.min(frecencyData.usageCount * 50, Weights.frecency) : 0;
+    var usageBonus = frecencyData ? Math.min(frecencyData.usageCount * 50, Weights.frecency) * (frecencyData.recency ?? 1) : 0;
 
     return textScore + usageBonus + typeBonus;
 }
@@ -163,9 +163,7 @@ function groupBySection(scoredItems, sectionOrder, sortAlphabetically, maxPerSec
     for (var i = 0; i < scoredItems.length; i++) {
         var scoredItem = scoredItems[i];
         var item = scoredItem.item;
-        var section = sections[item.section || "apps"];
-        if (!section || section.items.length >= limit)
-            section = sections["apps"];
+        var section = sections[item.section || "apps"] || sections["apps"];
         if (section && section.items.length < limit) {
             section.items.push(item);
             section.sure = Math.max(section.sure, scoredItem.sure || 0);

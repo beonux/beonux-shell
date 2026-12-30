@@ -34,7 +34,7 @@ Singleton {
             return;
         DMSService.addSubscription("tailscale");
         if (available) {
-            getStatus();
+            fetchStatus();
         }
     }
 
@@ -149,13 +149,13 @@ Singleton {
             return;
         if (refCount > 0 && !stateInitialized) {
             stateInitialized = true;
-            getStatus();
+            fetchStatus();
         }
         if (!wasAvailable)
             ensureSubscription();
     }
 
-    function getStatus() {
+    function fetchStatus() {
         if (!available)
             return;
         DMSService.sendRequest("tailscale.getStatus", null, response => {
@@ -200,7 +200,7 @@ Singleton {
     }
 
     // sendAction issues a state-changing request. The backend refreshes and
-    // broadcasts on success, so subscribers update without an extra getStatus.
+    // broadcasts on success, so subscribers update without an extra fetchStatus.
     function sendAction(method, params, callback) {
         if (!available)
             return;

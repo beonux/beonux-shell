@@ -11,8 +11,8 @@ CcSliderRow {
     property bool playFeedback: false
 
     readonly property var audio: node?.audio ?? null
-    readonly property real volumePercent: audio ? Math.round(AudioService.getNodeVolume(node) * 100) : 0
-    readonly property bool audible: !!audio && !audio.muted && AudioService.getNodeVolume(node) > 0
+    readonly property real volumePercent: audio ? Math.round(AudioService.nodeVolume(node) * 100) : 0
+    readonly property bool audible: !!audio && !audio.muted && AudioService.nodeVolume(node) > 0
 
     iconName: {
         if (!isInput)

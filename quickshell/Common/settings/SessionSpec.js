@@ -357,7 +357,7 @@ var LOCAL_SPEC = {
 
 var SPEC = Util.mergeSpec(Shared.SPEC, LOCAL_SPEC);
 
-function getValidKeys() {
+function currentValidKeys() {
     return Object.keys(SPEC).concat(["configVersion"]);
 }
 

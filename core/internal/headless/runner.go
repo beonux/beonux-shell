@@ -70,8 +70,8 @@ func NewRunner(cfg Config) *Runner {
 	}
 }
 
-// GetLogChan returns the log channel for file logging.
-func (r *Runner) GetLogChan() <-chan string {
+// LogLines carries each line of the log, for the log file.
+func (r *Runner) LogLines() <-chan string {
 	return r.logChan
 }
 
@@ -102,7 +102,7 @@ func (r *Runner) Run() error {
 
 	// 3. Detect OS
 	r.log("Detecting operating system...")
-	osInfo, err := distros.GetOSInfo()
+	osInfo, err := distros.ReadOSInfo()
 	if err != nil {
 		return fmt.Errorf("OS detection failed: %w", err)
 	}
@@ -298,12 +298,12 @@ func (r *Runner) applyPrivescTool() error {
 
 // CanToggle is not enough: some distros discard the variant (hyprland on Arch maps to stable either way)
 func gitVariantChecker(distro distros.Distribution, wm deps.WindowManager, dependencies []deps.Dependency) func(name string) bool {
-	stable := distro.GetPackageMappingWithVariants(wm, map[string]deps.PackageVariant{})
+	stable := distro.PackageMappingWithVariants(wm, map[string]deps.PackageVariant{})
 	allGit := make(map[string]deps.PackageVariant, len(dependencies))
 	for _, dep := range dependencies {
 		allGit[dep.Name] = deps.VariantGit
 	}
-	git := distro.GetPackageMappingWithVariants(wm, allGit)
+	git := distro.PackageMappingWithVariants(wm, allGit)
 	return func(name string) bool {
 		mapping, ok := git[name]
 		return ok && mapping != stable[name]

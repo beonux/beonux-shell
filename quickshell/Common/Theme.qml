@@ -43,7 +43,7 @@ Singleton {
     readonly property real popupDistance: {
         if (typeof SettingsData === "undefined")
             return 4;
-        const defaultBar = SettingsData.getPrimaryBarConfig();
+        const defaultBar = SettingsData.primaryBarConfig();
         if (!defaultBar)
             return 4;
         const useAuto = defaultBar.popupGapsAuto ?? true;
@@ -70,13 +70,13 @@ Singleton {
         const target = SettingsData.matugenTargetMonitor;
         return screens.find(screen => screen.name === target)?.name ?? screens[0]?.name ?? "";
     }
-    readonly property string wallpaperPath: SessionData.getMonitorWallpaper(Quickshell.screens[0]?.name ?? "")
-    readonly property string rawWallpaperPath: SessionData.getMonitorWallpaper(wallpaperSourceScreen)
+    readonly property string wallpaperPath: SessionData.monitorWallpaper(Quickshell.screens[0]?.name ?? "")
+    readonly property string rawWallpaperPath: SessionData.monitorWallpaper(wallpaperSourceScreen)
     // A video themes from its extracted frame, which can arrive after the wallpaper is set.
     readonly property string wallpaperImagePath: VideoWallpaperService.imageFor(rawWallpaperPath)
     readonly property bool wallpaperFramePending: VideoWallpaperService.framePending(rawWallpaperPath)
     property bool _themeAwaitsFrame: false
-    readonly property string materialWallpaperSeed: SessionData.getMonitorMaterialWallpaper(wallpaperSourceScreen).seed
+    readonly property string materialWallpaperSeed: SessionData.monitorMaterialWallpaper(wallpaperSourceScreen).seed
 
     property bool matugenAvailable: false
     property var workerRunning: false
@@ -134,7 +134,7 @@ Singleton {
     readonly property string currentThemeLabel: {
         if (currentTheme === dynamic)
             return I18n.tr("Dynamic", "dynamic theme name");
-        const name = getThemeColors(currentThemeName)?.name || customThemeRawData?.name;
+        const name = themeColors(currentThemeName)?.name || customThemeRawData?.name;
         if (name)
             return name;
         const file = typeof SettingsData !== "undefined" ? SettingsData.customThemeFile : "";
@@ -157,12 +157,12 @@ Singleton {
         }
     }
 
-    function getMatugenColor(path, fallback) {
+    function matugenColor(path, fallback) {
         const colorMode = (typeof SessionData !== "undefined" && SessionData.isLightMode) ? "light" : "dark";
-        return getMatugenColorForMode(colorMode, path, fallback);
+        return matugenColorForMode(colorMode, path, fallback);
     }
 
-    function getMatugenColorForMode(colorMode, path, fallback) {
+    function matugenColorForMode(colorMode, path, fallback) {
         let cur = matugenColors && matugenColors.colors && matugenColors.colors[colorMode];
         for (const part of path.split(".")) {
             if (!cur || typeof cur !== "object" || !(part in cur))
@@ -204,8 +204,8 @@ Singleton {
                 light.name = name + " Light";
             }
         } else {
-            var darkTheme = StockThemes.getThemeByName(currentTheme, false);
-            var lightTheme = StockThemes.getThemeByName(currentTheme, true);
+            var darkTheme = StockThemes.themeByName(currentTheme, false);
+            var lightTheme = StockThemes.themeByName(currentTheme, true);
             dark = darkTheme ? JSON.parse(JSON.stringify(darkTheme)) : {};
             light = lightTheme ? JSON.parse(JSON.stringify(lightTheme)) : {};
             dark.name = name + " Dark";
@@ -221,36 +221,36 @@ Singleton {
     function buildExtractedDynamicMode(colorMode, name) {
         return {
             "name": name,
-            "primary": getMatugenColorForMode(colorMode, "primary", "#42a5f5"),
-            "inversePrimary": getMatugenColorForMode(colorMode, "inverse_primary", getMatugenColorForMode(colorMode === "light" ? "dark" : "light", "primary", "#6750a4")),
-            "primaryText": getMatugenColorForMode(colorMode, "on_primary", "#ffffff"),
-            "primaryContainer": getMatugenColorForMode(colorMode, "primary_container", "#1976d2"),
-            "onPrimaryContainer": getMatugenColorForMode(colorMode, "on_primary_container"),
-            "secondary": getMatugenColorForMode(colorMode, "secondary", "#8ab4f8"),
-            "secondaryContainer": getMatugenColorForMode(colorMode, "secondary_container"),
-            "onSecondaryContainer": getMatugenColorForMode(colorMode, "on_secondary_container"),
-            "tertiary": getMatugenColorForMode(colorMode, "tertiary", "#efb8c8"),
-            "tertiaryContainer": getMatugenColorForMode(colorMode, "tertiary_container", getMatugenColorForMode(colorMode, "surface_container_high", "#292b2f")),
-            "onTertiaryContainer": getMatugenColorForMode(colorMode, "on_tertiary_container"),
-            "surface": getMatugenColorForMode(colorMode, "surface", "#1a1c1e"),
-            "surfaceText": getMatugenColorForMode(colorMode, "on_background", "#e3e8ef"),
-            "surfaceVariant": getMatugenColorForMode(colorMode, "surface_variant", "#44464f"),
-            "surfaceVariantText": getMatugenColorForMode(colorMode, "on_surface_variant", "#c4c7c5"),
-            "surfaceTint": getMatugenColorForMode(colorMode, "surface_tint", "#8ab4f8"),
-            "background": getMatugenColorForMode(colorMode, "background", "#1a1c1e"),
-            "backgroundText": getMatugenColorForMode(colorMode, "on_background", "#e3e8ef"),
-            "outline": getMatugenColorForMode(colorMode, "outline", "#8e918f"),
-            "surfaceContainerLowest": getMatugenColorForMode(colorMode, "surface_container_lowest", "#0e1013"),
-            "surfaceContainerLow": getMatugenColorForMode(colorMode, "surface_container_low", "#181a1d"),
-            "surfaceContainer": getMatugenColorForMode(colorMode, "surface_container", "#1e2023"),
-            "surfaceContainerHigh": getMatugenColorForMode(colorMode, "surface_container_high", "#292b2f"),
-            "surfaceContainerHighest": getMatugenColorForMode(colorMode, "surface_container_highest", "#343740"),
-            "inverseSurface": getMatugenColorForMode(colorMode, "inverse_surface", getMatugenColorForMode(colorMode === "light" ? "dark" : "light", "surface", "#fdf7fe")),
-            "inverseOnSurface": getMatugenColorForMode(colorMode, "inverse_on_surface", getMatugenColorForMode(colorMode === "light" ? "dark" : "light", "on_surface", "#302e33")),
-            "error": getMatugenColorForMode(colorMode, "error", "#F2B8B5"),
-            "errorText": getMatugenColorForMode(colorMode, "on_error"),
-            "errorContainer": getMatugenColorForMode(colorMode, "error_container"),
-            "errorContainerText": getMatugenColorForMode(colorMode, "on_error_container"),
+            "primary": matugenColorForMode(colorMode, "primary", "#42a5f5"),
+            "inversePrimary": matugenColorForMode(colorMode, "inverse_primary", matugenColorForMode(colorMode === "light" ? "dark" : "light", "primary", "#6750a4")),
+            "primaryText": matugenColorForMode(colorMode, "on_primary", "#ffffff"),
+            "primaryContainer": matugenColorForMode(colorMode, "primary_container", "#1976d2"),
+            "onPrimaryContainer": matugenColorForMode(colorMode, "on_primary_container"),
+            "secondary": matugenColorForMode(colorMode, "secondary", "#8ab4f8"),
+            "secondaryContainer": matugenColorForMode(colorMode, "secondary_container"),
+            "onSecondaryContainer": matugenColorForMode(colorMode, "on_secondary_container"),
+            "tertiary": matugenColorForMode(colorMode, "tertiary", "#efb8c8"),
+            "tertiaryContainer": matugenColorForMode(colorMode, "tertiary_container", matugenColorForMode(colorMode, "surface_container_high", "#292b2f")),
+            "onTertiaryContainer": matugenColorForMode(colorMode, "on_tertiary_container"),
+            "surface": matugenColorForMode(colorMode, "surface", "#1a1c1e"),
+            "surfaceText": matugenColorForMode(colorMode, "on_background", "#e3e8ef"),
+            "surfaceVariant": matugenColorForMode(colorMode, "surface_variant", "#44464f"),
+            "surfaceVariantText": matugenColorForMode(colorMode, "on_surface_variant", "#c4c7c5"),
+            "surfaceTint": matugenColorForMode(colorMode, "surface_tint", "#8ab4f8"),
+            "background": matugenColorForMode(colorMode, "background", "#1a1c1e"),
+            "backgroundText": matugenColorForMode(colorMode, "on_background", "#e3e8ef"),
+            "outline": matugenColorForMode(colorMode, "outline", "#8e918f"),
+            "surfaceContainerLowest": matugenColorForMode(colorMode, "surface_container_lowest", "#0e1013"),
+            "surfaceContainerLow": matugenColorForMode(colorMode, "surface_container_low", "#181a1d"),
+            "surfaceContainer": matugenColorForMode(colorMode, "surface_container", "#1e2023"),
+            "surfaceContainerHigh": matugenColorForMode(colorMode, "surface_container_high", "#292b2f"),
+            "surfaceContainerHighest": matugenColorForMode(colorMode, "surface_container_highest", "#343740"),
+            "inverseSurface": matugenColorForMode(colorMode, "inverse_surface", matugenColorForMode(colorMode === "light" ? "dark" : "light", "surface", "#fdf7fe")),
+            "inverseOnSurface": matugenColorForMode(colorMode, "inverse_on_surface", matugenColorForMode(colorMode === "light" ? "dark" : "light", "on_surface", "#302e33")),
+            "error": matugenColorForMode(colorMode, "error", "#F2B8B5"),
+            "errorText": matugenColorForMode(colorMode, "on_error"),
+            "errorContainer": matugenColorForMode(colorMode, "error_container"),
+            "errorContainerText": matugenColorForMode(colorMode, "on_error_container"),
             "warning": "#FF9800",
             "info": "#2196F3",
             "success": "#4CAF50"
@@ -338,7 +338,7 @@ Singleton {
                 "description": I18n.tr("Automatically picks the scheme variant based on the wallpaper.")
             })]
 
-    function getMatugenScheme(value) {
+    function matugenSchemeFor(value) {
         const schemes = availableMatugenSchemes;
         for (var i = 0; i < schemes.length; i++) {
             if (schemes[i].value === value)
@@ -370,7 +370,7 @@ Singleton {
                 "label": I18n.tr("Most Vivid", "matugen source color option")
             })]
 
-    function getSourceMode(value) {
+    function sourceModeFor(value) {
         const modes = availableSourceModes;
         for (var i = 0; i < modes.length; i++) {
             if (modes[i].value === value)
@@ -480,12 +480,12 @@ Singleton {
         Binding {
             target: root
             property: "onError"
-            value: root.currentThemeData.errorText || root.getMatugenColor("on_error", root.surface)
+            value: root.currentThemeData.errorText || root.matugenColor("on_error", root.surface)
         },
         Binding {
             target: root
             property: "onErrorContainer"
-            value: root.currentThemeData.errorContainerText || root.getMatugenColor("on_error_container", root.blend(root.surfaceText, root.error, 0.5))
+            value: root.currentThemeData.errorContainerText || root.matugenColor("on_error_container", root.blend(root.surfaceText, root.error, 0.5))
         },
         Binding {
             target: root
@@ -541,7 +541,7 @@ Singleton {
     readonly property real tonalTintAlpha: 0.16
 
     property color error: currentThemeData.error || "#F2B8B5"
-    property color errorContainer: currentThemeData.errorContainer || getMatugenColor("error_container", blend(surfaceContainerHigh, error, 0.35))
+    property color errorContainer: currentThemeData.errorContainer || matugenColor("error_container", blend(surfaceContainerHigh, error, 0.35))
     property color warning: currentThemeData.warning || "#FF9800"
     property color info: currentThemeData.info || "#2196F3"
     property color tempWarning: "#ff9933"
@@ -645,7 +645,7 @@ Singleton {
         case "custom":
             return resolveCustomTheme(customThemeRawData, light ? "light" : "dark");
         default:
-            return StockThemes.getThemeByName(currentTheme, light);
+            return StockThemes.themeByName(currentTheme, light);
         }
     }
 
@@ -1214,7 +1214,7 @@ Singleton {
         if (gaps === -2)
             return -1;
         if (gaps < 0)
-            return Math.max(4, SettingsData.getPrimaryBarConfig()?.spacing ?? 4);
+            return Math.max(4, SettingsData.primaryBarConfig()?.spacing ?? 4);
         const outer = SettingsData[key + "LayoutGapsOutOverride"] ?? -1;
         return outer >= 0 ? outer : gaps;
     }
@@ -1393,7 +1393,7 @@ Singleton {
     // The lock and sign-in screens are light in the light mode: dark ink on a light veil.
     readonly property color lockScreenContentColor: isLightMode ? surfaceText : "#ffffff"
     readonly property color lockScreenScrimColor: isLightMode ? background : screenOffColor
-    readonly property var lockScreenPictures: SettingsData.lockScreenWallpaperPath !== "" ? [SettingsData.lockScreenWallpaperPath] : Quickshell.screens.map(screen => SessionData.getMonitorWallpaper(screen.name) || "")
+    readonly property var lockScreenPictures: SettingsData.lockScreenWallpaperPath !== "" ? [SettingsData.lockScreenWallpaperPath] : Quickshell.screens.map(screen => SessionData.monitorWallpaper(screen.name) || "")
     readonly property real lockScreenScrimAlpha: LockVeil.strength(isLightMode, lockScreenPictures, SettingsData.lockScreenScrimOpacity / 100)
     readonly property real lockScreenBlur: SettingsData.lockScreenBlurStrength / 100
     readonly property int lockScreenBlurMax: 32
@@ -1543,11 +1543,11 @@ Singleton {
         setLightMode(!current, savePrefs, true);
     }
 
-    function getThemeColors(themeName) {
+    function themeColors(themeName) {
         if (themeName === "custom" && customThemeData) {
             return customThemeData;
         }
-        return StockThemes.getThemeByName(themeName, isLightMode);
+        return StockThemes.themeByName(themeName, isLightMode);
     }
 
     function setAutoTheme(enabled) {
@@ -1594,7 +1594,7 @@ Singleton {
 
     function resolveCustomTheme(themeData, colorMode) {
         if (!themeData)
-            return StockThemes.getThemeByName("purple", colorMode === "light");
+            return StockThemes.themeByName("purple", colorMode === "light");
 
         var baseColors = {};
         if (themeData.dark || themeData.light) {
@@ -1609,7 +1609,7 @@ Singleton {
             if (themeData.variants.type === "multi" && themeData.variants.flavors && themeData.variants.accents) {
                 const defaults = themeData.variants.defaults || {};
                 const modeDefaults = defaults[colorMode] || defaults.dark || {};
-                const stored = typeof SettingsData !== "undefined" ? SettingsData.getRegistryThemeMultiVariant(themeId, modeDefaults, colorMode) : modeDefaults;
+                const stored = typeof SettingsData !== "undefined" ? SettingsData.registryThemeMultiVariant(themeId, modeDefaults, colorMode) : modeDefaults;
                 var flavorId = stored.flavor || modeDefaults.flavor || "";
                 const accentId = stored.accent || modeDefaults.accent || "";
                 var flavor = findVariant(themeData.variants.flavors, flavorId);
@@ -1633,7 +1633,7 @@ Singleton {
             }
 
             if (themeData.variants.options && themeData.variants.options.length > 0) {
-                const selectedVariantId = typeof SettingsData !== "undefined" ? SettingsData.getRegistryThemeVariant(themeId, themeData.variants.default) : themeData.variants.default;
+                const selectedVariantId = typeof SettingsData !== "undefined" ? SettingsData.registryThemeVariant(themeId, themeData.variants.default) : themeData.variants.default;
                 const variant = findVariant(themeData.variants.options, selectedVariantId);
                 if (variant) {
                     const variantColors = variant[colorMode] || variant.dark || variant.light || {};
@@ -1685,7 +1685,7 @@ Singleton {
     }
 
     property alias availableThemeNames: root._availableThemeNames
-    readonly property var _availableThemeNames: StockThemes.getAllThemeNames()
+    readonly property var _availableThemeNames: StockThemes.allThemeNames()
     property string currentThemeName: currentTheme
 
     property real notepadTransparency: SettingsData.notepadTransparencyOverride >= 0 ? SettingsData.notepadTransparencyOverride : floatingWindowTransparency
@@ -1806,7 +1806,7 @@ Singleton {
     }
 
     // !TODO: plugin API only (dms-plugins DankKDEConnect); fold into a parametrized BatteryService ladder and drop from Theme
-    function getBatteryIcon(level, isCharging, batteryAvailable) {
+    function batteryIcon(level, isCharging, batteryAvailable) {
         if (!batteryAvailable)
             return "battery_std";
 
@@ -1843,7 +1843,7 @@ Singleton {
         }
     }
 
-    function getPowerProfileIcon(profile) {
+    function powerProfileIcon(profile) {
         switch (profile) {
         case 0:
             return "eco";
@@ -1861,7 +1861,7 @@ Singleton {
         return profile !== 0;
     }
 
-    function getPowerProfileLabel(profile) {
+    function powerProfileLabel(profile) {
         switch (profile) {
         case 0:
             return I18n.tr("Power Saver", "power profile option");
@@ -2132,8 +2132,8 @@ Singleton {
                 lightTheme = resolveCustomTheme(customThemeRawData, "light");
             }
         } else {
-            darkTheme = StockThemes.getThemeByName(currentTheme, false);
-            lightTheme = StockThemes.getThemeByName(currentTheme, true);
+            darkTheme = StockThemes.themeByName(currentTheme, false);
+            lightTheme = StockThemes.themeByName(currentTheme, true);
         }
 
         if (!darkTheme || !darkTheme.primary) {
@@ -2253,7 +2253,7 @@ Singleton {
         const backup = `${configDir}/gtk-3.0/gtk-theme.dms-backup`;
         const guard = claimTheme ? `case "$cur" in adw-gtk3|adw-gtk3-dark|'') ;; *) [ -e '${backup}' ] || printf '%s\\n' "$cur" > '${backup}' ;; esac; ` : `case "$cur" in adw-gtk3|adw-gtk3-dark) ;; *) exit 0 ;; esac; `;
         const reload = colorsChanged ? `${reset}; ${apply}` : ":";
-        const script = `cur=$(${GSettings.getCmd(schema, key)}); ${guard}if [ "$cur" != "${theme}" ]; then ${apply}; else ${reload}; fi`;
+        const script = `cur=$(${GSettings.commandToRead(schema, key)}); ${guard}if [ "$cur" != "${theme}" ]; then ${apply}; else ${reload}; fi`;
 
         Proc.runCommand("gtkRefresher", ["sh", "-c", script], (output, exitCode) => {
             if (exitCode !== 0) {
@@ -2369,7 +2369,7 @@ Singleton {
         return luminance(c) > threshold;
     }
 
-    function getFillMode(modeName) {
+    function fillModeFor(modeName) {
         switch (modeName) {
         case "Stretch":
             return Image.Stretch;
@@ -2393,7 +2393,7 @@ Singleton {
     }
 
     // Matches the shader's calculateUV fill modes
-    function getShaderFillMode(modeName) {
+    function shaderFillModeFor(modeName) {
         switch (modeName) {
         case "Stretch":
             return 0;
@@ -2671,6 +2671,7 @@ Singleton {
             return "dark";
         }
 
+        // Name asked for by the command line
         function getMode(): string {
             return root.isLightMode ? "light" : "dark";
         }

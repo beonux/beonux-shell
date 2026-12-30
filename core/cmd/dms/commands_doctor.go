@@ -266,7 +266,7 @@ func printDoctorHeader() {
 	theme := tui.TerminalTheme()
 	styles := tui.NewStyles(theme)
 
-	fmt.Println(getThemedASCII())
+	fmt.Println(themedASCII())
 	fmt.Println(styles.Title.Render("System Health Check"))
 	fmt.Println(styles.Subtle.Render("──────────────────────────────────────"))
 	fmt.Println()
@@ -275,7 +275,7 @@ func printDoctorHeader() {
 func checkSystemInfo() []checkResult {
 	var results []checkResult
 
-	osInfo, err := distros.GetOSInfo()
+	osInfo, err := distros.ReadOSInfo()
 	if err != nil {
 		status, message, details := statusWarn, fmt.Sprintf("Unknown (%v)", err), ""
 
@@ -738,13 +738,13 @@ func checkVersions(qsMissingFeatures bool) (results []checkResult, qsSemver stri
 		{catVersions, "DMS CLI", statusOK, formatVersion(Version), dmsCliDetails, doctorDocsURL + "#dms-cli"},
 	}
 
-	qsVersion, qsStatus, qsPath, qsDetails, qsSemver := getQuickshellVersionInfo(qsMissingFeatures)
+	qsVersion, qsStatus, qsPath, qsDetails, qsSemver := quickshellVersion(qsMissingFeatures)
 	if doctorVerbose && qsPath != "" && qsDetails == "" {
 		qsDetails = qsPath
 	}
 	results = append(results, checkResult{catVersions, "Quickshell", qsStatus, qsVersion, qsDetails, doctorDocsURL + "#quickshell"})
 
-	dmsVersion, dmsPath := getDMSShellVersion()
+	dmsVersion, dmsPath := installedShellVersion()
 	if dmsVersion != "" {
 		results = append(results, checkResult{catVersions, "DMS Shell", statusOK, dmsVersion, dmsPath, doctorDocsURL + "#dms-shell"})
 	} else {
@@ -754,7 +754,7 @@ func checkVersions(qsMissingFeatures bool) (results []checkResult, qsSemver stri
 	return results, qsSemver
 }
 
-func getDMSShellVersion() (version, path string) {
+func installedShellVersion() (version, path string) {
 	if err := shellApp.ResolveConfig(nil, nil); err == nil && shellApp.ConfigPath() != "" {
 		versionFile := filepath.Join(shellApp.ConfigPath(), "VERSION")
 		if data, err := os.ReadFile(versionFile); err == nil {
@@ -774,7 +774,7 @@ func getDMSShellVersion() (version, path string) {
 	return "", ""
 }
 
-func getQuickshellVersionInfo(missingFeatures bool) (display string, st status, path, details, semver string) {
+func quickshellVersion(missingFeatures bool) (display string, st status, path, details, semver string) {
 	qsPath, err := qtruntimeembed.Resolve()
 	if err != nil {
 		return "Not installed", statusError, "", "Install the dux-qt-runtime package", ""
@@ -868,7 +868,7 @@ func checkDMSInstallation() []checkResult {
 }
 
 func checkPackageRepos() []checkResult {
-	osInfo, err := distros.GetOSInfo()
+	osInfo, err := distros.ReadOSInfo()
 	if err != nil {
 		return nil
 	}
@@ -935,7 +935,7 @@ func checkWindowManagers(qsVersion string) []checkResult {
 		if doctorVerbose && compositorPath != "" {
 			details = compositorPath
 		}
-		display, ver := getVersionFromCommand(c.versionCmd, c.versionArg, c.parseVersion)
+		display, ver := versionFromCommand(c.versionCmd, c.versionArg, c.parseVersion)
 		results = append(results, checkResult{
 			catCompositor, c.name, statusOK, display, details,
 			doctorDocsURL + "#compositor-checks",
@@ -1287,7 +1287,7 @@ func firstSubmatch(re *regexp.Regexp) func(string) string {
 	}
 }
 
-func getVersionFromCommand(cmd, arg string, parse func(string) string) (display, ver string) {
+func versionFromCommand(cmd, arg string, parse func(string) string) (display, ver string) {
 	output, err := exec.Command(cmd, arg).CombinedOutput()
 	if err != nil && len(output) == 0 {
 		return "installed", ""
@@ -1431,7 +1431,7 @@ func checkI2CAvailability() checkResult {
 	}
 	defer ddc.Close()
 
-	devices, err := ddc.GetDevices()
+	devices, err := ddc.Devices()
 	if err != nil || len(devices) == 0 {
 		return checkResult{catOptionalFeatures, "I2C/DDC", statusInfo, "No monitors detected", "External monitor brightness control", doctorDocsURL + "#optional-features"}
 	}
@@ -1571,7 +1571,7 @@ func detectNetworkBackend(stackResult *network.DetectResult) string {
 	}
 }
 
-func getOptionalDBusStatus(busName string) (status, string) {
+func optionalDBusStatus(busName string) (status, string) {
 	if utils.IsDBusServiceAvailable(busName) {
 		return statusOK, "Available"
 	} else {
@@ -1596,13 +1596,13 @@ func checkOptionalDependencies() []checkResult {
 
 	optionalFeaturesURL := doctorDocsURL + "#optional-features"
 
-	accountsStatus, accountsMsg := getOptionalDBusStatus("org.freedesktop.Accounts")
+	accountsStatus, accountsMsg := optionalDBusStatus("org.freedesktop.Accounts")
 	results = append(results, checkResult{catOptionalFeatures, "accountsservice", accountsStatus, accountsMsg, "User accounts", optionalFeaturesURL})
 
-	ppdStatus, ppdMsg := getOptionalDBusStatus("org.freedesktop.UPower.PowerProfiles")
+	ppdStatus, ppdMsg := optionalDBusStatus("org.freedesktop.UPower.PowerProfiles")
 	results = append(results, checkResult{catOptionalFeatures, "power-profiles-daemon", ppdStatus, ppdMsg, "Power profile management", optionalFeaturesURL})
 
-	logindStatus, logindMsg := getOptionalDBusStatus("org.freedesktop.login1")
+	logindStatus, logindMsg := optionalDBusStatus("org.freedesktop.login1")
 	results = append(results, checkResult{catOptionalFeatures, "logind", logindStatus, logindMsg, "Session management", optionalFeaturesURL})
 
 	cupsPkHelperBus := "org.opensuse.CupsPkHelper.Mechanism"
@@ -1845,13 +1845,13 @@ func checkSystemdServices() []checkResult {
 	}
 
 	if dmsState.exists && dmsState.enabled == "enabled" {
-		gsState := getServiceState("graphical-session.target", true)
+		gsState := readServiceState("graphical-session.target", true)
 		if gsState.exists && gsState.active != "active" {
 			results = append(results, checkResult{catServices, "graphical-session.target", statusWarn, "Inactive", "Compositor session never activated it, so dms.service cannot autostart. On Hyprland, hyprland-session.target must exist and be started by the compositor.", doctorDocsURL + "#services"})
 		}
 	}
 
-	greetdState := getServiceState("greetd", false)
+	greetdState := readServiceState("greetd", false)
 	switch {
 	case greetdState.exists:
 		status := statusOK
@@ -2156,7 +2156,7 @@ func checkFirewall() []checkResult {
 	var running []string
 	hint := "Enable it with 'systemctl enable --now " + installed[0] + "'"
 	for _, name := range installed {
-		if getServiceState(name, false).active != "active" {
+		if readServiceState(name, false).active != "active" {
 			continue
 		}
 		if name == firewall.BackendUFW && !firewall.UFWEnabled() {
@@ -2182,9 +2182,9 @@ type serviceState struct {
 	active  string
 }
 
-var dmsServiceState = sync.OnceValue(func() serviceState { return getServiceState("dms", true) })
+var dmsServiceState = sync.OnceValue(func() serviceState { return readServiceState("dms", true) })
 
-func getServiceState(name string, userService bool) serviceState {
+func readServiceState(name string, userService bool) serviceState {
 	args := []string{"is-enabled", name}
 	if userService {
 		args = []string{"--user", "is-enabled", name}

@@ -81,7 +81,7 @@ TestCase {
         compare(pam.fprint.status, "disabled");
     }
 
-    function test_pamStacks_data() {
+    function test_eachPamFileIsFoundOrReplaced_data() {
         const policy = {
             policy: true,
             missing: [],
@@ -126,7 +126,7 @@ TestCase {
         ];
     }
 
-    function test_pamStacks(data) {
+    function test_eachPamFileIsFoundOrReplaced(data) {
         AdminPolicy.disableCustomLockPam = data.policy;
         MockFiles.missing = data.missing;
         SettingsData.enableU2f = true;

@@ -45,6 +45,14 @@ Singleton {
     // The window whose pill is seen, and where; null when none is.
     property var windowPill: null
 
+    // The agent that asks to see the desktop or sees it, and how that stands; null when there is none.
+    property var agent: null
+
+    // The app that keeps the screen awake, such as one that plays a film; empty when none does. The person's own switch
+    // is another matter: it stays as they left it, also when the film ends or the app crashes.
+    property string awakeApp: ""
+    readonly property string awakeName: awakeApp ? Paths.appNameFor(awakeApp, DesktopEntries.heuristicLookup(Paths.moddedAppId(awakeApp))) : ""
+
     // The screen that a person uses with a finger now; empty after a key or the mouse.
     property string touchedOutput: ""
 
@@ -135,6 +143,7 @@ Singleton {
     Component.onCompleted: {
         configFeatures = reportedFeatures();
         fetchOutputs();
+        writePrivateRules();
         generateNiriInputConfig();
         generateNiriColorConfig();
     }
@@ -185,7 +194,7 @@ Singleton {
         target: SettingsData
         enabled: CompositorService.isNiri
         function onBarConfigsChanged() {
-            const newGaps = Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4));
+            const newGaps = Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4));
             if (newGaps === root._lastGapValue)
                 return;
             root._lastGapValue = newGaps;
@@ -219,6 +228,7 @@ Singleton {
         function onIsNiriChanged() {
             if (!CompositorService.isNiri)
                 return;
+            writePrivateRules();
             generateNiriInputConfig();
             generateNiriColorConfig();
             generateNiriLayoutConfig();
@@ -540,6 +550,12 @@ Singleton {
             break;
         case 'BeonuxPillChanged':
             windowPill = event.BeonuxPillChanged.pill;
+            break;
+        case 'BeonuxAgentChanged':
+            agent = event.BeonuxAgentChanged.agent;
+            break;
+        case 'BeonuxAwake':
+            awakeApp = event.BeonuxAwake.app ?? "";
             break;
         case 'BeonuxTouchUsed':
             touchedOutput = event.BeonuxTouchUsed.output ?? "";
@@ -1135,18 +1151,18 @@ Singleton {
         });
     }
 
-    function getCurrentOutputWorkspaces() {
+    function workspacesOfCurrentOutput() {
         return currentOutputWorkspaces.slice();
     }
 
-    function getCurrentWorkspaceNumber() {
+    function currentWorkspaceNumber() {
         if (focusedWorkspaceIndex >= 0 && focusedWorkspaceIndex < allWorkspaces.length) {
             return allWorkspaces[focusedWorkspaceIndex].idx;
         }
         return 1;
     }
 
-    function getCurrentKeyboardLayoutName() {
+    function currentKeyboardLayoutName() {
         if (currentKeyboardLayoutIndex >= 0 && currentKeyboardLayoutIndex < keyboardLayoutNames.length) {
             return keyboardLayoutNames[currentKeyboardLayoutIndex];
         }
@@ -1369,7 +1385,7 @@ layer-rule {
         configGenerationPending = false;
         log.debug("Generating layout config...");
 
-        const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)) : 4;
+        const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4)) : 4;
         const defaultBorderSize = 2;
 
         const cornerRadius = Theme.windowRadius;
@@ -1446,7 +1462,7 @@ window-rule {
         writeConfigProcess.configContent = configContent;
         writeConfigProcess.configPath = configPath;
         writeConfigProcess.requestRevision = _layoutRequestRevision;
-        writeConfigProcess.command = ["sh", "-c", replaceFileCommand(configPath, configContent)];
+        writeConfigProcess.command = replaceFileCommand(configPath, configContent);
         _awaitingLayoutReloadRevision = Math.max(_awaitingLayoutReloadRevision, _layoutRequestRevision);
         writeConfigProcess.running = true;
 
@@ -1454,28 +1470,25 @@ window-rule {
             _lastGeneratedAlttabContent = alttabContent;
             writeAlttabProcess.alttabContent = alttabContent;
             writeAlttabProcess.alttabPath = alttabPath;
-            writeAlttabProcess.command = ["sh", "-c", replaceFileCommand(alttabPath, alttabContent)];
+            writeAlttabProcess.command = replaceFileCommand(alttabPath, alttabContent);
             writeAlttabProcess.running = true;
-        }
-
-        const privateContent = dmsWarning + privateRules();
-        if (_lastGeneratedPrivateContent !== privateContent) {
-            _lastGeneratedPrivateContent = privateContent;
-            const privatePath = niriDmsDir + "/private.kdl";
-            Proc.runCommand("niri-write-private", ["sh", "-c", replaceFileCommand(privatePath, privateContent)], (output, exitCode) => reportConfigWrite("private", privatePath, exitCode, output));
         }
 
         ensureDmsConfigFiles(niriDmsDir);
     }
 
-    property string _lastGeneratedPrivateContent: ""
+    NiriPrivateRules {
+        id: privateRules
+        hideMessages: typeof SettingsData !== "undefined" && SettingsData.notificationHideFromScreenShare
+        passwordTitle: I18n.tr("Authentication", "noun, polkit dialog title and settings section title")
+        onContentChanged: root.writePrivateRules()
+    }
 
-    // Beonux: the image includes this file and not layout.kdl. makiniri takes one plain name for each match.
-    function privateRules() {
-        if (typeof SettingsData === "undefined" || !SettingsData.notificationHideFromScreenShare)
-            return "";
-        const names = ["notification-popup", "notification-center-modal", "clipboard", "popout-private"];
-        return ["layer-rule {", ...names.map(name => `    match namespace="^dms:${name}$"`), '    block-out-from "screencast"', "}\n"].join("\n");
+    function writePrivateRules() {
+        if (!CompositorService.isNiri)
+            return;
+        const path = Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation)) + "/niri/dms/private.kdl";
+        Proc.runCommand("niri-write-private", ["sh", "-c", replaceFileCommand(path, privateRules.content)], (output, exitCode) => reportConfigWrite("private", path, exitCode, output));
     }
 
     property bool _dmsConfigFilesEnsured: false
@@ -1525,7 +1538,7 @@ window-rule {
         const content = CompositorAnimations.generate("niri", typeof SettingsData !== "undefined" ? SettingsData : {});
 
         // Same-id calls coalesce in Proc's debounce, so a burst of setting writes is one file write
-        Proc.runCommand("niri-write-animations", ["sh", "-c", replaceFileCommand(animationsPath, content)], (output, exitCode) => reportConfigWrite("animations", animationsPath, exitCode, output));
+        Proc.runCommand("niri-write-animations", replaceFileCommand(animationsPath, content), (output, exitCode) => reportConfigWrite("animations", animationsPath, exitCode, output));
     }
 
     function generateNiriCursorConfig() {
@@ -1548,7 +1561,7 @@ window-rule {
         }
 
         const themeName = settings.theme === "System Default" ? (SettingsData.systemDefaultCursorTheme || "") : settings.theme;
-        const size = settings.size || 24;
+        const size = Number(settings.size) || 24;
         const hideWhenTyping = settings.niri?.hideWhenTyping || false;
         const hideAfterMs = settings.niri?.hideAfterInactiveMs || 0;
 
@@ -1571,7 +1584,7 @@ window-rule {
         let cursorContent = dmsWarning + `cursor {\n`;
 
         if (themeName)
-            cursorContent += `    xcursor-theme "${themeName}"\n`;
+            cursorContent += `    xcursor-theme ${kdlString(themeName)}\n`;
 
         cursorContent += `    xcursor-size ${size}\n`;
 
@@ -1586,14 +1599,18 @@ window-rule {
         writeCursorProcess.cursorContent = cursorContent;
         writeCursorProcess.cursorPath = cursorPath;
 
-        writeCursorProcess.command = ["sh", "-c", replaceFileCommand(cursorPath, cursorContent)];
+        writeCursorProcess.command = replaceFileCommand(cursorPath, cursorContent);
         writeCursorProcess.running = true;
     }
 
     // dms validates with the running niri and keeps the old file when niri rejects the new one.
     function replaceFileCommand(path, content) {
         const body = content.endsWith("\n") ? content : content + "\n";
-        return `"${Proc.dmsBin}" niri-write-config "${path}" 2>&1 << 'EOF'\n${body}EOF`;
+        return ["sh", "-c", 'printf \'%s\' "$3" | "$1" niri-write-config "$2" 2>&1', "sh", Proc.dmsBin, path, body];
+    }
+
+    function kdlString(value) {
+        return `"${String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
     }
 
     function applyOutputConfig(outputName, config, callback) {
@@ -1604,9 +1621,10 @@ window-rule {
         }
 
         const commands = [];
+        const add = (...args) => commands.push(["niri", "msg", "output", outputName, ...args].map(arg => SessionService.escapeShellArg(String(arg))).join(" "));
 
         if (config.disabled !== undefined) {
-            commands.push(`niri msg output "${outputName}" ${config.disabled ? "off" : "on"}`);
+            add(config.disabled ? "off" : "on");
             if (config.disabled) {
                 const fullDisableCommand = "{ " + commands.join(" && ") + "; } 2>&1";
                 Proc.runCommand("niri-output-config-" + outputName, ["sh", "-c", fullDisableCommand], (output, exitCode) => {
@@ -1625,25 +1643,25 @@ window-rule {
         }
 
         if (config.position !== undefined) {
-            commands.push(`niri msg output "${outputName}" position set ${config.position.x} ${config.position.y}`);
+            add("position", "set", config.position.x, config.position.y);
         }
 
         if (config.mode !== undefined) {
-            commands.push(`niri msg output "${outputName}" mode ${config.mode}`);
+            add("mode", config.mode);
         }
 
         if (config.vrrOnDemand !== undefined) {
-            commands.push(`niri msg output "${outputName}" vrr --on-demand ${config.vrrOnDemand ? "on" : "off"}`);
+            add("vrr", "--on-demand", config.vrrOnDemand ? "on" : "off");
         } else if (config.vrr !== undefined) {
-            commands.push(`niri msg output "${outputName}" vrr ${config.vrr ? "on" : "off"}`);
+            add("vrr", config.vrr ? "on" : "off");
         }
 
         if (config.scale !== undefined) {
-            commands.push(`niri msg output "${outputName}" scale ${config.scale}`);
+            add("scale", config.scale);
         }
 
         if (config.transform !== undefined) {
-            commands.push(`niri msg output "${outputName}" transform "${config.transform}"`);
+            add("transform", config.transform);
         }
 
         if (commands.length === 0) {
@@ -1667,17 +1685,17 @@ window-rule {
         });
     }
 
-    function getOutputIdentifier(output, outputName) {
+    function outputIdentifier(output, outputName) {
         if (output.explicitIdentifier)
             return outputName;
         return OutputModel.niriIdentifier(output, outputName, SettingsData.displayNameMode);
     }
 
     function outputSettingsFor(output, outputName, niriSettings) {
-        const identifier = getOutputIdentifier(output, outputName);
+        const identifier = outputIdentifier(output, outputName);
         if (niriSettings)
             return niriSettings[identifier] || niriSettings[outputName] || {};
-        return SessionData.getNiriOutputSettings(identifier);
+        return SessionData.niriOutputSettingsFor(identifier);
     }
 
     // niri 26.04 rejects max-bpc in config; newer builds report the max_bpc key in IPC outputs
@@ -1699,31 +1717,31 @@ window-rule {
         });
         for (const outputName of sortedNames) {
             const output = data[outputName];
-            const identifier = getOutputIdentifier(output, outputName);
+            const identifier = outputIdentifier(output, outputName);
             const outputSettings = outputSettingsFor(output, outputName, niriSettings);
 
-            kdlContent += `output "${identifier}" {\n`;
+            kdlContent += `output ${kdlString(identifier)} {\n`;
 
             if (outputSettings.disabled) {
                 kdlContent += `    off\n`;
             }
 
             if (output.configured_mode) {
-                kdlContent += `    mode "${output.configured_mode}"\n`;
+                kdlContent += `    mode ${kdlString(output.configured_mode)}\n`;
             } else if (output.current_mode !== undefined && output.modes && output.modes[output.current_mode]) {
                 const mode = output.modes[output.current_mode];
                 kdlContent += `    mode "${mode.width}x${mode.height}@${(mode.refresh_rate / 1000).toFixed(3)}"\n`;
             }
 
             if (output.logical) {
-                kdlContent += `    scale ${output.logical.scale || 1.0}\n`;
+                kdlContent += `    scale ${Number(output.logical.scale || 1.0)}\n`;
 
                 if (output.logical.transform && output.logical.transform !== "Normal") {
                     kdlContent += `    transform "${OutputModel.niriTransform(output.logical.transform)}"\n`;
                 }
 
                 if (output.logical.x !== undefined && output.logical.y !== undefined) {
-                    kdlContent += `    position x=${output.logical.x} y=${output.logical.y}\n`;
+                    kdlContent += `    position x=${Number(output.logical.x)} y=${Number(output.logical.y)}\n`;
                 }
             }
 
@@ -1746,7 +1764,7 @@ window-rule {
             }
 
             if (outputSettings.backdropColor) {
-                kdlContent += `    backdrop-color "${outputSettings.backdropColor}"\n`;
+                kdlContent += `    backdrop-color ${kdlString(outputSettings.backdropColor)}\n`;
             }
 
             kdlContent += generateHotCornersBlock(outputSettings);
@@ -1772,7 +1790,7 @@ window-rule {
         const niriDmsDir = configDir + "/niri/dms";
         const outputsPath = niriDmsDir + "/outputs.kdl";
 
-        Proc.runCommand("niri-write-outputs", ["sh", "-c", replaceFileCommand(outputsPath, kdlContent)], (output, exitCode) => {
+        Proc.runCommand("niri-write-outputs", replaceFileCommand(outputsPath, kdlContent), (output, exitCode) => {
             if (exitCode !== 0) {
                 log.warn("Failed to write outputs config:", output);
                 if (callback)
@@ -1791,7 +1809,7 @@ window-rule {
         const hc = niriSettings.hotCorners;
         if (hc.off)
             return `    hot-corners {\n        off\n    }\n`;
-        const corners = hc.corners || [];
+        const corners = (hc.corners || []).filter(corner => /^[a-z-]+$/.test(corner));
         if (corners.length === 0)
             return "";
         let block = `    hot-corners {\n`;
@@ -1811,9 +1829,9 @@ window-rule {
             return "";
         let block = `    layout {\n`;
         if (layout.gaps !== undefined)
-            block += `        gaps ${layout.gaps}\n`;
+            block += `        gaps ${Number(layout.gaps)}\n`;
         if (layout.defaultColumnWidth?.type === "proportion") {
-            const val = layout.defaultColumnWidth.value;
+            const val = Number(layout.defaultColumnWidth.value);
             const formatted = Number.isInteger(val) ? val.toFixed(1) : val.toString();
             block += `        default-column-width { proportion ${formatted}; }\n`;
         }
@@ -1821,7 +1839,7 @@ window-rule {
             block += `        preset-column-widths {\n`;
             for (const preset of layout.presetColumnWidths) {
                 if (preset.type === "proportion") {
-                    const val = preset.value;
+                    const val = Number(preset.value);
                     const formatted = Number.isInteger(val) ? val.toFixed(1) : val.toString();
                     block += `            proportion ${formatted}\n`;
                 }
@@ -1956,7 +1974,7 @@ window-rule {
         inputContent += "    mouse {\n";
         inputContent += `        accel-speed ${mouseSpeed.toFixed(1)}\n`;
         if (mouseProfile !== "default") {
-            inputContent += `        accel-profile "${mouseProfile}"\n`;
+            inputContent += `        accel-profile ${kdlString(mouseProfile)}\n`;
         }
         if (mouseNaturalScroll) {
             inputContent += "        natural-scroll\n";
@@ -1971,7 +1989,7 @@ window-rule {
             inputContent += `        scroll-factor ${mouseScrollFactor.toFixed(1)}\n`;
         }
         if (mouseScrollMethod !== "default") {
-            inputContent += `        scroll-method "${mouseScrollMethod}"\n`;
+            inputContent += `        scroll-method ${kdlString(mouseScrollMethod)}\n`;
         }
         inputContent += "    }\n";
 
@@ -1982,10 +2000,10 @@ window-rule {
         }
         inputContent += `        accel-speed ${touchpadSpeed.toFixed(1)}\n`;
         if (touchpadProfile !== "default") {
-            inputContent += `        accel-profile "${touchpadProfile}"\n`;
+            inputContent += `        accel-profile ${kdlString(touchpadProfile)}\n`;
         }
         if (touchpadClickMethod !== "default") {
-            inputContent += `        click-method "${touchpadClickMethod}"\n`;
+            inputContent += `        click-method ${kdlString(touchpadClickMethod)}\n`;
         }
         if (touchpadNaturalScroll) {
             inputContent += "        natural-scroll\n";
@@ -2006,7 +2024,7 @@ window-rule {
             inputContent += `        pinch-sensitivity ${touchpadPinchSensitivity.toFixed(1)}\n`;
         }
         if (touchpadScrollMethod !== "default") {
-            inputContent += `        scroll-method "${touchpadScrollMethod}"\n`;
+            inputContent += `        scroll-method ${kdlString(touchpadScrollMethod)}\n`;
         }
         if (!touchpadTapAndDrag) {
             inputContent += "        drag false\n";
@@ -2015,8 +2033,6 @@ window-rule {
             inputContent += "        drag-lock\n";
         }
         inputContent += "    }\n";
-
-        const kdlString = value => `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 
         // niri replaces the whole tablet section across includes, so only write it when needed
         const tabletOutput = typeof SettingsData !== "undefined" ? SettingsData.niriTabletMapToOutput : "";
@@ -2064,7 +2080,7 @@ window-rule {
                 inputContent += "        }\n";
             }
             if (keyboardTrackLayout) {
-                inputContent += `        track-layout "${keyboardTrackLayout}"\n`;
+                inputContent += `        track-layout ${kdlString(keyboardTrackLayout)}\n`;
             }
             if (keyboardRepeatDelay > 0) {
                 inputContent += `        repeat-delay ${keyboardRepeatDelay}\n`;
@@ -2086,7 +2102,7 @@ window-rule {
 
         writeInputProcess.inputContent = inputContent;
         writeInputProcess.inputPath = inputPath;
-        writeInputProcess.command = ["sh", "-c", replaceFileCommand(inputPath, inputContent)];
+        writeInputProcess.command = replaceFileCommand(inputPath, inputContent);
         writeInputProcess.running = true;
     }
 
@@ -2102,7 +2118,7 @@ window-rule {
         return false;
     }
 
-    function getNamedWorkspaces() {
+    function currentNamedWorkspaces() {
         var namedWorkspaces = [];
         if (!CompositorService.isNiri)
             return namedWorkspaces;

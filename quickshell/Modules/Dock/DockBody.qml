@@ -317,7 +317,7 @@ FocusScope {
     readonly property real effectiveDockMargin: dockGeometry.effectiveMargin
     readonly property real joinedEdgeMargin: dockGeometry.joinedEdgeMargin
     readonly property real _dpr: (dock.screen && dock.screen.devicePixelRatio) ? dock.screen.devicePixelRatio : 1
-    readonly property real screenScale: CompositorService.getScreenScale(dock.screen)
+    readonly property real screenScale: CompositorService.screenScaleFor(dock.screen)
     DockGeometry {
         id: dockGeometry
 

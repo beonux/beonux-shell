@@ -39,12 +39,12 @@ func HandleRequest(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request, m
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	conn.Respond(req.ID, manager.GetState())
+	conn.Respond(req.ID, manager.State())
 }
 
 func handleSetConfig(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 	var config Config
-	if err := decodeParam(req.Params, "config", &config); err != nil {
+	if err := decodeParameter(req.Params, "config", &config); err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
@@ -55,7 +55,7 @@ func handleSetConfig(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 
 func handleList(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request) {
 	var folders []Folder
-	if err := decodeParam(req.Params, "folders", &folders); err != nil {
+	if err := decodeParameter(req.Params, "folders", &folders); err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
@@ -91,14 +91,14 @@ func handleFolderOf(conn *ipc.ConnWriter, req ipc.Request) {
 		return
 	}
 	var folders []Folder
-	if err := decodeParam(req.Params, "folders", &folders); err != nil {
+	if err := decodeParameter(req.Params, "folders", &folders); err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
 	conn.Respond(req.ID, FolderOf(path, folders))
 }
 
-func decodeParam(reqParams map[string]any, key string, out any) error {
+func decodeParameter(reqParams map[string]any, key string, out any) error {
 	raw, ok := params.Any(reqParams, key)
 	if !ok {
 		return fmt.Errorf("missing or invalid '%s' parameter", key)

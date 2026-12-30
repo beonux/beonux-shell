@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestVerifyChecksum(t *testing.T) {
+func TestAChecksumThatIsEmptyOrDiffersIsRefused(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "dms.gz")
 	if err := os.WriteFile(path, []byte("dms"), 0o644); err != nil {
 		t.Fatal(err)

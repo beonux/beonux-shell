@@ -9,7 +9,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/keybinds/providers"
 )
 
-func TestApplyHyprlandBinds(t *testing.T) {
+func TestApplyingHyprlandBindsReplacesThatAppsBinds(t *testing.T) {
 	const seed = `hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"))
 hl.bind("CTRL + ALT + M", hl.dsp.global("org.test.alpha:old"))
 hl.bind("CTRL + ALT + N", hl.dsp.global("org.test.beta:keep"))
@@ -81,7 +81,7 @@ hl.bind("SUPER + F9", hl.dsp.global("org.test.alpha:other"))
 	}
 }
 
-func TestMatchRequest(t *testing.T) {
+func TestShortcutRequestsMatchOnlyTheirOwnOrUnsavedApps(t *testing.T) {
 	entries := []hyprlandListEntry{
 		{Name: "org.test.alpha:mute", Description: "Mute"},
 		{Name: "org.test.alpha:talk", Description: "Talk"},
@@ -110,7 +110,7 @@ func TestMatchRequest(t *testing.T) {
 	}
 }
 
-func TestTriggerFromAccelerator(t *testing.T) {
+func TestAcceleratorsBecomeTriggersWithUsualModifierNames(t *testing.T) {
 	tests := map[string]string{
 		"<Control>m": "Ctrl+m",
 		"CTRL+ALT+m": "Ctrl+Alt+m",

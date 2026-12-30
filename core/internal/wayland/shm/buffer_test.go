@@ -18,7 +18,7 @@ func make10BitBuffer(t *testing.T, format PixelFormat, v uint32) *Buffer {
 	return buf
 }
 
-func TestConvert10To8(t *testing.T) {
+func TestTenBitPixelsConvertToTheMatchingEightBitFormat(t *testing.T) {
 	const r10, g10, b10 = uint32(1023), uint32(512), uint32(0)
 
 	cases := []struct {
@@ -50,7 +50,7 @@ func TestConvert10To8(t *testing.T) {
 	}
 }
 
-func TestConvert10To8NoopOn8Bit(t *testing.T) {
+func TestConvert10To8LeavesEightBitBuffersUnchanged(t *testing.T) {
 	buf := make10BitBuffer(t, FormatXRGB8888, 0x11223344)
 	buf.Convert10To8()
 
@@ -87,7 +87,7 @@ func pq2020Code(srgb [3]uint8, refLum float64) [3]uint32 {
 	return code
 }
 
-func TestConvertPQ2020ToSRGB(t *testing.T) {
+func TestPQ2020PixelsConvertBackToTheirSRGBColors(t *testing.T) {
 	const refLum = 203.0
 
 	cases := []struct {

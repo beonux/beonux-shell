@@ -29,7 +29,7 @@ const (
 type tailscaleClient interface {
 	WatchIPNBus(ctx context.Context, mask tsapi.NotifyWatchOpt) (ipnBusWatcher, error)
 	Status(ctx context.Context) (*tsapi.Status, error)
-	GetPrefs(ctx context.Context) (*prefs, error)
+	ReadPrefs(ctx context.Context) (*prefs, error)
 	EditPrefs(ctx context.Context, mp *maskedPrefs) error
 	StartLoginInteractive(ctx context.Context) error
 	Logout(ctx context.Context) error
@@ -245,7 +245,7 @@ func (m *Manager) fetchState(ctx context.Context) (*TailscaleState, error) {
 
 	// Prefs carry settings the status does not expose. Treat a prefs failure
 	// as non-fatal so status still updates.
-	if prefs, err := m.client.GetPrefs(ctx); err != nil {
+	if prefs, err := m.client.ReadPrefs(ctx); err != nil {
 		log.Warnf("[Tailscale] Failed to fetch prefs: %v", err)
 	} else if prefs != nil {
 		state.ExitNodeAllowLANAccess = prefs.ExitNodeAllowLANAccess
@@ -338,8 +338,8 @@ func (m *Manager) markAvailable() {
 	}
 }
 
-// GetState returns a copy of the Tailscale state, refreshed first when stale.
-func (m *Manager) GetState() TailscaleState {
+// State returns a copy of the Tailscale state, refreshed first when stale.
+func (m *Manager) State() TailscaleState {
 	if m.fetchedGen.Load() != m.notifyGen.Load() {
 		m.fetchAndBroadcast(m.ctx)
 	}
@@ -492,7 +492,7 @@ func (m *Manager) advertisedRoutes(p PrefsPatch) ([]netip.Prefix, []netip.Prefix
 
 	var current *prefs
 	err := m.withTimeout(func(ctx context.Context) (err error) {
-		current, err = m.client.GetPrefs(ctx)
+		current, err = m.client.ReadPrefs(ctx)
 		return err
 	})
 	if err != nil {
@@ -513,15 +513,15 @@ func (m *Manager) advertisedRoutes(p PrefsPatch) ([]netip.Prefix, []netip.Prefix
 	if p.AdvertiseExitNode != nil {
 		exitNode = *p.AdvertiseExitNode
 	}
-	want, err := calcAdvertiseRoutes(routes, exitNode)
+	want, err := advertisedRoutes(routes, exitNode)
 	return want, current.AdvertiseRoutes, err
 }
 
 var viaRange = netip.MustParsePrefix("fd7a:115c:a1e0:b1a::/64")
 
-// calcAdvertiseRoutes follows `tailscale set --advertise-routes`: masked
+// advertisedRoutes follows `tailscale set --advertise-routes`: masked
 // prefixes, 4via6 site IDs up to 0xffff, deduplicated and sorted.
-func calcAdvertiseRoutes(routes []string, exitNode bool) ([]netip.Prefix, error) {
+func advertisedRoutes(routes []string, exitNode bool) ([]netip.Prefix, error) {
 	set := map[netip.Prefix]bool{}
 	for _, s := range routes {
 		p, err := netip.ParsePrefix(s)

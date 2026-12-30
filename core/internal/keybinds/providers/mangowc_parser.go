@@ -235,11 +235,11 @@ func mangowcAutogenerateComment(command, params string) string {
 	}
 }
 
-func (p *MangoWCParser) getKeybindAtLine(lineNumber int, precedingComment string) *MangoWCKeyBinding {
+func (p *MangoWCParser) keybindAtLine(lineNumber int, precedingComment string) *MangoWCKeyBinding {
 	if lineNumber >= len(p.contentLines) {
 		return nil
 	}
-	return p.getKeybindAtLineContent(p.contentLines[lineNumber], precedingComment)
+	return p.keybindFromText(p.contentLines[lineNumber], precedingComment)
 }
 
 func (p *MangoWCParser) ParseKeys() []MangoWCKeyBinding {
@@ -264,7 +264,7 @@ func (p *MangoWCParser) ParseKeys() []MangoWCKeyBinding {
 			continue
 		}
 
-		keybind := p.getKeybindAtLine(lineNumber, pendingComment)
+		keybind := p.keybindAtLine(lineNumber, pendingComment)
 		if keybind != nil {
 			keybinds = append(keybinds, *keybind)
 		}
@@ -423,7 +423,7 @@ var (
 	mangowcBindKeyword = lazyregexp.New(`^(axis)?bind[lsrpc]*$`)
 )
 
-func (p *MangoWCParser) getKeybindAtLineContent(line string, precedingComment string) *MangoWCKeyBinding {
+func (p *MangoWCParser) keybindFromText(line string, precedingComment string) *MangoWCKeyBinding {
 	matches := mangowcBindLine().FindStringSubmatch(line)
 	if len(matches) < 3 {
 		return nil

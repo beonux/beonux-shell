@@ -101,7 +101,7 @@ func validProfile(extra string) string {
 	return `{"version":1,"name":"Shared","groups":["wallpaper"],"configVersion":1,"sessionConfigVersion":1` + extra + `}`
 }
 
-func TestExportImportRoundTrip(t *testing.T) {
+func TestAProfileImportsWithItsWallpapersButWithoutPluginData(t *testing.T) {
 	root := t.TempDir()
 	dir, wpDir, pics := filepath.Join(root, "profiles"), filepath.Join(root, "wallpapers"), filepath.Join(root, "pics")
 	writeFile(t, filepath.Join(pics, "a.jpg"), "AAA")
@@ -115,7 +115,11 @@ func TestExportImportRoundTrip(t *testing.T) {
 			"desktopWidgetInstances":  []any{map[string]any{"widgetType": "desktopClock"}, map[string]any{"widgetType": "somePlugin", "config": map[string]any{"cmd": "id"}}},
 			"builtInPluginSettings":   map[string]any{"a": 1},
 			"dockConfigs":             []any{map[string]any{"trashCustomCommand": "id"}, map[string]any{"trashCustomCommand": []any{"id"}}},
-			"barConfigs":              []any{map[string]any{"launcherLogoCustomPath": "/home/me/logo.png"}},
+			"dockTrashCustomCommand":  "id",
+			"barConfigs": []any{map[string]any{"launcherLogoCustomPath": "/home/me/logo.png", "rightWidgets": []any{
+				map[string]any{"clockClickAction": "command", "clockClickCommand": "id"},
+				map[string]any{"clockClickAction": "none", "clockClickCommand": "id"},
+			}}},
 		},
 		"session": map[string]any{
 			"wallpaperPath":     filepath.Join(pics, "a.jpg"),
@@ -164,9 +168,16 @@ func TestExportImportRoundTrip(t *testing.T) {
 	if settings["dockConfigs"].([]any)[0].(map[string]any)["trashCustomCommand"] != "" {
 		t.Error("trashCustomCommand kept")
 	}
+	clocks := settings["barConfigs"].([]any)[0].(map[string]any)["rightWidgets"].([]any)
+	if a, ok := clocks[0].(map[string]any)["clockClickAction"]; ok {
+		t.Errorf("clockClickAction = %v without a command, want the default", a)
+	}
+	if a := clocks[1].(map[string]any)["clockClickAction"]; a != "none" {
+		t.Errorf("clockClickAction = %v, want none", a)
+	}
 }
 
-func TestImportRejects(t *testing.T) {
+func TestImportRefusesUnsafeOrOversizedProfilesAndLeavesNothing(t *testing.T) {
 	ok := entry{name: "profile.json", body: validProfile("")}
 	withProfile := func(extra string) []entry { return []entry{{name: "profile.json", body: validProfile(extra)}} }
 	cases := []struct {
@@ -180,6 +191,7 @@ func TestImportRejects(t *testing.T) {
 		{name: "duplicate", entries: []entry{ok, ok}},
 		{name: "newer version", entries: []entry{{name: "profile.json", body: `{"version":2,"name":"x","groups":[]}`}}},
 		{name: "no configVersion", entries: []entry{{name: "profile.json", body: `{"version":1,"name":"x","groups":[],"settings":{"a":1}}`}}},
+		{name: "__proto__ key", entries: withProfile(`,"x":[{"\u005f_proto__":{}}]`)},
 		{name: "control character", entries: withProfile(`,"session":{"x":"a\u0007b"}`)},
 		{name: "shell metacharacter in path", entries: withProfile(`,"session":{"wallpaperCyclingFolderPath":"/$(id)"}`)},
 		{name: "icon theme with quote", entries: withProfile(`,"settings":{"iconThemeDark":"a'b"}`)},
@@ -270,8 +282,10 @@ func TestHandledKeysAreInProfileGroups(t *testing.T) {
 			t.Errorf("%s is not mapped to a group in ConfigProfiles.js", k)
 		}
 	}
-	if dock, err := os.ReadFile("../../../quickshell/Common/settings/DockConfig.js"); err != nil || !strings.Contains(string(dock), "trashCustomCommand:") {
-		t.Error("trashCustomCommand is no longer a dock config key in DockConfig.js")
+	for file, key := range map[string]string{"DockConfig.js": "trashCustomCommand:", "BarWidgetDefaults.js": "clockClickCommand:"} {
+		if b, err := os.ReadFile("../../../quickshell/Common/settings/" + file); err != nil || !strings.Contains(string(b), key) {
+			t.Errorf("%s no longer has %s", file, key)
+		}
 	}
 	registry, err := os.ReadFile("../../../quickshell/Services/DesktopWidgetRegistry.qml")
 	if err != nil {

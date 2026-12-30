@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestLinkInfo_Classify(t *testing.T) {
+func TestNetworkdLinksAreClassedAsWiredWirelessOrNeither(t *testing.T) {
 	// When networkd reports a Type via Describe, classification is exact.
 	cases := []struct {
 		name      string
@@ -50,7 +50,7 @@ func TestLinkInfo_Classify(t *testing.T) {
 	}
 }
 
-func TestParseDescribeType(t *testing.T) {
+func TestNetworkdDescribeTypeIsEmptyUnlessItIsAString(t *testing.T) {
 	// parseDescribeType is the seam between networkd's Describe RPC and the
 	// classifier. On any failure path it must return "" so callers fall back
 	// to name-prefix heuristics rather than misclassifying the link.
@@ -71,7 +71,7 @@ func TestParseDescribeType(t *testing.T) {
 	}
 }
 
-func TestSyncLinks_PrunesRemovedLinks(t *testing.T) {
+func TestNetworkdLinkSyncDropsRemovedLinks(t *testing.T) {
 	// Stale container interfaces (torn-down podman bridges, veth pairs) must
 	// not linger in the link map after they disappear from ListLinks — kept as
 	// routable, they stole the wired-uplink slot from the real ethernet NIC.
@@ -92,7 +92,7 @@ func TestSyncLinks_PrunesRemovedLinks(t *testing.T) {
 	assert.NotContains(t, backend.links, "veth0")
 }
 
-func TestSyncLinks_RefreshesSurvivingLink(t *testing.T) {
+func TestNetworkdLinkSyncRefreshesASurvivingLink(t *testing.T) {
 	// A link that survives keeps its cached Type — Describe is only queried for
 	// newly seen links — while picking up a refreshed ifindex.
 	backend, _ := NewSystemdNetworkdBackend()
@@ -109,7 +109,7 @@ func TestSyncLinks_RefreshesSurvivingLink(t *testing.T) {
 	assert.Equal(t, "ether", backend.links["eno1"].linkType)
 }
 
-func TestLooksVirtual(t *testing.T) {
+func TestNetworkdTellsVirtualInterfaceNamesFromRealOnes(t *testing.T) {
 	virtual := []string{"lo", "docker0", "veth123", "virbr0", "br-abc", "vnet0", "tun0", "tap0", "vboxnet0", "vmnet1", "kube-ipvs0", "cni0", "flannel.1", "cali-abc", "podman0", "podman3"}
 	for _, n := range virtual {
 		assert.True(t, looksVirtual(n), "%s should look virtual", n)

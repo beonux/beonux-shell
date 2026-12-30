@@ -21,6 +21,8 @@ Rectangle {
     property bool reserveActionRow: false
     property bool showDismiss: true
     property bool showClose: false
+    // Beonux: one click keeps the app quiet. Only on a new message; elsewhere the menu does it.
+    property bool showSilence: false
     property var transientSurfaceTracker: null
     property var popupSurface: null
     property string closeTooltip: I18n.tr("Close")
@@ -49,7 +51,7 @@ Rectangle {
     // Layout keys off this, never Item.visible (false while the surface is hidden) or the async decode
     readonly property bool contentImageShown: contentVisible && hasContentImage
     // A screenshot is the one case where the full image is the content; others keep the thumbnail
-    readonly property bool isScreenshot: notificationData?.summary === "Screenshot captured" && (notificationData?.appName === "beonux" || notificationData?.appName === "niri")
+    readonly property bool isScreenshot: ["Screenshot captured", "Capture d’écran"].includes(notificationData?.summary) && ["Beonux", "beonux", "niri"].includes(notificationData?.appName)
     readonly property bool largeImage: descriptionExpanded && isScreenshot
     readonly property bool canExpand: !headerOnly && (hasMoreText || (hasContentImage && (isScreenshot || privacyMode)) || descriptionExpanded || (hasBody && privacyMode))
     readonly property real targetHeight: Math.max(NotificationMetrics.appIconSize, content.implicitHeight) + NotificationMetrics.cardPadding * 2
@@ -62,6 +64,25 @@ Rectangle {
     signal expandRequested
     signal groupToggleRequested
     signal bodyClicked
+
+    // Beonux: what asks the chosen message for its menu, as the menu key does.
+    property QtObject menuSource: null
+
+    Connections {
+        target: root.menuSource
+
+        function onMenuRequested() {
+            if (root.keyboardSelected)
+                root.openMenu(root);
+        }
+    }
+
+    function silenceForAnHour() {
+        const app = root.notificationData;
+        SettingsData.addMuteRuleForApp(app?.ruleAppName ?? "", app?.desktopEntry ?? "", Date.now() + 60 * 60 * 1000);
+        ToastService.showInfo(I18n.tr("%1 is quiet for 1 hour", "said after the bell on a message was pressed, %1 is the app name").arg(app?.appName || I18n.tr("this app")));
+        root.closeRequested();
+    }
 
     function openMenu(anchor, x, y) {
         menuLoader.active = true;
@@ -87,7 +108,7 @@ Rectangle {
             return;
         if (!NotificationService.findHistoryEntry(data))
             return;
-        const path = NotificationService.getImageCachePath(data);
+        const path = NotificationService.imageCachePath(data);
         contentImage.grabToImage(result => {
             if (root.notificationData !== data || data.image !== image || !result.saveToFile(path))
                 return;
@@ -329,6 +350,19 @@ Rectangle {
                             iconSize: Theme.iconSizeSmall
                             Accessible.name: root.descriptionExpanded ? I18n.tr("Collapse") : I18n.tr("Expand")
                             onClicked: root.expandRequested()
+                        }
+                    }
+
+                    Loader {
+                        active: root.interactive && root.showSilence
+                        visible: active
+
+                        sourceComponent: DActionButton {
+                            iconName: "notifications_off"
+                            buttonSize: NotificationMetrics.controlSize
+                            iconSize: Theme.iconSizeSmall
+                            tooltipText: I18n.tr("Quiet for 1 hour", "button on a message, no more messages of this app for a while")
+                            onClicked: root.silenceForAnHour()
                         }
                     }
 

@@ -21,7 +21,7 @@ Item {
     }
 
     function freeHostForScreen(screenName, kind) {
-        const requested = (screenName || "").trim() || CompositorService.getFocusedScreenName();
+        const requested = (screenName || "").trim() || CompositorService.nameOfFocusedScreen();
         const instance = (ShellLayout.forScreen(requested)?.instances ?? []).find(instance => instance.free && root.matchesKind(instance, kind));
         if (!instance)
             return null;
@@ -77,7 +77,7 @@ Item {
     }
 
     function focusedHost(kind) {
-        const focused = hostForScreenName(CompositorService.getFocusedScreenName(), "", kind);
+        const focused = hostForScreenName(CompositorService.nameOfFocusedScreen(), "", kind);
         if (focused)
             return focused;
         for (const screen of Quickshell.screens) {
@@ -208,14 +208,14 @@ Item {
     }
 
     function openLauncher(query, mode, screen, barId): bool {
-        const target = screen ?? CompositorService.getFocusedScreen();
+        const target = screen ?? CompositorService.currentFocusedScreen();
         const config = barId ? null : SettingsData.islandLauncherHostConfig(target);
         const host = barId ? root.hostForExactScreen(target, barId) : config ? root.hostForExactScreen(target, config.id) : null;
         return host ? host.islandController.requestLauncher(query || "", mode || "", false) : false;
     }
 
     function toggleLauncher(query, mode, screen, barId): bool {
-        const target = screen ?? CompositorService.getFocusedScreen();
+        const target = screen ?? CompositorService.currentFocusedScreen();
         const host = barId ? root.hostForExactScreen(target, barId) : root.hostWithActivity("launcher", target?.name);
         if (host?.islandController.expanded && host.islandController.activeActivity === "launcher") {
             host.islandController.requestCollapse();

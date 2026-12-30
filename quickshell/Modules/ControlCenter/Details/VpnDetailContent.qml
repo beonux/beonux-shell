@@ -174,7 +174,7 @@ Item {
                             return;
                         }
                         root.expandedUuid = modelData.uuid;
-                        VPNService.getConfig(modelData.uuid);
+                        VPNService.fetchConfig(modelData.uuid);
                     }
                     onDeleteRequested: root.confirmDelete(modelData)
                 }

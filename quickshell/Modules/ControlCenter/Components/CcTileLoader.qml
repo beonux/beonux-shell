@@ -25,7 +25,7 @@ Loader {
     Binding {
         target: root.item
         property: "widgetDef"
-        value: root.grid.model?.getWidgetForId(root.widgetData.id || "") ?? null
+        value: root.grid.model?.widgetForId(root.widgetData.id || "") ?? null
         when: root.item !== null
     }
 

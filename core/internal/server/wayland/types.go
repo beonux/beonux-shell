@@ -241,7 +241,7 @@ func (c *Config) Validate() error {
 	return nil
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	if m.state == nil {

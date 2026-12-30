@@ -19,7 +19,7 @@ func hct(t *testing.T, hex string) color.Hct {
 	return argb.ToHct()
 }
 
-func TestRamp(t *testing.T) {
+func TestRampDerivesBackAndGlyphAndRefusesANonColor(t *testing.T) {
 	t.Run("back is the primary twelve tones darker", func(t *testing.T) {
 		ramp, err := NewRamp("69B2FF", "#003055")
 		require.NoError(t, err)
@@ -78,7 +78,7 @@ func adwaitaPack(e env) {
 	e.link("Adwaita/scalable/status/folder-open.svg", "../places/folder.svg")
 }
 
-func TestAdwaitaOverlay(t *testing.T) {
+func TestAdwaitaOverlayRecolorsFolderArtForTheMode(t *testing.T) {
 	e := newEnv(t)
 	ramp := e.colors("#69b2ff", "#003055")
 	adwaitaPack(e)
@@ -162,7 +162,7 @@ Size=64
 Type=Fixed
 `
 
-func TestBreezeOverlay(t *testing.T) {
+func TestBreezeOverlayBakesTheRampIntoColoredFolders(t *testing.T) {
 	e := newEnv(t)
 	ramp := e.colors("#69b2ff", "#003055")
 	e.write("breeze-dark/index.theme", breezeIndex)
@@ -248,7 +248,7 @@ MaxSize=512
 Type=Scalable
 `
 
-func TestTelaOverlay(t *testing.T) {
+func TestTelaOverlayRecolorsTheStockBlueFolders(t *testing.T) {
 	e := newEnv(t)
 	ramp := e.colors("#69b2ff", "#003055")
 	e.write("Tela/index.theme", telaIndex)
@@ -302,7 +302,7 @@ MaxSize=512
 Type=Scalable
 `
 
-func TestColloidOverlay(t *testing.T) {
+func TestColloidOverlayRecolorsAccentFoldersButNotGrey(t *testing.T) {
 	e := newEnv(t)
 	ramp := e.colors("#69b2ff", "#003055")
 	e.write("Colloid-Light/index.theme", colloidIndex)
@@ -335,7 +335,7 @@ func TestColloidOverlay(t *testing.T) {
 	})
 }
 
-func TestRecipeFilesAreChecked(t *testing.T) {
+func TestParsedRecipesRecolorAndBrokenOnesAreRefused(t *testing.T) {
 	r, err := parseRecipe("demo", []byte(`{"themes": ["Demo", "Demo-*"], "icons": ["folder"], "stock": ["folder-blue*"], "palette": "folder-blue", "colors": {"#112233": "front", "#445566": ["back", "glyph"]}}`))
 	require.NoError(t, err)
 	assert.True(t, r.matches("Demo-dark"))
@@ -459,7 +459,7 @@ func TestUserPluginsCanBeSwitchedOffByPolicy(t *testing.T) {
 	assert.Equal(t, []string{systemPluginsDir}, dirs)
 }
 
-func TestPapirusPaletteNeedsACompleteColorSet(t *testing.T) {
+func TestPapirusPaletteWithoutAllColorsHidesNoFolder(t *testing.T) {
 	palette := paletteOf("folder-blue", map[string]bool{"folder-blue": true, "folder-new": true, "folder-open": true})
 	assert.False(t, palette("folder-new"), "with nothing to compare against, every folder-<word> would pass for a color and none be carried")
 }

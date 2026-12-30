@@ -79,20 +79,20 @@ func (m *Manager) initialize() error {
 func (m *Manager) discoverSession() (string, dbus.ObjectPath, error) {
 	// 1. Explicit XDG_SESSION_ID
 	if id := os.Getenv("XDG_SESSION_ID"); id != "" {
-		if path, err := m.getSession(id); err == nil {
+		if path, err := m.findSessionPath(id); err == nil {
 			fmt.Fprintf(os.Stderr, "loginctl: using XDG_SESSION_ID=%s\n", id)
 			return id, path, nil
 		}
 	}
 
 	// 2. PID-based lookup (works when caller is inside a session cgroup)
-	if id, path, err := m.getSessionByPID(uint32(os.Getpid())); err == nil {
+	if id, path, err := m.sessionByPID(uint32(os.Getpid())); err == nil {
 		fmt.Fprintf(os.Stderr, "loginctl: found session %s via PID\n", id)
 		return id, path, nil
 	}
 
 	// 3. User's primary display session (handles UWSM and similar)
-	if id, path, err := m.getUserDisplaySession(); err == nil {
+	if id, path, err := m.userDisplaySession(); err == nil {
 		fmt.Fprintf(os.Stderr, "loginctl: found session %s via User.Display\n", id)
 		return id, path, nil
 	}
@@ -104,14 +104,14 @@ func (m *Manager) discoverSession() (string, dbus.ObjectPath, error) {
 	}
 
 	// 5. Last resort: "self"
-	path, err := m.getSession("self")
+	path, err := m.findSessionPath("self")
 	if err != nil {
 		return "", "", fmt.Errorf("%w", err)
 	}
 	return "self", path, nil
 }
 
-func (m *Manager) getSession(id string) (dbus.ObjectPath, error) {
+func (m *Manager) findSessionPath(id string) (dbus.ObjectPath, error) {
 	var out dbus.ObjectPath
 	err := m.managerObj.Call(dbusManagerInterface+".GetSession", 0, id).Store(&out)
 	if err != nil {
@@ -120,7 +120,7 @@ func (m *Manager) getSession(id string) (dbus.ObjectPath, error) {
 	return out, nil
 }
 
-func (m *Manager) getSessionByPID(pid uint32) (string, dbus.ObjectPath, error) {
+func (m *Manager) sessionByPID(pid uint32) (string, dbus.ObjectPath, error) {
 	var path dbus.ObjectPath
 	if err := m.managerObj.Call(dbusManagerInterface+".GetSessionByPID", 0, pid).Store(&path); err != nil {
 		return "", "", err
@@ -134,7 +134,7 @@ func (m *Manager) getSessionByPID(pid uint32) (string, dbus.ObjectPath, error) {
 	return id.Value().(string), path, nil
 }
 
-func (m *Manager) getUserDisplaySession() (string, dbus.ObjectPath, error) {
+func (m *Manager) userDisplaySession() (string, dbus.ObjectPath, error) {
 	uid := uint32(os.Getuid())
 
 	var userPath dbus.ObjectPath
@@ -285,7 +285,7 @@ func (m *Manager) refreshSessionBinding() error {
 		return fmt.Errorf("manager not fully initialized")
 	}
 
-	sessionPath, err := m.getSession(m.state.SessionID)
+	sessionPath, err := m.findSessionPath(m.state.SessionID)
 	if err != nil {
 		return fmt.Errorf("failed to get session path: %w", err)
 	}
@@ -317,7 +317,7 @@ func (m *Manager) refreshSessionBinding() error {
 
 func (m *Manager) updateSessionState() error {
 	ctx := context.Background()
-	props, err := m.getSessionProperties(ctx)
+	props, err := m.readSessionProperties(ctx)
 	if err != nil {
 		return err
 	}
@@ -359,7 +359,7 @@ func (m *Manager) updateSessionState() error {
 	return nil
 }
 
-func (m *Manager) getSessionProperties(ctx context.Context) (map[string]dbus.Variant, error) {
+func (m *Manager) readSessionProperties(ctx context.Context) (map[string]dbus.Variant, error) {
 	var props map[string]dbus.Variant
 	err := m.sessionObj.CallWithContext(ctx, dbusPropsInterface+".GetAll", 0, dbusSessionInterface).Store(&props)
 	if err != nil {
@@ -384,7 +384,7 @@ func (m *Manager) acquireSleepInhibitor() error {
 		return fmt.Errorf("manager object not available")
 	}
 
-	file, err := m.inhibit("sleep", "Dux Modular Shell", "Lock before suspend", "delay")
+	file, err := m.inhibit("sleep", "Beonux", "Lock before suspend", "delay")
 	if err != nil {
 		return err
 	}
@@ -490,7 +490,7 @@ func stateChangedMeaningfully(old, new *SessionState) bool {
 	return false
 }
 
-func (m *Manager) GetState() SessionState {
+func (m *Manager) State() SessionState {
 	return m.snapshotState()
 }
 

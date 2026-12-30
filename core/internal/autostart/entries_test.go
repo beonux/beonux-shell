@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestParseExec(t *testing.T) {
+func TestParseExecSplitsAndUnescapesAndRefusesBadLines(t *testing.T) {
 	tests := []struct {
 		name, exec string
 		want       []string
@@ -42,7 +42,7 @@ func TestParseExec(t *testing.T) {
 	}
 }
 
-func TestSelect(t *testing.T) {
+func TestSelectReturnsOnlyTheAutostartEntriesMeantToRun(t *testing.T) {
 	home, sys := t.TempDir(), t.TempDir()
 	write := func(dir, name, body string) {
 		require.NoError(t, os.WriteFile(filepath.Join(dir, name+".desktop"), []byte("[Desktop Entry]\nType=Application\nName="+name+"\n"+body), 0o644))
@@ -94,7 +94,7 @@ func TestSelect(t *testing.T) {
 	assert.Equal(t, want, got)
 }
 
-func TestClaimOncePerInstance(t *testing.T) {
+func TestClaimSucceedsOncePerInstanceAndBoot(t *testing.T) {
 	runtime := t.TempDir()
 	prevBootID := bootIDPath
 	bootIDPath = filepath.Join(t.TempDir(), "boot_id")

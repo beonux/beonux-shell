@@ -23,6 +23,7 @@ Item {
         notes = pluginService.loadPluginState("quickNotesExample", "notes", []);
     }
 
+    // Name asked for by plugins
     function getItems(query) {
         const items = [];
 

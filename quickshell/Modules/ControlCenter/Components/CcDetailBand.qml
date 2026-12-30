@@ -64,7 +64,7 @@ FocusScope {
         if (own)
             return own;
         const parsed = Sections.parse(shownSection);
-        return model?.getWidgetForId(parsed.base)?.text ?? "";
+        return model?.widgetForId(parsed.base)?.text ?? "";
     }
 
     height: Math.round(heightMotion.value)

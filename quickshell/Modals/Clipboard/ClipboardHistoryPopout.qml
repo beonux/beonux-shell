@@ -97,7 +97,7 @@ DPopout {
 
     ConfirmModal {
         id: clearConfirmDialog
-        confirmButtonText: I18n.tr("Clear All")
+        confirmButtonText: I18n.tr("Clear all")
         useOverlayLayer: true
         onShouldBeVisibleChanged: {
             if (shouldBeVisible) {

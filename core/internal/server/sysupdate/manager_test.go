@@ -22,7 +22,7 @@ func (b *customUpgradeTestBackend) CheckUpdates(context.Context) ([]Package, err
 	return nil, nil
 }
 
-func TestCustomUpgradeFailure(t *testing.T) {
+func TestAFailedCustomUpgradeReportsAnErrorAndRefreshesNothing(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", dir)
 	writeUpdateExecutable(t, dir, "fake-terminal", `while [ "$#" -gt 0 ] && [ "$1" != sh ]; do shift; done
@@ -38,7 +38,7 @@ exec /bin/sh "$@"`)
 	}
 	m.runCustomUpgrade(t.Context(), "false", "test", UpgradeOptions{Terminal: "fake-terminal"})
 
-	state := m.GetState()
+	state := m.State()
 	if state.Phase != PhaseError {
 		t.Errorf("phase = %s, want %s", state.Phase, PhaseError)
 	}
@@ -73,7 +73,7 @@ func (b *stopTestBackend) Upgrade(ctx context.Context, _ UpgradeOptions, _ func(
 	return b.upgrade(ctx)
 }
 
-func TestUserStoppedUpgradeIsNotAFailure(t *testing.T) {
+func TestAnUpgradeTheUserStoppedIsNotAFailure(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 
 	t.Run("dismissed password prompt", func(t *testing.T) {
@@ -83,7 +83,7 @@ func TestUserStoppedUpgradeIsNotAFailure(t *testing.T) {
 		m := &Manager{selection: Selection{System: system}, notifyDirty: make(chan struct{}, 1), stopChan: make(chan struct{})}
 		m.runUpgrade(t.Context(), UpgradeOptions{Targets: []Package{{Name: "kernel-core", Repo: RepoSystem, Backend: "dnf"}}})
 
-		state := m.GetState()
+		state := m.State()
 		if state.Phase != PhaseIdle || state.Error != nil {
 			t.Errorf("phase = %s, error = %#v, want idle without error", state.Phase, state.Error)
 		}
@@ -109,7 +109,7 @@ func TestUserStoppedUpgradeIsNotAFailure(t *testing.T) {
 			{Name: "tool", Repo: RepoSystem, Backend: "extra"},
 		}})
 
-		state := m.GetState()
+		state := m.State()
 		if state.Phase != PhaseIdle || state.Error != nil {
 			t.Errorf("phase = %s, error = %#v, want idle without error", state.Phase, state.Error)
 		}
@@ -150,7 +150,7 @@ func TestExcludedOverlaysAreNotChecked(t *testing.T) {
 	}
 	names := func() []string {
 		var out []string
-		for _, p := range m.GetState().Packages {
+		for _, p := range m.State().Packages {
 			out = append(out, p.Name)
 		}
 		return out
@@ -188,7 +188,7 @@ func (b *chattyTestBackend) Upgrade(_ context.Context, _ UpgradeOptions, onLine 
 	return errors.New("boom")
 }
 
-func TestChattyUpgradeDeliversItsFailure(t *testing.T) {
+func TestAChattyUpgradeStillDeliversItsFailure(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		m := &Manager{
 			selection:   Selection{System: &chattyTestBackend{stopTestBackend{id: "dnf"}}},

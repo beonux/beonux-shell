@@ -99,17 +99,17 @@ type SubscriptionManagerInterface interface {
 }
 
 type CUPSClientInterface interface {
-	GetPrinters(attributes []string) (map[string]ipp.Attributes, error)
-	GetJobs(printer, class string, whichJobs string, myJobs bool, firstJobId, limit int, attributes []string) (map[int]ipp.Attributes, error)
+	Printers(attributes []string) (map[string]ipp.Attributes, error)
+	Jobs(printer, class string, whichJobs string, myJobs bool, firstJobId, limit int, attributes []string) (map[int]ipp.Attributes, error)
 	CancelJob(jobID int, purge bool) error
 	PausePrinter(printer string) error
 	ResumePrinter(printer string) error
 	CancelAllJob(printer string, purge bool) error
 	SendRequest(url string, req *ipp.Request, additionalResponseData io.Writer) (*ipp.Response, error)
 
-	GetDevices() (map[string]ipp.Attributes, error)
-	GetPPDs() (map[string]ipp.Attributes, error)
-	GetClasses(attributes []string) (map[string]ipp.Attributes, error)
+	Devices() (map[string]ipp.Attributes, error)
+	PPDs() (map[string]ipp.Attributes, error)
+	Classes(attributes []string) (map[string]ipp.Attributes, error)
 	CreatePrinter(name, deviceURI, ppd string, shared bool, errorPolicy, information, location string) error
 	DeletePrinter(printer string) error
 	AcceptJobs(printer string) error

@@ -20,8 +20,12 @@ type mockConn struct {
 	*bytes.Buffer
 }
 
-func (m *mockConn) Close() error                       { return nil }
-func (m *mockConn) LocalAddr() net.Addr                { return nil }
+func (m *mockConn) Close() error { return nil }
+
+// Name asked for by net.Conn.
+func (m *mockConn) LocalAddr() net.Addr { return nil }
+
+// Name asked for by net.Conn.
 func (m *mockConn) RemoteAddr() net.Addr               { return nil }
 func (m *mockConn) SetDeadline(t time.Time) error      { return nil }
 func (m *mockConn) SetReadDeadline(t time.Time) error  { return nil }
@@ -39,7 +43,7 @@ func handlerTestManager() *Manager {
 	return m
 }
 
-func TestHandleActions(t *testing.T) {
+func TestTailscaleActionRequestsReportSuccess(t *testing.T) {
 	cases := []struct {
 		name   string
 		method string
@@ -77,7 +81,7 @@ func TestHandleActions(t *testing.T) {
 	}
 }
 
-func TestHandleAction_BackendError(t *testing.T) {
+func TestTailscaleActionReturnsTheBackendError(t *testing.T) {
 	client := &mockClient{
 		watchFn:  blockingWatch,
 		statusFn: func(ctx context.Context) (*tsapi.Status, error) { return runningStatus(), nil },
@@ -100,7 +104,7 @@ func TestHandleAction_BackendError(t *testing.T) {
 	assert.Contains(t, resp.Error, "backend rejected edit")
 }
 
-func TestHandleRequest_UnknownMethod(t *testing.T) {
+func TestAnUnknownTailscaleMethodIsRefused(t *testing.T) {
 	m := handlerTestManager()
 	defer m.Close()
 

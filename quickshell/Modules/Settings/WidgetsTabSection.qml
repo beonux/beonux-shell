@@ -20,7 +20,7 @@ Column {
     property string barId: ""
     property bool overflowSettingsExpanded: false
     property bool overflowAvailable: true
-    readonly property var barConfig: SettingsData.getBarConfig(barId)
+    readonly property var barConfig: SettingsData.barConfigFor(barId)
     readonly property bool autoOverflow: barConfig?.[sectionId + "OverflowMode"] !== "bar"
     readonly property int overflowPosition: barConfig?.[sectionId + "OverflowPosition"] ?? OverflowLayout.defaultPosition(sectionId, items.length)
     // An omitted key is the default; resetting clears it so the position keeps following the widget count.

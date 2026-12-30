@@ -10,7 +10,7 @@ func InitializeManager() (*Manager, error) {
 	return nil, fmt.Errorf("rfkill monitoring is only supported on Linux")
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	return State{}
 }
 

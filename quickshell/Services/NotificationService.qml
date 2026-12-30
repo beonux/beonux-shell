@@ -105,7 +105,7 @@ Singleton {
         return safeSource + "_" + (timestamp || Date.now()) + "_" + historyEntryCounter;
     }
 
-    function getImageCachePath(wrapper) {
+    function imageCachePath(wrapper) {
         const ts = wrapper.time ? wrapper.time.getTime() : Date.now();
         const id = wrapper.notification?.id?.toString() || "0";
         return imageCacheDir + "/notif_" + ts + "_" + id + ".png";
@@ -281,7 +281,7 @@ Singleton {
         saveHistory();
     }
 
-    function getHistoryTimeRange(timestamp) {
+    function historyTimeRange(timestamp) {
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const itemDate = new Date(timestamp);
@@ -294,10 +294,10 @@ Singleton {
         return 2;
     }
 
-    function getHistoryCountForRange(range) {
+    function historyCountForRange(range) {
         if (range === -1)
             return historyList.length;
-        return historyList.filter(n => getHistoryTimeRange(n.timestamp) === range).length;
+        return historyList.filter(n => historyTimeRange(n.timestamp) === range).length;
     }
 
     function _nowSec() {
@@ -398,8 +398,8 @@ Singleton {
 
     function _enqueuePopup(wrapper) {
         if (notificationQueue.length >= maxQueueSize) {
-            const gk = getGroupKey(wrapper);
-            let idx = notificationQueue.findIndex(w => w && getGroupKey(w) === gk && w.urgency !== NotificationUrgency.Critical);
+            const gk = groupKeyFor(wrapper);
+            let idx = notificationQueue.findIndex(w => w && groupKeyFor(w) === gk && w.urgency !== NotificationUrgency.Critical);
             if (idx === -1) {
                 idx = notificationQueue.findIndex(w => w && w.urgency !== NotificationUrgency.Critical);
             }
@@ -860,7 +860,7 @@ Singleton {
     function isFocusedScreen(screen) {
         if (!SettingsData.notificationFocusedMonitor)
             return true;
-        const focused = CompositorService.getFocusedScreen();
+        const focused = CompositorService.currentFocusedScreen();
         return !!focused && !!screen && focused.name === screen.name;
     }
 
@@ -1081,8 +1081,8 @@ Singleton {
                 // Without this, expireTimeout=0 popups stay visible forever.
                 wrapper.popup = false;
 
-                const groupKey = getGroupKey(wrapper);
-                const remainingInGroup = root.notifications.filter(n => getGroupKey(n) === groupKey);
+                const groupKey = groupKeyFor(wrapper);
+                const remainingInGroup = root.notifications.filter(n => groupKeyFor(n) === groupKey);
 
                 if (remainingInGroup.length <= 1) {
                     clearGroupExpansionState(groupKey);
@@ -1153,7 +1153,7 @@ Singleton {
         }
 
         const notif = notifications[index];
-        testNotificationProcess.command = ["notify-send", "-h", "int:transient:1", "-a", "beonux", "-i", notif[2], notif[0], notif[1]];
+        testNotificationProcess.command = ["notify-send", "-h", "int:transient:1", "-a", "Beonux", "-i", notif[2], notif[0], notif[1]];
         testNotificationProcess.running = true;
     }
 
@@ -1418,7 +1418,7 @@ Singleton {
         return HtmlSanitize.sanitize(result);
     }
 
-    function getGroupKey(wrapper) {
+    function groupKeyFor(wrapper) {
         if (wrapper.desktopEntry && wrapper.desktopEntry !== "") {
             return wrapper.desktopEntry.toLowerCase();
         }
@@ -1432,8 +1432,8 @@ Singleton {
             return;
         }
         _groupCache = {
-            "notifications": _calcGroupedNotifications(),
-            "popups": _calcGroupedPopups()
+            "notifications": _calculateGroupedNotifications(),
+            "popups": _calculateGroupedPopups()
         };
         _groupsDirty = false;
     }
@@ -1445,13 +1445,13 @@ Singleton {
         }
     }
 
-    function _calcGroupedNotifications() {
+    function _calculateGroupedNotifications() {
         const groups = {};
 
         for (const notif of notifications) {
             if (!notif || !notif.notification)
                 continue;
-            const groupKey = getGroupKey(notif);
+            const groupKey = groupKeyFor(notif);
             if (!groups[groupKey]) {
                 groups[groupKey] = {
                     "key": groupKey,
@@ -1483,13 +1483,13 @@ Singleton {
         });
     }
 
-    function _calcGroupedPopups() {
+    function _calculateGroupedPopups() {
         const groups = {};
 
         for (const notif of popups) {
             if (!notif || !notif.notification)
                 continue;
-            const groupKey = getGroupKey(notif);
+            const groupKey = groupKeyFor(notif);
             if (!groups[groupKey]) {
                 groups[groupKey] = {
                     "key": groupKey,
@@ -1535,7 +1535,7 @@ Singleton {
             }
         } else {
             for (const notif of allWrappers) {
-                if (notif && notif.notification && getGroupKey(notif) === groupKey) {
+                if (notif && notif.notification && groupKeyFor(notif) === groupKey) {
                     notif.notification.dismiss();
                 }
             }

@@ -95,7 +95,7 @@ CcTile {
             }
             actions: devices.map(device => ({
                         text: root.deviceLabel(device),
-                        icon: BluetoothService.getDeviceIcon(device),
+                        icon: BluetoothService.deviceIconFor(device),
                         toggle: true,
                         active: device.connected,
                         enabled: device.state !== BluetoothDeviceState.Connecting,

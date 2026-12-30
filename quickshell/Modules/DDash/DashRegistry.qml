@@ -428,7 +428,7 @@ Singleton {
         const known = entries.filter(e => e.tab || e.action);
         const result = [];
         const seen = {};
-        for (const tab of SettingsData.getDashTabs()) {
+        for (const tab of SettingsData.currentDashTabs()) {
             const def = known.find(k => k.id === tab.id);
             if (!def || seen[tab.id])
                 continue;

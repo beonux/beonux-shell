@@ -15,7 +15,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestReadLegacyDialogSecrets(t *testing.T) {
+func TestLegacyDialogSecretsNeedABlankLineTerminator(t *testing.T) {
 	tests := []struct {
 		name, in string
 		want     map[string]string
@@ -53,7 +53,7 @@ IsSecret=1
 ShouldAsk=false
 `
 
-func TestParseVPNUIKeyfile(t *testing.T) {
+func TestVPNUIKeyfileYieldsItsSecretFields(t *testing.T) {
 	fields, err := parseVPNUIKeyfile([]byte(vpncKeyfile))
 	require.NoError(t, err)
 	assert.Equal(t, []vpnUISecret{
@@ -65,7 +65,7 @@ func TestParseVPNUIKeyfile(t *testing.T) {
 	assert.Error(t, err)
 }
 
-func TestRunVPNAuthDialog(t *testing.T) {
+func TestVPNAuthDialogReturnsSecretsAndReportsCancelOrFailure(t *testing.T) {
 	dir := t.TempDir()
 	readStdin := `while IFS= read -r l; do printf '%s\n' "$l" >> ` + dir + `/stdin; [ "$l" = DONE ] && break; done; read -r blank` + "\n"
 	tests := []struct {
@@ -126,7 +126,7 @@ func TestRunVPNAuthDialog(t *testing.T) {
 	assert.True(t, strings.HasPrefix(string(stdin), "DATA_KEY=authtype\nDATA_VAL=cert\n\nDATA_KEY=gateway\nDATA_VAL=vpn.example.com\n\nSECRET_KEY=cookie\nSECRET_VAL=old\n\nDONE\n"), string(stdin))
 }
 
-func TestOpenConnectDialogClosedWithoutCookie(t *testing.T) {
+func TestOpenConnectDialogClosedWithoutACookieCountsAsCancelled(t *testing.T) {
 	dialog := filepath.Join(t.TempDir(), "dialog")
 	require.NoError(t, os.WriteFile(dialog, []byte("#!/bin/sh\ncat >/dev/null &\nprintf 'gwcert\\nstored\\n\\n\\n'\n"), 0o755))
 	conn := mock_gonetworkmanager.NewMockConnection(t)

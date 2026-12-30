@@ -286,7 +286,7 @@ func (b *Buffer) ConvertPQ2020ToSRGB(refLum float64) {
 	b.Format = b.Format.To8Bit()
 }
 
-func (b *Buffer) GetPixelRGBA(x, y int) (r, g, b2, a uint8) {
+func (b *Buffer) PixelRGBA(x, y int) (r, g, b2, a uint8) {
 	if x < 0 || x >= b.Width || y < 0 || y >= b.Height {
 		return
 	}
@@ -304,7 +304,7 @@ func (b *Buffer) GetPixelRGBA(x, y int) (r, g, b2, a uint8) {
 	}
 }
 
-func (b *Buffer) GetPixelBGRA(x, y int) (b2, g, r, a uint8) {
+func (b *Buffer) PixelBGRA(x, y int) (b2, g, r, a uint8) {
 	if x < 0 || x >= b.Width || y < 0 || y >= b.Height {
 		return
 	}

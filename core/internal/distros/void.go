@@ -41,19 +41,19 @@ func NewVoidDistribution(config DistroConfig, logChan chan<- string) *VoidDistri
 	}
 }
 
-func (v *VoidDistribution) GetID() string {
+func (v *VoidDistribution) ID() string {
 	return v.config.ID
 }
 
-func (v *VoidDistribution) GetColorHex() string {
+func (v *VoidDistribution) ColorHex() string {
 	return v.config.ColorHex
 }
 
-func (v *VoidDistribution) GetFamily() DistroFamily {
+func (v *VoidDistribution) Family() DistroFamily {
 	return v.config.Family
 }
 
-func (v *VoidDistribution) GetPackageManager() PackageManagerType {
+func (v *VoidDistribution) PackageManager() PackageManagerType {
 	return PackageManagerXBPS
 }
 
@@ -288,11 +288,11 @@ func (v *VoidDistribution) packageVersion(pkg string) string {
 	return strings.TrimSpace(string(output))
 }
 
-func (v *VoidDistribution) GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping {
-	return v.GetPackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
+func (v *VoidDistribution) PackageMapping(wm deps.WindowManager) map[string]PackageMapping {
+	return v.PackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
 }
 
-func (v *VoidDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+func (v *VoidDistribution) PackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
 	packages := map[string]PackageMapping{
 		"git":                    {Name: "git", Repository: RepoTypeSystem},
 		"ghostty":                {Name: "ghostty", Repository: RepoTypeSystem},
@@ -306,7 +306,7 @@ func (v *VoidDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, 
 
 		"dux-qt-runtime":  {Name: "dux-qt-runtime", Repository: RepoTypeXBPS, RepoURL: VoidDepsRepo},
 		"matugen":         {Name: "matugen", Repository: RepoTypeSystem},
-		"dms (Dux Shell)": v.getDmsMapping(variants["dms (Dux Shell)"]),
+		"dms (Dux Shell)": v.dmsMapping(variants["dms (Dux Shell)"]),
 		"dux-greeter":     variantMapping("dux-greeter", variants["dux-greeter"], RepoTypeXBPS, VoidDepsRepo),
 		"dux-search":      {Name: "dux-search", Repository: RepoTypeXBPS, RepoURL: VoidDepsRepo},
 		"dux-calendar":    {Name: "dux-calendar", Repository: RepoTypeXBPS, RepoURL: VoidDepsRepo},
@@ -330,7 +330,7 @@ func (v *VoidDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, 
 	return packages
 }
 
-func (v *VoidDistribution) getDmsMapping(variant deps.PackageVariant) PackageMapping {
+func (v *VoidDistribution) dmsMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantStable {
 		return PackageMapping{Name: "dms", Repository: RepoTypeXBPS, RepoURL: VoidDMSRepo}
 	}
@@ -505,7 +505,7 @@ func (v *VoidDistribution) categorizePackages(dependencies []deps.Dependency, wm
 		variantMap[dep.Name] = dep.Variant
 	}
 
-	packageMap := v.GetPackageMappingWithVariants(wm, variantMap)
+	packageMap := v.PackageMappingWithVariants(wm, variantMap)
 
 	for _, dep := range dependencies {
 		if disabledFlags[dep.Name] {

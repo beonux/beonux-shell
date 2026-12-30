@@ -76,7 +76,7 @@ function splitArrayCommand(file, pattern, tables, key, verifyToml) {
     const keyPattern = key === "files"
         ? `((include[[:space:]]*[.][[:space:]]*)?(optional[[:space:]]*[.][[:space:]]*)?)?${escapedKey}`
         : escapedKey;
-    const program = String.raw`function scan_close(s, from,    i, ch, q, esc) {
+    const program = String.raw`function placeOfClosing(s, from,    i, ch, q, esc) {
     q = ""; esc = 0
     for (i = from; i <= length(s); i++) {
         ch = substr(s, i, 1)
@@ -94,7 +94,7 @@ function splitArrayCommand(file, pattern, tables, key, verifyToml) {
 }
 ok && $0 !~ cm && $0 ~ re && match($0, /^[[:space:]]*${keyPattern}[[:space:]]*=[[:space:]]*\[/) {
     openPos = index($0, "[")
-    closePos = scan_close($0, openPos + 1)
+    closePos = placeOfClosing($0, openPos + 1)
     if (closePos > 0) {
         body = substr($0, openPos + 1, closePos - openPos - 1)
         if (body ~ /^[[:space:]]*((("[^",]*"|'[^',]*')[[:space:]]*,[[:space:]]*)*("[^",]*"|'[^',]*')[[:space:]]*,?)?[[:space:]]*$/) {
@@ -253,21 +253,21 @@ function umbrielAddIncludeCommand(file, fragmentPath) {
     sub(/[[:space:]]+$/, "", s)
     return s
 }
-function norm_ident(s) {
+function normalizedIdentifier(s) {
     gsub(/[[:space:]]+/, "", s)
     gsub(/["']/, "", s)
     return s
 }
-function is_header(s) {
+function isSectionHeader(s) {
     return s ~ /^[[:space:]]*\[\[[^]]+\]\][[:space:]]*(#.*)?$/ || s ~ /^[[:space:]]*\[[^]]+\][[:space:]]*(#.*)?$/
 }
-function header_name(s,    h) {
+function nameInHeader(s,    h) {
     h = s
     sub(/^[[:space:]]*\[+/, "", h)
     sub(/\].*$/, "", h)
-    return norm_ident(h)
+    return normalizedIdentifier(h)
 }
-function add_comma(s,    i, ch, q, esc, hash, p) {
+function withComma(s,    i, ch, q, esc, hash, p) {
     q = ""; esc = 0; hash = 0
     for (i = 1; i <= length(s); i++) {
         ch = substr(s, i, 1)
@@ -286,7 +286,7 @@ function add_comma(s,    i, ch, q, esc, hash, p) {
     if (substr(s, p, 1) == ",") return s
     return substr(s, 1, p) "," substr(s, p + 1)
 }
-function scan_close(s, from,    i, ch, q, esc) {
+function placeOfClosing(s, from,    i, ch, q, esc) {
     q = ""; esc = 0
     for (i = from; i <= length(s); i++) {
         ch = substr(s, i, 1)
@@ -311,11 +311,11 @@ END {
     cur = ""
     for (i = 1; i <= n; i++) {
         line = lines[i]
-        if (is_header(line)) {
+        if (isSectionHeader(line)) {
             if (line ~ /^[[:space:]]*\[\[/)
                 cur = "#other"
             else {
-                cur = header_name(line)
+                cur = nameInHeader(line)
                 if (cur == target && start == 0)
                     start = i
             }
@@ -324,7 +324,7 @@ END {
         if (cur == "" || cur == "include.optional" || cur == "include") {
             eq = index(line, "=")
             if (eq > 0) {
-                key = norm_ident(substr(line, 1, eq - 1))
+                key = normalizedIdentifier(substr(line, 1, eq - 1))
                 val = substr(line, eq + 1)
                 if (cur == "" && (key == "include" || key == "include.optional")) {
                     ambiguous = 1
@@ -366,20 +366,20 @@ END {
     } else {
         limit = n + 1
         for (i = fstart + 1; i <= n; i++) {
-            if (is_header(lines[i])) {
+            if (isSectionHeader(lines[i])) {
                 limit = i
                 break
             }
         }
         fline = lines[fstart]
         openPos = index(fline, "[")
-        closePos = scan_close(fline, openPos + 1)
+        closePos = placeOfClosing(fline, openPos + 1)
         single = closePos > 0
         closeLine = 0
         multiClosePos = 0
         if (!single) {
             for (i = fstart + 1; i < limit; i++) {
-                p = scan_close(lines[i], 1)
+                p = placeOfClosing(lines[i], 1)
                 if (p > 0) {
                     closeLine = i
                     multiClosePos = p
@@ -420,12 +420,12 @@ END {
                             continue
                         if (last ~ /^[[:space:]]*((include[[:space:]]*[.][[:space:]]*)?(optional[[:space:]]*[.][[:space:]]*)?)?files[[:space:]]*=[[:space:]]*[[]/)
                             break
-                        out[k] = add_comma(last)
+                        out[k] = withComma(last)
                         break
                     }
                     btrim = before
                     sub(/[[:space:]]+$/, "", btrim)
-                    btrim = add_comma(btrim)
+                    btrim = withComma(btrim)
                     ind = before
                     match(ind, /^[[:space:]]*/)
                     ind = substr(ind, RSTART, RLENGTH)
@@ -449,7 +449,7 @@ END {
                         ind = last
                         match(ind, /^[[:space:]]*/)
                         ind = substr(ind, RSTART, RLENGTH)
-                        out[k] = add_comma(last)
+                        out[k] = withComma(last)
                         break
                     }
                     if (ind == "") {

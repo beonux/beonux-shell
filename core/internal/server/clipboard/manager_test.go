@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image"
 	"image/png"
@@ -13,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 	"unicode/utf8"
@@ -99,7 +101,7 @@ func wlID(id uint32) []byte {
 	return binary.LittleEndian.AppendUint32(nil, id)
 }
 
-func TestEncodeDecodeEntry_Roundtrip(t *testing.T) {
+func TestAClipboardEntrySurvivesEncodingAndDecoding(t *testing.T) {
 	original := Entry{
 		ID:        12345,
 		Data:      []byte("hello world"),
@@ -125,7 +127,7 @@ func TestEncodeDecodeEntry_Roundtrip(t *testing.T) {
 	assert.Equal(t, original.IsImage, decoded.IsImage)
 }
 
-func TestEncodeDecodeEntry_AltRepresentation(t *testing.T) {
+func TestAnEncodedEntryKeepsItsAlternateTextAndPin(t *testing.T) {
 	original := Entry{
 		ID:          555,
 		Data:        []byte{0x42, 0x4D, 0x01, 0x02},
@@ -159,7 +161,7 @@ func TestEncodeDecodeEntry_AltRepresentation(t *testing.T) {
 	assert.Equal(t, original.Hash, extractHash(encoded))
 }
 
-func TestSelectAltTextMimeType(t *testing.T) {
+func TestAltTextPrefersUTF8PlainTextAndSkipsHTML(t *testing.T) {
 	tests := []struct {
 		mimes    []string
 		expected string
@@ -174,23 +176,23 @@ func TestSelectAltTextMimeType(t *testing.T) {
 	}
 }
 
-func TestStateEqual_BothNil(t *testing.T) {
+func TestClipboardStatesThatAreBothNilAreNotEqual(t *testing.T) {
 	assert.False(t, stateEqual(nil, nil))
 }
 
-func TestStateEqual_RevisionDiffers(t *testing.T) {
+func TestClipboardStatesWithOtherRevisionsAreNotEqual(t *testing.T) {
 	a := &State{Enabled: true, Revision: 2}
 	b := &State{Enabled: true, Revision: 1}
 	assert.False(t, stateEqual(a, b))
 }
 
-func TestStateEqual_BothEqual(t *testing.T) {
+func TestClipboardStatesWithTheSameFieldsAreEqual(t *testing.T) {
 	a := &State{Enabled: true, Revision: 1}
 	b := &State{Enabled: true, Revision: 1}
 	assert.True(t, stateEqual(a, b))
 }
 
-func TestHandleGetEntry_ReturnsExistingEntry(t *testing.T) {
+func TestGetEntryReturnsTheStoredClipboardEntry(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	err := m.storeEntry(Entry{
 		Data:      []byte("hello world"),
@@ -202,7 +204,7 @@ func TestHandleGetEntry_ReturnsExistingEntry(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 
 	mc := newClipboardTestConn()
@@ -220,7 +222,7 @@ func TestHandleGetEntry_ReturnsExistingEntry(t *testing.T) {
 	assert.Equal(t, []byte("hello world"), resp.Result.Data)
 }
 
-func TestHandleGetEntry_MissingIDReturnsNullResult(t *testing.T) {
+func TestGetEntryReturnsNullForAnUnknownClipboardID(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	mc := newClipboardTestConn()
 	conn := ipc.NewConnWriter(mc)
@@ -248,7 +250,7 @@ func storeTestEntry(t *testing.T, m *Manager, text string) uint64 {
 		IsImage:   false,
 	}))
 
-	for _, entry := range m.GetHistory() {
+	for _, entry := range m.History() {
 		if entry.Preview == text {
 			return entry.ID
 		}
@@ -258,7 +260,7 @@ func storeTestEntry(t *testing.T, m *Manager, text string) uint64 {
 	return 0
 }
 
-func TestDeleteEntries_DeletesRequestedKeepsRest(t *testing.T) {
+func TestDeleteEntriesRemovesOnlyTheRequestedEntries(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	first := storeTestEntry(t, m, "first")
@@ -269,12 +271,12 @@ func TestDeleteEntries_DeletesRequestedKeepsRest(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, 2, deleted)
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, second, history[0].ID)
 }
 
-func TestDeleteEntries_SkipsPinnedEntries(t *testing.T) {
+func TestDeleteEntriesSkipsPinnedClipboardEntries(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	unpinned := storeTestEntry(t, m, "unpinned")
@@ -285,12 +287,12 @@ func TestDeleteEntries_SkipsPinnedEntries(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, 1, deleted)
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.True(t, history[0].Pinned)
 }
 
-func TestDeleteEntries_IgnoresUnknownIDs(t *testing.T) {
+func TestDeleteEntriesIgnoresUnknownClipboardIDs(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	only := storeTestEntry(t, m, "only")
@@ -298,10 +300,10 @@ func TestDeleteEntries_IgnoresUnknownIDs(t *testing.T) {
 	deleted, err := m.DeleteEntries([]uint64{only, only + 1000})
 	require.NoError(t, err)
 	assert.Equal(t, 1, deleted)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
-func TestHandleDeleteEntries_ReportsDeletedCount(t *testing.T) {
+func TestDeleteEntriesRequestReportsTheDeletedCount(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	first := storeTestEntry(t, m, "first")
@@ -319,10 +321,10 @@ func TestHandleDeleteEntries_ReportsDeletedCount(t *testing.T) {
 	assert.Empty(t, resp.Error)
 	require.NotNil(t, resp.Result)
 	assert.Equal(t, 2, (*resp.Result)["deleted"])
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
-func TestHandleDeleteEntries_RejectsBadParams(t *testing.T) {
+func TestBadDeleteRequestsDeleteNothing(t *testing.T) {
 	tests := []struct {
 		name   string
 		params map[string]any
@@ -346,14 +348,14 @@ func TestHandleDeleteEntries_RejectsBadParams(t *testing.T) {
 			require.NoError(t, json.NewDecoder(mc.writeBuf).Decode(&resp))
 			assert.NotEmpty(t, resp.Error)
 
-			history := m.GetHistory()
+			history := m.History()
 			require.Len(t, history, 1)
 			assert.Equal(t, kept, history[0].ID)
 		})
 	}
 }
 
-func TestUnpinEntry_KeepsTopUnpinnedDuplicate(t *testing.T) {
+func TestUnpinningKeepsTheNewestUnpinnedDuplicate(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	require.NoError(t, m.storeEntry(Entry{
@@ -365,12 +367,12 @@ func TestUnpinEntry_KeepsTopUnpinnedDuplicate(t *testing.T) {
 		IsImage:   false,
 	}))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	pinnedID := history[0].ID
 	require.NoError(t, m.PinEntry(pinnedID))
 
-	pinnedEntry, err := m.GetEntry(pinnedID)
+	pinnedEntry, err := m.Entry(pinnedID)
 	require.NoError(t, err)
 	require.True(t, pinnedEntry.Pinned)
 
@@ -411,21 +413,21 @@ func TestUnpinEntry_KeepsTopUnpinnedDuplicate(t *testing.T) {
 	require.Greater(t, topHistoryDuplicate.ID, olderHistoryDuplicate.ID)
 	require.True(t, olderHistoryDuplicate.Timestamp.After(topHistoryDuplicate.Timestamp))
 
-	history = m.GetHistory()
+	history = m.History()
 	require.Len(t, history, 3)
 	// GetHistory sorts by timestamp, so the newer row leads even though its
 	// id is lower.
 	require.Equal(t, olderHistoryDuplicate.ID, history[0].ID)
 	require.NoError(t, m.UnpinEntry(pinnedID))
 
-	history = m.GetHistory()
+	history = m.History()
 	require.Len(t, history, 1)
 	assert.False(t, history[0].Pinned)
 	assert.Equal(t, pinnedEntry.Hash, history[0].Hash)
 	assert.Equal(t, topHistoryDuplicate.ID, history[0].ID)
 }
 
-func TestCreateHistoryEntryFromPinned_KeepsLatestUnpinnedDuplicate(t *testing.T) {
+func TestCopyingAPinnedEntryAgainKeepsOneHistoryDuplicate(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	require.NoError(t, m.storeEntry(Entry{
@@ -437,21 +439,21 @@ func TestCreateHistoryEntryFromPinned_KeepsLatestUnpinnedDuplicate(t *testing.T)
 		IsImage:   false,
 	}))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	pinnedID := history[0].ID
 	require.NoError(t, m.PinEntry(pinnedID))
 
-	pinnedEntry, err := m.GetEntry(pinnedID)
+	pinnedEntry, err := m.Entry(pinnedID)
 	require.NoError(t, err)
 	require.True(t, pinnedEntry.Pinned)
 	require.NoError(t, m.CreateHistoryEntryFromPinned(pinnedEntry))
-	firstDuplicate := m.GetHistory()[0]
+	firstDuplicate := m.History()[0]
 	require.NotEqual(t, pinnedID, firstDuplicate.ID)
 	require.NoError(t, m.CreateHistoryEntryFromPinned(pinnedEntry))
-	latestDuplicate := m.GetHistory()[0]
+	latestDuplicate := m.History()[0]
 
-	history = m.GetHistory()
+	history = m.History()
 	require.Len(t, history, 2)
 	assert.Equal(t, latestDuplicate.ID, history[0].ID)
 	assert.False(t, history[0].Pinned)
@@ -460,57 +462,57 @@ func TestCreateHistoryEntryFromPinned_KeepsLatestUnpinnedDuplicate(t *testing.T)
 	assert.NotEqual(t, firstDuplicate.ID, latestDuplicate.ID)
 }
 
-func TestEditEntry_UnpinnedEntry(t *testing.T) {
+func TestEditingAnUnpinnedEntryReplacesItWithANewOne(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	id := storeTestEntry(t, m, "original unpinned")
 	require.NoError(t, m.EditEntry(t.Context(), id, "edited unpinned"))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "edited unpinned", history[0].Preview)
 	assert.False(t, history[0].Pinned)
 	assert.NotEqual(t, id, history[0].ID)
 
 	// Old entry should not exist
-	oldEntry, err := m.GetEntry(id)
+	oldEntry, err := m.Entry(id)
 	assert.ErrorIs(t, err, errEntryNotFound)
 	assert.Nil(t, oldEntry)
 }
 
-func TestEditEntry_PinnedEntryRemainsPinned(t *testing.T) {
+func TestEditingAPinnedEntryKeepsItPinned(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	id := storeTestEntry(t, m, "original pinned")
 	require.NoError(t, m.PinEntry(id))
-	assert.Equal(t, 1, m.GetPinnedCount())
+	assert.Equal(t, 1, m.PinnedCount())
 
 	require.NoError(t, m.EditEntry(t.Context(), id, "edited pinned"))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "edited pinned", history[0].Preview)
 	assert.True(t, history[0].Pinned)
 
-	pinnedEntries := m.GetPinnedEntries()
+	pinnedEntries := m.PinnedEntries()
 	require.Len(t, pinnedEntries, 1)
 	assert.Equal(t, "edited pinned", pinnedEntries[0].Preview)
-	assert.Equal(t, 1, m.GetPinnedCount())
+	assert.Equal(t, 1, m.PinnedCount())
 
 	// Old pinned entry should be deleted
-	oldEntry, err := m.GetEntry(id)
+	oldEntry, err := m.Entry(id)
 	assert.ErrorIs(t, err, errEntryNotFound)
 	assert.Nil(t, oldEntry)
 }
 
-func TestEditEntry_NotFound(t *testing.T) {
+func TestEditingAnUnknownClipboardEntryFails(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	err := m.EditEntry(t.Context(), 99999, "new text")
 	assert.ErrorIs(t, err, errEntryNotFound)
 }
 
-func TestEditEntry_ImageReturnsError(t *testing.T) {
+func TestEditingAnImageClipboardEntryFails(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	imgEntry := Entry{
@@ -522,7 +524,7 @@ func TestEditEntry_ImageReturnsError(t *testing.T) {
 		IsImage:   true,
 	}
 	require.NoError(t, m.storeEntry(imgEntry))
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	id := history[0].ID
 
@@ -531,7 +533,7 @@ func TestEditEntry_ImageReturnsError(t *testing.T) {
 	assert.Contains(t, err.Error(), "cannot edit image entry")
 }
 
-func TestEditEntry_NonTextReturnsError(t *testing.T) {
+func TestEditingANonTextClipboardEntryFails(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	uriEntry := Entry{
@@ -543,7 +545,7 @@ func TestEditEntry_NonTextReturnsError(t *testing.T) {
 		IsImage:   false,
 	}
 	require.NoError(t, m.storeEntry(uriEntry))
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	id := history[0].ID
 
@@ -552,7 +554,7 @@ func TestEditEntry_NonTextReturnsError(t *testing.T) {
 	assert.Contains(t, err.Error(), "cannot edit non-text entry")
 }
 
-func TestEditEntry_AltTextMimeTypesAllowed(t *testing.T) {
+func TestAnEntryWithAnAltTextMimeTypeCanBeEdited(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	entry := Entry{
 		Data:      []byte("old text"),
@@ -563,13 +565,13 @@ func TestEditEntry_AltTextMimeTypesAllowed(t *testing.T) {
 		IsImage:   false,
 	}
 	require.NoError(t, m.storeEntry(entry))
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 
 	assert.NoError(t, m.EditEntry(t.Context(), history[0].ID, "replacement text"))
 }
 
-func TestEditEntry_EmptyOrWhitespaceReturnsError(t *testing.T) {
+func TestEditingAnEntryToBlankTextFails(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	id := storeTestEntry(t, m, "keep me")
 
@@ -577,12 +579,12 @@ func TestEditEntry_EmptyOrWhitespaceReturnsError(t *testing.T) {
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "cannot save empty entry")
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "keep me", history[0].Preview)
 }
 
-func TestEditEntry_DataTooLargeReturnsError(t *testing.T) {
+func TestEditingAnEntryPastTheSizeLimitFails(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	m.config.MaxEntrySize = 10
 	id := storeTestEntry(t, m, "small")
@@ -591,12 +593,12 @@ func TestEditEntry_DataTooLargeReturnsError(t *testing.T) {
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "data too large")
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "small", history[0].Preview)
 }
 
-func TestHandleEditEntry_SuccessAndValidation(t *testing.T) {
+func TestEditEntryRequestSavesTheNewClipboardText(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	id := storeTestEntry(t, m, "before edit")
 
@@ -616,12 +618,12 @@ func TestHandleEditEntry_SuccessAndValidation(t *testing.T) {
 	require.NotNil(t, resp.Result)
 	assert.True(t, resp.Result.Success)
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "after edit", history[0].Preview)
 }
 
-func TestManager_NotifySubscribersNonBlocking(t *testing.T) {
+func TestNotifyingClipboardSubscribersNeverBlocks(t *testing.T) {
 	m := &Manager{
 		dirty: make(chan struct{}, 1),
 	}
@@ -633,7 +635,7 @@ func TestManager_NotifySubscribersNonBlocking(t *testing.T) {
 	assert.Len(t, m.dirty, 1)
 }
 
-func TestSizeStr(t *testing.T) {
+func TestClipboardSizesAreShownInBKiBOrMiB(t *testing.T) {
 	tests := []struct {
 		input    int
 		expected string
@@ -649,7 +651,7 @@ func TestSizeStr(t *testing.T) {
 	}
 }
 
-func TestSelectMimeType(t *testing.T) {
+func TestSelectMimeTypePrefersImagesThenPlainText(t *testing.T) {
 	m := &Manager{}
 
 	tests := []struct {
@@ -668,7 +670,7 @@ func TestSelectMimeType(t *testing.T) {
 	}
 }
 
-func TestTextPreview(t *testing.T) {
+func TestTextPreviewTrimsSpacesAndCutsOnARuneBoundary(t *testing.T) {
 	m := &Manager{}
 
 	short := m.textPreview([]byte("hello world"))
@@ -763,7 +765,7 @@ var corruptDBCases = []struct {
 	{"root page past end of file", true},
 }
 
-func TestOpenDB_HealsCorruptedBucketPage(t *testing.T) {
+func TestOpenDBHealsACorruptedBucketPage(t *testing.T) {
 	for _, tt := range corruptDBCases {
 		t.Run(tt.name, func(t *testing.T) {
 			path := newCorruptDB(t, tt.pastEOF)
@@ -774,12 +776,12 @@ func TestOpenDB_HealsCorruptedBucketPage(t *testing.T) {
 
 			m := &Manager{config: DefaultConfig(), db: db, dbPath: path}
 			require.NoError(t, m.storeEntry(Entry{Data: []byte("x"), MimeType: "text/plain"}))
-			assert.Len(t, m.GetHistory(), 1)
+			assert.Len(t, m.History(), 1)
 		})
 	}
 }
 
-func TestOpenDB_HealsGarbageFile(t *testing.T) {
+func TestOpenDBSetsAGarbageFileAsideAsCorrupt(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "db")
 	require.NoError(t, os.WriteFile(path, bytes.Repeat([]byte{0xAB}, 64<<10), 0o644))
 
@@ -791,7 +793,7 @@ func TestOpenDB_HealsGarbageFile(t *testing.T) {
 	require.NoError(t, err)
 }
 
-func TestOpenDB_LockedByAnotherProcessKeepsHistory(t *testing.T) {
+func TestADatabaseLockedByAnotherHolderKeepsItsHistory(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "db")
 	holder, err := openDB(path)
 	require.NoError(t, err)
@@ -806,10 +808,10 @@ func TestOpenDB_LockedByAnotherProcessKeepsHistory(t *testing.T) {
 	require.NoError(t, err)
 	defer reopened.Close()
 	m = &Manager{config: DefaultConfig(), db: reopened, dbPath: path}
-	assert.Len(t, m.GetHistory(), 1)
+	assert.Len(t, m.History(), 1)
 }
 
-func TestStoreEntry_CorruptDBReturnsErrorNotPanic(t *testing.T) {
+func TestStoringIntoACorruptDatabaseFailsWithoutAPanic(t *testing.T) {
 	for _, tt := range corruptDBCases {
 		t.Run(tt.name, func(t *testing.T) {
 			path := newCorruptDB(t, tt.pastEOF)
@@ -820,14 +822,14 @@ func TestStoreEntry_CorruptDBReturnsErrorNotPanic(t *testing.T) {
 
 			m := &Manager{config: DefaultConfig(), db: db, dbPath: path}
 			assert.Error(t, m.storeEntry(Entry{Data: []byte("x"), MimeType: "text/plain"}))
-			assert.Empty(t, m.GetHistory())
+			assert.Empty(t, m.History())
 		})
 	}
 }
 
 // The URI convention only holds if encode and decode are exact inverses for
 // the path shapes users actually have.
-func TestFileURIRoundTrip(t *testing.T) {
+func TestAFileURIGivesBackTheSamePath(t *testing.T) {
 	paths := []struct{ name, path string }{
 		{"space", "/home/user/My File.txt"},
 		{"literal percent-20", "/home/user/report%20final.fbx"},
@@ -845,7 +847,7 @@ func TestFileURIRoundTrip(t *testing.T) {
 // Oversized files are stored as a URI with no body. Storing that URI
 // unencoded makes EntryToFiles decode a path that was never encoded, so a
 // literal "%20" in the name resolves to a different, missing file.
-func TestCopyFile_OversizedEntryRoundTrips(t *testing.T) {
+func TestAnOversizedCopiedFileKeepsItsExactPath(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	m.config.MaxEntrySize = 8 // force the nil fileData branch
 
@@ -854,18 +856,18 @@ func TestCopyFile_OversizedEntryRoundTrips(t *testing.T) {
 
 	require.NoError(t, m.CopyFile(t.Context(), []string{path}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	require.Equal(t, "text/uri-list", history[0].MimeType)
 	// GetHistory only carries metadata; the stored body lives in GetEntry.
-	entry, err := m.GetEntry(history[0].ID)
+	entry, err := m.Entry(history[0].ID)
 	require.NoError(t, err)
 	assert.Equal(t, []string{path}, m.EntryToFiles(entry))
 }
 
 // A directory's stat size is tiny, so it passes the MaxEntrySize check and
 // must not reach os.ReadFile, which fails with EISDIR.
-func TestCopyFile_DirectoryStoresURI(t *testing.T) {
+func TestCopyingADirectoryStoresItsURI(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	dir := filepath.Join(t.TempDir(), "My Folder")
@@ -873,10 +875,10 @@ func TestCopyFile_DirectoryStoresURI(t *testing.T) {
 
 	require.NoError(t, m.CopyFile(t.Context(), []string{dir}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	require.Equal(t, "text/uri-list", history[0].MimeType)
-	entry, err := m.GetEntry(history[0].ID)
+	entry, err := m.Entry(history[0].ID)
 	require.NoError(t, err)
 	assert.Equal(t, []string{dir}, m.EntryToFiles(entry))
 }
@@ -884,7 +886,7 @@ func TestCopyFile_DirectoryStoresURI(t *testing.T) {
 // CopyFile hands the image probe a URI the probe then decodes; it must be an
 // encoded one, or a name containing literal %20 probes the wrong path and the
 // copy silently downgrades to a plain uri-list entry.
-func TestCopyFile_EncodedImageNameStaysImage(t *testing.T) {
+func TestACopiedPNGWithAnEncodedNameStaysAnImage(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	path := filepath.Join(t.TempDir(), "抓拍%20name.png")
@@ -894,7 +896,7 @@ func TestCopyFile_EncodedImageNameStaysImage(t *testing.T) {
 
 	require.NoError(t, m.CopyFile(t.Context(), []string{path}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	require.True(t, history[0].IsImage)
 	assert.Equal(t, "image/png", history[0].MimeType)
@@ -902,7 +904,7 @@ func TestCopyFile_EncodedImageNameStaysImage(t *testing.T) {
 
 // The preview chain stats the path, so it must decode the encoded URIs
 // file managers hand us while keeping a literal "%20" in the name intact.
-func TestURIListPreview_DecodesEncodedURI(t *testing.T) {
+func TestURIListPreviewShowsTheDecodedFileName(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	path := filepath.Join(t.TempDir(), "report%20final.fbx")
@@ -915,7 +917,7 @@ func TestURIListPreview_DecodesEncodedURI(t *testing.T) {
 
 // History restore runs handleCopyEntry -> EntryToFiles -> CopyFile; the exact
 // path must survive the whole chain, literal %20 included.
-func TestHandleCopyEntry_OversizedFileEntryRestoresExactPath(t *testing.T) {
+func TestCopyingAnOversizedFileEntryReturnsItsExactPath(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	m.config.MaxEntrySize = 8
 
@@ -923,7 +925,7 @@ func TestHandleCopyEntry_OversizedFileEntryRestoresExactPath(t *testing.T) {
 	require.NoError(t, os.WriteFile(path, []byte("0123456789abcdef"), 0o644))
 	require.NoError(t, m.CopyFile(t.Context(), []string{path}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 
 	mc := newClipboardTestConn()
@@ -942,7 +944,7 @@ func TestHandleCopyEntry_OversizedFileEntryRestoresExactPath(t *testing.T) {
 // A manager built with tracking disabled never binds data control but still
 // serves clipboard.copyFile; answering success there made dms screenshot skip
 // its local copy and leave the clipboard empty.
-func TestCopyFile_DisabledTrackingRefusesCopy(t *testing.T) {
+func TestCopyingAFileFailsWhenTrackingIsDisabled(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
@@ -960,10 +962,10 @@ func TestCopyFile_DisabledTrackingRefusesCopy(t *testing.T) {
 	require.NoError(t, os.WriteFile(path, []byte("png-bytes"), 0o644))
 
 	require.ErrorIs(t, m.CopyFile(t.Context(), []string{path}, false), errSelectionUnavailable)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
-func TestApplyConfigChange_DisableReleasesDataDevice(t *testing.T) {
+func TestDisablingTheClipboardReleasesTheDataDevice(t *testing.T) {
 	sock := filepath.Join(t.TempDir(), "wayland-test")
 	ln, err := net.Listen("unix", sock)
 	require.NoError(t, err)
@@ -987,10 +989,10 @@ func TestApplyConfigChange_DisableReleasesDataDevice(t *testing.T) {
 	assert.True(t, device.IsZombie())
 	assert.Nil(t, m.dataDevice)
 	require.ErrorIs(t, m.CopyText(t.Context(), "secret"), errSelectionUnavailable)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
-func TestTouchEntry_SurvivesTrimWhenHistoryFull(t *testing.T) {
+func TestATouchedEntrySurvivesTrimmingAFullHistory(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	m.config.MaxHistory = 3
 
@@ -1002,7 +1004,7 @@ func TestTouchEntry_SurvivesTrimWhenHistoryFull(t *testing.T) {
 		}))
 	}
 
-	oldest := m.GetHistory()[2]
+	oldest := m.History()[2]
 	require.NoError(t, m.TouchEntry(oldest.ID))
 
 	// A new copy trims the bucket back to MaxHistory.
@@ -1012,7 +1014,7 @@ func TestTouchEntry_SurvivesTrimWhenHistoryFull(t *testing.T) {
 		Timestamp: time.Now(),
 	}))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 3)
 	ids := make([]uint64, len(history))
 	for i, e := range history {
@@ -1022,7 +1024,7 @@ func TestTouchEntry_SurvivesTrimWhenHistoryFull(t *testing.T) {
 	assert.Equal(t, oldest.ID, history[1].ID, "the touched row ranks second, behind the newer copy")
 }
 
-func TestGetHistory_SameSecondOrdersByID(t *testing.T) {
+func TestHistoryEntriesOfTheSameTimeAreOrderedByNewestID(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	m.config.MaxHistory = 10
 
@@ -1037,16 +1039,16 @@ func TestGetHistory_SameSecondOrdersByID(t *testing.T) {
 
 	// Touching the oldest row rewrites it in place, so the bucket now yields
 	// it first even though every row shares a timestamp.
-	oldest := m.GetHistory()[2]
+	oldest := m.History()[2]
 	require.NoError(t, m.TouchEntry(oldest.ID))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 3)
 	assert.Equal(t, oldest.ID, history[0].ID, "the touched row must lead: its timestamp is newer")
 	assert.Greater(t, history[1].ID, history[2].ID, "rows still tied on timestamp break on newest id")
 }
 
-func TestCopyFileContents(t *testing.T) {
+func TestOnlyACopiedImageEntersTheHistory(t *testing.T) {
 	var img bytes.Buffer
 	require.NoError(t, png.Encode(&img, image.NewRGBA(image.Rect(0, 0, 4, 4))))
 
@@ -1103,7 +1105,7 @@ func TestCopyFileContents(t *testing.T) {
 
 			err := m.CopyFileContents(t.Context(), tt.path, "image/png")
 
-			history := m.GetHistory()
+			history := m.History()
 			if tt.wantErr != "" {
 				require.ErrorContains(t, err, tt.wantErr)
 				assert.Empty(t, history)
@@ -1120,18 +1122,18 @@ func TestCopyFileContents(t *testing.T) {
 	}
 }
 
-func TestCopyData_SensitiveTypeSkipsHistory(t *testing.T) {
+func TestSensitiveClipboardDataStaysOutOfHistory(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	require.NoError(t, m.CopyData(t.Context(), []byte("secret"), "x-kde-passwordManagerHint"))
 
 	assert.True(t, m.isOwner)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
 // A cancel can arrive for a source the daemon already replaced; only the live
 // source may clear ownership, and the live one frees its data on cancel.
-func TestSelectionCancel_OnlyLiveSourceReleases(t *testing.T) {
+func TestOnlyCancellingTheLiveSourceReleasesTheClipboard(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	require.NoError(t, m.CopyText(t.Context(), "first"))
@@ -1151,7 +1153,7 @@ func TestSelectionCancel_OnlyLiveSourceReleases(t *testing.T) {
 }
 
 // The compositor announces the daemon's own selection back to it as an offer.
-func TestOwnSelectionEventReleasesOffer(t *testing.T) {
+func TestOurOwnSelectionOfferIsReleasedAtOnce(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	m.offerMimeTypes = map[any][]string{}
 	require.True(t, m.bindDataDevice())
@@ -1179,7 +1181,7 @@ func withDispatch(t *testing.T, m *Manager, dispatch func(fn func())) {
 // Once the dispatcher has started a copy, a timeout firing alongside it must
 // not report failure, or the CLI would fork while the daemon owns the
 // selection.
-func TestTakeSelection_StartedCopyIsNeverReportedFailed(t *testing.T) {
+func TestACopyThatHasStartedIsNeverReportedFailed(t *testing.T) {
 	old := selectionTakeTimeout
 	selectionTakeTimeout = 0
 	t.Cleanup(func() { selectionTakeTimeout = old })
@@ -1197,7 +1199,7 @@ func TestTakeSelection_StartedCopyIsNeverReportedFailed(t *testing.T) {
 
 // A request whose deadline passed while it waited must not take the
 // selection later; the CLI has already served the copy itself.
-func TestTakeSelection_ExpiredRequestNeverTakesSelection(t *testing.T) {
+func TestAnExpiredCopyRequestNeverTakesTheSelection(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	ctx, cancel := context.WithCancel(t.Context())
 	withDispatch(t, m, func(fn func()) {
@@ -1208,10 +1210,10 @@ func TestTakeSelection_ExpiredRequestNeverTakesSelection(t *testing.T) {
 	require.ErrorIs(t, m.CopyText(ctx, "late"), context.Canceled)
 	assert.False(t, m.isOwner)
 	assert.Nil(t, m.currentSource)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 }
 
-func TestEditEntry_ReportsFailedCopyButKeepsEdit(t *testing.T) {
+func TestAFailedCopyAfterAnEditIsReportedAndTheEditKept(t *testing.T) {
 	old := selectionTakeTimeout
 	selectionTakeTimeout = 10 * time.Millisecond
 	t.Cleanup(func() { selectionTakeTimeout = old })
@@ -1221,12 +1223,12 @@ func TestEditEntry_ReportsFailedCopyButKeepsEdit(t *testing.T) {
 	withDispatch(t, m, func(func()) {})
 
 	require.ErrorIs(t, m.EditEntry(t.Context(), id, "edited"), errDispatcherTimeout)
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "edited", history[0].Preview)
 }
 
-func TestTextOnlyPayload(t *testing.T) {
+func TestTextOnlyPayloadTurnsFileURIsIntoPlainPaths(t *testing.T) {
 	tests := []struct {
 		name     string
 		entry    Entry
@@ -1263,14 +1265,14 @@ func TestTextOnlyPayload(t *testing.T) {
 
 // Copy Text on a file entry used to fall through to CopyFile, which serves the
 // uri-list that browser text fields refuse.
-func TestHandleCopyEntry_TextOnlyFileEntrySkipsFileCopy(t *testing.T) {
+func TestATextOnlyCopyOfAFileEntryReturnsNoFilePath(t *testing.T) {
 	m := newTestManagerWithDB(t)
 
 	path := filepath.Join(t.TempDir(), "notes.txt")
 	require.NoError(t, os.WriteFile(path, []byte("body"), 0o644))
 	require.NoError(t, m.CopyFile(t.Context(), []string{path}, false))
 
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 
 	mc := newClipboardTestConn()
@@ -1286,7 +1288,7 @@ func TestHandleCopyEntry_TextOnlyFileEntrySkipsFileCopy(t *testing.T) {
 	assert.NotContains(t, *resp.Result, "filePath")
 }
 
-func TestCopyFile_Several(t *testing.T) {
+func TestSeveralCopiedFilesBecomeOneURIListEntry(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	dir := t.TempDir()
 	paths := []string{filepath.Join(dir, "a.txt"), filepath.Join(dir, "my notes#2.txt"), filepath.Join(dir, "c.txt")}
@@ -1297,20 +1299,20 @@ func TestCopyFile_Several(t *testing.T) {
 	require.ErrorContains(t, m.CopyFile(t.Context(), nil, true), "no files")
 	missing := filepath.Join(dir, "gone.txt")
 	require.ErrorContains(t, m.CopyFile(t.Context(), []string{paths[0], missing}, true), missing)
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 
 	require.NoError(t, m.CopyFile(t.Context(), paths, true))
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "[[ 3 files ]]", history[0].Preview)
-	entry, err := m.GetEntry(history[0].ID)
+	entry, err := m.Entry(history[0].ID)
 	require.NoError(t, err)
 	assert.Equal(t, "text/uri-list", entry.MimeType)
 	assert.Equal(t, encodeFileURI(paths[0])+"\r\n"+encodeFileURI(paths[1])+"\r\n"+encodeFileURI(paths[2])+"\r\n", string(entry.Data))
 	assert.Equal(t, paths, m.EntryToFiles(entry))
 }
 
-func TestHandleCopyFile_FilePaths(t *testing.T) {
+func TestCopyFileRequestTakesAListOfFilePaths(t *testing.T) {
 	m := newTestManagerWithDB(t)
 	dir := t.TempDir()
 	a, b := filepath.Join(dir, "a.txt"), filepath.Join(dir, "b.txt")
@@ -1327,10 +1329,117 @@ func TestHandleCopyFile_FilePaths(t *testing.T) {
 
 	assert.Contains(t, call(map[string]any{"filePath": a, "filePaths": []any{}}).Error, "filePaths")
 	assert.Contains(t, call(map[string]any{"filePaths": []any{a, 3.0}}).Error, "filePaths")
-	assert.Empty(t, m.GetHistory())
+	assert.Empty(t, m.History())
 
 	require.Empty(t, call(map[string]any{"filePath": a, "filePaths": []any{a, b}}).Error)
-	history := m.GetHistory()
+	history := m.History()
 	require.Len(t, history, 1)
 	assert.Equal(t, "[[ 2 files ]]", history[0].Preview)
+}
+
+// offerFrom is a copy that says where it comes from, as Chromium does.
+type offerFrom struct {
+	source string
+	err    error
+}
+
+func (o offerFrom) Receive(mimeType string, fd int) error {
+	if o.err != nil {
+		return o.err
+	}
+	_, err := syscall.Write(fd, []byte(o.source))
+	return err
+}
+
+func pipeWith(t *testing.T, text string) *os.File {
+	t.Helper()
+	r, w, err := os.Pipe()
+	require.NoError(t, err)
+	_, err = w.WriteString(text)
+	require.NoError(t, err)
+	require.NoError(t, w.Close())
+	return r
+}
+
+// Dux Shell issue 4858: an extension cannot say that it copies a password.
+func TestCopyOfABrowserExtensionStaysOutOfHistory(t *testing.T) {
+	from := []string{"text/plain", sourceMimeType}
+	for name, tc := range map[string]struct {
+		offer offerFrom
+		mimes []string
+		kept  int
+	}{
+		"an extension":            {offerFrom{source: "chrome-extension://ghmbeldphafepmbegfdlkpapadhbakde/"}, from, 0},
+		"a website":               {offerFrom{source: "https://example.org/"}, from, 1},
+		"another program":         {offerFrom{}, []string{"text/plain"}, 1},
+		"an answer that is a lie": {offerFrom{err: errors.New("closed")}, from, 1},
+	} {
+		t.Run(name, func(t *testing.T) {
+			m := newTestManagerWithDB(t)
+			r, alt := pipeWith(t, "walnut"), pipeWith(t, "tree")
+			m.unlessFromExtension(tc.offer, tc.mimes)(r, "text/plain", alt, "text/html")
+			assert.Len(t, m.History(), tc.kept)
+			assert.ErrorIs(t, r.Close(), os.ErrClosed)
+			assert.ErrorIs(t, alt.Close(), os.ErrClosed)
+		})
+	}
+}
+
+func TestTheSecondFormIsTheWordsOfAPictureOrTheFormatOfAText(t *testing.T) {
+	m := &Manager{}
+	for _, tt := range []struct {
+		first, second string
+		mimes         []string
+	}{
+		{"text/plain;charset=utf-8", "text/html", []string{"text/html", "text/plain;charset=utf-8"}},
+		{"UTF8_STRING", "text/html", []string{"UTF8_STRING", "text/html"}},
+		{"text/plain", "", []string{"text/plain"}},
+		{"image/png", "text/plain", []string{"image/png", "text/html", "text/plain"}},
+		{"text/uri-list", "", []string{"text/uri-list", "text/html"}},
+		{"text/plain", "", []string{"text/plain", "text/html", "x-special/gnome-copied-files"}},
+	} {
+		assert.Equal(t, tt.second, m.secondForm(tt.first, tt.mimes), tt.first)
+	}
+}
+
+func TestAFormattedTextStaysReadableAndKeepsItsFormat(t *testing.T) {
+	m := newTestManagerWithDB(t)
+	formatted := []byte("<p>Hello <strong>world</strong></p>")
+	m.storeClipboardEntry([]byte("Hello world"), "text/plain;charset=utf-8", formatted, "text/html")
+
+	history := m.History()
+	require.Len(t, history, 1)
+	assert.Equal(t, "Hello world", history[0].Preview)
+	entry, err := m.Entry(history[0].ID)
+	require.NoError(t, err)
+	assert.Equal(t, formatted, entry.AltData)
+	assert.Equal(t, "text/html", entry.AltMimeType)
+
+	text, err := m.PasteText()
+	require.NoError(t, err)
+	assert.Equal(t, "Hello world", text)
+	words, mime := textOnlyPayload(entry)
+	assert.Equal(t, "Hello world", string(words))
+	assert.Equal(t, "text/plain;charset=utf-8", mime)
+}
+
+func TestTheCodeOfAFormattedTextIsNotKeptTwice(t *testing.T) {
+	m := newTestManagerWithDB(t)
+	code := []byte("<p>Hello</p>")
+	m.storeClipboardEntry(code, "text/plain", code, "text/html")
+
+	history := m.History()
+	require.Len(t, history, 1)
+	assert.Empty(t, history[0].AltMimeType)
+}
+
+func TestATextThatIsEditedLosesItsOldFormat(t *testing.T) {
+	m := newTestManagerWithDB(t)
+	m.storeClipboardEntry([]byte("Hello"), "text/plain", []byte("<b>Hello</b>"), "text/html")
+
+	_ = m.EditEntry(t.Context(), m.History()[0].ID, "Goodbye")
+	entry, err := m.Entry(m.History()[0].ID)
+	require.NoError(t, err)
+	assert.Equal(t, "Goodbye", string(entry.Data))
+	assert.Empty(t, entry.AltMimeType)
 }

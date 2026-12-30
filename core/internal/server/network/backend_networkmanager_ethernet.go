@@ -14,11 +14,11 @@ import (
 	"github.com/godbus/dbus/v5"
 )
 
-func (b *NetworkManagerBackend) GetWiredConnections() ([]WiredConnection, error) {
+func (b *NetworkManagerBackend) WiredConnections() ([]WiredConnection, error) {
 	return b.listEthernetConnections()
 }
 
-func (b *NetworkManagerBackend) GetWiredNetworkDetails(uuid string) (*WiredNetworkInfoResponse, error) {
+func (b *NetworkManagerBackend) WiredNetworkDetails(uuid string) (*WiredNetworkInfoResponse, error) {
 	var dev gonetworkmanager.Device
 	for _, info := range b.sortedEthernetDevices() {
 		if activeConnectionUUID(info.device) == uuid {
@@ -123,6 +123,7 @@ func (b *NetworkManagerBackend) GetWiredNetworkDetails(uuid string) (*WiredNetwo
 // nmAutoConnection stands in for the "/" connection path; only GetPath is ever called on it.
 type nmAutoConnection struct{ gonetworkmanager.Connection }
 
+// Name asked for by gonetworkmanager (its Connection interface).
 func (nmAutoConnection) GetPath() dbus.ObjectPath { return "/" }
 
 type wiredProfile struct {
@@ -338,7 +339,7 @@ func (b *NetworkManagerBackend) listEthernetConnections() ([]WiredConnection, er
 		return nil, err
 	}
 
-	activeUUIDs, err := b.getActiveConnections()
+	activeUUIDs, err := b.activeConnections()
 	if err != nil {
 		return nil, fmt.Errorf("failed to get active wired connections: %w", err)
 	}
@@ -384,7 +385,7 @@ func (b *NetworkManagerBackend) listEthernetConnections() ([]WiredConnection, er
 	return wiredConfigs, nil
 }
 
-func (b *NetworkManagerBackend) GetEthernetDevices() []EthernetDevice {
+func (b *NetworkManagerBackend) EthernetDevices() []EthernetDevice {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 	return append([]EthernetDevice(nil), b.state.EthernetDevices...)
@@ -403,7 +404,7 @@ func (b *NetworkManagerBackend) updateAllEthernetDevices() {
 		var ip string
 		var speed uint32 = 0
 		if connected {
-			ip = b.getDeviceIP(info.device)
+			ip = b.deviceIP(info.device)
 		}
 		if info.wired != nil {
 			speed, _ = info.wired.GetPropertySpeed()

@@ -22,14 +22,14 @@ func NewManager() (*Manager, error) {
 }
 
 func NewManagerWithFs(fs afero.Fs) (*Manager, error) {
-	themesDir := getThemesDir()
+	themesDir := defaultThemesDir()
 	return &Manager{
 		fs:        fs,
 		themesDir: themesDir,
 	}, nil
 }
 
-func getThemesDir() string {
+func defaultThemesDir() string {
 	configDir, err := os.UserConfigDir()
 	if err != nil {
 		log.Error("failed to get user config dir", "err", err)
@@ -39,7 +39,7 @@ func getThemesDir() string {
 }
 
 func (m *Manager) IsInstalled(theme Theme) (bool, error) {
-	path, err := m.getInstalledPath(theme.ID)
+	path, err := m.installedPath(theme.ID)
 	if err != nil {
 		return false, err
 	}
@@ -50,15 +50,15 @@ func (m *Manager) IsInstalled(theme Theme) (bool, error) {
 	return exists, nil
 }
 
-func (m *Manager) getInstalledDir(themeID string) (string, error) {
+func (m *Manager) installedDir(themeID string) (string, error) {
 	if !utils.IsSafePathComponent(themeID) {
 		return "", fmt.Errorf("invalid theme id: %q", themeID)
 	}
 	return filepath.Join(m.themesDir, themeID), nil
 }
 
-func (m *Manager) getInstalledPath(themeID string) (string, error) {
-	dir, err := m.getInstalledDir(themeID)
+func (m *Manager) installedPath(themeID string) (string, error) {
+	dir, err := m.installedDir(themeID)
 	if err != nil {
 		return "", err
 	}
@@ -66,7 +66,7 @@ func (m *Manager) getInstalledPath(themeID string) (string, error) {
 }
 
 func (m *Manager) Install(theme Theme, registryThemeDir string) error {
-	themeDir, err := m.getInstalledDir(theme.ID)
+	themeDir, err := m.installedDir(theme.ID)
 	if err != nil {
 		return err
 	}
@@ -134,12 +134,12 @@ func (m *Manager) InstallFromRegistry(registry *Registry, themeID string) error 
 		return err
 	}
 
-	registryThemeDir := registry.GetThemeDir(theme.SourceDir)
+	registryThemeDir := registry.ThemeDir(theme.SourceDir)
 	return m.Install(*theme, registryThemeDir)
 }
 
 func (m *Manager) Update(theme Theme) error {
-	themePath, err := m.getInstalledPath(theme.ID)
+	themePath, err := m.installedPath(theme.ID)
 	if err != nil {
 		return err
 	}
@@ -170,7 +170,7 @@ func (m *Manager) Uninstall(theme Theme) error {
 }
 
 func (m *Manager) UninstallByID(themeID string) error {
-	themeDir, err := m.getInstalledDir(themeID)
+	themeDir, err := m.installedDir(themeID)
 	if err != nil {
 		return err
 	}
@@ -222,8 +222,8 @@ func (m *Manager) ListInstalled() ([]string, error) {
 	return installed, nil
 }
 
-func (m *Manager) GetInstalledTheme(themeID string) (*Theme, error) {
-	themePath, err := m.getInstalledPath(themeID)
+func (m *Manager) InstalledTheme(themeID string) (*Theme, error) {
+	themePath, err := m.installedPath(themeID)
 	if err != nil {
 		return nil, err
 	}
@@ -242,7 +242,7 @@ func (m *Manager) GetInstalledTheme(themeID string) (*Theme, error) {
 }
 
 func (m *Manager) HasUpdates(themeID string, registryTheme Theme) (bool, error) {
-	installed, err := m.GetInstalledTheme(themeID)
+	installed, err := m.InstalledTheme(themeID)
 	if err != nil {
 		return false, err
 	}
@@ -250,6 +250,6 @@ func (m *Manager) HasUpdates(themeID string, registryTheme Theme) (bool, error) 
 	return version.CompareVersions(installed.Version, registryTheme.Version) < 0, nil
 }
 
-func (m *Manager) GetThemesDir() string {
+func (m *Manager) ThemesDir() string {
 	return m.themesDir
 }

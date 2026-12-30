@@ -35,7 +35,7 @@ func haxeRules() Rules {
 			{Pattern: `\s+`, Type: Text, Mutator: nil},
 			{Pattern: `//[^\n\r]*`, Type: CommentSingle, Mutator: nil},
 			{Pattern: `/\*.*?\*/`, Type: CommentMultiline, Mutator: nil},
-			{Pattern: `(#)(if|elseif|else|end|error)\b`, Type: CommentPreproc, Mutator: MutatorFunc(haxePreProcMutator)},
+			{Pattern: `(#)(if|elseif|else|end|error)\b`, Type: CommentPreproc, Mutator: MutatorFunc(haxePreprocessorMutator)},
 		},
 		"string-single-interpol": {
 			{Pattern: `\$\{`, Type: LiteralStringInterpol, Mutator: Push("string-interpol-close", "expr")},
@@ -615,7 +615,7 @@ func haxeRules() Rules {
 	}
 }
 
-func haxePreProcMutator(state *LexerState) error {
+func haxePreprocessorMutator(state *LexerState) error {
 	stack, ok := state.Get("haxe-pre-proc").([][]string)
 	if !ok {
 		stack = [][]string{}

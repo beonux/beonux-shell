@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestSetScreenLockActive_NoChangeNoDuplicate(t *testing.T) {
+func TestSettingTheSameScreenLockStateSendsNoNotification(t *testing.T) {
 	manager := &Manager{
 		state: &FreedeskState{
 			Screensaver: ScreensaverState{Available: true, Active: false},
@@ -27,7 +27,7 @@ func TestSetScreenLockActive_NoChangeNoDuplicate(t *testing.T) {
 	}
 }
 
-func TestSetScreenLockActive_NotifiesSubscribers(t *testing.T) {
+func TestScreenLockChangesNotifySubscribers(t *testing.T) {
 	manager := &Manager{
 		state: &FreedeskState{
 			Screensaver: ScreensaverState{Available: true, Active: false},

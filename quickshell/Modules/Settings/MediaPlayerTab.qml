@@ -31,7 +31,7 @@ Item {
             mprisProxyCheck.running = true;
     }
 
-    Component.onCompleted: desktopApps = AppSearchService.getVisibleApplications() || []
+    Component.onCompleted: desktopApps = AppSearchService.visibleApplications() || []
     onVisibleChanged: checkMprisProxy()
     onBluetoothMprisEnabledChanged: checkMprisProxy()
 

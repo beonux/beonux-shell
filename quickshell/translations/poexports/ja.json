@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "クラシック"
   },
-  "Clear All": {
-    "Clear All": "すべてクリア"
+  "Clear all": {
+    "Clear all": "すべてクリア"
   },
   "Clear Filtered": {
     "Clear Filtered": "絞り込まれた項目をクリア"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "ミュート"
   },
-  "Mute Popups": {
-    "Mute Popups": "ポップアップをミュート"
+  "Mute popups": {
+    "Mute popups": "ポップアップをミュート"
   },
   "Mute during media playback": {
     "Mute during media playback": "メディア再生中はミュート"

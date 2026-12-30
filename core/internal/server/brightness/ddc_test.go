@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestDDCBackend_PercentConversions(t *testing.T) {
+func TestDDCPercentsBecomeMatchingDeviceValues(t *testing.T) {
 	tests := []struct {
 		name      string
 		max       int
@@ -51,7 +51,7 @@ func TestDDCBackend_PercentConversions(t *testing.T) {
 	}
 }
 
-func TestDDCBackend_ValueToPercent(t *testing.T) {
+func TestDDCDeviceValuesBecomeMatchingPercents(t *testing.T) {
 	tests := []struct {
 		name        string
 		max         int
@@ -98,7 +98,7 @@ func TestDDCBackend_ValueToPercent(t *testing.T) {
 	}
 }
 
-func TestDDCBackend_GetDevicesReportsRequestedBrightness(t *testing.T) {
+func TestDDCReportsTheRequestedBrightnessWhileAWriteIsPending(t *testing.T) {
 	const id = "ddc:i2c-9001"
 	b := &DDCBackend{
 		scanInterval:    time.Hour,
@@ -109,7 +109,7 @@ func TestDDCBackend_GetDevicesReportsRequestedBrightness(t *testing.T) {
 	}
 	b.devices.Store(id, &ddcDevice{bus: 9001, max: 200, lastBrightness: 100})
 	reported := func() [2]int {
-		devices, err := b.GetDevices()
+		devices, err := b.Devices()
 		require.NoError(t, err)
 		require.Len(t, devices, 1)
 		return [2]int{devices[0].Current, devices[0].CurrentPercent}
@@ -129,7 +129,7 @@ func TestDDCBackend_GetDevicesReportsRequestedBrightness(t *testing.T) {
 	assert.Empty(t, b.writing, "a failed write must not leave its value behind")
 }
 
-func TestStateChanged_DDCPercentCorrection(t *testing.T) {
+func TestAPercentOnlyChangeCountsForDDCButNotBacklight(t *testing.T) {
 	state := func(class DeviceClass, percent int) State {
 		return State{Devices: []Device{{Class: class, ID: "a", Current: 46, Max: 80, CurrentPercent: percent}}}
 	}

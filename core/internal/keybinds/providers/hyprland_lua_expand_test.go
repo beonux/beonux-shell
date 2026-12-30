@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestExpandLuaConfigLinesForLoop(t *testing.T) {
+func TestHyprlandLuaForLoopsExpandIntoOneBindPerStep(t *testing.T) {
 	lines := []string{
 		`local mainMod = "SUPER"`,
 		`for i = 1, 3 do`,
@@ -28,7 +28,7 @@ func TestExpandLuaConfigLinesForLoop(t *testing.T) {
 	}
 }
 
-func TestParseLuaLinesDynamicBinds(t *testing.T) {
+func TestHyprlandLuaBindsBuiltFromVariablesAndLoopsAreParsed(t *testing.T) {
 	content := strings.Join([]string{
 		`local mainMod = "SUPER"`,
 		`hl.bind(mainMod .. " + C", hl.dsp.window.close())`,
@@ -73,7 +73,7 @@ func keysList(m map[string]*HyprlandKeyBinding) []string {
 	return out
 }
 
-func TestEvalLuaConcat(t *testing.T) {
+func TestLuaConcatResolvesKnownVariablesAndRejectsOtherExpressions(t *testing.T) {
 	env := luaVarEnv{"mainMod": "SUPER", "i": "5"}
 	tests := []struct {
 		expr string
@@ -95,7 +95,7 @@ func TestEvalLuaConcat(t *testing.T) {
 	}
 }
 
-func TestSubstituteLuaIdent(t *testing.T) {
+func TestLuaIdentSubstitutionLeavesStringsAndFieldNamesAlone(t *testing.T) {
 	tests := []struct {
 		line, name, value, want string
 	}{

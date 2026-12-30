@@ -19,7 +19,26 @@ function isPreviewableMedia(path) {
     return isImage(path) || isVideo(path) || isAudio(path);
 }
 
-function getFileIcon(filename) {
+function _isWordChar(c) {
+    return c.toLowerCase() !== c.toUpperCase() || (c >= "0" && c <= "9");
+}
+
+function _isWordTrigger(trigger) {
+    return _isWordChar(trigger[0]) && _isWordChar(trigger[trigger.length - 1]);
+}
+
+// "pw" must not claim "pwvucontrol"; a symbol trigger like "?" takes its query directly.
+function matchesTrigger(query, trigger) {
+    if (!trigger || !query.startsWith(trigger))
+        return false;
+    return query.length === trigger.length || !_isWordTrigger(trigger) || !_isWordChar(query[trigger.length]);
+}
+
+function triggerPrefix(trigger) {
+    return _isWordTrigger(trigger) ? trigger + " " : trigger;
+}
+
+function fileIcon(filename) {
     var ext = filename.lastIndexOf(".") > 0 ? filename.substring(filename.lastIndexOf(".") + 1).toLowerCase() : "";
 
     switch (ext) {
@@ -212,6 +231,18 @@ function sortPluginsOrdered(plugins, order) {
             return aOrder - bOrder;
         return a.id.localeCompare(b.id);
     });
+}
+
+function asksForFiles(query) {
+    return query.startsWith("/") || query.startsWith("~/");
+}
+
+// The place a person typed out in full, or "" if the words are something to search for.
+function typedPath(query, home) {
+    var typed = query.trim().replace(/\/{2,}/g, "/").replace(/(.)\/$/, "$1");
+    if (typed.startsWith("~/"))
+        return home + typed.substring(1);
+    return typed.length > 1 && typed.startsWith("/") && !/^\/[df](\s|$)/.test(typed) ? typed : "";
 }
 
 function parseFileSearchPrefix(query) {

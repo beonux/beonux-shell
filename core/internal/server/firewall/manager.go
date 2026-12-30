@@ -146,7 +146,7 @@ func (m *Manager) refreshLoop() {
 	}
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.stateMu.RLock()
 	defer m.stateMu.RUnlock()
 	return m.state

@@ -161,26 +161,26 @@ func runHeadless() error {
 	}
 
 	if fileLogger != nil {
-		fmt.Printf("Logging to: %s\n", fileLogger.GetLogPath())
-		fileLogger.StartListening(runner.GetLogChan())
+		fmt.Printf("Logging to: %s\n", fileLogger.LogPath())
+		fileLogger.StartListening(runner.LogLines())
 		defer func() {
 			if err := fileLogger.Close(); err != nil {
 				fmt.Fprintf(os.Stderr, "Warning: Failed to close log file: %v\n", err)
 			}
 		}()
 	} else {
-		defer drainLogChan(runner.GetLogChan())()
+		defer drainLogChan(runner.LogLines())()
 	}
 
 	if err := runner.Run(); err != nil {
 		if fileLogger != nil {
-			fmt.Fprintf(os.Stderr, "\nFull logs are available at: %s\n", fileLogger.GetLogPath())
+			fmt.Fprintf(os.Stderr, "\nFull logs are available at: %s\n", fileLogger.LogPath())
 		}
 		return err
 	}
 
 	if fileLogger != nil {
-		fmt.Printf("\nFull logs are available at: %s\n", fileLogger.GetLogPath())
+		fmt.Printf("\nFull logs are available at: %s\n", fileLogger.LogPath())
 	}
 	return nil
 }
@@ -194,7 +194,7 @@ func runTUI() error {
 
 	logFilePath := ""
 	if fileLogger != nil {
-		logFilePath = fileLogger.GetLogPath()
+		logFilePath = fileLogger.LogPath()
 		fmt.Printf("Logging to: %s\n", logFilePath)
 		defer func() {
 			if err := fileLogger.Close(); err != nil {
@@ -206,9 +206,9 @@ func runTUI() error {
 	model := tui.NewModel(Version, logFilePath)
 
 	if fileLogger != nil {
-		fileLogger.StartListening(model.GetLogChan())
+		fileLogger.StartListening(model.LogLines())
 	} else {
-		defer drainLogChan(model.GetLogChan())()
+		defer drainLogChan(model.LogLines())()
 	}
 
 	p := tea.NewProgram(model, tea.WithAltScreen())

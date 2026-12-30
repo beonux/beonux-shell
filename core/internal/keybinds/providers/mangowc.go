@@ -42,7 +42,7 @@ func (m *MangoWCProvider) ModKey() keybinds.ModKey {
 	return keybinds.DefaultModKey()
 }
 
-func (m *MangoWCProvider) GetCheatSheet() (*keybinds.CheatSheet, error) {
+func (m *MangoWCProvider) CheatSheet() (*keybinds.CheatSheet, error) {
 	result, err := ParseMangoWCKeysWithDMS(m.configPath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse mangowc config: %w", err)
@@ -177,7 +177,7 @@ func (m *MangoWCProvider) formatKey(kb *MangoWCKeyBinding) string {
 	return strings.Join(parts, "+")
 }
 
-func (m *MangoWCProvider) GetOverridePath() string {
+func (m *MangoWCProvider) OverridePath() string {
 	expanded, err := utils.ExpandPath(m.configPath)
 	if err != nil {
 		return filepath.Join(m.configPath, "dms", "binds.conf")
@@ -213,7 +213,7 @@ func (m *MangoWCProvider) SetBind(key, action, description string, options map[s
 		return err
 	}
 
-	overridePath := m.GetOverridePath()
+	overridePath := m.OverridePath()
 
 	if err := os.MkdirAll(filepath.Dir(overridePath), 0o755); err != nil {
 		return fmt.Errorf("failed to create dms directory: %w", err)
@@ -282,7 +282,7 @@ type mangowcOverrideBind struct {
 }
 
 func (m *MangoWCProvider) loadOverrideBinds() (map[string]*mangowcOverrideBind, error) {
-	overridePath := m.GetOverridePath()
+	overridePath := m.OverridePath()
 	binds := make(map[string]*mangowcOverrideBind)
 
 	data, err := os.ReadFile(overridePath)
@@ -408,7 +408,7 @@ func (m *MangoWCProvider) buildKeyString(mods, key string) string {
 	return strings.Join(parts, "+")
 }
 
-func (m *MangoWCProvider) getBindSortPriority(action string) int {
+func (m *MangoWCProvider) bindSortPriority(action string) int {
 	switch {
 	case strings.HasPrefix(action, "spawn") && strings.Contains(action, "dms"):
 		return 0
@@ -433,7 +433,7 @@ func (m *MangoWCProvider) writeOverrideBinds(binds map[string]*mangowcOverrideBi
 }
 
 func (m *MangoWCProvider) writeOverrideBindsWithRemoved(binds map[string]*mangowcOverrideBind, removed map[string]bool) error {
-	overridePath := m.GetOverridePath()
+	overridePath := m.OverridePath()
 	existingContent := ""
 	if data, err := os.ReadFile(overridePath); err == nil {
 		existingContent = string(data)
@@ -548,7 +548,7 @@ func (m *MangoWCProvider) sortedBinds(binds map[string]*mangowcOverrideBind) []*
 		bindList = append(bindList, bind)
 	}
 	sort.Slice(bindList, func(i, j int) bool {
-		pi, pj := m.getBindSortPriority(bindList[i].Action), m.getBindSortPriority(bindList[j].Action)
+		pi, pj := m.bindSortPriority(bindList[i].Action), m.bindSortPriority(bindList[j].Action)
 		if pi != pj {
 			return pi < pj
 		}

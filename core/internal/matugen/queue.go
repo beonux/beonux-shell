@@ -32,7 +32,7 @@ type Queue struct {
 var globalQueue *Queue
 var queueOnce sync.Once
 
-func GetQueue() *Queue {
+func SharedQueue() *Queue {
 	queueOnce.Do(func() {
 		globalQueue = &Queue{
 			jobDone: make(chan struct{}, 1),

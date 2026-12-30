@@ -282,7 +282,7 @@ func (b *WpaSupplicantBackend) setNetworkValue(id int, name, value string) error
 	return b.requestOK(fmt.Sprintf("SET_NETWORK %d %s %s", id, name, value))
 }
 
-func (b *WpaSupplicantBackend) getNetworkValue(id int, name string) (string, error) {
+func (b *WpaSupplicantBackend) networkValue(id int, name string) (string, error) {
 	reply, err := b.cmd.request(fmt.Sprintf("GET_NETWORK %d %s", id, name))
 	if err != nil {
 		return "", err
@@ -384,7 +384,7 @@ func (b *WpaSupplicantBackend) updateState() error {
 	return nil
 }
 
-func (b *WpaSupplicantBackend) GetWiFiEnabled() (bool, error) {
+func (b *WpaSupplicantBackend) WiFiEnabled() (bool, error) {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 	return b.state.WiFiEnabled, nil
@@ -467,11 +467,11 @@ func (b *WpaSupplicantBackend) fetchSavedProfiles() (map[string]savedWiFiProfile
 			continue
 		}
 
-		keyMgmt, err := b.getNetworkValue(entry.id, "key_mgmt")
+		keyMgmt, err := b.networkValue(entry.id, "key_mgmt")
 		if err != nil {
 			keyMgmt = ""
 		}
-		scanSSID, _ := b.getNetworkValue(entry.id, "scan_ssid")
+		scanSSID, _ := b.networkValue(entry.id, "scan_ssid")
 
 		profile := savedWiFiProfile{
 			Autoconnect: !entry.disabled,
@@ -588,7 +588,7 @@ func (b *WpaSupplicantBackend) updateSavedWiFiNetworks() error {
 	return nil
 }
 
-func (b *WpaSupplicantBackend) GetWiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
+func (b *WpaSupplicantBackend) WiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
 	b.stateMutex.RLock()
 	networks := b.state.WiFiNetworks
 	b.stateMutex.RUnlock()
@@ -952,7 +952,7 @@ func (b *WpaSupplicantBackend) SetWiFiAutoconnect(ssid string, autoconnect bool)
 
 // GET_NETWORK masks secrets (wpa_config_get_no_key), so the passphrase for QR
 // codes must come from a readable wpa_supplicant config file.
-func (b *WpaSupplicantBackend) GetWiFiQRCodeContent(ssid string) (string, error) {
+func (b *WpaSupplicantBackend) WiFiQRCodeContent(ssid string) (string, error) {
 	for _, path := range wpaConfigCandidatePaths(b.ifname) {
 		data, err := os.ReadFile(path)
 		if err != nil {

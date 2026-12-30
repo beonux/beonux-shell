@@ -93,7 +93,7 @@ func runSwitch(channel string, packages []string) error {
 		}
 	}
 
-	osInfo, err := distros.GetOSInfo()
+	osInfo, err := distros.ReadOSInfo()
 	if err != nil {
 		return fmt.Errorf("detecting distribution: %w", err)
 	}

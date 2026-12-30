@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestFlatpakInstallationDirNoFlatpak(t *testing.T) {
+func TestFlatpakInstallationDirFailsWithoutFlatpak(t *testing.T) {
 	tempDir := t.TempDir()
 	t.Setenv("PATH", tempDir)
 
@@ -20,7 +20,7 @@ func TestFlatpakInstallationDirNoFlatpak(t *testing.T) {
 	}
 }
 
-func TestFlatpakInstallationDirCommandFailure(t *testing.T) {
+func TestAFailingFlatpakCommandMeansTheAppIsNotInstalled(t *testing.T) {
 	fakeTools(t, fakeTool{name: "flatpak", exit: 1})
 
 	_, err := FlatpakInstallationDir("test.package")
@@ -32,7 +32,7 @@ func TestFlatpakInstallationDirCommandFailure(t *testing.T) {
 	}
 }
 
-func TestFlatpakExistsByInstallationDir(t *testing.T) {
+func TestFlatpakAppsAreFoundInEveryInstallationDirectory(t *testing.T) {
 	fakeTools(t, fakeTool{name: "flatpak"})
 	user := t.TempDir()
 	system := t.TempDir()

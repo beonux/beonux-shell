@@ -113,7 +113,7 @@ type WindowRuleWriteResult struct {
 	Error   string `json:"error,omitempty"`
 }
 
-func getCompositor(args []string) string {
+func chosenCompositor(args []string) string {
 	if len(args) > 0 {
 		return strings.ToLower(args[0])
 	}
@@ -146,7 +146,7 @@ func writeRuleSuccess(id, path string) {
 }
 
 func runWindowrulesList(cmd *cobra.Command, args []string) {
-	compositor := getCompositor(args)
+	compositor := chosenCompositor(args)
 	if compositor == "" {
 		log.Fatalf("Could not detect compositor. Please specify: hyprland, niri, mango, or umbriel")
 	}
@@ -165,7 +165,7 @@ func runWindowrulesList(cmd *cobra.Command, args []string) {
 		allRules := providers.ConvertNiriRulesToWindowRules(parseResult.Rules)
 
 		provider := providers.NewNiriWritableProvider(configDir)
-		dmsRulesPath := provider.GetOverridePath()
+		dmsRulesPath := provider.OverridePath()
 		dmsRules, _ := provider.LoadDMSRules()
 
 		dmsRuleMap := make(map[int]windowrules.WindowRule)
@@ -198,7 +198,7 @@ func runWindowrulesList(cmd *cobra.Command, args []string) {
 		allRules := providers.ConvertHyprlandRulesToWindowRules(parseResult.Rules)
 
 		provider := providers.NewHyprlandWritableProvider(configDir)
-		dmsRulesPath := provider.GetOverridePath()
+		dmsRulesPath := provider.OverridePath()
 		dmsRules, _ := provider.LoadDMSRules()
 
 		dmsRuleMap := make(map[int]windowrules.WindowRule)
@@ -305,7 +305,7 @@ func runWindowrulesAdd(cmd *cobra.Command, args []string) {
 	}
 	rule.Enabled = true
 
-	provider := getWindowRulesProvider(compositor)
+	provider := windowRulesProvider(compositor)
 	if provider == nil {
 		writeRuleError(fmt.Sprintf("Unknown compositor: %s", compositor))
 	}
@@ -314,7 +314,7 @@ func runWindowrulesAdd(cmd *cobra.Command, args []string) {
 		writeRuleError(err.Error())
 	}
 
-	writeRuleSuccess(rule.ID, provider.GetOverridePath())
+	writeRuleSuccess(rule.ID, provider.OverridePath())
 }
 
 func runWindowrulesUpdate(cmd *cobra.Command, args []string) {
@@ -329,7 +329,7 @@ func runWindowrulesUpdate(cmd *cobra.Command, args []string) {
 
 	rule.ID = ruleID
 
-	provider := getWindowRulesProvider(compositor)
+	provider := windowRulesProvider(compositor)
 	if provider == nil {
 		writeRuleError(fmt.Sprintf("Unknown compositor: %s", compositor))
 	}
@@ -338,14 +338,14 @@ func runWindowrulesUpdate(cmd *cobra.Command, args []string) {
 		writeRuleError(err.Error())
 	}
 
-	writeRuleSuccess(rule.ID, provider.GetOverridePath())
+	writeRuleSuccess(rule.ID, provider.OverridePath())
 }
 
 func runWindowrulesRemove(cmd *cobra.Command, args []string) {
 	compositor := strings.ToLower(args[0])
 	ruleID := args[1]
 
-	provider := getWindowRulesProvider(compositor)
+	provider := windowRulesProvider(compositor)
 	if provider == nil {
 		writeRuleError(fmt.Sprintf("Unknown compositor: %s", compositor))
 	}
@@ -354,7 +354,7 @@ func runWindowrulesRemove(cmd *cobra.Command, args []string) {
 		writeRuleError(err.Error())
 	}
 
-	writeRuleSuccess(ruleID, provider.GetOverridePath())
+	writeRuleSuccess(ruleID, provider.OverridePath())
 }
 
 func runWindowrulesReorder(cmd *cobra.Command, args []string) {
@@ -366,7 +366,7 @@ func runWindowrulesReorder(cmd *cobra.Command, args []string) {
 		writeRuleError(fmt.Sprintf("Invalid JSON array: %v", err))
 	}
 
-	provider := getWindowRulesProvider(compositor)
+	provider := windowRulesProvider(compositor)
 	if provider == nil {
 		writeRuleError(fmt.Sprintf("Unknown compositor: %s", compositor))
 	}
@@ -375,10 +375,10 @@ func runWindowrulesReorder(cmd *cobra.Command, args []string) {
 		writeRuleError(err.Error())
 	}
 
-	writeRuleSuccess("", provider.GetOverridePath())
+	writeRuleSuccess("", provider.OverridePath())
 }
 
-func getWindowRulesProvider(compositor string) windowrules.WritableProvider {
+func windowRulesProvider(compositor string) windowrules.WritableProvider {
 	switch compositor {
 	case "niri":
 		configDir := filepath.Join(utils.XDGConfigHome(), "niri")

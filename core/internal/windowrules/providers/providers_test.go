@@ -8,6 +8,8 @@ import (
 )
 
 // Writes must not depend on whichever niri happens to be installed.
+//
+// Name asked for by go test.
 func TestMain(m *testing.M) {
 	niriValidateRules = func(string) error { return nil }
 	os.Exit(m.Run())

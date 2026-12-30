@@ -299,14 +299,14 @@ Item {
         });
     }
 
-    function getCurrentWallpaper() {
+    function shownWallpaper() {
         if (SessionData.perMonitorWallpaper && targetScreenName)
-            return SessionData.getMonitorWallpaper(targetScreenName);
+            return SessionData.monitorWallpaper(targetScreenName);
         return SessionData.wallpaperPath;
     }
 
     function listedCurrentWallpaper() {
-        const current = getCurrentWallpaper();
+        const current = shownWallpaper();
         return useLibrary ? WallpaperLibraryService.listedPath(current) : current;
     }
 
@@ -378,7 +378,7 @@ Item {
         }
     }
 
-    function goToPrevCell() {
+    function goToPreviousCell() {
         if (gridIndex > 0) {
             gridIndex--;
         } else if (currentPage > 0) {
@@ -455,7 +455,7 @@ Item {
 
         if (event.key === Qt.Key_Right || event.key === Qt.Key_L) {
             if (I18n.isRtl)
-                goToPrevCell();
+                goToPreviousCell();
             else
                 goToNextCell(visibleCount);
             return true;
@@ -465,7 +465,7 @@ Item {
             if (I18n.isRtl)
                 goToNextCell(visibleCount);
             else
-                goToPrevCell();
+                goToPreviousCell();
             return true;
         }
 
@@ -475,7 +475,7 @@ Item {
         }
 
         if (root.carousel && (event.key === Qt.Key_Up || event.key === Qt.Key_K || event.key === Qt.Key_PageUp)) {
-            goToPrevCell();
+            goToPreviousCell();
             return true;
         }
 
@@ -564,7 +564,7 @@ Item {
     }
 
     function loadWallpaperDirectory() {
-        const currentWallpaper = getCurrentWallpaper();
+        const currentWallpaper = shownWallpaper();
 
         if (!currentWallpaper || currentWallpaper.startsWith("#")) {
             wallpaperDir = wallpaperBrowserSettings.lastPath;
@@ -694,7 +694,7 @@ Item {
         sourceComponent: FileBrowserSurfaceModal {
             browserTitle: I18n.tr("Select Wallpaper Directory", "wallpaper directory file browser title")
             bucket: "wallpaper"
-            startPath: root.getCurrentWallpaper()
+            startPath: root.shownWallpaper()
             filters: WallpaperFormats.nameFilters(true)
             parentPopout: root.parentPopout
             onAccepted: paths => {

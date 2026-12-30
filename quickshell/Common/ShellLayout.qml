@@ -21,7 +21,7 @@ Singleton {
         if (!screen)
             return "";
         const cached = (CacheData.screenModels || {})[screen.name] || "";
-        return Resolver.screenModel(screen, WlrOutputService.getOutput(screen.name), cached);
+        return Resolver.screenModel(screen, WlrOutputService.outputNamed(screen.name), cached);
     }
 
     function screenIdentity(screen) {
@@ -36,10 +36,10 @@ Singleton {
             y: screen.y,
             width: screen.width,
             height: screen.height,
-            scale: CompositorService.getScreenScale(screen)
+            scale: CompositorService.screenScaleFor(screen)
         };
     }
-    readonly property var primaryBar: SettingsData.getPrimaryBarConfig()
+    readonly property var primaryBar: SettingsData.primaryBarConfig()
     property string maximizedScreens: ""
     readonly property var layouts: screens.map(screen => {
         const maximized = !!screen.name && root.maximizedScreens.split("\n").includes(screen.name);

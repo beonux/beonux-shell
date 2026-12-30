@@ -33,19 +33,19 @@ func NewAerynOSDistribution(config DistroConfig, logChan chan<- string) *AerynOS
 	}
 }
 
-func (a *AerynOSDistribution) GetID() string {
+func (a *AerynOSDistribution) ID() string {
 	return a.config.ID
 }
 
-func (a *AerynOSDistribution) GetColorHex() string {
+func (a *AerynOSDistribution) ColorHex() string {
 	return a.config.ColorHex
 }
 
-func (a *AerynOSDistribution) GetFamily() DistroFamily {
+func (a *AerynOSDistribution) Family() DistroFamily {
 	return a.config.Family
 }
 
-func (a *AerynOSDistribution) GetPackageManager() PackageManagerType {
+func (a *AerynOSDistribution) PackageManager() PackageManagerType {
 	return PackageManagerMoss
 }
 
@@ -135,11 +135,11 @@ func parseMossList(out string) map[string]string {
 	return installed
 }
 
-func (a *AerynOSDistribution) GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping {
-	return a.GetPackageMappingWithVariants(wm, nil)
+func (a *AerynOSDistribution) PackageMapping(wm deps.WindowManager) map[string]PackageMapping {
+	return a.PackageMappingWithVariants(wm, nil)
 }
 
-func (a *AerynOSDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, _ map[string]deps.PackageVariant) map[string]PackageMapping {
+func (a *AerynOSDistribution) PackageMappingWithVariants(wm deps.WindowManager, _ map[string]deps.PackageVariant) map[string]PackageMapping {
 	system := func(name string) PackageMapping {
 		return PackageMapping{Name: name, Repository: RepoTypeSystem}
 	}
@@ -197,7 +197,7 @@ func (a *AerynOSDistribution) InstallPackages(ctx context.Context, dependencies 
 		a.log(fmt.Sprintf("Warning: %s is present, so moss runs in model mode: packages added now are removed by the next 'moss sync' unless you add them to that file", aerynSystemModel))
 	}
 
-	pkgs := aerynPackageNames(a.GetPackageMapping(wm), dependencies, reinstallFlags, disabledFlags)
+	pkgs := aerynPackageNames(a.PackageMapping(wm), dependencies, reinstallFlags, disabledFlags)
 	if len(pkgs) > 0 {
 		if err := a.runMoss(ctx, sudoPassword, progressChan, "Refreshing moss repositories...", "moss repo update", 0.20, 0.35); err != nil {
 			return err

@@ -76,7 +76,16 @@ Singleton {
     property int _hotplugBounces: 0
     readonly property int maxHotplugBounces: 2
 
+    property real _screensWokeAt: 0
+
+    // The key that turns the screens on comes just before or just after the news of it. No person types so fast.
+    function isWaking() {
+        return monitorsOff || Date.now() - _screensWokeAt < 50;
+    }
+
     onMonitorsOffChanged: {
+        if (!monitorsOff)
+            _screensWokeAt = Date.now();
         _hotplugPowerOffSent = false;
         _hotplugBounces = 0;
     }
@@ -97,7 +106,8 @@ Singleton {
         const connected = screens.some(screen => !_knownScreens.includes(screen));
         const disconnected = _knownScreens.some(screen => !screens.includes(screen));
         _knownScreens = screens;
-        if (!monitorsOff)
+        // Our window manager keeps a screen that connects dark until a person comes. From here it could go dark under their hands.
+        if (!monitorsOff || CompositorService.isNiri)
             return;
         if (disconnected && _hotplugPowerOffSent) {
             _hotplugPowerOffSent = false;

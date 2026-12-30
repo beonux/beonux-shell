@@ -23,11 +23,11 @@ func InverseTransform(transform int32) int32 {
 	return shm.InverseTransform(transform)
 }
 
-func GetPixelColor(buf *ShmBuffer, x, y int) Color {
-	return GetPixelColorWithFormat(buf, x, y, FormatARGB8888)
+func PixelColor(buf *ShmBuffer, x, y int) Color {
+	return PixelColorInFormat(buf, x, y, FormatARGB8888)
 }
 
-func GetPixelColorWithFormat(buf *ShmBuffer, x, y int, format PixelFormat) Color {
+func PixelColorInFormat(buf *ShmBuffer, x, y int, format PixelFormat) Color {
 	if x < 0 || x >= buf.Width || y < 0 || y >= buf.Height {
 		return Color{}
 	}

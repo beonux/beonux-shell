@@ -212,12 +212,12 @@ Singleton {
     }
 
     function cancelHoverDismiss(screen) {
-        const popout = getActivePopout(screen);
+        const popout = openPopoutFor(screen);
         if (popout?.cancelHoverDismiss)
             popout.cancelHoverDismiss();
     }
 
-    function getActivePopout(screen) {
+    function openPopoutFor(screen) {
         if (!screen)
             return null;
         return currentPopoutsByScreen[screen.name] || null;
@@ -225,7 +225,7 @@ Singleton {
 
     // Checks if the active popout is pinned for auto-dismissal
     function isActivePopoutPinned(screen) {
-        const p = getActivePopout(screen);
+        const p = openPopoutFor(screen);
         if (!p || !p.shouldBeVisible)
             return false;
         const dismissSuspended = p.effectiveHoverDismissSuspended ?? p.hoverDismissSuspended;
@@ -351,7 +351,7 @@ Singleton {
         for (const instance of instances) {
             if (instance.edge !== host.edge || instance.barId === host.barId || (instance.kind !== "bar" && instance.kind !== "frame") || instance.rowThickness <= 0)
                 continue;
-            const config = SettingsData.getBarConfig(instance.barId);
+            const config = SettingsData.barConfigFor(instance.barId);
             if (!config || config.enabled === false || config.visible === false)
                 continue;
             const near = instance.rowOffset ?? 0;
@@ -367,7 +367,7 @@ Singleton {
         } : null;
     }
 
-    function getActiveSurfaces() {
+    function activeSurfaces() {
         const results = [];
 
         // The host registry covers embedded, standalone, and free Islands with their live visual bounds.

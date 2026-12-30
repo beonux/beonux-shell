@@ -33,7 +33,7 @@ func readMigrationFile(t *testing.T, path string) string {
 	return string(data)
 }
 
-func TestMigrateLegacyDirs(t *testing.T) {
+func TestMigratingLegacyDirsKeepsEveryFileAndCanRunTwice(t *testing.T) {
 	tests := []struct {
 		name     string
 		conflict bool

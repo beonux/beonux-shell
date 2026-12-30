@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-func (b *SystemdNetworkdBackend) GetWiredConnections() ([]WiredConnection, error) {
+func (b *SystemdNetworkdBackend) WiredConnections() ([]WiredConnection, error) {
 	b.linksMutex.RLock()
 	defer b.linksMutex.RUnlock()
 
@@ -29,7 +29,7 @@ func (b *SystemdNetworkdBackend) GetWiredConnections() ([]WiredConnection, error
 	return conns, nil
 }
 
-func (b *SystemdNetworkdBackend) GetWiredNetworkDetails(id string) (*WiredNetworkInfoResponse, error) {
+func (b *SystemdNetworkdBackend) WiredNetworkDetails(id string) (*WiredNetworkInfoResponse, error) {
 	ifname := strings.TrimPrefix(id, "wired:")
 
 	b.linksMutex.RLock()
@@ -113,7 +113,7 @@ func (b *SystemdNetworkdBackend) ActivateWiredConnection(id, _ string) error {
 	return linkObj.Call(networkdLinkIface+".Reconfigure", 0).Err
 }
 
-func (b *SystemdNetworkdBackend) GetEthernetDevices() []EthernetDevice {
+func (b *SystemdNetworkdBackend) EthernetDevices() []EthernetDevice {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 	return append([]EthernetDevice(nil), b.state.EthernetDevices...)

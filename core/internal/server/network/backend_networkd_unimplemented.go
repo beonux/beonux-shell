@@ -2,7 +2,7 @@ package network
 
 import "fmt"
 
-func (b *SystemdNetworkdBackend) GetWiFiEnabled() (bool, error) {
+func (b *SystemdNetworkdBackend) WiFiEnabled() (bool, error) {
 	return true, nil
 }
 
@@ -14,11 +14,11 @@ func (b *SystemdNetworkdBackend) ScanWiFi() error {
 	return fmt.Errorf("WiFi scan not supported by networkd backend")
 }
 
-func (b *SystemdNetworkdBackend) GetWiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
+func (b *SystemdNetworkdBackend) WiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
 	return nil, fmt.Errorf("WiFi details not supported by networkd backend")
 }
 
-func (b *SystemdNetworkdBackend) GetWiFiQRCodeContent(ssid string) (string, error) {
+func (b *SystemdNetworkdBackend) WiFiQRCodeContent(ssid string) (string, error) {
 	return "", fmt.Errorf("WiFi QR Code not supported by networkd backend")
 }
 
@@ -66,7 +66,7 @@ func (b *SystemdNetworkdBackend) ImportVPN(filePath string, name string) (*VPNIm
 	return nil, fmt.Errorf("VPN not supported by networkd backend")
 }
 
-func (b *SystemdNetworkdBackend) GetVPNConfig(uuidOrName string) (*VPNConfig, error) {
+func (b *SystemdNetworkdBackend) VPNConfig(uuidOrName string) (*VPNConfig, error) {
 	return nil, fmt.Errorf("VPN not supported by networkd backend")
 }
 
@@ -94,15 +94,15 @@ func (b *SystemdNetworkdBackend) DisconnectWiFiDevice(device string) error {
 	return fmt.Errorf("WiFi disconnect not supported by networkd backend")
 }
 
-func (b *SystemdNetworkdBackend) GetWiFiDevices() []WiFiDevice {
+func (b *SystemdNetworkdBackend) WiFiDevices() []WiFiDevice {
 	return nil
 }
 
-func (b *SystemdNetworkdBackend) GetCellularDevices() []CellularDevice {
+func (b *SystemdNetworkdBackend) CellularDevices() []CellularDevice {
 	return []CellularDevice{}
 }
 
-func (b *SystemdNetworkdBackend) GetCellularEnabled() (bool, error) {
+func (b *SystemdNetworkdBackend) CellularEnabled() (bool, error) {
 	return false, fmt.Errorf("cellular radio control not supported by networkd backend")
 }
 
@@ -110,7 +110,7 @@ func (b *SystemdNetworkdBackend) SetCellularEnabled(enabled bool) error {
 	return fmt.Errorf("cellular radio control not supported by networkd backend")
 }
 
-func (b *SystemdNetworkdBackend) GetCellularConnections() ([]WiredConnection, error) {
+func (b *SystemdNetworkdBackend) CellularConnections() ([]WiredConnection, error) {
 	return nil, fmt.Errorf("cellular connections not supported by networkd backend")
 }
 

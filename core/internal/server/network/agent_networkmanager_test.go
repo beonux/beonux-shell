@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestNeedsExternalBrowserAuth(t *testing.T) {
+func TestOnlyGPAndFortinetSAMLLoginsNeedAnExternalBrowser(t *testing.T) {
 	tests := []struct {
 		name     string
 		protocol string
@@ -74,7 +74,7 @@ func TestNeedsExternalBrowserAuth(t *testing.T) {
 	}
 }
 
-func TestBuildOpenConnectSecretsResponse(t *testing.T) {
+func TestOpenConnectSecretsCarryCookieGatewayAndCertificate(t *testing.T) {
 	tests := []struct {
 		name        string
 		settingName string
@@ -114,7 +114,7 @@ func TestBuildOpenConnectSecretsResponse(t *testing.T) {
 	}
 }
 
-func TestInferVPNFields_GPSaml(t *testing.T) {
+func TestVPNPromptFieldsFollowTheProtocolAndAuthType(t *testing.T) {
 	tests := []struct {
 		name        string
 		vpnService  string
@@ -273,7 +273,7 @@ func TestInferVPNFields_GPSaml(t *testing.T) {
 	}
 }
 
-func TestSecretAgent_GetSecrets_OnlySystemFlag(t *testing.T) {
+func TestSecretAgentReturnsNoSecretsForTheOnlySystemFlag(t *testing.T) {
 	agent := &SecretAgent{}
 	conn := map[string]nmVariantMap{
 		"connection": {
@@ -290,7 +290,7 @@ func TestSecretAgent_GetSecrets_OnlySystemFlag(t *testing.T) {
 	assert.Contains(t, err.Error(), "NoSecrets")
 }
 
-func TestSecretAgent_GetSecrets_NoInteractionFlag(t *testing.T) {
+func TestSecretAgentReturnsNoSecretsWhenItMayNotAsk(t *testing.T) {
 	agent := &SecretAgent{}
 	conn := map[string]nmVariantMap{
 		"connection": {
@@ -308,7 +308,7 @@ func TestSecretAgent_GetSecrets_NoInteractionFlag(t *testing.T) {
 	assert.Contains(t, err.Error(), "NoSecrets")
 }
 
-func TestSecretAgent_GetSecrets_OpenVPNDynamicChallenge(t *testing.T) {
+func TestSecretAgentAsksForTheOpenVPNDynamicChallengeResponse(t *testing.T) {
 	conn := map[string]nmVariantMap{
 		"connection": {
 			"id":   dbus.MakeVariant("Work VPN"),
@@ -349,7 +349,7 @@ func TestSecretAgent_GetSecrets_OpenVPNDynamicChallenge(t *testing.T) {
 	}
 }
 
-func TestSecretAgent_GetSecrets_PluginDialogVPNNoGuess(t *testing.T) {
+func TestSecretAgentNeverGuessesFieldsForAPluginDialogVPN(t *testing.T) {
 	useFakeVPNPlugins(t, t.TempDir(), "vpnc")
 
 	conn := map[string]nmVariantMap{
@@ -381,7 +381,7 @@ func TestSecretAgent_GetSecrets_PluginDialogVPNNoGuess(t *testing.T) {
 	}
 }
 
-func TestBuildWiFiSecretsResponse(t *testing.T) {
+func TestWiFiSecretsResponseReturnsSecretsAndLeavesOutIdentity(t *testing.T) {
 	t.Run("wpa-psk returns psk", func(t *testing.T) {
 		out := buildWiFiSecretsResponse("802-11-wireless-security", map[string]string{"psk": "hunter2"})
 
@@ -403,7 +403,7 @@ func TestBuildWiFiSecretsResponse(t *testing.T) {
 	})
 }
 
-func TestAgentOwnedSecrets(t *testing.T) {
+func TestOnlyAgentOwnedSecretsAreExtracted(t *testing.T) {
 	t.Run("agent-owned password extracted", func(t *testing.T) {
 		conn := map[string]nmVariantMap{
 			"802-1x": {
@@ -446,7 +446,7 @@ func TestAgentOwnedSecrets(t *testing.T) {
 	})
 }
 
-func TestWiFiSecretCache(t *testing.T) {
+func TestCachedWiFiSecretsMatchUUIDAndSettingUntilCleared(t *testing.T) {
 	b := &NetworkManagerBackend{}
 
 	b.cacheWiFiSecret("uuid-1", "HomeNet", "802-11-wireless-security", map[string]string{"psk": "hunter2"})

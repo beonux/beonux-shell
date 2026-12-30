@@ -39,10 +39,10 @@ DDialog {
     readonly property var keys: bindData.keys || []
     readonly property var editingKey: keys[editingKeyIndex] ?? null
     readonly property string originalKey: editingKey?.key ?? ""
-    readonly property string actionType: Actions.getActionType(editAction)
-    readonly property string actionLabel: KeybindsService.getActionLabel(editAction) || I18n.tr("Select", "verb, dropdown placeholder or option that opens a picker") + "…"
+    readonly property string actionType: Actions.actionTypeFor(editAction)
+    readonly property string actionLabel: KeybindsService.actionLabelFor(editAction) || I18n.tr("Select", "verb, dropdown placeholder or option that opens a picker") + "…"
     readonly property var configConflict: bindData.conflict || null
-    readonly property var conflicts: editKey ? KeyUtils.getConflictingBinds(editKey, bindData.action, KeybindsService.getFlatBinds(), KeybindsService.modKey, KeybindsService.modSymbol) : []
+    readonly property var conflicts: editKey ? KeyUtils.conflictingBinds(editKey, bindData.action, KeybindsService.currentFlatBinds(), KeybindsService.modKey, KeybindsService.modSymbol) : []
     readonly property string editKeysym: KeyUtils.keyFromToken(editKey)
     readonly property bool keysymUnreachable: KeyUtils.keysymUnreachable(editKeysym, KeybindsService.firstLevelKeymap)
     readonly property bool canReset: !isNew && !readOnly && editingKey?.isOverride === true && editingKey?.hasDefault === true
@@ -51,9 +51,9 @@ DDialog {
     readonly property bool formEnabled: !readOnly
     readonly property bool wideForm: actionWidth + padding * 2 >= maximumWidth
 
-    readonly property var argConfig: Actions.getActionArgConfig(KeybindsService.currentProvider, editAction)
+    readonly property var argConfig: Actions.actionArgConfig(KeybindsService.currentProvider, editAction)
     readonly property var dmsParsedArgs: argConfig?.type === "dms" ? Actions.parseDmsActionArgs(editAction) : null
-    readonly property var dmsArgDefs: dmsParsedArgs?.base ? (Actions.getDmsActionArgs()[dmsParsedArgs.base]?.args ?? []) : []
+    readonly property var dmsArgDefs: dmsParsedArgs?.base ? (Actions.dmsActionArgs()[dmsParsedArgs.base]?.args ?? []) : []
     readonly property var dmsFlagArgs: dmsArgDefs.filter(arg => arg.type === "flag")
     readonly property bool dmsArgsOpaque: dmsParsedArgs?.opaque === true
     readonly property bool showDmsArgs: actionType === "dms" && argConfig?.type === "dms" && !dmsArgsOpaque
@@ -239,7 +239,7 @@ DDialog {
         if (!useCustomCompositor)
             return;
         useCustomCompositor = false;
-        const first = KeybindsService.getCompositorActions(category)[0];
+        const first = KeybindsService.compositorActions(category)[0];
         if (!first)
             return;
         updateEdit({
@@ -309,8 +309,8 @@ DDialog {
         const changes = {
             "action": newAction
         };
-        if (editDesc === "" || editDesc === KeybindsService.getActionLabel(oldAction))
-            changes.desc = KeybindsService.getActionLabel(newAction);
+        if (editDesc === "" || editDesc === KeybindsService.actionLabelFor(oldAction))
+            changes.desc = KeybindsService.actionLabelFor(newAction);
         updateEdit(changes);
     }
 
@@ -384,9 +384,9 @@ DDialog {
 
     function compositorCategory() {
         const base = editAction.split(" ")[0];
-        const categories = KeybindsService.getCompositorCategories();
+        const categories = KeybindsService.compositorCategories();
         for (const category of categories) {
-            if (KeybindsService.getCompositorActions(category).some(action => action.id === base))
+            if (KeybindsService.compositorActions(category).some(action => action.id === base))
                 return category;
         }
         return categories[0] || "Window";
@@ -860,14 +860,14 @@ DDialog {
                 width: parent.width
                 compactMode: true
                 enableFuzzySearch: true
-                options: KeybindsService.getDmsActions().map(action => action.label)
+                options: KeybindsService.dmsActionsFor().map(action => action.label)
                 onValueChanged: value => {
-                    const action = KeybindsService.getDmsActions().find(entry => entry.label === value);
+                    const action = KeybindsService.dmsActionsFor().find(entry => entry.label === value);
                     if (!action)
                         return;
                     root.updateEdit({
                         "action": action.id,
-                        "desc": KeybindsService.getActionLabel(action.id)
+                        "desc": KeybindsService.actionLabelFor(action.id)
                     });
                 }
             }
@@ -884,7 +884,7 @@ DDialog {
                     id: compositorCategoryDropdown
                     width: Math.round((parent.width - parent.spacing) / 3)
                     compactMode: true
-                    options: KeybindsService.getCompositorCategories().concat([root.customCategory])
+                    options: KeybindsService.compositorCategories().concat([root.customCategory])
                     onValueChanged: value => root.selectCompositorCategory(value)
                 }
 
@@ -894,9 +894,9 @@ DDialog {
                     width: parent.width - compositorCategoryDropdown.width - parent.spacing
                     compactMode: true
                     enableFuzzySearch: true
-                    options: KeybindsService.getCompositorActions(compositorCategoryDropdown.currentValue).map(action => action.label)
+                    options: KeybindsService.compositorActions(compositorCategoryDropdown.currentValue).map(action => action.label)
                     onValueChanged: value => {
-                        const action = KeybindsService.getCompositorActions(compositorCategoryDropdown.currentValue).find(entry => entry.label === value);
+                        const action = KeybindsService.compositorActions(compositorCategoryDropdown.currentValue).find(entry => entry.label === value);
                         if (!action)
                             return;
                         root.updateEdit({
@@ -960,7 +960,7 @@ DDialog {
                     if (root.actionType !== "shell")
                         return;
                     root.updateEdit({
-                        "action": Actions.buildShellAction(KeybindsService.currentProvider, text, Actions.getShellFromAction(root.editAction))
+                        "action": Actions.buildShellAction(KeybindsService.currentProvider, text, Actions.shellFromAction(root.editAction))
                     });
                 }
             }
@@ -1110,7 +1110,7 @@ DDialog {
         SettingsRow {
             visible: root.editTrigger === "both"
             title: I18n.tr("Release", "noun, hyprland bind flag toggle, trigger on key release")
-            subtitle: KeybindsService.getActionLabel(root.editReleaseAction) || root.editReleaseAction
+            subtitle: KeybindsService.actionLabelFor(root.editReleaseAction) || root.editReleaseAction
         }
 
         SettingsRow {

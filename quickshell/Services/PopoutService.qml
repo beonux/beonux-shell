@@ -63,7 +63,7 @@ Singleton {
     }
 
     function openDockLauncher(query, mode, screen) {
-        const target = screen ?? CompositorService.getFocusedScreen();
+        const target = screen ?? CompositorService.currentFocusedScreen();
         const host = dockLauncherHostForScreen(target);
         if (!host)
             return false;
@@ -75,7 +75,7 @@ Singleton {
     }
 
     function toggleDockLauncher(query, mode, screen) {
-        const target = screen ?? CompositorService.getFocusedScreen();
+        const target = screen ?? CompositorService.currentFocusedScreen();
         const host = dockLauncherHostForScreen(target);
         if (!host)
             return false;
@@ -242,7 +242,7 @@ Singleton {
     }
 
     function _sharedTriggerIsland(screen, activity) {
-        const target = screen ?? CompositorService.getFocusedScreen();
+        const target = screen ?? CompositorService.currentFocusedScreen();
         const config = target ? SettingsData.sharedTriggerIslandConfig(target, activity) : null;
         if (!config || dankIslandRouter?.hasHostForScreen?.(target, config.id) !== true)
             return null;
@@ -494,7 +494,7 @@ Singleton {
     }
 
     function openDankDashEditor(tab, screen) {
-        const target = screen ?? Quickshell.screens.find(candidate => candidate.name === CompositorService.getFocusedScreenName()) ?? Quickshell.screens[0];
+        const target = screen ?? Quickshell.screens.find(candidate => candidate.name === CompositorService.nameOfFocusedScreen()) ?? Quickshell.screens[0];
         if (!target || (!dankDashPopout && !dankDashPopoutLoader))
             return;
         _dankDashPendingTab = tab;
@@ -602,7 +602,7 @@ Singleton {
     }
 
     function openBarWidgetSettings(widgetId, barId) {
-        SystemSettings.open(SettingsData.getDockConfig(barId) ? "dock" : "bar");
+        SystemSettings.open(SettingsData.dockConfigWithId(barId) ? "dock" : "bar");
     }
 
     function clipboardModal() {
@@ -663,7 +663,7 @@ Singleton {
     }
 
     function _routeSharedLauncher(query, mode, toggle) {
-        const screen = CompositorService.getFocusedScreen();
+        const screen = CompositorService.currentFocusedScreen();
         if (!SettingsData.sharedShortcutsOverridden(screen, "launcher"))
             return false;
         const shared = _sharedTriggerIsland(screen, "launcher");
@@ -949,7 +949,7 @@ Singleton {
         }
         if (profilePickerModalLoader)
             profilePickerModalLoader.active = true;
-        (profilePickerModalLoader?.item ?? profilePickerModal)?.openOn(CompositorService.getFocusedScreen(), SettingsData.configProfilePickerView);
+        (profilePickerModalLoader?.item ?? profilePickerModal)?.openOn(CompositorService.currentFocusedScreen(), SettingsData.configProfilePickerView);
     }
 
     function openSwitchUser() {
@@ -1165,7 +1165,7 @@ Singleton {
     function notepadSlideoutForFocusedScreen() {
         if (!notepadSlideouts || notepadSlideouts.length === 0)
             return null;
-        const focused = BarWidgetService.getFocusedScreenName();
+        const focused = BarWidgetService.nameOfFocusedScreen();
         if (focused) {
             for (var i = 0; i < notepadSlideouts.length; i++) {
                 if (notepadSlideouts[i]?.modelData?.name === focused)

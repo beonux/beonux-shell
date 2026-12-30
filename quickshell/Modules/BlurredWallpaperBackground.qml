@@ -8,7 +8,7 @@ import "../Common/WallpaperPosition.js" as WallpaperPosition
 
 Variants {
     readonly property var log: Log.scoped("BlurredWallpaperBackground")
-    model: SettingsData.getFilteredScreens("wallpaper")
+    model: SettingsData.filteredScreens("wallpaper")
 
     PanelWindow {
         id: blurWallpaperWindow
@@ -49,7 +49,7 @@ Variants {
                 return "file://" + path.split('/').map(s => encodeURIComponent(s)).join('/');
             }
 
-            property string source: SessionData.getMonitorWallpaperImage(modelData.name) || ""
+            property string source: SessionData.monitorWallpaperImageFor(modelData.name) || ""
             readonly property bool isColorSource: source.startsWith("#")
             readonly property string displaySource: {
                 if (!source || isColorSource)
@@ -70,7 +70,7 @@ Variants {
             readonly property var wallpaperPos: {
                 SessionData.wallpaperPositions;
                 SessionData.perMonitorWallpaper;
-                return SessionData.getWallpaperPosition(modelData.name, root.source);
+                return SessionData.wallpaperPositionFor(modelData.name, root.source);
             }
             readonly property real wallpaperPosX: wallpaperPos.x
             readonly property real wallpaperPosY: wallpaperPos.y
@@ -86,7 +86,7 @@ Variants {
             function handlePositionChanged() {
                 if (!_initialized || !displaySource)
                     return;
-                if (!WallpaperPosition.supportsPosition(SessionData.getMonitorWallpaperFillMode(modelData.name)))
+                if (!WallpaperPosition.supportsPosition(SessionData.monitorWallpaperFillMode(modelData.name)))
                     return;
                 positionRegenTimer.restart();
             }
@@ -218,7 +218,7 @@ Variants {
                 target: SessionData
                 function onIsLightModeChanged() {
                     if (SessionData.perModeWallpaper) {
-                        var newSource = SessionData.getMonitorWallpaperImage(modelData.name) || "";
+                        var newSource = SessionData.monitorWallpaperImageFor(modelData.name) || "";
                         if (newSource !== root.source) {
                             root.source = newSource;
                         }

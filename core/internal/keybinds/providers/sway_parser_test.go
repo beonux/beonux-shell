@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestSwayAutogenerateComment(t *testing.T) {
+func TestSwayComposesBindDescriptionsFromCommands(t *testing.T) {
 	tests := []struct {
 		command  string
 		expected string
@@ -48,7 +48,7 @@ func TestSwayAutogenerateComment(t *testing.T) {
 	}
 }
 
-func TestSwayGetKeybindAtLine(t *testing.T) {
+func TestSwayBindLinesAreParsedAndHiddenOnesAreSkipped(t *testing.T) {
 	tests := []struct {
 		name     string
 		line     string
@@ -125,7 +125,7 @@ func TestSwayGetKeybindAtLine(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			parser := NewSwayParser()
 			parser.contentLines = []string{tt.line}
-			result := parser.getKeybindAtLine(0)
+			result := parser.keybindAtLine(0)
 
 			if tt.expected == nil {
 				if result != nil {
@@ -161,7 +161,7 @@ func TestSwayGetKeybindAtLine(t *testing.T) {
 	}
 }
 
-func TestSwayVariableExpansion(t *testing.T) {
+func TestSwayVariablesAreExpandedInBinds(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config")
 
@@ -202,7 +202,7 @@ bindsym $mod+d exec $menu
 	}
 }
 
-func TestSwayParseKeysWithSections(t *testing.T) {
+func TestSwaySectionCommentsBecomeNestedSections(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config")
 
@@ -269,7 +269,7 @@ bindsym $mod+t exec kitty # Terminal
 	}
 }
 
-func TestSwayReadContentErrors(t *testing.T) {
+func TestSwayParsingAMissingOrEmptyDirectoryFails(t *testing.T) {
 	tests := []struct {
 		name string
 		path string
@@ -294,7 +294,7 @@ func TestSwayReadContentErrors(t *testing.T) {
 	}
 }
 
-func TestSwayIsMod(t *testing.T) {
+func TestSwayTellsModifierNamesFromOtherKeys(t *testing.T) {
 	tests := []struct {
 		input    string
 		expected bool

@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestManager_SelfEcho_ConsumesRegisteredWrites(t *testing.T) {
+func TestColorSchemeEchoesOfRegisteredWritesAreConsumed(t *testing.T) {
 	manager := &Manager{state: &FreedeskState{}}
 
 	manager.ExpectColorSchemeEcho("prefer-dark")
@@ -20,7 +20,7 @@ func TestManager_SelfEcho_ConsumesRegisteredWrites(t *testing.T) {
 	assert.False(t, manager.consumeSelfEcho(0))
 }
 
-func TestManager_SelfEcho_ExternalChangePassesThrough(t *testing.T) {
+func TestAnOutsideColorSchemeChangeIsNotTakenForAnEcho(t *testing.T) {
 	manager := &Manager{state: &FreedeskState{}}
 
 	manager.ExpectColorSchemeEcho("prefer-dark")
@@ -29,7 +29,7 @@ func TestManager_SelfEcho_ExternalChangePassesThrough(t *testing.T) {
 	assert.True(t, manager.consumeSelfEcho(1))
 }
 
-func TestManager_SelfEcho_ConsumesOnePerRegistration(t *testing.T) {
+func TestEachRegisteredColorSchemeWriteConsumesOneEcho(t *testing.T) {
 	manager := &Manager{state: &FreedeskState{}}
 
 	manager.ExpectColorSchemeEcho("prefer-dark")
@@ -40,7 +40,7 @@ func TestManager_SelfEcho_ConsumesOnePerRegistration(t *testing.T) {
 	assert.False(t, manager.consumeSelfEcho(1))
 }
 
-func TestManager_SelfEcho_SchemeMapping(t *testing.T) {
+func TestColorSchemeNamesMatchTheirPortalEchoValues(t *testing.T) {
 	manager := &Manager{state: &FreedeskState{}}
 
 	manager.ExpectColorSchemeEcho("prefer-light")
@@ -50,13 +50,13 @@ func TestManager_SelfEcho_SchemeMapping(t *testing.T) {
 	assert.True(t, manager.consumeSelfEcho(0))
 }
 
-func TestManager_IconThemeChange_NotifiesOnlyOnChange(t *testing.T) {
+func TestIconThemeSubscribersAreNotifiedOnlyOnARealChange(t *testing.T) {
 	manager := &Manager{state: &FreedeskState{}}
 	updates := manager.Subscribe("test")
 	defer manager.subscribers.Unsubscribe("test", updates)
 
 	manager.handleIconThemeChange(dbus.MakeVariant("Papirus"))
-	assert.Equal(t, "Papirus", manager.GetState().Settings.IconTheme)
+	assert.Equal(t, "Papirus", manager.State().Settings.IconTheme)
 	select {
 	case state := <-updates:
 		assert.Equal(t, "Papirus", state.Settings.IconTheme)
@@ -71,17 +71,17 @@ func TestManager_IconThemeChange_NotifiesOnlyOnChange(t *testing.T) {
 		t.Fatal("an unchanged or malformed icon theme was pushed")
 	default:
 	}
-	assert.Equal(t, "Papirus", manager.GetState().Settings.IconTheme)
+	assert.Equal(t, "Papirus", manager.State().Settings.IconTheme)
 }
 
-func TestManager_SettingChangedMatch_ScopedToPortal(t *testing.T) {
+func TestSettingChangedMatchRuleIsScopedToThePortal(t *testing.T) {
 	rule := fmt.Sprint(settingChangedMatch())
 	assert.Contains(t, rule, "sender "+dbusPortalDest)
 	assert.Contains(t, rule, "path "+dbusPortalPath)
 	assert.Contains(t, rule, "interface "+dbusPortalSettingsInterface)
 }
 
-func TestManager_PortalSetting_AcceptsOnlyThePortal(t *testing.T) {
+func TestPortalSettingsAreAcceptedOnlyFromThePortal(t *testing.T) {
 	manager := &Manager{state: &FreedeskState{}, portalOwner: ":1.7"}
 	signal := func(sender string, path dbus.ObjectPath) *dbus.Signal {
 		return &dbus.Signal{
@@ -106,7 +106,7 @@ func TestManager_PortalSetting_AcceptsOnlyThePortal(t *testing.T) {
 	assert.False(t, ok, "an unknown portal owner")
 }
 
-func TestManager_PortalOwnerChange_FollowsOnlyThePortalName(t *testing.T) {
+func TestPortalOwnerChangesAreFollowedOnlyForThePortalName(t *testing.T) {
 	ownerChanged := func(sender, name, owner string) *dbus.Signal {
 		return &dbus.Signal{Sender: sender, Name: dbusBusName + ".NameOwnerChanged", Body: []any{name, ":1.7", owner}}
 	}

@@ -57,7 +57,7 @@ func connSection(uuid, id, typ string, extra map[string]dbus.Variant) nmSettings
 	return nmSettings{"connection": c}
 }
 
-func TestExportConnectionProfile_WireGuard(t *testing.T) {
+func TestWireGuardExportWritesAPrivateFileAndRefusesLinksAndPipes(t *testing.T) {
 	export := func(t *testing.T, path string) error {
 		f := newEditorFixture(t)
 		s := connSection("u1", "wg", "wireguard", nil)

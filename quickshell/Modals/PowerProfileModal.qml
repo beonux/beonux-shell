@@ -18,7 +18,7 @@ DModal {
         open();
     }
 
-    function getPowerProfileDescription(profile) {
+    function powerProfileDescription(profile) {
         switch (profile) {
         case 0:
             return I18n.tr("Extend battery life", "power profile description");
@@ -223,7 +223,7 @@ DModal {
                                 spacing: Theme.spacingS
 
                                 DIcon {
-                                    name: Theme.getPowerProfileIcon(modelData)
+                                    name: Theme.powerProfileIcon(modelData)
                                     size: Theme.iconSize + 16
                                     color: isActive ? Theme.accentOnSelectedContainer : Theme.surfaceText
                                     filled: isActive && Theme.powerProfileIconFilled(modelData)
@@ -231,7 +231,7 @@ DModal {
                                 }
 
                                 StyledText {
-                                    text: Theme.getPowerProfileLabel(modelData)
+                                    text: Theme.powerProfileLabel(modelData)
                                     font.pixelSize: Theme.fontSizeMedium
                                     color: isActive ? Theme.onSelectedContainer : Theme.surfaceText
                                     font.weight: Theme.fontWeightMedium
@@ -257,7 +257,7 @@ DModal {
 
                 // Selected power profile description
                 StyledText {
-                    text: (root.selectedIndex >= 0 && root.selectedIndex < root.profileModel.length) ? root.getPowerProfileDescription(root.profileModel[root.selectedIndex]) : ""
+                    text: (root.selectedIndex >= 0 && root.selectedIndex < root.profileModel.length) ? root.powerProfileDescription(root.profileModel[root.selectedIndex]) : ""
                     font.pixelSize: Theme.fontSizeMedium
                     color: Theme.surfaceTextMedium
                     horizontalAlignment: Text.AlignHCenter

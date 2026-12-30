@@ -45,9 +45,9 @@ RowLayout {
         Layout.fillWidth: true
         size: "xs"
         insetIcon: ""
-        volume: AudioService.getNodeVolume(root.node)
+        volume: AudioService.nodeVolume(root.node)
         muted: root.node?.audio?.muted ?? false
-        maximumVolume: AudioService.getMaxVolumePercent(root.node)
+        maximumVolume: AudioService.maxVolumePercentFor(root.node)
         fillColor: root.contentColor
         fillTextColor: root.rowColor
         trackColor: root.insetColor

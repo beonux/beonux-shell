@@ -61,7 +61,7 @@ func (m *Manager) softwareDevices(hardware []Device) []Device {
 
 	outputs := gamma.ListOutputs()
 	uncovered := uncoveredOutputs(outputs, hasBacklight, ddcConnectors)
-	levels := gamma.GetOutputBrightness()
+	levels := gamma.OutputBrightness()
 	for _, name := range takenOverOutputs(outputs, uncovered, levels) {
 		if err := gamma.SetOutputBrightness(name, 100); err != nil {
 			log.Debugf("failed to drop software brightness for %s: %v", name, err)

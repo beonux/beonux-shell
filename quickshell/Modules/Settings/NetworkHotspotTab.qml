@@ -118,7 +118,7 @@ Item {
                     passwordLoading = NetworkService.hotspotSecured;
                     passwordResolved = !NetworkService.hotspotSecured;
                     if (NetworkService.hotspotSecured) {
-                        NetworkService.getHotspotSecrets(response => {
+                        NetworkService.hotspotSecrets(response => {
                             if (!editing || requestId !== passwordRequestId)
                                 return;
                             passwordLoading = false;

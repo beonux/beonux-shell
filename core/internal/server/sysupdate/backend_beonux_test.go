@@ -53,7 +53,7 @@ func TestBeonuxImageDoesNotUsePacman(t *testing.T) {
 	}
 }
 
-func TestBeonuxCheckUpdates(t *testing.T) {
+func TestBeonuxCheckOffersTheNewVersionAndReportsBusFailures(t *testing.T) {
 	tests := []struct {
 		name, script string
 		want         []Package
@@ -80,6 +80,28 @@ func TestBeonuxCheckUpdates(t *testing.T) {
 				t.Errorf("error %v, want %q", err, tt.fails)
 			}
 		})
+	}
+}
+
+func TestAVersionThatFailedItsTrialIsNotOfferedAgain(t *testing.T) {
+	note := filepath.Join(t.TempDir(), "failed-version")
+	before := failedVersionFile
+	t.Cleanup(func() { failedVersionFile = before })
+	failedVersionFile = note
+	for _, tt := range []struct {
+		note, offered string
+		want          int
+	}{{"", "0.0.2", 1}, {"0.0.2\nthe login screen keeps restarting\n", "0.0.2", 0}, {"0.0.2\n", "0.0.3", 1}} {
+		if tt.note != "" {
+			if err := os.WriteFile(note, []byte(tt.note), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		fakeCommands(t, map[string]string{"busctl": `echo '{"type":"s","data":["` + tt.offered + `"]}'`})
+		got, err := beonuxBackend{}.CheckUpdates(context.Background())
+		if err != nil || len(got) != tt.want {
+			t.Errorf("%q after the note %q: %v, %v", tt.offered, tt.note, got, err)
+		}
 	}
 }
 
@@ -132,7 +154,7 @@ func TestBeonuxUpgradeNeedsNoTerminal(t *testing.T) {
 	}
 }
 
-func TestReleaseSource(t *testing.T) {
+func TestBeonuxReleaseSourceComesFromTheTransferFiles(t *testing.T) {
 	dir := t.TempDir()
 	body := "[Source]\nType=url-file\nPath=https://example.org/latest\n[Target]\nPath=/EFI/Linux\n"
 	if err := os.WriteFile(filepath.Join(dir, "90-uki.transfer"), []byte(body), 0o644); err != nil {
@@ -146,7 +168,7 @@ func TestReleaseSource(t *testing.T) {
 	}
 }
 
-func TestAskSource(t *testing.T) {
+func TestBeonuxSourceProbeTellsNoReleaseFromOffline(t *testing.T) {
 	answer := http.StatusNotFound
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/SHA256SUMS" {
@@ -212,7 +234,7 @@ func TestRefreshTellsNoReleaseFromFailure(t *testing.T) {
 		m := newTestManager(t)
 		m.selection = Selection{Overlay: []Backend{answeringBackend{err: tt.err}}}
 		m.runRefresh(context.Background(), true)
-		state := m.GetState()
+		state := m.State()
 		code := ErrCodeNone
 		if state.Error != nil {
 			code = state.Error.Code

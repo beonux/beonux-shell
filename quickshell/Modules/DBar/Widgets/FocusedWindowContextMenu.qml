@@ -16,7 +16,7 @@ DPopout {
 
     readonly property string appId: currentWindow?.appId || ""
     readonly property string windowTitle: currentWindow?.title || ""
-    readonly property string appName: appId ? Paths.getAppName(appId, DesktopEntries.heuristicLookup(Paths.moddedAppId(appId))) : I18n.tr("Unknown")
+    readonly property string appName: appId ? Paths.appNameFor(appId, DesktopEntries.heuristicLookup(Paths.moddedAppId(appId))) : I18n.tr("Unknown")
     readonly property int pid: processId
     readonly property string scratchpadName: CompositorService.windowScratchpadName(currentWindow)
 

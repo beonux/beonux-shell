@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-func TestCOPRFromRepoMatches(t *testing.T) {
+func TestCOPRFromRepoMatchesOldAndNewOwnersOfOneRepo(t *testing.T) {
 	cases := []struct {
 		fromRepo, repo string
 		want           bool
@@ -34,7 +34,7 @@ func existsIn(paths ...string) func(string) bool {
 	return func(p string) bool { return slices.Contains(paths, p) }
 }
 
-func TestPlanRepoMoves(t *testing.T) {
+func TestLegacyCOPRReposMoveAndOnlyMissingOnesAreAdded(t *testing.T) {
 	legacyDeps := coprRepoFile("avengemedia/danklinux")
 	retiredDeps := coprRepoFile("duxlabs/dux")
 	newDeps := coprRepoFile("duxlabs/dux-repo")
@@ -79,7 +79,7 @@ func TestPlanRepoMoves(t *testing.T) {
 	}
 }
 
-func TestPlanRepoMovesPPAGlob(t *testing.T) {
+func TestLegacyPPAListFilesAreFoundByAGlob(t *testing.T) {
 	moves := ppaChannel.moves(func(p string) bool {
 		return p == "/etc/apt/sources.list.d/avengemedia-ubuntu-dms-*.list"
 	})
@@ -150,7 +150,7 @@ func fakeRepoFiles(t *testing.T, files map[string]string) {
 	t.Cleanup(func() { repoGlob, repoReadFile = origGlob, origRead })
 }
 
-func TestVoidRepoMoves(t *testing.T) {
+func TestVoidRepoMovesRewriteLegacyLinesInPlace(t *testing.T) {
 	const (
 		legacyDMS  = "repository=https://void.danklinux.com/dms/current\n"
 		legacyDeps = "repository=https://void.danklinux.com/danklinux/current\n"
@@ -227,7 +227,7 @@ func TestVoidRepoMoves(t *testing.T) {
 	}
 }
 
-func TestRepoMoveCommands(t *testing.T) {
+func TestRepoMoveCommandsAddNewReposAndDropLegacyOnes(t *testing.T) {
 	withOrig := func(c repoChannel, present ...string) []RepoMove {
 		return c.moves(existsIn(present...))
 	}
@@ -378,7 +378,7 @@ const legacyRPMs = "dms\t2.0.0\thome:AvengeMedia:dms / openSUSE_Tumbleweed\n" +
 	"niri\t25.08\topenSUSE:Factory / standard\n" +
 	"zypper\t1.14.94\t(none)\n"
 
-func TestDebianOBSMoves(t *testing.T) {
+func TestDebianOBSMovesReplaceOnlyEnabledLegacySources(t *testing.T) {
 	const (
 		legacyDeps   = "https://download.opensuse.org/repositories/home:/AvengeMedia:/danklinux/Debian_13/"
 		legacyDMS    = "https://download.opensuse.org/repositories/home:AvengeMedia:dms/Debian_13/"
@@ -472,7 +472,7 @@ func TestSwapVariantsDisablesLegacyCOPR(t *testing.T) {
 	t.Cleanup(func() { privescExec, repoPathExists = origExec, origExists })
 
 	f := NewFedoraDistribution(Registry["fedora"], nil)
-	swaps := []VariantSwap{{Dep: "dms (Dux Shell)", From: f.getDmsMapping(0), To: f.getDmsMapping(1)}}
+	swaps := []VariantSwap{{Dep: "dms (Dux Shell)", From: f.dmsMapping(0), To: f.dmsMapping(1)}}
 	progress := make(chan InstallProgressMsg, 100)
 	if err := f.SwapVariants(context.Background(), swaps, "", progress); err != nil {
 		t.Fatal(err)

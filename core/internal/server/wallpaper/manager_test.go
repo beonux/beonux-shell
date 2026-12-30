@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-func TestParseHHMM(t *testing.T) {
+func TestWallpaperTimesNeedHoursAndMinutesInRange(t *testing.T) {
 	cases := []struct {
 		in     string
 		hour   int
@@ -26,7 +26,7 @@ func TestParseHHMM(t *testing.T) {
 	}
 }
 
-func TestComputeNextInterval(t *testing.T) {
+func TestWallpaperIntervalRunsAreAtLeastOneSecondApart(t *testing.T) {
 	now := time.Date(2026, 6, 30, 12, 0, 0, 0, time.UTC)
 	got := computeNext(now, ScheduleConfig{Mode: "interval", IntervalSec: 300})
 	if want := now.Add(300 * time.Second); !got.Equal(want) {
@@ -39,7 +39,7 @@ func TestComputeNextInterval(t *testing.T) {
 	}
 }
 
-func TestComputeNextTime(t *testing.T) {
+func TestWallpaperTimeScheduleRunsTodayOrTomorrow(t *testing.T) {
 	now := time.Date(2026, 6, 30, 12, 0, 0, 0, time.UTC)
 
 	later := computeNext(now, ScheduleConfig{Mode: "time", Time: "18:00"})
@@ -53,7 +53,7 @@ func TestComputeNextTime(t *testing.T) {
 	}
 }
 
-func TestActiveSchedules(t *testing.T) {
+func TestOnlyEnabledWallpaperSchedulesAreActive(t *testing.T) {
 	global := activeSchedules(Config{
 		Global: ScheduleConfig{Enabled: true, Mode: "interval", IntervalSec: 60},
 	})
@@ -80,25 +80,25 @@ func TestActiveSchedules(t *testing.T) {
 	}
 }
 
-func TestPrevDailyTime(t *testing.T) {
+func TestPreviousWallpaperRunIsTodayOrYesterday(t *testing.T) {
 	now := time.Date(2026, 6, 30, 12, 0, 0, 0, time.UTC)
 
-	earlier, ok := prevDailyTime(now, "06:00")
+	earlier, ok := previousDailyTime(now, "06:00")
 	if !ok || !earlier.Equal(time.Date(2026, 6, 30, 6, 0, 0, 0, time.UTC)) {
 		t.Errorf("prev (today) = %v, %v", earlier, ok)
 	}
 
-	later, ok := prevDailyTime(now, "18:00")
+	later, ok := previousDailyTime(now, "18:00")
 	if !ok || !later.Equal(time.Date(2026, 6, 29, 18, 0, 0, 0, time.UTC)) {
 		t.Errorf("prev (yesterday) = %v, %v", later, ok)
 	}
 
-	if _, ok := prevDailyTime(now, "bad"); ok {
+	if _, ok := previousDailyTime(now, "bad"); ok {
 		t.Error("prev (invalid) should not be ok")
 	}
 }
 
-func TestTimeScheduleCatchUpAfterRestart(t *testing.T) {
+func TestMissedWallpaperTimeScheduleCatchesUpAfterRestart(t *testing.T) {
 	origDelay := catchUpDelay
 	catchUpDelay = 100 * time.Millisecond
 	defer func() { catchUpDelay = origDelay }()
@@ -128,7 +128,7 @@ func TestTimeScheduleCatchUpAfterRestart(t *testing.T) {
 	}
 }
 
-func TestTimeScheduleNoFireOnFirstEnable(t *testing.T) {
+func TestWallpaperTimeScheduleDoesNotFireOnFirstEnable(t *testing.T) {
 	now := time.Now()
 	hhmm := now.Add(-2 * time.Hour).Format("15:04")
 

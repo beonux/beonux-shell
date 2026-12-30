@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "Clássico"
   },
-  "Clear All": {
-    "Clear All": "Limpar Tudo"
+  "Clear all": {
+    "Clear all": "Limpar Tudo"
   },
   "Clear Filtered": {
     "Clear Filtered": "Limpar Filtrados"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "Silenciar"
   },
-  "Mute Popups": {
-    "Mute Popups": "Silenciar Popups"
+  "Mute popups": {
+    "Mute popups": "Silenciar Popups"
   },
   "Mute during media playback": {
     "Mute during media playback": "Silenciar durante a reprodução de mídia"

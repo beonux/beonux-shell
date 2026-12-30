@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestWeatherProvider(t *testing.T) {
+func TestOnlyPluginsWithAWeatherCommandAreWeatherProviders(t *testing.T) {
 	manager, fs, pluginsDir := setupTestManager(t)
 	write := func(id, manifest string) {
 		require.NoError(t, afero.WriteFile(fs, filepath.Join(pluginsDir, id, "plugin.json"), []byte(manifest), 0o644))

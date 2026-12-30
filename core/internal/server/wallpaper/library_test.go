@@ -38,7 +38,7 @@ func listedNames(root string, library Library) []string {
 	return names
 }
 
-func TestListWallpapers(t *testing.T) {
+func TestWallpaperListingKeepsImagesVideosAndPackagesOnce(t *testing.T) {
 	cases := []struct {
 		name      string
 		files     []string
@@ -83,7 +83,7 @@ func TestListWallpapers(t *testing.T) {
 	}
 }
 
-func TestListWallpapersPackageVariants(t *testing.T) {
+func TestWallpaperPackageVariantsAreListedLargestFirst(t *testing.T) {
 	root := t.TempDir()
 	writeFiles(t, root, "Next/metadata.desktop", "Next/contents/images/1440x2960.png", "Next/contents/images/7680x2160.png", "Next/contents/images/notes.png")
 
@@ -109,7 +109,7 @@ func TestListWallpapersKeepsFolderSpelling(t *testing.T) {
 	}
 }
 
-func TestListWallpapersMissingFolder(t *testing.T) {
+func TestListWallpapersReportsAMissingFolder(t *testing.T) {
 	root := t.TempDir()
 	gone := filepath.Join(root, "gone")
 	writeFiles(t, root, "a.png")
@@ -120,7 +120,7 @@ func TestListWallpapersMissingFolder(t *testing.T) {
 	}
 }
 
-func TestListWallpapersCutShort(t *testing.T) {
+func TestListWallpapersMarksACutShortListingAsTruncated(t *testing.T) {
 	root := t.TempDir()
 	writeFiles(t, root, "a.png", "b.png", "c.png")
 	folders := []Folder{{Path: root}}
@@ -142,7 +142,7 @@ func TestListWallpapersCutShort(t *testing.T) {
 	}
 }
 
-func TestFolderOwner(t *testing.T) {
+func TestEachWallpaperBelongsToOneListedFolder(t *testing.T) {
 	cases := []struct {
 		name    string
 		files   []string
@@ -264,7 +264,7 @@ func TestFolderOwner(t *testing.T) {
 	}
 }
 
-func TestFolderListed(t *testing.T) {
+func TestFolderIsListedThroughSymlinksAndTrailingSlashes(t *testing.T) {
 	root := t.TempDir()
 	target := filepath.Join(root, "target")
 	other := filepath.Join(root, "other")
@@ -300,7 +300,7 @@ func TestFolderListed(t *testing.T) {
 	}
 }
 
-func TestSuggestFolders(t *testing.T) {
+func TestSuggestedFoldersSkipListedMissingAndRepeatedOnes(t *testing.T) {
 	root := t.TempDir()
 	home, share, pictures := filepath.Join(root, "home"), filepath.Join(root, "share"), filepath.Join(root, "pics")
 	for _, dir := range []string{home + "/wallpapers", share + "/backgrounds", share + "/wallpapers", pictures + "/Wallpapers"} {
@@ -371,7 +371,7 @@ exit %d
 	return filepath.Join(dir, "ffprobe.ran")
 }
 
-func TestReadSizes(t *testing.T) {
+func TestWallpaperSizesComeFromImageHeadersOrFFprobe(t *testing.T) {
 	const tiled = `{"stream_groups":[{"components":[{"width":4000,"height":3000,"side_data_list":[{"rotation":-90}]}]}],"streams":[{"width":512,"height":512}]}`
 	cases := []struct {
 		name, file string
@@ -430,7 +430,7 @@ func TestReadSizes(t *testing.T) {
 	}
 }
 
-func TestReadSizesCache(t *testing.T) {
+func TestWallpaperSizesAreCachedUntilTheFileChanges(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("PATH", "")
 	read := func(item Item) Item {

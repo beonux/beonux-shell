@@ -2,7 +2,7 @@ package sysupdate
 
 import "testing"
 
-func TestParsePkgUpgradeDryRun(t *testing.T) {
+func TestPkgDryRunListsUpgradesAndSkipsReinstalls(t *testing.T) {
 	input := `Installed packages to be UPGRADED:
         nano: 8.6 -> 8.7 [FreeBSD]
         wine-devel: 10.19,1 -> 10.20,1 [FreeBSD-ports]

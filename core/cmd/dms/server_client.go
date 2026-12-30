@@ -26,7 +26,7 @@ const maxIPCMessageSize = 96 * 1024 * 1024
 var serverHandshakeTimeout = 2 * time.Second
 
 func dialServer() (net.Conn, *bufio.Scanner, error) {
-	conn, err := net.DialTimeout("unix", getServerSocketPath(), serverHandshakeTimeout)
+	conn, err := net.DialTimeout("unix", serverSocketPath(), serverHandshakeTimeout)
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to connect to server (is it running?): %w", err)
 	}
@@ -122,7 +122,7 @@ func tryServerRequest(req ipc.Request) (*ipc.Response[any], bool) {
 	return resp, true
 }
 
-func getServerSocketPath() string {
+func serverSocketPath() string {
 	runtimeDir := utils.RuntimeDir()
 
 	if sessionSock, ok := shellApp.SessionSocketPath(); ok {
@@ -131,7 +131,7 @@ func getServerSocketPath() string {
 
 	entries, err := os.ReadDir(runtimeDir)
 	if err != nil {
-		return server.GetSocketPath()
+		return server.SocketPath()
 	}
 
 	for _, id := range []string{"dms", "danklinux"} {
@@ -146,5 +146,5 @@ func getServerSocketPath() string {
 		}
 	}
 
-	return server.GetSocketPath()
+	return server.SocketPath()
 }

@@ -100,7 +100,7 @@ func (b *DDCBackend) scanI2CDevicesInternal(force bool) error {
 		// Don't re-probe identified monitors: DDC traffic during a wake
 		// sequence can disturb some monitors' own brightness handling.
 		if known, ok := b.devices.Load(id); ok {
-			if known.adapter == getI2CDeviceSysfsName(i) {
+			if known.adapter == readI2CDeviceName(i) {
 				continue
 			}
 			b.devices.Delete(id)
@@ -162,7 +162,7 @@ func (b *DDCBackend) probeDDCDevice(bus int, readEDID bool) (*ddcDevice, error) 
 		}
 	}
 
-	if err := setI2CAddr(fd, DDCCI_ADDR); err != nil {
+	if err := setI2CAddress(fd, DDCCI_ADDR); err != nil {
 		return nil, err
 	}
 	if !detectX37(fd) {
@@ -172,8 +172,8 @@ func (b *DDCBackend) probeDDCDevice(bus int, readEDID bool) (*ddcDevice, error) 
 	dev := &ddcDevice{
 		bus:     bus,
 		addr:    DDCCI_ADDR,
-		name:    b.getDDCName(bus),
-		adapter: getI2CDeviceSysfsName(bus),
+		name:    b.readDDCName(bus),
+		adapter: readI2CDeviceName(bus),
 	}
 	b.readInitialBrightness(fd, dev)
 	return dev, nil
@@ -200,7 +200,7 @@ func openDDCBus(bus int) (int, error) {
 	}
 }
 
-func setI2CAddr(fd, addr int) error {
+func setI2CAddress(fd, addr int) error {
 	if _, _, errno := syscall.Syscall(syscall.SYS_IOCTL, uintptr(fd), I2C_SLAVE, uintptr(addr)); errno != 0 {
 		return errno
 	}
@@ -216,7 +216,7 @@ func detectX37(fd int) bool {
 }
 
 func readBusEDID(fd int) ([]byte, error) {
-	if err := setI2CAddr(fd, EDID_ADDR); err != nil {
+	if err := setI2CAddress(fd, EDID_ADDR); err != nil {
 		return nil, err
 	}
 	var err error
@@ -255,7 +255,7 @@ func readEDIDOnce(fd int, edid []byte) error {
 	return nil
 }
 
-func (b *DDCBackend) getDDCName(bus int) string {
+func (b *DDCBackend) readDDCName(bus int) string {
 	sysfsPath := fmt.Sprintf("/sys/class/i2c-adapter/i2c-%d/name", bus)
 	data, err := os.ReadFile(sysfsPath)
 	if err != nil {
@@ -272,7 +272,7 @@ func (b *DDCBackend) getDDCName(bus int) string {
 
 func (b *DDCBackend) readInitialBrightness(fd int, dev *ddcDevice) {
 	for attempt := 0; attempt < 3; attempt++ {
-		cap, err := b.getVCPFeature(fd, VCP_BRIGHTNESS)
+		cap, err := b.readVCPFeature(fd, VCP_BRIGHTNESS)
 		if err == nil {
 			dev.max = cap.max
 			dev.lastBrightness = cap.current
@@ -328,11 +328,11 @@ func (b *DDCBackend) rereadBrightness(dev *ddcDevice) (read, retry bool) {
 	}
 	defer syscall.Close(fd)
 
-	if err := setI2CAddr(fd, dev.addr); err != nil {
+	if err := setI2CAddress(fd, dev.addr); err != nil {
 		return false, false
 	}
 
-	cap, err := b.getVCPFeature(fd, VCP_BRIGHTNESS)
+	cap, err := b.readVCPFeature(fd, VCP_BRIGHTNESS)
 	if err != nil {
 		log.Debugf("brightness reread failed for %s: %v", dev.id, err)
 		return false, true
@@ -344,7 +344,7 @@ func (b *DDCBackend) rereadBrightness(dev *ddcDevice) (read, retry bool) {
 	return true, false
 }
 
-func (b *DDCBackend) GetDevices() ([]Device, error) {
+func (b *DDCBackend) Devices() ([]Device, error) {
 	if err := b.scanI2CDevices(); err != nil {
 		log.Debugf("DDC scan error: %v", err)
 	}
@@ -518,13 +518,13 @@ func (b *DDCBackend) setBrightnessImmediateWithExponent(id string, value int) er
 	}
 	defer syscall.Close(fd)
 
-	if err := setI2CAddr(fd, dev.addr); err != nil {
+	if err := setI2CAddress(fd, dev.addr); err != nil {
 		return fmt.Errorf("set i2c slave addr: %w", err)
 	}
 
 	maxValue := dev.max
 	if maxValue == 0 {
-		cap, err := b.getVCPFeature(fd, VCP_BRIGHTNESS)
+		cap, err := b.readVCPFeature(fd, VCP_BRIGHTNESS)
 		if err != nil {
 			return fmt.Errorf("get current capability: %w", err)
 		}
@@ -550,7 +550,7 @@ func (b *DDCBackend) setBrightnessImmediateWithExponent(id string, value int) er
 
 // Known devices are keyed by bus number, which the kernel hands to the next adapter once one goes away.
 func (b *DDCBackend) checkBusAlive(dev *ddcDevice) error {
-	if isIgnorableI2CBus(dev.bus) || getI2CDeviceSysfsName(dev.bus) != dev.adapter {
+	if isIgnorableI2CBus(dev.bus) || readI2CDeviceName(dev.bus) != dev.adapter {
 		return errBusReused
 	}
 	connectors := drmConnectorsByBus()
@@ -575,7 +575,7 @@ func ddcPercentFromRaw(raw, maxValue int) int {
 	return min(int(math.Round(float64(raw*100)/float64(maxValue))), 100)
 }
 
-func (b *DDCBackend) getVCPFeature(fd int, vcp byte) (*ddcCapability, error) {
+func (b *DDCBackend) readVCPFeature(fd int, vcp byte) (*ddcCapability, error) {
 	data := []byte{
 		DDCCI_VCP_GET,
 		vcp,

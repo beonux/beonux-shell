@@ -194,6 +194,7 @@ DListView {
             implicitTarget: index === 0 && listView.focusAllowed && !(keyboardController?.keyboardNavigationActive ?? false)
             animateExpansion: listView.cardAnimateExpansion
             transientSurfaceTracker: listView.transientSurfaceTracker
+            menuSource: listView.keyboardController
             onIsAnimatingChanged: {
                 if (!isAnimating) {
                     expansionStateTimer.restart();
@@ -216,7 +217,7 @@ DListView {
                 if (!keyboardController || !keyboardController.keyboardNavigationActive || !listView.keyboardActive || !listView.focusAllowed)
                     return false;
                 keyboardController.selectionVersion;
-                const selection = keyboardController.getCurrentSelection();
+                const selection = keyboardController.selectedNotificationPlace();
                 return selection.type === "group" && selection.groupIndex === index;
             }
 
@@ -224,7 +225,7 @@ DListView {
                 if (!keyboardController || !keyboardController.keyboardNavigationActive || !listView.keyboardActive || !listView.focusAllowed)
                     return -1;
                 keyboardController.selectionVersion;
-                const selection = keyboardController.getCurrentSelection();
+                const selection = keyboardController.selectedNotificationPlace();
                 return (selection.type === "notification" && selection.groupIndex === index) ? selection.notificationIndex : -1;
             }
         }

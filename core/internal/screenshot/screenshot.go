@@ -39,7 +39,7 @@ type CaptureResult struct {
 func (o *WaylandOutput) effectiveScale() float64 {
 	scale := o.fractionalScale
 	if scale <= 0 && DetectCompositor() == CompositorHyprland {
-		scale = GetHyprlandMonitorScale(o.name)
+		scale = HyprlandMonitorScale(o.name)
 	}
 	if scale <= 0 {
 		scale = float64(o.scale)
@@ -78,7 +78,7 @@ func (o *WaylandOutput) untransformFrame(buf *ShmBuffer) (*ShmBuffer, error) {
 func (o *WaylandOutput) bounds() Region {
 	x, y, w, h := o.x, o.y, o.width, o.height
 	if DetectCompositor() == CompositorHyprland {
-		if hx, hy, hw, hh, ok := GetHyprlandMonitorGeometry(o.name); ok {
+		if hx, hy, hw, hh, ok := HyprlandMonitorGeometry(o.name); ok {
 			return Region{X: hx, Y: hy, Width: hw, Height: hh, Output: o.name}
 		}
 	}
@@ -170,7 +170,7 @@ func (s *Screenshoter) Run() (*CaptureResult, error) {
 }
 
 func (s *Screenshoter) captureLastRegion() (*CaptureResult, error) {
-	lastRegion := GetLastRegion()
+	lastRegion := LastRegion()
 	if lastRegion.IsEmpty() {
 		return s.captureRegion()
 	}
@@ -251,7 +251,7 @@ func (s *Screenshoter) captureWindow() (*CaptureResult, error) {
 		return s.captureNiriWindow()
 	}
 
-	geom, err := GetActiveWindow()
+	geom, err := ActiveWindow()
 	if err != nil {
 		return nil, err
 	}
@@ -471,7 +471,7 @@ func (s *Screenshoter) captureAllScreens() (*CaptureResult, error) {
 		return s.captureWholeOutput(outputs[0])
 	}
 
-	wlrInfos := getAllOutputInfos()
+	wlrInfos := outputInfos()
 
 	type pendingOutput struct {
 		result *CaptureResult
@@ -494,10 +494,10 @@ func (s *Screenshoter) captureAllScreens() (*CaptureResult, error) {
 
 		switch DetectCompositor() {
 		case CompositorHyprland:
-			if hx, hy, _, _, ok := GetHyprlandMonitorGeometry(output.name); ok {
+			if hx, hy, _, _, ok := HyprlandMonitorGeometry(output.name); ok {
 				logX, logY = float64(hx), float64(hy)
 			}
-			if hs := GetHyprlandMonitorScale(output.name); hs > 0 {
+			if hs := HyprlandMonitorScale(output.name); hs > 0 {
 				scale = hs
 			}
 		default:
@@ -709,10 +709,10 @@ func (s *Screenshoter) captureAndCrop(output *WaylandOutput, region Region) (*Ca
 	outX, outY := output.x, output.y
 	scale := float64(output.scale)
 	if DetectCompositor() == CompositorHyprland {
-		if hx, hy, _, _, ok := GetHyprlandMonitorGeometry(output.name); ok {
+		if hx, hy, _, _, ok := HyprlandMonitorGeometry(output.name); ok {
 			outX, outY = hx, hy
 		}
-		if s := GetHyprlandMonitorScale(output.name); s > 0 {
+		if s := HyprlandMonitorScale(output.name); s > 0 {
 			scale = s
 		}
 	}
@@ -1052,7 +1052,7 @@ func (s *Screenshoter) findOutputForRegion(region Region) *WaylandOutput {
 }
 
 func (s *Screenshoter) findFocusedOutput() *WaylandOutput {
-	if mon := GetFocusedMonitor(); mon != "" {
+	if mon := FocusedMonitor(); mon != "" {
 		s.outputsMu.Lock()
 		defer s.outputsMu.Unlock()
 		for _, o := range s.outputs {
@@ -1198,7 +1198,7 @@ func (s *Screenshoter) cleanup() {
 	}
 }
 
-func (s *Screenshoter) GetOutputs() []*WaylandOutput {
+func (s *Screenshoter) Outputs() []*WaylandOutput {
 	s.outputsMu.Lock()
 	defer s.outputsMu.Unlock()
 	out := make([]*WaylandOutput, 0, len(s.outputs))
@@ -1245,11 +1245,11 @@ func ListOutputs() ([]Output, error) {
 
 		switch compositor {
 		case CompositorHyprland:
-			if hx, hy, hw, hh, ok := GetHyprlandMonitorGeometry(o.name); ok {
+			if hx, hy, hw, hh, ok := HyprlandMonitorGeometry(o.name); ok {
 				out.X, out.Y = hx, hy
 				out.Width, out.Height = hw, hh
 			}
-			if s := GetHyprlandMonitorScale(o.name); s > 0 {
+			if s := HyprlandMonitorScale(o.name); s > 0 {
 				out.FractionalScale = s
 			}
 		}

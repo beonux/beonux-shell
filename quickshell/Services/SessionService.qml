@@ -345,7 +345,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         let cmd = args?.length ? [...desktopEntry.command, ...args] : desktopEntry.command;
 
         const appId = desktopEntry.id || desktopEntry.execString || desktopEntry.exec || "";
-        const override = applyOverride ? SessionData.getAppOverride(appId) : null;
+        const override = applyOverride ? SessionData.appOverride(appId) : null;
 
         const dgpu = useNvidia || (override?.launchOnDgpu && nvidiaCommand);
         if (dgpu && nvidiaCommand)
@@ -359,7 +359,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         const defaultPrefix = Quickshell.env("DMS_DEFAULT_LAUNCH_PREFIX") || "";
         const prefix = userPrefix.length > 0 ? userPrefix : defaultPrefix;
         const workDir = desktopEntry.workingDirectory || Quickshell.env("HOME");
-        const cursorEnv = typeof SettingsData.getCursorEnvironment === "function" ? SettingsData.getCursorEnvironment() : {};
+        const cursorEnv = typeof SettingsData.cursorEnvironment === "function" ? SettingsData.cursorEnvironment() : {};
 
         const overrideEnv = override?.envVars ? parseEnvVars(override.envVars) : {};
         const finalEnv = restoreWrapperEnv(Object.assign({}, cursorEnv, overrideEnv));
@@ -391,7 +391,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         let cmd = action.command;
 
         const appId = desktopEntry.id || desktopEntry.execString || desktopEntry.exec || "";
-        const override = SessionData.getAppOverride(appId);
+        const override = SessionData.appOverride(appId);
         const dgpu = useNvidia || (override?.launchOnDgpu && nvidiaCommand);
         if (dgpu && nvidiaCommand)
             cmd = [nvidiaCommand].concat(cmd);
@@ -400,7 +400,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         const defaultPrefix = Quickshell.env("DMS_DEFAULT_LAUNCH_PREFIX") || "";
         const prefix = userPrefix.length > 0 ? userPrefix : defaultPrefix;
         const workDir = desktopEntry.workingDirectory || Quickshell.env("HOME");
-        const cursorEnv = typeof SettingsData.getCursorEnvironment === "function" ? SettingsData.getCursorEnvironment() : {};
+        const cursorEnv = typeof SettingsData.cursorEnvironment === "function" ? SettingsData.cursorEnvironment() : {};
         const finalEnv = restoreWrapperEnv(Object.assign({}, cursorEnv));
 
         if (prefix.length > 0 && needsShellExecution(prefix)) {
@@ -675,7 +675,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         }
     }
 
-    function getPowerActionData(action) {
+    function powerActionData(action) {
         const customIndex = customPowerActions.indexOf(action);
         if (customIndex >= 0) {
             const button = SettingsData.customPowerButtons[customIndex];
@@ -886,7 +886,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
                 if (socketPath && socketPath.length > 0 && loginctlAvailable) {
                     if (!stateInitialized) {
                         stateInitialized = true;
-                        getLoginctlState();
+                        loadLoginctlState();
                         syncLockBeforeSuspend();
                     }
                 }
@@ -930,7 +930,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
             loginctlAvailable = true;
             if (SettingsData.loginctlLockIntegration && !stateInitialized) {
                 stateInitialized = true;
-                getLoginctlState();
+                loadLoginctlState();
                 syncLockBeforeSuspend();
             }
         } else {
@@ -1034,7 +1034,7 @@ printf 'uwsm=%s\nelogind=%s\nloginctl=%s\nsystemctl=%s\nusermgr=%s\nhibernate=%s
         }
     }
 
-    function getLoginctlState() {
+    function loadLoginctlState() {
         if (!loginctlAvailable)
             return;
         DMSService.sendRequest("loginctl.getState", null, response => {

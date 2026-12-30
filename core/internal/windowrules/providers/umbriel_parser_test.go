@@ -20,7 +20,7 @@ func writeUmbrielFile(t *testing.T, path, content string) {
 	}
 }
 
-func TestParseUmbrielWindowRulesIncludesPlacementAndMatchFields(t *testing.T) {
+func TestUmbrielParserReadsPlacementAndMatchFieldsFromIncludes(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -77,7 +77,7 @@ blur = true
 	}
 }
 
-func TestUmbrielWindowRuleWritesFloatingRuleAndPreservesUnmodeledFields(t *testing.T) {
+func TestUmbrielWriterAddsAFloatingRuleAndKeepsUnmodeledFields(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -160,7 +160,32 @@ border_width = 0
 
 func boolPtr(v bool) *bool { return &v }
 
-func TestUmbrielWindowRuleWriterQuotesBraceStrings(t *testing.T) {
+func TestUmbrielWindowRuleClearsFloatingSize(t *testing.T) {
+	xdg := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", xdg)
+	dir := filepath.Join(xdg, "umbriel")
+	writeUmbrielFile(t, filepath.Join(dir, "dms", "windowrules.toml"), `# @id=existing @name=Existing
+[[window_rule]]
+match.app_id = "^app$"
+default_floating_size_px = { width = 800, height = 600 }
+`)
+	if err := NewUmbrielWritableProvider(dir).SetRule(windowrules.WindowRule{
+		ID:            "existing",
+		MatchCriteria: windowrules.MatchCriteria{AppID: "^app$"},
+		RawFields:     map[string]any{"match.app_id": "^app$"},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "dms", "windowrules.toml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(data), "default_floating_size") {
+		t.Errorf("cleared size was kept:\n%s", data)
+	}
+}
+
+func TestUmbrielWriterQuotesBraceStrings(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -204,7 +229,7 @@ title_bar_font = "{bar}"
 	}
 }
 
-func TestUmbrielWindowRuleWriterEscapesControlCharacters(t *testing.T) {
+func TestUmbrielWriterEscapesControlCharacters(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -243,7 +268,7 @@ title_bar_font = "a\u0001b"
 	}
 }
 
-func TestUmbrielWindowRuleWriterLeavesOldFileWhenValidationFails(t *testing.T) {
+func TestUmbrielWriterLeavesTheOldFileWhenValidationFails(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -281,7 +306,7 @@ func TestUmbrielWindowRuleWriterLeavesOldFileWhenValidationFails(t *testing.T) {
 	}
 }
 
-func TestUmbrielWindowRuleWriterPreservesSymlink(t *testing.T) {
+func TestUmbrielWriterKeepsTheRulesSymlink(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -321,7 +346,7 @@ func TestUmbrielWindowRuleWriterPreservesSymlink(t *testing.T) {
 	}
 }
 
-func TestUmbrielWindowRuleFloatingSizePxPrecedenceAndRoundtrip(t *testing.T) {
+func TestUmbrielPixelSizeWinsUntilAFractionalSizeReplacesIt(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -378,7 +403,7 @@ default_floating_size_px = { width = 800, height = 600 }
 	}
 }
 
-func TestUmbrielDefaultScrollingExtentWholeProportionRoundtrip(t *testing.T) {
+func TestUmbrielKeepsAWholeScrollingExtentAsAFloat(t *testing.T) {
 	for _, tc := range []struct {
 		name string
 		raw  string
@@ -424,7 +449,7 @@ func TestUmbrielDefaultScrollingExtentWholeProportionRoundtrip(t *testing.T) {
 	}
 }
 
-func TestUmbrielWindowRuleWorkspacePreservesType(t *testing.T) {
+func TestUmbrielKeepsWorkspaceNamesAndNumbersApart(t *testing.T) {
 	for _, tc := range []struct {
 		name      string
 		raw       string
@@ -474,7 +499,7 @@ func TestUmbrielWindowRuleWorkspacePreservesType(t *testing.T) {
 	}
 }
 
-func TestUmbrielWindowRulePreservesBlockCaptureFalse(t *testing.T) {
+func TestUmbrielKeepsBlockCaptureFalseOnRewrite(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -505,7 +530,7 @@ block_capture = false
 	}
 }
 
-func TestUmbrielWindowRulePreservesBlockCaptureTrue(t *testing.T) {
+func TestUmbrielKeepsBlockCaptureTrueOnRewrite(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -536,7 +561,7 @@ block_capture = true
 	}
 }
 
-func TestUmbrielWindowRuleOmitsIncompletePosition(t *testing.T) {
+func TestUmbrielWriterOmitsAnIncompletePosition(t *testing.T) {
 	for _, raw := range []string{
 		`default_position = { anchor = "center" }`,
 		`default_position = { x = 10 }`,
@@ -565,7 +590,7 @@ func TestUmbrielWindowRuleOmitsIncompletePosition(t *testing.T) {
 	}
 }
 
-func TestUmbrielMetadataLessDMSRuleIDsMatchAcrossParseAndLoad(t *testing.T) {
+func TestUmbrielRulesWithoutMetadataGetTheSameIDsEverywhere(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -671,7 +696,7 @@ func stubUmbrielValidator(t *testing.T, fn func(string) error) {
 	t.Cleanup(func() { validateUmbrielWindowRulesFile = previous })
 }
 
-func TestUmbrielValidRuleHeadersUnknownSectionsAndMultilineStringsSurviveWrites(t *testing.T) {
+func TestUmbrielWritesKeepOtherSectionsAndMultilineStrings(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -745,7 +770,7 @@ block_capture = true
 	}
 }
 
-func TestUmbrielValidationGatingAllowsOnlyContextWarnings(t *testing.T) {
+func TestUmbrielValidationAllowsOnlyContextWarnings(t *testing.T) {
 	allowed := umbrielValidationDiagnostic{
 		Severity: "warning",
 		Message:  "ignoring window_rule[0].default_scratchpad (unknown scratchpad 'terminal')",
@@ -772,7 +797,7 @@ func TestUmbrielValidationGatingAllowsOnlyContextWarnings(t *testing.T) {
 	}
 }
 
-func TestValidateUmbrielWindowRulesFileUsesJSONGating(t *testing.T) {
+func TestUmbrielRulesFileValidationJudgesTheJSONDiagnostics(t *testing.T) {
 	binDir := t.TempDir()
 	script := filepath.Join(binDir, "umbriel")
 	writeUmbrielFile(t, script, `#!/bin/sh
@@ -796,7 +821,7 @@ exit "${FAKE_UMBRIEL_EXIT:-0}"
 	}
 }
 
-func TestUmbrielConvertToDMSKeepsUnmodeledFields(t *testing.T) {
+func TestAnUmbrielRuleCopiedToDMSKeepsUnmodeledFields(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")
@@ -850,7 +875,7 @@ shadow = false
 	}
 }
 
-func TestUmbrielDMSStatusSemanticsAndOverrides(t *testing.T) {
+func TestUmbrielDMSStatusReportsMissingIncludedAndOverridden(t *testing.T) {
 	xdg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", xdg)
 	dir := filepath.Join(xdg, "umbriel")

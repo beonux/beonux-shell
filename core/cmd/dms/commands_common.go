@@ -35,7 +35,7 @@ var ipcCmd = &cobra.Command{
 
 Full reference: ` + site.Docs + "/dms/keybinds-ipc",
 	ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
-		return getShellIPCCompletions(args, toComplete), cobra.ShellCompDirectiveNoFileComp
+		return completeShellIPC(args, toComplete), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: func(cmd *cobra.Command, args []string) {
 		runShellIPCCommand(args)
@@ -109,7 +109,7 @@ var pluginsInstallCmd = &cobra.Command{
 		if len(args) != 0 {
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
-		return getAvailablePluginIDs(), cobra.ShellCompDirectiveNoFileComp
+		return availablePluginIDs(), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: func(cmd *cobra.Command, args []string) {
 		if err := installPluginCLI(args[0]); err != nil {
@@ -127,7 +127,7 @@ var pluginsUninstallCmd = &cobra.Command{
 		if len(args) != 0 {
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
-		return getInstalledPluginIDs(), cobra.ShellCompDirectiveNoFileComp
+		return installedPluginIDs(), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: func(cmd *cobra.Command, args []string) {
 		if err := uninstallPluginCLI(args[0]); err != nil {
@@ -157,7 +157,7 @@ var pluginsUpdateCmd = &cobra.Command{
 		if len(args) != 0 {
 			return nil, cobra.ShellCompDirectiveNoFileComp
 		}
-		return getInstalledPluginIDs(), cobra.ShellCompDirectiveNoFileComp
+		return installedPluginIDs(), cobra.ShellCompDirectiveNoFileComp
 	},
 	Run: func(cmd *cobra.Command, args []string) {
 		checkOnly, _ := cmd.Flags().GetBool("check")
@@ -227,7 +227,7 @@ func formatVersion(version string) string {
 		// Fedora COPR (0.0.git.2267.d430cae9) carries no real base version.
 		base, _, ok := strings.Cut(version, "+git")
 		if !ok {
-			base = getBaseVersion()
+			base = baseVersion()
 		}
 		return fmt.Sprintf("dms (git) v%s-%d", strings.TrimPrefix(base, "v"), n)
 	}
@@ -250,7 +250,7 @@ var shellVersionPaths = []string{
 	"/etc/xdg/quickshell/dms/VERSION",
 }
 
-func getBaseVersion() string {
+func baseVersion() string {
 	if ver := parseBaseVersion(shellembed.Version()); ver != "" {
 		return ver
 	}
@@ -479,8 +479,8 @@ func lockPluginsCLI(outputPath string) error {
 	for _, warning := range warnings {
 		fmt.Fprintf(os.Stderr, "Warning: %s\n", warning)
 	}
-	fmt.Printf("Plugin lockfile written: %s\n", manager.GetLockfilePath())
-	if outputPath != "" && outputPath != manager.GetLockfilePath() {
+	fmt.Printf("Plugin lockfile written: %s\n", manager.LockfilePath())
+	if outputPath != "" && outputPath != manager.LockfilePath() {
 		fmt.Printf("Plugin lockfile exported: %s\n", outputPath)
 	}
 	return nil
@@ -495,13 +495,13 @@ func restorePluginsCLI(path string, prune bool) error {
 		return err
 	}
 	if path == "" {
-		path = manager.GetLockfilePath()
+		path = manager.LockfilePath()
 	}
 	fmt.Printf("Plugins restored from lockfile: %s\n", path)
 	return nil
 }
 
-func getAvailablePluginIDs() []string {
+func availablePluginIDs() []string {
 	registry, err := plugins.NewRegistry()
 	if err != nil {
 		return nil
@@ -519,7 +519,7 @@ func getAvailablePluginIDs() []string {
 	return ids
 }
 
-func getInstalledPluginIDs() []string {
+func installedPluginIDs() []string {
 	manager, err := plugins.NewManager()
 	if err != nil {
 		return nil
@@ -677,7 +677,7 @@ func checkAllPluginsCLI() error {
 	return nil
 }
 
-func getCommonCommands() []*cobra.Command {
+func commonCommands() []*cobra.Command {
 	commands := shellApp.Commands()
 	return append(commands, []*cobra.Command{
 		versionCmd,

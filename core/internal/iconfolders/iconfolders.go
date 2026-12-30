@@ -273,7 +273,7 @@ func (o *Options) commit(state, prev State) (State, error) {
 		return o.surviving(prev), fmt.Errorf("failed to write %s: %w", o.statePath(), err)
 	}
 	if state.Base == SelfBuilt && prev.Base == SelfBuilt && prev.Key != "" && prev.Applied != "" && prev.Applied != state.Applied {
-		writePrevState(o.StateDir, prev)
+		writePreviousState(o.StateDir, prev)
 	}
 
 	// Running apps may still read the previous overlay until they are told the new name.

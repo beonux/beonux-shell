@@ -40,7 +40,7 @@ DevicePane {
         active: root.visible && root.live && root.singleGpu && (root.variant === "window" || root.variant === "device")
     }
 
-    function num(v, unit) {
+    function roundedWithUnit(v, unit) {
         return v === null || v === undefined ? null : Math.round(v) + " " + unit;
     }
 
@@ -57,7 +57,7 @@ DevicePane {
     }
 
     function withMax(max, unit) {
-        return max === null || max === undefined ? "" : I18n.tr("Max clock", "highest clock speed of a CPU or GPU") + ": " + num(max, unit);
+        return max === null || max === undefined ? "" : I18n.tr("Max clock", "highest clock speed of a CPU or GPU") + ": " + roundedWithUnit(max, unit);
     }
 
     loaded: off || suspended || historyA.length > 0
@@ -93,7 +93,7 @@ DevicePane {
         {
             tile: true,
             label: I18n.tr("Core clock", "GPU core clock speed"),
-            value: root.num(stat.coreClock, "MHz"),
+            value: root.roundedWithUnit(stat.coreClock, "MHz"),
             tooltip: root.withMax(stat.coreClockMax, "MHz")
         },
         {
@@ -113,7 +113,7 @@ DevicePane {
         {
             advanced: true,
             label: I18n.tr("Memory clock", "GPU memory clock speed"),
-            value: root.num(stat.memoryClock, "MHz"),
+            value: root.roundedWithUnit(stat.memoryClock, "MHz"),
             tooltip: root.withMax(stat.memoryClockMax, "MHz")
         }
     ] : []
@@ -122,8 +122,8 @@ DevicePane {
         {
             tile: true,
             label: I18n.tr("Power", "battery stat label, charge or discharge rate in watts", true),
-            value: root.num(stat.power, "W"),
-            tooltip: stat.powerLimit != null ? I18n.tr("Power limit", "GPU power limit in watts") + ": " + root.num(stat.powerLimit, "W") : ""
+            value: root.roundedWithUnit(stat.power, "W"),
+            tooltip: stat.powerLimit != null ? I18n.tr("Power limit", "GPU power limit in watts") + ": " + root.roundedWithUnit(stat.powerLimit, "W") : ""
         },
         {
             label: I18n.tr("Fan", "GPU fan speed"),

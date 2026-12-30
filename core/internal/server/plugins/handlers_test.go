@@ -13,7 +13,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestSortPluginInfoByFirstParty(t *testing.T) {
+func TestFirstPartyPluginsAreSortedFirst(t *testing.T) {
 	plugins := []PluginInfo{
 		{Name: "third-party", Repo: "https://github.com/other/test"},
 		{Name: "first-party", Repo: "https://github.com/AvengeMedia/test"},
@@ -25,7 +25,7 @@ func TestSortPluginInfoByFirstParty(t *testing.T) {
 	assert.Equal(t, "third-party", plugins[1].Name)
 }
 
-func TestNormalizeScreenshotURL(t *testing.T) {
+func TestGitHubScreenshotLinksBecomeRawContentURLs(t *testing.T) {
 	tests := []struct {
 		name string
 		raw  string
@@ -77,7 +77,7 @@ func TestPluginInfoFromPluginIncludesScreenshot(t *testing.T) {
 	assert.True(t, info.FirstParty)
 }
 
-func TestHandleListInstalledEmptySkipsRegistry(t *testing.T) {
+func TestListingNoInstalledPluginsSkipsTheRegistry(t *testing.T) {
 	configDir := t.TempDir()
 	cacheDir := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", configDir)

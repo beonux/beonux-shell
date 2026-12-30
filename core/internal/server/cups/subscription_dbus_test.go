@@ -89,7 +89,7 @@ func startLeasedSubscription(t *testing.T, conn *dbus.Conn) (*DBusSubscriptionMa
 	return sm, server
 }
 
-func TestDBusSubscription_OutlivesLease(t *testing.T) {
+func TestTheDBusSubscriptionOutlivesItsLease(t *testing.T) {
 	conn := offlineBus(t)
 	synctest.Test(t, func(t *testing.T) {
 		sm, server := startLeasedSubscription(t, conn)
@@ -104,7 +104,7 @@ func TestDBusSubscription_OutlivesLease(t *testing.T) {
 	})
 }
 
-func TestDBusSubscription_RecreatedAfterSuspend(t *testing.T) {
+func TestTheDBusSubscriptionIsRecreatedAfterASuspend(t *testing.T) {
 	conn := offlineBus(t)
 	synctest.Test(t, func(t *testing.T) {
 		sm, server := startLeasedSubscription(t, conn)
@@ -122,7 +122,7 @@ func TestDBusSubscription_RecreatedAfterSuspend(t *testing.T) {
 	})
 }
 
-func TestDBusSubscription_IdleAfterBusLoss(t *testing.T) {
+func TestTheDBusSubscriptionDoesNotSpinAfterTheBusIsLost(t *testing.T) {
 	conn := offlineBus(t)
 	watchdog := time.AfterFunc(2*time.Second, func() { panic("listener spins after losing the bus") })
 	defer watchdog.Stop()
@@ -138,7 +138,7 @@ func TestDBusSubscription_IdleAfterBusLoss(t *testing.T) {
 	})
 }
 
-func TestSubscription_RecreatedAfterCappedLease(t *testing.T) {
+func TestACUPSSubscriptionIsRecreatedWhenTheServerCapsItsLease(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		server := &leaseServer{expiry: make(map[int]time.Time), maxLease: time.Hour}
 		sm := NewSubscriptionManager(server, "http://127.0.0.1")

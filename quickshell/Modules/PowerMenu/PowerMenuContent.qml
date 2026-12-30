@@ -46,7 +46,7 @@ FocusScope {
         committedAction = "";
         commitFallbackTimer.stop();
         updateVisibleActions();
-        const defaultIndex = getDefaultActionIndex();
+        const defaultIndex = indexOfDefaultAction();
         selectedIndex = defaultIndex;
         if (SettingsData.powerMenuGridLayout) {
             selectedRow = Math.floor(defaultIndex / gridColumns);
@@ -197,20 +197,20 @@ FocusScope {
         gridRows = Math.ceil(count / 3);
     }
 
-    function getDefaultActionIndex() {
+    function indexOfDefaultAction() {
         const defaultAction = SettingsData.powerMenuDefaultAction || "logout";
         const index = visibleActions.indexOf(defaultAction);
         return index >= 0 ? index : 0;
     }
 
-    function getActionAtIndex(index) {
+    function actionAtIndex(index) {
         if (index < 0 || index >= visibleActions.length)
             return "";
         return visibleActions[index];
     }
 
-    function getActionData(action) {
-        return SessionService.getPowerActionData(action);
+    function detailsOfAction(action) {
+        return SessionService.powerActionData(action);
     }
 
     function selectOption(action, actionIndex) {
@@ -268,7 +268,7 @@ FocusScope {
         const key = String.fromCharCode(event.key);
         if (!/^[A-Z0-9]$/.test(key))
             return "";
-        return visibleActions.find(action => getActionData(action).key === key) ?? "";
+        return visibleActions.find(action => detailsOfAction(action).key === key) ?? "";
     }
 
     function handleKeyRelease(event) {
@@ -280,7 +280,7 @@ FocusScope {
 
     function handleActionShortcut(event) {
         if (isEnterKey(event)) {
-            startHold(getActionAtIndex(selectedIndex), selectedIndex);
+            startHold(actionAtIndex(selectedIndex), selectedIndex);
             event.accepted = true;
             return true;
         }
@@ -389,7 +389,7 @@ FocusScope {
         anchors.fill: parent
         color: "transparent"
         actions: root.visibleActions
-        actionProvider: root.getActionData
+        actionProvider: root.detailsOfAction
         gridLayout: SettingsData.powerMenuGridLayout
         gridColumns: root.gridColumns
         selectedIndex: root.selectedIndex
@@ -397,13 +397,13 @@ FocusScope {
         holdProgress: root.holdProgress
         showHint: root.needsConfirmation
         hintWarning: root.showHoldHint
-        hintIcon: root.showHoldHint ? "warning" : root.actionNeedsConfirm(root.getActionAtIndex(root.selectedIndex)) ? "touch_app" : "bolt"
+        hintIcon: root.showHoldHint ? "warning" : root.actionNeedsConfirm(root.actionAtIndex(root.selectedIndex)) ? "touch_app" : "bolt"
         hintText: {
             if (root.committedAction !== "")
                 return I18n.tr("Release to confirm");
             if (root.showHoldHint)
                 return I18n.tr("Hold longer to confirm");
-            if (!root.actionNeedsConfirm(root.getActionAtIndex(root.selectedIndex)))
+            if (!root.actionNeedsConfirm(root.actionAtIndex(root.selectedIndex)))
                 return I18n.tr("Activates immediately");
             const totalMs = root.holdDurationMs;
             const remainingMs = Math.ceil(totalMs * (1 - root.holdProgress));

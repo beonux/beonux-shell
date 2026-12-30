@@ -145,7 +145,7 @@ BasePill {
                 {
                     type: "item",
                     icon: "delete_sweep",
-                    text: I18n.tr("Clear All"),
+                    text: I18n.tr("Clear all"),
                     action: () => root.clearAllRequested()
                 },
                 {

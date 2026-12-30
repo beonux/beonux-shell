@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestParseZypperXML(t *testing.T) {
+func TestZypperXMLKeepsOnlyPackagesAndBadXMLFails(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string

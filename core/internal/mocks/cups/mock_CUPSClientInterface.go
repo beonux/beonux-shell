@@ -506,12 +506,12 @@ func (_c *MockCUPSClientInterface_DeletePrinterFromClass_Call) RunAndReturn(run 
 	return _c
 }
 
-// GetClasses provides a mock function for the type MockCUPSClientInterface
-func (_mock *MockCUPSClientInterface) GetClasses(attributes []string) (map[string]ipp.Attributes, error) {
+// Classes provides a mock function for the type MockCUPSClientInterface
+func (_mock *MockCUPSClientInterface) Classes(attributes []string) (map[string]ipp.Attributes, error) {
 	ret := _mock.Called(attributes)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetClasses")
+		panic("no return value specified for Classes")
 	}
 
 	var r0 map[string]ipp.Attributes
@@ -534,18 +534,18 @@ func (_mock *MockCUPSClientInterface) GetClasses(attributes []string) (map[strin
 	return r0, r1
 }
 
-// MockCUPSClientInterface_GetClasses_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetClasses'
-type MockCUPSClientInterface_GetClasses_Call struct {
+// MockCUPSClientInterface_Classes_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Classes'
+type MockCUPSClientInterface_Classes_Call struct {
 	*mock.Call
 }
 
-// GetClasses is a helper method to define mock.On call
+// Classes is a helper method to define mock.On call
 //   - attributes []string
-func (_e *MockCUPSClientInterface_Expecter) GetClasses(attributes any) *MockCUPSClientInterface_GetClasses_Call {
-	return &MockCUPSClientInterface_GetClasses_Call{Call: _e.mock.On("GetClasses", attributes)}
+func (_e *MockCUPSClientInterface_Expecter) Classes(attributes any) *MockCUPSClientInterface_Classes_Call {
+	return &MockCUPSClientInterface_Classes_Call{Call: _e.mock.On("Classes", attributes)}
 }
 
-func (_c *MockCUPSClientInterface_GetClasses_Call) Run(run func(attributes []string)) *MockCUPSClientInterface_GetClasses_Call {
+func (_c *MockCUPSClientInterface_Classes_Call) Run(run func(attributes []string)) *MockCUPSClientInterface_Classes_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 []string
 		if args[0] != nil {
@@ -558,22 +558,22 @@ func (_c *MockCUPSClientInterface_GetClasses_Call) Run(run func(attributes []str
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetClasses_Call) Return(stringToAttributes map[string]ipp.Attributes, err error) *MockCUPSClientInterface_GetClasses_Call {
+func (_c *MockCUPSClientInterface_Classes_Call) Return(stringToAttributes map[string]ipp.Attributes, err error) *MockCUPSClientInterface_Classes_Call {
 	_c.Call.Return(stringToAttributes, err)
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetClasses_Call) RunAndReturn(run func(attributes []string) (map[string]ipp.Attributes, error)) *MockCUPSClientInterface_GetClasses_Call {
+func (_c *MockCUPSClientInterface_Classes_Call) RunAndReturn(run func(attributes []string) (map[string]ipp.Attributes, error)) *MockCUPSClientInterface_Classes_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetDevices provides a mock function for the type MockCUPSClientInterface
-func (_mock *MockCUPSClientInterface) GetDevices() (map[string]ipp.Attributes, error) {
+// Devices provides a mock function for the type MockCUPSClientInterface
+func (_mock *MockCUPSClientInterface) Devices() (map[string]ipp.Attributes, error) {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetDevices")
+		panic("no return value specified for Devices")
 	}
 
 	var r0 map[string]ipp.Attributes
@@ -596,39 +596,39 @@ func (_mock *MockCUPSClientInterface) GetDevices() (map[string]ipp.Attributes, e
 	return r0, r1
 }
 
-// MockCUPSClientInterface_GetDevices_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetDevices'
-type MockCUPSClientInterface_GetDevices_Call struct {
+// MockCUPSClientInterface_Devices_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Devices'
+type MockCUPSClientInterface_Devices_Call struct {
 	*mock.Call
 }
 
-// GetDevices is a helper method to define mock.On call
-func (_e *MockCUPSClientInterface_Expecter) GetDevices() *MockCUPSClientInterface_GetDevices_Call {
-	return &MockCUPSClientInterface_GetDevices_Call{Call: _e.mock.On("GetDevices")}
+// Devices is a helper method to define mock.On call
+func (_e *MockCUPSClientInterface_Expecter) Devices() *MockCUPSClientInterface_Devices_Call {
+	return &MockCUPSClientInterface_Devices_Call{Call: _e.mock.On("Devices")}
 }
 
-func (_c *MockCUPSClientInterface_GetDevices_Call) Run(run func()) *MockCUPSClientInterface_GetDevices_Call {
+func (_c *MockCUPSClientInterface_Devices_Call) Run(run func()) *MockCUPSClientInterface_Devices_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetDevices_Call) Return(stringToAttributes map[string]ipp.Attributes, err error) *MockCUPSClientInterface_GetDevices_Call {
+func (_c *MockCUPSClientInterface_Devices_Call) Return(stringToAttributes map[string]ipp.Attributes, err error) *MockCUPSClientInterface_Devices_Call {
 	_c.Call.Return(stringToAttributes, err)
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetDevices_Call) RunAndReturn(run func() (map[string]ipp.Attributes, error)) *MockCUPSClientInterface_GetDevices_Call {
+func (_c *MockCUPSClientInterface_Devices_Call) RunAndReturn(run func() (map[string]ipp.Attributes, error)) *MockCUPSClientInterface_Devices_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetJobs provides a mock function for the type MockCUPSClientInterface
-func (_mock *MockCUPSClientInterface) GetJobs(printer string, class string, whichJobs string, myJobs bool, firstJobId int, limit int, attributes []string) (map[int]ipp.Attributes, error) {
+// Jobs provides a mock function for the type MockCUPSClientInterface
+func (_mock *MockCUPSClientInterface) Jobs(printer string, class string, whichJobs string, myJobs bool, firstJobId int, limit int, attributes []string) (map[int]ipp.Attributes, error) {
 	ret := _mock.Called(printer, class, whichJobs, myJobs, firstJobId, limit, attributes)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetJobs")
+		panic("no return value specified for Jobs")
 	}
 
 	var r0 map[int]ipp.Attributes
@@ -651,12 +651,12 @@ func (_mock *MockCUPSClientInterface) GetJobs(printer string, class string, whic
 	return r0, r1
 }
 
-// MockCUPSClientInterface_GetJobs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetJobs'
-type MockCUPSClientInterface_GetJobs_Call struct {
+// MockCUPSClientInterface_Jobs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Jobs'
+type MockCUPSClientInterface_Jobs_Call struct {
 	*mock.Call
 }
 
-// GetJobs is a helper method to define mock.On call
+// Jobs is a helper method to define mock.On call
 //   - printer string
 //   - class string
 //   - whichJobs string
@@ -664,11 +664,11 @@ type MockCUPSClientInterface_GetJobs_Call struct {
 //   - firstJobId int
 //   - limit int
 //   - attributes []string
-func (_e *MockCUPSClientInterface_Expecter) GetJobs(printer any, class any, whichJobs any, myJobs any, firstJobId any, limit any, attributes any) *MockCUPSClientInterface_GetJobs_Call {
-	return &MockCUPSClientInterface_GetJobs_Call{Call: _e.mock.On("GetJobs", printer, class, whichJobs, myJobs, firstJobId, limit, attributes)}
+func (_e *MockCUPSClientInterface_Expecter) Jobs(printer any, class any, whichJobs any, myJobs any, firstJobId any, limit any, attributes any) *MockCUPSClientInterface_Jobs_Call {
+	return &MockCUPSClientInterface_Jobs_Call{Call: _e.mock.On("Jobs", printer, class, whichJobs, myJobs, firstJobId, limit, attributes)}
 }
 
-func (_c *MockCUPSClientInterface_GetJobs_Call) Run(run func(printer string, class string, whichJobs string, myJobs bool, firstJobId int, limit int, attributes []string)) *MockCUPSClientInterface_GetJobs_Call {
+func (_c *MockCUPSClientInterface_Jobs_Call) Run(run func(printer string, class string, whichJobs string, myJobs bool, firstJobId int, limit int, attributes []string)) *MockCUPSClientInterface_Jobs_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 string
 		if args[0] != nil {
@@ -711,22 +711,22 @@ func (_c *MockCUPSClientInterface_GetJobs_Call) Run(run func(printer string, cla
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetJobs_Call) Return(intToAttributes map[int]ipp.Attributes, err error) *MockCUPSClientInterface_GetJobs_Call {
+func (_c *MockCUPSClientInterface_Jobs_Call) Return(intToAttributes map[int]ipp.Attributes, err error) *MockCUPSClientInterface_Jobs_Call {
 	_c.Call.Return(intToAttributes, err)
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetJobs_Call) RunAndReturn(run func(printer string, class string, whichJobs string, myJobs bool, firstJobId int, limit int, attributes []string) (map[int]ipp.Attributes, error)) *MockCUPSClientInterface_GetJobs_Call {
+func (_c *MockCUPSClientInterface_Jobs_Call) RunAndReturn(run func(printer string, class string, whichJobs string, myJobs bool, firstJobId int, limit int, attributes []string) (map[int]ipp.Attributes, error)) *MockCUPSClientInterface_Jobs_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetPPDs provides a mock function for the type MockCUPSClientInterface
-func (_mock *MockCUPSClientInterface) GetPPDs() (map[string]ipp.Attributes, error) {
+// PPDs provides a mock function for the type MockCUPSClientInterface
+func (_mock *MockCUPSClientInterface) PPDs() (map[string]ipp.Attributes, error) {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetPPDs")
+		panic("no return value specified for PPDs")
 	}
 
 	var r0 map[string]ipp.Attributes
@@ -749,39 +749,39 @@ func (_mock *MockCUPSClientInterface) GetPPDs() (map[string]ipp.Attributes, erro
 	return r0, r1
 }
 
-// MockCUPSClientInterface_GetPPDs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetPPDs'
-type MockCUPSClientInterface_GetPPDs_Call struct {
+// MockCUPSClientInterface_PPDs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'PPDs'
+type MockCUPSClientInterface_PPDs_Call struct {
 	*mock.Call
 }
 
-// GetPPDs is a helper method to define mock.On call
-func (_e *MockCUPSClientInterface_Expecter) GetPPDs() *MockCUPSClientInterface_GetPPDs_Call {
-	return &MockCUPSClientInterface_GetPPDs_Call{Call: _e.mock.On("GetPPDs")}
+// PPDs is a helper method to define mock.On call
+func (_e *MockCUPSClientInterface_Expecter) PPDs() *MockCUPSClientInterface_PPDs_Call {
+	return &MockCUPSClientInterface_PPDs_Call{Call: _e.mock.On("PPDs")}
 }
 
-func (_c *MockCUPSClientInterface_GetPPDs_Call) Run(run func()) *MockCUPSClientInterface_GetPPDs_Call {
+func (_c *MockCUPSClientInterface_PPDs_Call) Run(run func()) *MockCUPSClientInterface_PPDs_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetPPDs_Call) Return(stringToAttributes map[string]ipp.Attributes, err error) *MockCUPSClientInterface_GetPPDs_Call {
+func (_c *MockCUPSClientInterface_PPDs_Call) Return(stringToAttributes map[string]ipp.Attributes, err error) *MockCUPSClientInterface_PPDs_Call {
 	_c.Call.Return(stringToAttributes, err)
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetPPDs_Call) RunAndReturn(run func() (map[string]ipp.Attributes, error)) *MockCUPSClientInterface_GetPPDs_Call {
+func (_c *MockCUPSClientInterface_PPDs_Call) RunAndReturn(run func() (map[string]ipp.Attributes, error)) *MockCUPSClientInterface_PPDs_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetPrinters provides a mock function for the type MockCUPSClientInterface
-func (_mock *MockCUPSClientInterface) GetPrinters(attributes []string) (map[string]ipp.Attributes, error) {
+// Printers provides a mock function for the type MockCUPSClientInterface
+func (_mock *MockCUPSClientInterface) Printers(attributes []string) (map[string]ipp.Attributes, error) {
 	ret := _mock.Called(attributes)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetPrinters")
+		panic("no return value specified for Printers")
 	}
 
 	var r0 map[string]ipp.Attributes
@@ -804,18 +804,18 @@ func (_mock *MockCUPSClientInterface) GetPrinters(attributes []string) (map[stri
 	return r0, r1
 }
 
-// MockCUPSClientInterface_GetPrinters_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetPrinters'
-type MockCUPSClientInterface_GetPrinters_Call struct {
+// MockCUPSClientInterface_Printers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Printers'
+type MockCUPSClientInterface_Printers_Call struct {
 	*mock.Call
 }
 
-// GetPrinters is a helper method to define mock.On call
+// Printers is a helper method to define mock.On call
 //   - attributes []string
-func (_e *MockCUPSClientInterface_Expecter) GetPrinters(attributes any) *MockCUPSClientInterface_GetPrinters_Call {
-	return &MockCUPSClientInterface_GetPrinters_Call{Call: _e.mock.On("GetPrinters", attributes)}
+func (_e *MockCUPSClientInterface_Expecter) Printers(attributes any) *MockCUPSClientInterface_Printers_Call {
+	return &MockCUPSClientInterface_Printers_Call{Call: _e.mock.On("Printers", attributes)}
 }
 
-func (_c *MockCUPSClientInterface_GetPrinters_Call) Run(run func(attributes []string)) *MockCUPSClientInterface_GetPrinters_Call {
+func (_c *MockCUPSClientInterface_Printers_Call) Run(run func(attributes []string)) *MockCUPSClientInterface_Printers_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 []string
 		if args[0] != nil {
@@ -828,12 +828,12 @@ func (_c *MockCUPSClientInterface_GetPrinters_Call) Run(run func(attributes []st
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetPrinters_Call) Return(stringToAttributes map[string]ipp.Attributes, err error) *MockCUPSClientInterface_GetPrinters_Call {
+func (_c *MockCUPSClientInterface_Printers_Call) Return(stringToAttributes map[string]ipp.Attributes, err error) *MockCUPSClientInterface_Printers_Call {
 	_c.Call.Return(stringToAttributes, err)
 	return _c
 }
 
-func (_c *MockCUPSClientInterface_GetPrinters_Call) RunAndReturn(run func(attributes []string) (map[string]ipp.Attributes, error)) *MockCUPSClientInterface_GetPrinters_Call {
+func (_c *MockCUPSClientInterface_Printers_Call) RunAndReturn(run func(attributes []string) (map[string]ipp.Attributes, error)) *MockCUPSClientInterface_Printers_Call {
 	_c.Call.Return(run)
 	return _c
 }

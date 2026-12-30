@@ -32,6 +32,21 @@ function policy(rules, notif) {
 const rule = overrides => ({ enabled: true, field: "appName", pattern: "firefox", matchType: "exact", action: "default", urgency: "default", bypassDnd: false, ...overrides });
 const plain = value => JSON.parse(JSON.stringify(value));
 
+test("the bell on a message keeps its app quiet for one hour, and no other", () => {
+    const card = readFileSync(new URL("../Modules/Notifications/NotificationCard.qml", import.meta.url), "utf8");
+    const s = settings([]);
+    const said = [];
+    let closed = 0;
+    const context = load(card, { SettingsData: s, ToastService: { showInfo: text => said.push(text) }, I18n: { tr: text => ({ arg: name => text.replace("%1", name), toString: () => text }) }, root: { notificationData: { appName: "Firefox", ruleAppName: "Firefox", desktopEntry: "" }, closeRequested: () => closed++ } }, ["silenceForAnHour"]);
+    context.silenceForAnHour();
+    assert.deepEqual([said, closed], [["Firefox is quiet for 1 hour"], 1]);
+    assert.deepEqual([s.isAppMuted("Firefox", ""), s.isAppMuted("Mail", "")], [true, false]);
+    const left = s.muteExpiresAt("Firefox", "") - Date.now();
+    assert.ok(left > 59 * 60000 && left <= 60 * 60000, `${left}`);
+    // The menu of its messages can undo it.
+    assert.equal(s.hasOwnAppRule("Firefox", "", "mute", false), true);
+});
+
 test("unmute and stop allowing in DND remove the app's own rule", () => {
     let s = settings([rule({ action: "mute" })]);
     s.removeMuteRuleForApp("Firefox", "");

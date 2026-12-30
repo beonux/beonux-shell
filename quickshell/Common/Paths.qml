@@ -145,10 +145,10 @@ Singleton {
 
     // The launcher's app editor icon, as an AppIconRenderer value.
     function appIconOverrideValue(appId: string, desktopEntry: var): string {
-        return SessionData.getAppOverride(desktopEntry?.id ?? "")?.icon || SessionData.getAppOverride(appId)?.icon || "";
+        return SessionData.appOverride(desktopEntry?.id ?? "")?.icon || SessionData.appOverride(appId)?.icon || "";
     }
 
-    // An override only AppIconRenderer draws; image overrides reach getAppIcon instead.
+    // An override only AppIconRenderer draws; image overrides reach appIconFor instead.
     function appIconRendererValue(appId: string, desktopEntry: var): string {
         const value = appIconOverrideValue(appId, desktopEntry);
         return IconUrl.needsRenderer(value) ? value : "";
@@ -169,7 +169,7 @@ Singleton {
         return target;
     }
 
-    function getAppIcon(appId: string, desktopEntry: var): string {
+    function appIconFor(appId: string, desktopEntry: var): string {
         // Our own windows that are not apps in the launcher, such as What's New.
         if (isDmsAppId(appId))
             return themedIconPath("beonux-welcome") || themedIconPath("start-here") || Qt.resolvedUrl("../assets/beonux-symbol-white.svg");
@@ -228,7 +228,7 @@ Singleton {
             .replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    function getAppName(appId: string, desktopEntry: var): string {
+    function appNameFor(appId: string, desktopEntry: var): string {
         if (isDmsAppId(appId)) {
             return "Beonux Settings";
         }

@@ -14,12 +14,12 @@ FocusScope {
     id: content
     focus: true
 
-    function getBindLabel(bind) {
+    function bindLabel(bind) {
         if (!bind)
             return "";
         var label = bind.desc || "";
         if (!label && bind.action) {
-            label = Actions.getActionLabel(bind.action, KeybindsService.currentProvider) || bind.action;
+            label = Actions.actionLabelFor(bind.action, KeybindsService.currentProvider) || bind.action;
         }
         if (!label)
             return "";
@@ -39,7 +39,7 @@ FocusScope {
         if (label.startsWith("Media: "))
             label = label.slice(7).trim();
         if (bind.trigger === "both" && bind.releaseAction && !bind.desc)
-            label += " • " + releaseLabel(Actions.getActionLabel(bind.releaseAction, KeybindsService.currentProvider) || bind.releaseAction);
+            label += " • " + releaseLabel(Actions.actionLabelFor(bind.releaseAction, KeybindsService.currentProvider) || bind.releaseAction);
         return label;
     }
 
@@ -61,7 +61,7 @@ FocusScope {
             firstInGroup: true
             lastInGroup: true
             radius: Theme.groupedListOuterRadius
-            Accessible.name: keybindRow.modelData.label || content.getBindLabel(keybindRow.modelData)
+            Accessible.name: keybindRow.modelData.label || content.bindLabel(keybindRow.modelData)
             Accessible.description: (keybindRow.modelData.allKeys ? keybindRow.modelData.allKeys.join(", ") : (keybindRow.modelData.key || "")) + " • " + (keybindRow.modelData.action || "")
             onClicked: {
                 if (keybindRow.canExecute && KeybindsService.executeAction(keybindRow.modelData.action, keybindRow.modelData.luaAction))
@@ -81,7 +81,7 @@ FocusScope {
                 StyledText {
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignVCenter
-                    text: keybindRow.modelData.label || content.getBindLabel(keybindRow.modelData)
+                    text: keybindRow.modelData.label || content.bindLabel(keybindRow.modelData)
                     font.pixelSize: Theme.fontSizeSmall
                     color: keybindRow.contentColor
                     elide: Text.ElideRight
@@ -268,7 +268,7 @@ FocusScope {
             "system": 10
         })
 
-    function getCategoryIcon(catName) {
+    function categoryIconFor(catName) {
         if (!catName)
             return "keyboard";
         const lower = catName.toLowerCase();
@@ -426,7 +426,7 @@ FocusScope {
                 if (bind.hideOnOverlay)
                     continue;
 
-                const label = content.getBindLabel(bind);
+                const label = content.bindLabel(bind);
                 const labelLower = label.toLowerCase();
                 const keyTokens = KeyUtils.formatKeyTokens(bind.key, KeybindsService.modKey, KeybindsService.modSymbol, content.modifierStyle);
                 const tokenSig = keyTokens.join("+");
@@ -708,7 +708,7 @@ FocusScope {
                                 spacing: Theme.spacingS
 
                                 DIcon {
-                                    name: content.getCategoryIcon(catTab.catName)
+                                    name: content.categoryIconFor(catTab.catName)
                                     size: Theme.iconSizeSmall
                                     color: catTab.contentColor
                                 }
@@ -824,7 +824,7 @@ FocusScope {
 
                                 DIcon {
                                     id: categoryIcon
-                                    name: content.getCategoryIcon(sectionCol.sectionCatName)
+                                    name: content.categoryIconFor(sectionCol.sectionCatName)
                                     size: Theme.iconSizeMedium
                                     color: Theme.primary
                                     anchors.verticalCenter: parent.verticalCenter

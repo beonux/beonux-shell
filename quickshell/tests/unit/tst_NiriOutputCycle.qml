@@ -17,7 +17,7 @@ TestCase {
             property var outputs: []
             signal stateChanged
 
-            function getOutput(name) {
+            function outputNamed(name) {
                 return outputs.find(output => output.name === name) || null;
             }
 

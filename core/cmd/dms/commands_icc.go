@@ -74,12 +74,12 @@ func init() {
 	iccCmd.AddCommand(iccListCmd, iccInfoCmd, iccApplyCmd, iccRemoveCmd, iccStatusCmd, iccSetTempCmd)
 }
 
-func getICCConfigDir() string {
+func iccConfigDir() string {
 	return wayland.ICCProfilesDir()
 }
 
 func listAvailableProfiles() []string {
-	dir := getICCConfigDir()
+	dir := iccConfigDir()
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil
@@ -175,7 +175,7 @@ func runICCList(cmd *cobra.Command, args []string) {
 
 	// Show available profiles in config dir
 	fmt.Println()
-	fmt.Println("Available Profiles in", getICCConfigDir()+":")
+	fmt.Println("Available Profiles in", iccConfigDir()+":")
 	fmt.Println(strings.Repeat("─", 80))
 
 	profiles := listAvailableProfiles()

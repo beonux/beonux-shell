@@ -44,7 +44,7 @@ function live(parts = true) {
         },
         AudioService: {
             sink: sinks[0] ?? null, source: parts ? Object.assign(sources[0], { audio: { volume: 0.426 } }) : null, sinkVolumePercent: 43, pipewireNodes: sinks.concat(sources),
-            getAvailableSinks: () => sinks, displayName: device => device.title, setSink: tell("speaker"), setSource: tell("recorder"),
+            availableSinks: () => sinks, displayName: device => device.title, setSink: tell("speaker"), setSource: tell("recorder"),
             setVolume: n => (!parts ? "No audio sink available" : isNaN(n) ? "Invalid percentage" : `Volume set to ${tell("volume")(n)}`),
             setMicVolume: n => (!parts ? "No audio source available" : `Microphone volume set to ${tell("microphone")(n)}`)
         },

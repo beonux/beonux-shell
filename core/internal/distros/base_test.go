@@ -9,7 +9,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/deps"
 )
 
-func TestParseHyprlandVersion(t *testing.T) {
+func TestParseHyprlandVersionPrefersTheTagLine(t *testing.T) {
 	tests := []struct{ name, out, want string }{
 		{
 			name: "0.56 main build reports the tag, not the first line",
@@ -80,7 +80,7 @@ func TestRenamedPackagesInstallNewNames(t *testing.T) {
 	}
 	for id, d := range cases {
 		for _, variant := range []deps.PackageVariant{deps.VariantStable, deps.VariantGit} {
-			packages := d.GetPackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-greeter": variant, "dux-calendar": variant, "dux-files": variant})
+			packages := d.PackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-greeter": variant, "dux-calendar": variant, "dux-files": variant})
 			for _, dep := range []string{"dux-greeter", "dux-search", "dux-calendar", "dux-files"} {
 				if got := strings.TrimSuffix(packages[dep].Name, "-git"); got != dep {
 					t.Errorf("%s %s (%v) installs %q, want %q", id, dep, variant, packages[dep].Name, dep)
@@ -90,7 +90,7 @@ func TestRenamedPackagesInstallNewNames(t *testing.T) {
 	}
 }
 
-func TestDuxQtRuntimeVariant(t *testing.T) {
+func TestDuxQtRuntimePackageNameFollowsDistroAndVariant(t *testing.T) {
 	cases := map[string]struct {
 		d           Distribution
 		stable, git string
@@ -104,7 +104,7 @@ func TestDuxQtRuntimeVariant(t *testing.T) {
 	}
 	for id, tc := range cases {
 		for variant, want := range map[deps.PackageVariant]string{deps.VariantStable: tc.stable, deps.VariantGit: tc.git} {
-			got := tc.d.GetPackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-qt-runtime": variant})["dux-qt-runtime"].Name
+			got := tc.d.PackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-qt-runtime": variant})["dux-qt-runtime"].Name
 			if got != want {
 				t.Errorf("%s dux-qt-runtime %v installs %q, want %q", id, variant, got, want)
 			}
@@ -122,7 +122,7 @@ func TestDuxQtRuntimeVariant(t *testing.T) {
 	}
 }
 
-func TestMatchQtRuntimeVariant(t *testing.T) {
+func TestQtRuntimeVariantFollowsDMSUnlessInstalled(t *testing.T) {
 	list := func(runtime deps.DependencyStatus, dms deps.PackageVariant) []deps.Dependency {
 		return []deps.Dependency{
 			{Name: "dux-qt-runtime", Status: runtime, CanToggle: true},
@@ -173,7 +173,7 @@ func TestDuxFilesIsOfferedAndMapped(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		packages := tc.d.GetPackageMapping(deps.WindowManagerNiri)
+		packages := tc.d.PackageMapping(deps.WindowManagerNiri)
 		offered := false
 		for _, dep := range dependencies {
 			offered = offered || dep.Name == "dux-files"
@@ -185,7 +185,7 @@ func TestDuxFilesIsOfferedAndMapped(t *testing.T) {
 			t.Errorf("%s does not offer dux-files", id)
 		}
 		for variant, want := range map[deps.PackageVariant]string{deps.VariantStable: tc.stable, deps.VariantGit: tc.git} {
-			if got := tc.d.GetPackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-files": variant})["dux-files"].Name; got != want {
+			if got := tc.d.PackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-files": variant})["dux-files"].Name; got != want {
 				t.Errorf("%s dux-files (%v) installs %q, want %q", id, variant, got, want)
 			}
 		}

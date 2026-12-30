@@ -545,6 +545,7 @@ Item {
         }
 
         onSaveFailed: error => {
+            ToastService.showError(I18n.tr("\"%1\" was not saved", "notepad, %1 is the name of the file").arg(saveFileView.path.split("/").pop()), I18n.tr("Your text is still here. Try another name or folder.", "notepad, a file could not be written"));
             textEditor.externalWatchPaused = false;
             pendingSaveContent = "";
         }

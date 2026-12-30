@@ -92,7 +92,7 @@ func normalizeRGB(c *rgb) {
 	}
 }
 
-func calcWhitepoint(temp int) rgb {
+func whitepointOf(temp int) rgb {
 	if temp == 6500 {
 		return rgb{r: 1.0, g: 1.0, b: 1.0}
 	}
@@ -140,7 +140,7 @@ func GenerateGammaRamp(size uint32, temp int, gamma, contrast float64) GammaRamp
 		Blue:  make([]uint16, size),
 	}
 
-	wp := calcWhitepoint(temp)
+	wp := whitepointOf(temp)
 
 	for i := range size {
 		val := applyContrast(float64(i)/float64(size-1), contrast)
@@ -210,8 +210,8 @@ func whitepointRatio(baseTemp, targetTemp int) rgb {
 	if targetTemp <= 0 || targetTemp == baseTemp {
 		return rgb{r: 1, g: 1, b: 1}
 	}
-	base := calcWhitepoint(baseTemp)
-	target := calcWhitepoint(targetTemp)
+	base := whitepointOf(baseTemp)
+	target := whitepointOf(targetTemp)
 	return rgb{
 		r: channelRatio(target.r, base.r),
 		g: channelRatio(target.g, base.g),

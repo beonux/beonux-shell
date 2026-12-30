@@ -17,7 +17,7 @@ Item {
     readonly property string selectedScreen: SettingsUiState.wallpaperScreenName
     readonly property var monitorSettings: {
         SessionData.monitorCyclingSettings;
-        return SessionData.getMonitorCyclingSettings(selectedScreen);
+        return SessionData.monitorCyclingSettingsFor(selectedScreen);
     }
     readonly property bool enabled: perMonitor ? monitorSettings.enabled : SessionData.wallpaperCyclingEnabled
     readonly property bool random: perMonitor ? monitorSettings.random : SessionData.wallpaperCyclingRandom
@@ -29,7 +29,7 @@ Item {
     readonly property string folderPath: perMonitor ? monitorSettings.folderPath : SessionData.wallpaperCyclingFolderPath
     readonly property string currentWallpaper: {
         SessionData.monitorWallpapers;
-        return perMonitor ? SessionData.getMonitorWallpaper(selectedScreen) : SessionData.wallpaperPath;
+        return perMonitor ? SessionData.monitorWallpaper(selectedScreen) : SessionData.wallpaperPath;
     }
     readonly property bool canCycle: currentWallpaper !== "" && !currentWallpaper.startsWith("#") && !currentWallpaper.startsWith("we")
     readonly property string wallpaperFolder: folderPath || (canCycle ? currentWallpaper.substring(0, currentWallpaper.lastIndexOf("/")) : "")
@@ -43,14 +43,14 @@ Item {
         const names = [];
         const screens = Quickshell.screens;
         for (let i = 0; i < screens.length; i++)
-            names.push(SettingsData.getScreenDisplayName(screens[i]));
+            names.push(SettingsData.screenDisplayName(screens[i]));
         return names;
     }
 
     function screenForDisplayName(value) {
         const screens = Quickshell.screens;
         for (let i = 0; i < screens.length; i++) {
-            if (SettingsData.getScreenDisplayName(screens[i]) === value)
+            if (SettingsData.screenDisplayName(screens[i]) === value)
                 return screens[i].name;
         }
         return "";
@@ -60,7 +60,7 @@ Item {
         const screens = Quickshell.screens;
         for (let i = 0; i < screens.length; i++) {
             if (screens[i].name === name)
-                return SettingsData.getScreenDisplayName(screens[i]);
+                return SettingsData.screenDisplayName(screens[i]);
         }
         return I18n.tr("No displays");
     }
@@ -125,13 +125,13 @@ Item {
     function cycle(previous) {
         if (perMonitor) {
             if (previous)
-                WallpaperCyclingService.cyclePrevForMonitor(selectedScreen);
+                WallpaperCyclingService.cyclePreviousForMonitor(selectedScreen);
             else
                 WallpaperCyclingService.cycleNextForMonitor(selectedScreen);
             return;
         }
         if (previous)
-            WallpaperCyclingService.cyclePrevManually();
+            WallpaperCyclingService.cyclePreviousManually();
         else
             WallpaperCyclingService.cycleNextManually();
     }

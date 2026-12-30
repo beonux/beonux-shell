@@ -55,7 +55,7 @@ Scope {
         target: PopoutManager
 
         function onPopoutChanged() {
-            root.panel = PopoutManager.getActivePopout(root.glass);
+            root.panel = PopoutManager.openPopoutFor(root.glass);
         }
     }
 

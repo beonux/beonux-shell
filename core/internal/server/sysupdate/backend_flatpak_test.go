@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestParseFlatpakUpdates(t *testing.T) {
+func TestFlatpakUpdateLinesBecomeEachPackageOnce(t *testing.T) {
 	flatseal := Package{
 		Name:        "Flatseal",
 		Repo:        RepoFlatpak,
@@ -36,7 +36,7 @@ func TestParseFlatpakUpdates(t *testing.T) {
 	}
 }
 
-func TestFlatpakCheckUpdates(t *testing.T) {
+func TestFlatpakCheckFindsUpdatesAndReportsASilentStore(t *testing.T) {
 	const app = "[ \"$1\" = list ] && printf 'dev.vencord.Vesktop\\t1\\tstable\\n' && exit 0\n"
 	// "flatpak update" loads the whole catalogue of the store when nothing is waiting.
 	const store = `[ "$1 $2" = "remote-ls --updates" ] || exit 9

@@ -10,7 +10,7 @@ import (
 	"github.com/yuin/goldmark"
 )
 
-func TestMarkdown(t *testing.T) {
+func TestMarkdownHighlightsOnlyKnownCodeLanguages(t *testing.T) {
 	md := goldmark.New(goldmark.WithExtensions(Markdown{Style: styles.Get("monokai"), Formatter: html.New(html.WithClasses(false))}))
 	cases := []struct{ in, want string }{
 		{"```go\nfunc main() {}\n```\n", `style="color:`},

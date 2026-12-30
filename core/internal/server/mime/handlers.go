@@ -69,7 +69,7 @@ func handleGetDefault(conn *ipc.ConnWriter, req ipc.Request) {
 }
 
 func handleSetDefault(conn *ipc.ConnWriter, req ipc.Request) {
-	mimeType, err := mimeParam(req.Params, "mimeType")
+	mimeType, err := mimeValue(req.Params, "mimeType")
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -92,7 +92,7 @@ func handleSetDefaults(conn *ipc.ConnWriter, req ipc.Request) {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
-	mimeTypes, err := mimeListParam(req, "mimeTypes")
+	mimeTypes, err := mimeValues(req, "mimeTypes")
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -105,7 +105,7 @@ func handleSetDefaults(conn *ipc.ConnWriter, req ipc.Request) {
 }
 
 func handleAppsForMime(conn *ipc.ConnWriter, req ipc.Request) {
-	mimeType, err := mimeParam(req.Params, "mimeType")
+	mimeType, err := mimeValue(req.Params, "mimeType")
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -121,7 +121,7 @@ func handleAppsForMime(conn *ipc.ConnWriter, req ipc.Request) {
 }
 
 func handleHandlersForMime(conn *ipc.ConnWriter, req ipc.Request) {
-	mimeType, err := mimeParam(req.Params, "mimeType")
+	mimeType, err := mimeValue(req.Params, "mimeType")
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -142,7 +142,7 @@ func handleHandlersForMime(conn *ipc.ConnWriter, req ipc.Request) {
 }
 
 func handleQueryDefaults(conn *ipc.ConnWriter, req ipc.Request) {
-	mimeTypes, err := mimeListParam(req, "mimeTypes")
+	mimeTypes, err := mimeValues(req, "mimeTypes")
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -154,7 +154,7 @@ func handleQueryDefaults(conn *ipc.ConnWriter, req ipc.Request) {
 
 func requestedMime(p map[string]any) (string, error) {
 	if _, ok := p["mimeType"]; ok {
-		return mimeParam(p, "mimeType")
+		return mimeValue(p, "mimeType")
 	}
 	filePath, err := params.StringNonEmpty(p, "path")
 	if err != nil {
@@ -167,7 +167,7 @@ func requestedMime(p map[string]any) (string, error) {
 	return mimeType, nil
 }
 
-func mimeParam(p map[string]any, key string) (string, error) {
+func mimeValue(p map[string]any, key string) (string, error) {
 	raw, err := params.StringNonEmpty(p, key)
 	if err != nil {
 		return "", err
@@ -179,7 +179,7 @@ func mimeParam(p map[string]any, key string) (string, error) {
 	return canonical, nil
 }
 
-func mimeListParam(req ipc.Request, key string) ([]string, error) {
+func mimeValues(req ipc.Request, key string) ([]string, error) {
 	raw, ok := req.Get[[]any](key)
 	if !ok {
 		return nil, fmt.Errorf("missing or invalid '%s' parameter", key)

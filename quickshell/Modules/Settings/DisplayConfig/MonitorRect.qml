@@ -18,8 +18,8 @@ Rectangle {
     property point snappedLogical: Qt.point(0, 0)
     property bool isValidPosition: true
 
-    property var physSize: DisplayConfigState.getPhysicalSize(outputData)
-    property var logicalSize: DisplayConfigState.getLogicalSize(outputData)
+    property var physSize: DisplayConfigState.physicalSizeFor(outputData)
+    property var logicalSize: DisplayConfigState.logicalSizeFor(outputData)
 
     x: isDragging ? x : (outputData?.logical?.x ?? 0) * canvasScaleFactor + canvasOffset.x
     y: isDragging ? y : (outputData?.logical?.y ?? 0) * canvasScaleFactor + canvasOffset.y
@@ -47,7 +47,7 @@ Rectangle {
             return Theme.error;
         if (isDragging)
             return Theme.primary;
-        if (CompositorService.getFocusedScreen()?.name === outputName)
+        if (CompositorService.currentFocusedScreen()?.name === outputName)
             return Theme.primary;
         return Theme.outline;
     }
@@ -80,7 +80,7 @@ Rectangle {
         }
 
         StyledText {
-            text: DisplayConfigState.getOutputDisplayName(root.outputData, root.outputName)
+            text: DisplayConfigState.outputDisplayName(root.outputData, root.outputName)
             font.pixelSize: Math.max(10, Math.min(14, root.width * 0.12))
             font.weight: Theme.fontWeightMedium
             color: root.isConnected ? Theme.surfaceText : Theme.surfaceVariantText
@@ -125,7 +125,7 @@ Rectangle {
             let posX = Math.round((root.x - root.canvasOffset.x) / root.canvasScaleFactor);
             let posY = Math.round((root.y - root.canvasOffset.y) / root.canvasScaleFactor);
 
-            const size = DisplayConfigState.getLogicalSize(root.outputData);
+            const size = DisplayConfigState.logicalSizeFor(root.outputData);
 
             const snapped = SettingsData.displaySnapToEdge ? DisplayConfigState.snapToEdges(root.outputName, posX, posY, size.w, size.h) : Qt.point(posX, posY);
             root.snappedLogical = snapped;
@@ -137,7 +137,7 @@ Rectangle {
                 return;
             root.isDragging = false;
 
-            const size = DisplayConfigState.getLogicalSize(root.outputData);
+            const size = DisplayConfigState.logicalSizeFor(root.outputData);
             const finalX = root.snappedLogical.x;
             const finalY = root.snappedLogical.y;
 

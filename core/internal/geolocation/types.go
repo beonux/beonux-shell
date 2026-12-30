@@ -20,7 +20,7 @@ func RetryDelay(failures int) time.Duration {
 }
 
 type Client interface {
-	GetLocation() (Location, error)
+	Location() (Location, error)
 
 	Subscribe(id string) chan Location
 	Unsubscribe(id string)

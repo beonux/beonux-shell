@@ -36,7 +36,7 @@ func (f *fakePortalClient) StopTransfer(_ context.Context, key string) {
 	f.stopped = append(f.stopped, key)
 }
 
-func TestExtensionForMime(t *testing.T) {
+func TestMimeTypesMapToExtensionsAndUnknownOnesToBin(t *testing.T) {
 	assert.Equal(t, ".png", extensionForMime("image/png"))
 	assert.Equal(t, ".jpg", extensionForMime("IMAGE/JPEG; charset=utf-8"))
 	assert.Equal(t, ".webp", extensionForMime("image/webp"))
@@ -44,7 +44,7 @@ func TestExtensionForMime(t *testing.T) {
 	assert.Equal(t, ".bin", extensionForMime("application/x-unknown-dms-test"))
 }
 
-func TestCleanupExpiredDragFiles(t *testing.T) {
+func TestCleanupRemovesOnlyExpiredDragFiles(t *testing.T) {
 	dir := t.TempDir()
 	oldFile := filepath.Join(dir, "old.png")
 	newFile := filepath.Join(dir, "new.png")
@@ -82,7 +82,7 @@ func TestExportPortalTransferReplacesPreviousKey(t *testing.T) {
 	assert.Equal(t, "key-b", m.portalKey)
 }
 
-func TestParseURIListFiles(t *testing.T) {
+func TestParseURIListFilesReturnsOnlyFilesThatExist(t *testing.T) {
 	dir := t.TempDir()
 	first := filepath.Join(dir, "my photo.png")
 	second := filepath.Join(dir, "second.txt")

@@ -29,7 +29,7 @@ const scope = vm.createContext({
     liveMonitor: name => live[name] ?? null,
     hyprOptionNames: new Proxy({}, { get: (names, key) => key in names ? names[key] : true })
 });
-for (const fn of ["getOutputIdentifier", "luaQuoted", "forceFlagValue", "buildOutputsLua", "luaString", "luaTable", "hyprSupports", "hyprIntModes", "hyprMode", "blurLines", "decorationLines", "groupbarLines", "bindsLines", "miscLines", "tilingLayoutLines", "customLayoutLua", "hyprTilingLayoutTarget", "hyprScrollMethod", "touchpadNames", "inputLines", "touchpadDeviceLines", "refreshFollowMouse"])
+for (const fn of ["outputIdentifier", "luaQuoted", "forceFlagValue", "buildOutputsLua", "luaString", "luaTable", "hyprSupports", "hyprIntModes", "hyprMode", "blurLines", "decorationLines", "groupbarLines", "bindsLines", "miscellaneousLines", "tilingLayoutLines", "customLayoutLua", "hyprTilingLayoutTarget", "hyprScrollMethod", "touchpadNames", "inputLines", "touchpadDeviceLines", "refreshFollowMouse"])
     vm.runInContext(extract(fn), scope);
 const withOptions = (names, run) => {
     const previous = scope.hyprOptionNames;
@@ -175,11 +175,11 @@ test("layout: wobble writes spring tuning only off Hyprland's defaults", () => {
 });
 
 const hypr056 = { "scrolling:follow_focus": true, "binds:workspace_back_and_forth": true, "misc:exit_window_retains_fullscreen": true };
-const lines057 = s => [...scope.bindsLines(s), ...scope.miscLines(s), ...scope.blurLines(s), ...inputLines(s)].map(line => line.trim());
+const lines057 = s => [...scope.bindsLines(s), ...scope.miscellaneousLines(s), ...scope.blurLines(s), ...inputLines(s)].map(line => line.trim());
 
 test("layout: 0.57 options write nothing at Hyprland's defaults and only their own line once changed", () => {
     const defaults = layout(input());
-    assert.deepEqual([...scope.bindsLines(defaults), ...scope.miscLines(defaults)], []);
+    assert.deepEqual([...scope.bindsLines(defaults), ...scope.miscellaneousLines(defaults)], []);
     const cases = [
         [{ hyprlandDragCenterWindow: false }, "drag_center_window = false,"],
         [{ hyprlandWorkspaceBackAndForth: 2 }, "workspace_back_and_forth = 2,"],
@@ -205,7 +205,7 @@ test("layout: 0.57 options write nothing at Hyprland's defaults and only their o
 test("layout: follow focus and the other bools that became modes stay bools before 0.57", () => {
     const previous = scope.SettingsData;
     const s = scope.SettingsData = layout({ hyprlandScrollingFollowFocus: 2, hyprlandWorkspaceBackAndForth: 2, hyprlandExitWindowRetainsFullscreen: 2 });
-    const written = () => [scope.tilingLayoutLines("scrolling").at(-1), ...scope.bindsLines(s), ...scope.miscLines(s)];
+    const written = () => [scope.tilingLayoutLines("scrolling").at(-1), ...scope.bindsLines(s), ...scope.miscellaneousLines(s)];
     try {
         assert.deepEqual(written(), ["follow_focus = 2,", "workspace_back_and_forth = 2,", "exit_window_retains_fullscreen = 2,"]);
         assert.deepEqual(withOptions(hypr056, written), ["follow_focus = true,", "workspace_back_and_forth = true,", "exit_window_retains_fullscreen = true,"]);
@@ -323,8 +323,8 @@ local targets = {}
 for i = 1, n do
     targets[i] = { index = i, place = function(self, box) placed[i] = { x = box.x, y = box.y, w = box.w, h = box.h } end }
 end
-local ctx = { targets = targets, area = { x = 0, y = 0, w = 1000, h = 1000 } }
-function ctx:split(area, side, ratio)
+local context = { targets = targets, area = { x = 0, y = 0, w = 1000, h = 1000 } }
+function context:split(area, side, ratio)
     ratio = math.max(0, math.min(1, ratio))
     if side == "left" then
         return { x = area.x, y = area.y, w = area.w * ratio, h = area.h }
@@ -335,7 +335,7 @@ function ctx:split(area, side, ratio)
     end
     return { x = area.x, y = area.y + area.h * (1 - ratio), w = area.w, h = area.h * ratio }
 end
-def.recalculate(ctx)
+def.recalculate(context)
 for i = 1, n do
     print(string.format("%g %g %g %g", placed[i].x, placed[i].y, placed[i].w, placed[i].h))
 end

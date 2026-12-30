@@ -19,7 +19,7 @@ func (m *Manager) lockStore() *LockStore {
 	return NewLockStore(m.fs, lockPath)
 }
 
-func (m *Manager) GetLockfilePath() string {
+func (m *Manager) LockfilePath() string {
 	return m.lockStore().Path()
 }
 
@@ -82,7 +82,7 @@ func (m *Manager) SnapshotLockfile() (PluginLockfile, []string, error) {
 		}
 
 		pluginPath := filepath.Join(m.pluginsDir, name)
-		manifest := m.getPluginManifest(pluginPath)
+		manifest := m.readPluginManifest(pluginPath)
 		if manifest == nil || manifest.ID == "" {
 			continue
 		}
@@ -182,7 +182,7 @@ func (m *Manager) WriteCurrentLockfile(outputPath string) ([]string, error) {
 	if err := m.lockStore().Write(lock); err != nil {
 		return warnings, err
 	}
-	if outputPath != "" && outputPath != m.GetLockfilePath() {
+	if outputPath != "" && outputPath != m.LockfilePath() {
 		if err := NewLockStore(m.fs, outputPath).Write(lock); err != nil {
 			return warnings, err
 		}
@@ -192,7 +192,7 @@ func (m *Manager) WriteCurrentLockfile(outputPath string) ([]string, error) {
 
 func (m *Manager) RestoreFromLockfile(sourcePath string, prune bool) error {
 	if sourcePath == "" {
-		sourcePath = m.GetLockfilePath()
+		sourcePath = m.LockfilePath()
 	}
 	sourceStore := NewLockStore(m.fs, sourcePath)
 	exists, err := sourceStore.Exists()
@@ -295,7 +295,7 @@ func (m *Manager) RestoreFromLockfile(sourcePath string, prune bool) error {
 		if pluginPath == "" {
 			pluginPath = filepath.Join(m.pluginsDir, id)
 		}
-		if actualID := m.getPluginID(pluginPath); actualID != id {
+		if actualID := m.pluginID(pluginPath); actualID != id {
 			return rollback(fmt.Errorf("restored plugin %q has manifest id %q", id, actualID))
 		}
 		if err := m.recordInstalledPlugin(plugin, repoPath); err != nil {
@@ -417,7 +417,7 @@ func (m *Manager) requireDiscardable(id string, existing, wanted LockedPlugin) e
 
 func (m *Manager) repositoryPath(pluginID string, plugin LockedPlugin) string {
 	if plugin.Path != "" {
-		return filepath.Join(m.pluginsDir, ".repos", m.getRepoName(plugin.Repo))
+		return filepath.Join(m.pluginsDir, ".repos", m.repoName(plugin.Repo))
 	}
 	if installedPath, err := m.findInDir(m.pluginsDir, pluginID); err == nil && installedPath != "" {
 		return installedPath

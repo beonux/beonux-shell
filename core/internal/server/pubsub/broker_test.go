@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestBroker_SubscribePublishUnsubscribe(t *testing.T) {
+func TestBrokerDropsWhenFullAndClosesOnUnsubscribe(t *testing.T) {
 	b := NewBroker[int](2)
 	if b.Len() != 0 {
 		t.Fatalf("expected Len() == 0, got %d", b.Len())
@@ -46,7 +46,7 @@ func TestBroker_SubscribePublishUnsubscribe(t *testing.T) {
 	}
 }
 
-func TestBroker_ResubscribeSameID(t *testing.T) {
+func TestBrokerResubscribingAnIDReplacesTheOldChannel(t *testing.T) {
 	var b Broker[int]
 	ch1 := b.Subscribe("1")
 	ch2 := b.Subscribe("1")
@@ -70,7 +70,7 @@ func TestBroker_ResubscribeSameID(t *testing.T) {
 	}
 }
 
-func TestBroker_PublishLatest(t *testing.T) {
+func TestBrokerPublishLatestEvictsTheOldestValue(t *testing.T) {
 	b := NewBroker[int](2)
 	ch := b.Subscribe("c1")
 
@@ -86,7 +86,7 @@ func TestBroker_PublishLatest(t *testing.T) {
 	}
 }
 
-func TestBroker_CloseAndConcurrentPublish(t *testing.T) {
+func TestClosedBrokerClosesChannelsAndSurvivesConcurrentPublish(t *testing.T) {
 	var b Broker[int]
 	ch := b.Subscribe("c1")
 

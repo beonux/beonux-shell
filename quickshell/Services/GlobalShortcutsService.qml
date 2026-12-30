@@ -36,7 +36,7 @@ Singleton {
     function appName(appId) {
         // read so callers re-evaluate once the lazy desktop entry scan lands
         DesktopEntries.applications.values;
-        return Paths.getAppName(appId, appId ? DesktopEntries.heuristicLookup(Paths.moddedAppId(appId)) : null);
+        return Paths.appNameFor(appId, appId ? DesktopEntries.heuristicLookup(Paths.moddedAppId(appId)) : null);
     }
 
     function retainBinds() {
@@ -88,8 +88,8 @@ Singleton {
             return [];
         const ownAction = "global " + appId + ":" + shortcutId;
         const covered = new Set(appBinds.map(bind => bind.action));
-        const flat = KeybindsService.getFlatBinds().filter(bind => bind.action !== ownAction && !covered.has(globalBindAction(bind.action)));
-        return KeyUtils.getConflictingBinds(key, bindAction(appId, shortcutId), flat.concat(appBinds), KeybindsService.modKey, KeybindsService.modSymbol);
+        const flat = KeybindsService.currentFlatBinds().filter(bind => bind.action !== ownAction && !covered.has(globalBindAction(bind.action)));
+        return KeyUtils.conflictingBinds(key, bindAction(appId, shortcutId), flat.concat(appBinds), KeybindsService.modKey, KeybindsService.modSymbol);
     }
 
     function submit(token, shortcuts) {

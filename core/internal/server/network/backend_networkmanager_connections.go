@@ -218,7 +218,7 @@ func (b *NetworkManagerBackend) connectionObject(uuid string) (dbus.BusObject, e
 	return obj, nil
 }
 
-func (b *NetworkManagerBackend) GetConnectionSettings(uuid string, withSecrets bool) (map[string]map[string]any, error) {
+func (b *NetworkManagerBackend) ConnectionSettings(uuid string, withSecrets bool) (map[string]map[string]any, error) {
 	obj, err := b.connectionObject(uuid)
 	if err != nil {
 		return nil, err

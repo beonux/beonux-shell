@@ -236,7 +236,7 @@ function newItem(fields) {
     return item;
 }
 
-function getPath(tree, path) {
+function valueAtPath(tree, path) {
     let node = tree;
     for (const part of path) {
         if (node === null || typeof node !== "object")

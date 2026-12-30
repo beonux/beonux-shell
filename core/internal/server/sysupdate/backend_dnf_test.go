@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestParseDnfList(t *testing.T) {
+func TestDnfListKeepsEachUpdateOnceAndSkipsObsoletedAndNoiseLines(t *testing.T) {
 	tests := []struct {
 		name      string
 		input     string
@@ -145,7 +145,7 @@ example-tool.noarch                  1.2.3^45.gitabcdef-1.fc99     copr`,
 	}
 }
 
-func TestDnfCheckUpdatesArgv(t *testing.T) {
+func TestDnfAndDnf5CheckForUpdatesWithTheirOwnSubcommand(t *testing.T) {
 	tests := []struct {
 		bin  string
 		want []string

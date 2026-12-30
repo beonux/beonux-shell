@@ -63,6 +63,10 @@ Item {
                         {
                             keys: ["1-9"],
                             label: I18n.tr("Actions")
+                        },
+                        {
+                            keys: ["Shift+F10"],
+                            label: I18n.tr("More")
                         }
                     ];
                     return [
@@ -77,7 +81,7 @@ Item {
                         },
                         {
                             keys: ["Shift+Delete"],
-                            label: I18n.tr("Clear All")
+                            label: I18n.tr("Clear all")
                         },
                         {
                             keys: ["F10", "?"],

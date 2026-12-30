@@ -363,7 +363,7 @@ Singleton {
 
         if (networkAvailable && !stateInitialized) {
             stateInitialized = true;
-            getState();
+            fetchState();
         }
     }
 
@@ -415,7 +415,7 @@ Singleton {
 
     property bool initialStateFetched: false
 
-    function getState() {
+    function fetchState() {
         if (!networkAvailable)
             return;
         DMSService.sendRequest("network.getState", null, response => {
@@ -765,7 +765,7 @@ Singleton {
             if (response.error) {
                 log.warn("WiFi scan failed:", response.error);
             } else {
-                Qt.callLater(() => getState());
+                Qt.callLater(() => fetchState());
             }
         });
     }
@@ -1175,7 +1175,7 @@ Singleton {
         networkInfoDetails = details;
     }
 
-    function getNetworkInfo(ssid) {
+    function networkInfoFor(ssid) {
         const network = wifiNetworks.find(n => n.ssid === ssid);
         if (!network) {
             return null;
@@ -1191,7 +1191,7 @@ Singleton {
         };
     }
 
-    function getWiredNetworkInfo(uuid) {
+    function wiredNetworkInfo(uuid) {
         const network = wiredConnections.find(n => n.uuid === uuid);
         if (!network) {
             return null;
@@ -1361,7 +1361,7 @@ Singleton {
 
     function refreshNetworkState() {
         if (networkAvailable) {
-            getState();
+            fetchState();
         }
     }
 
@@ -1385,7 +1385,7 @@ Singleton {
                 ToastService.showError(I18n.tr("Failed to update autoconnect"), response.error);
             } else {
                 ToastService.showInfo(autoconnect ? I18n.tr("Autoconnect enabled") : I18n.tr("Autoconnect disabled"));
-                Qt.callLater(() => getState());
+                Qt.callLater(() => fetchState());
             }
         });
     }
@@ -1423,7 +1423,7 @@ Singleton {
                 hotspotError = response.error;
                 ToastService.showError(I18n.tr("Failed to configure hotspot", "hotspot configuration error title"), response.error);
             } else {
-                Qt.callLater(() => getState());
+                Qt.callLater(() => fetchState());
             }
             if (callback)
                 callback(response);
@@ -1445,7 +1445,7 @@ Singleton {
                 hotspotError = response.error;
                 ToastService.showError(I18n.tr("Failed to start hotspot", "hotspot start error title"), response.error);
             } else {
-                Qt.callLater(() => getState());
+                Qt.callLater(() => fetchState());
             }
             if (callback)
                 callback(response);
@@ -1467,7 +1467,7 @@ Singleton {
                 hotspotError = response.error;
                 ToastService.showError(I18n.tr("Failed to stop hotspot", "hotspot stop error title"), response.error);
             } else {
-                Qt.callLater(() => getState());
+                Qt.callLater(() => fetchState());
             }
             if (callback)
                 callback(response);
@@ -1542,7 +1542,7 @@ Singleton {
         return editorRequest("network.connection.list", null, callback);
     }
 
-    function getConnection(uuid, withSecrets, callback) {
+    function connectionOf(uuid, withSecrets, callback) {
         return editorRequest("network.connection.get", {
             uuid: uuid,
             secrets: withSecrets
@@ -1593,7 +1593,7 @@ Singleton {
         });
     }
 
-    function getConnectionEnterprise(uuid, callback) {
+    function connectionEnterprise(uuid, callback) {
         return editorRequest("network.connection.getEnterprise", {
             uuid: uuid
         }, callback);
@@ -1646,7 +1646,7 @@ Singleton {
             Quickshell.execDetached([SessionData.resolveTerminal() || "xterm", "-e", "nmtui", "edit", "--", uuid]);
     }
 
-    function getHotspotSecrets(callback) {
+    function hotspotSecrets(callback) {
         if (!hotspotSupported) {
             if (callback)
                 callback({
@@ -1696,6 +1696,6 @@ Singleton {
         if (!networkAvailable)
             return;
 
-        getState();
+        fetchState();
     }
 }

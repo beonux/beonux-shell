@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestRegistriesDisabled(t *testing.T) {
+func TestAdminPolicyOverridesPackagedOnDisabledRegistries(t *testing.T) {
 	tests := []struct {
 		name     string
 		packaged string
@@ -48,7 +48,7 @@ func TestRegistriesDisabled(t *testing.T) {
 	}
 }
 
-func TestLogindUnlockDisabled(t *testing.T) {
+func TestAdminPolicyOverridesPackagedOnLogindUnlock(t *testing.T) {
 	tests := []struct {
 		name     string
 		packaged string
@@ -92,7 +92,7 @@ var shellSwitchEnv = map[string]string{
 	"disable_settings_ipc_set": "DMS_POLICY_DISABLE_SETTINGS_IPC_SET",
 }
 
-func TestShellEnv(t *testing.T) {
+func TestShellEnvSwitchesFollowAdminThenPackagedPolicy(t *testing.T) {
 	tests := []struct {
 		name     string
 		packaged string
@@ -150,7 +150,7 @@ func TestShellEnvMalformedPolicyTurnsEverySwitchOnAndIgnoresLockSettings(t *test
 	assert.ElementsMatch(t, want, env)
 }
 
-func TestLockSettings(t *testing.T) {
+func TestLockSettingsMergePerKeyWithAdminPolicyWinning(t *testing.T) {
 	tests := []struct {
 		name     string
 		packaged string
@@ -197,7 +197,7 @@ func TestLockSettings(t *testing.T) {
 	}
 }
 
-func TestShellEnvLockSettings(t *testing.T) {
+func TestShellEnvCarriesTheMergedLockSettings(t *testing.T) {
 	fs := afero.NewMemMapFs()
 	require.NoError(t, afero.WriteFile(fs, PackagedPath, []byte(`{"lock_settings": {"lockBeforeSuspend": false, "acLockTimeout": 300}}`), 0o644))
 	require.NoError(t, afero.WriteFile(fs, AdminPath, []byte(`{"lock_settings": {"lockBeforeSuspend": true, "customPowerActionLock": "", "lockScreenShowWeather": false}}`), 0o644))
@@ -207,7 +207,7 @@ func TestShellEnvLockSettings(t *testing.T) {
 	assert.Contains(t, env, `DMS_POLICY_LOCK_SETTINGS={"acLockTimeout":300,"customPowerActionLock":"","lockBeforeSuspend":true}`)
 }
 
-func TestLockSettingBool(t *testing.T) {
+func TestLockSettingBoolIsSetOnlyForManagedBooleans(t *testing.T) {
 	on, off := true, false
 	tests := []struct {
 		name     string

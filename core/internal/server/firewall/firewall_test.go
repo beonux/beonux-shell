@@ -20,7 +20,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestRuleSpecValidate(t *testing.T) {
+func TestFirewallRulesWithUnsafeOrUnknownValuesAreRefused(t *testing.T) {
 	valid := []RuleSpec{
 		{Kind: KindService, Action: ActionDrop, Target: "Apache Full", Source: "10.0.0.0/8"},
 		{Kind: KindPort, Action: ActionAllow, Target: "6000-6007", Proto: ProtoTCP, Source: "fd00::1"},
@@ -48,7 +48,7 @@ func TestRuleSpecValidate(t *testing.T) {
 	}
 }
 
-func TestSpecItems(t *testing.T) {
+func TestARuleBecomesFirewalldServicesPortsOrRichRules(t *testing.T) {
 	tests := []struct {
 		spec RuleSpec
 		want []firewalldItem
@@ -69,7 +69,7 @@ func TestSpecItems(t *testing.T) {
 	}
 }
 
-func TestUFWArgs(t *testing.T) {
+func TestARuleBecomesTheMatchingUFWArguments(t *testing.T) {
 	tests := []struct {
 		spec RuleSpec
 		want []string
@@ -106,7 +106,7 @@ ufw allow out 443/tcp
 ufw route allow in on eth0 out on eth1
 `
 
-func TestParseUFWAdded(t *testing.T) {
+func TestUFWAddedRulesAreParsedAndUnknownOnesStayRaw(t *testing.T) {
 	assert.Equal(t, []Rule{
 		{ID: "allow 22/tcp", Kind: KindPort, Action: "allow", Target: "22", Proto: "tcp"},
 		{ID: "deny 6000:6007/udp", Kind: KindPort, Action: "drop", Target: "6000-6007", Proto: "udp"},
@@ -128,7 +128,7 @@ func TestParseUFWAdded(t *testing.T) {
 	assert.Empty(t, parseUFWAdded("Added user rules (see 'ufw status' for running firewall):\n(None)"))
 }
 
-func TestParseUFWFiles(t *testing.T) {
+func TestUFWAppsDefaultsAndEnabledStateAreRead(t *testing.T) {
 	assert.Equal(t, []string{"Apache Full", "OpenSSH"}, parseUFWApps("Available applications:\n  Apache Full\n  OpenSSH\n"))
 	assert.Equal(t, &Defaults{Incoming: "drop", Outgoing: "allow"},
 		parseUFWDefaults("IPV6=yes\nDEFAULT_INPUT_POLICY=\"DROP\"\nDEFAULT_OUTPUT_POLICY=\"ACCEPT\"\n"))
@@ -137,7 +137,7 @@ func TestParseUFWFiles(t *testing.T) {
 	assert.False(t, parseUFWEnabled("LOGLEVEL=low\n"))
 }
 
-func TestUFWDeleteArgs(t *testing.T) {
+func TestUFWDeleteKeepsQuotedWordsAndRefusesBadQuotes(t *testing.T) {
 	tests := []struct {
 		spec string
 		want []string
@@ -345,7 +345,7 @@ func TestSnapshotReadsRulesWhenAuthorized(t *testing.T) {
 	}, state.Zones[0].Rules)
 }
 
-func TestParseRichRule(t *testing.T) {
+func TestFirewalldRichRulesAreParsedAndUnknownOnesStayRaw(t *testing.T) {
 	tests := []struct {
 		rich string
 		want Rule
@@ -383,7 +383,7 @@ func TestParseRichRule(t *testing.T) {
 	}
 }
 
-func TestFirewalldWrites(t *testing.T) {
+func TestFirewalldWritesRulesOnlyAfterAuthorizing(t *testing.T) {
 	spec := RuleSpec{Kind: KindService, Action: ActionAllow, Target: "ssh"}
 	permanent := firewalldConfigZone + ".addService"
 	runtime := firewalldZoneIface + ".addService"
@@ -424,7 +424,7 @@ func TestFirewalldWrites(t *testing.T) {
 	})
 }
 
-func TestItemFromID(t *testing.T) {
+func TestAFirewalldRuleIDBecomesItsItemAndABadOneFails(t *testing.T) {
 	item, err := itemFromID(`raw:rule service name="ftp:x" drop`)
 	require.NoError(t, err)
 	assert.Equal(t, firewalldItem{kind: KindRaw, value: `rule service name="ftp:x" drop`}, item)
@@ -432,7 +432,7 @@ func TestItemFromID(t *testing.T) {
 	assert.Error(t, err)
 }
 
-func TestSetInterfaceZone(t *testing.T) {
+func TestMovingAnInterfaceLeavesTheOldZoneAndReturnsOnFailure(t *testing.T) {
 	t.Run("leaves the old permanent zone before joining the new one", func(t *testing.T) {
 		bus := &fakeBus{running: true, authorized: true}
 		require.NoError(t, (&firewalldBackend{bus: bus}).SetInterfaceZone("eno1", "public"))
@@ -526,7 +526,7 @@ func TestFirewalldCloseEndsOpenPrompt(t *testing.T) {
 	assert.ErrorIs(t, <-result, ErrAuthDismissed)
 }
 
-func TestInstalledFindsSbinOutsidePath(t *testing.T) {
+func TestUFWIsFoundInSbinOutsideThePath(t *testing.T) {
 	sbin := t.TempDir()
 	require.NoError(t, os.WriteFile(filepath.Join(sbin, "ufw"), []byte("#!/bin/sh\n"), 0o755))
 	t.Setenv("PATH", "")
@@ -556,7 +556,7 @@ func (f *fakeBackend) Snapshot() (State, error) {
 	return State{Backend: f.name, Active: f.running}, nil
 }
 
-func TestBackendSelection(t *testing.T) {
+func TestFirewalldWinsWhenRunningAndTwoRunningFirewallsConflict(t *testing.T) {
 	tests := []struct {
 		name         string
 		fw, ufw      *fakeBackend
@@ -574,7 +574,7 @@ func TestBackendSelection(t *testing.T) {
 			if tt.ufw != nil {
 				ufw = tt.ufw
 			}
-			state := newManager(tt.fw, ufw).GetState()
+			state := newManager(tt.fw, ufw).State()
 			assert.Equal(t, tt.wantBackend, state.Backend)
 			assert.Equal(t, tt.wantConflict, state.Conflict)
 		})
@@ -586,7 +586,7 @@ type idleHelper struct{}
 func (idleHelper) Call(string, map[string]any, any) error { return nil }
 func (idleHelper) Close()                                 {}
 
-func TestHelperLifetime(t *testing.T) {
+func TestOnlyWritesExtendTheUFWHelperLifeUpToACap(t *testing.T) {
 	unlocked := func(t *testing.T) *ufwBackend {
 		b := &ufwBackend{startHelp: func(context.Context) (ufwHelper, error) { return idleHelper{}, nil }, notify: func() {}}
 		require.NoError(t, b.Unlock())
@@ -637,7 +637,7 @@ func TestHelperLifetime(t *testing.T) {
 	})
 }
 
-func TestHandleSetInterfaceZone(t *testing.T) {
+func TestSettingAnInterfaceZoneNeedsBothAnInterfaceAndAZone(t *testing.T) {
 	backend := &fakeBackend{name: BackendFirewalld, running: true}
 	manager := newManager(backend, nil)
 	call := func(params map[string]any) ipc.Response[json.RawMessage] {
@@ -769,12 +769,12 @@ func TestUFWReadFailureIsNotLocked(t *testing.T) {
 	helper := &scriptedHelper{status: "Status: active\n", stateErr: errors.New("ufw exploded")}
 	b := newUnlockedUFW(t, helper, "ENABLED=yes\n")
 
-	state := newManager(nil, b).GetState()
+	state := newManager(nil, b).State()
 	assert.False(t, state.Locked)
 	assert.Equal(t, "ufw exploded", state.Error)
 
 	helper.stateErr = errHelperGone
-	state = newManager(nil, b).GetState()
+	state = newManager(nil, b).State()
 	assert.True(t, state.Locked)
 	assert.Empty(t, state.Error)
 }
@@ -806,7 +806,7 @@ func TestUFWUnlockGivesUpOnAbandonedPrompt(t *testing.T) {
 	})
 }
 
-func TestUFWUnlockFinishingAfterClose(t *testing.T) {
+func TestClosingUFWStopsAnUnlockThatFinishesLate(t *testing.T) {
 	helper := &closeCountingHelper{}
 	entered, release := make(chan struct{}), make(chan struct{})
 	var promptCtx context.Context
@@ -829,7 +829,7 @@ func TestUFWUnlockFinishingAfterClose(t *testing.T) {
 	assert.ErrorIs(t, b.call("state", nil, nil), errHelperLocked)
 }
 
-func TestZoneManagement(t *testing.T) {
+func TestOnlyFreeCustomFirewalldZonesAreRenamedOrRemoved(t *testing.T) {
 	const (
 		add    = firewalldConfig + ".addZone2"
 		rename = firewalldConfigZone + ".rename"
@@ -900,7 +900,7 @@ func TestZoneManagement(t *testing.T) {
 	})
 }
 
-func TestFirewalldUpdateRule(t *testing.T) {
+func TestUpdatingAFirewalldRuleRestoresTheOldOneOnFailure(t *testing.T) {
 	const (
 		removeService = firewalldConfigZone + ".removeService"
 		addService    = firewalldConfigZone + ".addService"
@@ -943,7 +943,7 @@ func (b *unkeptBus) Authorized(_ context.Context, _ string, interactive bool) (b
 	return interactive, nil
 }
 
-func TestFirewalldUnlockWithoutKeptAuthorization(t *testing.T) {
+func TestFirewalldStaysLockedWhenAuthorizationIsNotKept(t *testing.T) {
 	bus := &unkeptBus{fakeBus{running: true}}
 	backend := &firewalldBackend{bus: bus}
 

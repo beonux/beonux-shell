@@ -11,15 +11,15 @@ SettingsCard {
     property var outputData: null
     readonly property bool isDisabled: {
         void (DisplayConfigState.pendingNiriChanges);
-        return DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "disabled", false);
+        return DisplayConfigState.niriSetting(root.outputData, root.outputName, "disabled", false);
     }
     readonly property bool leaseRequested: {
         void (DisplayConfigState.pendingNiriChanges);
-        return DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "drmLease", false);
+        return DisplayConfigState.niriSetting(root.outputData, root.outputName, "drmLease", false);
     }
     readonly property var hotCornersData: {
         void (DisplayConfigState.pendingNiriChanges);
-        return DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "hotCorners", null);
+        return DisplayConfigState.niriSetting(root.outputData, root.outputName, "hotCorners", null);
     }
 
     title: I18n.tr("Compositor", "noun, wayland compositor, section title and launcher logo option fallback")
@@ -39,7 +39,7 @@ SettingsCard {
         settingKey: "displayNiriFocusAtStartup"
         text: I18n.tr("Focus at startup")
         enabled: !root.isDisabled
-        checked: DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "focusAtStartup", false)
+        checked: DisplayConfigState.niriSetting(root.outputData, root.outputName, "focusAtStartup", false)
         onToggled: checked => DisplayConfigState.setNiriSetting(root.outputData, root.outputName, "focusAtStartup", checked)
     }
 
@@ -60,7 +60,7 @@ SettingsCard {
         text: I18n.tr("Max bits per channel", "niri output dropdown, max-bpc sent to the display")
         description: I18n.tr("Lower only if a mode fails for lack of bandwidth")
         currentValue: {
-            const value = DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "maxBpc", null);
+            const value = DisplayConfigState.niriSetting(root.outputData, root.outputName, "maxBpc", null);
             return depths.includes(value) ? value.toString() : I18n.tr("Default");
         }
         options: [I18n.tr("Default")].concat(depths.map(d => d.toString()))
@@ -152,13 +152,13 @@ SettingsCard {
                     width: (parent.width - parent.spacing) / 2
                     placeholderText: I18n.tr("Inherit", "inherit from global setting")
                     text: {
-                        const layout = DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "layout", null);
+                        const layout = DisplayConfigState.niriSetting(root.outputData, root.outputName, "layout", null);
                         if (layout?.gaps === undefined)
                             return "";
                         return layout.gaps.toString();
                     }
                     onEditingFinished: {
-                        const layout = DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "layout", {}) || {};
+                        const layout = DisplayConfigState.niriSetting(root.outputData, root.outputName, "layout", {}) || {};
                         const trimmed = text.trim();
                         if (!trimmed) {
                             delete layout.gaps;
@@ -180,7 +180,7 @@ SettingsCard {
                     width: (parent.width - parent.spacing) / 2
                     placeholderText: I18n.tr("Inherit", "inherit from global setting")
                     text: {
-                        const layout = DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "layout", null);
+                        const layout = DisplayConfigState.niriSetting(root.outputData, root.outputName, "layout", null);
                         if (!layout?.defaultColumnWidth)
                             return "";
                         if (layout.defaultColumnWidth.type !== "proportion")
@@ -189,7 +189,7 @@ SettingsCard {
                         return parseFloat(percent.toFixed(4)).toString();
                     }
                     onEditingFinished: {
-                        const layout = DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "layout", {}) || {};
+                        const layout = DisplayConfigState.niriSetting(root.outputData, root.outputName, "layout", {}) || {};
                         const trimmed = text.trim().replace("%", "");
                         if (!trimmed) {
                             delete layout.defaultColumnWidth;
@@ -216,14 +216,14 @@ SettingsCard {
                 width: parent.width
                 placeholderText: I18n.tr("Inherit", "inherit from global setting")
                 text: {
-                    const layout = DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "layout", null);
+                    const layout = DisplayConfigState.niriSetting(root.outputData, root.outputName, "layout", null);
                     const presets = layout?.presetColumnWidths || [];
                     if (presets.length === 0)
                         return "";
                     return presets.filter(p => p.type === "proportion").map(p => parseFloat((p.value * 100).toFixed(4))).join(", ");
                 }
                 onEditingFinished: {
-                    const layout = DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "layout", {}) || {};
+                    const layout = DisplayConfigState.niriSetting(root.outputData, root.outputName, "layout", {}) || {};
                     const trimmed = text.trim();
                     if (!trimmed) {
                         delete layout.presetColumnWidths;
@@ -257,10 +257,10 @@ SettingsCard {
         settingKey: "displayNiriCenterColumn"
         text: I18n.tr("Center single column")
         enabled: !root.isDisabled
-        property var layoutData: DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "layout", null)
+        property var layoutData: DisplayConfigState.niriSetting(root.outputData, root.outputName, "layout", null)
         checked: layoutData?.alwaysCenterSingleColumn ?? false
         onToggled: checked => {
-            const layout = DisplayConfigState.getNiriSetting(root.outputData, root.outputName, "layout", {}) || {};
+            const layout = DisplayConfigState.niriSetting(root.outputData, root.outputName, "layout", {}) || {};
             if (checked) {
                 layout.alwaysCenterSingleColumn = true;
             } else {

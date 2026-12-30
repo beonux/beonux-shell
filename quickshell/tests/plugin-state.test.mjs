@@ -40,7 +40,7 @@ function service() {
 
 test("the first state save after a plugin reload reaches disk", () => {
     const { context, disk } = service();
-    const path = context.getPluginStatePath("fixture");
+    const path = context.pluginStatePath("fixture");
     for (const existing of [false, true]) {
         disk.clear();
         context._stateCache = {};
@@ -55,4 +55,16 @@ test("the first state save after a plugin reload reaches disk", () => {
         context._flushDirtyStates();
         assert.equal(JSON.parse(disk.get(path)).count, 2);
     }
+});
+
+test("a plugin shows its own pictures, and no server is asked for others", () => {
+    const service = readFileSync(new URL("../Services/PluginService.qml", import.meta.url), "utf8");
+    const picture = name => new Function("plugin", service.match(new RegExp(`function ${name}\\(plugin\\) \\{([\\s\\S]*?)\\n    \\}`))[1]);
+    assert.equal(picture("previewUrl")({ id: "clock", previewUrl: "p", screenshot: "s" }), "p");
+    assert.equal(picture("thumbUrl")({ id: "clock", screenshot: "s" }), "s");
+    for (const name of ["previewUrl", "thumbUrl"])
+        for (const plugin of [{ id: "clock" }, null])
+            assert.equal(picture(name)(plugin), "");
+    const site = readFileSync(new URL("../Common/Site.qml", import.meta.url), "utf8");
+    assert.doesNotMatch(site, /updates\.beonux\.org/);
 });

@@ -43,7 +43,7 @@ func (m *mockNetConn) Close() error {
 
 func (m *mockNetConn) SetWriteDeadline(t time.Time) error { return nil }
 
-func TestHandleSetLockBeforeSuspend(t *testing.T) {
+func TestAPolicyManagedLockBeforeSuspendRefusesOtherValues(t *testing.T) {
 	on, off := true, false
 	tests := []struct {
 		name    string
@@ -79,7 +79,7 @@ func TestHandleSetLockBeforeSuspend(t *testing.T) {
 	}
 }
 
-func TestHandleSetSleepInhibitorEnabled(t *testing.T) {
+func TestAPolicyManagedSleepInhibitorRefusesOtherValues(t *testing.T) {
 	on, off := true, false
 	tests := []struct {
 		name    string

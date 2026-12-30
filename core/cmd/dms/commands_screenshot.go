@@ -312,7 +312,7 @@ func applyScreenshotSettings(data []byte, flags *pflag.FlagSet) {
 	setBool("annotate", s.Annotate, false)
 }
 
-func getScreenshotConfig(mode screenshot.Mode) screenshot.Config {
+func screenshotConfig(mode screenshot.Mode) screenshot.Config {
 	config := screenshot.DefaultConfig()
 	config.Mode = mode
 	config.OutputName = ssOutputName
@@ -589,7 +589,7 @@ func deliverScreenshot(config screenshot.Config, result *screenshot.CaptureResul
 	if config.SaveFile {
 		outputDir := config.OutputDir
 		if outputDir == "" {
-			outputDir = screenshot.GetOutputDir()
+			outputDir = screenshot.OutputDir()
 		}
 
 		filename := config.Filename
@@ -753,7 +753,7 @@ func bufferToRGBAThumbnail(buf *screenshot.ShmBuffer, maxSize int, pixelFormat u
 }
 
 func runScreenshotRegion(cmd *cobra.Command, args []string) {
-	config := getScreenshotConfig(screenshot.ModeRegion)
+	config := screenshotConfig(screenshot.ModeRegion)
 	// Piped and geometry output have no editor step.
 	if hasEditorStep(config) {
 		runScreenshotDraw(cmd, args)
@@ -763,18 +763,18 @@ func runScreenshotRegion(cmd *cobra.Command, args []string) {
 }
 
 func runScreenshotScroll(cmd *cobra.Command, args []string) {
-	config := getScreenshotConfig(screenshot.ModeScroll)
+	config := screenshotConfig(screenshot.ModeScroll)
 	config.IntervalMs = min(max(ssScrollInterval, 30), 1000)
 	runScreenshot(config)
 }
 
 func runScreenshotFull(cmd *cobra.Command, args []string) {
-	config := getScreenshotConfig(screenshot.ModeFullScreen)
+	config := screenshotConfig(screenshot.ModeFullScreen)
 	runScreenshot(config)
 }
 
 func runScreenshotAll(cmd *cobra.Command, args []string) {
-	config := getScreenshotConfig(screenshot.ModeAllScreens)
+	config := screenshotConfig(screenshot.ModeAllScreens)
 	runScreenshot(config)
 }
 
@@ -786,22 +786,22 @@ func runScreenshotOutput(cmd *cobra.Command, args []string) {
 		fmt.Fprintln(os.Stderr, "Error: output name required (use -o or provide as argument)")
 		os.Exit(1)
 	}
-	config := getScreenshotConfig(screenshot.ModeOutput)
+	config := screenshotConfig(screenshot.ModeOutput)
 	runScreenshot(config)
 }
 
 func runScreenshotLast(cmd *cobra.Command, args []string) {
-	config := getScreenshotConfig(screenshot.ModeLastRegion)
+	config := screenshotConfig(screenshot.ModeLastRegion)
 	runScreenshot(config)
 }
 
 func runScreenshotWindow(cmd *cobra.Command, args []string) {
-	config := getScreenshotConfig(screenshot.ModeWindow)
+	config := screenshotConfig(screenshot.ModeWindow)
 	runScreenshot(config)
 }
 
 func runScreenshotDraw(cmd *cobra.Command, args []string) {
-	config := getScreenshotConfig(screenshot.ModeRegion)
+	config := screenshotConfig(screenshot.ModeRegion)
 	switch {
 	case config.Stdout || config.Geometry || ssJSON:
 		fmt.Fprintln(os.Stderr, "Error: draw does not support --stdout, --geometry or --json")
@@ -835,7 +835,7 @@ func openDrawOverlay(config screenshot.Config) error {
 func callDrawOverlay(pid int, function string, config screenshot.Config, image string, finishFlags ...string) error {
 	outputDir := config.OutputDir
 	if outputDir == "" {
-		outputDir = screenshot.GetOutputDir()
+		outputDir = screenshot.OutputDir()
 	}
 	// `finish` runs from the shell, which shares neither this working directory nor its environment.
 	outputDir, err := filepath.Abs(outputDir)
@@ -872,7 +872,7 @@ func callDrawOverlay(pid int, function string, config screenshot.Config, image s
 }
 
 func runScreenshotFinish(cmd *cobra.Command, args []string) {
-	config := getScreenshotConfig(screenshot.ModeRegion)
+	config := screenshotConfig(screenshot.ModeRegion)
 	switch args[0] {
 	case "confirm":
 	case "copy":

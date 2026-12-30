@@ -42,7 +42,7 @@ func TestRepeatedFetchesReuseOneConnection(t *testing.T) {
 	require.Equal(t, conns[0], conns[2])
 }
 
-func TestBytesConditionalMaxBytes(t *testing.T) {
+func TestConditionalFetchRefusesABodyOverMaxBytes(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Write(make([]byte, 2048))
 	}))

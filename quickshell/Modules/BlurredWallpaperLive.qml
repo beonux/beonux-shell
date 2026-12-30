@@ -14,7 +14,7 @@ Item {
     required property string screenName
     required property size blurTextureSize
 
-    readonly property string activeFillMode: SessionData.getMonitorWallpaperFillMode(root.screenName)
+    readonly property string activeFillMode: SessionData.monitorWallpaperFillMode(root.screenName)
     readonly property bool currentFailed: currentWallpaper.status === Image.Error
     readonly property bool displayableNow: currentWallpaper.readyForDisplay || currentWallpaper.status === Image.Error
     readonly property bool stable: isInitialized && !effectActive && !transitionAnimation.running && !transitionDelayTimer.running && currentWallpaper.readyForDisplay && currentWallpaper.source.toString() === wallpaperSource && !nextWallpaper.source.toString()
@@ -137,7 +137,7 @@ Item {
         readonly property var wallpaperPos: {
             SessionData.wallpaperPositions;
             SessionData.perMonitorWallpaper;
-            return SessionData.getWallpaperPosition(root.screenName, currentPath);
+            return SessionData.wallpaperPositionFor(root.screenName, currentPath);
         }
 
         anchors.fill: parent
@@ -185,7 +185,7 @@ Item {
         readonly property var wallpaperPos: {
             SessionData.wallpaperPositions;
             SessionData.perMonitorWallpaper;
-            return SessionData.getWallpaperPosition(root.screenName, nextPath);
+            return SessionData.wallpaperPositionFor(root.screenName, nextPath);
         }
 
         anchors.fill: parent

@@ -40,19 +40,19 @@ func NewOpenSUSEDistribution(config DistroConfig, logChan chan<- string) *OpenSU
 	}
 }
 
-func (o *OpenSUSEDistribution) GetID() string {
+func (o *OpenSUSEDistribution) ID() string {
 	return o.config.ID
 }
 
-func (o *OpenSUSEDistribution) GetColorHex() string {
+func (o *OpenSUSEDistribution) ColorHex() string {
 	return o.config.ColorHex
 }
 
-func (o *OpenSUSEDistribution) GetFamily() DistroFamily {
+func (o *OpenSUSEDistribution) Family() DistroFamily {
 	return o.config.Family
 }
 
-func (o *OpenSUSEDistribution) GetPackageManager() PackageManagerType {
+func (o *OpenSUSEDistribution) PackageManager() PackageManagerType {
 	return PackageManagerZypper
 }
 
@@ -175,7 +175,7 @@ func (o *OpenSUSEDistribution) ApplyRepoMoves(ctx context.Context, moves []RepoM
 }
 
 func (o *OpenSUSEDistribution) RepoMoveCommands(moves []RepoMove) []string {
-	osInfo, err := GetOSInfo()
+	osInfo, err := ReadOSInfo()
 	if err != nil {
 		osInfo = &OSInfo{}
 	}
@@ -271,11 +271,11 @@ func obsZypperRepoURL(repo, dist string) string {
 	return obsBaseURL(repo, dist) + "/" + repo + ".repo"
 }
 
-func (o *OpenSUSEDistribution) GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping {
-	return o.GetPackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
+func (o *OpenSUSEDistribution) PackageMapping(wm deps.WindowManager) map[string]PackageMapping {
+	return o.PackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
 }
 
-func (o *OpenSUSEDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+func (o *OpenSUSEDistribution) PackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
 	packages := map[string]PackageMapping{
 		// Standard zypper packages
 		"git":                    {Name: "git", Repository: RepoTypeSystem},
@@ -285,7 +285,7 @@ func (o *OpenSUSEDistribution) GetPackageMappingWithVariants(wm deps.WindowManag
 		"accountsservice":        {Name: "accountsservice", Repository: RepoTypeSystem},
 
 		// DMS packages from OBS
-		"dms (Dux Shell)": o.getDmsMapping(variants["dms (Dux Shell)"]),
+		"dms (Dux Shell)": o.dmsMapping(variants["dms (Dux Shell)"]),
 		"dux-qt-runtime":  variantMapping("libdux-qt-runtime0", variants["dux-qt-runtime"], RepoTypeOBS, obsDeps),
 		"dux-greeter":     variantMapping("dux-greeter", variants["dux-greeter"], RepoTypeOBS, obsDeps),
 		"ghostty":         {Name: "ghostty", Repository: RepoTypeOBS, RepoURL: obsDeps},
@@ -304,28 +304,28 @@ func (o *OpenSUSEDistribution) GetPackageMappingWithVariants(wm deps.WindowManag
 	case deps.WindowManagerNiri:
 		// Niri stable has native package support on openSUSE
 		niriVariant := variants["niri"]
-		packages["niri"] = o.getNiriMapping(niriVariant)
-		packages["xwayland-satellite"] = o.getXwaylandSatelliteMapping(niriVariant)
+		packages["niri"] = o.niriMapping(niriVariant)
+		packages["xwayland-satellite"] = o.xwaylandSatelliteMapping(niriVariant)
 	}
 
 	return packages
 }
 
-func (o *OpenSUSEDistribution) getDmsMapping(variant deps.PackageVariant) PackageMapping {
+func (o *OpenSUSEDistribution) dmsMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dms-git", Repository: RepoTypeOBS, RepoURL: obsDMSGit}
 	}
 	return PackageMapping{Name: "dms", Repository: RepoTypeOBS, RepoURL: obsDMS}
 }
 
-func (o *OpenSUSEDistribution) getNiriMapping(variant deps.PackageVariant) PackageMapping {
+func (o *OpenSUSEDistribution) niriMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "niri-git", Repository: RepoTypeOBS, RepoURL: obsDeps}
 	}
 	return PackageMapping{Name: "niri", Repository: RepoTypeSystem}
 }
 
-func (o *OpenSUSEDistribution) getXwaylandSatelliteMapping(variant deps.PackageVariant) PackageMapping {
+func (o *OpenSUSEDistribution) xwaylandSatelliteMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "xwayland-satellite-git", Repository: RepoTypeOBS, RepoURL: obsDeps}
 	}
@@ -360,12 +360,12 @@ func (o *OpenSUSEDistribution) detectAccountsService() deps.Dependency {
 	}
 }
 
-func (o *OpenSUSEDistribution) getPrerequisites() []string {
+func (o *OpenSUSEDistribution) prerequisites() []string {
 	return []string{}
 }
 
 func (o *OpenSUSEDistribution) InstallPrerequisites(ctx context.Context, sudoPassword string, progressChan chan<- InstallProgressMsg) error {
-	prerequisites := o.getPrerequisites()
+	prerequisites := o.prerequisites()
 	var missingPkgs []string
 
 	progressChan <- InstallProgressMsg{
@@ -548,7 +548,7 @@ func (o *OpenSUSEDistribution) categorizePackages(dependencies []deps.Dependency
 		variantMap[dep.Name] = dep.Variant
 	}
 
-	packageMap := o.GetPackageMappingWithVariants(wm, variantMap)
+	packageMap := o.PackageMappingWithVariants(wm, variantMap)
 
 	for _, dep := range dependencies {
 		if disabledFlags[dep.Name] {
@@ -612,7 +612,7 @@ func (o *OpenSUSEDistribution) extractPackageNames(packages []PackageMapping) []
 func (o *OpenSUSEDistribution) enableOBSRepos(ctx context.Context, obsPkgs []PackageMapping, sudoPassword string, progressChan chan<- InstallProgressMsg) error {
 	enabledRepos := make(map[string]bool)
 
-	osInfo, err := GetOSInfo()
+	osInfo, err := ReadOSInfo()
 	if err != nil {
 		return fmt.Errorf("failed to get OS info: %w", err)
 	}

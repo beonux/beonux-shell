@@ -90,7 +90,7 @@ func TestSunTimesUseLocalCalendarDay(t *testing.T) {
 // Crossing UTC midnight is not an astronomical event, so the times for one local
 // day must not change when it happens. Before the fix an eastern zone got
 // yesterday's times until 08:00 local and jumped to today's on the hour.
-func TestSunTimesStableAcrossUTCMidnight(t *testing.T) {
+func TestSunTimesStayStableAcrossUTCMidnight(t *testing.T) {
 	const lat, lon = 25.0399353, 102.7169061
 	east := time.FixedZone("UTC+8", 8*60*60)
 
@@ -117,7 +117,7 @@ func TestSunTimesStableAcrossUTCMidnight(t *testing.T) {
 }
 
 // A caller whose date is already in UTC must be unaffected by the change.
-func TestSunTimesUnchangedForUTCCallers(t *testing.T) {
+func TestSunTimesKeepTheSameDayForUTCCallers(t *testing.T) {
 	const lat, lon = 51.5074, -0.1278
 	date := time.Date(2024, 12, 21, 12, 0, 0, 0, time.UTC)
 

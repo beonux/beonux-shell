@@ -131,7 +131,7 @@ Item {
             variants = [];
             return;
         }
-        pluginData = SettingsData.getPluginSettingsForPlugin(pluginId);
+        pluginData = SettingsData.pluginSettingsForPlugin(pluginId);
         variants = pluginService.getPluginVariants(pluginId);
     }
 
@@ -398,7 +398,7 @@ Item {
         const screen = parentScreen || Screen;
         const position = barConfig?.position ?? (isVertical ? 2 : 0);
         return {
-            trigger: SettingsData.getPopupTriggerPosition(pill.visualContent.mapToItem(null, 0, 0), screen, barThickness, pill.visualWidth, barSpacing, position, barConfig),
+            trigger: SettingsData.popupTriggerPosition(pill.visualContent.mapToItem(null, 0, 0), screen, barThickness, pill.visualWidth, barSpacing, position, barConfig),
             screen,
             section,
             position,

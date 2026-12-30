@@ -202,12 +202,12 @@ FocusScope {
         }, function () {});
     }
 
-    function getEntryPreview(entry) {
-        return ClipboardService.getEntryPreview(entry);
+    function entryPreviewFor(entry) {
+        return ClipboardService.entryPreviewFor(entry);
     }
 
-    function getEntryType(entry) {
-        return ClipboardService.getEntryType(entry);
+    function entryTypeFor(entry) {
+        return ClipboardService.entryTypeFor(entry);
     }
 
     function updateFilteredModel() {

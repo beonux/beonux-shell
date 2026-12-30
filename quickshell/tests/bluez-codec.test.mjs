@@ -167,7 +167,7 @@ test("set mode matches a profile by index, name or untranslated codec literal", 
 });
 
 test("a codec is identified from its description in any locale", () => {
-    const context = methods(["codecMap", "codecAliases", "codecInfoFromDescription", "getCodecInfo"]);
+    const context = methods(["codecMap", "codecAliases", "codecInfoFromDescription", "codecInfo"]);
     const info = description => context.codecInfoFromDescription(description);
     assert.equal(info("高保真回放 (A2DP 信宿, 编码 LHDC v5)").name, "LHDC v5");
     assert.equal(info("Korkealaatuinen toisto (A2DP-kohde, LHDC v5-koodekki)").name, "LHDC v5");
@@ -186,7 +186,7 @@ test("a codec is identified from its description in any locale", () => {
 });
 
 test("a CODEC line carries the profile index and the codec read from the description", () => {
-    const context = methods(["codecMap", "codecAliases", "codecInfoFromDescription", "codecLabelFromProfile", "getCodecInfo", "parseCodecLine"]);
+    const context = methods(["codecMap", "codecAliases", "codecInfoFromDescription", "codecLabelFromProfile", "codecInfo", "parseCodecLine"]);
     const entry = context.parseCodecLine("CODEC\t3\ta2dp-sink\t高保真回放 (A2DP 信宿, 编码 LHDC v5)\t1");
     assert.equal(entry.name, "LHDC v5");
     assert.equal(entry.profile, "a2dp-sink");
@@ -212,7 +212,7 @@ test("a CODEC line carries the profile index and the codec read from the descrip
     assert.equal(headsetUnknown.profile, "headset-head-unit");
 });
 test("an unknown active PipeWire profile preserves choices but defers current codec to BlueZ", () => {
-    const context = methods(["refreshDeviceCodec", "getAvailableCodecs", "invalidateCodecQuery", "codecQueryIsCurrent"]);
+    const context = methods(["refreshDeviceCodec", "loadAvailableCodecs", "invalidateCodecQuery", "codecQueryIsCurrent"]);
     const device = { connected: true, address: "AA:BB" };
     const pipewire = [{ name: "Unknown", profile: "a2dp-sink", index: 3 }];
     const bluez = [{ name: "LHDC v5" }];
@@ -233,7 +233,7 @@ test("an unknown active PipeWire profile preserves choices but defers current co
     };
     context.refreshDeviceCodec(device);
     assert.deepEqual(updates, ["LHDC v5"]);
-    context.getAvailableCodecs(device, (codecs, current, currentIndex) => {
+    context.loadAvailableCodecs(device, (codecs, current, currentIndex) => {
         assert.equal(codecs, pipewire);
         assert.equal(current, "LHDC v5");
         assert.equal(currentIndex, 3);
@@ -243,7 +243,7 @@ test("an unknown active PipeWire profile preserves choices but defers current co
     context.root.queryBluezCodecState = (_device, callback) => callback([], "");
     context.refreshDeviceCodec(device);
     assert.deepEqual(updates, ["LHDC v5", "Unknown"]);
-    context.getAvailableCodecs(device, (codecs, current, currentIndex) => {
+    context.loadAvailableCodecs(device, (codecs, current, currentIndex) => {
         assert.equal(codecs, pipewire);
         assert.equal(current, "Unknown");
         assert.equal(currentIndex, 3);
@@ -251,12 +251,12 @@ test("an unknown active PipeWire profile preserves choices but defers current co
     context.root.queryBluezCodecState = (_device, callback) => callback([], "VENDOR");
     context.refreshDeviceCodec(device);
     assert.equal(updates.at(-1), "Unknown");
-    context.getAvailableCodecs(device, (codecs, current) => {
+    context.loadAvailableCodecs(device, (codecs, current) => {
         assert.equal(codecs, pipewire);
         assert.equal(current, "Unknown");
     });
     context.root.dbusBridgeAvailable = false;
-    context.getAvailableCodecs(device, (codecs, current) => {
+    context.loadAvailableCodecs(device, (codecs, current) => {
         assert.equal(codecs, pipewire);
         assert.equal(current, "Unknown");
     });
@@ -363,7 +363,7 @@ test("a disconnected device cannot receive a late BlueZ codec", () => {
 });
 
 test("known PipeWire codec does not query BlueZ again", () => {
-    const context = methods(["refreshDeviceCodec", "getAvailableCodecs", "invalidateCodecQuery", "codecQueryIsCurrent"]);
+    const context = methods(["refreshDeviceCodec", "loadAvailableCodecs", "invalidateCodecQuery", "codecQueryIsCurrent"]);
     const device = { connected: true, address: "AA:BB" };
     const pipewire = [{ name: "LHDC v5", index: 3 }];
     const updates = [];
@@ -381,7 +381,7 @@ test("known PipeWire codec does not query BlueZ again", () => {
     };
     context.refreshDeviceCodec(device);
     assert.deepEqual(updates, ["LHDC v5"]);
-    context.getAvailableCodecs(device, (codecs, current) => {
+    context.loadAvailableCodecs(device, (codecs, current) => {
         assert.equal(codecs, pipewire);
         assert.equal(current, "LHDC v5");
     });
@@ -405,9 +405,9 @@ test("vendor codecs are read from the BlueZ configuration bytes", () => {
 });
 
 test("LHDC codecs carry a name, description and category", () => {
-    const context = methods(["codecMap", "getCodecInfo", "codecCategory", "codecNameFromProfile"]);
-    const v5 = context.getCodecInfo("LHDC_V5");
-    assert.equal(context.getCodecInfo("lhdc-v5").name, "LHDC v5");
+    const context = methods(["codecMap", "codecInfo", "codecCategory", "codecNameFromProfile"]);
+    const v5 = context.codecInfo("LHDC_V5");
+    assert.equal(context.codecInfo("lhdc-v5").name, "LHDC v5");
     assert.equal(context.codecCategory(v5.name, "a2dp-sink"), "media");
     assert.equal(context.codecCategory(v5.name, "headset-head-unit"), "call");
     assert.equal(context.codecNameFromProfile("a2dp-sink"), "");

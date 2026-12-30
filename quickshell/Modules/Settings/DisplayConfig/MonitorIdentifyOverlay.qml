@@ -12,7 +12,7 @@ Variants {
 
         required property var modelData
         readonly property var outputData: DisplayConfigState.allOutputs[screen.name]
-        readonly property string displayName: DisplayConfigState.getOutputDisplayName(outputData, screen.name)
+        readonly property string displayName: DisplayConfigState.outputDisplayName(outputData, screen.name)
 
         screen: modelData
         visible: true
@@ -66,7 +66,7 @@ Variants {
                     id: identifyLabel
                     anchors.centerIn: parent
                     text: {
-                        const phys = DisplayConfigState.getPhysicalSize(identifyWindow.outputData);
+                        const phys = DisplayConfigState.physicalSizeFor(identifyWindow.outputData);
                         const res = phys.w + "x" + phys.h;
                         if (identifyWindow.displayName === identifyWindow.screen.name)
                             return identifyWindow.displayName + "  •  " + res;

@@ -80,7 +80,7 @@ Singleton {
             component: "qs.Modules.BuiltinDesktopPlugins.DesktopClockWidget",
             settingsComponent: "qs.Modules.Settings.DesktopWidgetSettings.ClockSettings",
             greeter: true,
-            defaultConfig: getDefaultClockConfig(),
+            defaultConfig: defaultClockConfig(),
             defaultSize: {
                 width: 280,
                 height: 180
@@ -95,7 +95,7 @@ Singleton {
             type: "builtin",
             component: "qs.Modules.BuiltinDesktopPlugins.SystemMonitorWidget",
             settingsComponent: "qs.Modules.Settings.DesktopWidgetSettings.SystemMonitorSettings",
-            defaultConfig: getDefaultSystemMonitorConfig(),
+            defaultConfig: defaultSystemMonitorConfig(),
             defaultSize: {
                 width: 320,
                 height: 480
@@ -140,7 +140,7 @@ Singleton {
         });
     }
 
-    function getDefaultClockConfig() {
+    function defaultClockConfig() {
         return {
             style: "analog",
             transparency: 0.8,
@@ -153,7 +153,7 @@ Singleton {
         };
     }
 
-    function getDefaultSystemMonitorConfig() {
+    function defaultSystemMonitorConfig() {
         return Object.assign(SysmonCatalog.defaultDesktopConfig(), {
             transparency: 0.8,
             colorMode: "primary",
@@ -184,20 +184,21 @@ Singleton {
         registryChanged();
     }
 
+    // Name asked for by plugins
     function getWidget(widgetType) {
         return registeredWidgets[widgetType] ?? null;
     }
 
-    function getDefaultConfig(widgetType) {
+    function defaultConfigFor(widgetType) {
         const widget = getWidget(widgetType);
         if (!widget)
             return {};
 
         switch (widgetType) {
         case "desktopClock":
-            return getDefaultClockConfig();
+            return defaultClockConfig();
         case "systemMonitor":
-            return getDefaultSystemMonitorConfig();
+            return defaultSystemMonitorConfig();
         }
         return JSON.parse(JSON.stringify(widget.defaultConfig ?? {}));
     }
@@ -208,7 +209,7 @@ Singleton {
         return !!screen && SettingsData.isScreenInPreferences(screen, prefs);
     }
 
-    function getDefaultSize(widgetType) {
+    function defaultSizeFor(widgetType) {
         const widget = getWidget(widgetType);
         return widget?.defaultSize ?? {
             width: 200,
@@ -278,37 +279,37 @@ Singleton {
         registeredWidgetsList = result;
     }
 
-    function getBuiltinWidgets() {
+    function currentBuiltinWidgets() {
         return registeredWidgetsList.filter(w => w.type === "builtin" && !w.lockOnly);
     }
 
-    function getDesktopWidgets() {
+    function desktopWidgets() {
         return registeredWidgetsList.filter(w => !w.lockOnly);
     }
 
-    function getLockWidgets() {
+    function lockWidgets() {
         return registeredWidgetsList.filter(w => !w.greeterOnly);
     }
 
-    function getGreeterWidgets() {
+    function currentGreeterWidgets() {
         return registeredWidgetsList.filter(w => w.greeter);
     }
 
-    function getListWidgets(listKey) {
+    function listWidgets(listKey) {
         switch (listKey) {
         case "lockScreenWidgetInstances":
-            return getLockWidgets();
+            return lockWidgets();
         case "greeterWidgetInstances":
-            return getGreeterWidgets();
+            return currentGreeterWidgets();
         }
-        return getDesktopWidgets();
+        return desktopWidgets();
     }
 
-    function getPluginWidgets() {
+    function pluginWidgets() {
         return registeredWidgetsList.filter(w => w.type === "plugin");
     }
 
-    function getAllWidgets() {
+    function everyRegisteredWidget() {
         return registeredWidgetsList;
     }
 }

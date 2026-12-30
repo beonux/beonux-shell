@@ -44,7 +44,7 @@ Singleton {
         }
     }
 
-    function getTrayItemKey(item, allItems) {
+    function trayItemKey(item, allItems) {
         const id = item?.id || "";
         if (!id)
             return "";
@@ -77,8 +77,8 @@ Singleton {
         order.forEach((key, idx) => orderMap.set(key, idx));
 
         return [...items].sort((a, b) => {
-            const keyA = getTrayItemKey(a, items);
-            const keyB = getTrayItemKey(b, items);
+            const keyA = trayItemKey(a, items);
+            const keyB = trayItemKey(b, items);
             const orderA = resolveOrderIndex(keyA, orderMap);
             const orderB = resolveOrderIndex(keyB, orderMap);
             const posA = orderA >= 0 ? orderA : 10000 + items.indexOf(a);

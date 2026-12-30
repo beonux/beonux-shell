@@ -61,7 +61,7 @@ Scope {
             type = "fade";
         revealType = type;
         revealDuration = setting === "wallpaper" ? SessionData.wallpaperTransitionDuration : SettingsData.configProfileSwitchDuration;
-        revealParams = Transitions.params(type);
+        revealParams = Transitions.transitionParametersFor(type);
         ConfigProfileService.revealSwitch(type === "none" ? 0 : revealDuration);
         if (type !== "none") {
             for (const w of _windows())

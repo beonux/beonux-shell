@@ -345,7 +345,7 @@ MediaChromeBase {
                                 readonly property real volumeRatio: root.player.maxVolumePercent > 0 ? root.player.currentVolume * 100 / root.player.maxVolumePercent : 0
 
                                 enabled: root.player.volumeAvailable
-                                iconName: root.player.getVolumeIcon()
+                                iconName: root.player.currentVolumeIcon()
                                 iconSize: Theme.iconSizeSmall
                                 tooltipText: (root.player.usePlayerVolume ? I18n.tr("Media volume") : I18n.tr("Volume")) + ": " + Math.round(root.player.currentVolume * 100) + "%"
                                 onClicked: root.player.togglePanel(panelId, volumeButton)

@@ -665,11 +665,11 @@ func (p *NiriWritableProvider) Name() string {
 	return "niri"
 }
 
-func (p *NiriWritableProvider) GetOverridePath() string {
+func (p *NiriWritableProvider) OverridePath() string {
 	return filepath.Join(p.configDir, "dms", "windowrules.kdl")
 }
 
-func (p *NiriWritableProvider) GetRuleSet() (*windowrules.RuleSet, error) {
+func (p *NiriWritableProvider) RuleSet() (*windowrules.RuleSet, error) {
 	result, err := ParseNiriWindowRules(p.configDir)
 	if err != nil {
 		return nil, err
@@ -702,7 +702,7 @@ func (p *NiriWritableProvider) ReorderRules(ids []string) error {
 var niriMetaCommentRegex = lazyregexp.New(`^//\s*@id=(\S*)\s*@name=(.*)$`)
 
 func (p *NiriWritableProvider) LoadDMSRules() ([]windowrules.WindowRule, error) {
-	rulesPath := p.GetOverridePath()
+	rulesPath := p.OverridePath()
 	data, err := os.ReadFile(rulesPath)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -827,7 +827,7 @@ func (p *NiriWritableProvider) LoadDMSRules() ([]windowrules.WindowRule, error) 
 }
 
 func (p *NiriWritableProvider) WriteDMSRules(rules []windowrules.WindowRule) error {
-	rulesPath := p.GetOverridePath()
+	rulesPath := p.OverridePath()
 
 	for _, rule := range rules {
 		if err := checkNiriRuleRanges(rule); err != nil {

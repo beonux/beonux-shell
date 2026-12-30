@@ -61,7 +61,7 @@ func (n *NiriProvider) Name() string {
 	return "niri"
 }
 
-func (n *NiriProvider) GetCheatSheet() (*keybinds.CheatSheet, error) {
+func (n *NiriProvider) CheatSheet() (*keybinds.CheatSheet, error) {
 	result, err := ParseNiriKeys(n.configDir)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse niri config: %w", err)
@@ -274,7 +274,7 @@ func detectNiriNested() bool {
 	return nested
 }
 
-func (n *NiriProvider) GetOverridePath() string {
+func (n *NiriProvider) OverridePath() string {
 	return filepath.Join(n.configDir, "dms", "binds.kdl")
 }
 
@@ -302,7 +302,7 @@ func (n *NiriProvider) SetBind(key, action, description string, options map[stri
 		return err
 	}
 
-	overridePath := n.GetOverridePath()
+	overridePath := n.OverridePath()
 
 	if err := os.MkdirAll(filepath.Dir(overridePath), 0o755); err != nil {
 		return fmt.Errorf("failed to create dms directory: %w", err)
@@ -394,7 +394,7 @@ type overrideBind struct {
 }
 
 func (n *NiriProvider) loadOverrideBinds() (map[string]*overrideBind, error) {
-	overridePath := n.GetOverridePath()
+	overridePath := n.OverridePath()
 	binds := make(map[string]*overrideBind)
 
 	data, err := os.ReadFile(overridePath)
@@ -669,7 +669,7 @@ func (n *NiriProvider) parseActionParts(action string) []niriActionPart {
 }
 
 func (n *NiriProvider) writeOverrideBinds(binds map[string]*overrideBind) error {
-	overridePath := n.GetOverridePath()
+	overridePath := n.OverridePath()
 	content := n.generateBindsContent(binds)
 
 	if err := n.validateBindsContent(content); err != nil {
@@ -679,7 +679,7 @@ func (n *NiriProvider) writeOverrideBinds(binds map[string]*overrideBind) error 
 	return os.WriteFile(overridePath, []byte(content), 0o644)
 }
 
-func (n *NiriProvider) getBindSortPriority(action string) int {
+func (n *NiriProvider) bindSortPriority(action string) int {
 	switch {
 	case strings.HasPrefix(action, "spawn") && strings.Contains(action, "dms"):
 		return 0
@@ -718,7 +718,7 @@ func (n *NiriProvider) generateBindsContent(binds map[string]*overrideBind) stri
 	}
 
 	sort.Slice(regularBinds, func(i, j int) bool {
-		pi, pj := n.getBindSortPriority(regularBinds[i].Action), n.getBindSortPriority(regularBinds[j].Action)
+		pi, pj := n.bindSortPriority(regularBinds[i].Action), n.bindSortPriority(regularBinds[j].Action)
 		if pi != pj {
 			return pi < pj
 		}

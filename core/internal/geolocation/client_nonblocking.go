@@ -21,11 +21,11 @@ func NonBlocking(client Client, onReady func()) Client {
 	return &nonBlockingClient{Client: client, onReady: onReady}
 }
 
-func (c *nonBlockingClient) GetLocation() (Location, error) {
+func (c *nonBlockingClient) Location() (Location, error) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.ready {
-		return c.Client.GetLocation()
+		return c.Client.Location()
 	}
 	if !c.looking {
 		c.looking = true
@@ -35,7 +35,7 @@ func (c *nonBlockingClient) GetLocation() (Location, error) {
 }
 
 func (c *nonBlockingClient) lookup() {
-	_, err := c.Client.GetLocation()
+	_, err := c.Client.Location()
 
 	c.mu.Lock()
 	c.looking = false

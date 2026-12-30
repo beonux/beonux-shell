@@ -50,7 +50,7 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	conn.Respond(req.ID, manager.GetState())
+	conn.Respond(req.ID, manager.State())
 }
 
 func handleSetTemperature(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
@@ -186,7 +186,7 @@ func handleSubscribe(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleICCGetStatus(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	status := manager.GetICCStatus()
+	status := manager.ICCStatus()
 	outputs := manager.ListOutputs()
 	result := map[string]any{
 		"outputs":  outputs,
@@ -258,6 +258,6 @@ func handleICCSetTemp(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleICCGetTemps(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	temps := manager.GetOutputTemps()
+	temps := manager.OutputTemperatures()
 	conn.Respond(req.ID, temps)
 }

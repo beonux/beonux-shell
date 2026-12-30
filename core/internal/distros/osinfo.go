@@ -36,8 +36,8 @@ type OSInfo struct {
 	ImmutableReason string
 }
 
-// GetOSInfo detects the current OS and returns information about it
-func GetOSInfo() (*OSInfo, error) {
+// ReadOSInfo detects the current OS and returns information about it
+func ReadOSInfo() (*OSInfo, error) {
 	if runtime.GOOS != "linux" {
 		return nil, errdefs.NewCustomError(errdefs.ErrTypeNotLinux, fmt.Sprintf("Only linux is supported, but I found %s", runtime.GOOS))
 	}
@@ -46,12 +46,12 @@ func GetOSInfo() (*OSInfo, error) {
 		return nil, errdefs.NewCustomError(errdefs.ErrTypeInvalidArchitecture, fmt.Sprintf("Only amd64 and arm64 are supported, but I found %s", runtime.GOARCH))
 	}
 
-	return getOSInfo(afero.NewOsFs(), runtime.GOARCH)
+	return readOSInfo(afero.NewOsFs(), runtime.GOARCH)
 }
 
 // An unregistered ID is only an error on a mutable system; immutable hosts
 // stop at the guidance screen and need no Distribution implementation.
-func getOSInfo(fs afero.Fs, arch string) (*OSInfo, error) {
+func readOSInfo(fs afero.Fs, arch string) (*OSInfo, error) {
 	values := readOSRelease(fs)
 	if len(values) == 0 {
 		return nil, fmt.Errorf("cannot read /etc/os-release or /usr/lib/os-release")

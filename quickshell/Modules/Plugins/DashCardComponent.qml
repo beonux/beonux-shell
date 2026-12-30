@@ -34,9 +34,10 @@ Card {
             pluginData = {};
             return;
         }
-        pluginData = SettingsData.getPluginSettingsForPlugin(pluginId);
+        pluginData = SettingsData.pluginSettingsForPlugin(pluginId);
     }
 
+    // Name asked for by plugins
     function getData(key, defaultValue) {
         if (!pluginService || !pluginId)
             return defaultValue;

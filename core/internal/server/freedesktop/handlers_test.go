@@ -65,7 +65,7 @@ func mockGetAllAccountsProperties() *dbus.Call {
 	return &dbus.Call{Err: nil, Body: []any{props}}
 }
 
-func TestHandleSetIconFile(t *testing.T) {
+func TestSetIconFileSendsAccountsServiceAStagedCopy(t *testing.T) {
 	t.Run("successful set icon file", func(t *testing.T) {
 		iconPath := filepath.Join(t.TempDir(), "icon.png")
 		require.NoError(t, os.WriteFile(iconPath, []byte("image-bytes"), 0o600))

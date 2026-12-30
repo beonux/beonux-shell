@@ -75,7 +75,7 @@ func SendNotification(result NotifyResult) uint32 {
 	call := obj.Call(
 		notifyInterface+".Notify",
 		0,
-		"beonux",
+		"Beonux",
 		uint32(0),
 		notify.AppID,
 		summary,

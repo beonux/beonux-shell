@@ -91,7 +91,7 @@ done
                             spacing: Theme.spacingM
 
                             DIcon {
-                                name: BatteryService.getBatteryIcon()
+                                name: BatteryService.batteryIcon()
                                 size: Theme.iconSizeLarge
                                 color: root.batteryStatusColor
                                 anchors.verticalCenter: parent.verticalCenter
@@ -434,7 +434,7 @@ done
                 SettingsDropdownRow {
                     settingKey: "acProfileName"
                     text: I18n.tr("Profile on AC")
-                    options: [I18n.tr("Don't change"), Theme.getPowerProfileLabel(0), Theme.getPowerProfileLabel(1), Theme.getPowerProfileLabel(2)]
+                    options: [I18n.tr("Don't change"), Theme.powerProfileLabel(0), Theme.powerProfileLabel(1), Theme.powerProfileLabel(2)]
                     currentValue: {
                         const val = SettingsData.acProfileName;
                         const idx = ["", "0", "1", "2"].indexOf(val);
@@ -451,7 +451,7 @@ done
                 SettingsDropdownRow {
                     settingKey: "batteryProfileName"
                     text: I18n.tr("Profile on battery")
-                    options: [I18n.tr("Don't change"), Theme.getPowerProfileLabel(0), Theme.getPowerProfileLabel(1), Theme.getPowerProfileLabel(2)]
+                    options: [I18n.tr("Don't change"), Theme.powerProfileLabel(0), Theme.powerProfileLabel(1), Theme.powerProfileLabel(2)]
                     currentValue: {
                         const val = SettingsData.batteryProfileName;
                         const idx = ["", "0", "1", "2"].indexOf(val);

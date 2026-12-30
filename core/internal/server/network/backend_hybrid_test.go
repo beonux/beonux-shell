@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestHybridIwdNetworkdBackend_GetCurrentState_MergesState(t *testing.T) {
+func TestHybridIWDStateMergesIWDAndNetworkdValues(t *testing.T) {
 	wifi, _ := NewIWDBackend()
 	l3, _ := NewSystemdNetworkdBackend()
 	hybrid, _ := NewHybridIwdNetworkdBackend(wifi, l3)
@@ -36,7 +36,7 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_MergesState(t *testing.T) {
 	l3.state.WiFiIP = "192.168.1.100"
 	l3.state.EthernetConnected = false
 
-	state, err := hybrid.GetCurrentState()
+	state, err := hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.NotNil(t, state)
 	assert.Equal(t, "iwd+networkd", state.Backend)
@@ -52,7 +52,7 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_MergesState(t *testing.T) {
 	assert.True(t, state.SavedWiFiNetworks[1].OutOfRange)
 }
 
-func TestHybridIwdNetworkdBackend_GetCurrentState_EthernetPriority(t *testing.T) {
+func TestHybridIWDReportsEthernetStatusWhenBothAreUp(t *testing.T) {
 	wifi, _ := NewIWDBackend()
 	l3, _ := NewSystemdNetworkdBackend()
 	hybrid, _ := NewHybridIwdNetworkdBackend(wifi, l3)
@@ -65,14 +65,14 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_EthernetPriority(t *testing.T)
 	l3.state.EthernetIP = "192.168.1.50"
 	l3.state.EthernetDevice = "eth0"
 
-	state, err := hybrid.GetCurrentState()
+	state, err := hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, StatusEthernet, state.NetworkStatus)
 	assert.Equal(t, "192.168.1.50", state.EthernetIP)
 	assert.Equal(t, "eth0", state.EthernetDevice)
 }
 
-func TestHybridIwdNetworkdBackend_GetCurrentState_WiFiNoIP(t *testing.T) {
+func TestHybridIWDIsDisconnectedWhileWiFiHasNoIP(t *testing.T) {
 	wifi, _ := NewIWDBackend()
 	l3, _ := NewSystemdNetworkdBackend()
 	hybrid, _ := NewHybridIwdNetworkdBackend(wifi, l3)
@@ -83,7 +83,7 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_WiFiNoIP(t *testing.T) {
 	l3.state.WiFiIP = ""
 	l3.state.EthernetConnected = false
 
-	state, err := hybrid.GetCurrentState()
+	state, err := hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, StatusDisconnected, state.NetworkStatus)
 	assert.True(t, state.WiFiConnected)
@@ -92,7 +92,7 @@ func TestHybridIwdNetworkdBackend_GetCurrentState_WiFiNoIP(t *testing.T) {
 
 // A computer on a cable, with iwd running and no Wi-Fi hardware, still has a
 // network to show.
-func TestHybridIwdNetworkdBackend_StartsWithoutWiFiDevice(t *testing.T) {
+func TestHybridIWDStartsWithoutAWiFiDeviceAndPicksItUpLater(t *testing.T) {
 	wifi, _ := NewIWDBackend()
 	l3, _ := NewSystemdNetworkdBackend()
 	hybrid, _ := NewHybridIwdNetworkdBackend(wifi, l3)
@@ -106,7 +106,7 @@ func TestHybridIwdNetworkdBackend_StartsWithoutWiFiDevice(t *testing.T) {
 	l3.state.EthernetIP = "192.168.1.50"
 	l3.state.EthernetDevice = "enp1s0"
 
-	state, err := hybrid.GetCurrentState()
+	state, err := hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, StatusEthernet, state.NetworkStatus)
 	assert.Equal(t, "enp1s0", state.EthernetDevice)
@@ -118,13 +118,13 @@ func TestHybridIwdNetworkdBackend_StartsWithoutWiFiDevice(t *testing.T) {
 		"Powered": dbus.MakeVariant(true),
 	})
 	assert.True(t, changed)
-	state, err = hybrid.GetCurrentState()
+	state, err = hybrid.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, "wlan0", state.WiFiDevice)
 	assert.True(t, state.WiFiEnabled)
 }
 
-func TestHybridIwdNetworkdBackend_ReportsOtherWiFiErrors(t *testing.T) {
+func TestHybridIWDReportsOtherWiFiStartErrors(t *testing.T) {
 	assert.NoError(t, wifiStartError(nil))
 	assert.ErrorContains(t, wifiStartError(errors.New("bus is gone")), "iwd init: bus is gone")
 }

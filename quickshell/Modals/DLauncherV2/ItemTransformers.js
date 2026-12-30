@@ -258,7 +258,7 @@ function transformFileResult(file, openLabel, openFolderLabel, copyPathLabel, op
         type: "file",
         name: filename,
         subtitle: dirname,
-        icon: isDir ? "folder" : Utils.getFileIcon(filename),
+        icon: isDir ? "folder" : Utils.fileIcon(filename),
         iconType: "material",
         section: "files",
         data: file,

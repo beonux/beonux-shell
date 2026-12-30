@@ -97,13 +97,13 @@ Singleton {
         }
     }
 
-    function getEventsForDate(date) {
+    function eventsForDate(date) {
         let dateKey = Qt.formatDate(date, "yyyy-MM-dd");
         return root.eventsByDate[dateKey] || [];
     }
 
     function hasEventsForDate(date) {
-        return getEventsForDate(date).length > 0;
+        return eventsForDate(date).length > 0;
     }
 
     function writableCalendars() {

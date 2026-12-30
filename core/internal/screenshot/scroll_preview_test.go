@@ -20,7 +20,7 @@ func createMockScrollSurface(bufW, bufH, logicalW, logicalH int) *OutputSurface 
 	}
 }
 
-func TestScrollPreviewPanelLayoutRight(t *testing.T) {
+func TestScrollPreviewGoesRightOfASelectionOnTheLeft(t *testing.T) {
 	os := createMockScrollSurface(1920, 1080, 1920, 1080)
 	st := newStitcher(600 * 4)
 	st.canvas = make([]byte, 600*4*1200)
@@ -61,7 +61,7 @@ func TestScrollPreviewPanelLayoutRight(t *testing.T) {
 	}
 }
 
-func TestScrollPreviewPanelLayoutLeft(t *testing.T) {
+func TestScrollPreviewGoesLeftOfASelectionOnTheRight(t *testing.T) {
 	os := createMockScrollSurface(1920, 1080, 1920, 1080)
 	st := newStitcher(600 * 4)
 	st.canvas = make([]byte, 600*4*1200)
@@ -96,7 +96,7 @@ func TestScrollPreviewPanelLayoutLeft(t *testing.T) {
 	}
 }
 
-func TestScrollPreviewPanelInsufficientSpace(t *testing.T) {
+func TestScrollPreviewIsHiddenWhenBothSidesAreTooNarrow(t *testing.T) {
 	os := createMockScrollSurface(1920, 1080, 1920, 1080)
 	st := newStitcher(1880 * 4)
 	st.canvas = make([]byte, 1880*4*2000)
@@ -119,7 +119,7 @@ func TestScrollPreviewPanelInsufficientSpace(t *testing.T) {
 	}
 }
 
-func TestScrollPreviewPanelBoundedTailLongCapture(t *testing.T) {
+func TestScrollPreviewOfALongCaptureShowsItsLastRows(t *testing.T) {
 	os := createMockScrollSurface(1920, 1080, 1920, 1080)
 	st := newStitcher(600 * 4)
 	totalRows := 10000
@@ -156,7 +156,7 @@ func TestScrollPreviewPanelBoundedTailLongCapture(t *testing.T) {
 	}
 }
 
-func TestScrollBarHitPreview(t *testing.T) {
+func TestScrollBarHitTellsDoneCancelAndPreviewApart(t *testing.T) {
 	os := createMockScrollSurface(1920, 1080, 1920, 1080)
 	r := &RegionSelector{
 		selection: SelectionState{
@@ -199,7 +199,7 @@ func TestScrollBarHitPreview(t *testing.T) {
 	}
 }
 
-func TestDrawScrollPreviewRendering(t *testing.T) {
+func TestScrollPreviewIsDrawnWithTheCanvasAndAWhiteBorder(t *testing.T) {
 	bufW, bufH := 1920, 1080
 	renderBuf, err := CreateShmBuffer(bufW, bufH, bufW*4)
 	if err != nil {

@@ -213,10 +213,10 @@ func GenerateFilename(format Format) string {
 	case FormatPPM:
 		ext = "ppm"
 	}
-	return fmt.Sprintf("screenshot_%s.%s", t.Format("2006-01-02_15-04-05"), ext)
+	return fmt.Sprintf("%s_%s.%s", say("screenshot"), t.Format("2006-01-02_15-04-05"), ext)
 }
 
-func GetOutputDir() string {
+func OutputDir() string {
 	if dir := os.Getenv("DMS_SCREENSHOT_DIR"); dir != "" {
 		return dir
 	}

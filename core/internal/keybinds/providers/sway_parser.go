@@ -202,7 +202,7 @@ func swayAutogenerateComment(command string) string {
 	}
 }
 
-func (p *SwayParser) getKeybindAtLine(lineNumber int) *SwayKeyBinding {
+func (p *SwayParser) keybindAtLine(lineNumber int) *SwayKeyBinding {
 	if lineNumber >= len(p.contentLines) {
 		return nil
 	}
@@ -303,7 +303,7 @@ func swayIsMod(s string) bool {
 	return false
 }
 
-func (p *SwayParser) getBindsRecursive(currentContent *SwaySection, scope int) *SwaySection {
+func (p *SwayParser) readBinds(currentContent *SwaySection, scope int) *SwaySection {
 	titleRegex := regexp.MustCompile(SwayTitleRegex)
 
 	for p.readingLine < len(p.contentLines) {
@@ -326,13 +326,13 @@ func (p *SwayParser) getBindsRecursive(currentContent *SwaySection, scope int) *
 				Keybinds: []SwayKeyBinding{},
 				Name:     sectionName,
 			}
-			result := p.getBindsRecursive(childSection, headingScope)
+			result := p.readBinds(childSection, headingScope)
 			currentContent.Children = append(currentContent.Children, *result)
 
 		} else if line == "" || (!strings.Contains(line, "bindsym") && !strings.Contains(line, "bindcode")) {
 
 		} else {
-			keybind := p.getKeybindAtLine(p.readingLine)
+			keybind := p.keybindAtLine(p.readingLine)
 			if keybind != nil {
 				currentContent.Keybinds = append(currentContent.Keybinds, *keybind)
 			}
@@ -351,7 +351,7 @@ func (p *SwayParser) ParseKeys() *SwaySection {
 		Keybinds: []SwayKeyBinding{},
 		Name:     "",
 	}
-	return p.getBindsRecursive(rootSection, 0)
+	return p.readBinds(rootSection, 0)
 }
 
 func ParseSwayKeys(path string) (*SwaySection, error) {

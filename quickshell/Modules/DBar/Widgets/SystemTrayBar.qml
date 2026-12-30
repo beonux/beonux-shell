@@ -42,8 +42,8 @@ BasePill {
     property real sectionAvailablePrimarySize: 0
     readonly property var hiddenTrayIds: TrayMenuManager.envHiddenTrayIds
     readonly property var allTrayItems: TrayMenuManager.filterHidden(SystemTray.items.values)
-    function getTrayItemKey(item) {
-        return TrayMenuManager.getTrayItemKey(item, root.allTrayItems);
+    function trayItemKey(item) {
+        return TrayMenuManager.trayItemKey(item, root.allTrayItems);
     }
 
     function resolveOrderIndex(key, orderMap) {
@@ -67,6 +67,12 @@ BasePill {
     function cancelHoverOnPress(mouse) {
         if (mouse.button === Qt.LeftButton && !trayMenuState.showMenu)
             root.endBarHover();
+    }
+
+    TrayNameTip {
+        id: nameTip
+        pill: root
+        blocked: trayMenuState.showMenu || root.draggedIndex >= 0
     }
 
     function activateInlineTrayItem(trayItem, anchorItem) {
@@ -146,8 +152,8 @@ BasePill {
     }
 
     readonly property var allSortedTrayItems: sortByPreferredOrder(allTrayItems, _trayOrderTrigger)
-    readonly property var allSortedTrayItemKeys: allSortedTrayItems.map(item => getTrayItemKey(item))
-    readonly property var visibleSortedTrayItems: allSortedTrayItems.filter(item => !root.isTrayIdHidden(root.getTrayItemKey(item)))
+    readonly property var allSortedTrayItemKeys: allSortedTrayItems.map(item => trayItemKey(item))
+    readonly property var visibleSortedTrayItems: allSortedTrayItems.filter(item => !root.isTrayIdHidden(root.trayItemKey(item)))
     readonly property int automaticVisibleItemLimit: {
         if (!root.useAutomaticOverflow)
             return root.visibleSortedTrayItems.length;
@@ -156,7 +162,7 @@ BasePill {
         if (explicitLimit > 0)
             return Math.max(1, Math.min(root.visibleSortedTrayItems.length, explicitLimit));
 
-        const scale = (typeof CompositorService !== "undefined" && CompositorService.getScreenScale) ? Math.max(1, CompositorService.getScreenScale(root.parentScreen)) : 1;
+        const scale = (typeof CompositorService !== "undefined" && CompositorService.screenScaleFor) ? Math.max(1, CompositorService.screenScaleFor(root.parentScreen)) : 1;
         const sectionPrimary = root.sectionAvailablePrimarySize > 0 ? root.sectionAvailablePrimarySize : (root.isVerticalOrientation ? (root.parentScreen?.height || 0) : (root.parentScreen?.width || 0));
         const logicalPrimary = sectionPrimary > 0 ? (sectionPrimary / scale) : 640;
         const maxTrayShare = root.isVerticalOrientation ? 0.55 : 0.50;
@@ -166,13 +172,13 @@ BasePill {
     }
     readonly property var mainBarItemsRaw: visibleSortedTrayItems.slice(0, automaticVisibleItemLimit)
     readonly property var mainBarItems: mainBarItemsRaw.map((item, idx) => ({
-                key: getTrayItemKey(item),
+                key: trayItemKey(item),
                 item: item
             }))
     readonly property var autoOverflowBarItems: visibleSortedTrayItems.slice(automaticVisibleItemLimit)
-    readonly property var manualHiddenBarItems: allSortedTrayItems.filter(item => root.isTrayIdHidden(root.getTrayItemKey(item)))
-    readonly property var hiddenBarItemKeys: manualHiddenBarItems.concat(autoOverflowBarItems).map(item => root.getTrayItemKey(item))
-    readonly property var hiddenBarItems: allSortedTrayItems.filter(item => hiddenBarItemKeys.indexOf(root.getTrayItemKey(item)) !== -1)
+    readonly property var manualHiddenBarItems: allSortedTrayItems.filter(item => root.isTrayIdHidden(root.trayItemKey(item)))
+    readonly property var hiddenBarItemKeys: manualHiddenBarItems.concat(autoOverflowBarItems).map(item => root.trayItemKey(item))
+    readonly property var hiddenBarItems: allSortedTrayItems.filter(item => hiddenBarItemKeys.indexOf(root.trayItemKey(item)) !== -1)
     readonly property string trayIconTintMode: {
         const configuredMode = SettingsData.systemTrayIconTintMode || "none";
         switch (configuredMode) {
@@ -230,7 +236,7 @@ BasePill {
     readonly property bool reverseInlineVertical: !useOverflowPopup && isVerticalOrientation && section === "right"
     readonly property var displayedMainBarItems: reverseInlineHorizontal ? [...mainBarItems].reverse() : mainBarItems
     readonly property var displayedInlineExpandedItems: (reverseInlineHorizontal ? [...hiddenBarItems].reverse() : hiddenBarItems).map(item => ({
-                key: getTrayItemKey(item),
+                key: trayItemKey(item),
                 item: item
             }))
 
@@ -250,7 +256,7 @@ BasePill {
     }
 
     function promoteTrayItemToBar(item) {
-        const itemKey = getTrayItemKey(item);
+        const itemKey = trayItemKey(item);
         if (!itemKey)
             return;
         if (SessionData.isHiddenTrayId(itemKey)) {
@@ -269,12 +275,12 @@ BasePill {
     }
 
     function isManualHiddenTrayItem(item) {
-        return root.isTrayIdHidden(root.getTrayItemKey(item));
+        return root.isTrayIdHidden(root.trayItemKey(item));
     }
 
     function isAutoOverflowTrayItem(item) {
-        const key = getTrayItemKey(item);
-        return key && !isManualHiddenTrayItem(item) && root.autoOverflowBarItems.some(overflowItem => getTrayItemKey(overflowItem) === key);
+        const key = trayItemKey(item);
+        return key && !isManualHiddenTrayItem(item) && root.autoOverflowBarItems.some(overflowItem => trayItemKey(overflowItem) === key);
     }
 
     function dragShiftOffset(index, draggedIndex, dropTargetIndex, shiftAmount) {
@@ -326,7 +332,7 @@ BasePill {
             const fromItem = root.hiddenBarItems[root.popupDraggedIndex];
             const toItem = root.hiddenBarItems[root.popupDropTargetIndex];
             root.suppressShiftAnimation = true;
-            root.moveTrayItemKeyInFullOrder(root.getTrayItemKey(fromItem), root.getTrayItemKey(toItem));
+            root.moveTrayItemKeyInFullOrder(root.trayItemKey(fromItem), root.trayItemKey(toItem));
             Qt.callLater(() => root.suppressShiftAnimation = false);
         }
         root.popupDraggedIndex = -1;
@@ -609,6 +615,7 @@ BasePill {
             width: root.isVerticalOrientation ? root.barThickness : (root.inlineExpanded ? root.trayItemSize : 0)
             height: root.isVerticalOrientation ? (root.inlineExpanded ? root.trayItemSize : 0) : root.barThickness
             visible: width > 0 && height > 0
+            Component.onDestruction: nameTip.hideFor(inlineVisualContent)
 
             Behavior on width {
                 enabled: !root.isVerticalOrientation
@@ -671,8 +678,13 @@ BasePill {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 cursorShape: Qt.PointingHandCursor
                 enabled: root.inlineExpanded
+                pressAndHoldInterval: Timing.longPress
 
+                onEntered: nameTip.showFor(trayItem, inlineVisualContent)
+                onExited: nameTip.hideFor(inlineVisualContent)
+                onPressAndHold: mouse => root.openInlineTrayContextMenu(trayItem, inlineTrayItemArea, mouse, inlineVisualContent)
                 onPressed: mouse => {
+                    nameTip.hideFor(inlineVisualContent);
                     const pos = mapToItem(inlineVisualContent, mouse.x, mouse.y);
                     inlineItemRipple.trigger(pos.x, pos.y);
                     root.cancelHoverOnPress(mouse);
@@ -703,6 +715,7 @@ BasePill {
             width: root.isVerticalOrientation ? root.barThickness : root.trayItemSize
             height: root.isVerticalOrientation ? root.trayItemSize : root.barThickness
             z: dragHandler.dragging ? 100 : 0
+            Component.onDestruction: nameTip.hideFor(visualContent)
 
             property real shiftOffset: root.dragShiftOffset(index, root.draggedIndex, root.dropTargetIndex, root.trayItemSize + root.configuredIconSpacing)
 
@@ -739,7 +752,10 @@ BasePill {
                     id: longPressTimer
                     interval: Timing.longPress
                     repeat: false
-                    onTriggered: dragHandler.longPressing = true
+                    onTriggered: {
+                        dragHandler.longPressing = true;
+                        nameTip.showFor(delegateRoot.trayItem, visualContent);
+                    }
                 }
             }
 
@@ -788,7 +804,10 @@ BasePill {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 cursorShape: dragHandler.longPressing ? Qt.DragMoveCursor : Qt.PointingHandCursor
 
+                onEntered: nameTip.showFor(delegateRoot.trayItem, visualContent)
+                onExited: nameTip.hideFor(visualContent)
                 onPressed: mouse => {
+                    nameTip.hideFor(visualContent);
                     const pos = mapToItem(visualContent, mouse.x, mouse.y);
                     itemRipple.trigger(pos.x, pos.y);
                     root.cancelHoverOnPress(mouse);
@@ -800,7 +819,9 @@ BasePill {
 
                 onReleased: mouse => {
                     longPressTimer.stop();
+                    nameTip.hideFor(visualContent);
                     const wasDragging = dragHandler.dragging;
+                    const wasHeld = dragHandler.longPressing;
                     if (wasDragging)
                         root.finishMainDrag();
 
@@ -808,21 +829,13 @@ BasePill {
                     dragHandler.dragging = false;
                     dragHandler.dragAxisOffset = 0;
 
-                    if (wasDragging || mouse.button !== Qt.LeftButton)
+                    if (wasDragging || !trayItemArea.contains(Qt.point(mouse.x, mouse.y)))
                         return;
-
-                    if (!delegateRoot.trayItem)
-                        return;
-                    if (!delegateRoot.trayItem.onlyMenu) {
-                        root.endBarHover();
-                        delegateRoot.trayItem.activate();
-                        return;
-                    }
-                    if (!delegateRoot.trayItem.hasMenu)
-                        return;
-                    if (root.useOverflowPopup)
-                        root.menuOpen = false;
-                    root.toggleForTrayItem(delegateRoot.trayItem, visualContent, parentScreen, root.isAtBottom, root.isVerticalOrientation, root.axis);
+                    // A finger has no second button: holding an icon opens its menu.
+                    if (wasHeld || mouse.button === Qt.RightButton)
+                        root.openInlineTrayContextMenu(delegateRoot.trayItem, trayItemArea, mouse, visualContent);
+                    else
+                        root.activateInlineTrayItem(delegateRoot.trayItem, visualContent);
                 }
 
                 onPositionChanged: mouse => {
@@ -836,21 +849,6 @@ BasePill {
 
                     dragHandler.dragAxisOffset = axisOffset;
                     root.updateMainDrag(axisOffset, index, root.reverseInlineHorizontal);
-                }
-
-                onClicked: mouse => {
-                    if (dragHandler.dragging)
-                        return;
-                    if (mouse.button !== Qt.RightButton)
-                        return;
-                    if (!delegateRoot.trayItem?.hasMenu) {
-                        const gp = root.globalPoint(trayItemArea, mouse.x, mouse.y);
-                        root.callContextMenuFallback(delegateRoot.trayItem.id, gp.x, gp.y);
-                        return;
-                    }
-                    if (root.useOverflowPopup)
-                        root.menuOpen = false;
-                    root.toggleForTrayItem(delegateRoot.trayItem, visualContent, parentScreen, root.isAtBottom, root.isVerticalOrientation, root.axis);
                 }
             }
         }
@@ -1086,7 +1084,7 @@ BasePill {
 
         const barPosition = (axisObj?.edge === "left") ? 2 : ((axisObj?.edge === "right") ? 3 : ((axisObj?.edge === "top") ? 0 : 1));
         const tw = triggerWidth || root.width;
-        const pos = SettingsData.getPopupTriggerPosition(point, screen, root.barThickness, tw, root.barSpacing, barPosition, root.barConfig);
+        const pos = SettingsData.popupTriggerPosition(point, screen, root.barThickness, tw, root.barSpacing, barPosition, root.barConfig);
 
         const registration = BarWidgetService.registrationForItem(root);
         if (registration?.context?.owner?.overflowAnchor)

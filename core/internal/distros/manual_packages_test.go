@@ -4,7 +4,7 @@ import (
 	"testing"
 )
 
-func TestManualPackageInstaller_parseLatestTagFromGitOutput(t *testing.T) {
+func TestLatestGitTagIgnoresPeeledAnnotatedTagLines(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    string

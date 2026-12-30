@@ -20,7 +20,7 @@ Scope {
     signal dismissed
 
     function start() {
-        screenName = CompositorService.getFocusedScreen()?.name ?? "";
+        screenName = CompositorService.currentFocusedScreen()?.name ?? "";
         return screenName !== "";
     }
 
@@ -119,7 +119,7 @@ Scope {
                     iconSize: Theme.chipIconSize
                     iconColor: Theme.surfaceText
                     enabled: layer.shapes.length > 0
-                    tooltipText: I18n.tr("Clear All")
+                    tooltipText: I18n.tr("Clear all")
                     onClicked: {
                         layer.commitText();
                         layer.commit([], null);

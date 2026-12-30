@@ -91,7 +91,7 @@ func NewModel(version string, logFilePath string) Model {
 	}
 }
 
-func (m Model) GetLogChan() <-chan string {
+func (m Model) LogLines() <-chan string {
 	return m.logChan
 }
 
@@ -251,7 +251,7 @@ func (m Model) listenForLogs() tea.Cmd {
 
 func (m Model) detectOS() tea.Cmd {
 	return func() tea.Msg {
-		info, err := distros.GetOSInfo()
+		info, err := distros.ReadOSInfo()
 		if info == nil {
 			info = &distros.OSInfo{}
 		}

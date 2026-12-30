@@ -68,11 +68,11 @@ func NewManager() *Manager {
 	return m
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	if m.state == nil {
-		return State{Config: m.getConfig()}
+		return State{Config: m.currentConfig()}
 	}
 	stateCopy := *m.state
 	return stateCopy
@@ -219,7 +219,7 @@ func (m *Manager) schedulerLoop() {
 
 	var timer *time.Timer
 	for {
-		config := m.getConfig()
+		config := m.currentConfig()
 		now := time.Now()
 		var isLight bool
 		var next time.Time
@@ -263,7 +263,7 @@ func (m *Manager) schedulerLoop() {
 }
 
 func (m *Manager) updateState(now time.Time) {
-	config := m.getConfig()
+	config := m.currentConfig()
 	var isLight bool
 	var next time.Time
 	if config.Enabled {
@@ -312,10 +312,10 @@ func (m *Manager) isPending(config Config) bool {
 }
 
 func (m *Manager) notifySubscribers() {
-	m.subscribers.Publish(m.GetState())
+	m.subscribers.Publish(m.State())
 }
 
-func (m *Manager) getConfig() Config {
+func (m *Manager) currentConfig() Config {
 	m.configMutex.RLock()
 	defer m.configMutex.RUnlock()
 	return m.config
@@ -328,7 +328,7 @@ func (m *Manager) SetGeoClient(client geolocation.Client) {
 	m.TriggerUpdate()
 }
 
-func (m *Manager) getLocation(config Config) (*float64, *float64) {
+func (m *Manager) configuredLocation(config Config) (*float64, *float64) {
 	if config.Latitude != nil && config.Longitude != nil {
 		return config.Latitude, config.Longitude
 	}
@@ -348,7 +348,7 @@ func (m *Manager) getLocation(config Config) (*float64, *float64) {
 	if client == nil {
 		return nil, nil
 	}
-	location, err := client.GetLocation()
+	location, err := client.Location()
 
 	m.locationMutex.Lock()
 	defer m.locationMutex.Unlock()
@@ -432,7 +432,7 @@ func computeTimeSchedule(now time.Time, config Config) (bool, time.Time) {
 }
 
 func (m *Manager) computeLocationSchedule(now time.Time, config Config) (bool, time.Time) {
-	lat, lon := m.getLocation(config)
+	lat, lon := m.configuredLocation(config)
 	if lat == nil || lon == nil {
 		currentIsLight := false
 		m.stateMutex.RLock()

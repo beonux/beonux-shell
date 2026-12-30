@@ -42,7 +42,7 @@ var (
 	yellow = imgcolor.NRGBA{R: 0xfd, G: 0xd8, B: 0x35, A: 255}
 )
 
-func TestPlateAndReach(t *testing.T) {
+func TestIconPlatesAndReachAreDetectedForEveryShape(t *testing.T) {
 	quadrants := func(ex, ey float64) imgcolor.NRGBA {
 		return []imgcolor.NRGBA{red, green, blue, yellow}[btoi(ex > 0)+2*btoi(ey > 0)]
 	}
@@ -212,7 +212,7 @@ func TestPlateAndReach(t *testing.T) {
 
 // Spread folds every direction into the eighth of a turn from an axis to a diagonal: a disc reaches as far
 // in each, a square farther toward its corners, and Reach is the farthest of them.
-func TestSpread(t *testing.T) {
+func TestIconSpreadFollowsTheOutlineAndPeaksAtItsReach(t *testing.T) {
 	for _, tc := range []struct {
 		name string
 		draw func(ex, ey float64) bool

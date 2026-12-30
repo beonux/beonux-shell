@@ -201,7 +201,7 @@ func papirusPack(e env) {
 	e.link("Papirus/128x128/places", "../48x48/places")
 }
 
-func TestPapirusOverlay(t *testing.T) {
+func TestPapirusOverlayRecolorsFoldersAndKeepsLinks(t *testing.T) {
 	e := newEnv(t)
 	ramp := e.colors("#69b2ff", "#003055")
 	papirusPack(e)

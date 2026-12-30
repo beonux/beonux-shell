@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import "../Common/PamStack.js" as PamStack
+import "../Common/PasswordWindow.js" as PasswordWindow
 
 DDialog {
     id: root
@@ -16,6 +17,16 @@ DDialog {
     readonly property string inputPromptLabel: {
         const prompt = (root.currentFlow?.inputPrompt ?? "").replace(/[\s:]+$/, "");
         return prompt === "Password" ? "" : prompt;
+    }
+    // Beonux: an administrator may be somebody else than the person who is signed in.
+    readonly property string passwordLabel: {
+        const account = PasswordWindow.accountName(root.currentFlow?.selectedIdentity);
+        return account === "" ? I18n.tr("Password") : I18n.tr("Password of %1").arg(account);
+    }
+    readonly property string purpose: {
+        const message = root.currentFlow?.message ?? "";
+        const program = PasswordWindow.programToRun(message);
+        return program === "" ? message : I18n.tr("An administrator password is needed to run %1").arg(program);
     }
     readonly property int lockedMinutes: PamStack.lockedMinutes(root.currentFlow?.supplementaryMessage ?? "")
     readonly property bool isLocked: lockedMinutes >= 0
@@ -45,7 +56,7 @@ DDialog {
     focus: true
 
     title: I18n.tr("Authentication Required")
-    Accessible.description: root.currentFlow?.message ?? ""
+    Accessible.description: root.purpose
     iconName: "lock"
     acceptEnabled: !root.isLoading
     onRejected: cancelAuth()
@@ -153,7 +164,7 @@ DDialog {
 
     // Beonux: it names what is asked for, such as a website, so it is as easy to read as the title.
     StyledText {
-        text: root.currentFlow?.message ?? ""
+        text: root.purpose
         textFormat: Text.PlainText
         font.pixelSize: Theme.fontSizeMedium
         color: Theme.onSurface
@@ -177,7 +188,7 @@ DDialog {
         width: parent.width
         outlined: true
         controlHeight: Theme.fieldHeightLarge
-        labelText: root.inputPromptLabel || I18n.tr("Password")
+        labelText: root.inputPromptLabel || root.passwordLabel
         isError: PolkitService.authFailed
         supportingText: isError && !root.isLocked ? I18n.tr("Authentication failed - try again") : ""
         leftIconName: root.polkitPamHasFprint ? "fingerprint" : "lock"

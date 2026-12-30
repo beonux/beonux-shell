@@ -2,7 +2,7 @@ package styles
 
 import "testing"
 
-func TestRegistry(t *testing.T) {
+func TestTheStyleRegistryFindsKnownStylesAndFallsBackOtherwise(t *testing.T) {
 	if n := len(Names()); n < 60 {
 		t.Fatalf("only %d styles", n)
 	}

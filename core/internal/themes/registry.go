@@ -387,7 +387,7 @@ func (r *Registry) Get(idOrName string) (*Theme, error) {
 	return nil, fmt.Errorf("theme not found: %s", idOrName)
 }
 
-func (r *Registry) GetOrRefresh(idOrName string) (*Theme, error) {
+func (r *Registry) FindOrRefresh(idOrName string) (*Theme, error) {
 	themes, err := r.List()
 	if err != nil {
 		return nil, fmt.Errorf("failed to list themes: %w", err)
@@ -406,7 +406,7 @@ func (r *Registry) GetOrRefresh(idOrName string) (*Theme, error) {
 	return nil, fmt.Errorf("theme not found: %s", idOrName)
 }
 
-func (r *Registry) GetThemeSourcePath(themeID string) string {
+func (r *Registry) ThemeSourcePath(themeID string) string {
 	// Themes may live under any registry's subdir. Search them all; first hit wins.
 	for _, cfg := range r.registries {
 		candidate := filepath.Join(r.cacheDirFor(cfg), "themes", themeID, "theme.json")
@@ -421,7 +421,7 @@ func (r *Registry) GetThemeSourcePath(themeID string) string {
 	return filepath.Join(r.cacheDirFor(r.registries[0]), "themes", themeID, "theme.json")
 }
 
-func (r *Registry) GetThemeDir(themeID string) string {
+func (r *Registry) ThemeDir(themeID string) string {
 	for _, cfg := range r.registries {
 		candidate := filepath.Join(r.cacheDirFor(cfg), "themes", themeID)
 		if exists, _ := afero.DirExists(r.fs, candidate); exists {

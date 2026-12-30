@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestParseOpenfortivpnConfig(t *testing.T) {
+func TestOpenfortivpnParsingReadsProfileFieldsAndRefusesOtherFiles(t *testing.T) {
 	const digest = "aa11bb22cc33dd44ee55ff6600778899aabbccddeeff00112233445566778899"
 
 	t.Run("reads the fields that map onto a profile", func(t *testing.T) {
@@ -94,7 +94,7 @@ password = VPNpassw0rd
 	})
 }
 
-func TestOpenfortivpnConfigProfile(t *testing.T) {
+func TestOpenfortivpnProfileKeepsThePasswordOnlyWithoutSAML(t *testing.T) {
 	t.Run("a saml-login config selects SAML and drops the password", func(t *testing.T) {
 		cfg := &openfortivpnConfig{
 			Host:         "vpn.example.com",

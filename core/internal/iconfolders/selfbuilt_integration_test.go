@@ -58,7 +58,7 @@ func setupRealEnv(t *testing.T) (opts Options, iconsDir, stateDir string) {
 	return opts, iconsDir, stateDir
 }
 
-func TestRealSelfBuiltEngineEndToEnd(t *testing.T) {
+func TestRealSelfBuiltEngineBuildsEveryStyleAndReusesPacks(t *testing.T) {
 	opts, _, _ := setupRealEnv(t)
 
 	readyProbe := ProbeTheme(opts)

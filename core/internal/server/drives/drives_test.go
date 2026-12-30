@@ -13,7 +13,7 @@ import (
 
 type props = map[string]dbus.Variant
 
-func v(x any) dbus.Variant { return dbus.MakeVariant(x) }
+func variant(x any) dbus.Variant { return dbus.MakeVariant(x) }
 
 func ay(s string) []byte { return append([]byte(s), 0) }
 
@@ -36,13 +36,13 @@ const (
 func nvmeDrive(id, model string, size uint64, kelvin uint16) map[string]props {
 	return map[string]props{
 		ifaceDrive: {
-			"Id": v(id), "Model": v(model), "Serial": v(id + "-SN"), "Revision": v("3B2QJXD7"), "Size": v(size),
-			"RotationRate": v(int32(0)), "ConnectionBus": v(""), "Removable": v(false),
+			"Id": variant(id), "Model": variant(model), "Serial": variant(id + "-SN"), "Revision": variant("3B2QJXD7"), "Size": variant(size),
+			"RotationRate": variant(int32(0)), "ConnectionBus": variant(""), "Removable": variant(false),
 		},
 		ifaceNVMe: {
-			"SmartUpdated": v(uint64(1791034891)), "SmartCriticalWarning": v([]string{}),
-			"SmartPowerOnHours": v(uint64(1740)), "SmartTemperature": v(kelvin),
-			"SmartSelftestStatus": v("success"),
+			"SmartUpdated": variant(uint64(1791034891)), "SmartCriticalWarning": variant([]string{}),
+			"SmartPowerOnHours": variant(uint64(1740)), "SmartTemperature": variant(kelvin),
+			"SmartSelftestStatus": variant("success"),
 		},
 	}
 }
@@ -50,8 +50,8 @@ func nvmeDrive(id, model string, size uint64, kelvin uint16) map[string]props {
 func block(dev, drive string, size uint64, extra map[string]props) map[string]props {
 	b := map[string]props{
 		ifaceBlock: {
-			"Device": v(ay(dev)), "Drive": v(dbus.ObjectPath(drive)), "Size": v(size),
-			"IdType": v(""), "IdLabel": v(""), "CryptoBackingDevice": v(dbus.ObjectPath("/")),
+			"Device": variant(ay(dev)), "Drive": variant(dbus.ObjectPath(drive)), "Size": variant(size),
+			"IdType": variant(""), "IdLabel": variant(""), "CryptoBackingDevice": variant(dbus.ObjectPath("/")),
 		},
 	}
 	for iface, p := range extra {
@@ -67,7 +67,7 @@ func block(dev, drive string, size uint64, extra map[string]props) map[string]pr
 }
 
 func partition(table string, number uint32, offset, size uint64) props {
-	return props{"Table": v(dbus.ObjectPath(table)), "Number": v(number), "Offset": v(offset), "Size": v(size)}
+	return props{"Table": variant(dbus.ObjectPath(table)), "Number": variant(number), "Offset": variant(offset), "Size": variant(size)}
 }
 
 func machineFixture() objectMap {
@@ -79,39 +79,39 @@ func machineFixture() objectMap {
 		}),
 		// listed before p1 on purpose: partitions must come back in offset order
 		bdPath + "nvme0n1p2": block("/dev/nvme0n1p2", samsung, 1996001172480, map[string]props{
-			ifaceBlock:     {"IdType": v("crypto_LUKS"), "IdVersion": v("2")},
+			ifaceBlock:     {"IdType": variant("crypto_LUKS"), "IdVersion": variant("2")},
 			ifacePartition: partition(bdPath+"nvme0n1", 2, 4397727744, 1996001172480),
 			ifaceEncrypted: {},
 		}),
 		bdPath + "nvme0n1p1": block("/dev/nvme0n1p1", samsung, 4395630592, map[string]props{
-			ifaceBlock:      {"IdType": v("vfat")},
+			ifaceBlock:      {"IdType": variant("vfat")},
 			ifacePartition:  partition(bdPath+"nvme0n1", 1, 2097152, 4395630592),
-			ifaceFilesystem: {"MountPoints": v(mounts("/boot"))},
+			ifaceFilesystem: {"MountPoints": variant(mounts("/boot"))},
 		}),
 		bdPath + "dm_2d0": block("/dev/dm-0", "/", 1995984395264, map[string]props{
-			ifaceBlock:      {"IdType": v("btrfs"), "CryptoBackingDevice": v(dbus.ObjectPath(bdPath + "nvme0n1p2"))},
-			ifaceFilesystem: {"MountPoints": v(mounts("/var/log", "/home", "/"))},
+			ifaceBlock:      {"IdType": variant("btrfs"), "CryptoBackingDevice": variant(dbus.ObjectPath(bdPath + "nvme0n1p2"))},
+			ifaceFilesystem: {"MountPoints": variant(mounts("/var/log", "/home", "/"))},
 		}),
 		bdPath + "nvme1n1": block("/dev/nvme1n1", lexar, 4096805658624, map[string]props{
 			ifacePartitionTable: {},
 		}),
 		bdPath + "nvme1n1p1": block("/dev/nvme1n1p1", lexar, 4096804593152, map[string]props{
-			ifaceBlock:     {"IdType": v("crypto_LUKS")},
+			ifaceBlock:     {"IdType": variant("crypto_LUKS")},
 			ifacePartition: partition(bdPath+"nvme1n1", 1, 1048576, 4096804593152),
 			ifaceEncrypted: {},
 		}),
 		bdPath + "dm_2d1": block("/dev/dm-1", "/", 4096804593152, map[string]props{
-			ifaceBlock:     {"IdType": v("swap"), "CryptoBackingDevice": v(dbus.ObjectPath(bdPath + "nvme1n1p1"))},
-			ifaceSwapspace: {"Active": v(true)},
+			ifaceBlock:     {"IdType": variant("swap"), "CryptoBackingDevice": variant(dbus.ObjectPath(bdPath + "nvme1n1p1"))},
+			ifaceSwapspace: {"Active": variant(true)},
 		}),
 	}
 }
 
 func samsungAttrs() map[string]dbus.Variant {
 	return props{
-		"avail_spare": v(byte(100)), "spare_thresh": v(byte(10)), "percent_used": v(byte(1)),
-		"total_data_read": v(uint64(74983312896000)), "total_data_written": v(uint64(28473729024000)),
-		"unsafe_shutdowns": v(uint64(96)), "media_errors": v(uint64(0)), "power_cycles": v(uint64(1189)),
+		"avail_spare": variant(byte(100)), "spare_thresh": variant(byte(10)), "percent_used": variant(byte(1)),
+		"total_data_read": variant(uint64(74983312896000)), "total_data_written": variant(uint64(28473729024000)),
+		"unsafe_shutdowns": variant(uint64(96)), "media_errors": variant(uint64(0)), "power_cycles": variant(uint64(1189)),
 	}
 }
 
@@ -126,7 +126,7 @@ func byName(t *testing.T, drives []Drive, name string) Drive {
 	return Drive{}
 }
 
-func TestBuildDrivesNVMeLuksMachine(t *testing.T) {
+func TestDrivesReportNVMeHealthAndEncryptedPartitions(t *testing.T) {
 	drives := buildDrives(machineFixture(),
 		map[dbus.ObjectPath]map[string]dbus.Variant{samsung: samsungAttrs()}, nil, nil, map[string]ATASmart{})
 
@@ -165,13 +165,13 @@ func TestBuildDrivesNVMeLuksMachine(t *testing.T) {
 	assert.Nil(t, lex.NVMe.DataRead, "absent attributes stay absent")
 }
 
-func TestBuildDrivesTemperatureFromKelvin(t *testing.T) {
+func TestDriveTemperatureIsConvertedFromKelvin(t *testing.T) {
 	objs := machineFixture()
-	objs[samsung][ifaceNVMe]["SmartTemperature"] = v(uint16(318))
+	objs[samsung][ifaceNVMe]["SmartTemperature"] = variant(uint16(318))
 	d := byName(t, buildDrives(objs, nil, nil, nil, map[string]ATASmart{}), "nvme0n1")
 	assert.InDelta(t, 44.9, *d.Temperature, 1e-9)
 
-	objs[samsung][ifaceNVMe]["SmartTemperature"] = v(uint16(0))
+	objs[samsung][ifaceNVMe]["SmartTemperature"] = variant(uint16(0))
 	d = byName(t, buildDrives(objs, nil, nil, nil, map[string]ATASmart{}), "nvme0n1")
 	assert.Nil(t, d.Temperature)
 }
@@ -180,13 +180,13 @@ func hddFixture(rotation int32, failing bool) objectMap {
 	return objectMap{
 		hddDrive: {
 			ifaceDrive: {
-				"Id": v("WDC-WD40EFRX"), "Model": v("WDC WD40EFRX"), "Size": v(uint64(4000787030016)),
-				"RotationRate": v(rotation), "ConnectionBus": v(""), "Removable": v(false),
+				"Id": variant("WDC-WD40EFRX"), "Model": variant("WDC WD40EFRX"), "Size": variant(uint64(4000787030016)),
+				"RotationRate": variant(rotation), "ConnectionBus": variant(""), "Removable": variant(false),
 			},
 			ifaceATA: {
-				"SmartSupported": v(true), "SmartEnabled": v(true), "SmartUpdated": v(uint64(1791000000)),
-				"SmartFailing": v(failing), "SmartPowerOnSeconds": v(uint64(36000)),
-				"SmartTemperature": v(float64(308.15)), "SmartSelftestStatus": v("success"),
+				"SmartSupported": variant(true), "SmartEnabled": variant(true), "SmartUpdated": variant(uint64(1791000000)),
+				"SmartFailing": variant(failing), "SmartPowerOnSeconds": variant(uint64(36000)),
+				"SmartTemperature": variant(float64(308.15)), "SmartSelftestStatus": variant("success"),
 			},
 		},
 		bdPath + "sda": block("/dev/sda", hddDrive, 4000787030016, nil),
@@ -205,7 +205,7 @@ func ataAttrs(reallocated int64) []ataAttribute {
 	}
 }
 
-func TestBuildDrivesHDDAsleepUsesCache(t *testing.T) {
+func TestASleepingHardDriveShowsCachedSMARTValues(t *testing.T) {
 	cached := map[string]ATASmart{"WDC-WD40EFRX": {ReallocatedSectors: ptr(int64(7))}}
 	attrs := map[dbus.ObjectPath][]ataAttribute{hddDrive: ataAttrs(0)}
 
@@ -222,7 +222,7 @@ func TestBuildDrivesHDDAsleepUsesCache(t *testing.T) {
 	assert.InDelta(t, 35.0, *d.Temperature, 1e-9)
 }
 
-func TestBuildDrivesHDDAwakeFillsCache(t *testing.T) {
+func TestAnAwakeHardDriveRefreshesTheSMARTCache(t *testing.T) {
 	cache := map[string]ATASmart{}
 	attrs := map[dbus.ObjectPath][]ataAttribute{hddDrive: ataAttrs(2)}
 
@@ -242,14 +242,14 @@ func TestBuildDrivesHDDAwakeFillsCache(t *testing.T) {
 	assert.Equal(t, "ok", d.Health)
 }
 
-func TestBuildDrivesHealth(t *testing.T) {
+func TestDriveHealthTurnsWarningOrFailingOnBadSMARTData(t *testing.T) {
 	objs := machineFixture()
 	attrs := samsungAttrs()
-	attrs["avail_spare"] = v(byte(5))
+	attrs["avail_spare"] = variant(byte(5))
 	d := byName(t, buildDrives(objs, map[dbus.ObjectPath]map[string]dbus.Variant{samsung: attrs}, nil, nil, map[string]ATASmart{}), "nvme0n1")
 	assert.Equal(t, "warning", d.Health)
 
-	objs[samsung][ifaceNVMe]["SmartCriticalWarning"] = v([]string{"spare"})
+	objs[samsung][ifaceNVMe]["SmartCriticalWarning"] = variant([]string{"spare"})
 	d = byName(t, buildDrives(objs, nil, nil, nil, map[string]ATASmart{}), "nvme0n1")
 	assert.Equal(t, "failing", d.Health)
 	assert.Equal(t, []string{"spare"}, d.NVMe.CriticalWarning)
@@ -260,21 +260,21 @@ func TestBuildDrivesHealth(t *testing.T) {
 	assert.True(t, hdd.ATA.Failing)
 }
 
-func TestBuildDrivesWithoutSmart(t *testing.T) {
+func TestDrivesWithoutSMARTOmitHealthAndTemperature(t *testing.T) {
 	usb := dbus.ObjectPath(drvPath + "JMicron_bridge")
 	objs := objectMap{
 		usb: {ifaceDrive: {
-			"Id": v("JMicron"), "Model": v("Generic"), "Size": v(uint64(500107862016)),
-			"RotationRate": v(int32(0)), "ConnectionBus": v("usb"), "Removable": v(true),
+			"Id": variant("JMicron"), "Model": variant("Generic"), "Size": variant(uint64(500107862016)),
+			"RotationRate": variant(int32(0)), "ConnectionBus": variant("usb"), "Removable": variant(true),
 		}},
 		bdPath + "sdb": block("/dev/sdb", string(usb), 500107862016, nil),
 		// card reader without media
-		drvPath + "reader": {ifaceDrive: {"Id": v("reader"), "Size": v(uint64(0)), "RotationRate": v(int32(-1))}},
+		drvPath + "reader": {ifaceDrive: {"Id": variant("reader"), "Size": variant(uint64(0)), "RotationRate": variant(int32(-1))}},
 		bdPath + "sdc":     block("/dev/sdc", drvPath+"reader", 0, nil),
 		// drive object without any whole-disk block
-		drvPath + "orphan": {ifaceDrive: {"Id": v("orphan"), "Size": v(uint64(1))}},
+		drvPath + "orphan": {ifaceDrive: {"Id": variant("orphan"), "Size": variant(uint64(1))}},
 		// NVMe whose Drive.Size UDisks reports as 0
-		drvPath + "Micron": {ifaceDrive: {"Id": v("Micron"), "Size": v(uint64(0)), "RotationRate": v(int32(0))}},
+		drvPath + "Micron": {ifaceDrive: {"Id": variant("Micron"), "Size": variant(uint64(0)), "RotationRate": variant(int32(0))}},
 		bdPath + "nvme0n1": block("/dev/nvme0n1", drvPath+"Micron", 2048408248320, nil),
 	}
 
@@ -299,12 +299,12 @@ func TestBuildDrivesWithoutSmart(t *testing.T) {
 	assert.Equal(t, []any{}, m["partitions"])
 }
 
-func TestBuildDrivesOptical(t *testing.T) {
+func TestAnOpticalDriveIsClassedAsOther(t *testing.T) {
 	dvd := dbus.ObjectPath(drvPath + "dvd")
 	objs := objectMap{
 		dvd: {ifaceDrive: {
-			"Id": v("dvd"), "Size": v(uint64(4700000000)), "RotationRate": v(int32(-1)),
-			"MediaCompatibility": v([]string{"optical_cd", "optical_dvd"}),
+			"Id": variant("dvd"), "Size": variant(uint64(4700000000)), "RotationRate": variant(int32(-1)),
+			"MediaCompatibility": variant([]string{"optical_cd", "optical_dvd"}),
 		}},
 		bdPath + "sr0": block("/dev/sr0", string(dvd), 4700000000, nil),
 	}
@@ -313,9 +313,9 @@ func TestBuildDrivesOptical(t *testing.T) {
 
 func ptr[T any](x T) *T { return &x }
 
-func TestBuildDrivesATANoSmartData(t *testing.T) {
+func TestAnATADriveWithoutSMARTDataHasNoHealth(t *testing.T) {
 	objs := hddFixture(5400, false)
-	objs[hddDrive][ifaceATA]["SmartUpdated"] = v(uint64(0))
+	objs[hddDrive][ifaceATA]["SmartUpdated"] = variant(uint64(0))
 	d := buildDrives(objs, nil, nil, nil, map[string]ATASmart{})[0]
 	assert.Empty(t, d.Health)
 	require.NotNil(t, d.ATA)
@@ -332,14 +332,14 @@ func TestSummarizeATASkipsUnknownUnit(t *testing.T) {
 	assert.Nil(t, a.ReallocatedSectors)
 }
 
-func TestDriveKindFlashMedia(t *testing.T) {
+func TestAFlashMediaReaderIsClassedAsOther(t *testing.T) {
 	ifaces := map[string]map[string]dbus.Variant{ifaceDrive: {
-		"RotationRate": v(int32(0)), "MediaCompatibility": v([]string{"flash", "flash_sd"}),
+		"RotationRate": variant(int32(0)), "MediaCompatibility": variant([]string{"flash", "flash_sd"}),
 	}}
 	assert.Equal(t, "other", driveKind(ifaces))
 }
 
-func TestPCIeLink(t *testing.T) {
+func TestPCIeLinkIsReadFromTheNVMeController(t *testing.T) {
 	root := t.TempDir()
 	old := sysClassNVMe
 	sysClassNVMe = root
@@ -377,7 +377,7 @@ func TestPCIeLink(t *testing.T) {
 	assert.Empty(t, pcieLink("sda"))
 }
 
-func TestQueueInfoAndSataLink(t *testing.T) {
+func TestDriveQueueSettingsAndSATASpeedAreReadFromSysfs(t *testing.T) {
 	root := t.TempDir()
 	oldBlk, oldLink := sysBlock, sysClassATALink
 	sysBlock, sysClassATALink = filepath.Join(root, "block"), filepath.Join(root, "ata_link")

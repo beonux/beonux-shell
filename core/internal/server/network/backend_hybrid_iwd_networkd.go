@@ -53,8 +53,8 @@ func (b *HybridIwdNetworkdBackend) StartMonitoring(onStateChange func()) error {
 	b.onStateChange = onStateChange
 
 	mergedCallback := func() {
-		ws, _ := b.wifi.GetCurrentState()
-		ls, _ := b.l3.GetCurrentState()
+		ws, _ := b.wifi.CurrentState()
+		ls, _ := b.l3.CurrentState()
 
 		if ws != nil && ls != nil && ws.WiFiDevice != "" && ls.WiFiIP != "" {
 			b.wifi.MarkIPConfigSeen()
@@ -80,12 +80,12 @@ func (b *HybridIwdNetworkdBackend) StopMonitoring() {
 	b.l3.StopMonitoring()
 }
 
-func (b *HybridIwdNetworkdBackend) GetCurrentState() (*BackendState, error) {
-	ws, err := b.wifi.GetCurrentState()
+func (b *HybridIwdNetworkdBackend) CurrentState() (*BackendState, error) {
+	ws, err := b.wifi.CurrentState()
 	if err != nil {
 		return nil, err
 	}
-	ls, err := b.l3.GetCurrentState()
+	ls, err := b.l3.CurrentState()
 	if err != nil {
 		return nil, err
 	}
@@ -112,8 +112,8 @@ func (b *HybridIwdNetworkdBackend) GetCurrentState() (*BackendState, error) {
 	return &merged, nil
 }
 
-func (b *HybridIwdNetworkdBackend) GetWiFiEnabled() (bool, error) {
-	return b.wifi.GetWiFiEnabled()
+func (b *HybridIwdNetworkdBackend) WiFiEnabled() (bool, error) {
+	return b.wifi.WiFiEnabled()
 }
 
 func (b *HybridIwdNetworkdBackend) SetWiFiEnabled(enabled bool) error {
@@ -124,12 +124,12 @@ func (b *HybridIwdNetworkdBackend) ScanWiFi() error {
 	return b.wifi.ScanWiFi()
 }
 
-func (b *HybridIwdNetworkdBackend) GetWiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
-	return b.wifi.GetWiFiNetworkDetails(ssid)
+func (b *HybridIwdNetworkdBackend) WiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
+	return b.wifi.WiFiNetworkDetails(ssid)
 }
 
-func (b *HybridIwdNetworkdBackend) GetWiFiQRCodeContent(ssid string) (string, error) {
-	return b.wifi.GetWiFiQRCodeContent(ssid)
+func (b *HybridIwdNetworkdBackend) WiFiQRCodeContent(ssid string) (string, error) {
+	return b.wifi.WiFiQRCodeContent(ssid)
 }
 
 func (b *HybridIwdNetworkdBackend) ConnectWiFi(req ConnectionRequest) error {
@@ -137,7 +137,7 @@ func (b *HybridIwdNetworkdBackend) ConnectWiFi(req ConnectionRequest) error {
 		return err
 	}
 
-	ws, err := b.wifi.GetCurrentState()
+	ws, err := b.wifi.CurrentState()
 	if err == nil && ws.WiFiDevice != "" {
 		b.l3.EnsureDhcpUp(ws.WiFiDevice) //nolint:errcheck
 	}
@@ -153,12 +153,12 @@ func (b *HybridIwdNetworkdBackend) ForgetWiFiNetwork(ssid string) error {
 	return b.wifi.ForgetWiFiNetwork(ssid)
 }
 
-func (b *HybridIwdNetworkdBackend) GetWiredConnections() ([]WiredConnection, error) {
-	return b.l3.GetWiredConnections()
+func (b *HybridIwdNetworkdBackend) WiredConnections() ([]WiredConnection, error) {
+	return b.l3.WiredConnections()
 }
 
-func (b *HybridIwdNetworkdBackend) GetWiredNetworkDetails(uuid string) (*WiredNetworkInfoResponse, error) {
-	return b.l3.GetWiredNetworkDetails(uuid)
+func (b *HybridIwdNetworkdBackend) WiredNetworkDetails(uuid string) (*WiredNetworkInfoResponse, error) {
+	return b.l3.WiredNetworkDetails(uuid)
 }
 
 func (b *HybridIwdNetworkdBackend) ConnectEthernet() error {
@@ -177,19 +177,19 @@ func (b *HybridIwdNetworkdBackend) DisconnectEthernetDevice(device string) error
 	return b.l3.DisconnectEthernetDevice(device)
 }
 
-func (b *HybridIwdNetworkdBackend) GetEthernetDevices() []EthernetDevice {
-	return b.l3.GetEthernetDevices()
+func (b *HybridIwdNetworkdBackend) EthernetDevices() []EthernetDevice {
+	return b.l3.EthernetDevices()
 }
 
 func (b *HybridIwdNetworkdBackend) ActivateWiredConnection(uuid, device string) error {
 	return b.l3.ActivateWiredConnection(uuid, device)
 }
 
-func (b *HybridIwdNetworkdBackend) GetCellularDevices() []CellularDevice {
+func (b *HybridIwdNetworkdBackend) CellularDevices() []CellularDevice {
 	return []CellularDevice{}
 }
 
-func (b *HybridIwdNetworkdBackend) GetCellularEnabled() (bool, error) {
+func (b *HybridIwdNetworkdBackend) CellularEnabled() (bool, error) {
 	return false, fmt.Errorf("cellular radio control not supported in hybrid mode")
 }
 
@@ -197,7 +197,7 @@ func (b *HybridIwdNetworkdBackend) SetCellularEnabled(enabled bool) error {
 	return fmt.Errorf("cellular radio control not supported in hybrid mode")
 }
 
-func (b *HybridIwdNetworkdBackend) GetCellularConnections() ([]WiredConnection, error) {
+func (b *HybridIwdNetworkdBackend) CellularConnections() ([]WiredConnection, error) {
 	return nil, fmt.Errorf("cellular connections not supported in hybrid mode")
 }
 
@@ -249,7 +249,7 @@ func (b *HybridIwdNetworkdBackend) ImportVPN(filePath string, name string) (*VPN
 	return nil, fmt.Errorf("VPN not supported in hybrid mode")
 }
 
-func (b *HybridIwdNetworkdBackend) GetVPNConfig(uuidOrName string) (*VPNConfig, error) {
+func (b *HybridIwdNetworkdBackend) VPNConfig(uuidOrName string) (*VPNConfig, error) {
 	return nil, fmt.Errorf("VPN not supported in hybrid mode")
 }
 
@@ -261,8 +261,8 @@ func (b *HybridIwdNetworkdBackend) DeleteVPN(uuidOrName string) error {
 	return fmt.Errorf("VPN not supported in hybrid mode")
 }
 
-func (b *HybridIwdNetworkdBackend) GetPromptBroker() PromptBroker {
-	return b.wifi.GetPromptBroker()
+func (b *HybridIwdNetworkdBackend) PromptBroker() PromptBroker {
+	return b.wifi.PromptBroker()
 }
 
 func (b *HybridIwdNetworkdBackend) SetPromptBroker(broker PromptBroker) error {
@@ -289,8 +289,8 @@ func (b *HybridIwdNetworkdBackend) DisconnectWiFiDevice(device string) error {
 	return b.wifi.DisconnectWiFiDevice(device)
 }
 
-func (b *HybridIwdNetworkdBackend) GetWiFiDevices() []WiFiDevice {
-	return b.wifi.GetWiFiDevices()
+func (b *HybridIwdNetworkdBackend) WiFiDevices() []WiFiDevice {
+	return b.wifi.WiFiDevices()
 }
 
 func (b *HybridIwdNetworkdBackend) SetVPNCredentials(uuid, username, password string, save bool) error {

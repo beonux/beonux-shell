@@ -195,14 +195,14 @@ FocusScope {
             controller.selectPageUp(resultsList.pageRows);
             return;
         case Qt.Key_Right:
-            if (controller.getCurrentSectionViewMode() !== "list") {
+            if (controller.currentSectionViewMode() !== "list") {
                 I18n.isRtl ? controller.selectLeft() : controller.selectRight();
                 return;
             }
             event.accepted = false;
             return;
         case Qt.Key_Left:
-            if (controller.getCurrentSectionViewMode() !== "list") {
+            if (controller.currentSectionViewMode() !== "list") {
                 I18n.isRtl ? controller.selectRight() : controller.selectLeft();
                 return;
             }
@@ -224,7 +224,7 @@ FocusScope {
             return;
         case Qt.Key_L:
             if (hasCtrl) {
-                if (controller.getCurrentSectionViewMode() !== "list") {
+                if (controller.currentSectionViewMode() !== "list") {
                     I18n.isRtl ? controller.selectLeft() : controller.selectRight();
                 }
                 return;
@@ -233,7 +233,7 @@ FocusScope {
             return;
         case Qt.Key_H:
             if (hasCtrl) {
-                if (controller.getCurrentSectionViewMode() !== "list") {
+                if (controller.currentSectionViewMode() !== "list") {
                     I18n.isRtl ? controller.selectRight() : controller.selectLeft();
                 }
                 return;
@@ -285,7 +285,7 @@ FocusScope {
         case Qt.Key_Menu:
         case Qt.Key_F10:
             if (contextMenu.hasContextMenuActions(controller.selectedItem)) {
-                var scenePos = resultsList.getSelectedItemPosition();
+                var scenePos = resultsList.selectedItemPosition();
                 var localPos = root.mapFromItem(null, scenePos.x, scenePos.y);
                 showContextMenu(controller.selectedItem, localPos.x, localPos.y, true);
             }
@@ -408,7 +408,7 @@ FocusScope {
                 id: searchField
                 readonly property bool _isDmenu: controller.searchMode === "dmenu"
                 pluginName: _isDmenu ? controller.dmenuPrompt : controller.activePluginName
-                pluginIcon: _isDmenu ? controller.dmenuIcon : (controller.activePluginId ? controller.getPluginMetadata(controller.activePluginId).icon : "")
+                pluginIcon: _isDmenu ? controller.dmenuIcon : (controller.activePluginId ? controller.pluginMetadataFor(controller.activePluginId).icon : "")
                 pluginIconVisible: _isDmenu ? !!controller.dmenuIcon : true
                 width: parent.width
                 textColor: Theme.onSurface
@@ -758,7 +758,7 @@ FocusScope {
             extFilterField.text = "";
         }
         function onFolderContextMenuRequested() {
-            const scenePos = resultsList.getSelectedItemPosition();
+            const scenePos = resultsList.selectedItemPosition();
             const localPos = root.mapFromItem(null, scenePos.x, scenePos.y);
             showContextMenu(controller.folderMemberAt(controller.folderSelectedIndex), localPos.x, localPos.y, true);
         }

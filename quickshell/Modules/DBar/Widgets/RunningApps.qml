@@ -28,7 +28,7 @@ BasePill {
         if (barThickness > 0 && barSpacing > 0) {
             return barThickness + barSpacing;
         }
-        return Theme.barThickness(barConfig?.innerPadding ?? SettingsData.barInnerPaddingDefault, CompositorService.getScreenScale(parentScreen)) + (barConfig?.spacing ?? 4);
+        return Theme.barThickness(barConfig?.innerPadding ?? SettingsData.barInnerPaddingDefault, CompositorService.screenScaleFor(parentScreen)) + (barConfig?.spacing ?? 4);
     }
 
     readonly property var barBounds: {
@@ -42,7 +42,7 @@ BasePill {
             };
         }
         const barPosition = axis.edge === "left" ? 2 : (axis.edge === "right" ? 3 : (axis.edge === "top" ? 0 : 1));
-        return SettingsData.getBarBounds(parentScreen, effectiveBarThickness, barPosition, barConfig);
+        return SettingsData.barBoundsFor(parentScreen, effectiveBarThickness, barPosition, barConfig);
     }
 
     readonly property real barY: barBounds.y
@@ -339,7 +339,7 @@ BasePill {
             property string tooltipText: {
                 root._desktopEntriesUpdateTrigger;
                 const desktopEntry = effectiveAppId ? DesktopEntries.heuristicLookup(effectiveAppId) : null;
-                const appName = effectiveAppId ? Paths.getAppName(effectiveAppId, desktopEntry) : "Unknown";
+                const appName = effectiveAppId ? Paths.appNameFor(effectiveAppId, desktopEntry) : "Unknown";
 
                 if (isGrouped && windowCount > 1) {
                     return appName + " (" + windowCount + " windows)";
@@ -381,7 +381,7 @@ BasePill {
                         if (!effectiveAppId)
                             return "";
                         const desktopEntry = DesktopEntries.heuristicLookup(effectiveAppId);
-                        return IconThemeService.bareIcon(Paths.getAppIcon(effectiveAppId, desktopEntry));
+                        return IconThemeService.bareIcon(Paths.appIconFor(effectiveAppId, desktopEntry));
                     }
                     backer.sourceSize: {
                         const size = DCommon.Paths.iconLoadSize(iconImg.source, root.appIconSize, Screen.devicePixelRatio);
@@ -422,7 +422,7 @@ BasePill {
                         if (!effectiveAppId)
                             return "?";
                         const desktopEntry = DesktopEntries.heuristicLookup(effectiveAppId);
-                        const appName = Paths.getAppName(effectiveAppId, desktopEntry);
+                        const appName = Paths.appNameFor(effectiveAppId, desktopEntry);
                         return appName.charAt(0).toUpperCase();
                     }
                     font.pixelSize: Theme.fontSizeXSmall

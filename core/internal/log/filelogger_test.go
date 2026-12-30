@@ -15,7 +15,7 @@ func TestFileLoggerIsPrivate(t *testing.T) {
 	logger.StartListening(nil)
 	defer logger.Close()
 
-	info, err := os.Stat(logger.GetLogPath())
+	info, err := os.Stat(logger.LogPath())
 	if err != nil {
 		t.Fatal(err)
 	}

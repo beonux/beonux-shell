@@ -25,6 +25,12 @@ test("every text of the shell has a French one", () => {
     assert.deepEqual([...new Set(all.filter(text => !french.has(text)))], []);
 });
 
+test("the French file has only texts below their context", () => {
+    const wrong = Object.entries(JSON.parse(read("translations/poexports/fr.json")))
+        .filter(([, below]) => typeof below !== "object" || !Object.values(below).every(text => typeof text === "string"));
+    assert.deepEqual(wrong, []);
+});
+
 test("the names of the keys for fingers are French, for a screen reader", () => {
     const names = new Set([...read("Common/TouchKeyboard.js").matchAll(/named\("([^"]+)"/g)].map(match => match[1]));
     const keys = JSON.parse(read("translations/poexports/fr.json")).key;

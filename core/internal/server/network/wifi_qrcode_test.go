@@ -29,7 +29,7 @@ func TestTextQRCodeIsPrivate(t *testing.T) {
 	assert.Equal(t, os.FileMode(0o700), info.Mode().Perm())
 }
 
-func TestIsValidQRCodePath(t *testing.T) {
+func TestOnlyQRCodePathsInTheRuntimeFolderAreValid(t *testing.T) {
 	runtime := t.TempDir()
 	t.Setenv("XDG_RUNTIME_DIR", runtime)
 	themed, _ := qrCodePaths("home")

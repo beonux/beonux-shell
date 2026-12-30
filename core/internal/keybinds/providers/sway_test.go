@@ -8,7 +8,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/keybinds"
 )
 
-func TestSwayCategorizeByCommand(t *testing.T) {
+func TestSwaySortsCommandsIntoCheatSheetCategories(t *testing.T) {
 	tests := []struct {
 		command  string
 		expected string
@@ -36,7 +36,7 @@ func TestSwayCategorizeByCommand(t *testing.T) {
 	}
 }
 
-func TestSwayFormatKey(t *testing.T) {
+func TestSwayShowsMod4AsSuperInKeyNames(t *testing.T) {
 	tests := []struct {
 		name     string
 		keybind  *SwayKeyBinding
@@ -71,7 +71,7 @@ func TestSwayFormatKey(t *testing.T) {
 	}
 }
 
-func TestSwayConvertKeybind(t *testing.T) {
+func TestSwayBindDescriptionFallsBackToTheCommand(t *testing.T) {
 	tests := []struct {
 		name     string
 		keybind  *SwayKeyBinding
@@ -116,7 +116,7 @@ func TestSwayConvertKeybind(t *testing.T) {
 	}
 }
 
-func TestSwayGetCheatSheet(t *testing.T) {
+func TestSwayCheatSheetGroupsBindsIntoCategories(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config")
 
@@ -152,7 +152,7 @@ bindsym $mod+w layout tabbed
 	}
 
 	provider := NewSwayProvider(tmpDir)
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -178,7 +178,7 @@ bindsym $mod+w layout tabbed
 	}
 }
 
-func TestSwayIntegration(t *testing.T) {
+func TestSwayCheatSheetHasEveryBindAndTheModKeyFromConfig(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config")
 
@@ -195,7 +195,7 @@ bindsym $mod+1 workspace number 1
 	}
 
 	provider := NewSwayProvider(tmpDir)
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}

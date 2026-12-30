@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestParseAptUpgradable(t *testing.T) {
+func TestAptUpgradableOutputBecomesPackagesAndOtherLinesAreSkipped(t *testing.T) {
 	tests := []struct {
 		name  string
 		input string
@@ -52,7 +52,7 @@ libsdl2-2.0-0/stable 2.30.0+dfsg-1 amd64 [upgradable from: 2.28.5+dfsg-1]`,
 	}
 }
 
-func TestFilterAptHeld(t *testing.T) {
+func TestAptPackagesOnHoldAreLeftOutOfTheList(t *testing.T) {
 	pkgs := []Package{
 		{Name: "bash", Repo: RepoSystem, Backend: "apt"},
 		{Name: "linux-image-generic", Repo: RepoSystem, Backend: "apt"},

@@ -96,7 +96,7 @@ Singleton {
         stateChanged();
     }
 
-    function getOutput(name) {
+    function outputNamed(name) {
         for (const output of outputs) {
             if (output.name === name) {
                 return output;

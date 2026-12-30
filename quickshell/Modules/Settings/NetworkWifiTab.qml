@@ -101,7 +101,7 @@ Item {
             property string expandedSavedWifiSsid: ""
             property int maxPinnedWifiNetworks: 3
 
-            function getPinnedWifiNetworks() {
+            function pinnedWifiNetworks() {
                 const pins = CacheData.wifiNetworkPins || {};
                 return QmlUtils.normalizePinList(pins["preferredWifi"]);
             }
@@ -152,7 +152,7 @@ Item {
             }
 
             function sortedSavedWifiNetworks() {
-                return WifiConnectionActions.sortNetworks(root.mergedSavedWifiNetworks(), NetworkService.currentWifiSSID, root.getPinnedWifiNetworks(), network => network.outOfRange ? 1 : 0);
+                return WifiConnectionActions.sortNetworks(root.mergedSavedWifiNetworks(), NetworkService.currentWifiSSID, root.pinnedWifiNetworks(), network => network.outOfRange ? 1 : 0);
             }
 
             function showForgetNetworkConfirm(ssid) {
@@ -239,7 +239,7 @@ Item {
             SettingsCard {
                 id: availableWifiCard
 
-                readonly property var sortedNetworks: WifiConnectionActions.sortNetworks(NetworkService.wifiNetworks, NetworkService.currentWifiSSID, root.getPinnedWifiNetworks(), network => !!network.saved && (network.signal || 0) > 0 ? 0 : 1)
+                readonly property var sortedNetworks: WifiConnectionActions.sortNetworks(NetworkService.wifiNetworks, NetworkService.currentWifiSSID, root.pinnedWifiNetworks(), network => !!network.saved && (network.signal || 0) > 0 ? 0 : 1)
 
                 width: parent.width
                 title: I18n.tr("Available networks")
@@ -334,7 +334,7 @@ Item {
 
                         readonly property bool isConnected: modelData.ssid === NetworkService.currentWifiSSID
                         readonly property bool isConnecting: NetworkService.isWifiConnecting && NetworkService.connectingSSID === modelData.ssid
-                        readonly property bool isPinned: root.getPinnedWifiNetworks().includes(modelData.ssid)
+                        readonly property bool isPinned: root.pinnedWifiNetworks().includes(modelData.ssid)
                         readonly property bool isExpanded: root.expandedWifiSsid === modelData.ssid
 
                         width: parent?.width ?? 0
@@ -524,7 +524,7 @@ Item {
 
                     readonly property bool isConnected: modelData.ssid === NetworkService.currentWifiSSID
                     readonly property bool isConnecting: NetworkService.isWifiConnecting && NetworkService.connectingSSID === modelData.ssid
-                    readonly property bool isPinned: root.getPinnedWifiNetworks().includes(modelData.ssid)
+                    readonly property bool isPinned: root.pinnedWifiNetworks().includes(modelData.ssid)
                     readonly property bool isOutOfRange: modelData.outOfRange || false
                     readonly property bool isExpanded: root.expandedSavedWifiSsid === modelData.ssid
                     readonly property var detailFields: networkWifiTab.wifiDetailFields(modelData)

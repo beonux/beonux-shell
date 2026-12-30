@@ -18,7 +18,7 @@ Singleton {
 
     // Only a wallpaper image is slow to bring up at lock time; the material backdrop draws faster than a baked file loads.
     function bakesBackground(screenName) {
-        const source = SettingsData.lockScreenWallpaperPath !== "" ? SettingsData.lockScreenWallpaperPath : SessionData.getMonitorWallpaperImage(screenName);
+        const source = SettingsData.lockScreenWallpaperPath !== "" ? SettingsData.lockScreenWallpaperPath : SessionData.monitorWallpaperImageFor(screenName);
         return !!source && !source.startsWith("#");
     }
 
@@ -48,8 +48,8 @@ Singleton {
     function usesScrollAtlas(screenName) {
         if (!scrollSamplers[screenName] || SettingsData.lockScreenWallpaperPath !== "")
             return false;
-        const source = SessionData.getMonitorWallpaper(screenName);
-        return !!source && !source.startsWith("#") && (SettingsData.lockScreenWallpaperFillMode || SessionData.getMonitorWallpaperFillMode(screenName)) === "Scrolling";
+        const source = SessionData.monitorWallpaper(screenName);
+        return !!source && !source.startsWith("#") && (SettingsData.lockScreenWallpaperFillMode || SessionData.monitorWallpaperFillMode(screenName)) === "Scrolling";
     }
 
     function neededFor(screen) {
@@ -58,18 +58,18 @@ Singleton {
 
     function backgroundKey(screenName, width, height) {
         const custom = SettingsData.lockScreenWallpaperPath !== "";
-        const source = custom ? SettingsData.lockScreenWallpaperPath : SessionData.getMonitorWallpaperImage(screenName);
+        const source = custom ? SettingsData.lockScreenWallpaperPath : SessionData.monitorWallpaperImageFor(screenName);
         const backdrop = !source || source.startsWith("#");
-        const fill = SettingsData.lockScreenWallpaperFillMode || (custom ? "Fill" : SessionData.getMonitorWallpaperFillMode(screenName));
+        const fill = SettingsData.lockScreenWallpaperFillMode || (custom ? "Fill" : SessionData.monitorWallpaperFillMode(screenName));
         let positionParam = null;
         if (fill === "Scrolling") {
-            positionParam = SessionData.getMonitorScrollPosition(screenName);
+            positionParam = SessionData.monitorScrollPosition(screenName);
         } else if (!custom && !backdrop && WallpaperPosition.supportsPosition(fill)) {
-            const pos = SessionData.getWallpaperPosition(screenName, source);
+            const pos = SessionData.wallpaperPositionFor(screenName, source);
             if (!WallpaperPosition.isDefault(pos.x, pos.y, pos.scale))
                 positionParam = pos;
         }
-        return JSON.stringify([1, source, width, height, fill, positionParam, backdrop ? SessionData.getMonitorMaterialWallpaper(screenName) : null, backdrop ? Theme.wallpaperPalette() : null, Theme.lockScreenBlur, Theme.lockScreenBlurMax, Theme.lockScreenScrimAlpha, Theme.lockScreenScrimColor.toString(), SettingsData.effectiveWallpaperBackgroundColor.toString()]);
+        return JSON.stringify([1, source, width, height, fill, positionParam, backdrop ? SessionData.monitorMaterialWallpaper(screenName) : null, backdrop ? Theme.wallpaperPalette() : null, Theme.lockScreenBlur, Theme.lockScreenBlurMax, Theme.lockScreenScrimAlpha, Theme.lockScreenScrimColor.toString(), SettingsData.effectiveWallpaperBackgroundColor.toString()]);
     }
 
     function sampleFor(screenName, key) {

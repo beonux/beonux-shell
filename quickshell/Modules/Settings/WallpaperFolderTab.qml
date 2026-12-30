@@ -20,7 +20,7 @@ Item {
     readonly property bool missing: folder !== null && WallpaperLibraryService.missing.includes(folder.path)
     readonly property string selectedScreen: SettingsUiState.wallpaperScreenName
     readonly property bool editLight: SessionData.perModeWallpaper ? SettingsUiState.wallpaperEditLight : SessionData.isLightMode
-    readonly property string currentWallpaper: SessionData.getMonitorWallpaperForMode(selectedScreen, editLight)
+    readonly property string currentWallpaper: SessionData.monitorWallpaperForMode(selectedScreen, editLight)
     readonly property string listedCurrent: WallpaperLibraryService.listedPath(currentWallpaper)
     readonly property real thumbCellWidth: SettingsMetrics.contentMaxWidth / SettingsMetrics.wallpaperGridColumns
     readonly property real columnWidth: Math.min(SettingsMetrics.contentMaxWidth, width)

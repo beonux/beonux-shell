@@ -75,7 +75,7 @@ CcListRow {
     iconColor: hasError ? Theme.error : contentColor
     active: isActive
     title: profile?.name ?? ""
-    subtitle: isConnecting ? I18n.tr("Connecting...") : (hasError ? DMSNetworkService.vpnError : VPNService.getVpnTypeFromProfile(profile))
+    subtitle: isConnecting ? I18n.tr("Connecting...") : (hasError ? DMSNetworkService.vpnError : VPNService.vpnTypeFromProfile(profile))
     subtitleColor: isConnecting ? Theme.warning : (hasError ? Theme.error : Theme.surfaceVariantText)
     enabled: !(DMSNetworkService.isBusy && !isConnecting)
     clickable: true

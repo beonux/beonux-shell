@@ -8,9 +8,9 @@ import qs.Services
 PanelWindow {
     id: root
 
-    property var modelData: CompositorService.getFocusedScreen()
+    property var modelData: CompositorService.currentFocusedScreen()
     readonly property real shadowBuffer: 5
-    readonly property real dpr: modelData ? CompositorService.getScreenScale(modelData) : 1
+    readonly property real dpr: modelData ? CompositorService.screenScaleFor(modelData) : 1
 
     WlrLayershell.namespace: "dms:profile-capture"
     WlrLayershell.layer: WlrLayershell.Overlay

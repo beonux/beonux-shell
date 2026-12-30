@@ -231,7 +231,7 @@ Column {
         });
     }
 
-    function getFieldLabel(fieldName) {
+    function fieldLabelFor(fieldName) {
         switch (fieldName) {
         case "username":
         case "identity":
@@ -365,7 +365,7 @@ Column {
             isError: fieldRow.modelData.isSecret && root.isPromptMode && root.promptReason === "wrong-password" && text.length === 0
             supportingText: isError ? I18n.tr("Incorrect password") : ""
             echoMode: fieldRow.modelData.isSecret && !passwordVisible ? TextInput.Password : TextInput.Normal
-            labelText: root.getFieldLabel(fieldRow.modelData.name)
+            labelText: root.fieldLabelFor(fieldRow.modelData.name)
 
             onTextEdited: {
                 let updated = Object.assign({}, root.secretValues);

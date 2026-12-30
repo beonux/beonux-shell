@@ -140,7 +140,7 @@ func (m *Manager) entries() []installed {
 				continue
 			}
 			entry := installed{scope: m, path: path}
-			if manifest := m.getPluginManifest(path); manifest != nil {
+			if manifest := m.readPluginManifest(path); manifest != nil {
 				entry.id, entry.name = manifest.ID, manifest.Name
 			}
 			found = append(found, entry)
@@ -251,7 +251,7 @@ func (m *Manager) isSystemPlugin(path string) bool {
 // isManaged reports whether the app's lock records the plugin, so one placed there by hand is left alone.
 func (m *Manager) isManaged(pluginPath string) bool {
 	id := filepath.Base(pluginPath)
-	if filepath.Dir(pluginPath) != m.pluginsDir || m.getPluginID(pluginPath) != id {
+	if filepath.Dir(pluginPath) != m.pluginsDir || m.pluginID(pluginPath) != id {
 		return false
 	}
 	lock, err := m.ensureLockfile()
@@ -353,7 +353,7 @@ func (m *Manager) findInDir(dir, pluginID string) (string, error) {
 			}
 		}
 
-		if isPlugin && m.getPluginID(fullPath) == pluginID {
+		if isPlugin && m.pluginID(fullPath) == pluginID {
 			return fullPath, nil
 		}
 	}
@@ -417,7 +417,7 @@ func (m *Manager) install(plugin Plugin) error {
 	}
 
 	if plugin.Path != "" {
-		repoName := m.getRepoName(plugin.Repo)
+		repoName := m.repoName(plugin.Repo)
 		repoPath = filepath.Join(reposDir, repoName)
 
 		repoExists, err := m.lexists(repoPath)
@@ -490,7 +490,7 @@ func (m *Manager) checkManifestID(id, pluginPath string) error {
 	if m.app == nil {
 		return nil
 	}
-	if actual := m.getPluginID(pluginPath); actual != id {
+	if actual := m.pluginID(pluginPath); actual != id {
 		return fmt.Errorf("plugin %q has manifest id %q", id, actual)
 	}
 	return nil
@@ -522,7 +522,7 @@ func (m *Manager) isLinkToMissingRepo(path string) bool {
 	return err == nil && !exists
 }
 
-func (m *Manager) getRepoName(repoURL string) string {
+func (m *Manager) repoName(repoURL string) string {
 	hash := sha256.Sum256([]byte(repoURL))
 	return hex.EncodeToString(hash[:])[:16]
 }
@@ -659,7 +659,7 @@ func (m *Manager) uninstallAt(plugin Plugin, pluginPath string) error {
 	metaPath := pluginPath + ".meta"
 	if plugin.Path != "" {
 		reposDir := filepath.Join(m.pluginsDir, ".repos")
-		repoName := m.getRepoName(plugin.Repo)
+		repoName := m.repoName(plugin.Repo)
 		repoPath := filepath.Join(reposDir, repoName)
 
 		shouldCleanup, err := m.shouldCleanupRepo(plugin.Repo, plugin.ID)
@@ -760,7 +760,7 @@ func (m *Manager) listInstalled() ([]string, error) {
 
 			if isPlugin {
 				// Read plugin.json to get the actual plugin ID
-				pluginID := m.getPluginID(fullPath)
+				pluginID := m.pluginID(fullPath)
 				if pluginID != "" {
 					installedMap[pluginID] = true
 				}
@@ -777,7 +777,7 @@ func (m *Manager) listInstalled() ([]string, error) {
 				if entry.IsDir() {
 					fullPath := filepath.Join(systemPluginsDir, entry.Name())
 					// Read plugin.json to get the actual plugin ID
-					pluginID := m.getPluginID(fullPath)
+					pluginID := m.pluginID(fullPath)
 					if pluginID != "" {
 						installedMap[pluginID] = true
 					}
@@ -794,16 +794,16 @@ func (m *Manager) listInstalled() ([]string, error) {
 	return installed, nil
 }
 
-// getPluginID reads the plugin.json file and returns the plugin ID
-func (m *Manager) getPluginID(pluginPath string) string {
-	manifest := m.getPluginManifest(pluginPath)
+// pluginID reads the plugin.json file and returns the plugin ID
+func (m *Manager) pluginID(pluginPath string) string {
+	manifest := m.readPluginManifest(pluginPath)
 	if manifest == nil {
 		return ""
 	}
 	return manifest.ID
 }
 
-func (m *Manager) getPluginManifest(pluginPath string) *pluginManifest {
+func (m *Manager) readPluginManifest(pluginPath string) *pluginManifest {
 	manifestPath := filepath.Join(pluginPath, "plugin.json")
 	data, err := afero.ReadFile(m.fs, manifestPath)
 	if err != nil {
@@ -825,7 +825,7 @@ type pluginManifest struct {
 	Weather *WeatherProvider `json:"weather"`
 }
 
-func (m *Manager) GetPluginsDir() string {
+func (m *Manager) PluginsDir() string {
 	return m.pluginsDir
 }
 
@@ -861,7 +861,7 @@ func (m *Manager) uninstallFound(pluginPath, idOrName string, listed *Plugin) er
 	if m.skipsUnmanaged(pluginPath) {
 		return fmt.Errorf("%w: %s", ErrNotManaged, idOrName)
 	}
-	manifest := m.getPluginManifest(pluginPath)
+	manifest := m.readPluginManifest(pluginPath)
 	if manifest != nil {
 		lock, err := m.ensureLockfile()
 		if err != nil {
@@ -915,7 +915,7 @@ func (m *Manager) updateFound(pluginPath, idOrName string, listed *Plugin) error
 	if m.skipsUnmanaged(pluginPath) {
 		return fmt.Errorf("%w: %s", ErrNotManaged, idOrName)
 	}
-	manifest := m.getPluginManifest(pluginPath)
+	manifest := m.readPluginManifest(pluginPath)
 	if manifest != nil {
 		lock, err := m.ensureLockfile()
 		if err != nil {

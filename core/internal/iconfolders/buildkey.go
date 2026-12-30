@@ -78,7 +78,7 @@ func (o *Options) unchanged(prev State) bool {
 		isGenerated(prev.Dir) && hasBare(prev.Dir) == prev.Bare
 }
 
-func readPrevState(stateDir string) State {
+func readPreviousState(stateDir string) State {
 	if stateDir == "" {
 		return State{}
 	}
@@ -93,7 +93,7 @@ func readPrevState(stateDir string) State {
 	return state
 }
 
-func writePrevState(stateDir string, state State) {
+func writePreviousState(stateDir string, state State) {
 	if stateDir == "" {
 		return
 	}

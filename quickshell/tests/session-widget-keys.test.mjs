@@ -19,8 +19,8 @@ function session(overrides = {}) {
     const context = vm.createContext({
         Quickshell: { screens: [screen] },
         SettingsData: {
-            getScreenDisplayName: () => "Panel",
-            getScreenKeys: () => keys
+            screenDisplayName: () => "Panel",
+            screenKeysFor: () => keys
         },
         desktopWidgetGridSettings: {},
         lockScreenWidgetGridSettings: {},
@@ -31,7 +31,7 @@ function session(overrides = {}) {
         saveSettings: () => saves++,
         ...overrides
     });
-    for (const name of ["_screenByKey", "_screenByName", "_screenKeys", "_screenMigrationKeys", "screenMonitorKeys", "_mergeScreenEntry", "_replaceScreenEntry", "mergedWidgetPosition", "updateDesktopWidgetInstancePosition", "getWidgetGridSetting", "setWidgetGridSetting", "writeMonitorWallpaper", "setMonitorWallpaperFillMode", "setLockScreenAutoPositions", "setGreeterAutoPositions"])
+    for (const name of ["_screenByKey", "_screenByName", "_screenKeys", "_screenMigrationKeys", "screenMonitorKeys", "_mergeScreenEntry", "_replaceScreenEntry", "mergedWidgetPosition", "updateDesktopWidgetInstancePosition", "widgetGridSetting", "setWidgetGridSetting", "writeMonitorWallpaper", "setMonitorWallpaperFillMode", "setLockScreenAutoPositions", "setGreeterAutoPositions"])
         vm.runInContext(extractFunction(name), context);
     return { context, screen, saved: () => saves };
 }
@@ -65,9 +65,9 @@ test("widget position migration keeps keys shared with another screen", () => {
             "Unknown": { x: 1, y: 2 }
         } },
         SettingsData: {
-            getScreenDisplayName: () => "Panel",
-            getScreenKeys: () => ["Panel", "DP-1", "Unknown"],
-            getScreenMigrationKeys: () => []
+            screenDisplayName: () => "Panel",
+            screenKeysFor: () => ["Panel", "DP-1", "Unknown"],
+            screenMigrationKeys: () => []
         }
     });
     context.updateDesktopWidgetInstancePosition("widget", screen, { x: 10 });
@@ -79,10 +79,10 @@ test("widget position migration keeps keys shared with another screen", () => {
 
 test("widget grid settings migrate legacy entries and merge reads and writes on the canonical key", () => {
     const { context, screen, saved } = session({ desktopWidgetGridSettings: { "DP-1": { size: 60 } } });
-    assert.equal(context.getWidgetGridSetting(false, screen, "size", 40), 60);
+    assert.equal(context.widgetGridSetting(false, screen, "size", 40), 60);
     context.setWidgetGridSetting(false, screen, "enabled", true);
     assert.deepEqual(plain(context.desktopWidgetGridSettings), { Panel: { size: 60, enabled: true } });
-    assert.equal(context.getWidgetGridSetting(false, screen, "enabled", false), true);
+    assert.equal(context.widgetGridSetting(false, screen, "enabled", false), true);
     assert.equal(saved(), 1);
 });
 

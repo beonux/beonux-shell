@@ -29,7 +29,7 @@ func pushFrame(st *stitcher, frame []byte) int {
 	return n
 }
 
-func TestStitchSlidingWindows(t *testing.T) {
+func TestStitchingSlidingFramesRebuildsThePage(t *testing.T) {
 	page := makePage(t, 1000)
 
 	for _, delta := range []int{20, 60, 110} {
@@ -50,7 +50,7 @@ func TestStitchSlidingWindows(t *testing.T) {
 	}
 }
 
-func TestStitchDropsNoOverlap(t *testing.T) {
+func TestStitchDropsAFrameThatDoesNotOverlap(t *testing.T) {
 	page := makePage(t, 1000)
 	st := newStitcher(testStride)
 
@@ -63,7 +63,7 @@ func TestStitchDropsNoOverlap(t *testing.T) {
 	}
 }
 
-func TestStitchNoGrowthCases(t *testing.T) {
+func TestStitchDoesNotGrowForSameJitteredOrBlankFrames(t *testing.T) {
 	page := makePage(t, 1000)
 	blank := make([]byte, testFrameH*testStride)
 
@@ -151,7 +151,7 @@ func TestStitchNoisyChromeStillMatches(t *testing.T) {
 	}
 }
 
-func TestStitchMaxRowsCap(t *testing.T) {
+func TestStitchStopsAppendingAtTheRowLimit(t *testing.T) {
 	page := makePage(t, 1000)
 	st := newStitcher(testStride)
 	st.maxRows = testFrameH + 10

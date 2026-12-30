@@ -205,7 +205,7 @@ Singleton {
         monitorScrollPositions = newPositions;
     }
 
-    function getMonitorScrollPosition(screenName) {
+    function monitorScrollPosition(screenName) {
         return monitorScrollPositions[screenName] || {
             scrollX: 50,
             scrollY: 50
@@ -411,7 +411,7 @@ Singleton {
             _applyDndExpirySanity();
             _applyIdleInhibitExpirySanity();
 
-            _loadedSessionSnapshot = getCurrentSessionJson();
+            _loadedSessionSnapshot = sessionNowAsJson();
             _hasLoaded = true;
 
             if (typeof Theme !== "undefined")
@@ -439,7 +439,7 @@ Singleton {
         if (_isReadOnly) {
             _hasUnsavedChanges = _checkForUnsavedChanges();
         } else {
-            _loadedSessionSnapshot = getCurrentSessionJson();
+            _loadedSessionSnapshot = sessionNowAsJson();
             _hasUnsavedChanges = false;
             if (wasReadOnly && _pendingMigration)
                 settingsFile.setText(JSON.stringify(_pendingMigration, null, 2));
@@ -450,11 +450,11 @@ Singleton {
     function _checkForUnsavedChanges() {
         if (!_hasLoaded || !_loadedSessionSnapshot)
             return false;
-        const current = getCurrentSessionJson();
+        const current = sessionNowAsJson();
         return current !== _loadedSessionSnapshot;
     }
 
-    function getCurrentSessionJson() {
+    function sessionNowAsJson() {
         return JSON.stringify(Store.toJson(root), null, 2);
     }
 
@@ -494,7 +494,7 @@ Singleton {
             _applyDndExpirySanity();
             _applyIdleInhibitExpirySanity();
 
-            _loadedSessionSnapshot = getCurrentSessionJson();
+            _loadedSessionSnapshot = sessionNowAsJson();
             _hasLoaded = true;
 
             if (typeof Theme !== "undefined")
@@ -532,7 +532,7 @@ Singleton {
     function saveSettings() {
         if (_parseError || !_hasLoaded)
             return;
-        settingsFile.setText(getCurrentSessionJson());
+        settingsFile.setText(sessionNowAsJson());
         if (_isReadOnly)
             _checkSessionWritable();
         saved();
@@ -639,7 +639,7 @@ Singleton {
         }
     }
 
-    function getNiriOutputSetting(outputId, key, defaultValue) {
+    function niriOutputSetting(outputId, key, defaultValue) {
         if (!niriOutputSettings[outputId])
             return defaultValue;
         return niriOutputSettings[outputId][key] !== undefined ? niriOutputSettings[outputId][key] : defaultValue;
@@ -654,12 +654,12 @@ Singleton {
         saveSettings();
     }
 
-    function getNiriOutputSettings(outputId) {
+    function niriOutputSettingsFor(outputId) {
         const settings = niriOutputSettings[outputId];
         return settings ? JSON.parse(JSON.stringify(settings)) : {};
     }
 
-    function getHyprlandOutputSetting(outputId, key, defaultValue) {
+    function hyprlandOutputSetting(outputId, key, defaultValue) {
         if (!hyprlandOutputSettings[outputId])
             return defaultValue;
         return hyprlandOutputSettings[outputId][key] !== undefined ? hyprlandOutputSettings[outputId][key] : defaultValue;
@@ -683,7 +683,7 @@ Singleton {
         saveSettings();
     }
 
-    function getActiveDisplayProfile(compositor) {
+    function chosenDisplayProfile(compositor) {
         return activeDisplayProfile[compositor] || "";
     }
 
@@ -739,7 +739,7 @@ Singleton {
         return all;
     }
 
-    function getWidgetGridSetting(lockScreen, screenOrKey, property, defaultValue) {
+    function widgetGridSetting(lockScreen, screenOrKey, property, defaultValue) {
         const store = lockScreen ? lockScreenWidgetGridSettings : desktopWidgetGridSettings;
         const keys = screenOrKey && typeof screenOrKey === "object" ? _screenKeys(screenOrKey) : [screenOrKey];
         for (const key of keys) {
@@ -755,7 +755,7 @@ Singleton {
         let targetKey = screenOrKey;
         let allSettings;
         if (screenOrKey && typeof screenOrKey === "object") {
-            targetKey = typeof SettingsData !== "undefined" ? SettingsData.getScreenDisplayName(screenOrKey) : screenOrKey.name;
+            targetKey = typeof SettingsData !== "undefined" ? SettingsData.screenDisplayName(screenOrKey) : screenOrKey.name;
             allSettings = _mergeScreenEntry(store, screenOrKey, targetKey);
         } else {
             allSettings = JSON.parse(JSON.stringify(store || {}));
@@ -790,7 +790,7 @@ Singleton {
             updated[instanceId] = {};
         let targetKey = screenOrKey;
         if (screenOrKey && typeof screenOrKey === "object") {
-            targetKey = typeof SettingsData !== "undefined" ? SettingsData.getScreenDisplayName(screenOrKey) : screenOrKey.name;
+            targetKey = typeof SettingsData !== "undefined" ? SettingsData.screenDisplayName(screenOrKey) : screenOrKey.name;
             const entry = updated[instanceId];
             const keys = _screenKeys(screenOrKey);
             const sourceKey = entry[targetKey] !== undefined ? targetKey : keys.find(key => entry[key] !== undefined);
@@ -1136,9 +1136,9 @@ Singleton {
         });
     }
 
-    function getMonitorWallpaperForMode(screenName, light) {
+    function monitorWallpaperForMode(screenName, light) {
         if (!perModeWallpaper || light === isLightMode)
-            return getMonitorWallpaper(screenName);
+            return monitorWallpaper(screenName);
         const slot = light ? wallpaperPathLight : wallpaperPathDark;
         if (!perMonitorWallpaper)
             return slot;
@@ -1204,7 +1204,7 @@ Singleton {
         const screen = perMonitorWallpaper ? _screenByName(screenName) : null;
         return {
             screen: perMonitorWallpaper ? screenName : "",
-            key: screen ? SettingsData.getScreenDisplayName(screen) : "",
+            key: screen ? SettingsData.screenDisplayName(screen) : "",
             separate: perModeWallpaper,
             light: isLightMode,
             perMonitor: perMonitorWallpaper
@@ -1217,7 +1217,7 @@ Singleton {
         if (!target.perMonitor)
             return true;
         const screen = _screenByName(target.screen);
-        return !!screen && SettingsData.getScreenDisplayName(screen) === target.key;
+        return !!screen && SettingsData.screenDisplayName(screen) === target.key;
     }
 
     function materialWallpaperEntry(target) {
@@ -1232,7 +1232,7 @@ Singleton {
         }, key, slot);
     }
 
-    function getMonitorMaterialWallpaper(screenName) {
+    function monitorMaterialWallpaper(screenName) {
         return MaterialWallpaper.composition(materialWallpaperEntry(materialWallpaperTarget(screenName)), materialWallpaperProfiles);
     }
 
@@ -1240,7 +1240,7 @@ Singleton {
         const screen = _screenByName(screenName);
         if (!screen)
             return map;
-        const identifier = SettingsData.getScreenDisplayName(screen);
+        const identifier = SettingsData.screenDisplayName(screen);
         const replaceKeys = screenMonitorKeys(screen.name);
         const next = Object.assign({}, map);
         for (const key of replaceKeys)
@@ -1487,8 +1487,8 @@ Singleton {
             return;
         }
 
-        const current = getMonitorCyclingSettings(screenName);
-        const identifier = typeof SettingsData !== "undefined" ? SettingsData.getScreenDisplayName(screen) : screen.name;
+        const current = monitorCyclingSettingsFor(screenName);
+        const identifier = typeof SettingsData !== "undefined" ? SettingsData.screenDisplayName(screen) : screen.name;
         const replaceKeys = screenMonitorKeys(screen.name);
         const newSettings = {};
         for (const existing in monitorCyclingSettings) {
@@ -1649,7 +1649,7 @@ Singleton {
         saveSettings();
     }
 
-    function getDockPins(id) {
+    function dockPinsFor(id) {
         return dockPins[id] ?? [];
     }
     function setDockPins(id, apps) {
@@ -1659,10 +1659,10 @@ Singleton {
         saveSettings();
     }
     function isDockAppPinned(id, appId) {
-        return DockPins.contains(getDockPins(id), appId);
+        return DockPins.contains(dockPinsFor(id), appId);
     }
     function setDockAppPinned(id, appId, pinned) {
-        const pins = getDockPins(id);
+        const pins = dockPinsFor(id);
         const next = pinned ? DockPins.add(pins, appId) : DockPins.remove(pins, appId);
         if (next !== pins)
             setDockPins(id, next);
@@ -1798,7 +1798,7 @@ Singleton {
         brightnessDisplayHintChanged(deviceName);
     }
 
-    function getBrightnessExponential(deviceName) {
+    function brightnessExponential(deviceName) {
         return brightnessExponentialDevices[deviceName] === true;
     }
 
@@ -1827,7 +1827,7 @@ Singleton {
         saveSettings();
     }
 
-    function getBrightnessExponent(deviceName) {
+    function brightnessExponent(deviceName) {
         const value = brightnessExponentValues[deviceName];
         return value !== undefined ? value : 1.2;
     }
@@ -1882,7 +1882,7 @@ Singleton {
         saveSettings();
     }
 
-    function getAppOverride(appId) {
+    function appOverride(appId) {
         if (!appId)
             return null;
         return appOverrides[appId] || null;
@@ -1940,7 +1940,7 @@ Singleton {
         _setLauncherFolders(AppFolders.dissolveFolder(launcherFolders, id));
     }
 
-    function getLauncherFolder(id) {
+    function launcherFolder(id) {
         return AppFolders.folderById(launcherFolders, id);
     }
 
@@ -1986,7 +1986,7 @@ Singleton {
         saveSettings();
     }
 
-    function getDeviceMaxVolume(nodeName) {
+    function deviceMaxVolume(nodeName) {
         if (!nodeName)
             return 100;
         return deviceMaxVolumes[nodeName] ?? 100;
@@ -2006,7 +2006,7 @@ Singleton {
         saveSettings();
     }
 
-    function getDeviceBalance(nodeName) {
+    function deviceBalance(nodeName) {
         if (!nodeName)
             return 0;
         return deviceBalances[nodeName] ?? 0;
@@ -2032,7 +2032,7 @@ Singleton {
         saveSettings();
     }
 
-    function getLauncherRestoreMode() {
+    function launcherRestoreMode() {
         if (!SettingsData.rememberLastMode)
             return "all";
         return launcherLastMode || "all";
@@ -2124,16 +2124,16 @@ Singleton {
     function _screenKeys(screen) {
         if (!screen)
             return [];
-        if (typeof SettingsData !== "undefined" && typeof SettingsData.getScreenKeys === "function")
-            return SettingsData.getScreenKeys(screen);
+        if (typeof SettingsData !== "undefined" && typeof SettingsData.screenKeysFor === "function")
+            return SettingsData.screenKeysFor(screen);
         return [screen.name, screen.model].filter(Boolean);
     }
 
     function _screenMigrationKeys(screen) {
         if (!screen)
             return [];
-        if (typeof SettingsData !== "undefined" && typeof SettingsData.getScreenMigrationKeys === "function")
-            return SettingsData.getScreenMigrationKeys(screen);
+        if (typeof SettingsData !== "undefined" && typeof SettingsData.screenMigrationKeys === "function")
+            return SettingsData.screenMigrationKeys(screen);
         return _screenKeys(screen);
     }
 
@@ -2146,7 +2146,7 @@ Singleton {
         return undefined;
     }
 
-    function getMonitorWallpaper(screenName) {
+    function monitorWallpaper(screenName) {
         if (!perMonitorWallpaper)
             return wallpaperPath;
         var value = _findMonitorValue(monitorWallpapers, screenName);
@@ -2154,11 +2154,11 @@ Singleton {
     }
 
     // Still-image surfaces (lock screen, blur) show a video wallpaper through its extracted frame.
-    function getMonitorWallpaperImage(screenName) {
-        return VideoWallpaperService.imageFor(getMonitorWallpaper(screenName));
+    function monitorWallpaperImageFor(screenName) {
+        return VideoWallpaperService.imageFor(monitorWallpaper(screenName));
     }
 
-    function getMonitorWallpaperFillMode(screenName) {
+    function monitorWallpaperFillMode(screenName) {
         var globalFillMode = (typeof SettingsData !== "undefined") ? SettingsData.wallpaperFillMode : "Fill";
         if (!perMonitorWallpaper)
             return globalFillMode;
@@ -2171,7 +2171,7 @@ Singleton {
         if (!screen)
             return;
 
-        const identifier = typeof SettingsData !== "undefined" ? SettingsData.getScreenDisplayName(screen) : screen.name;
+        const identifier = typeof SettingsData !== "undefined" ? SettingsData.screenDisplayName(screen) : screen.name;
         const replaceKeys = screenMonitorKeys(screen.name);
         const newModes = {};
         for (const key in monitorWallpaperFillModes) {
@@ -2189,12 +2189,12 @@ Singleton {
         if (!screen)
             return screenName ? [screenName] : [];
         const modelOf = candidate => {
-            if (typeof SettingsData !== "undefined" && typeof SettingsData.getScreenModel === "function")
-                return SettingsData.getScreenModel(candidate) || candidate?.model || "";
+            if (typeof SettingsData !== "undefined" && typeof SettingsData.screenModelFor === "function")
+                return SettingsData.screenModelFor(candidate) || candidate?.model || "";
             return candidate?.model || "";
         };
         const model = modelOf(screen);
-        const monitorId = (typeof SettingsData !== "undefined" && typeof SettingsData.getScreenDisplayName === "function") ? SettingsData.getScreenDisplayName(screen) : screen.name;
+        const monitorId = (typeof SettingsData !== "undefined" && typeof SettingsData.screenDisplayName === "function") ? SettingsData.screenDisplayName(screen) : screen.name;
         const keys = monitorId ? [monitorId] : [];
         const add = key => {
             if (key && keys.indexOf(key) < 0)
@@ -2213,8 +2213,8 @@ Singleton {
                 add(`${model}-0`);
             } else {
                 let modelIdx = -1;
-                if (typeof SettingsData !== "undefined" && typeof SettingsData.getScreenModelIndex === "function") {
-                    modelIdx = SettingsData.getScreenModelIndex(screen);
+                if (typeof SettingsData !== "undefined" && typeof SettingsData.screenModelIndexFor === "function") {
+                    modelIdx = SettingsData.screenModelIndexFor(screen);
                 } else {
                     const sorted = matches.slice().sort((a, b) => ((a.x ?? 0) - (b.x ?? 0)) || ((a.y ?? 0) - (b.y ?? 0)));
                     for (let i = 0; i < sorted.length; i++) {
@@ -2231,9 +2231,9 @@ Singleton {
             }
         }
         const migrationKeys = typeof SettingsData !== "undefined"
-            ? (typeof SettingsData.getScreenMigrationKeys === "function"
-                ? SettingsData.getScreenMigrationKeys(screen)
-                : (typeof SettingsData.getScreenKeys === "function" ? SettingsData.getScreenKeys(screen) : []))
+            ? (typeof SettingsData.screenMigrationKeys === "function"
+                ? SettingsData.screenMigrationKeys(screen)
+                : (typeof SettingsData.screenKeysFor === "function" ? SettingsData.screenKeysFor(screen) : []))
             : [];
         for (const key of migrationKeys)
             add(key);
@@ -2244,11 +2244,11 @@ Singleton {
         const screen = _screenByName(screenName);
         if (!screen)
             return screenName || "";
-        return (typeof SettingsData !== "undefined") ? SettingsData.getScreenDisplayName(screen) : screen.name;
+        return (typeof SettingsData !== "undefined") ? SettingsData.screenDisplayName(screen) : screen.name;
     }
 
     function targetWallpaperPath(screenName, path) {
-        return (path !== undefined && path !== null) ? path : getMonitorWallpaper(screenName);
+        return (path !== undefined && path !== null) ? path : monitorWallpaper(screenName);
     }
 
     function recordWallpaperDimensions(path, width, height) {
@@ -2256,12 +2256,12 @@ Singleton {
             wallpaperDimensionsVersion++;
     }
 
-    function getWallpaperDimensions(path) {
+    function wallpaperDimensions(path) {
         wallpaperDimensionsVersion;
         return WallpaperPosition.cachedDimensions(path);
     }
 
-    function getWallpaperPosition(screenName, path) {
+    function wallpaperPositionFor(screenName, path) {
         return WallpaperPosition.resolve(wallpaperPositions, targetWallpaperPath(screenName, path), screenMonitorKeys(screenName), perMonitorWallpaper);
     }
 
@@ -2289,7 +2289,7 @@ Singleton {
         saveSettings();
     }
 
-    function getMonitorCyclingSettings(screenName) {
+    function monitorCyclingSettingsFor(screenName) {
         var defaults = {
             "enabled": false,
             "random": false,

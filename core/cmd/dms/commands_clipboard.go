@@ -986,7 +986,7 @@ func storeClipboardEntry(data []byte, mimeType string) error {
 }
 
 func runClipMigrate(cmd *cobra.Command, args []string) {
-	dbPath := getCliphistPath()
+	dbPath := cliphistPath()
 	if len(args) > 0 {
 		dbPath = args[0]
 	}
@@ -1050,7 +1050,7 @@ func runClipMigrate(cmd *cobra.Command, args []string) {
 	fmt.Println("Deleted cliphist db")
 }
 
-func getCliphistPath() string {
+func cliphistPath() string {
 	cacheDir, err := os.UserCacheDir()
 	if err != nil {
 		return filepath.Join(os.Getenv("HOME"), ".cache", "cliphist", "db")

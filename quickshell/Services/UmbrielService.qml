@@ -160,7 +160,7 @@ Singleton {
         target: typeof SettingsData !== "undefined" ? SettingsData : null
         enabled: CompositorService.isUmbriel
         function onBarConfigsChanged() {
-            const newGaps = Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4));
+            const newGaps = Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4));
             if (newGaps === root._lastGapValue)
                 return;
             root._lastGapValue = newGaps;
@@ -377,7 +377,7 @@ Singleton {
         });
     }
 
-    function getCurrentKeyboardLayoutName() {
+    function currentKeyboardLayoutName() {
         if (currentKeyboardLayoutIndex >= 0 && currentKeyboardLayoutIndex < keyboardLayoutNames.length) {
             return keyboardLayoutNames[currentKeyboardLayoutIndex];
         }
@@ -431,7 +431,7 @@ Singleton {
     function generateLayoutConfig() {
         if (!CompositorService.isUmbriel || !SettingsData._hasLoaded)
             return;
-        const spacing = Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4));
+        const spacing = Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4));
         const config = UmbrielConfig.layoutConfig(SettingsData, Theme.windowRadius, spacing);
         writeFragment("layout", layoutPath, config.content);
     }
@@ -516,7 +516,7 @@ Singleton {
         if (confirmed !== true)
             shadowConfirmTimer.stop();
         const revision = ++_shadowRevision;
-        const spacing = Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4));
+        const spacing = Math.max(4, (SettingsData.primaryBarConfig()?.spacing ?? 4));
         const layout = UmbrielConfig.layoutConfig(SettingsData, Theme.windowRadius, spacing);
         if (!layoutWriteFailed)
             _checkShadowGroup("layout", "layout.toml", layout.expected, revision, confirmed === true);

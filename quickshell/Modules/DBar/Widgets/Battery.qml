@@ -279,7 +279,7 @@ BasePill {
                                 active: slot.isSystem && !slot.systemMeter
                                 visible: active
                                 sourceComponent: DIcon {
-                                    name: BatteryService.getBatteryIcon()
+                                    name: BatteryService.batteryIcon()
                                     rotation: BatteryService.batteryAvailable && battery.batteryDirection === "horizontal" ? 90 : 0
                                     size: battery.iconSize
                                     color: battery.critical ? battery.criticalForeground : battery.entryColor(slot.modelData, Theme.widgetIconColor)

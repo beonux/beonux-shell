@@ -16,7 +16,7 @@ Column {
     readonly property var groupIds: SettingsData._islandHomeGroupIds
     readonly property var layout: {
         SettingsData.barConfigs;
-        return SettingsData.getIslandHomeLayout(SettingsData.getBarConfig(root.barId));
+        return SettingsData.islandHomeLayoutFor(SettingsData.barConfigFor(root.barId));
     }
     readonly property bool isHighlighted: settingKey !== "" && SettingsSearchService.highlightSection === settingKey
 

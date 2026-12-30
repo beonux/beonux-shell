@@ -25,12 +25,12 @@ Singleton {
     property var lastIpcGroup: []
     property int brightnessLevel: {
         brightnessVersion;
-        const deviceToUse = lastIpcDevice === "" ? getDefaultDevice() : (lastIpcDevice || currentDevice);
+        const deviceToUse = lastIpcDevice === "" ? defaultBrightnessDevice() : (lastIpcDevice || currentDevice);
         if (!deviceToUse) {
             return 50;
         }
 
-        return getDeviceBrightness(deviceToUse);
+        return deviceBrightnessFor(deviceToUse);
     }
     property bool brightnessInitialized: false
     property bool suppressOsd: true
@@ -105,13 +105,13 @@ Singleton {
             devices = newDevices;
         }
 
-        const isExponential = SessionData.getBrightnessExponential(device.id);
+        const isExponential = SessionData.brightnessExponential(device.id);
         const userSetValue = deviceBrightnessUserSet[device.id];
 
         let displayValue = device.currentPercent;
         if (isExponential) {
             if (userSetValue !== undefined) {
-                const exponent = SessionData.getBrightnessExponent(device.id);
+                const exponent = SessionData.brightnessExponent(device.id);
                 const expectedHardware = Math.round(Math.pow(userSetValue / 100.0, exponent) * 100.0);
                 if (Math.abs(device.currentPercent - expectedHardware) > 2) {
                     const newUserSet = Object.assign({}, deviceBrightnessUserSet);
@@ -178,7 +178,7 @@ Singleton {
         const changedIds = [];
 
         for (const device of state.devices) {
-            const isExponential = SessionData.getBrightnessExponential(device.id);
+            const isExponential = SessionData.brightnessExponential(device.id);
             const userSetValue = deviceBrightnessUserSet[device.id];
             const oldValue = deviceBrightness[device.id];
 
@@ -226,7 +226,7 @@ Singleton {
     }
 
     function setBrightness(percentage, device, suppressOsd) {
-        const actualDevice = device === "" ? getDefaultDevice() : (device || currentDevice || getDefaultDevice());
+        const actualDevice = device === "" ? defaultBrightnessDevice() : (device || currentDevice || defaultBrightnessDevice());
         if (!actualDevice) {
             log.warn("No device selected for brightness change");
             return;
@@ -238,8 +238,8 @@ Singleton {
         if (lastIpcGroup.length > 0)
             lastIpcGroup = [];
 
-        const deviceInfo = getCurrentDeviceInfoByName(actualDevice);
-        const isExponential = deviceInfo?.class !== "software" && SessionData.getBrightnessExponential(actualDevice);
+        const deviceInfo = currentDeviceInfoByName(actualDevice);
+        const isExponential = deviceInfo?.class !== "software" && SessionData.brightnessExponential(actualDevice);
         const minValue = brightnessMinimum(deviceInfo);
         const maxValue = brightnessMaximum(deviceInfo);
 
@@ -285,7 +285,7 @@ Singleton {
         };
         if (isExponential) {
             params.exponential = true;
-            params.exponent = SessionData.getBrightnessExponent(actualDevice);
+            params.exponent = SessionData.brightnessExponent(actualDevice);
         }
 
         DMSService.sendRequest("brightness.setBrightness", params, response => {
@@ -299,13 +299,13 @@ Singleton {
     }
 
     function setGroupBrightness(percentage, deviceIds, suppressOsd) {
-        const lead = getCurrentDeviceInfoByName(deviceIds[0]);
+        const lead = currentDeviceInfoByName(deviceIds[0]);
         const leadMin = brightnessMinimum(lead);
         const leadMax = brightnessMaximum(lead);
         const ratio = leadMax > leadMin ? Math.max(0, Math.min(1, (percentage - leadMin) / (leadMax - leadMin))) : 1;
 
         for (const id of deviceIds.slice(1)) {
-            const info = getCurrentDeviceInfoByName(id);
+            const info = currentDeviceInfoByName(id);
             const min = brightnessMinimum(info);
             setBrightness(Math.round(min + ratio * (brightnessMaximum(info) - min)), id, true);
         }
@@ -332,7 +332,7 @@ Singleton {
         deviceSwitched();
     }
 
-    function getDeviceBrightness(deviceName) {
+    function deviceBrightnessFor(deviceName) {
         if (!deviceName) {
             return 50;
         }
@@ -345,7 +345,7 @@ Singleton {
     }
 
     function linearToExponential(linearPercent, deviceName) {
-        const exponent = SessionData.getBrightnessExponent(deviceName);
+        const exponent = SessionData.brightnessExponent(deviceName);
         const hardwarePercent = linearPercent / 100.0;
         const normalizedPercent = Math.pow(hardwarePercent, 1.0 / exponent);
         return Math.round(normalizedPercent * 100.0);
@@ -365,7 +365,7 @@ Singleton {
         return devices.find(d => d.class === "backlight") || devices.find(d => d.class === "software" && isInternalPanelName(d.id.split(":").pop())) || null;
     }
 
-    function getDefaultDevice() {
+    function defaultBrightnessDevice() {
         const internal = internalPanelDevice();
         if (internal)
             return internal.id;
@@ -392,7 +392,7 @@ Singleton {
         const resolved = resolveScreen(screen);
         if (!resolved)
             return typeof screen === "string" && screen ? [screen] : [];
-        return SettingsData.getScreenKeys(resolved);
+        return SettingsData.screenKeysFor(resolved);
     }
 
     function screenPinnedDevices(screen) {
@@ -408,9 +408,9 @@ Singleton {
         const resolved = resolveScreen(screen);
         if (!resolved)
             return typeof screen === "string" ? screen : "";
-        const canonical = SettingsData.getScreenDisplayName(resolved);
+        const canonical = SettingsData.screenDisplayName(resolved);
         const keys = screenPinKeys(resolved);
-        const migrationKeys = typeof SettingsData.getScreenMigrationKeys === "function" ? SettingsData.getScreenMigrationKeys(resolved) : keys;
+        const migrationKeys = typeof SettingsData.screenMigrationKeys === "function" ? SettingsData.screenMigrationKeys(resolved) : keys;
         const pins = JSON.parse(JSON.stringify(CacheData.brightnessDevicePins || {}));
         let merged = QmlUtils.normalizePinList(pins[canonical]);
         let changed = false;
@@ -500,23 +500,23 @@ Singleton {
         const targets = screenAutoTargets(screen);
         if (targets.length > 0)
             return targets;
-        const fallback = getDefaultDevice();
+        const fallback = defaultBrightnessDevice();
         return fallback ? [fallback] : [];
     }
 
     function sliderDefaultTargets(screen, widgetDeviceName, explicitDevice = false) {
         if (!brightnessAvailable || !devices || devices.length === 0)
             return [];
-        if (explicitDevice && widgetDeviceName && getCurrentDeviceInfoByName(widgetDeviceName))
+        if (explicitDevice && widgetDeviceName && currentDeviceInfoByName(widgetDeviceName))
             return [widgetDeviceName];
         const targets = screenAutoTargets(screen);
         if (targets.length > 0)
             return targets;
-        if (widgetDeviceName && getCurrentDeviceInfoByName(widgetDeviceName))
+        if (widgetDeviceName && currentDeviceInfoByName(widgetDeviceName))
             return [widgetDeviceName];
-        if (currentDevice && getCurrentDeviceInfoByName(currentDevice))
+        if (currentDevice && currentDeviceInfoByName(currentDevice))
             return [currentDevice];
-        const fallback = getDefaultDevice();
+        const fallback = defaultBrightnessDevice();
         return fallback ? [fallback] : [];
     }
 
@@ -527,10 +527,10 @@ Singleton {
         const lead = targets[0] ?? "";
         if (!lead)
             return false;
-        const info = getCurrentDeviceInfoByName(lead);
+        const info = currentDeviceInfoByName(lead);
         const minValue = brightnessMinimum(info);
         const maxValue = brightnessMaximum(info);
-        const current = getDeviceBrightness(lead);
+        const current = deviceBrightnessFor(lead);
         const stepValue = Math.max(1, Math.round(step));
         const next = Math.max(minValue, Math.min(maxValue, current + direction * stepValue));
 
@@ -547,8 +547,8 @@ Singleton {
         return true;
     }
 
-    function getPreferredDevices() {
-        return screenBrightnessTargets(CompositorService.getFocusedScreen());
+    function preferredDevices() {
+        return screenBrightnessTargets(CompositorService.currentFocusedScreen());
     }
 
     function screenTargets(screen) {
@@ -560,18 +560,18 @@ Singleton {
         const pinned = screenPinnedDevices(screen);
         if (pinned.length === 0)
             return true;
-        return (deviceIds || []).some(id => pinned.includes(id) || getCurrentDeviceInfoByName(id)?.class === "leds");
+        return (deviceIds || []).some(id => pinned.includes(id) || currentDeviceInfoByName(id)?.class === "leds");
     }
 
     function screenLeadDevice(screen) {
         const pinned = screenPinnedDevices(screen);
         if (pinned.length > 0)
             return pinned[0];
-        return lastIpcDevice === "" ? getDefaultDevice() : (lastIpcDevice || currentDevice);
+        return lastIpcDevice === "" ? defaultBrightnessDevice() : (lastIpcDevice || currentDevice);
     }
 
-    function getCurrentDeviceInfo() {
-        const deviceToUse = lastIpcDevice === "" ? getDefaultDevice() : (lastIpcDevice || currentDevice);
+    function currentDeviceInfo() {
+        const deviceToUse = lastIpcDevice === "" ? defaultBrightnessDevice() : (lastIpcDevice || currentDevice);
         if (!deviceToUse) {
             return null;
         }
@@ -585,11 +585,11 @@ Singleton {
     }
 
     function isCurrentDeviceReady() {
-        const deviceToUse = lastIpcDevice === "" ? getDefaultDevice() : (lastIpcDevice || currentDevice);
+        const deviceToUse = lastIpcDevice === "" ? defaultBrightnessDevice() : (lastIpcDevice || currentDevice);
         return deviceToUse !== "";
     }
 
-    function getCurrentDeviceInfoByName(deviceName) {
+    function currentDeviceInfoByName(deviceName) {
         if (!deviceName) {
             return null;
         }
@@ -602,12 +602,12 @@ Singleton {
         return null;
     }
 
-    function getDeviceMax(deviceName) {
-        return brightnessMaximum(getCurrentDeviceInfoByName(deviceName));
+    function deviceMax(deviceName) {
+        return brightnessMaximum(currentDeviceInfoByName(deviceName));
     }
 
     function brightnessMinimum(deviceInfo) {
-        if (!deviceInfo || (deviceInfo.class !== "software" && SessionData.getBrightnessExponential(deviceInfo.id)))
+        if (!deviceInfo || (deviceInfo.class !== "software" && SessionData.brightnessExponential(deviceInfo.id)))
             return 1;
         switch (deviceInfo.class) {
         case "backlight":
@@ -619,13 +619,13 @@ Singleton {
     }
 
     function brightnessMaximum(deviceInfo) {
-        if (!deviceInfo || SessionData.getBrightnessExponential(deviceInfo.id))
+        if (!deviceInfo || SessionData.brightnessExponential(deviceInfo.id))
             return 100;
         return deviceInfo.displayMax || 100;
     }
 
     function brightnessUnit(deviceInfo) {
-        if (!deviceInfo || SessionData.getBrightnessExponential(deviceInfo.id))
+        if (!deviceInfo || SessionData.brightnessExponential(deviceInfo.id))
             return "%";
         return deviceInfo.class === "ddc" ? "" : "%";
     }
@@ -648,10 +648,10 @@ Singleton {
         case "software": {
             const screens = Quickshell.screens || [];
             const screen = screens.find(s => s.name === tail);
-            const model = SettingsData.getScreenModel(screen);
+            const model = SettingsData.screenModelFor(screen);
             if (!model)
                 return tail;
-            const duplicateModel = screens.filter(s => SettingsData.getScreenModel(s) === model).length > 1;
+            const duplicateModel = screens.filter(s => SettingsData.screenModelFor(s) === model).length > 1;
             return duplicateModel ? model + " (" + tail + ")" : model;
         }
         case "backlight": {
@@ -663,7 +663,7 @@ Singleton {
             const screens = Quickshell.screens || [];
             const externalScreens = screens.filter(s => !isInternalPanelName(s.name));
             const ddcDevices = (devices || []).filter(d => d.class === "ddc");
-            const externalModel = externalScreens.length === 1 ? SettingsData.getScreenModel(externalScreens[0]) : "";
+            const externalModel = externalScreens.length === 1 ? SettingsData.screenModelFor(externalScreens[0]) : "";
             if (externalScreens.length === 1 && ddcDevices.length === 1 && externalModel) {
                 const softwareCoversScreen = (devices || []).some(d => d.class === "software" && deviceTail(d) === externalScreens[0].name);
                 if (!softwareCoversScreen)
@@ -877,7 +877,25 @@ Singleton {
         }
     }
 
+    // Many keyboard lights know two or three levels only, and a step in percent would never reach the next one.
+    function stepKeyboardLight(direction) {
+        const light = devices.find(d => d.class === "leds" && d.id.toLowerCase().includes("kbd"));
+        if (!light || !(light.max > 0))
+            return false;
+        const level = Math.max(0, Math.round((deviceBrightnessFor(light.id) - 1) * light.max / 99));
+        const next = Math.max(0, Math.min(light.max, level + direction * Math.ceil(light.max / 10)));
+        // 1 to 100 are the lit levels, and the service rounds down.
+        setBrightness(next === 0 ? 0 : 1 + Math.ceil(next * 99 / light.max), light.id);
+        return true;
+    }
+
     IpcHandler {
+        function keyboard(direction: string): string {
+            if (!["up", "down"].includes(direction))
+                return "Say up or down";
+            return root.stepKeyboardLight(direction === "up" ? 1 : -1) ? "Keyboard light " + direction : "No keyboard light";
+        }
+
         function set(percentage: string, device: string): string {
             if (!root.brightnessAvailable)
                 return "Brightness control not available";
@@ -886,13 +904,13 @@ Singleton {
             if (isNaN(value))
                 return "Invalid brightness value: " + percentage;
 
-            const targets = device ? [device] : root.getPreferredDevices();
+            const targets = device ? [device] : root.preferredDevices();
             const actualDevice = targets[0];
 
             if (actualDevice && !root.devices.some(d => d.id === actualDevice))
                 return "Device not found: " + actualDevice;
 
-            const deviceInfo = actualDevice ? root.getCurrentDeviceInfoByName(actualDevice) : null;
+            const deviceInfo = actualDevice ? root.currentDeviceInfoByName(actualDevice) : null;
             const minValue = (deviceInfo && (deviceInfo.class === "backlight" || deviceInfo.class === "ddc")) ? 1 : 0;
             const clampedValue = Math.max(minValue, Math.min(100, value));
 
@@ -909,7 +927,7 @@ Singleton {
             if (!root.brightnessAvailable)
                 return "Brightness control not available";
 
-            const targets = device ? [device] : root.getPreferredDevices();
+            const targets = device ? [device] : root.preferredDevices();
             const actualDevice = targets[0];
 
             if (actualDevice && !root.devices.some(d => d.id === actualDevice))
@@ -921,8 +939,8 @@ Singleton {
             if (actualDevice && actualDevice !== root.currentDevice)
                 root.setCurrentDevice(actualDevice, false);
 
-            const currentBrightness = root.getDeviceBrightness(actualDevice);
-            const deviceInfo = root.getCurrentDeviceInfoByName(actualDevice);
+            const currentBrightness = root.deviceBrightnessFor(actualDevice);
+            const deviceInfo = root.currentDeviceInfoByName(actualDevice);
             const maxValue = root.brightnessMaximum(deviceInfo);
             const newBrightness = Math.min(maxValue, currentBrightness + stepValue);
 
@@ -935,7 +953,7 @@ Singleton {
             if (!root.brightnessAvailable)
                 return "Brightness control not available";
 
-            const targets = device ? [device] : root.getPreferredDevices();
+            const targets = device ? [device] : root.preferredDevices();
             const actualDevice = targets[0];
 
             if (actualDevice && !root.devices.some(d => d.id === actualDevice))
@@ -947,8 +965,8 @@ Singleton {
             if (actualDevice && actualDevice !== root.currentDevice)
                 root.setCurrentDevice(actualDevice, false);
 
-            const currentBrightness = root.getDeviceBrightness(actualDevice);
-            const deviceInfo = root.getCurrentDeviceInfoByName(actualDevice);
+            const currentBrightness = root.deviceBrightnessFor(actualDevice);
+            const deviceInfo = root.currentDeviceInfoByName(actualDevice);
             const minValue = root.brightnessMinimum(deviceInfo);
 
             const newBrightness = Math.max(minValue, currentBrightness - stepValue);
@@ -973,7 +991,7 @@ Singleton {
 
             let result = "Available devices:\n";
             for (const device of root.devices) {
-                const isExp = SessionData.getBrightnessExponential(device.id);
+                const isExp = SessionData.brightnessExponential(device.id);
                 result += device.id + " (" + device.class + ")" + (isExp ? " [exponential]" : "") + "\n";
             }
             return result;
@@ -1017,7 +1035,7 @@ Singleton {
                 return "Device not found: " + targetDevice;
             }
 
-            const currentState = SessionData.getBrightnessExponential(targetDevice);
+            const currentState = SessionData.brightnessExponential(targetDevice);
             SessionData.setBrightnessExponential(targetDevice, !currentState);
             return "Exponential mode " + (!currentState ? "enabled" : "disabled") + " for " + targetDevice;
         }

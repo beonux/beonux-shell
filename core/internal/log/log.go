@@ -10,9 +10,9 @@ func init() {
 	danklog.SetEnvPrefix("DMS")
 }
 
-func GetLogger() *Logger { return danklog.GetLogger() }
+func SharedLogger() *Logger { return danklog.GetLogger() }
 
-func GetQtLoggingRules() string { return danklog.GetQtLoggingRules() }
+func QtLoggingRules() string { return danklog.GetQtLoggingRules() }
 
 func SetLevel(level string) { danklog.SetLevel(level) }
 

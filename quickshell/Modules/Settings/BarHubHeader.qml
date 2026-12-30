@@ -37,7 +37,7 @@ Column {
     function createNewBar() {
         if (SettingsData.edgeBarConfigCount >= 4)
             return;
-        const defaultBar = SettingsData.getBarConfig("default");
+        const defaultBar = SettingsData.barConfigFor("default");
         if (!defaultBar)
             return;
         const newId = "bar" + Date.now();

@@ -37,7 +37,7 @@ test("our own dark picture keeps the strength that was chosen, and a stronger on
     assert.equal(strength(false, [], 0.4), 0.809, "no picture known: be safe");
     assert.equal(strength(false, [...ours, "/home/a/photo.jpg"], 0.4), 0.809);
     assert.equal(strength(true, ours, 0.9), 0.9);
-    for (const photo of ["balloon", "peak", "bay", "gold"])
+    for (const photo of ["balloon", "peak", "peacock", "gold"])
         assert.equal(strength(false, [`/usr/share/beonux/wallpapers/${photo}-dark.jpg`], 0.4), 0.809, photo);
 });
 

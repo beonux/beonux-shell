@@ -278,7 +278,7 @@ Singleton {
             return;
         }
 
-        const devicePath = getDevicePath(device);
+        const devicePath = devicePathFor(device);
         if (!devicePath) {
             callback([], "");
             return;
@@ -302,9 +302,9 @@ Singleton {
                 if (transport) {
                     const name = codecNameFromBluez(transport.Codec, transport.Configuration);
                     if (name) {
-                        current = root.getCodecInfo(name).name;
+                        current = root.codecInfo(name).name;
                         if (!codecs.some(c => c.name === current)) {
-                            const info = root.getCodecInfo(name);
+                            const info = root.codecInfo(name);
                             codecs.push({
                                 "name": info.name,
                                 "profile": info.name,
@@ -320,7 +320,7 @@ Singleton {
                 if (endpoint) {
                     const name = codecNameFromBluez(endpoint.Codec, endpoint.Capabilities || endpoint.Configuration);
                     if (name) {
-                        const info = root.getCodecInfo(name);
+                        const info = root.codecInfo(name);
                         if (!codecs.some(c => c.name === info.name)) {
                             codecs.push({
                                 "name": info.name,
@@ -369,7 +369,7 @@ Singleton {
         });
     }
 
-    function getDeviceIcon(device) {
+    function deviceIconFor(device) {
         if (!device) {
             return "bluetooth";
         }
@@ -418,7 +418,7 @@ Singleton {
         return !device.paired && !device.pairing && !device.blocked;
     }
 
-    function getSignalStrength(device) {
+    function signalStrengthFor(device) {
         if (!device || device.signalStrength === undefined || device.signalStrength <= 0) {
             return "Unknown";
         }
@@ -467,7 +467,7 @@ Singleton {
 
         // The DMS backend actually implements a bluez agent, so we can pair anything
         if (enhancedPairingAvailable) {
-            const devicePath = getDevicePath(device);
+            const devicePath = devicePathFor(device);
             DMSService.bluetoothPair(devicePath, callback);
             return;
         }
@@ -481,7 +481,7 @@ Singleton {
             });
     }
 
-    function getCardName(device) {
+    function cardNameFor(device) {
         if (!device) {
             return "";
         }
@@ -496,7 +496,7 @@ Singleton {
         return Bluetooth.devices?.values?.find(d => (d.address || "").toUpperCase() === address) ?? null;
     }
 
-    function getDevicePath(device) {
+    function devicePathFor(device) {
         if (!device || !device.address) {
             return "";
         }
@@ -507,7 +507,7 @@ Singleton {
         if (!device) {
             return false;
         }
-        const icon = getDeviceIcon(device);
+        const icon = deviceIconFor(device);
         return icon === "headset" || icon === "speaker";
     }
 
@@ -687,7 +687,7 @@ Singleton {
         }
         if (bestKey === "")
             return null;
-        const info = Object.assign({}, getCodecInfo(bestKey));
+        const info = Object.assign({}, codecInfo(bestKey));
         info.codec = bestLiteral;
         return info;
     }
@@ -703,7 +703,7 @@ Singleton {
         return literal;
     }
 
-    function getCodecInfo(codecName) {
+    function codecInfo(codecName) {
         const codec = codecName.replace(/[-\s]+/g, "_").toUpperCase();
         const map = codecMap();
         return map[codec] || {
@@ -787,19 +787,19 @@ Singleton {
             return "";
         const match = String(profileName).match(/codec\s+([^\)]+)/i);
         if (match)
-            return getCodecInfo(match[1].trim()).name;
+            return codecInfo(match[1].trim()).name;
         const parts = String(profileName).split(/[-_]/);
         if (parts.length > 1) {
             const tail = parts.slice(1).join("_");
-            const info = getCodecInfo(tail);
+            const info = codecInfo(tail);
             if (info.description !== "Unknown codec")
                 return info.name;
             const last = parts[parts.length - 1];
-            const lastInfo = getCodecInfo(last);
+            const lastInfo = codecInfo(last);
             if (lastInfo.description !== "Unknown codec")
                 return lastInfo.name;
         }
-        const info = getCodecInfo(profileName);
+        const info = codecInfo(profileName);
         return info.description === "Unknown codec" ? "" : info.name;
     }
 
@@ -848,7 +848,7 @@ Singleton {
         });
     }
 
-    function getAvailableCodecs(device, callback) {
+    function loadAvailableCodecs(device, callback) {
         if (!device || !device.connected || !isAudioDevice(device)) {
             callback([], "");
             return;
@@ -890,7 +890,7 @@ Singleton {
                 return;
             }
 
-            const cardName = root.getCardName(device);
+            const cardName = root.cardNameFor(device);
             const payload = {
                 "mode": "set",
                 "device": cardName,
@@ -916,7 +916,7 @@ Singleton {
             return;
         }
 
-        const cardName = getCardName(device);
+        const cardName = cardNameFor(device);
         codecListProcess.cardName = cardName;
         codecListProcess.callback = callback;
         codecListProcess.availableCodecs = [];

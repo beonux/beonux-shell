@@ -12,7 +12,7 @@ func (m *Manager) initNative() {
 		return
 	}
 
-	devices, err := sysfs.GetDevices()
+	devices, err := sysfs.Devices()
 	if err != nil {
 		log.Warnf("Failed to get initial sysfs devices: %v", err)
 		m.sysfsBackend = sysfs

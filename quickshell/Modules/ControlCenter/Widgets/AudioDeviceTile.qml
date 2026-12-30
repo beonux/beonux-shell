@@ -28,7 +28,7 @@ CcTile {
             return I18n.tr("Select device", "audio status");
         if (audio.muted)
             return I18n.tr("Muted", "audio status");
-        const volume = AudioService.getNodeVolume(root.node);
+        const volume = AudioService.nodeVolume(root.node);
         if (typeof volume !== "number" || isNaN(volume))
             return "0%";
         return Math.round(volume * 100) + "%";
@@ -43,12 +43,12 @@ CcTile {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.min(parent.width, parent.height)
                 height: width
-                value: root.audio ? Math.min(1, AudioService.getNodeVolume(root.node) * 100 / root.maxVolume) : -1
+                value: root.audio ? Math.min(1, AudioService.nodeVolume(root.node) * 100 / root.maxVolume) : -1
                 ringColor: root.active ? Theme.primary : Theme.surfaceVariantText
 
                 StyledText {
                     anchors.centerIn: parent
-                    text: root.audio ? Math.round(AudioService.getNodeVolume(root.node) * 100) + "%" : "--"
+                    text: root.audio ? Math.round(AudioService.nodeVolume(root.node) * 100) + "%" : "--"
                     font.pixelSize: Theme.fontSizeSmall
                     font.weight: Theme.fontWeightMedium
                     color: root.contentColor
@@ -70,7 +70,7 @@ CcTile {
         wheelDistance = res.distance;
         if (res.steps === 0)
             return;
-        const current = AudioService.getNodeVolume(root.node) * 100;
+        const current = AudioService.nodeVolume(root.node) * 100;
         const step = res.steps * AudioService.wheelVolumeStep;
         audio.muted = false;
         AudioService.setNodeVolume(root.node, Math.max(0, Math.min(maxVolume, current + step)) / 100);

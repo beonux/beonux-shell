@@ -37,7 +37,7 @@ func NewManager() (*Manager, error) {
 	return m, nil
 }
 
-func (m *Manager) getConn(bus string) (*dbus.Conn, error) {
+func (m *Manager) connection(bus string) (*dbus.Conn, error) {
 	switch bus {
 	case "system":
 		if m.systemConn == nil {
@@ -55,7 +55,7 @@ func (m *Manager) getConn(bus string) (*dbus.Conn, error) {
 }
 
 func (m *Manager) Call(bus, dest, path, iface, method string, args []any) (*CallResult, error) {
-	conn, err := m.getConn(bus)
+	conn, err := m.connection(bus)
 	if err != nil {
 		return nil, err
 	}
@@ -103,8 +103,8 @@ func convertArg(arg any) any {
 	}
 }
 
-func (m *Manager) GetProperty(bus, dest, path, iface, property string) (*PropertyResult, error) {
-	conn, err := m.getConn(bus)
+func (m *Manager) ReadProperty(bus, dest, path, iface, property string) (*PropertyResult, error) {
+	conn, err := m.connection(bus)
 	if err != nil {
 		return nil, err
 	}
@@ -121,7 +121,7 @@ func (m *Manager) GetProperty(bus, dest, path, iface, property string) (*Propert
 }
 
 func (m *Manager) SetProperty(bus, dest, path, iface, property string, value any) error {
-	conn, err := m.getConn(bus)
+	conn, err := m.connection(bus)
 	if err != nil {
 		return err
 	}
@@ -136,8 +136,8 @@ func (m *Manager) SetProperty(bus, dest, path, iface, property string, value any
 	return nil
 }
 
-func (m *Manager) GetAllProperties(bus, dest, path, iface string) (map[string]any, error) {
-	conn, err := m.getConn(bus)
+func (m *Manager) ReadAllProperties(bus, dest, path, iface string) (map[string]any, error) {
+	conn, err := m.connection(bus)
 	if err != nil {
 		return nil, err
 	}
@@ -159,7 +159,7 @@ func (m *Manager) GetAllProperties(bus, dest, path, iface string) (map[string]an
 }
 
 func (m *Manager) Introspect(bus, dest, path string) (*IntrospectResult, error) {
-	conn, err := m.getConn(bus)
+	conn, err := m.connection(bus)
 	if err != nil {
 		return nil, err
 	}
@@ -176,7 +176,7 @@ func (m *Manager) Introspect(bus, dest, path string) (*IntrospectResult, error) 
 }
 
 func (m *Manager) ListNames(bus string) (*ListNamesResult, error) {
-	conn, err := m.getConn(bus)
+	conn, err := m.connection(bus)
 	if err != nil {
 		return nil, err
 	}
@@ -191,7 +191,7 @@ func (m *Manager) ListNames(bus string) (*ListNamesResult, error) {
 }
 
 func (m *Manager) Subscribe(owner *ipc.ConnWriter, clientID, bus, sender, path, iface, member string) (*SubscribeResult, error) {
-	conn, err := m.getConn(bus)
+	conn, err := m.connection(bus)
 	if err != nil {
 		return nil, err
 	}
@@ -240,7 +240,7 @@ func (m *Manager) Unsubscribe(subID string) error {
 		return fmt.Errorf("subscription not found: %s", subID)
 	}
 
-	conn, err := m.getConn(sub.Bus)
+	conn, err := m.connection(sub.Bus)
 	if err != nil {
 		return err
 	}

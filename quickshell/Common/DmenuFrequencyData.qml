@@ -130,7 +130,7 @@ Singleton {
         saveSettings();
     }
 
-    function getUsage(freqKey, itemText) {
+    function usageOfEntry(freqKey, itemText) {
         var bucket = (freqRanking || {})[freqKey];
         if (!bucket || !_hasEntry(bucket, itemText))
             return null;

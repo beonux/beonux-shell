@@ -161,7 +161,7 @@ Singleton {
         return SessionData.deviceMaxVolumes[name] ?? 100;
     }
 
-    readonly property int sinkVolumePercent: Math.min(sinkMaxVolume, Math.round(getNodeVolume(sink) * 100))
+    readonly property int sinkVolumePercent: Math.min(sinkMaxVolume, Math.round(nodeVolume(sink) * 100))
     readonly property int sourceVolumePercent: Math.round((source?.audio?.volume ?? 0) * 100)
     readonly property int wheelVolumeStep: SettingsData.audioWheelScrollAmount
 
@@ -170,12 +170,13 @@ Singleton {
 
     signal micMuteChanged
     signal micVolumeChanged
+    signal sinkVolumeHeld
     signal audioOutputCycled(string deviceName, string deviceIcon)
     signal deviceAliasChanged(string nodeName, string newAlias)
     signal wireplumberReloadStarted
     signal wireplumberReloadCompleted(bool success)
 
-    function getMaxVolumePercent(node) {
+    function maxVolumePercentFor(node) {
         if (freebsdAudio)
             return 100;
         if (!node?.name)
@@ -183,10 +184,10 @@ Singleton {
         return SessionData.deviceMaxVolumes[node.name] ?? 100;
     }
 
-    function getDeviceBalance(node) {
+    function deviceBalance(node) {
         if (freebsdAudio || !node?.name || !node.isSink || node.isStream)
             return 0;
-        return SessionData.getDeviceBalance(node.name);
+        return SessionData.deviceBalance(node.name);
     }
 
     function supportsBalance(node) {
@@ -209,11 +210,11 @@ Singleton {
         return false;
     }
 
-    function getNodeVolume(node) {
+    function nodeVolume(node) {
         const audio = node?.audio;
         if (!audio)
             return 0;
-        const balance = getDeviceBalance(node);
+        const balance = deviceBalance(node);
         if (balance === 0 || !pipewireBackend)
             return audio.volume ?? 0;
         const channels = audio.channels;
@@ -237,7 +238,7 @@ Singleton {
         if (!audio)
             return;
         const clamped = Math.max(0, volumeRatio);
-        const balance = getDeviceBalance(node);
+        const balance = deviceBalance(node);
         if ((balance === 0 && !forceChannelWrite) || !pipewireBackend) {
             audio.volume = clamped;
             return;
@@ -263,7 +264,7 @@ Singleton {
         if (freebsdAudio || !node?.name || !node.isSink || node.isStream)
             return;
         SessionData.suppressOSDTemporarily();
-        const baseVolume = getNodeVolume(node);
+        const baseVolume = nodeVolume(node);
         SessionData.setDeviceBalance(node.name, balancePercent);
         setNodeVolume(node, baseVolume, true);
     }
@@ -271,14 +272,14 @@ Singleton {
     function applySavedBalance(node) {
         if (freebsdAudio || !node?.audio || !node.isSink || node.isStream || !pipewireBackend)
             return;
-        const balance = getDeviceBalance(node);
+        const balance = deviceBalance(node);
         if (balance === 0)
             return;
         const channels = node.audio.channels;
         const volumes = node.audio.volumes;
         if (!channels || !volumes || channels.length === 0 || volumes.length !== channels.length)
             return;
-        const baseVolume = getNodeVolume(node);
+        const baseVolume = nodeVolume(node);
         const b = balance / 100;
         const leftScale = b > 0 ? 1 - b : 1;
         const rightScale = b < 0 ? 1 + b : 1;
@@ -301,7 +302,7 @@ Singleton {
             return;
         for (let i = 0; i < pipewireNodes.length; i++) {
             const node = pipewireNodes[i];
-            if (node?.isSink && !node.isStream && getDeviceBalance(node) !== 0)
+            if (node?.isSink && !node.isStream && deviceBalance(node) !== 0)
                 applySavedBalance(node);
         }
     }
@@ -312,7 +313,7 @@ Singleton {
             if (!root.sink?.audio)
                 return;
             const maxVol = root.sinkMaxVolume;
-            const currentPercent = Math.round(root.getNodeVolume(root.sink) * 100);
+            const currentPercent = Math.round(root.nodeVolume(root.sink) * 100);
             if (currentPercent > maxVol)
                 root.setNodeVolume(root.sink, maxVol / 100);
         }
@@ -327,7 +328,7 @@ Singleton {
         }
     }
 
-    function getAvailableSinks() {
+    function availableSinks() {
         if (freebsdAudio) {
             const hidden = SessionData.hiddenOutputDeviceNames ?? [];
             return nativeSinks.filter(node => !hidden.includes(node.name));
@@ -844,7 +845,7 @@ Singleton {
     }
 
     function cycleAudioOutputDirection(forward) {
-        const sinks = getAvailableSinks();
+        const sinks = availableSinks();
         if (sinks.length < 2)
             return null;
 
@@ -867,7 +868,7 @@ Singleton {
         return cycleAudioOutputDirection(true);
     }
 
-    function getDeviceAlias(nodeName) {
+    function deviceAlias(nodeName) {
         if (!nodeName)
             return null;
         return deviceAliases[nodeName] || null;
@@ -931,12 +932,7 @@ Singleton {
         const configDir = Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation)) + "/wireplumber/wireplumber.conf.d";
         const configContent = generateWireplumberConfig();
 
-        const shellCmd = `mkdir -p "${configDir}" && cat > "${wireplumberConfigPath}" << 'EOFCONFIG'
-${configContent}
-EOFCONFIG
-`;
-
-        Proc.runCommand("writeWireplumberConfig", ["sh", "-c", shellCmd], (output, exitCode) => {
+        Proc.runCommand("writeWireplumberConfig", ["sh", "-c", 'mkdir -p "$1" && printf \'%s\\n\' "$3" > "$2"', "sh", configDir, wireplumberConfigPath, configContent], (output, exitCode) => {
             if (exitCode !== 0) {
                 log.error("Failed to write WirePlumber config. Exit code:", exitCode);
                 log.error("Error output:", output);
@@ -987,8 +983,8 @@ EOFCONFIG
             for (let i = 0; i < alsaAliases.length; i++) {
                 const rule = alsaAliases[i];
                 config += "  {\n";
-                config += `    matches = [ { "node.name" = "${rule.nodeName}" } ]\n`;
-                config += `    actions = { update-props = { "node.description" = "${rule.alias}" } }\n`;
+                config += `    matches = [ { "node.name" = ${JSON.stringify(rule.nodeName)} } ]\n`;
+                config += `    actions = { update-props = { "node.description" = ${JSON.stringify(rule.alias)} } }\n`;
                 config += "  }";
                 if (i < alsaAliases.length - 1)
                     config += ",";
@@ -1002,8 +998,8 @@ EOFCONFIG
             for (let i = 0; i < bluezAliases.length; i++) {
                 const rule = bluezAliases[i];
                 config += "  {\n";
-                config += `    matches = [ { "node.name" = "${rule.nodeName}" } ]\n`;
-                config += `    actions = { update-props = { "node.description" = "${rule.alias}" } }\n`;
+                config += `    matches = [ { "node.name" = ${JSON.stringify(rule.nodeName)} } ]\n`;
+                config += `    actions = { update-props = { "node.description" = ${JSON.stringify(rule.alias)} } }\n`;
                 config += "  }";
                 if (i < bluezAliases.length - 1)
                     config += ",";
@@ -1019,13 +1015,13 @@ EOFCONFIG
                 const rule = otherAliases[i];
                 config += "  {\n";
                 config += `    matches = [\n`;
-                config += `      { "node.name" = "${rule.nodeName}" }\n`;
+                config += `      { "node.name" = ${JSON.stringify(rule.nodeName)} }\n`;
                 config += `    ]\n`;
                 config += `    actions = {\n`;
                 config += `      update-props = {\n`;
-                config += `        "node.description" = "${rule.alias}"\n`;
-                config += `        "node.nick" = "${rule.alias}"\n`;
-                config += `        "device.description" = "${rule.alias}"\n`;
+                config += `        "node.description" = ${JSON.stringify(rule.alias)}\n`;
+                config += `        "node.nick" = ${JSON.stringify(rule.alias)}\n`;
+                config += `        "device.description" = ${JSON.stringify(rule.alias)}\n`;
                 config += `      }\n`;
                 config += `    }\n`;
                 config += "  }";
@@ -1073,6 +1069,15 @@ EOFCONFIG
         }, 5000);
     }
 
+    // Older files hold names without escapes, which may not parse.
+    function _unquoted(text) {
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            return text.slice(1, -1);
+        }
+    }
+
     function loadDeviceAliases() {
         const configPath = wireplumberConfigPath;
 
@@ -1087,14 +1092,14 @@ EOFCONFIG
             let currentNodeName = null;
 
             for (const line of lines) {
-                const nodeNameMatch = line.match(/"node\.name"\s*=\s*"([^"]+)"/);
+                const nodeNameMatch = line.match(/"node\.name"\s*=\s*("(?:[^"\\]|\\.)+")/);
                 if (nodeNameMatch) {
-                    currentNodeName = nodeNameMatch[1];
+                    currentNodeName = _unquoted(nodeNameMatch[1]);
                 }
 
-                const descriptionMatch = line.match(/"node\.description"\s*=\s*"([^"]+)"/);
+                const descriptionMatch = line.match(/"node\.description"\s*=\s*("(?:[^"\\]|\\.)+")/);
                 if (descriptionMatch && currentNodeName) {
-                    aliases[currentNodeName] = descriptionMatch[1];
+                    aliases[currentNodeName] = _unquoted(descriptionMatch[1]);
                     currentNodeName = null;
                 }
             }
@@ -1126,14 +1131,14 @@ EOFCONFIG
     }
 
     function checkSoundThemeSupport() {
-        Proc.runCommand("checkSoundThemeSupport", ["sh", "-c", GSettings.getCmd("org.gnome.desktop.sound", "theme-name")], (output, exitCode) => {
+        Proc.runCommand("checkSoundThemeSupport", ["sh", "-c", GSettings.commandToRead("org.gnome.desktop.sound", "theme-name")], (output, exitCode) => {
             soundThemeSupported = (output || "").trim().length > 0;
             if (!soundThemeSupported) {
                 markSoundThemeResolved();
                 return;
             }
             scanSoundThemes();
-            getCurrentSoundTheme();
+            loadCurrentSoundTheme();
         }, 0);
     }
 
@@ -1162,8 +1167,8 @@ EOFCONFIG
         }, 0);
     }
 
-    function getCurrentSoundTheme() {
-        Proc.runCommand("getCurrentSoundTheme", ["sh", "-c", GSettings.getCmd("org.gnome.desktop.sound", "theme-name")], (output, exitCode) => {
+    function loadCurrentSoundTheme() {
+        Proc.runCommand("loadCurrentSoundTheme", ["sh", "-c", GSettings.commandToRead("org.gnome.desktop.sound", "theme-name")], (output, exitCode) => {
             currentSoundTheme = output.trim();
             log.debug("Current system sound theme:", currentSoundTheme || "none");
             if (currentSoundTheme && SettingsData.useSystemSoundTheme) {
@@ -1227,9 +1232,10 @@ EOFCONFIG
         const searchPaths = xdgDataDirs && xdgDataDirs.trim() !== "" ? xdgDataDirs.split(":").concat(Paths.strip(StandardPaths.writableLocation(StandardPaths.GenericDataLocation))) : ["/usr/share", "/usr/local/share", Paths.strip(StandardPaths.writableLocation(StandardPaths.GenericDataLocation))];
 
         const extensions = ["oga", "ogg", "wav", "mp3", "flac"];
-        const themesToSearch = themeName !== "freedesktop" ? `${themeName} freedesktop` : themeName;
 
         const script = `
+            theme_name="$1"
+            shift
             for event_key in audio-volume-change power-plug power-unplug message message-new-instant desktop-login; do
                 found=0
 
@@ -1245,9 +1251,9 @@ EOFCONFIG
                         ;;
                 esac
 
-                for theme in ${themesToSearch}; do
+                for theme in "$theme_name" freedesktop; do
                     for event_name in $names; do
-                        for base_path in ${searchPaths.join(" ")}; do
+                        for base_path in "$@"; do
                             theme_dir="$base_path/sounds/$theme"
                             [ -d "$theme_dir" ] || continue
                             file_path=$(find -L "$theme_dir" \\( ${extensions.map(e => `-name "$event_name.${e}"`).join(" -o ")} \\) -print 2>/dev/null | sort | head -1)
@@ -1265,7 +1271,7 @@ EOFCONFIG
             exit 0
         `;
 
-        Proc.runCommand("discoverSoundFiles", ["sh", "-c", script], (output, exitCode) => {
+        Proc.runCommand("discoverSoundFiles", ["sh", "-c", script, "sh", themeName].concat(searchPaths), (output, exitCode) => {
             const paths = {};
             if (exitCode === 0 && output.trim()) {
                 const lines = output.trim().split('\n');
@@ -1299,7 +1305,7 @@ EOFCONFIG
             playSound(player);
     }
 
-    function getSoundPath(soundEvent) {
+    function soundPath(soundEvent) {
         const soundMap = {
             "audio-volume-change": "../assets/sounds/freedesktop/audio-volume-change.wav",
             "power-plug": "../assets/sounds/plasma/power-plug.wav",
@@ -1342,7 +1348,7 @@ EOFCONFIG
             discoverSoundFiles(currentSoundTheme);
             return;
         }
-        getCurrentSoundTheme();
+        loadCurrentSoundTheme();
     }
 
     function isMediaPlaying() {
@@ -1444,7 +1450,7 @@ EOFCONFIG
         const audio = node?.audio;
         if (!audio)
             return false;
-        return audio.muted || root.getNodeVolume(node) === 0;
+        return audio.muted || root.nodeVolume(node) === 0;
     }
 
     function volumeIcon(volume, muted) {
@@ -1459,7 +1465,7 @@ EOFCONFIG
         const audio = node?.audio;
         if (!audio)
             return noDeviceIcon;
-        return volumeIcon(root.getNodeVolume(node), audio.muted);
+        return volumeIcon(root.nodeVolume(node), audio.muted);
     }
 
     function sinkIcon(node) {
@@ -1874,7 +1880,7 @@ EOFCONFIG
     function handleSinkVolumeEcho() {
         if (root.writingSinkVolume || root.sinkVolumeWrites.length === 0)
             return;
-        const idx = root.sinkVolumeWrites.indexOf(Math.round(root.getNodeVolume(root.sink) * 100));
+        const idx = root.sinkVolumeWrites.indexOf(Math.round(root.nodeVolume(root.sink) * 100));
         root.sinkVolumeWrites = idx < 0 ? [] : root.sinkVolumeWrites.slice(idx + 1);
     }
 
@@ -1905,14 +1911,17 @@ EOFCONFIG
         const maxVol = root.sinkMaxVolume;
         const stepValue = outputVolumeStep(step);
         const pending = root.sinkVolumeWrites;
-        const currentVolume = pending.length > 0 ? pending[pending.length - 1] : Math.round(root.getNodeVolume(root.sink) * 100);
+        const currentVolume = pending.length > 0 ? pending[pending.length - 1] : Math.round(root.nodeVolume(root.sink) * 100);
         const newVolume = Math.max(0, Math.min(maxVol, currentVolume + direction * stepValue));
 
         if (audio.muted)
             audio.muted = false;
 
-        if (newVolume === currentVolume)
+        if (newVolume === currentVolume) {
+            // The key was pressed at the end of the scale. An answer says that it was heard.
+            root.sinkVolumeHeld();
             return newVolume;
+        }
 
         root.writingSinkVolume = true;
         root.setNodeVolume(root.sink, newVolume / 100);
@@ -2129,7 +2138,7 @@ EOFCONFIG
             let result = "Audio Status:\n";
 
             if (root.sink?.audio) {
-                const volume = Math.round(root.getNodeVolume(root.sink) * 100);
+                const volume = Math.round(root.nodeVolume(root.sink) * 100);
                 const muteStatus = root.sink.audio.muted ? " (muted)" : "";
                 const maxVol = root.sinkMaxVolume;
                 result += `Output: ${volume}%${muteStatus} (max: ${maxVol}%)\n`;
@@ -2159,13 +2168,13 @@ EOFCONFIG
             if (isNaN(val))
                 return "Invalid percentage";
             SessionData.setDeviceMaxVolume(root.sink.name, val);
-            return `Max volume set to ${SessionData.getDeviceMaxVolume(root.sink.name)}%`;
+            return `Max volume set to ${SessionData.deviceMaxVolume(root.sink.name)}%`;
         }
 
         function getmaxvolumefor(nodeName: string): string {
             if (!nodeName)
                 return "No node name specified";
-            return `${SessionData.getDeviceMaxVolume(nodeName)}`;
+            return `${SessionData.deviceMaxVolume(nodeName)}`;
         }
 
         function setmaxvolumefor(nodeName: string, percent: string): string {
@@ -2175,7 +2184,7 @@ EOFCONFIG
             if (isNaN(val))
                 return "Invalid percentage";
             SessionData.setDeviceMaxVolume(nodeName, val);
-            return `Max volume for ${nodeName} set to ${SessionData.getDeviceMaxVolume(nodeName)}%`;
+            return `Max volume for ${nodeName} set to ${SessionData.deviceMaxVolume(nodeName)}%`;
         }
 
         function cycleoutput(): string {
@@ -2209,7 +2218,7 @@ EOFCONFIG
         rebuildTypedNodeLists();
         loadDeviceAliases();
         if (SettingsData.soundsEnabled && SettingsData.useSystemSoundTheme)
-            getCurrentSoundTheme();
+            loadCurrentSoundTheme();
         root.applyMonoStartupPreference();
     }
 }

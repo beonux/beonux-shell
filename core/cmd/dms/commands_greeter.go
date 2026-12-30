@@ -31,7 +31,7 @@ var greeterCmd = &cobra.Command{
 }
 
 func greeterMapping(config distros.DistroConfig) distros.PackageMapping {
-	return config.Constructor(config, nil).GetPackageMapping(0)["dux-greeter"]
+	return config.Constructor(config, nil).PackageMapping(0)["dux-greeter"]
 }
 
 func greeterRepoURL(config distros.DistroConfig) string {
@@ -52,7 +52,7 @@ func isLegacyWrapperScript(path string) bool {
 }
 
 func greeterPackageInstallHint() string {
-	osInfo, err := distros.GetOSInfo()
+	osInfo, err := distros.ReadOSInfo()
 	if err != nil {
 		return "Install package: dux-greeter"
 	}

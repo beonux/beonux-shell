@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestReadinessBackoffAndSuccess(t *testing.T) {
+func TestReadinessChecksBackOffUntilServicesAreReady(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		r := NewReadiness()
 		r.ShellReady(42)
@@ -36,7 +36,7 @@ func TestReadinessBackoffAndSuccess(t *testing.T) {
 	})
 }
 
-func TestReadinessDeadlineBeforeUI(t *testing.T) {
+func TestReadinessTimesOutWithoutCheckingBeforeTheUI(t *testing.T) {
 	for _, timeout := range []time.Duration{0, 150 * time.Millisecond, 30 * time.Second, 3 * time.Minute} {
 		t.Run(timeout.String(), func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
@@ -71,7 +71,7 @@ func TestReadinessLateAndDuplicateUIKeepDeadline(t *testing.T) {
 	})
 }
 
-func TestReadinessDeadlineDuringCheck(t *testing.T) {
+func TestReadinessTimesOutWhenACheckOutlastsTheDeadline(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		r := NewReadiness()
 		r.ShellReady(42)
@@ -85,7 +85,7 @@ func TestReadinessDeadlineDuringCheck(t *testing.T) {
 	})
 }
 
-func TestReadinessCancellation(t *testing.T) {
+func TestCancellingAReadinessWaitReturnsNoError(t *testing.T) {
 	for _, uiReady := range []bool{false, true} {
 		synctest.Test(t, func(t *testing.T) {
 			r := NewReadiness()

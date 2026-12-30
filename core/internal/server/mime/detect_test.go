@@ -17,7 +17,7 @@ func writeGlobs(t *testing.T, dataDir, content string) {
 	}
 }
 
-func TestMimeTypeForPathGlobRanking(t *testing.T) {
+func TestMimeTypeForPathRanksGlobsByWeightAndLength(t *testing.T) {
 	home := t.TempDir()
 	system := t.TempDir()
 	t.Setenv("XDG_DATA_HOME", home)

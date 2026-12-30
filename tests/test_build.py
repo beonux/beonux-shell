@@ -104,7 +104,7 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "still opens"):
             build.drop_old_settings(self.folder)
 
-    def test_the_benchmark(self):
+    def test_the_benchmark_takes_the_middle_of_five(self):
         """One round to warm up, and the middle of five."""
         with mock.patch("subprocess.run") as run:
             runpy.run_path(str(ROOT / "scripts/benchmark-shell.py"), run_name="__main__")

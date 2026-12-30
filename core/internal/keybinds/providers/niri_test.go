@@ -12,7 +12,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/keybinds"
 )
 
-func TestNiriProviderGetCheatSheet(t *testing.T) {
+func TestNiriCheatSheetHasTheModKeyAndGroupedBinds(t *testing.T) {
 	tmpDir := t.TempDir()
 	configFile := filepath.Join(tmpDir, "config.kdl")
 
@@ -36,7 +36,7 @@ binds {
 	niriNested = func() bool { return false }
 	t.Cleanup(func() { niriNested = detectNiriNested })
 	provider := NewNiriProvider(tmpDir)
-	cheatSheet, err := provider.GetCheatSheet()
+	cheatSheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -71,7 +71,7 @@ binds {
 	}
 }
 
-func TestNiriCategorizeByAction(t *testing.T) {
+func TestNiriSortsActionsIntoCheatSheetCategories(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	tests := []struct {
@@ -100,7 +100,7 @@ func TestNiriCategorizeByAction(t *testing.T) {
 	}
 }
 
-func TestNiriFormatRawAction(t *testing.T) {
+func TestNiriRawActionsQuoteOnlyTheArgumentsThatNeedIt(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	tests := []struct {
@@ -127,7 +127,7 @@ func TestNiriFormatRawAction(t *testing.T) {
 	}
 }
 
-func TestNiriGenerateBindsContent(t *testing.T) {
+func TestNiriBindsAreWrittenAsKDLWithTitlesAndOptions(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	tests := []struct {
@@ -278,7 +278,7 @@ recent-windows {
 	}
 }
 
-func TestNiriEmptyArgsPreservation(t *testing.T) {
+func TestNiriEmptyArgumentsSurviveWritingAndLoadingBinds(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	binds := map[string]*overrideBind{
@@ -330,7 +330,7 @@ func TestNiriEmptyArgsPreservation(t *testing.T) {
 	}
 }
 
-func TestNiriGenerateBindsContentNumericArgs(t *testing.T) {
+func TestNiriNumericArgumentsStayBareAndPercentagesAreQuoted(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	tests := []struct {
@@ -378,7 +378,7 @@ func TestNiriGenerateBindsContentNumericArgs(t *testing.T) {
 	}
 }
 
-func TestNiriGenerateActionWithUnquotedPercentArg(t *testing.T) {
+func TestNiriUnquotedPercentArgumentsAreWrittenQuoted(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	binds := map[string]*overrideBind{
@@ -399,7 +399,7 @@ func TestNiriGenerateActionWithUnquotedPercentArg(t *testing.T) {
 	}
 }
 
-func TestNiriGenerateSpawnNumericArgFromCLI(t *testing.T) {
+func TestNiriNumericSpawnArgumentsAreWrittenAsStrings(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	binds := map[string]*overrideBind{
@@ -420,7 +420,7 @@ func TestNiriGenerateSpawnNumericArgFromCLI(t *testing.T) {
 	}
 }
 
-func TestNiriGenerateWorkspaceBindsRoundTrip(t *testing.T) {
+func TestNiriGeneratedWorkspaceBindsParseBackWithTheirArguments(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	binds := map[string]*overrideBind{
@@ -489,7 +489,7 @@ func TestNiriGenerateWorkspaceBindsRoundTrip(t *testing.T) {
 	}
 }
 
-func TestNiriGenerateActionWithFilterAndScope(t *testing.T) {
+func TestNiriFilterAndScopeAreWrittenAsActionProperties(t *testing.T) {
 	provider := NewNiriProvider("")
 
 	binds := map[string]*overrideBind{
@@ -540,7 +540,7 @@ func TestNiriModKeyFollowsBackend(t *testing.T) {
 	}
 }
 
-func TestNiriParseModKeyNested(t *testing.T) {
+func TestNiriParserReadsTheNestedModKey(t *testing.T) {
 	tmpDir := t.TempDir()
 	config := `input {
     mod-key "Alt"
@@ -592,7 +592,7 @@ func stubNiriValidate(t *testing.T) {
 	t.Cleanup(func() { niriValidate = orig })
 }
 
-func TestNiriBoundActionsRoundTrip(t *testing.T) {
+func TestNiriBoundActionsSurviveLoadingAndRewriting(t *testing.T) {
 	provider := NewNiriProvider(writeNiriDMSBinds(t, niriBoundActionsBinds))
 	binds, err := provider.loadOverrideBinds()
 	if err != nil {
@@ -603,7 +603,7 @@ func TestNiriBoundActionsRoundTrip(t *testing.T) {
 	}
 }
 
-func TestNiriBoundActionsCheatSheet(t *testing.T) {
+func TestNiriCheatSheetReportsTriggersReleaseActionsAndPassThrough(t *testing.T) {
 	niriNested = func() bool { return false }
 	t.Cleanup(func() { niriNested = detectNiriNested })
 	dir := writeNiriDMSBinds(t, niriBoundActionsBinds)
@@ -611,7 +611,7 @@ func TestNiriBoundActionsCheatSheet(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	sheet, err := NewNiriProvider(dir).GetCheatSheet()
+	sheet, err := NewNiriProvider(dir).CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet: %v", err)
 	}
@@ -686,7 +686,7 @@ func TestNiriSetBindRejectsUnsupportedTriggers(t *testing.T) {
 	}
 }
 
-func TestNormalizeNiriBindKey(t *testing.T) {
+func TestNiriEquivalentKeySpellingsAreTheSameBind(t *testing.T) {
 	same := [][2]string{
 		{"Shift+Alt", "Alt+Shift"},
 		{"Mod+Shift+Alt+T", "Mod+Alt+Shift+t"},
@@ -714,7 +714,7 @@ func TestNormalizeNiriBindKey(t *testing.T) {
 	}
 }
 
-func TestNiriBareModifierBindConflict(t *testing.T) {
+func TestNiriModifierOnlyBindsConflictInEitherOrder(t *testing.T) {
 	dir := writeNiriDMSBinds(t, "binds {\n    Alt+Shift { spawn \"dms-ptt\"; }\n}\n")
 	config := "include \"dms/binds.kdl\"\nbinds {\n    Shift+Alt { spawn \"user-ptt\"; }\n}\n"
 	if err := os.WriteFile(filepath.Join(dir, "config.kdl"), []byte(config), 0o644); err != nil {
@@ -730,7 +730,7 @@ func TestNiriBareModifierBindConflict(t *testing.T) {
 	}
 }
 
-func TestNiriSetBindRealValidator(t *testing.T) {
+func TestNiriItselfAcceptsTheWrittenReleaseBinds(t *testing.T) {
 	if _, err := exec.LookPath("niri"); err != nil {
 		t.Skip("niri not installed")
 	}
@@ -759,7 +759,7 @@ func TestNiriEditorSaveKeepsReleaseArgs(t *testing.T) {
 	}
 	provider := NewNiriProvider(dir)
 
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -821,7 +821,7 @@ func TestNiriEditorSaveKeepsPressArgs(t *testing.T) {
 		"Mod+Z": {"my ws", "focus=false"},
 	}
 
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -869,7 +869,7 @@ func TestNiriEditorSaveKeepsPressArgs(t *testing.T) {
 	}
 }
 
-func TestNiriBindsConflict(t *testing.T) {
+func TestNiriBindsConflictForSameKeysOrAGenericBareModifier(t *testing.T) {
 	cases := []struct {
 		a, b string
 		want bool
@@ -891,7 +891,7 @@ func TestNiriBindsConflict(t *testing.T) {
 }
 
 // niri drops the earlier generic bind when a later section binds a sided keysym.
-func TestNiriGenericModifierBindConflict(t *testing.T) {
+func TestNiriGenericModifierConflictsWithItsLeftHandKey(t *testing.T) {
 	dir := writeNiriDMSBinds(t, "binds {\n    Alt {\n        release { spawn \"dms-action\"; }\n    }\n}\n")
 	config := "include \"dms/binds.kdl\"\nbinds {\n    Alt_L {\n        release { spawn \"user-action\"; }\n    }\n}\n"
 	if err := os.WriteFile(filepath.Join(dir, "config.kdl"), []byte(config), 0o644); err != nil {

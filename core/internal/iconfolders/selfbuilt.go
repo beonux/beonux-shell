@@ -87,7 +87,7 @@ func (o *Options) applySelfBuilt(prev State) (State, error) {
 		return prev, nil
 	}
 	if prev.Key != "" {
-		if cached := readPrevState(o.StateDir); cached.Key != "" && o.unchangedSince(cached, own) {
+		if cached := readPreviousState(o.StateDir); cached.Key != "" && o.unchangedSince(cached, own) {
 			return o.commit(cached, prev)
 		}
 	}

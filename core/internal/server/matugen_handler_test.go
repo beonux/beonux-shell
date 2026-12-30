@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestMatugenQueueOptionsIconTiles(t *testing.T) {
+func TestMatugenQueueOptionsReadIconSettingsOrKeepDefaults(t *testing.T) {
 	opts := matugenQueueOptions(ipc.Request{Params: map[string]any{}})
 	assert.Equal(t, "", opts.IconTileColor)
 	assert.Equal(t, "", opts.IconColorSource)
@@ -46,7 +46,7 @@ func TestMatugenQueueOptionsIconTiles(t *testing.T) {
 	assert.Equal(t, 80, opts.IconFinishStrength)
 }
 
-func TestMatugenQueueOptionsTerminalColors(t *testing.T) {
+func TestMatugenQueueOptionsKeepTheTerminalColors(t *testing.T) {
 	colors := `{"dark":["#090618"]}`
 	opts := matugenQueueOptions(ipc.Request{Params: map[string]any{"terminalColors": colors}})
 	assert.Equal(t, colors, opts.TerminalColors)

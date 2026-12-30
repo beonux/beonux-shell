@@ -531,7 +531,7 @@ func (b *NetworkManagerBackend) Close() {
 	}
 }
 
-func (b *NetworkManagerBackend) GetCurrentState() (*BackendState, error) {
+func (b *NetworkManagerBackend) CurrentState() (*BackendState, error) {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 
@@ -571,7 +571,7 @@ func (b *NetworkManagerBackend) StopMonitoring() {
 	b.stopSignalPump()
 }
 
-func (b *NetworkManagerBackend) GetPromptBroker() PromptBroker {
+func (b *NetworkManagerBackend) PromptBroker() PromptBroker {
 	return b.promptBroker
 }
 
@@ -875,7 +875,7 @@ func (b *NetworkManagerBackend) startSecretAgent() error {
 	return nil
 }
 
-func (b *NetworkManagerBackend) getActiveConnections() (map[string]bool, error) {
+func (b *NetworkManagerBackend) activeConnections() (map[string]bool, error) {
 	nm := b.nmConn.(gonetworkmanager.NetworkManager)
 
 	activeUUIDs := make(map[string]bool)

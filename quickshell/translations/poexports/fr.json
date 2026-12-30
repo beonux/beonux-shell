@@ -872,6 +872,9 @@
   "An Island bar already covers a display this bar is on": {
     "An Island bar already covers a display this bar is on": "Une barre Island couvre déjà un écran sur lequel se trouve cette barre"
   },
+  "An administrator password is needed to run %1": {
+    "An administrator password is needed to run %1": "Le mot de passe d’un administrateur est nécessaire pour exécuter %1"
+  },
   "An uninstallation is already in progress": {
     "An uninstallation is already in progress": "Une désinstallation est déjà en cours"
   },
@@ -2060,8 +2063,8 @@
   "Classic": {
     "Classic": "Classique"
   },
-  "Clear All": {
-    "Clear All": "Tout effacer"
+  "Clear all": {
+    "Clear all": "Tout effacer"
   },
   "Clear Filtered": {
     "Clear Filtered": "Effacer les résultats filtrés"
@@ -6591,8 +6594,8 @@
   "Mute": {
     "Mute": "Couper le son"
   },
-  "Mute Popups": {
-    "Mute Popups": "Mettre les popups en sourdine"
+  "Mute popups": {
+    "Mute popups": "Mettre les popups en sourdine"
   },
   "Mute during media playback": {
     "Mute during media playback": "Couper le son pendant la lecture multimédia"
@@ -7793,6 +7796,9 @@
   },
   "Password must be 8 to 63 characters, or a 64-digit hex key.": {
     "Password must be 8 to 63 characters, or a 64-digit hex key.": "Le mot de passe doit comporter de 8 à 63 caractères, ou être une clé hexadécimale de 64 chiffres."
+  },
+  "Password of %1": {
+    "Password of %1": "Mot de passe de %1"
   },
   "Password set": {
     "Password set": "Mot de passe défini"
@@ -12558,5 +12564,58 @@
   },
   "wifi network status, network has a saved profile": {
     "Saved": "Enregistré"
+  },
+  "question about an agent, %1 is its name": {
+    "%1 wants to see your screen": "%1 souhaite voir votre écran",
+    "%1 wants to use your computer": "%1 souhaite utiliser votre ordinateur"
+  },
+  "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": {
+    "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes jusqu’à ce que vous l’arrêtiez. Il ne peut ni cliquer ni écrire. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
+  },
+  "question about an agent, %1 is the file of a program": {
+    "Started by %1": "Lancé par %1"
+  },
+  "Don't Allow": {
+    "Don't Allow": "Ne pas autoriser"
+  },
+  "Allow Looking": {
+    "Allow Looking": "Autoriser à voir"
+  },
+  "an agent that may not see the screen now, %1 is its name": {
+    "%1 waits": "%1 attend"
+  },
+  "an agent, %1 is its name": {
+    "%1 sees your screen": "%1 voit votre écran",
+    "%1 uses your computer": "%1 utilise votre ordinateur"
+  },
+  "Continue": {
+    "Continue": "Continuer"
+  },
+  "keys that stop an agent": {
+    "Super + Alt + Escape": "Super + Alt + Échap"
+  },
+  "status of Keep Awake, %1 is an app such as Video Player": {
+    "%1 keeps the screen on": "%1 garde l’écran allumé"
+  },
+  "said after the bell on a message was pressed, %1 is the app name": {
+    "%1 is quiet for 1 hour": "%1 est en sourdine pendant 1 heure"
+  },
+  "button on a message, no more messages of this app for a while": {
+    "Quiet for 1 hour": "En sourdine pendant 1 heure"
+  },
+  "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": {
+    "It will see your open windows, click and type in them until you stop it. It cannot use terminals, passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes, y cliquera et y écrira jusqu’à ce que vous l’arrêtiez. Il ne peut utiliser ni les terminaux, ni les mots de passe, ni Paramètres système. Il attend dès que vous touchez quelque chose. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
+  },
+  "Allow Use": {
+    "Allow Use": "Autoriser l’utilisation"
+  },
+  "Only Look": {
+    "Only Look": "Voir seulement"
+  },
+  "notepad, %1 is the name of the file": {
+    "\"%1\" was not saved": "« %1 » n’a pas été enregistré"
+  },
+  "notepad, a file could not be written": {
+    "Your text is still here. Try another name or folder.": "Votre texte est toujours là. Essayez un autre nom ou un autre dossier."
   }
 }

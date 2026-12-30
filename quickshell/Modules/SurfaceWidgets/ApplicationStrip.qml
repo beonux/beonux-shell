@@ -210,7 +210,7 @@ Item {
         return repeater.itemAt(index);
     }
     readonly property bool barHosted: surfaceContext.kind === "bar"
-    readonly property var pinnedApps: barHosted ? SessionData.barPinnedApps : SessionData.getDockPins(surfaceContext.configId)
+    readonly property var pinnedApps: barHosted ? SessionData.barPinnedApps : SessionData.dockPinsFor(surfaceContext.configId)
     function setPinnedApps(apps) {
         if (barHosted)
             SessionData.setBarPinnedApps(apps);
@@ -250,9 +250,9 @@ Item {
             return {
                 id,
                 appId,
-                name: core?.name ?? Paths.getAppName(appId, entry),
+                name: core?.name ?? Paths.appNameFor(appId, entry),
                 icon: core?.icon ?? "",
-                iconSource: core ? "" : Paths.getAppIcon(appId, entry),
+                iconSource: core ? "" : Paths.appIconFor(appId, entry),
                 core,
                 entry
             };
@@ -394,7 +394,7 @@ Item {
                     return ApplicationModel.ownerId(Paths.moddedAppId(toplevel.appId || "unknown"), DesktopEntries.applications.values);
                 }
 
-                function getCoreAppData(appId) {
+                function coreAppDataFor(appId) {
                     if (typeof AppSearchService === "undefined")
                         return null;
                     return (AppSearchService.coreApps || []).find(app => app.builtInPluginId === appId) ?? null;
@@ -428,7 +428,7 @@ Item {
                                 return;
                             }
                             const appId = Paths.moddedAppId(rawAppId);
-                            const coreAppData = getCoreAppData(appId);
+                            const coreAppData = coreAppDataFor(appId);
                             appGroups.set(appId, {
                                 appId: appId,
                                 isPinned: true,
@@ -501,7 +501,7 @@ Item {
                                 return;
                             }
                             const appId = Paths.moddedAppId(rawAppId);
-                            const coreAppData = getCoreAppData(appId);
+                            const coreAppData = coreAppDataFor(appId);
                             pinnedGroups.push(ApplicationModel.pinnedItem(appId, coreAppData, false, rawAppId));
                         });
                     }
@@ -569,7 +569,7 @@ Item {
                             return;
                         }
                         const appId = Paths.moddedAppId(rawAppId);
-                        const coreAppData = getCoreAppData(appId);
+                        const coreAppData = coreAppDataFor(appId);
                         if (separatePinnedAndRunning) {
                             items.push(ApplicationModel.pinnedItem(appId, coreAppData, false, rawAppId));
                             return;
@@ -717,7 +717,7 @@ Item {
         if (!position)
             return;
         const edge = options.position;
-        const bounds = SettingsData.getBarBounds(dockScreen, surfaceContext.thickness, edge, surfaceContext.config);
+        const bounds = SettingsData.barBoundsFor(dockScreen, surfaceContext.thickness, edge, surfaceContext.config);
         const x = isVertical ? (edge === SettingsData.Position.Left ? bounds.x + bounds.width : bounds.x) : position.x;
         const y = isVertical ? position.y : (edge === SettingsData.Position.Top ? bounds.y + bounds.height + Theme.spacingS : bounds.y - Theme.listItemHeight);
         tooltip.show(hoveredButton.tooltipText, x, y, dockScreen, isVertical && edge === SettingsData.Position.Left, isVertical && edge === SettingsData.Position.Right);

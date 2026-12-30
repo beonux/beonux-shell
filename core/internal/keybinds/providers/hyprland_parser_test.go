@@ -10,7 +10,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/keybinds"
 )
 
-func TestHyprlandAutogenerateComment(t *testing.T) {
+func TestHyprlandComposesBindDescriptionsFromDispatchers(t *testing.T) {
 	tests := []struct {
 		dispatcher string
 		params     string
@@ -67,7 +67,7 @@ func TestHyprlandAutogenerateComment(t *testing.T) {
 	}
 }
 
-func TestHyprlandLuaBindRoundTripHelpers(t *testing.T) {
+func TestHyprlandLuaExpressionsParseIntoDispatchersAndParams(t *testing.T) {
 	tests := []struct {
 		expr           string
 		wantDispatcher string
@@ -117,7 +117,7 @@ func TestHyprlandLuaBindRoundTripHelpers(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.expr, func(t *testing.T) {
-			gotDispatcher, gotParams := luaExprToDispatcherParams(tt.expr)
+			gotDispatcher, gotParams := dispatcherFromLua(tt.expr)
 			if gotDispatcher != tt.wantDispatcher || gotParams != tt.wantParams {
 				t.Fatalf("luaExprToDispatcherParams() = %q, %q; want %q, %q", gotDispatcher, gotParams, tt.wantDispatcher, tt.wantParams)
 			}
@@ -125,7 +125,7 @@ func TestHyprlandLuaBindRoundTripHelpers(t *testing.T) {
 	}
 }
 
-func TestWriteLuaBindLineOptionsInsideCall(t *testing.T) {
+func TestWriteLuaBindLinePutsOptionsInsideTheBindCall(t *testing.T) {
 	var sb strings.Builder
 	writeLuaBindLine(&sb, &hyprlandOverrideBind{
 		Key:         "Super+k",
@@ -185,7 +185,7 @@ func TestWriteLuaBindLineCommentsOutUnrecognizedAction(t *testing.T) {
 	}
 }
 
-func TestLuaActionStringFromHyprlangActionUsesNativeDispatchers(t *testing.T) {
+func TestHyprlangActionsMapToNativeLuaDispatchersAndBack(t *testing.T) {
 	tests := []struct {
 		action string
 		want   string
@@ -239,7 +239,7 @@ func TestLuaActionStringFromHyprlangActionUsesNativeDispatchers(t *testing.T) {
 				t.Fatalf("luaActionStringFromHyprlangAction(%q) = %q, %v; want %q", tt.action, got, ok, tt.want)
 			}
 			// each mapping must parse back to the same action
-			if again, _ := luaActionStringFromHyprlangAction(strings.Join(nonEmpty(luaExprToDispatcherParams(got)), " ")); again != got {
+			if again, _ := luaActionStringFromHyprlangAction(strings.Join(nonEmpty(dispatcherFromLua(got)), " ")); again != got {
 				t.Fatalf("round trip of %q produced %q", got, again)
 			}
 		})
@@ -370,7 +370,7 @@ hl.bind("SUPER + H", hl.dsp.exec_cmd("app --help"))
 	}
 }
 
-func TestHyprlandLuaBindsUserOverridesDefaults(t *testing.T) {
+func TestHyprlandLuaBindsUserFileOverridesTheDefaults(t *testing.T) {
 	tmpDir := t.TempDir()
 	dmsDir := filepath.Join(tmpDir, "dms")
 	if err := os.MkdirAll(dmsDir, 0o755); err != nil {
@@ -534,7 +534,7 @@ func TestHyprlandRemoveBindWritesNegativeOverrideForDefault(t *testing.T) {
 	}
 }
 
-func TestIsRawLuaActionText(t *testing.T) {
+func TestOnlyWellFormedLuaCodeCountsAsARawAction(t *testing.T) {
 	cases := []struct {
 		action string
 		want   bool
@@ -656,7 +656,7 @@ func TestHyprlandSetBindTranslatesScrollWheelToMouse(t *testing.T) {
 	}
 }
 
-func TestHyprlandScrollWheelRoundTrips(t *testing.T) {
+func TestHyprlandMouseWheelNamesReadBackAsScrollKeys(t *testing.T) {
 	for native, canonical := range map[string]string{
 		"mouse_up":    "WheelScrollUp",
 		"mouse_down":  "WheelScrollDown",
@@ -678,7 +678,7 @@ func readFile(t *testing.T, path string) string {
 	return string(data)
 }
 
-func TestHyprlandRemoveBindReplacesExistingOverrideWithNegativeOverride(t *testing.T) {
+func TestHyprlandRemoveBindTurnsAnOverrideIntoANegativeOne(t *testing.T) {
 	tmpDir := hyprLuaTestDir(t)
 	dmsDir := filepath.Join(tmpDir, "dms")
 	if err := os.MkdirAll(dmsDir, 0o755); err != nil {
@@ -735,7 +735,7 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd("dms ipc call notepad toggle"))
 	}
 }
 
-func TestHyprlandHasDefaultSetForOverrideOfDefaultKey(t *testing.T) {
+func TestHyprlandHasDefaultIsSetOnlyForKeysWithADefault(t *testing.T) {
 	tmpDir := t.TempDir()
 	dmsDir := filepath.Join(tmpDir, "dms")
 	if err := os.MkdirAll(dmsDir, 0o755); err != nil {
@@ -761,7 +761,7 @@ hl.bind("SUPER + Z", hl.dsp.exec_cmd("custom"))`,
 	}
 
 	provider := NewHyprlandProvider(tmpDir)
-	sheet, err := provider.GetCheatSheet()
+	sheet, err := provider.CheatSheet()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -793,7 +793,7 @@ hl.bind("SUPER + Z", hl.dsp.exec_cmd("custom"))`,
 	}
 }
 
-func TestHyprlandBindFlagsRoundTrip(t *testing.T) {
+func TestHyprlandBindFlagsSurviveAParseAndRewrite(t *testing.T) {
 	tests := []struct {
 		flag string
 		opt  string

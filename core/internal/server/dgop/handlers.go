@@ -44,7 +44,7 @@ func call(method string, p map[string]any) (any, error) {
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), metaTimeout)
 		defer cancel()
-		return meta(ctx, modules, metaParamsFrom(p), params.StringSlice(p, "usageOnly"))
+		return meta(ctx, modules, metaParametersFrom(p), params.StringSlice(p, "usageOnly"))
 	case "dgop.gpu":
 		return util.GetGPUInfo()
 	case "dgop.hardware":
@@ -94,7 +94,7 @@ func meta(ctx context.Context, modules []string, p gops.MetaParams, usageOnly []
 	return info, nil
 }
 
-func metaParamsFrom(p map[string]any) gops.MetaParams {
+func metaParametersFrom(p map[string]any) gops.MetaParams {
 	return gops.MetaParams{
 		SortBy:               gops.ProcSortBy(params.StringOpt(p, "sort", string(gops.SortByCPU))),
 		ProcLimit:            params.IntOpt(p, "limit", 20),

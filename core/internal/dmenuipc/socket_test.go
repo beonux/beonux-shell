@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-func TestSessionAcceptAndSelect(t *testing.T) {
+func TestDmenuSessionSendsItemsAndReadsTheSelection(t *testing.T) {
 	sess, err := Listen()
 	if err != nil {
 		t.Fatalf("Listen: %v", err)

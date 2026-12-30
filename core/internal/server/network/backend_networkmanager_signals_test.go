@@ -20,7 +20,7 @@ func emptySettingsMock(t *testing.T) *mock_gonetworkmanager.MockSettings {
 	return mockSettings
 }
 
-func TestNetworkManagerBackend_HandleDeviceChange_UnmanagedRefreshesHotspotState(t *testing.T) {
+func TestNetworkManagerUnmanagedDeviceRefreshesHotspotAvailability(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	mockWiFi := mock_gonetworkmanager.NewMockDeviceWireless(t)
 
@@ -53,7 +53,7 @@ func TestNetworkManagerBackend_HandleDeviceChange_UnmanagedRefreshesHotspotState
 	assert.False(t, backend.state.HotspotAvailable, "availability must be recomputed when the only AP-capable radio becomes unmanaged")
 }
 
-func TestNetworkManagerBackend_HandleWiFiChange_CoalescesAccessPointBurst(t *testing.T) {
+func TestNetworkManagerCoalescesABurstOfAccessPointChanges(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	mockWiFi := mock_gonetworkmanager.NewMockDeviceWireless(t)
 
@@ -83,7 +83,7 @@ func TestNetworkManagerBackend_HandleWiFiChange_CoalescesAccessPointBurst(t *tes
 	}, 4*wifiNetworksUpdateDelay, 10*time.Millisecond)
 }
 
-func TestNetworkManagerBackend_HandleDBusSignal_ConnectionRemovedRefreshesWiredConnections(t *testing.T) {
+func TestNetworkManagerConnectionRemovalRefreshesWiredConnections(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	mockNM.EXPECT().GetPropertyActiveConnections().Return([]gonetworkmanager.ActiveConnection{}, nil).Maybe()
 
@@ -136,7 +136,7 @@ func nameOwnerChanged(name, oldOwner, newOwner string) *dbus.Signal {
 // DeviceAdded arrives ~180 ms before the daemon owns org.freedesktop.NetworkManager,
 // so the device lookup fails; the ethernet device must come back once the name
 // has a new owner.
-func TestNetworkManagerBackend_EthernetDeviceSurvivesNetworkManagerRestart(t *testing.T) {
+func TestNetworkManagerEthernetDeviceSurvivesADaemonRestart(t *testing.T) {
 	const path = dbus.ObjectPath("/org/freedesktop/NetworkManager/Devices/16")
 
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
@@ -181,13 +181,13 @@ func TestNetworkManagerBackend_EthernetDeviceSurvivesNetworkManagerRestart(t *te
 	backend.handleDBusSignal(nameOwnerChanged("org.freedesktop.NetworkManager", "", ":1.10987"))
 
 	assert.Contains(t, backend.trackedDevicePaths(), path)
-	state, err := backend.GetCurrentState()
+	state, err := backend.CurrentState()
 	assert.NoError(t, err)
 	assert.Equal(t, "enp5s0", state.EthernetDevice)
 	assert.True(t, state.EthernetConnected)
 }
 
-func TestNetworkManagerBackend_NameOwnerChangedIgnoresOtherNames(t *testing.T) {
+func TestNetworkManagerIgnoresOwnerChangesOfOtherDBusNames(t *testing.T) {
 	// A strict mock fails the test if GetDevices is called.
 	backend, err := NewNetworkManagerBackend(mock_gonetworkmanager.NewMockNetworkManager(t))
 	assert.NoError(t, err)
@@ -198,7 +198,7 @@ func TestNetworkManagerBackend_NameOwnerChangedIgnoresOtherNames(t *testing.T) {
 
 // A restarted NetworkManager may give the same interface a new object path, and
 // the dead instance never emits DeviceRemoved for the old one.
-func TestNetworkManagerBackend_RestartDropsDevicesOfDeadInstance(t *testing.T) {
+func TestNetworkManagerRestartDropsDevicesOfTheDeadInstance(t *testing.T) {
 	const (
 		oldPath = dbus.ObjectPath("/org/freedesktop/NetworkManager/Devices/7")
 		newPath = dbus.ObjectPath("/org/freedesktop/NetworkManager/Devices/16")
@@ -244,7 +244,7 @@ func TestNetworkManagerBackend_RestartDropsDevicesOfDeadInstance(t *testing.T) {
 	assert.Contains(t, tracked, newPath)
 }
 
-func TestNetworkManagerBackend_AnotherVPNFailingLeavesTheConnectingOne(t *testing.T) {
+func TestNetworkManagerAnotherVPNFailingLeavesTheConnectingOne(t *testing.T) {
 	mockNM := mock_gonetworkmanager.NewMockNetworkManager(t)
 	mockNM.EXPECT().GetPropertyActiveConnections().Return(nil, nil)
 	backend, err := NewNetworkManagerBackend(mockNM)

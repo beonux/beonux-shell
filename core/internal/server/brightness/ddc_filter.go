@@ -14,11 +14,11 @@ import (
 )
 
 func isIgnorableI2CBus(busno int) bool {
-	name := getI2CDeviceSysfsName(busno)
+	name := readI2CDeviceName(busno)
 	if name == "DPMST" {
 		return false
 	}
-	driver := getI2CSysfsDriver(busno)
+	driver := readI2CDriver(busno)
 
 	if name != "" && isIgnorableI2CDeviceName(name, driver) {
 		log.Debugf("i2c-%d: ignoring '%s' (driver: %s)", busno, name, driver)
@@ -26,7 +26,7 @@ func isIgnorableI2CBus(busno int) bool {
 	}
 
 	// Only probe display adapters (0x03xxxx) and docking stations (0x0axxxx)
-	class := getI2CDeviceSysfsClass(busno)
+	class := readI2CDeviceClass(busno)
 	if class == 0 {
 		// No PCI class says nothing about a platform adapter, but a real adapter always has a name.
 		return name == ""
@@ -66,7 +66,7 @@ func isIgnorableI2CDeviceName(name, driver string) bool {
 	return false
 }
 
-func getI2CDeviceSysfsName(busno int) string {
+func readI2CDeviceName(busno int) string {
 	path := fmt.Sprintf("/sys/bus/i2c/devices/i2c-%d/name", busno)
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -75,7 +75,7 @@ func getI2CDeviceSysfsName(busno int) string {
 	return strings.TrimSpace(string(data))
 }
 
-func getI2CDeviceSysfsClass(busno int) uint32 {
+func readI2CDeviceClass(busno int) uint32 {
 	paths := []string{
 		fmt.Sprintf("/sys/bus/i2c/devices/i2c-%d", busno),
 		fmt.Sprintf("/sys/bus/i2c/devices/i2c-%d/device", busno),
@@ -98,7 +98,7 @@ func getI2CDeviceSysfsClass(busno int) uint32 {
 	return 0
 }
 
-func getI2CSysfsDriver(busno int) string {
+func readI2CDriver(busno int) string {
 	adapter := findI2CAdapter(fmt.Sprintf("/sys/bus/i2c/devices/i2c-%d", busno))
 	if adapter == "" {
 		return ""
@@ -142,9 +142,9 @@ const (
 )
 
 func ddcBusVerdictFor(busno int, connectors map[int]string) ddcBusVerdict {
-	name := getI2CDeviceSysfsName(busno)
+	name := readI2CDeviceName(busno)
 	displayLink := name == "DisplayLink I2C Adapter"
-	reliable := slices.Contains(sysfsReliableDrivers, getI2CSysfsDriver(busno))
+	reliable := slices.Contains(sysfsReliableDrivers, readI2CDriver(busno))
 
 	connector, mapped := connectors[busno]
 	if !mapped {
@@ -170,7 +170,7 @@ func ddcBusVerdictFor(busno int, connectors map[int]string) ddcBusVerdict {
 
 func ddcDisplayAsleep(busno int, connectors map[int]string) bool {
 	connector, mapped := connectors[busno]
-	if !mapped || !slices.Contains(sysfsReliableDrivers, getI2CSysfsDriver(busno)) {
+	if !mapped || !slices.Contains(sysfsReliableDrivers, readI2CDriver(busno)) {
 		return false
 	}
 	return strings.TrimSpace(drmConnectorAttr(connector, "dpms")) != "On"

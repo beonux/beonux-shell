@@ -1,43 +1,32 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import vm from "node:vm";
+import { loadScript } from "./qml-script.mjs";
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const plain = path => read(path).replace(/^\.(import|pragma).*$/gm, "");
-const Options = new Function(`${plain("Modules/DDash/utils/options.js")}; return { value };`)();
-const resolve = new Function("Options", "GridLayout", `${plain("Modules/DDash/utils/widgets.js")}; return resolve;`)(Options, { dimension: (value, min, max, def) => value ?? def });
-const toggle = (key, text, def) => ({ key, type: "toggle", def });
-const option = read("Modules/DDash/WeatherTab.qml").match(/DashRegistry\.(toggle\("city",[^\]]*\))\]/)[1];
-const city = new Function("toggle", "I18n", `return ${option};`)(toggle, { tr: text => text });
-const shown = new Function("widgetOptions", `return ${read("Modules/DDash/WeatherTab.qml").match(/showCity: (.*)/)[1]};`);
-const place = new Function("weather", `return ${read("Modules/DDash/Weather/WeatherHero.qml").match(/cityText: (.*)/)[1]};`);
+const body = (source, name) => source.match(new RegExp(`^    function ${name}\\([^)]*\\)[^{]*\\{\\n[\\s\\S]*?^    \\}`, "m"))[0].replace("(): var", "()");
+const TABLE = "FR\t+4852+00220\tEurope/Paris\n";
 
-test("the weather page names its place until someone turns that off", () => {
-    const definitions = [{ id: "conditions", options: [city] }];
-    assert.equal(shown(resolve(definitions, undefined)[0]), true);
-    assert.equal(shown(resolve(definitions, [{ id: "conditions", city: false }])[0]), false);
+function weather(zone) {
+    const did = [];
+    const clock = vm.createContext({ zone, ClockPlace: loadScript(new URL("../Common/ClockPlace.js", import.meta.url)), table: { text: () => TABLE } });
+    vm.runInContext(body(read("Services/ClockPlaceService.qml"), "here"), clock);
+    const state = vm.createContext({
+        ClockPlaceService: clock, setLocation: (...place) => did.push(place), fetchWeather: (...point) => did.push(point), handleWeatherFailure: () => did.push("none")
+    });
+    vm.runInContext(`${body(read("Services/WeatherService.qml"), "findLocationByClock")}\nfindLocationByClock();`, state);
+    return did;
+}
+
+test("the weather finds its place by the time zone", () => {
+    assert.deepEqual(weather("Europe/Paris"), [[48.8667, 2.3333, "Paris", ""], [48.8667, 2.3333]]);
+    assert.deepEqual(weather(""), ["none"]);
+    assert.deepEqual(weather("Etc/GMT+1"), ["none"]);
 });
 
-test("a place without a known country is its name alone", () => {
-    const country = read("Services/WeatherService.qml").match(/country: (root\.location\?\.country.*),/)[1];
-    const root = { location: { city: "London", country: "" } };
-    const known = new Function("root", "I18n", `return ${country};`)(root, { tr: text => text });
-    assert.equal(place({ city: "London", country: known }), "London");
-});
-
-test("a degree of a scale stands apart from its number, and stays on its line", () => {
-    const temperature = (name, celsius, short) => {
-        const [, args, body] = read("Services/WeatherService.qml").match(new RegExp(`function ${name}\\(([^)]*)\\) \\{\n([\\s\\S]*?)\n    \\}\n`));
-        const values = name === "currentTempText" ? [short] : [celsius, null, true, short];
-        return new Function("SettingsData", "weather", `return (${args}) => { ${body} }`)({ useFahrenheit: false }, { available: true, temp: celsius })(...values);
-    };
-    for (const name of ["formatTempPair", "currentTempText"]) {
-        assert.equal(temperature(name, 7, false), "7\u00a0°C");
-        assert.equal(temperature(name, 7, true), "7°", "a degree alone stays close");
-    }
-});
-
-test("what a temperature feels like has no scale of its own in French", () => {
-    const french = JSON.parse(read("translations/poexports/fr.json"));
-    assert.equal(french["Feels Like %1°"]["Feels Like %1°"], "Ressenti %1°", "a person may read Fahrenheit");
+test("no service of the shell asks for an address without encryption", () => {
+    const services = readdirSync(new URL("../Services", import.meta.url)).filter(name => name.endsWith(".qml"));
+    for (const name of services)
+        assert.doesNotMatch(read(`Services/${name}`), /"http:\/\/(?!localhost|127\.)\w/, name);
 });

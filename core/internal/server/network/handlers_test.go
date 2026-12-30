@@ -42,7 +42,7 @@ func (m *mockNetConn) Close() error {
 
 func (m *mockNetConn) SetWriteDeadline(t time.Time) error { return nil }
 
-func TestHandleHotspotRequests(t *testing.T) {
+func TestHotspotRequestsReachTheBackendOrReportNoSupport(t *testing.T) {
 	t.Run("configure dispatches request", func(t *testing.T) {
 		iwdBackend, err := NewIWDBackend()
 		require.NoError(t, err)
@@ -139,7 +139,7 @@ func TestHandleHotspotRequests(t *testing.T) {
 	})
 }
 
-func TestHandleRequest(t *testing.T) {
+func TestAnUnknownNetworkMethodIsRefused(t *testing.T) {
 	manager := &Manager{
 		state: &NetworkState{
 			NetworkStatus: StatusWiFi,

@@ -64,19 +64,19 @@ func NewArchDistribution(config DistroConfig, logChan chan<- string) *ArchDistri
 	}
 }
 
-func (a *ArchDistribution) GetID() string {
+func (a *ArchDistribution) ID() string {
 	return a.config.ID
 }
 
-func (a *ArchDistribution) GetColorHex() string {
+func (a *ArchDistribution) ColorHex() string {
 	return a.config.ColorHex
 }
 
-func (a *ArchDistribution) GetFamily() DistroFamily {
+func (a *ArchDistribution) Family() DistroFamily {
 	return a.config.Family
 }
 
-func (a *ArchDistribution) GetPackageManager() PackageManagerType {
+func (a *ArchDistribution) PackageManager() PackageManagerType {
 	return PackageManagerPacman
 }
 
@@ -209,38 +209,38 @@ func isSonameProvides(dep string) bool {
 	return strings.HasSuffix(dep, ".so") || strings.Contains(dep, ".so.")
 }
 
-func (a *ArchDistribution) GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping {
-	return a.GetPackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
+func (a *ArchDistribution) PackageMapping(wm deps.WindowManager) map[string]PackageMapping {
+	return a.PackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
 }
 
-func (a *ArchDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+func (a *ArchDistribution) PackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
 	packages := map[string]PackageMapping{
-		"dms (Dux Shell)":        a.getDMSMapping(variants["dms (Dux Shell)"]),
+		"dms (Dux Shell)":        a.dmsMapping(variants["dms (Dux Shell)"]),
 		"git":                    {Name: "git", Repository: RepoTypeSystem},
-		"dux-qt-runtime":         a.getDuxQtRuntimeMapping(variants["dux-qt-runtime"]),
-		"dux-greeter":            a.getDMSGreeterMapping(variants["dux-greeter"]),
-		"matugen":                a.getMatugenMapping(variants["matugen"]),
+		"dux-qt-runtime":         a.duxQtRuntimeMapping(variants["dux-qt-runtime"]),
+		"dux-greeter":            a.dmsGreeterMapping(variants["dux-greeter"]),
+		"matugen":                a.matugenMapping(variants["matugen"]),
 		"ghostty":                {Name: "ghostty", Repository: RepoTypeSystem},
 		"kitty":                  {Name: "kitty", Repository: RepoTypeSystem},
 		"alacritty":              {Name: "alacritty", Repository: RepoTypeSystem},
 		"xdg-desktop-portal-gtk": {Name: "xdg-desktop-portal-gtk", Repository: RepoTypeSystem},
 		"accountsservice":        {Name: "accountsservice", Repository: RepoTypeSystem},
-		"dux-search":             a.getDanksearchMapping(variants["dux-search"]),
-		"dux-calendar":           a.getDankCalendarMapping(variants["dux-calendar"]),
-		"dux-files":              a.getDuxFilesMapping(variants["dux-files"]),
+		"dux-search":             a.danksearchMapping(variants["dux-search"]),
+		"dux-calendar":           a.dankCalendarMapping(variants["dux-calendar"]),
+		"dux-files":              a.duxFilesMapping(variants["dux-files"]),
 	}
 
 	switch wm {
 	case deps.WindowManagerHyprland:
-		packages["hyprland"] = a.getHyprlandMapping(variants["hyprland"])
-		packages["hyprctl"] = a.getHyprlandMapping(variants["hyprland"])
+		packages["hyprland"] = a.hyprlandMapping(variants["hyprland"])
+		packages["hyprctl"] = a.hyprlandMapping(variants["hyprland"])
 		packages["jq"] = PackageMapping{Name: "jq", Repository: RepoTypeSystem}
 		packages["hyprland-guiutils"] = PackageMapping{Name: "hyprland-guiutils", Repository: RepoTypeSystem}
 	case deps.WindowManagerNiri:
-		packages["niri"] = a.getNiriMapping(variants["niri"])
+		packages["niri"] = a.niriMapping(variants["niri"])
 		packages["xwayland-satellite"] = PackageMapping{Name: "xwayland-satellite", Repository: RepoTypeSystem}
 	case deps.WindowManagerMango:
-		packages["mango"] = a.getMangoMapping(variants["mango"])
+		packages["mango"] = a.mangoMapping(variants["mango"])
 		packages["xwayland-satellite"] = PackageMapping{Name: "xwayland-satellite", Repository: RepoTypeSystem}
 	}
 
@@ -248,7 +248,7 @@ func (a *ArchDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, 
 }
 
 // extra carries dux-qt-runtime once dux-shell depends on it; until then it is AUR-only
-func (a *ArchDistribution) getDuxQtRuntimeMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) duxQtRuntimeMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dux-qt-runtime-git", Repository: RepoTypeAUR}
 	}
@@ -258,25 +258,25 @@ func (a *ArchDistribution) getDuxQtRuntimeMapping(variant deps.PackageVariant) P
 	return PackageMapping{Name: "dux-qt-runtime", Repository: RepoTypeAUR}
 }
 
-func (a *ArchDistribution) getHyprlandMapping(_ deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) hyprlandMapping(_ deps.PackageVariant) PackageMapping {
 	return PackageMapping{Name: "hyprland", Repository: RepoTypeSystem}
 }
 
-func (a *ArchDistribution) getNiriMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) niriMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "niri-git", Repository: RepoTypeAUR}
 	}
 	return PackageMapping{Name: "niri", Repository: RepoTypeSystem}
 }
 
-func (a *ArchDistribution) getMangoMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) mangoMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "mangowm-git", Repository: RepoTypeAUR}
 	}
 	return PackageMapping{Name: "mangowm", Repository: RepoTypeSystem}
 }
 
-func (a *ArchDistribution) getMatugenMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) matugenMapping(variant deps.PackageVariant) PackageMapping {
 	if runtime.GOARCH == "arm64" {
 		return PackageMapping{Name: "matugen-git", Repository: RepoTypeAUR}
 	}
@@ -287,35 +287,35 @@ func (a *ArchDistribution) getMatugenMapping(variant deps.PackageVariant) Packag
 	return PackageMapping{Name: "matugen", Repository: RepoTypeSystem}
 }
 
-func (a *ArchDistribution) getDanksearchMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) danksearchMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dux-search-git", Repository: RepoTypeAUR}
 	}
 	return PackageMapping{Name: "dux-search-bin", Repository: RepoTypeAUR}
 }
 
-func (a *ArchDistribution) getDankCalendarMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) dankCalendarMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dux-calendar-git", Repository: RepoTypeAUR}
 	}
 	return PackageMapping{Name: "dux-calendar-bin", Repository: RepoTypeAUR}
 }
 
-func (a *ArchDistribution) getDuxFilesMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) duxFilesMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dux-files-git", Repository: RepoTypeAUR}
 	}
 	return PackageMapping{Name: "dux-files-bin", Repository: RepoTypeAUR}
 }
 
-func (a *ArchDistribution) getDMSGreeterMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) dmsGreeterMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dux-greeter-git", Repository: RepoTypeAUR}
 	}
 	return PackageMapping{Name: "dux-greeter-bin", Repository: RepoTypeAUR}
 }
 
-func (a *ArchDistribution) getDMSMapping(variant deps.PackageVariant) PackageMapping {
+func (a *ArchDistribution) dmsMapping(variant deps.PackageVariant) PackageMapping {
 	if forceDMSGit || variant == deps.VariantGit {
 		return PackageMapping{Name: "dux-shell-git", Repository: RepoTypeAUR}
 	}
@@ -493,7 +493,7 @@ func (a *ArchDistribution) categorizePackages(dependencies []deps.Dependency, wm
 		variantMap[dep.Name] = dep.Variant
 	}
 
-	packageMap := a.GetPackageMappingWithVariants(wm, variantMap)
+	packageMap := a.PackageMappingWithVariants(wm, variantMap)
 
 	for _, dep := range dependencies {
 		if disabledFlags[dep.Name] {

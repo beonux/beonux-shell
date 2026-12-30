@@ -225,7 +225,7 @@ func (b *IWDBackend) clearDevice(path dbus.ObjectPath) bool {
 	return true
 }
 
-func (b *IWDBackend) GetCurrentState() (*BackendState, error) {
+func (b *IWDBackend) CurrentState() (*BackendState, error) {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 
@@ -233,7 +233,7 @@ func (b *IWDBackend) GetCurrentState() (*BackendState, error) {
 	state.WiFiNetworks = append([]WiFiNetwork(nil), b.state.WiFiNetworks...)
 	state.SavedWiFiNetworks = append([]WiFiNetwork(nil), b.state.SavedWiFiNetworks...)
 	state.WiredConnections = append([]WiredConnection(nil), b.state.WiredConnections...)
-	state.WiFiDevices = b.getWiFiDevicesLocked()
+	state.WiFiDevices = b.wifiDevicesLocked()
 
 	return &state, nil
 }
@@ -279,7 +279,7 @@ func (b *IWDBackend) MarkIPConfigSeen() {
 	}
 }
 
-func (b *IWDBackend) GetPromptBroker() PromptBroker {
+func (b *IWDBackend) PromptBroker() PromptBroker {
 	return b.promptBroker
 }
 

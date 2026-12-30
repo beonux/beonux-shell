@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestSysfsBackend_PercentConversions(t *testing.T) {
+func TestSysfsPercentsBecomeValuesAndNeverReadBackAsZero(t *testing.T) {
 	tests := []struct {
 		name      string
 		device    *sysfsDevice
@@ -65,7 +65,7 @@ func TestSysfsBackend_PercentConversions(t *testing.T) {
 	}
 }
 
-func TestSysfsBackend_ValueToPercent(t *testing.T) {
+func TestSysfsDeviceValuesBecomeMatchingPercents(t *testing.T) {
 	tests := []struct {
 		name        string
 		device      *sysfsDevice
@@ -104,7 +104,7 @@ func TestSysfsBackend_ValueToPercent(t *testing.T) {
 	}
 }
 
-func TestSysfsBackend_ScanDevices(t *testing.T) {
+func TestTheSysfsScanFindsBacklightsAndLEDs(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	backlightDir := filepath.Join(tmpDir, "backlight", "test_backlight")
@@ -151,7 +151,7 @@ func TestSysfsBackend_ScanDevices(t *testing.T) {
 	}
 }
 
-func TestSysfsBackend_GetDevicesHidesIndicatorLEDs(t *testing.T) {
+func TestSysfsHidesTriggerDrivenIndicatorLEDs(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	writeLED := func(name, trigger string) {
@@ -180,7 +180,7 @@ func TestSysfsBackend_GetDevicesHidesIndicatorLEDs(t *testing.T) {
 		t.Fatalf("scanDevices() error = %v", err)
 	}
 
-	devices, err := b.GetDevices()
+	devices, err := b.Devices()
 	if err != nil {
 		t.Fatalf("GetDevices() error = %v", err)
 	}

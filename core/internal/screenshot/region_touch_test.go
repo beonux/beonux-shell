@@ -12,7 +12,7 @@ func newTestSurface(id uint32) *client.Surface {
 	return s
 }
 
-func TestTouchInputSequence(t *testing.T) {
+func TestOnlyTheFirstTouchPointDrawsTheSelection(t *testing.T) {
 	surface := newTestSurface(100)
 
 	os := &OutputSurface{
@@ -78,7 +78,7 @@ func TestTouchInputSequence(t *testing.T) {
 	}
 }
 
-func TestTouchCancel(t *testing.T) {
+func TestACancelledTouchEndsTheDrag(t *testing.T) {
 	surface := newTestSurface(100)
 
 	os := &OutputSurface{
@@ -107,7 +107,7 @@ func TestTouchCancel(t *testing.T) {
 	}
 }
 
-func TestTouchUpScrollPhase(t *testing.T) {
+func TestLiftingAFingerWhileScrollingKeepsTheCaptureRunning(t *testing.T) {
 	surface := newTestSurface(100)
 
 	os := &OutputSurface{

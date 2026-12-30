@@ -8,17 +8,17 @@ const wp = loadScript(new URL("../Common/WallpaperPosition.js", import.meta.url)
 const source = readFileSync(new URL("../Common/SessionData.qml", import.meta.url), "utf8");
 const setters = ["setMonitorCyclingEnabled", "setMonitorCyclingRandom", "setMonitorCyclingRecursive", "setMonitorCyclingMode", "setMonitorCyclingInterval", "setMonitorCyclingTime", "setMonitorCyclingFolderPath"];
 const helpers = [
-    "getMonitorCyclingSettings",
+    "monitorCyclingSettingsFor",
     "_findMonitorValue",
     "_screenByName",
     "screenMonitorKeys",
     "screenMonitorIdentifier",
     "targetWallpaperPath",
-    "getMonitorWallpaper",
+    "monitorWallpaper",
     "writeMonitorWallpaper",
-    "getMonitorWallpaperFillMode",
+    "monitorWallpaperFillMode",
     "setMonitorWallpaperFillMode",
-    "getWallpaperPosition",
+    "wallpaperPositionFor",
     "setWallpaperPosition",
     "updateMonitorCyclingSetting"
 ];
@@ -31,23 +31,23 @@ function session(initial, options = {}) {
         displayNameMode: options.displayNameMode ?? "model"
     };
     const resolvedModels = options.resolvedModels ?? {};
-    const getScreenModel = screen => resolvedModels[screen?.name] ?? screen?.model ?? "";
-    const getScreenModelIndex = screen => {
-        const model = getScreenModel(screen);
+    const screenModelFor = screen => resolvedModels[screen?.name] ?? screen?.model ?? "";
+    const screenModelIndexFor = screen => {
+        const model = screenModelFor(screen);
         if (!model)
             return -1;
-        const matching = state.screens.filter(s => getScreenModel(s) === model);
+        const matching = state.screens.filter(s => screenModelFor(s) === model);
         return matching.length > 1 ? matching.indexOf(screen) : -1;
     };
-    const getScreenDisplayName = options.getScreenDisplayName ?? (screen => {
-        const model = getScreenModel(screen);
+    const screenDisplayName = options.screenDisplayName ?? (screen => {
+        const model = screenModelFor(screen);
         if (state.displayNameMode === "model" && model) {
-            const idx = getScreenModelIndex(screen);
+            const idx = screenModelIndexFor(screen);
             return idx >= 0 ? `${model}-${idx}` : model;
         }
         return screen.name;
     });
-    const getScreenKeys = options.keysByScreen ? (screen => options.keysByScreen[screen.name] ?? []) : undefined;
+    const screenKeysFor = options.keysByScreen ? (screen => options.keysByScreen[screen.name] ?? []) : undefined;
     const context = vm.createContext({
         monitorCyclingSettings: initial,
         wallpaperPositions: options.wallpaperPositions ?? {},
@@ -59,10 +59,10 @@ function session(initial, options = {}) {
         Quickshell: { get screens() { return state.screens; } },
         SettingsData: {
             wallpaperFillMode: "Fill",
-            getScreenModelIndex,
-            getScreenModel,
-            getScreenDisplayName,
-            ...(getScreenKeys ? { getScreenKeys } : {})
+            screenModelIndexFor,
+            screenModelFor,
+            screenDisplayName,
+            ...(screenKeysFor ? { screenKeysFor } : {})
         },
         log: { warn: message => warnings.push(message) },
         saveSettings: () => saves++
@@ -115,7 +115,7 @@ test("resolved model keys are found when the display name is the connector", () 
     const { context } = session({ "LG 27": { enabled: true, interval: 45 } }, {
         screens,
         resolvedModels: { "DP-1": "LG 27" },
-        getScreenDisplayName: screen => screen.name
+        screenDisplayName: screen => screen.name
     });
     assert.deepEqual(plain(context._findMonitorValue(context.monitorCyclingSettings, "DP-1")), { enabled: true, interval: 45 });
 });
@@ -125,7 +125,7 @@ test("legacy Unknown-N keys are matched and migrated to the current identifier",
     const options = {
         screens,
         resolvedModels: { "DP-1": "LG 27", "DP-2": "PG32UCDM" },
-        getScreenDisplayName: screen => screen.name === "DP-1" ? "LG 27" : "PG32UCDM",
+        screenDisplayName: screen => screen.name === "DP-1" ? "LG 27" : "PG32UCDM",
         keysByScreen: {
             "DP-1": ["LG 27", "DP-1", "Unknown-0", "Unknown"],
             "DP-2": ["PG32UCDM", "DP-2", "Unknown-1", "Unknown"]
@@ -163,8 +163,8 @@ test("duplicate monitor models keep disjoint screenMonitorKeys across DP-1 and D
 
         context.setWallpaperPosition("DP-2", "/pics/wall.png", 80, 20, 1.8);
         context.setWallpaperPosition("DP-1", "/pics/wall.png", 10, 40, 1.2);
-        assert.deepEqual(plain(context.getWallpaperPosition("DP-1", "/pics/wall.png")), { x: 10, y: 40, scale: 1.2 });
-        assert.deepEqual(plain(context.getWallpaperPosition("DP-2", "/pics/wall.png")), { x: 80, y: 20, scale: 1.8 });
+        assert.deepEqual(plain(context.wallpaperPositionFor("DP-1", "/pics/wall.png")), { x: 10, y: 40, scale: 1.2 });
+        assert.deepEqual(plain(context.wallpaperPositionFor("DP-2", "/pics/wall.png")), { x: 80, y: 20, scale: 1.8 });
     }
 });
 
@@ -194,21 +194,21 @@ test("writeMonitorWallpaper, setMonitorWallpaperFillMode, and updateMonitorCycli
     assert.equal(context.monitorCyclingSettings["LG 27-1"].interval, 240);
 
     state.screens = [{ name: "DP-1", model: "LG 27" }, { name: "DP-2", model: "LG 27" }];
-    assert.equal(context.getMonitorWallpaper("DP-1"), "/pics/dp1_single.png");
-    assert.equal(context.getMonitorWallpaper("DP-2"), "/pics/dp2_dual.png");
-    assert.equal(context.getMonitorWallpaperFillMode("DP-1"), "Stretch");
-    assert.equal(context.getMonitorWallpaperFillMode("DP-2"), "Tile");
-    assert.equal(context.getMonitorCyclingSettings("DP-1").interval, 90);
-    assert.equal(context.getMonitorCyclingSettings("DP-2").interval, 240);
+    assert.equal(context.monitorWallpaper("DP-1"), "/pics/dp1_single.png");
+    assert.equal(context.monitorWallpaper("DP-2"), "/pics/dp2_dual.png");
+    assert.equal(context.monitorWallpaperFillMode("DP-1"), "Stretch");
+    assert.equal(context.monitorWallpaperFillMode("DP-2"), "Tile");
+    assert.equal(context.monitorCyclingSettingsFor("DP-1").interval, 90);
+    assert.equal(context.monitorCyclingSettingsFor("DP-2").interval, 240);
 
     context.monitorWallpapers = context.writeMonitorWallpaper(context.monitorWallpapers, "DP-2", "/pics/dp2_updated.png");
     context.setMonitorWallpaperFillMode("DP-2", "Pad");
     context.setMonitorCyclingInterval("DP-2", 360);
-    assert.equal(context.getMonitorWallpaper("DP-1"), "/pics/dp1_single.png");
-    assert.equal(context.getMonitorWallpaperFillMode("DP-1"), "Stretch");
-    assert.equal(context.getMonitorCyclingSettings("DP-1").interval, 90);
+    assert.equal(context.monitorWallpaper("DP-1"), "/pics/dp1_single.png");
+    assert.equal(context.monitorWallpaperFillMode("DP-1"), "Stretch");
+    assert.equal(context.monitorCyclingSettingsFor("DP-1").interval, 90);
 
     context.monitorWallpapers = context.writeMonitorWallpaper(context.monitorWallpapers, "DP-1", "", true);
     assert.deepEqual(plain(context.monitorWallpapers), { "LG 27-1": "/pics/dp2_updated.png" });
-    assert.equal(context.getMonitorWallpaper("DP-1"), "/pics/wall.png");
+    assert.equal(context.monitorWallpaper("DP-1"), "/pics/wall.png");
 });

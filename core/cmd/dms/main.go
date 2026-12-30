@@ -20,12 +20,12 @@ func init() {
 	updateCmd.AddCommand(updateCheckCmd)
 	pluginsCmd.AddCommand(pluginsBrowseCmd, pluginsListCmd, pluginsInstallCmd, pluginsUninstallCmd, pluginsUpdateCmd, pluginsLockCmd, pluginsRestoreCmd)
 	registryCmd.AddCommand(registryListCmd, registryAddCmd, registryRemoveCmd)
-	rootCmd.AddCommand(getCommonCommands()...)
+	rootCmd.AddCommand(commonCommands()...)
 
 	rootCmd.AddCommand(authCmd)
 	rootCmd.AddCommand(updateCmd)
 
-	rootCmd.SetHelpTemplate(getHelpTemplate())
+	rootCmd.SetHelpTemplate(helpTemplate())
 }
 
 func main() {

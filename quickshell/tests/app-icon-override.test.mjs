@@ -21,9 +21,9 @@ function paths(appOverrides, themeless = [], browser = "") {
         BrowserService: { appId: browser },
         Quickshell: { iconPath: (name, check) => check === true && !themeless.includes(name) ? "image://icon/" + name : "" },
         SettingsData: { appIdSubstitutions: [] },
-        SessionData: { getAppOverride: id => (id && Object.hasOwn(appOverrides, id) ? appOverrides[id] : null) }
+        SessionData: { appOverride: id => (id && Object.hasOwn(appOverrides, id) ? appOverrides[id] : null) }
     });
-    const methods = ["stringify", "strip", "expandTilde", "toFileUrl", "moddedAppId", "themedIconPath", "resolveIconPath", "appIconOverrideValue", "appIconRendererValue", "iconValueUrl", "isDmsAppId", "getAppIcon"];
+    const methods = ["stringify", "strip", "expandTilde", "toFileUrl", "moddedAppId", "themedIconPath", "resolveIconPath", "appIconOverrideValue", "appIconRendererValue", "iconValueUrl", "isDmsAppId", "appIconFor"];
     const found = [];
     for (const match of source.matchAll(/^    function (\w+)\(([^)]*)\)(?:: \w+)? \{\n[\s\S]*?^    \}/gm)) {
         if (!methods.includes(match[1]))
@@ -43,22 +43,22 @@ test("the browser's place in the dock is the person's browser as soon as there i
 });
 
 test("our own windows wear our tile, never a letter", () => {
-    assert.equal(paths({}).getAppIcon("dev.duxlabs.shell", null), "image://icon/beonux-welcome");
+    assert.equal(paths({}).appIconFor("dev.duxlabs.shell", null), "image://icon/beonux-welcome");
 });
 
-test("an app's launcher icon override reaches every getAppIcon caller, keyed as the launcher keys it", () => {
+test("an app's launcher icon override reaches every appIconFor caller, keyed as the launcher keys it", () => {
     const entry = { id: "org.mozilla.firefox", icon: "firefox" };
-    assert.equal(paths({}).getAppIcon("firefox", entry), "image://icon/firefox");
-    assert.equal(paths({ "org.mozilla.firefox": { icon: "web-browser" } }).getAppIcon("firefox", entry), "image://icon/web-browser");
-    assert.equal(paths({ "foot": { icon: "~/icons/term.png" } }).getAppIcon("foot", null), "file:///home/u/icons/term.png");
-    assert.equal(paths({ "foot": { icon: "svg:/opt/term.svg" } }).getAppIcon("foot", null), "file:///opt/term.svg");
+    assert.equal(paths({}).appIconFor("firefox", entry), "image://icon/firefox");
+    assert.equal(paths({ "org.mozilla.firefox": { icon: "web-browser" } }).appIconFor("firefox", entry), "image://icon/web-browser");
+    assert.equal(paths({ "foot": { icon: "~/icons/term.png" } }).appIconFor("foot", null), "file:///home/u/icons/term.png");
+    assert.equal(paths({ "foot": { icon: "svg:/opt/term.svg" } }).appIconFor("foot", null), "file:///opt/term.svg");
 });
 
 test("a glyph override keeps the app's own image, and is never read as a theme name", () => {
     const entry = { id: "foot", icon: "foot" };
     for (const icon of ["material:terminal", "unicode:★"]) {
         const context = paths({ "foot": { icon } });
-        assert.equal(context.getAppIcon("foot", entry), "image://icon/foot");
+        assert.equal(context.appIconFor("foot", entry), "image://icon/foot");
         assert.equal(context.appIconOverrideValue("foot", entry), icon);
     }
 });
@@ -66,8 +66,8 @@ test("a glyph override keeps the app's own image, and is never read as a theme n
 test("the first override with an icon wins, so a name-only entry override does not hide the app id's icon", () => {
     const entry = { id: "foot.desktop", icon: "foot" };
     const context = paths({ "foot.desktop": { name: "Terminal" }, "foot": { icon: "utilities-terminal" } });
-    assert.equal(context.getAppIcon("foot", entry), "image://icon/utilities-terminal");
-    assert.equal(paths({ "foot": { name: "Terminal" } }).getAppIcon("foot", { id: "foot", icon: "foot" }), "image://icon/foot");
+    assert.equal(context.appIconFor("foot", entry), "image://icon/utilities-terminal");
+    assert.equal(paths({ "foot": { name: "Terminal" } }).appIconFor("foot", { id: "foot", icon: "foot" }), "image://icon/foot");
 });
 
 test("the dock draws only glyph and SVG overrides with the renderer; image overrides take the normalized image URL", () => {
@@ -85,13 +85,13 @@ test("the dock draws only glyph and SVG overrides with the renderer; image overr
     for (const [icon, url] of Object.entries(images)) {
         const context = paths({ "foot": { icon } });
         assert.equal(context.appIconRendererValue("foot", entry), "", icon);
-        assert.equal(context.getAppIcon("foot", entry), url, icon);
+        assert.equal(context.appIconFor("foot", entry), url, icon);
     }
 });
 
 test("an entry without an icon is looked up by its desktop ID before the window's app ID", () => {
     const entry = { id: "org.example.Term", icon: "" };
-    assert.equal(paths({}).getAppIcon("term-window", entry), "image://icon/org.example.Term");
-    assert.equal(paths({}, ["org.example.Term"]).getAppIcon("term-window", entry), "image://icon/term-window");
-    assert.equal(paths({}).getAppIcon("term-window", null), "image://icon/term-window");
+    assert.equal(paths({}).appIconFor("term-window", entry), "image://icon/org.example.Term");
+    assert.equal(paths({}, ["org.example.Term"]).appIconFor("term-window", entry), "image://icon/term-window");
+    assert.equal(paths({}).appIconFor("term-window", null), "image://icon/term-window");
 });

@@ -172,7 +172,7 @@ Item {
     }
 
     function _commitName(text) {
-        const folder = SessionData.getLauncherFolder(folderId);
+        const folder = SessionData.launcherFolder(folderId);
         if (!folder)
             return;
         const name = text.trim();
@@ -302,7 +302,7 @@ Item {
             Keys.onReturnPressed: event => root._acceptName(event)
             Keys.onEnterPressed: event => root._acceptName(event)
             Keys.onEscapePressed: event => {
-                nameField.text = SessionData.getLauncherFolder(root.folderId)?.name ?? root.liveName;
+                nameField.text = SessionData.launcherFolder(root.folderId)?.name ?? root.liveName;
                 root.focusReturnTarget?.forceActiveFocus();
                 event.accepted = true;
             }

@@ -14,9 +14,9 @@ QtObject {
 
     readonly property bool isInstance: instanceId !== "" && instanceData !== null
     readonly property bool syncPositionAcrossScreens: instanceData?.config?.syncPositionAcrossScreens ?? false
-    readonly property string screenKey: SettingsData.getScreenDisplayName(screen)
+    readonly property string screenKey: SettingsData.screenDisplayName(screen)
     readonly property var storedPositions: SessionData.desktopWidgetInstancePositions[instanceId] ?? null
-    readonly property string positionKey: syncPositionAcrossScreens ? "_synced" : (SettingsData.getStoredScreenKey(storedPositions, screen) || screenKey)
+    readonly property string positionKey: syncPositionAcrossScreens ? "_synced" : (SettingsData.storedScreenKey(storedPositions, screen) || screenKey)
     readonly property var anchorKeys: ({
             x: "anchorX",
             y: "anchorY"
@@ -81,11 +81,11 @@ QtObject {
     property var _gridSettingsTrigger: lockScreen ? SessionData.lockScreenWidgetGridSettings : SessionData.desktopWidgetGridSettings
     readonly property int gridSize: {
         void _gridSettingsTrigger;
-        return SessionData.getWidgetGridSetting(lockScreen, screen, "size", 40);
+        return SessionData.widgetGridSetting(lockScreen, screen, "size", 40);
     }
     readonly property bool gridEnabled: {
         void _gridSettingsTrigger;
-        return SessionData.getWidgetGridSetting(lockScreen, screen, "enabled", false);
+        return SessionData.widgetGridSetting(lockScreen, screen, "enabled", false);
     }
 
     function snapToGrid(value) {

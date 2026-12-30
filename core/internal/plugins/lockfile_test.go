@@ -10,7 +10,7 @@ import (
 
 const testCommit = "0123456789abcdef0123456789abcdef01234567"
 
-func TestPluginLockfileValidation(t *testing.T) {
+func TestPluginLockfileValidationRejectsUnsafeEntries(t *testing.T) {
 	tests := []struct {
 		name string
 		lock PluginLockfile

@@ -4,7 +4,7 @@ import (
 	"testing"
 )
 
-func TestSnapTargetDisplayName(t *testing.T) {
+func TestSnapTargetDisplayNameDropsTheDMSPrefixAndSuffix(t *testing.T) {
 	tests := []struct {
 		target   SnapTarget
 		expected string
@@ -31,7 +31,7 @@ func TestSnapTargetDisplayName(t *testing.T) {
 	}
 }
 
-func TestUpdateHoverTarget(t *testing.T) {
+func TestHoverFollowsSnapTargetsUntilTheUserDrawsAnArea(t *testing.T) {
 	mockSurface := &OutputSurface{
 		logicalW: 1920,
 		logicalH: 1080,
@@ -114,7 +114,7 @@ func TestUpdateHoverTarget(t *testing.T) {
 	}
 }
 
-func TestSelectionRenderBoundsHoveredTarget(t *testing.T) {
+func TestAHoveredTargetIsDrawnUntilTheUserDrawsAnArea(t *testing.T) {
 	mockSurface := &OutputSurface{
 		logicalW: 1920,
 		logicalH: 1080,

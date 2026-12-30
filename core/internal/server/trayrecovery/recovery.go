@@ -36,8 +36,8 @@ var excludedPrefixes = []string{
 }
 
 func (m *Manager) recoverTrayItems() {
-	registeredItems := m.getRegisteredItems()
-	allNames := m.getDBusNames()
+	registeredItems := m.registeredItems()
+	allNames := m.busNames()
 	if allNames == nil {
 		return
 	}
@@ -51,7 +51,7 @@ func (m *Manager) recoverTrayItems() {
 	m.scanConnectionIDs(allNames, registeredItems, registeredConnIDs)
 }
 
-func (m *Manager) getRegisteredItems() []string {
+func (m *Manager) registeredItems() []string {
 	obj := m.conn.Object(sniWatcherDest, sniWatcherPath)
 	variant, err := obj.GetProperty(sniWatcherIface + ".RegisteredStatusNotifierItems")
 	if err != nil {
@@ -74,7 +74,7 @@ func (m *Manager) getRegisteredItems() []string {
 	return nil
 }
 
-func (m *Manager) getDBusNames() []string {
+func (m *Manager) busNames() []string {
 	var names []string
 	err := m.conn.BusObject().Call(dbusIface+".ListNames", 0).Store(&names)
 	if err != nil {
@@ -84,7 +84,7 @@ func (m *Manager) getDBusNames() []string {
 	return names
 }
 
-func (m *Manager) getNameOwner(name string) string {
+func (m *Manager) nameOwner(name string) string {
 	var owner string
 	err := m.conn.BusObject().Call(dbusIface+".GetNameOwner", 0, name).Store(&owner)
 	if err != nil {
@@ -103,7 +103,7 @@ func (m *Manager) buildRegisteredConnIDs(registeredItems []string) map[string]bo
 		if strings.HasPrefix(name, ":1.") {
 			connIDs[name] = true
 		} else {
-			owner := m.getNameOwner(name)
+			owner := m.nameOwner(name)
 			if owner != "" {
 				connIDs[owner] = true
 			}
@@ -128,7 +128,7 @@ func (m *Manager) scanWellKnownNames(allNames []string, registeredItems []string
 
 		// Skip if this name's connection ID is already in the registered set
 		// (handles the case where the app registered via connection ID instead)
-		connForName := m.getNameOwner(name)
+		connForName := m.nameOwner(name)
 		if connForName != "" && registeredConnIDs[connForName] {
 			continue
 		}
@@ -180,7 +180,7 @@ func (m *Manager) scanConnectionIDs(allNames []string, registeredItems []string,
 			defer wg.Done()
 			defer func() { <-sem }()
 
-			sniID := m.getSNIId(conn, connProbeTimeout)
+			sniID := m.readItemID(conn, connProbeTimeout)
 			if sniID == "" {
 				return
 			}
@@ -212,7 +212,7 @@ func (m *Manager) probeSNI(dest, path string, timeout time.Duration) bool {
 	return hasID
 }
 
-func (m *Manager) getSNIId(dest string, timeout time.Duration) string {
+func (m *Manager) readItemID(dest string, timeout time.Duration) string {
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 

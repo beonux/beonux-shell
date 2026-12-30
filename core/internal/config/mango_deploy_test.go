@@ -141,7 +141,7 @@ func TestMangoDeployBindsChoiceAlwaysBacksUp(t *testing.T) {
 	}
 }
 
-func TestMangoDeploySystemdAutostart(t *testing.T) {
+func TestMangoDeploymentStartsTheShellThroughSystemdOrExec(t *testing.T) {
 	cases := []struct {
 		name          string
 		systemd       bool

@@ -16,7 +16,12 @@ import (
 const beonuxHelper = "/usr/libexec/beonux-settings-helper"
 
 // A test puts its own here.
-var sysupdateDir = "/usr/lib/sysupdate.d"
+var (
+	sysupdateDir = "/usr/lib/sysupdate.d"
+	// beonux-upgrade notes here which version did not pass its trial on this
+	// computer: the version on the first line, the reason on the second.
+	failedVersionFile = "/var/lib/beonux/failed-version"
+)
 
 var (
 	errNoRelease = errors.New("no version has been released yet")
@@ -34,7 +39,7 @@ func init() {
 type beonuxBackend struct{}
 
 func (beonuxBackend) ID() string                         { return "beonux" }
-func (beonuxBackend) DisplayName() string                { return "beonux" }
+func (beonuxBackend) DisplayName() string                { return "Beonux" }
 func (beonuxBackend) Repo() RepoKind                     { return RepoSystem }
 func (beonuxBackend) NeedsAuth() bool                    { return true }
 func (beonuxBackend) RunsInTerminal() bool               { return false }
@@ -65,7 +70,7 @@ func (beonuxBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
 	if err := json.Unmarshal(out, &reply); err != nil || len(reply.Data) != 1 {
 		return nil, errors.New("the answer of systemd-sysupdated was not understood")
 	}
-	if reply.Data[0] == "" {
+	if reply.Data[0] == "" || reply.Data[0] == failedVersion(failedVersionFile) {
 		return nil, nil
 	}
 	return []Package{{
@@ -76,6 +81,17 @@ func (beonuxBackend) CheckUpdates(ctx context.Context) ([]Package, error) {
 		ToVersion:   reply.Data[0],
 		NeedsReboot: true,
 	}}, nil
+}
+
+// failedVersion is the version that did not start well here, and is not offered
+// again. A computer without a note has none.
+func failedVersion(path string) string {
+	note, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	version, _, _ := strings.Cut(string(note), "\n")
+	return version
 }
 
 // releaseSource is the address the image takes its versions from.

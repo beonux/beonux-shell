@@ -22,7 +22,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestAppendConfigBinaryExists(t *testing.T) {
+func TestMatugenConfigIsAppendedWhenTheProgramExists(t *testing.T) {
 	tempDir := t.TempDir()
 
 	shellDir := filepath.Join(tempDir, "shell")
@@ -65,7 +65,7 @@ func TestAppendConfigBinaryExists(t *testing.T) {
 	}
 }
 
-func TestAppendConfigFlatpakExists(t *testing.T) {
+func TestMatugenConfigIsAppendedWhenTheFlatpakExists(t *testing.T) {
 	tempDir := t.TempDir()
 
 	shellDir := filepath.Join(tempDir, "shell")
@@ -105,7 +105,7 @@ func TestAppendConfigFlatpakExists(t *testing.T) {
 	}
 }
 
-func TestAppendConfigNeitherExists(t *testing.T) {
+func TestMatugenConfigIsLeftOutWithoutAProgramOrFlatpak(t *testing.T) {
 	tempDir := t.TempDir()
 
 	shellDir := filepath.Join(tempDir, "shell")
@@ -146,7 +146,7 @@ func TestAppendConfigNeitherExists(t *testing.T) {
 	}
 }
 
-func TestAppendConfigNoChecks(t *testing.T) {
+func TestMatugenConfigWithNoChecksIsAlwaysAppended(t *testing.T) {
 	tempDir := t.TempDir()
 
 	shellDir := filepath.Join(tempDir, "shell")
@@ -183,7 +183,7 @@ func TestAppendConfigNoChecks(t *testing.T) {
 	}
 }
 
-func TestAppendConfigFileDoesNotExist(t *testing.T) {
+func TestMatugenAppendsNothingForAMissingConfigFile(t *testing.T) {
 	tempDir := t.TempDir()
 
 	shellDir := filepath.Join(tempDir, "shell")
@@ -214,7 +214,7 @@ func TestAppendConfigFileDoesNotExist(t *testing.T) {
 	}
 }
 
-func TestSourceSelectionArgs(t *testing.T) {
+func TestMatugenUnusableSourceModesFallBackToTheFirstColorIndex(t *testing.T) {
 	tests := []struct {
 		name           string
 		sourceMode     string
@@ -241,7 +241,7 @@ func TestSourceSelectionArgs(t *testing.T) {
 	}
 }
 
-func TestBuildMatugenArgsSourceModes(t *testing.T) {
+func TestMatugenSourceArgumentsFollowTheMatugenVersion(t *testing.T) {
 	baseArgs := []string{"-c", "/tmp/merged.toml", "-t", "scheme-tonal-spot"}
 
 	t.Run("v4", func(t *testing.T) {
@@ -264,7 +264,7 @@ func TestBuildMatugenArgsSourceModes(t *testing.T) {
 	})
 }
 
-func TestBuildImportData(t *testing.T) {
+func TestMatugenImportDataAddsTheImagePathEscaped(t *testing.T) {
 	const dank16 = `{"color0":"#000000"}`
 
 	assert.Equal(t, `{"dank16": {"color0":"#000000"}}`, buildImportData(dank16, "", "", nil),
@@ -343,7 +343,7 @@ func hueDistance(a, b float64) float64 {
 	return d
 }
 
-func TestExtractSourceColorDeterministic(t *testing.T) {
+func TestExtractSourceColorGivesTheSameSeedEveryRun(t *testing.T) {
 	dir := t.TempDir()
 
 	const w, h = 50, 50
@@ -374,7 +374,7 @@ func TestExtractSourceColorDeterministic(t *testing.T) {
 	}
 }
 
-func TestExtractSourceColorFullyTransparentImage(t *testing.T) {
+func TestExtractSourceColorRefusesAFullyTransparentImage(t *testing.T) {
 	dir := t.TempDir()
 	// image.NewRGBA zero-values to fully transparent black.
 	img := image.NewRGBA(image.Rect(0, 0, 8, 8))
@@ -388,7 +388,7 @@ func TestExtractSourceColorFullyTransparentImage(t *testing.T) {
 	assert.Contains(t, err.Error(), "no opaque pixels")
 }
 
-func TestExtractSourceColorAllBlackImage(t *testing.T) {
+func TestExtractSourceColorRefusesAnAllBlackImage(t *testing.T) {
 	dir := t.TempDir()
 	img := image.NewRGBA(image.Rect(0, 0, 8, 8))
 	for y := 0; y < 8; y++ {
@@ -406,7 +406,7 @@ func TestExtractSourceColorAllBlackImage(t *testing.T) {
 	assert.Contains(t, err.Error(), "no usable color")
 }
 
-func TestSubstituteVars(t *testing.T) {
+func TestMatugenReplacesDirectoryVariablesOnlyInQuotedPaths(t *testing.T) {
 	configDir := utils.XDGConfigHome()
 	dataDir := utils.XDGDataHome()
 	cacheDir := utils.XDGCacheHome()
@@ -439,7 +439,7 @@ func TestSubstituteVars(t *testing.T) {
 	}
 }
 
-func TestBuildMergedConfigColorsOnly(t *testing.T) {
+func TestMatugenColorsOnlyConfigLeavesOutAppTemplates(t *testing.T) {
 	tempDir := t.TempDir()
 
 	shellDir := filepath.Join(tempDir, "shell")
@@ -487,7 +487,7 @@ func TestBuildMergedConfigColorsOnly(t *testing.T) {
 	assert.False(t, strings.Contains(content, "output_path = 'CONFIG_DIR/"), "colors-only config should not emit app template outputs")
 }
 
-func TestBuildMergedConfigMangoSession(t *testing.T) {
+func TestMatugenAddsTheMangoTemplateOnlyInAMangoSession(t *testing.T) {
 	t.Setenv("MANGO_INSTANCE_SIGNATURE", "")
 
 	tempDir := t.TempDir()
@@ -558,7 +558,7 @@ func TestBuildMergedConfigMangoSession(t *testing.T) {
 	assert.Contains(t, string(output), mangowcConfig)
 }
 
-func TestAppendConfigConfigDirExists(t *testing.T) {
+func TestMatugenConfigIsAppendedWhenItsConfigDirExists(t *testing.T) {
 	tempDir := t.TempDir()
 
 	shellDir := filepath.Join(tempDir, "shell")
@@ -602,7 +602,7 @@ func TestAppendConfigConfigDirExists(t *testing.T) {
 	assert.Equal(t, testConfig+"\n", string(output))
 }
 
-func TestAppendConfigConfigDirDoesNotExist(t *testing.T) {
+func TestMatugenConfigIsLeftOutWhenItsConfigDirIsMissing(t *testing.T) {
 	tempDir := t.TempDir()
 
 	shellDir := filepath.Join(tempDir, "shell")
@@ -699,7 +699,7 @@ func TestFlatpakConfigPathsNeedTheAppDir(t *testing.T) {
 	assert.Empty(t, flatpakConfigPaths(mockChecker, betterDiscord))
 }
 
-func TestSyncQtengineConfig(t *testing.T) {
+func TestQtengineSyncKeepsUserSettingsAndRefusesMalformedJSON(t *testing.T) {
 	const (
 		uiFont    = "Inter,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 		fixedFont = "JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
@@ -940,7 +940,7 @@ func TestSyncQtengineConfigAtUsesExplicitConfigDir(t *testing.T) {
 }
 
 // The appended entry is the only thing driving the settings row's indicator.
-func TestCheckTemplatesIncludesQtengine(t *testing.T) {
+func TestCheckTemplatesDetectsQtengineByThePlatformTheme(t *testing.T) {
 	tests := []struct {
 		name          string
 		platformTheme string
@@ -1009,7 +1009,7 @@ func TestSyncQtengineConfigBumpsMtime(t *testing.T) {
 	assert.Equal(t, string(before), string(after))
 }
 
-func TestResolveSmartMode(t *testing.T) {
+func TestMatugenSmartModeFallsBackToDarkOrNeedsMatugen42(t *testing.T) {
 	tests := []struct {
 		name        string
 		mode        ColorMode
@@ -1151,7 +1151,7 @@ func TestWriteDryRunConfigAlwaysDeclaresConfigAndTemplates(t *testing.T) {
 	}
 }
 
-func TestApplyTerminalTemplate(t *testing.T) {
+func TestMatugenTerminalOpacityAndDarkModeApplyOnlyWhereSupported(t *testing.T) {
 	opts := func(v int, dark bool) *Options { return &Options{TerminalOpacity: v, TerminalsAlwaysDark: dark} }
 	tests := []struct {
 		name, tmpl, in, want string
@@ -1176,7 +1176,7 @@ func TestApplyTerminalTemplate(t *testing.T) {
 	}
 }
 
-func TestAppendTerminalConfigOpacity(t *testing.T) {
+func TestMatugenTerminalOpacityIsWrittenIntoCopiedTemplates(t *testing.T) {
 	tempDir := t.TempDir()
 	shellDir := filepath.Join(tempDir, "shell")
 	cfgDir := filepath.Join(shellDir, "matugen", "configs")
@@ -1232,7 +1232,7 @@ func TestAppendTerminalConfigOpacity(t *testing.T) {
 	assert.True(t, os.IsNotExist(err))
 }
 
-func TestGenerateDank16VariantsProfile(t *testing.T) {
+func TestDank16HighProfileChangesAccentsButNotTheBackground(t *testing.T) {
 	gen := func(profile string) map[string]any {
 		out := generateDank16Variants("#8ad0ee", "#1c5070", "#0f1417", "#f5fafd", "#1b2023", "#e9eef2", ColorModeDark, profile, themePalettes{})
 		var m map[string]any
@@ -1246,7 +1246,7 @@ func TestGenerateDank16VariantsProfile(t *testing.T) {
 	assert.Equal(t, def["color0"], high["color0"])
 }
 
-func TestThemeTerminalColors(t *testing.T) {
+func TestThemeTerminalColorsApplyOnlyWhenAPaletteIsValid(t *testing.T) {
 	list := func(n int, format string) string {
 		colors := make([]string, n)
 		for i := range colors {
@@ -1314,7 +1314,7 @@ func TestTerminalPaletteOnlyReachesTerminalTemplates(t *testing.T) {
 	assert.Greater(t, checked, 10)
 }
 
-func TestSyncIconFolders(t *testing.T) {
+func TestMatugenIconFolderColorsAreWrittenOnlyWhenAskedFor(t *testing.T) {
 	root := t.TempDir()
 	t.Setenv("HOME", root)
 	t.Setenv("XDG_DATA_HOME", filepath.Join(root, "data"))

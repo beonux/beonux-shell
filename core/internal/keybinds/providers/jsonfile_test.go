@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestNewJSONFileProvider(t *testing.T) {
+func TestJSONFileProviderTakesItsNameFromAFileAndRefusesNoPath(t *testing.T) {
 	tmpDir := t.TempDir()
 	testFile := filepath.Join(tmpDir, "test.json")
 
@@ -56,7 +56,7 @@ func TestNewJSONFileProvider(t *testing.T) {
 	}
 }
 
-func TestJSONFileProviderGetCheatSheet(t *testing.T) {
+func TestJSONFileProviderReadsTitleBindsAndSubcategories(t *testing.T) {
 	tmpDir := t.TempDir()
 	testFile := filepath.Join(tmpDir, "tmux.json")
 
@@ -88,7 +88,7 @@ func TestJSONFileProviderGetCheatSheet(t *testing.T) {
 		t.Fatalf("NewJSONFileProvider failed: %v", err)
 	}
 
-	sheet, err := p.GetCheatSheet()
+	sheet, err := p.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -124,7 +124,7 @@ func TestJSONFileProviderGetCheatSheet(t *testing.T) {
 	}
 }
 
-func TestJSONFileProviderGetCheatSheetNoProvider(t *testing.T) {
+func TestJSONFileProviderNameDefaultsToTheFileName(t *testing.T) {
 	tmpDir := t.TempDir()
 	testFile := filepath.Join(tmpDir, "custom.json")
 
@@ -142,7 +142,7 @@ func TestJSONFileProviderGetCheatSheetNoProvider(t *testing.T) {
 		t.Fatalf("NewJSONFileProvider failed: %v", err)
 	}
 
-	sheet, err := p.GetCheatSheet()
+	sheet, err := p.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}
@@ -152,7 +152,7 @@ func TestJSONFileProviderGetCheatSheetNoProvider(t *testing.T) {
 	}
 }
 
-func TestJSONFileProviderFlatArrayBackwardsCompat(t *testing.T) {
+func TestJSONFileProviderStillReadsTheFlatArrayFormat(t *testing.T) {
 	tmpDir := t.TempDir()
 	testFile := filepath.Join(tmpDir, "legacy.json")
 
@@ -188,7 +188,7 @@ func TestJSONFileProviderFlatArrayBackwardsCompat(t *testing.T) {
 		t.Fatalf("NewJSONFileProvider failed: %v", err)
 	}
 
-	sheet, err := p.GetCheatSheet()
+	sheet, err := p.CheatSheet()
 	if err != nil {
 		t.Fatalf("GetCheatSheet failed: %v", err)
 	}

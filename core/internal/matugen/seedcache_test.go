@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestSeedCacheLookupInvalidation(t *testing.T) {
+func TestSeedCacheMissesWhenAnyPartOfItsKeyChanges(t *testing.T) {
 	dir := t.TempDir()
 	img := filepath.Join(dir, "wall.png")
 	assert.NoError(t, os.WriteFile(img, []byte("a"), 0o644))

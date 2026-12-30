@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": "Klassiek"
   },
-  "Clear All": {
-    "Clear All": "Alles wissen"
+  "Clear all": {
+    "Clear all": "Alles wissen"
   },
   "Clear Filtered": {
     "Clear Filtered": "Gefilterde wissen"
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": "Dempen"
   },
-  "Mute Popups": {
-    "Mute Popups": "Pop-ups dempen"
+  "Mute popups": {
+    "Mute popups": "Pop-ups dempen"
   },
   "Mute during media playback": {
     "Mute during media playback": "Dempen tijdens afspelen van media"

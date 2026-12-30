@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestWriteCall(t *testing.T) {
+func TestShellIPCCallIsWrittenInItsWireFormat(t *testing.T) {
 	var got bytes.Buffer
 	if err := writeCall(&got, "spotlight", "toggle", []string{"true", "é"}); err != nil {
 		t.Fatal(err)
@@ -21,7 +21,7 @@ func TestWriteCall(t *testing.T) {
 	}
 }
 
-func TestReadResponse(t *testing.T) {
+func TestShellIPCResponseIsReadFromItsWireFormat(t *testing.T) {
 	data, err := hex.DecodeString("050000000018007b0022006f006b0022003a00200074007200750065007d")
 	if err != nil {
 		t.Fatal(err)
@@ -35,7 +35,7 @@ func TestReadResponse(t *testing.T) {
 	}
 }
 
-func TestReadResponseErrors(t *testing.T) {
+func TestShellIPCErrorResponsesBecomeNamedErrors(t *testing.T) {
 	tests := []struct {
 		name  string
 		index byte

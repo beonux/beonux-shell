@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestSubscriptionBrokerAskWait(t *testing.T) {
+func TestBluetoothPairingPromptReturnsTheResolvedReply(t *testing.T) {
 	promptReceived := false
 	broker := NewSubscriptionBroker(func(p PairingPrompt) {
 		promptReceived = true
@@ -58,7 +58,7 @@ func TestSubscriptionBrokerAskWait(t *testing.T) {
 	}
 }
 
-func TestSubscriptionBrokerTimeout(t *testing.T) {
+func TestBluetoothPairingWaitFailsWhenTheContextIsCancelled(t *testing.T) {
 	broker := NewSubscriptionBroker(nil)
 
 	ctx, cancel := context.WithCancel(context.Background())
@@ -82,7 +82,7 @@ func TestSubscriptionBrokerTimeout(t *testing.T) {
 	}
 }
 
-func TestSubscriptionBrokerCancel(t *testing.T) {
+func TestACancelledBluetoothPairingPromptReturnsAnError(t *testing.T) {
 	broker := NewSubscriptionBroker(nil)
 
 	ctx := context.Background()
@@ -108,7 +108,7 @@ func TestSubscriptionBrokerCancel(t *testing.T) {
 	}
 }
 
-func TestSubscriptionBrokerUnknownToken(t *testing.T) {
+func TestWaitingOnAnUnknownBluetoothPairingTokenFails(t *testing.T) {
 	broker := NewSubscriptionBroker(nil)
 
 	ctx := context.Background()
@@ -118,7 +118,7 @@ func TestSubscriptionBrokerUnknownToken(t *testing.T) {
 	}
 }
 
-func TestSubscriptionBrokerResolveUnknownToken(t *testing.T) {
+func TestResolvingAnUnknownBluetoothPairingTokenFails(t *testing.T) {
 	broker := NewSubscriptionBroker(nil)
 
 	err := broker.Resolve("unknown-token", PromptReply{

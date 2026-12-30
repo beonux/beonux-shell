@@ -33,7 +33,7 @@ func pushed(updates chan FreedeskState) (FreedeskState, bool) {
 	}
 }
 
-func TestIconTheme_ReorderedAndRepeatedEchoesStayOwn(t *testing.T) {
+func TestReorderedAndRepeatedIconThemeEchoesStayOurOwn(t *testing.T) {
 	stubIconThemeWriter(t, func(string) error { return nil })
 	m := &Manager{state: &FreedeskState{Settings: SettingsState{IconTheme: "Papirus"}}}
 	updates := m.Subscribe("test")
@@ -48,12 +48,12 @@ func TestIconTheme_ReorderedAndRepeatedEchoesStayOwn(t *testing.T) {
 
 	_, ok := pushed(updates)
 	assert.False(t, ok, "an echo of the shell's own write was pushed as an outside change")
-	state := m.GetState().Settings
+	state := m.State().Settings
 	assert.Equal(t, "Breeze", state.IconTheme)
 	assert.Zero(t, state.IconThemeRevision)
 }
 
-func TestIconTheme_EchoBeforeTheWriteReturnsIsOwn(t *testing.T) {
+func TestIconThemeEchoBeforeTheWriteReturnsIsOurOwn(t *testing.T) {
 	var m *Manager
 	stubIconThemeWriter(t, func(theme string) error {
 		iconThemeNotice(m, theme)
@@ -62,11 +62,11 @@ func TestIconTheme_EchoBeforeTheWriteReturnsIsOwn(t *testing.T) {
 	m = &Manager{state: &FreedeskState{Settings: SettingsState{IconTheme: "Papirus"}}}
 
 	require.NoError(t, m.SetIconTheme("Breeze"))
-	assert.Zero(t, m.GetState().Settings.IconThemeRevision)
-	assert.Equal(t, "Breeze", m.GetState().Settings.IconTheme)
+	assert.Zero(t, m.State().Settings.IconThemeRevision)
+	assert.Equal(t, "Breeze", m.State().Settings.IconTheme)
 }
 
-func TestIconTheme_FailedOrSettledWritesNoLongerMaskOutsideChanges(t *testing.T) {
+func TestFailedOrSettledIconThemeWritesStopMaskingOutsideChanges(t *testing.T) {
 	fail := false
 	now := stubIconThemeWriter(t, func(string) error {
 		if fail {
@@ -131,7 +131,7 @@ func settingChanged(sender string, sequence dbus.Sequence, namespace, key string
 	}
 }
 
-func TestPortalOwnerChange_ReadsTheNewOwnersState(t *testing.T) {
+func TestPortalOwnerChangeReadsTheNewOwnersState(t *testing.T) {
 	stubIconThemeWriter(t, func(string) error { return nil })
 	var dests []string
 	portal := portalStub{":1.9": {gnomeInterfaceSchema + "/" + gnomeIconThemeKey: "breeze", portalAppearanceNamespace + "/" + portalColorSchemeKey: uint32(1)}}
@@ -148,7 +148,7 @@ func TestPortalOwnerChange_ReadsTheNewOwnersState(t *testing.T) {
 	m.handlePortalSignal(ownerChanged(":1.7", ""))
 	assert.Empty(t, dests, "no owner, nothing to read")
 	m.handlePortalSignal(settingChanged(":1.7", 15, gnomeInterfaceSchema, gnomeIconThemeKey, "Yaru"))
-	assert.Equal(t, "Papirus", m.GetState().Settings.IconTheme, "the old owner is gone")
+	assert.Equal(t, "Papirus", m.State().Settings.IconTheme, "the old owner is gone")
 
 	m.handlePortalSignal(ownerChanged("", ":1.9"))
 	assert.NotEmpty(t, dests)
@@ -159,29 +159,29 @@ func TestPortalOwnerChange_ReadsTheNewOwnersState(t *testing.T) {
 	require.True(t, ok, "a theme changed while the portal was down was never pushed")
 	assert.Equal(t, "breeze", state.Settings.IconTheme)
 	assert.Equal(t, uint64(1), state.Settings.IconThemeRevision)
-	assert.Equal(t, uint32(1), m.GetState().Settings.ColorScheme)
+	assert.Equal(t, uint32(1), m.State().Settings.ColorScheme)
 
 	// The new owner never echoes a write made before it.
 	m.handlePortalSignal(settingChanged(":1.9", 25, gnomeInterfaceSchema, gnomeIconThemeKey, "Papirus"))
-	assert.Equal(t, "Papirus", m.GetState().Settings.IconTheme)
-	assert.Equal(t, uint64(2), m.GetState().Settings.IconThemeRevision)
+	assert.Equal(t, "Papirus", m.State().Settings.IconTheme)
+	assert.Equal(t, uint64(2), m.State().Settings.IconThemeRevision)
 }
 
-func TestPortalSignal_QueuedBeforeAReadIsNotReplayed(t *testing.T) {
+func TestPortalSignalQueuedBeforeAReadIsNotReplayed(t *testing.T) {
 	var dests []string
 	portal := portalStub{":1.7": {gnomeInterfaceSchema + "/" + gnomeIconThemeKey: "breeze"}}
 	m := &Manager{state: &FreedeskState{}, portalOwner: ":1.7"}
 	m.readPortal = portal.reader(t, 10, &dests)
 
 	m.readSystemIconTheme(":1.7")
-	assert.Equal(t, "breeze", m.GetState().Settings.IconTheme)
-	revision := m.GetState().Settings.IconThemeRevision
+	assert.Equal(t, "breeze", m.State().Settings.IconTheme)
+	revision := m.State().Settings.IconThemeRevision
 
 	m.handlePortalSignal(settingChanged(":1.7", 9, gnomeInterfaceSchema, gnomeIconThemeKey, "Adwaita"))
-	assert.Equal(t, "breeze", m.GetState().Settings.IconTheme, "a notice the read already covers was replayed")
-	assert.Equal(t, revision, m.GetState().Settings.IconThemeRevision)
+	assert.Equal(t, "breeze", m.State().Settings.IconTheme, "a notice the read already covers was replayed")
+	assert.Equal(t, revision, m.State().Settings.IconThemeRevision)
 
 	m.handlePortalSignal(settingChanged(":1.7", 11, gnomeInterfaceSchema, gnomeIconThemeKey, "Adwaita"))
-	assert.Equal(t, "Adwaita", m.GetState().Settings.IconTheme)
-	assert.Equal(t, revision+1, m.GetState().Settings.IconThemeRevision)
+	assert.Equal(t, "Adwaita", m.State().Settings.IconTheme)
+	assert.Equal(t, revision+1, m.State().Settings.IconThemeRevision)
 }

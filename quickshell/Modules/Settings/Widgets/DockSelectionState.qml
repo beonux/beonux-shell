@@ -32,7 +32,7 @@ Item {
     Component.onCompleted: normalizeSelection()
 
     function normalizeSelection() {
-        if (SettingsData.getDockConfig(root.selectedDockId))
+        if (SettingsData.dockConfigWithId(root.selectedDockId))
             return;
         root.selectedDockId = SettingsData.dockConfigs[0]?.id ?? "";
     }
@@ -40,7 +40,7 @@ Item {
     readonly property var config: {
         selectedDockId;
         SettingsData.dockConfigs;
-        return SettingsData.getDockConfig(selectedDockId);
+        return SettingsData.dockConfigWithId(selectedDockId);
     }
     readonly property bool hasConfig: !!config
     readonly property bool isVertical: config?.position === SettingsData.Position.Left || config?.position === SettingsData.Position.Right

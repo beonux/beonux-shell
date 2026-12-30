@@ -184,7 +184,7 @@ func (b *WpaSupplicantBackend) Close() {
 	}
 }
 
-func (b *WpaSupplicantBackend) GetCurrentState() (*BackendState, error) {
+func (b *WpaSupplicantBackend) CurrentState() (*BackendState, error) {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 
@@ -193,12 +193,12 @@ func (b *WpaSupplicantBackend) GetCurrentState() (*BackendState, error) {
 	state.SavedWiFiNetworks = append([]WiFiNetwork(nil), b.state.SavedWiFiNetworks...)
 	state.EthernetDevices = append([]EthernetDevice(nil), b.state.EthernetDevices...)
 	state.WiredConnections = append([]WiredConnection(nil), b.state.WiredConnections...)
-	state.WiFiDevices = b.getWiFiDevicesLocked()
+	state.WiFiDevices = b.wifiDevicesLocked()
 
 	return &state, nil
 }
 
-func (b *WpaSupplicantBackend) GetPromptBroker() PromptBroker {
+func (b *WpaSupplicantBackend) PromptBroker() PromptBroker {
 	return b.promptBroker
 }
 

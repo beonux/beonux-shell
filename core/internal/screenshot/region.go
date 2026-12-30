@@ -189,7 +189,7 @@ func (r *RegionSelector) Run() (*CaptureResult, bool, error) {
 	if r.screenshoter != nil && r.screenshoter.config.Reset {
 		r.preSelect = Region{}
 	} else {
-		r.preSelect = GetLastRegion()
+		r.preSelect = LastRegion()
 	}
 
 	if err := r.connect(); err != nil {
@@ -1018,7 +1018,7 @@ func (r *RegionSelector) applyPreSelection(os *OutputSurface) {
 	r.activeSurface = os
 }
 
-func (r *RegionSelector) getSourceBuffer(os *OutputSurface) *ShmBuffer {
+func (r *RegionSelector) sourceBuffer(os *OutputSurface) *ShmBuffer {
 	if !r.showCapturedCursor && os.screenBufNoCursor != nil {
 		return os.screenBufNoCursor
 	}
@@ -1044,7 +1044,7 @@ func (os *OutputSurface) damage(want background, cur *overlay) ([]dirtyRect, boo
 }
 
 func (r *RegionSelector) renderSurface(os *OutputSurface) {
-	srcBuf := r.getSourceBuffer(os)
+	srcBuf := r.sourceBuffer(os)
 	if srcBuf == nil || !os.slotsReady {
 		return
 	}

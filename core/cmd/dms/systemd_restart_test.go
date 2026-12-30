@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestTrySystemdRestart(t *testing.T) {
+func TestSystemdRestartsOrStartsTheShellOnlyWhenItCanManageIt(t *testing.T) {
 	tests := []struct {
 		name        string
 		running     bool

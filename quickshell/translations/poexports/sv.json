@@ -1988,8 +1988,8 @@
   "Classic": {
     "Classic": ""
   },
-  "Clear All": {
-    "Clear All": "Rensa allt"
+  "Clear all": {
+    "Clear all": "Rensa allt"
   },
   "Clear Filtered": {
     "Clear Filtered": ""
@@ -6435,8 +6435,8 @@
   "Mute": {
     "Mute": ""
   },
-  "Mute Popups": {
-    "Mute Popups": "Tysta banderoller"
+  "Mute popups": {
+    "Mute popups": "Tysta banderoller"
   },
   "Mute during media playback": {
     "Mute during media playback": ""

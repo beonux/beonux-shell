@@ -49,14 +49,14 @@ Singleton {
     readonly property string currentLayout: {
         switch (CompositorService.compositor) {
         case "niri":
-            return NiriService.getCurrentKeyboardLayoutName();
+            return NiriService.currentKeyboardLayoutName();
         case "mango":
             return MangoService.currentKeyboardLayout;
         case "hyprland":
         case "sway":
             return _polledLayout;
         case "umbriel":
-            return UmbrielService.getCurrentKeyboardLayoutName();
+            return UmbrielService.currentKeyboardLayoutName();
         default:
             return "";
         }

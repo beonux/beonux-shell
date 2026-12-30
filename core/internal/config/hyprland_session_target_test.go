@@ -16,7 +16,7 @@ func writeUnit(t *testing.T, path, content string) {
 	}
 }
 
-func TestEnsureHyprlandSessionTarget(t *testing.T) {
+func TestHyprlandSessionTargetKeepsCustomUnitsAndReplacesOurOwn(t *testing.T) {
 	const custom = "[Unit]\nDescription=mine\n"
 	ours := append([]string{hyprlandSessionTargetUnit}, staleHyprlandSessionTargetUnits...)
 

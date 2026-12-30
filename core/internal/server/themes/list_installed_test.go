@@ -61,7 +61,7 @@ func TestPaletteInfoOverlaysDefaultOptionOnBase(t *testing.T) {
 	require.Equal(t, map[string]string{"primary": "#0000aa"}, palette.Light)
 }
 
-func TestHandleListInstalledEmptySkipsRegistry(t *testing.T) {
+func TestAnEmptyInstalledThemeListSkipsTheRegistry(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	cacheDir := t.TempDir()
 	t.Setenv("XDG_CACHE_HOME", cacheDir)

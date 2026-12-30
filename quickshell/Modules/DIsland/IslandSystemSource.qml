@@ -53,12 +53,12 @@ QtObject {
             return Math.min(100, Math.round((mediaPlayer?.volume ?? 0) * 100));
         case "brightness":
             BrightnessService.brightnessVersion;
-            return BrightnessService.getDeviceBrightness(brightnessDeviceId);
+            return BrightnessService.deviceBrightnessFor(brightnessDeviceId);
         }
         return 0;
     }
     readonly property string brightnessDeviceId: BrightnessService.screenLeadDevice(controller.screen)
-    readonly property var brightnessDevice: BrightnessService.getCurrentDeviceInfoByName(brightnessDeviceId)
+    readonly property var brightnessDevice: BrightnessService.currentDeviceInfoByName(brightnessDeviceId)
     readonly property real maximum: {
         switch (kind) {
         case "volume":
@@ -124,7 +124,7 @@ QtObject {
         case "airplanemode":
             return DMSService.airplaneMode ? I18n.tr("On") : I18n.tr("Off");
         case "powerprofile":
-            return Theme.getPowerProfileLabel(PowerProfileWatcher.currentProfile);
+            return Theme.powerProfileLabel(PowerProfileWatcher.currentProfile);
         case "idleinhibitor":
             return SessionService.idleInhibited ? I18n.tr("On") : I18n.tr("Off");
         case "dnd":
@@ -159,13 +159,13 @@ QtObject {
         case "airplanemode":
             return DMSService.airplaneMode ? "airplanemode_active" : "airplanemode_inactive";
         case "powerprofile":
-            return Theme.getPowerProfileIcon(PowerProfileWatcher.currentProfile);
+            return Theme.powerProfileIcon(PowerProfileWatcher.currentProfile);
         case "idleinhibitor":
             return "local_cafe";
         case "dnd":
             return SessionData.doNotDisturb ? "notifications_off" : "notifications";
         case "charging":
-            return BatteryService.getBatteryIcon();
+            return BatteryService.batteryIcon();
         case "breakreminder":
             return BreakReminderService.kind === "long" ? "spa" : "self_improvement";
         }

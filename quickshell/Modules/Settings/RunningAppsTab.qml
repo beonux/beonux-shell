@@ -20,7 +20,7 @@ Item {
                 headerActions: DActionButton {
                     iconName: "restart_alt"
                     tooltipText: I18n.tr("Reset to default")
-                    visible: JSON.stringify(SettingsData.appIdSubstitutions) !== JSON.stringify(SettingsData.getDefaultAppIdSubstitutions())
+                    visible: JSON.stringify(SettingsData.appIdSubstitutions) !== JSON.stringify(SettingsData.defaultAppIdSubstitutions())
                     iconColor: Theme.surfaceVariantText
                     onClicked: SettingsData.resetAppIdSubstitutions()
                 }

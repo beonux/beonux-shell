@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestIsIgnorableI2CDeviceName(t *testing.T) {
+func TestSMUAndSpareNouveauI2CBusesAreIgnored(t *testing.T) {
 	tests := []struct {
 		name       string
 		deviceName string

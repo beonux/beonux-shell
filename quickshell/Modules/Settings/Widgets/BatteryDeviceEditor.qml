@@ -60,7 +60,7 @@ SettingsReorderList {
         clickable: true
         title: system ? (BatteryService.batteryAvailable ? I18n.tr("Battery", "battery bar widget: the laptop battery entry") : I18n.tr("Power", "battery bar widget: power icon entry on a desktop without battery")) : entry.name || I18n.tr("Device", "battery bar widget: peripheral without a name")
         subtitle: entry.present ? "" : I18n.tr("Not connected", "battery bar widget: saved device that is not connected")
-        iconName: system ? (BatteryService.batteryAvailable ? BatteryService.getBatteryIcon() : "power") : (entry.iconName || "devices_other")
+        iconName: system ? (BatteryService.batteryAvailable ? BatteryService.batteryIcon() : "power") : (entry.iconName || "devices_other")
         iconColor: entry.present ? Theme.primary : Theme.onSurfaceVariant
         titleColor: entry.present ? contentColor : supportingContentColor
         expandable: detailed

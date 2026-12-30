@@ -72,7 +72,7 @@ Singleton {
     property string _pendingSavedKey: ""
     onCurrentProviderChanged: _pendingSavedKey = ""
 
-    readonly property var categoryOrder: Actions.getCategoryOrder()
+    readonly property var categoryOrder: Actions.currentCategoryOrder()
     readonly property string configDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation))
     readonly property string compositorConfigDir: {
         switch (currentProvider) {
@@ -92,8 +92,8 @@ Singleton {
     readonly property string dmsBindsPath: includePaths?.fragmentFiles[0] ?? ""
     readonly property string mainConfigPath: includePaths?.configFile ?? ""
     readonly property bool readOnly: currentProvider === "hyprland" && CompositorService.isHyprland && !HyprlandService.luaConfigActive
-    readonly property var actionTypes: Actions.getActionTypes()
-    readonly property var dmsActions: getDmsActions()
+    readonly property var actionTypes: Actions.currentActionTypes()
+    readonly property var dmsActions: dmsActionsFor()
 
     signal bindsLoaded
     signal bindSaved(string key)
@@ -409,7 +409,7 @@ Singleton {
                     cmdParts.push(part);
                 }
             }
-            Quickshell.execDetached(["sh", "-c", "niri msg action " + cmdParts.join(" ")]);
+            Quickshell.execDetached(["niri", "msg", "action"].concat(SessionService.splitShellArgs(cmdParts.join(" "))));
             return true;
         }
         if (provider === "hyprland") {
@@ -583,11 +583,11 @@ Singleton {
         }
     }
 
-    function getCategories() {
+    function currentCategories() {
         return _categories;
     }
 
-    function getFlatBinds() {
+    function currentFlatBinds() {
         return _flatCache;
     }
 
@@ -701,24 +701,24 @@ Singleton {
         return currentProvider === "niri" && NiriService.supports(feature);
     }
 
-    function getActionLabel(action) {
-        return Actions.getActionLabel(action, currentProvider);
+    function actionLabelFor(action) {
+        return Actions.actionLabelFor(action, currentProvider);
     }
 
     function isKnownCompositorAction(action) {
         return Actions.isKnownCompositorAction(currentProvider, action, supportsNext);
     }
 
-    function getCompositorCategories() {
-        return Actions.getCompositorCategories(currentProvider);
+    function compositorCategories() {
+        return Actions.compositorCategories(currentProvider);
     }
 
-    function getCompositorActions(category) {
-        return Actions.getCompositorActions(currentProvider, category, supportsNext);
+    function compositorActions(category) {
+        return Actions.compositorActions(currentProvider, category, supportsNext);
     }
 
-    function getDmsActions() {
-        const actions = Actions.getDmsActions(CompositorService.isNiri, CompositorService.isHyprland);
+    function dmsActionsFor() {
+        const actions = Actions.dmsActionsFor(CompositorService.isNiri, CompositorService.isHyprland);
         if (!AdminPolicy.disableLockIpcUnlock)
             return actions;
         return actions.filter(action => action.id !== "spawn dms ipc call lock demo");

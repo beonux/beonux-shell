@@ -216,7 +216,7 @@ FocusScope {
             return;
         case Qt.Key_Right:
         case Qt.Key_Left:
-            if (root.controller.getCurrentSectionViewMode() === "list")
+            if (root.controller.currentSectionViewMode() === "list")
                 break;
             if ((event.key === Qt.Key_Right) !== I18n.isRtl)
                 root.controller.selectRight();
@@ -226,7 +226,7 @@ FocusScope {
             return;
         case Qt.Key_H:
         case Qt.Key_L:
-            if (!hasCtrl || root.controller.getCurrentSectionViewMode() === "list")
+            if (!hasCtrl || root.controller.currentSectionViewMode() === "list")
                 break;
             if ((event.key === Qt.Key_L) !== I18n.isRtl)
                 root.controller.selectRight();
@@ -300,7 +300,7 @@ FocusScope {
         case Qt.Key_Menu:
         case Qt.Key_F10:
             if (contextMenu.hasContextMenuActions(root.controller.selectedItem)) {
-                const scenePos = resultsList.getSelectedItemPosition();
+                const scenePos = resultsList.selectedItemPosition();
                 _showContextMenu(root.controller.selectedItem, scenePos.x, scenePos.y, true);
                 event.accepted = true;
                 return;
@@ -315,7 +315,6 @@ FocusScope {
         id: searchController
         active: !root.controllerOverride && (root.parentModal ? (root.parentModal.spotlightOpen || root.parentModal.isClosing) : true)
         viewModeContext: "spotlight"
-        forceLinearNavigation: false
         liveOnly: !root.showResultsWithoutQuery
     }
 
@@ -371,7 +370,7 @@ FocusScope {
             root._focusSearch();
         }
         function onFolderContextMenuRequested() {
-            const scenePos = resultsList.getSelectedItemPosition();
+            const scenePos = resultsList.selectedItemPosition();
             root._showContextMenu(root.controller.folderMemberAt(root.controller.folderSelectedIndex), scenePos.x, scenePos.y, true);
         }
     }
@@ -388,7 +387,7 @@ FocusScope {
             id: searchInput
             readonly property bool _isDmenu: root.controller.searchMode === "dmenu"
             pluginName: _isDmenu ? root.controller.dmenuPrompt : root.controller.activePluginName
-            pluginIcon: _isDmenu ? root.controller.dmenuIcon : (root.controller.activePluginId ? root.controller.getPluginMetadata(root.controller.activePluginId).icon : "")
+            pluginIcon: _isDmenu ? root.controller.dmenuIcon : (root.controller.activePluginId ? root.controller.pluginMetadataFor(root.controller.activePluginId).icon : "")
             pluginIconVisible: _isDmenu ? !!root.controller.dmenuIcon : true
             anchors.fill: parent
             mode: root.controller.searchMode

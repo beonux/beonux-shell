@@ -26,7 +26,7 @@ DPopout {
 
     onShouldBeVisibleChanged: {
         if (shouldBeVisible && !wasVisible) {
-            DMSNetworkService.getState();
+            DMSNetworkService.fetchState();
         }
         wasVisible = shouldBeVisible;
     }

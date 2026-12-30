@@ -73,7 +73,7 @@ func loadOverlayStyle() OverlayStyle {
 }
 
 func loadColorsFile() *ColorScheme {
-	path := getColorsFilePath()
+	path := colorsFilePath()
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil
@@ -87,7 +87,7 @@ func loadColorsFile() *ColorScheme {
 	return &file.Colors
 }
 
-func getColorsFilePath() string {
+func colorsFilePath() string {
 	cacheDir, err := os.UserCacheDir()
 	if err != nil {
 		log.Error("Failed to get user cache dir", "err", err)

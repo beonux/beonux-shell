@@ -178,7 +178,7 @@ BasePill {
     property int _desktopEntriesUpdateTrigger: 0
 
     readonly property bool isFocusedMonitor: {
-        const focused = BarWidgetService.getFocusedScreenName();
+        const focused = BarWidgetService.nameOfFocusedScreen();
         return focused === "" || root.screenName === "" || focused === root.screenName;
     }
     readonly property bool useUnfocusedAppearance: !isFocusedMonitor && root.opt("workspaceUnfocusedMonitorSeparateAppearance") && BarWidgetService.focusedScreenDetectionSupported
@@ -190,7 +190,7 @@ BasePill {
         }
     }
 
-    function getWorkspaceIcons(ws) {
+    function workspaceIconsFor(ws) {
         _desktopEntriesUpdateTrigger;
         if (!root.opt("showWorkspaceApps") || !ws || !root.useNativeWorkspaces || ws.placeholder || !IconThemeService.ready) {
             return [];
@@ -210,8 +210,8 @@ BasePill {
                 const isQuickshell = !coreIcon && Paths.isDmsAppId(keyBase);
                 const isSteamApp = Paths.isSteamApp(moddedId);
                 const desktopEntry = DesktopEntries.heuristicLookup(moddedId);
-                const icon = coreIcon || Paths.getAppIcon(moddedId, desktopEntry);
-                const appName = Paths.getAppName(moddedId, desktopEntry);
+                const icon = coreIcon || Paths.appIconFor(moddedId, desktopEntry);
+                const appName = Paths.appNameFor(moddedId, desktopEntry);
                 byApp[key] = {
                     "type": "icon",
                     "icon": icon,
@@ -240,7 +240,7 @@ BasePill {
     // the pill pads icons by spacingXS on each side and must fit the widget thickness
     readonly property real appIconSize: Math.max(0, Math.min(Theme.barIconSize(barThickness, -6 + root.opt("workspaceAppIconSizeOffset"), root.barConfig?.maximizeWidgetIcons, root.barConfig?.iconScale), widgetThickness - Theme.spacingXS * 2))
 
-    function getRealWorkspaces() {
+    function currentRealWorkspaces() {
         return workspaces.realWorkspaces;
     }
 
@@ -280,7 +280,7 @@ BasePill {
         workspaces.step(direction);
     }
 
-    function getWorkspaceIndexFallback(modelData, index) {
+    function workspaceIndexFallback(modelData, index) {
         if (root.useExtWorkspace)
             return index + 1;
         if (!root.useNativeWorkspaces)
@@ -288,7 +288,7 @@ BasePill {
         return modelData?.idx ?? modelData?.name ?? "";
     }
 
-    function getWorkspaceIndex(modelData, index) {
+    function workspaceIndex(modelData, index) {
         if (modelData?.placeholder === true)
             return index + 1;
 
@@ -307,13 +307,13 @@ BasePill {
 
         if (workspaceName) {
             if (root.opt("showWorkspaceIndex")) {
-                const indexLabel = getWorkspaceIndexFallback(modelData, index);
+                const indexLabel = workspaceIndexFallback(modelData, index);
                 return indexLabel ? `${indexLabel}: ${workspaceName}` : workspaceName;
             }
             return workspaceName;
         }
 
-        return getWorkspaceIndexFallback(modelData, index);
+        return workspaceIndexFallback(modelData, index);
     }
 
     property bool editingBar: false
@@ -787,7 +787,7 @@ BasePill {
                     const name = record?.name;
                     if (!name)
                         return null;
-                    const custom = SettingsData.getWorkspaceNameIcon(name);
+                    const custom = SettingsData.workspaceNameIcon(name);
                     if (custom || record.special !== true)
                         return custom;
                     return {
@@ -959,12 +959,12 @@ BasePill {
                 readonly property bool focusedBorderEnabledForMonitor: !indicatorShaped && (root.useUnfocusedAppearance ? root.opt("workspaceUnfocusedMonitorBorderEnabled") : root.opt("workspaceFocusedBorderEnabled"))
                 readonly property int focusedBorderThicknessForMonitor: root.useUnfocusedAppearance ? root.opt("workspaceUnfocusedMonitorBorderThickness") : root.opt("workspaceFocusedBorderThickness")
 
-                function getContrastingIconColor(bgColor) {
+                function contrastingIconColor(bgColor) {
                     return Theme.isLightColor(bgColor, 0.4) ? Qt.rgba(0.15, 0.15, 0.15, 1) : Qt.rgba(0.8, 0.8, 0.8, 1);
                 }
 
-                readonly property color quickshellIconActiveColor: root.linesStyle ? activeColor : getContrastingIconColor(activeColor)
-                readonly property color quickshellIconInactiveColor: getContrastingIconColor(unfocusedColor)
+                readonly property color quickshellIconActiveColor: root.linesStyle ? activeColor : contrastingIconColor(activeColor)
+                readonly property color quickshellIconInactiveColor: contrastingIconColor(unfocusedColor)
 
                 function inkFromMode(mode, fill, fallbackInk) {
                     switch (mode) {
@@ -992,7 +992,7 @@ BasePill {
                     case "surfaceText":
                     case "custom":
                     case "none":
-                        return getContrastingIconColor(fill);
+                        return contrastingIconColor(fill);
                     default:
                         return fallbackInk;
                     }
@@ -1157,7 +1157,7 @@ BasePill {
                     }
 
                     delegateRoot.loadedIsUrgent = CompositorService.loadWorkspaceUrgent(delegateRoot.record);
-                    delegateRoot.loadedIcons = root.opt("showWorkspaceApps") ? root.getWorkspaceIcons(delegateRoot.record) : [];
+                    delegateRoot.loadedIcons = root.opt("showWorkspaceApps") ? root.workspaceIconsFor(delegateRoot.record) : [];
                 }
 
                 function updateAllData() {
@@ -1432,7 +1432,7 @@ BasePill {
                                         anchors.centerIn: parent
                                         anchors.horizontalCenterOffset: root.expressiveStyle ? Math.round(wsIndexTextMetrics.advanceWidth / 2 - wsIndexTextMetrics.tightBoundingRect.x - wsIndexTextMetrics.tightBoundingRect.width / 2) : 0
                                         anchors.verticalCenterOffset: root.labelDigitShift
-                                        text: loadedHasIcon ? (record?.name ?? "") : root.getWorkspaceIndex(record, slot)
+                                        text: loadedHasIcon ? (record?.name ?? "") : root.workspaceIndex(record, slot)
                                         color: contentInk
                                         font.pixelSize: root.labelSize
                                         font.weight: (isActive && !isPlaceholder) ? Theme.fontWeightMedium : Theme.fontWeight
@@ -1611,7 +1611,7 @@ BasePill {
                                     transform: Translate {
                                         y: root.labelDigitShift
                                     }
-                                    text: root.getWorkspaceIndex(record, slot)
+                                    text: root.workspaceIndex(record, slot)
                                     color: contentInk
                                     font.pixelSize: root.labelSize
                                     font.weight: (isActive && !isPlaceholder) ? Theme.fontWeightMedium : Theme.fontWeight

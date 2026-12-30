@@ -33,7 +33,7 @@ FocusScope {
     readonly property real pageOpacity: Math.max(0, Math.min(1, (progress - DashMetrics.mediaSheetFadeThreshold) / (1 - DashMetrics.mediaSheetFadeThreshold)))
     readonly property real pageShift: slideDistance * (1 - progress)
     readonly property var spring: Theme.springPreset("defaultSpatial")
-    readonly property var sinks: shown && shownPanel === "devices" ? AudioService.getAvailableSinks() : []
+    readonly property var sinks: shown && shownPanel === "devices" ? AudioService.availableSinks() : []
     readonly property var players: shown && shownPanel === "players" ? root.player.selectablePlayers() : []
     readonly property var lyrics: LyricsService.controller
     readonly property bool listsLyrics: opened && shownPanel === "lyrics"

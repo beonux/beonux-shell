@@ -102,7 +102,7 @@ Singleton {
         });
     }
 
-    function getConfig(uuidOrName) {
+    function fetchConfig(uuidOrName) {
         if (!available)
             return;
         configLoading = true;
@@ -145,7 +145,7 @@ Singleton {
             }
             ToastService.showInfo(I18n.tr("VPN configuration updated"));
             DMSNetworkService.refreshVpnProfiles();
-            getConfig(uuid);
+            fetchConfig(uuid);
             configUpdated();
         });
     }
@@ -188,7 +188,7 @@ Singleton {
         });
     }
 
-    function getFileFilter() {
+    function fileFilter() {
         // openfortivpn configs are conventionally extensionless, so the browser
         // has to offer every file; core sniffs the contents on import.
         if (allExtensions.length === 0) {
@@ -197,14 +197,14 @@ Singleton {
         return allExtensions.map(e => "*" + e).concat(["*"]);
     }
 
-    function getExtensionsForPlugin(serviceType) {
+    function extensionsForPlugin(serviceType) {
         const plugin = plugins.find(p => p.serviceType === serviceType);
         if (!plugin)
             return ["*.conf"];
         return (plugin.fileExtensions || [".conf"]).map(e => "*" + e);
     }
 
-    function getPluginName(serviceType) {
+    function pluginNameFor(serviceType) {
         if (!serviceType)
             return "VPN";
 
@@ -240,13 +240,13 @@ Singleton {
         return parts[parts.length - 1] || "VPN";
     }
 
-    function getVpnTypeFromProfile(profile) {
+    function vpnTypeFromProfile(profile) {
         if (!profile)
             return "VPN";
         if (profile.typeLabel)
             return profile.typeLabel;
         if (profile.type === "wireguard")
             return "WireGuard";
-        return getPluginName(profile.serviceType);
+        return pluginNameFor(profile.serviceType);
     }
 }

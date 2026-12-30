@@ -53,7 +53,7 @@ func jsObjectBlock(t *testing.T, src, name string) string {
 	return src[start : start+end]
 }
 
-func TestHyprlandKeybindCatalogMapsToLua(t *testing.T) {
+func TestEveryHyprlandCatalogActionMapsToALuaDispatcher(t *testing.T) {
 	data, err := os.ReadFile("../../../../quickshell/Common/KeybindActions.js")
 	if os.IsNotExist(err) {
 		t.Skip("quickshell tree not available")

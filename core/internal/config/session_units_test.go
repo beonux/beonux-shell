@@ -42,7 +42,7 @@ func TestDisableSessionRemovesEveryWantsLink(t *testing.T) {
 	assert.Equal(t, 1, reloads)
 }
 
-func TestEnableSessionMangoWithoutTarget(t *testing.T) {
+func TestEnablingAMangoSessionWithoutATargetFails(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	calls := stubMango(t, false, nil)
 	unit, err := EnableSession(deps.WindowManagerMango)
@@ -94,7 +94,7 @@ func TestEnableAutostartAddsWantsOnce(t *testing.T) {
 	}
 }
 
-func TestEnableAutostartErrors(t *testing.T) {
+func TestEnableAutostartFailsOnAMissingTargetCycleOrAddWantsError(t *testing.T) {
 	cases := []struct {
 		name     string
 		wm       deps.WindowManager

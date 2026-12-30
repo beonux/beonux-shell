@@ -181,13 +181,13 @@ func (p *HyprlandProvider) noteRequest(session dbus.ObjectPath, requested []Shor
 
 func (p *HyprlandProvider) armLocked(delay time.Duration) {
 	if p.timer == nil {
-		p.timer = time.AfterFunc(delay, p.process)
+		p.timer = time.AfterFunc(delay, p.answerRequests)
 		return
 	}
 	p.timer.Reset(delay)
 }
 
-func (p *HyprlandProvider) process() {
+func (p *HyprlandProvider) answerRequests() {
 	if p.ctx.Err() != nil {
 		return
 	}
@@ -232,7 +232,7 @@ func (p *HyprlandProvider) process() {
 		p.mu.Unlock()
 	}
 
-	for appID, shortcuts := range unsavedApps(matched, p.manager.GetState().Apps) {
+	for appID, shortcuts := range unsavedApps(matched, p.manager.State().Apps) {
 		if p.claim(appID) {
 			go p.ask(appID, shortcuts)
 		}

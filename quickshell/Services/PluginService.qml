@@ -27,7 +27,6 @@ Singleton {
     property bool pluginDirectoryExists: false
     // The assistant comes with the image, in the folder of the shell.
     readonly property string systemPluginDirectory: Theme.shellDir + "/PLUGINS"
-    readonly property string previewApiBase: Site.api + "/previews/"
 
     property var knownManifests: ({})
     property var pathToPluginId: ({})
@@ -746,26 +745,28 @@ Singleton {
             comp.destroy();
     }
 
+    // Name asked for by plugins
     function getWidgetComponents() {
         return pluginWidgetComponents;
     }
 
-    function getDaemonComponents() {
+    function daemonComponents() {
         return pluginDaemonComponents;
     }
 
-    function getDesktopComponents() {
+    function desktopComponents() {
         return pluginDesktopComponents;
     }
 
-    function getDashComponents() {
+    function dashComponents() {
         return pluginDashComponents;
     }
 
-    function getDashCardComponents() {
+    function dashCardComponents() {
         return pluginDashCardComponents;
     }
 
+    // Name asked for by plugins
     function getAvailablePlugins() {
         return availablePluginsList;
     }
@@ -778,6 +779,7 @@ Singleton {
         availablePluginsList = result;
     }
 
+    // Name asked for by plugins
     function getPluginVariants(pluginId) {
         const plugin = availablePlugins[pluginId];
         if (!plugin) {
@@ -787,6 +789,7 @@ Singleton {
         return variants;
     }
 
+    // Name asked for by plugins
     function getAllPluginVariants() {
         const result = [];
         for (const pluginId in availablePlugins) {
@@ -856,7 +859,7 @@ Singleton {
             return id !== widgetId;
         }
 
-        const defaultBar = SettingsData.getPrimaryBarConfig();
+        const defaultBar = SettingsData.primaryBarConfig();
         if (!defaultBar)
             return;
         const leftWidgets = defaultBar.leftWidgets || [];
@@ -890,6 +893,7 @@ Singleton {
         pluginDataChanged(pluginId);
     }
 
+    // Name asked for by plugins
     function getPluginVariantData(pluginId, variantId) {
         const variants = getPluginVariants(pluginId);
         for (let i = 0; i < variants.length; i++) {
@@ -900,6 +904,7 @@ Singleton {
         return null;
     }
 
+    // Name asked for by plugins
     function getLoadedPlugins() {
         const result = [];
         for (const key in loadedPlugins) {
@@ -1159,6 +1164,7 @@ Singleton {
         return true;
     }
 
+    // Name asked for by plugins
     function getPluginPath(pluginId) {
         const plugin = availablePlugins[pluginId];
         if (!plugin)
@@ -1166,7 +1172,7 @@ Singleton {
         return plugin.pluginDirectory || "";
     }
 
-    function getPluginStatePath(pluginId) {
+    function pluginStatePath(pluginId) {
         return Paths.strip(Paths.state) + "/plugins/" + pluginId + "_state.json";
     }
 
@@ -1216,7 +1222,7 @@ Singleton {
     function _loadStateFromDisk(pluginId) {
         _stateLoaded[pluginId] = true;
         _ensureStateDir();
-        const path = getPluginStatePath(pluginId);
+        const path = pluginStatePath(pluginId);
         try {
             const fv = stateLoadFvComp.createObject(root, {
                 path: path
@@ -1240,7 +1246,7 @@ Singleton {
             _stateWriters[pluginId].setText(content);
             return;
         }
-        const path = getPluginStatePath(pluginId);
+        const path = pluginStatePath(pluginId);
         try {
             const fv = stateLoadFvComp.createObject(root, {
                 path: path
@@ -1314,7 +1320,7 @@ Singleton {
     }
 
     // Launcher plugin helper functions
-    function getLauncherPlugins() {
+    function launcherPlugins() {
         const launchers = {};
 
         // Check plugins that have launcher components
@@ -1327,7 +1333,7 @@ Singleton {
         return launchers;
     }
 
-    function getLauncherPlugin(pluginId) {
+    function launcherPlugin(pluginId) {
         const plugin = availablePlugins[pluginId];
         if (plugin && plugin.loaded && pluginLauncherComponents[pluginId]) {
             return plugin;
@@ -1335,8 +1341,8 @@ Singleton {
         return null;
     }
 
-    function getPluginTrigger(pluginId) {
-        const plugin = getLauncherPlugin(pluginId);
+    function pluginTrigger(pluginId) {
+        const plugin = launcherPlugin(pluginId);
         if (plugin) {
             // Check if noTrigger is set (always active mode)
             const noTrigger = SettingsData.getPluginSetting(pluginId, "noTrigger", false);
@@ -1350,12 +1356,12 @@ Singleton {
         return null;
     }
 
-    function getAllPluginTriggers() {
+    function allPluginTriggers() {
         const triggers = {};
-        const launchers = getLauncherPlugins();
+        const launchers = launcherPlugins();
 
         for (const pluginId in launchers) {
-            const trigger = getPluginTrigger(pluginId);
+            const trigger = pluginTrigger(pluginId);
             if (trigger && trigger.trim() !== "") {
                 triggers[trigger] = pluginId;
             }
@@ -1363,12 +1369,12 @@ Singleton {
         return triggers;
     }
 
-    function getPluginsWithEmptyTrigger() {
+    function pluginsWithEmptyTrigger() {
         const plugins = [];
-        const launchers = getLauncherPlugins();
+        const launchers = launcherPlugins();
 
         for (const pluginId in launchers) {
-            const trigger = getPluginTrigger(pluginId);
+            const trigger = pluginTrigger(pluginId);
             if (!trigger || trigger.trim() === "") {
                 plugins.push(pluginId);
             }
@@ -1376,7 +1382,7 @@ Singleton {
         return plugins;
     }
 
-    function getPluginViewPreference(pluginId) {
+    function pluginViewPreference(pluginId) {
         const plugin = availablePlugins[pluginId];
         if (!plugin)
             return null;
@@ -1387,6 +1393,7 @@ Singleton {
         };
     }
 
+    // Name asked for by plugins
     function getGlobalVar(pluginId, varName, defaultValue) {
         if (globalVars[pluginId] && varName in globalVars[pluginId]) {
             return globalVars[pluginId][varName];
@@ -1405,31 +1412,13 @@ Singleton {
         globalVarChanged(pluginId, varName);
     }
 
-    // The directory ignores the query; it keys the on-disk thumbnail cache so an updated plugin gets a fresh render.
-    function previewVersion(plugin) {
-        var stamp = plugin.updated_at || plugin.version || "";
-        return stamp ? "?v=" + encodeURIComponent(stamp) : "";
-    }
-
+    // There is no server that draws pictures of plugins, so only what a plugin brings itself is shown.
     function previewUrl(plugin) {
-        if (!plugin)
-            return "";
-        if (plugin.previewUrl)
-            return plugin.previewUrl;
-        if (plugin.id)
-            return previewApiBase + plugin.id + previewVersion(plugin);
-        return plugin.screenshot || "";
+        return plugin?.previewUrl || plugin?.screenshot || "";
     }
 
-    // 16:10 screenshot-only render; the full preview card bakes in title text the card already shows
     function thumbUrl(plugin) {
-        if (!plugin)
-            return "";
-        if (plugin.thumbUrl)
-            return plugin.thumbUrl;
-        if (plugin.id)
-            return previewApiBase + plugin.id + "/thumb" + previewVersion(plugin);
-        return "";
+        return plugin?.thumbUrl || plugin?.screenshot || "";
     }
 
     function heroUrl(plugin) {
@@ -1658,7 +1647,7 @@ Singleton {
                     }
                     const plugin = root.availablePlugins[pluginId];
                     if (plugin?.type === "desktop") {
-                        const config = DesktopWidgetRegistry.getDefaultConfig(pluginId);
+                        const config = DesktopWidgetRegistry.defaultConfigFor(pluginId);
                         SettingsData.createDesktopWidgetInstance(pluginId, plugin.name || pluginId, config);
                     }
                     done(true, "");
@@ -1725,10 +1714,10 @@ Singleton {
     function checkPluginCompatibility(requiresDms) {
         if (!requiresDms)
             return true;
-        return ShellVersionService.checkVersionRequirement(requiresDms, ShellVersionService.getParsedShellVersion());
+        return ShellVersionService.checkVersionRequirement(requiresDms, ShellVersionService.parsedShellVersion());
     }
 
-    function getIncompatiblePlugins() {
+    function currentIncompatiblePlugins() {
         const result = [];
         for (const pluginId in availablePlugins) {
             const plugin = availablePlugins[pluginId];

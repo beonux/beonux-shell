@@ -20,9 +20,9 @@ Item {
     readonly property int index: SettingsUiState.selectedWidgetIndex
     readonly property var entry: {
         if (dockHosted)
-            return SettingsData.getDockConfig(dockId)?.widgets.find(item => item.id === SettingsUiState.selectedDockWidgetId) ?? null;
+            return SettingsData.dockConfigWithId(dockId)?.widgets.find(item => item.id === SettingsUiState.selectedDockWidgetId) ?? null;
         SettingsData.barConfigs;
-        const config = SettingsData.getBarConfig(barId);
+        const config = SettingsData.barConfigFor(barId);
         const raw = SettingsData.barSectionWidgets(config, section)[index];
         if (raw === undefined)
             return null;
@@ -32,7 +32,7 @@ Item {
             }) : raw;
     }
     readonly property string widgetType: entry?.widgetId ?? entry?.id ?? ""
-    readonly property bool sectionAutoOverflow: SettingsData.getBarConfig(barId)?.[section + "OverflowMode"] !== "bar"
+    readonly property bool sectionAutoOverflow: SettingsData.barConfigFor(barId)?.[section + "OverflowMode"] !== "bar"
     readonly property bool hasPill: !dockHosted && !["spacer", "separator", "island"].includes(widgetType)
     // Widgets inside the island never overflow and draw no pill unless asked.
     readonly property bool islandHosted: section === "island"
@@ -56,7 +56,7 @@ Item {
             "get": key => {
                 if (!root.dockHosted)
                     return root.value(root._barAppKeys[key] ?? key);
-                const config = SettingsData.getDockConfig(root.dockId);
+                const config = SettingsData.dockConfigWithId(root.dockId);
                 return config ? config[key] : DockConfig.create("", "")[key];
             },
             "set": (key, value) => {

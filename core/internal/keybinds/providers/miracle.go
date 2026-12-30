@@ -28,7 +28,7 @@ func (m *MiracleProvider) Name() string {
 	return "miracle"
 }
 
-func (m *MiracleProvider) GetCheatSheet() (*keybinds.CheatSheet, error) {
+func (m *MiracleProvider) CheatSheet() (*keybinds.CheatSheet, error) {
 	config, err := ParseMiracleConfig(m.configPath)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse miracle-wm config: %w", err)
@@ -71,7 +71,7 @@ func miracleModKey(actionKey string) keybinds.ModKey {
 	return keybinds.ModKey{Resolved: resolveActionKey(actionKey), Source: keybinds.ModSourceConfig}
 }
 
-func (m *MiracleProvider) GetOverridePath() string {
+func (m *MiracleProvider) OverridePath() string {
 	expanded, err := utils.ExpandPath(m.configPath)
 	if err != nil {
 		return filepath.Join(m.configPath, "config.yaml")

@@ -40,6 +40,14 @@ LevelOSD {
         }
     }
 
+    Connections {
+        target: AudioService
+
+        function onSinkVolumeHeld() {
+            root.show();
+        }
+    }
+
     readonly property var audioSink: AudioService.sink
 
     onAudioSinkChanged: {

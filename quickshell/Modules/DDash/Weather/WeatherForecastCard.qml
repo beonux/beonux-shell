@@ -78,7 +78,7 @@ Rectangle {
 
         DIcon {
             anchors.horizontalCenter: parent.horizontalCenter
-            name: root.forecastData ? WeatherService.getWeatherIcon(root.forecastData.wCode || 0, root.forecastData.isDay ?? true) : "cloud"
+            name: root.forecastData ? WeatherService.weatherIcon(root.forecastData.wCode || 0, root.forecastData.isDay ?? true) : "cloud"
             size: Theme.iconSizeLarge
             color: root.isCurrent ? root.foreground : Theme.primary
             visible: root.forecastData !== null

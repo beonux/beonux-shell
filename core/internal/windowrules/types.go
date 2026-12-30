@@ -159,7 +159,7 @@ type RuleSet struct {
 
 type Provider interface {
 	Name() string
-	GetRuleSet() (*RuleSet, error)
+	RuleSet() (*RuleSet, error)
 }
 
 type WritableProvider interface {
@@ -167,7 +167,7 @@ type WritableProvider interface {
 	SetRule(rule WindowRule) error
 	RemoveRule(id string) error
 	ReorderRules(ids []string) error
-	GetOverridePath() string
+	OverridePath() string
 }
 
 func DMSRulesStatusFrom(s configfrag.Status) *DMSRulesStatus {

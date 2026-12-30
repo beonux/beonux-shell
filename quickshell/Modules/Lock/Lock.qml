@@ -48,6 +48,8 @@ Scope {
     property bool lockRetryPending: false
     property bool lockConfirmed: false
     property bool lockedHintSet: false
+    // The person unlocked while the backend was away. The system still believes that the screen is locked.
+    property bool unlockUnsent: false
     property bool lockPowerOffArmed: false
     property bool customLockerSpawned: false
     readonly property bool powerOffOnLock: SettingsData.lockScreenPowerOffMonitorsOnLock || IdleService.lockPowerOffRequested
@@ -220,12 +222,22 @@ Scope {
     }
 
     function notifyLoginctl(lockAction: bool) {
+        unlockUnsent = !lockAction && SettingsData.loginctlLockIntegration && !DMSService.isConnected;
         if (!SettingsData.loginctlLockIntegration || !DMSService.isConnected)
             return;
         if (lockAction)
             DMSService.lockSession(() => {});
         else
             DMSService.unlockSession(() => {});
+    }
+
+    function sendMissedUnlock() {
+        if (!unlockUnsent || !DMSService.isConnected)
+            return;
+        DMSService.setLockedHint(false, () => {});
+        DMSService.unlockSession(() => {
+            unlockUnsent = false;
+        });
     }
 
     function notifyLockRefused() {
@@ -254,6 +266,9 @@ Scope {
     }
 
     function followLoginctlLock() {
+        // Old news: the person has unlocked since, and the system is being told.
+        if (unlockUnsent)
+            return;
         if (releasing) {
             cancelRelease();
             return;
@@ -365,6 +380,14 @@ Scope {
     }
 
     Connections {
+        target: DMSService
+
+        function onConnectionStateChanged() {
+            root.sendMissedUnlock();
+        }
+    }
+
+    Connections {
         target: SessionService
 
         function onSessionLocked() {
@@ -453,7 +476,7 @@ Scope {
             property bool isActiveScreen: {
                 if (Quickshell.screens.length <= 1)
                     return true;
-                const screens = SettingsData.getFilteredScreens("lockScreen");
+                const screens = SettingsData.filteredScreens("lockScreen");
                 return screens.length === 0 || screens.includes(screen);
             }
 
@@ -469,7 +492,7 @@ Scope {
                     return false;
                 if (SettingsData.lockScreenWallpaperPath !== "")
                     return true;
-                const wallpaper = SessionData.getMonitorWallpaperImage(currentScreenName);
+                const wallpaper = SessionData.monitorWallpaperImageFor(currentScreenName);
                 return !!wallpaper && !wallpaper.startsWith("#");
             }
 

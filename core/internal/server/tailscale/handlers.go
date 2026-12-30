@@ -56,7 +56,7 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 }
 
 func handleGetStatus(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
-	state := manager.GetState()
+	state := manager.State()
 	conn.Respond(req.ID, state)
 }
 

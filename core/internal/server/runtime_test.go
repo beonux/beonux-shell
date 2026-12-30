@@ -2,7 +2,7 @@ package server
 
 import "testing"
 
-func TestPprofAddr(t *testing.T) {
+func TestAPprofPortWithoutAHostListensOnLocalhost(t *testing.T) {
 	tests := map[string]string{
 		"":               "",
 		":6060":          "127.0.0.1:6060",
@@ -11,7 +11,7 @@ func TestPprofAddr(t *testing.T) {
 		"[::1]:6060":     "[::1]:6060",
 	}
 	for in, want := range tests {
-		if got := pprofAddr(in); got != want {
+		if got := profilerAddress(in); got != want {
 			t.Errorf("pprofAddr(%q) = %q, want %q", in, got, want)
 		}
 	}

@@ -19,7 +19,7 @@ TestCase {
         onClicked: checked = !checked
     }
 
-    function test_modes() {
+    function test_eachModeHasItsColours() {
         compare(preview.text, "Dusk")
         compare(preview.tones.primary, "#ACB2FF")
         compare(Beonux.palette(true, false).name, "Porcelain")
@@ -28,7 +28,7 @@ TestCase {
         compare(Beonux.palette(true, true).surfaceText, "#000000")
     }
 
-    function test_activation() {
+    function test_aKeyAndTheMouseChooseTheCard() {
         preview.forceActiveFocus()
         keyClick(Qt.Key_Space)
         verify(preview.checked)
@@ -36,14 +36,14 @@ TestCase {
         verify(!preview.checked)
     }
 
-    function test_labels() {
+    function test_labelsNameBeonuxAndCommandsStay() {
         compare(Beonux.label("DMS Settings %1"), "Beonux Settings %1")
         compare(Beonux.label("DMS_SHELL_DIR"), "DMS_SHELL_DIR")
         compare(Beonux.label("dms ipc call"), "dms ipc call")
         compare(Beonux.label("Control Center"), "Control centre")
     }
 
-    function test_icons() {
+    function test_anUnknownSymbolHasNoPath() {
         compare(Symbols.path("close"), "file:///usr/share/icons/beonux/symbolic/actions/window-close-symbolic.svg")
         compare(Symbols.path("__proto__"), "")
         compare(Symbols.path("unknown"), "")

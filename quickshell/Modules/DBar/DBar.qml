@@ -56,7 +56,7 @@ Item {
     }
 
     function focusedBarInstance() {
-        const screenName = CompositorService.getFocusedScreenName();
+        const screenName = CompositorService.nameOfFocusedScreen();
         if (!screenName)
             return barVariants.instances[0] || null;
         return barVariants.instances.find(instance => instance.modelData?.name === screenName) || null;

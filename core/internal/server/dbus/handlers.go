@@ -16,7 +16,7 @@ type objectParams struct {
 	iface string
 }
 
-func extractObjectParams(p map[string]any, requirePath bool) (objectParams, error) {
+func readObjectParameters(p map[string]any, requirePath bool) (objectParams, error) {
 	bus, err := params.String(p, "bus")
 	if err != nil {
 		return objectParams{}, err
@@ -68,7 +68,7 @@ func HandleRequest(ctx context.Context, conn *ipc.ConnWriter, req ipc.Request, m
 }
 
 func handleCall(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	op, err := extractObjectParams(req.Params, true)
+	op, err := readObjectParameters(req.Params, true)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -97,7 +97,7 @@ func handleCall(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 }
 
 func handleGetProperty(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	op, err := extractObjectParams(req.Params, true)
+	op, err := readObjectParameters(req.Params, true)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -109,7 +109,7 @@ func handleGetProperty(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 		return
 	}
 
-	result, err := m.GetProperty(op.bus, op.dest, op.path, op.iface, property)
+	result, err := m.ReadProperty(op.bus, op.dest, op.path, op.iface, property)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -119,7 +119,7 @@ func handleGetProperty(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 }
 
 func handleSetProperty(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	op, err := extractObjectParams(req.Params, true)
+	op, err := readObjectParameters(req.Params, true)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -146,13 +146,13 @@ func handleSetProperty(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 }
 
 func handleGetAllProperties(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	op, err := extractObjectParams(req.Params, true)
+	op, err := readObjectParameters(req.Params, true)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
 
-	result, err := m.GetAllProperties(op.bus, op.dest, op.path, op.iface)
+	result, err := m.ReadAllProperties(op.bus, op.dest, op.path, op.iface)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return

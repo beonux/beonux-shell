@@ -223,13 +223,13 @@ function serialize(ops, position, width, height) {
         if (op.op === "Z")
             return "Z";
         const point = map(op.a, op.c);
-        const target = `${num(point.x)} ${num(point.y)}`;
+        const target = `${roundedToHundredths(point.x)} ${roundedToHundredths(point.y)}`;
         if (op.op !== "A")
             return `${op.op} ${target}`;
         const sweep = flipSweep ? 1 - op.sweep : op.sweep;
         const rx = vertical ? op.crossRadius : op.radius;
         const ry = vertical ? op.radius : op.crossRadius;
-        return `A ${num(rx)} ${num(ry)} 0 0 ${sweep} ${target}`;
+        return `A ${roundedToHundredths(rx)} ${roundedToHundredths(ry)} 0 0 ${sweep} ${target}`;
     }).join(" ");
 }
 
@@ -258,6 +258,6 @@ function mapper(position, width, height) {
     }
 }
 
-function num(value) {
+function roundedToHundredths(value) {
     return String(Math.round(value * 100) / 100);
 }

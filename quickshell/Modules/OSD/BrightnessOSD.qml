@@ -7,7 +7,7 @@ LevelOSD {
 
     osdKind: "brightness"
 
-    readonly property var device: BrightnessService.getCurrentDeviceInfo()
+    readonly property var device: BrightnessService.currentDeviceInfo()
     property int displayLevel: BrightnessService.brightnessLevel
 
     iconName: BrightnessService.brightnessIconName(device, displayLevel)

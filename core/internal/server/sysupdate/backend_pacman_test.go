@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestParseArchUpdates(t *testing.T) {
+func TestArchUpdateLinesBecomePackagesExceptIgnoredAndUnknownOnes(t *testing.T) {
 	tests := []struct {
 		name      string
 		input     string
@@ -123,7 +123,7 @@ func TestPacmanPrivateDBIsPerUser(t *testing.T) {
 	}
 }
 
-func TestPacmanPrivateDBRejectsSymlink(t *testing.T) {
+func TestPacmanPrivateDBRejectsASymlinkedFolder(t *testing.T) {
 	runtime := t.TempDir()
 	t.Setenv("XDG_RUNTIME_DIR", runtime)
 	if err := os.MkdirAll(filepath.Join(runtime, "dms"), 0o700); err != nil {

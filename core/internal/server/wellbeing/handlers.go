@@ -11,7 +11,7 @@ import (
 func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 	switch req.Method {
 	case "wellbeing.getState":
-		conn.Respond(req.ID, manager.GetState())
+		conn.Respond(req.ID, manager.State())
 	case "wellbeing.setState":
 		handleSetState(conn, req, manager)
 	case "wellbeing.setLimits":

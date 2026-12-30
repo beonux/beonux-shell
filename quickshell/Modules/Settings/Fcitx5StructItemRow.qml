@@ -24,7 +24,7 @@ SettingsRow {
 
                 required property var modelData
                 required property int index
-                readonly property var fieldValue: Fcitx5Schema.getPath(root.item, modelData.path)
+                readonly property var fieldValue: Fcitx5Schema.valueAtPath(root.item, modelData.path)
 
                 anchors.verticalCenter: parent.verticalCenter
                 width: modelData.kind === "bool" ? toggle.width : field.width

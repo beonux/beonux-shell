@@ -162,7 +162,7 @@ Item {
                 "iconName": "info",
                 "action": () => {
                     networkInfoModalLoader.active = true;
-                    networkInfoModalLoader.item.showNetworkInfo(ssid, NetworkService.getNetworkInfo(ssid));
+                    networkInfoModalLoader.item.showNetworkInfo(ssid, NetworkService.networkInfoFor(ssid));
                 }
             },
             {
@@ -216,7 +216,7 @@ Item {
     function showWiredInfo(adapter, uuid) {
         const conn = (NetworkService.wiredConnections || []).find(c => c.uuid === uuid);
         networkWiredInfoModalLoader.active = true;
-        networkWiredInfoModalLoader.item.showNetworkInfo(conn?.id || adapter.name, NetworkService.getWiredNetworkInfo(uuid));
+        networkWiredInfoModalLoader.item.showNetworkInfo(conn?.id || adapter.name, NetworkService.wiredNetworkInfo(uuid));
     }
 
     ScriptModel {

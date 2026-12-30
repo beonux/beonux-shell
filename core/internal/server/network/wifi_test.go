@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestFrequencyToChannel(t *testing.T) {
+func TestWiFiFrequenciesMapToChannelsAndUnknownOnesToZero(t *testing.T) {
 	tests := []struct {
 		name      string
 		frequency uint32
@@ -27,7 +27,7 @@ func TestFrequencyToChannel(t *testing.T) {
 	}
 }
 
-func TestSortWiFiNetworks(t *testing.T) {
+func TestWiFiSortingRanksByConnectionSavedStateAndSignal(t *testing.T) {
 	t.Run("connected network comes first", func(t *testing.T) {
 		networks := []WiFiNetwork{
 			{SSID: "Network1", Signal: 90, Connected: false},

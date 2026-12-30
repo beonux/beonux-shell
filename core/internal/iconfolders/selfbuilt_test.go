@@ -323,7 +323,7 @@ func TestSelfBuiltProbeListsThePacksOptions(t *testing.T) {
 	assert.Contains(t, string(data), `"options":["highlight","own-tile","initials",`)
 }
 
-func TestSelfBuiltPackGlassStyle(t *testing.T) {
+func TestSelfBuiltGlassPackGivesAppsAndShellOneTile(t *testing.T) {
 	e := newSelfEnv(t)
 	e.colors("#69b2ff", "#003055")
 	e.setSources(map[string]string{"org.vector.App": "/nowhere/v.svg"})

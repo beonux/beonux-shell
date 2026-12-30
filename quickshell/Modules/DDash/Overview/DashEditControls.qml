@@ -199,7 +199,7 @@ Item {
             ConfirmButton {
                 id: clearButton
                 actionId: "clear"
-                label: I18n.tr("Clear All")
+                label: I18n.tr("Clear all")
                 iconName: "clear_all"
                 armedColor: Theme.error
                 armedTextColor: Theme.onError

@@ -73,7 +73,7 @@ QtObject {
 
     function evaluateShow() {
         // art url can land in a later metadata update than the title
-        if (TrackArtService.getArtworkUrl(root.player) === "") {
+        if (TrackArtService.artworkUrl(root.player) === "") {
             root.pendingShow = true;
             pendingShowFallback.interval = Timing.settleLong;
             pendingShowFallback.restart();

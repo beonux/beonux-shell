@@ -75,7 +75,7 @@ Column {
         }
     ]
 
-    function getTimeoutText(value) {
+    function timeoutTextFor(value) {
         if (value === undefined || value === null || isNaN(value))
             return I18n.duration(5);
         for (let i = 0; i < timeoutOptions.length; i++) {
@@ -215,7 +215,7 @@ Column {
                 settingKey: "notificationTimeoutLow"
                 tags: ["notification", "timeout", "low", "priority", "duration"]
                 text: I18n.tr("Low")
-                currentValue: root.getTimeoutText(SettingsData.notificationTimeoutLow)
+                currentValue: root.timeoutTextFor(SettingsData.notificationTimeoutLow)
                 options: root.timeoutOptions.map(opt => opt.text)
                 onValueChanged: value => root.applyTimeout("notificationTimeoutLow", value)
             }
@@ -224,7 +224,7 @@ Column {
                 settingKey: "notificationTimeoutNormal"
                 tags: ["notification", "timeout", "normal", "priority", "duration"]
                 text: I18n.tr("Normal")
-                currentValue: root.getTimeoutText(SettingsData.notificationTimeoutNormal)
+                currentValue: root.timeoutTextFor(SettingsData.notificationTimeoutNormal)
                 options: root.timeoutOptions.map(opt => opt.text)
                 onValueChanged: value => root.applyTimeout("notificationTimeoutNormal", value)
             }
@@ -233,7 +233,7 @@ Column {
                 settingKey: "notificationTimeoutCritical"
                 tags: ["notification", "timeout", "critical", "priority", "duration"]
                 text: I18n.tr("Critical", "adjective, critical notification urgency row label")
-                currentValue: root.getTimeoutText(SettingsData.notificationTimeoutCritical)
+                currentValue: root.timeoutTextFor(SettingsData.notificationTimeoutCritical)
                 options: root.timeoutOptions.map(opt => opt.text)
                 onValueChanged: value => root.applyTimeout("notificationTimeoutCritical", value)
             }

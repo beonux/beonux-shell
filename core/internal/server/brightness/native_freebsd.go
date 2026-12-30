@@ -12,7 +12,7 @@ func (m *Manager) initNative() {
 		return
 	}
 
-	devices, err := backend.GetDevices()
+	devices, err := backend.Devices()
 	if err == nil {
 		log.Infof("Backlight backend initialized with %d devices", len(devices))
 	}

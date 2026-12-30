@@ -57,7 +57,7 @@ function niriRecord(ws) {
     };
 }
 
-function niriCurrentIdx(raw, screenName, followFocus) {
+function niriCurrentIndex(raw, screenName, followFocus) {
     if (raw.allWorkspaces.length === 0)
         return 1;
     if (!screenName || followFocus)

@@ -134,7 +134,7 @@ func (m *Manager) sessionLockedHint() bool {
 	if m.sessionObj == nil {
 		return false
 	}
-	props, err := m.getSessionProperties(context.Background())
+	props, err := m.readSessionProperties(context.Background())
 	if err != nil {
 		return false
 	}

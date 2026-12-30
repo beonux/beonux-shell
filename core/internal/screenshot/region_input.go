@@ -349,6 +349,7 @@ func (r *RegionSelector) handleTouchDown(surface *client.Surface, touchId int32,
 	r.movingSelection = false
 	r.resizingHandle = handleNone
 	r.selection.hasSelection = true
+	r.selection.fromPreSelect = false
 	r.selection.dragging = true
 	r.selection.surface = r.activeSurface
 	r.selection.anchorX = touchX
@@ -899,7 +900,7 @@ func (r *RegionSelector) finishSelection() {
 		return
 	}
 
-	srcBuf := r.getSourceBuffer(os)
+	srcBuf := r.sourceBuffer(os)
 
 	cropped, err := CreateShmBuffer(w, h, w*4)
 	if err != nil {
@@ -1050,7 +1051,7 @@ func (r *RegionSelector) finishSelectionAcrossOutputs() {
 	primary := ext.surface
 	minX, minY, maxX, maxY := ext.logical()
 	for _, os := range r.surfaces {
-		src := r.getSourceBuffer(os)
+		src := r.sourceBuffer(os)
 		if src == nil || os.output == nil || os.logicalW <= 0 || os.logicalH <= 0 || !ext.intersects(os) {
 			continue
 		}

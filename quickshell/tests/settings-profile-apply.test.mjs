@@ -23,7 +23,7 @@ function settings(initial, flags = {}) {
         _hooks: new Proxy({}, { get: () => () => {} })
     }, flags));
     context.root = context;
-    context._getCurrentSettings = () => Store.toJson(context, new Set(Object.keys(file.settings)));
+    context._currentSettings = () => Store.toJson(context, new Set(Object.keys(file.settings)));
     context._loadSettings = () => {
         for (const key in Spec.SPEC)
             if (Spec.SPEC[key].persist !== false)

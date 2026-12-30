@@ -12,7 +12,7 @@ import (
 func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
 	switch req.Method {
 	case "firewall.getState":
-		conn.Respond(req.ID, manager.GetState())
+		conn.Respond(req.ID, manager.State())
 	case "firewall.unlock":
 		respondAction(conn, req, manager.Unlock())
 	case "firewall.addRule":

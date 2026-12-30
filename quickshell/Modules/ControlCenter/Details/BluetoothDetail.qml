@@ -122,7 +122,7 @@ Item {
             device.forget();
             return;
         }
-        DMSService.bluetoothRemove(BluetoothService.getDevicePath(device), response => {
+        DMSService.bluetoothRemove(BluetoothService.devicePathFor(device), response => {
             if (!response.error)
                 return;
             ToastService.showError(I18n.tr("Failed to remove device"), response.error);
@@ -253,7 +253,7 @@ Item {
                             BluetoothService.refreshDeviceCodec(modelData);
                         }
 
-                        iconName: BluetoothService.getDeviceIcon(modelData)
+                        iconName: BluetoothService.deviceIconFor(modelData)
                         iconColor: {
                             if (isConnecting)
                                 return Theme.warning;
@@ -329,14 +329,14 @@ Item {
                         readonly property bool isBusy: BluetoothService.isDeviceBusy(modelData) || root.isDeviceBeingPaired(modelData.address)
                         readonly property bool isInteractive: canConnect && !isBusy
 
-                        iconName: BluetoothService.getDeviceIcon(modelData)
+                        iconName: BluetoothService.deviceIconFor(modelData)
                         title: modelData.name || modelData.deviceName || I18n.tr("Unknown Device")
                         subtitle: {
                             if (modelData.pairing || isBusy)
                                 return I18n.tr("Pairing...", "bluetooth device status while pairing is in progress");
                             if (modelData.blocked)
                                 return I18n.tr("Blocked", "adjective, bluetooth device status");
-                            const signal = BluetoothService.getSignalStrength(modelData);
+                            const signal = BluetoothService.signalStrengthFor(modelData);
                             return modelData.signalStrength > 0 ? signal + " • " + modelData.signalStrength + "%" : signal;
                         }
                         trailingBadge: {

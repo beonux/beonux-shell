@@ -155,7 +155,7 @@ Item {
     readonly property var entryActionKeys: ["copy", "paste", "pin", "edit", "delete"]
     readonly property var entryActionLabels: [I18n.tr("Copy"), I18n.tr("Paste"), I18n.tr("Pin", "pin item action"), I18n.tr("Edit"), I18n.tr("Delete")]
 
-    function getMaxHistoryText(value) {
+    function maxHistoryText(value) {
         if (value <= 0)
             return "∞";
         for (let opt of maxHistoryOptions) {
@@ -165,7 +165,7 @@ Item {
         return value.toLocaleString();
     }
 
-    function getMaxEntrySizeText(value) {
+    function maxEntrySizeText(value) {
         for (let opt of maxEntrySizeOptions) {
             if (opt.value === value)
                 return opt.text;
@@ -174,7 +174,7 @@ Item {
         return mb + " MB";
     }
 
-    function getAutoClearText(value) {
+    function autoClearText(value) {
         for (let opt of autoClearOptions) {
             if (opt.value === value)
                 return opt.text;
@@ -182,7 +182,7 @@ Item {
         return I18n.duration(value * 86400);
     }
 
-    function getMaxPinnedText(value) {
+    function maxPinnedText(value) {
         for (let opt of maxPinnedOptions) {
             if (opt.value === value)
                 return opt.text;
@@ -294,7 +294,7 @@ Item {
                     options: root.maxHistoryOptions.map(opt => opt.text)
 
                     Component.onCompleted: {
-                        currentValue = root.getMaxHistoryText(root.config.maxHistory ?? 100);
+                        currentValue = root.maxHistoryText(root.config.maxHistory ?? 100);
                     }
 
                     onValueChanged: value => {
@@ -309,7 +309,7 @@ Item {
                     Connections {
                         target: root
                         function onConfigChanged() {
-                            maxHistoryDropdown.currentValue = root.getMaxHistoryText(root.config.maxHistory ?? 100);
+                            maxHistoryDropdown.currentValue = root.maxHistoryText(root.config.maxHistory ?? 100);
                         }
                     }
                 }
@@ -324,7 +324,7 @@ Item {
                     options: root.maxEntrySizeOptions.map(opt => opt.text)
 
                     Component.onCompleted: {
-                        currentValue = root.getMaxEntrySizeText(root.config.maxEntrySize ?? 5242880);
+                        currentValue = root.maxEntrySizeText(root.config.maxEntrySize ?? 5242880);
                     }
 
                     onValueChanged: value => {
@@ -339,7 +339,7 @@ Item {
                     Connections {
                         target: root
                         function onConfigChanged() {
-                            maxEntrySizeDropdown.currentValue = root.getMaxEntrySizeText(root.config.maxEntrySize ?? 5242880);
+                            maxEntrySizeDropdown.currentValue = root.maxEntrySizeText(root.config.maxEntrySize ?? 5242880);
                         }
                     }
                 }
@@ -354,7 +354,7 @@ Item {
                     options: root.autoClearOptions.map(opt => opt.text)
 
                     Component.onCompleted: {
-                        currentValue = root.getAutoClearText(root.config.autoClearDays ?? 0);
+                        currentValue = root.autoClearText(root.config.autoClearDays ?? 0);
                     }
 
                     onValueChanged: value => {
@@ -369,7 +369,7 @@ Item {
                     Connections {
                         target: root
                         function onConfigChanged() {
-                            autoClearDaysDropdown.currentValue = root.getAutoClearText(root.config.autoClearDays ?? 0);
+                            autoClearDaysDropdown.currentValue = root.autoClearText(root.config.autoClearDays ?? 0);
                         }
                     }
                 }
@@ -385,7 +385,7 @@ Item {
 
                     function updateValue() {
                         if (root.configLoaded) {
-                            currentValue = root.getMaxPinnedText(root.config.maxPinned ?? 25);
+                            currentValue = root.maxPinnedText(root.config.maxPinned ?? 25);
                         }
                     }
 

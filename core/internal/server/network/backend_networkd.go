@@ -299,7 +299,7 @@ func (b *SystemdNetworkdBackend) updateState() error {
 		var hwAddr string
 		if iface, err := net.InterfaceByName(name); err == nil {
 			hwAddr = iface.HardwareAddr.String()
-			if addrs := b.getAddresses(name); len(addrs) > 0 {
+			if addrs := b.interfaceAddresses(name); len(addrs) > 0 {
 				ip = addrs[0]
 			}
 		}
@@ -345,7 +345,7 @@ func (b *SystemdNetworkdBackend) updateState() error {
 			b.state.EthernetConnected = true
 			b.state.NetworkStatus = StatusEthernet
 
-			if addrs := b.getAddresses(wiredIface.name); len(addrs) > 0 {
+			if addrs := b.interfaceAddresses(wiredIface.name); len(addrs) > 0 {
 				b.state.EthernetIP = addrs[0]
 				log.Debugf("networkd: ethernet IP %s on %s", addrs[0], wiredIface.name)
 			}
@@ -358,7 +358,7 @@ func (b *SystemdNetworkdBackend) updateState() error {
 		if wifiIface.opState == "routable" || wifiIface.opState == "carrier" {
 			b.state.WiFiConnected = true
 
-			if addrs := b.getAddresses(wifiIface.name); len(addrs) > 0 {
+			if addrs := b.interfaceAddresses(wifiIface.name); len(addrs) > 0 {
 				b.state.WiFiIP = addrs[0]
 				log.Debugf("networkd: wifi IP %s on %s", addrs[0], wifiIface.name)
 				if b.state.NetworkStatus == StatusDisconnected {
@@ -371,7 +371,7 @@ func (b *SystemdNetworkdBackend) updateState() error {
 	return nil
 }
 
-func (b *SystemdNetworkdBackend) getAddresses(ifname string) []string {
+func (b *SystemdNetworkdBackend) interfaceAddresses(ifname string) []string {
 	iface, err := net.InterfaceByName(ifname)
 	if err != nil {
 		return nil
@@ -393,14 +393,14 @@ func (b *SystemdNetworkdBackend) getAddresses(ifname string) []string {
 	return result
 }
 
-func (b *SystemdNetworkdBackend) GetCurrentState() (*BackendState, error) {
+func (b *SystemdNetworkdBackend) CurrentState() (*BackendState, error) {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 	s := *b.state
 	return &s, nil
 }
 
-func (b *SystemdNetworkdBackend) GetPromptBroker() PromptBroker {
+func (b *SystemdNetworkdBackend) PromptBroker() PromptBroker {
 	return nil
 }
 

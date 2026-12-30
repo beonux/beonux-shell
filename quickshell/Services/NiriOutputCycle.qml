@@ -41,7 +41,7 @@ QtObject {
     }
 
     function sendOutputAction(outputName, action) {
-        if (!isNiri || !socket.connected || !socket.linkUp || !wlrOutputService.wlrOutputAvailable || !wlrOutputService.getOutput(outputName))
+        if (!isNiri || !socket.connected || !socket.linkUp || !wlrOutputService.wlrOutputAvailable || !wlrOutputService.outputNamed(outputName))
             return false;
         socket.send({
             "Output": {

@@ -8,7 +8,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/distros"
 )
 
-func TestParseWindowManager(t *testing.T) {
+func TestWindowManagerNamesIgnoreCaseAndUnknownOnesFail(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string
@@ -35,7 +35,7 @@ func TestParseWindowManager(t *testing.T) {
 	}
 }
 
-func TestParseTerminal(t *testing.T) {
+func TestTerminalNamesIgnoreCaseAndUnknownOnesFail(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string
@@ -63,7 +63,7 @@ func TestParseTerminal(t *testing.T) {
 	}
 }
 
-func TestValidConfigNamesCompleteness(t *testing.T) {
+func TestBothListsOfConfigNamesAreTheSame(t *testing.T) {
 	// orderedConfigNames and validConfigNames must stay in sync.
 	if len(orderedConfigNames) != len(validConfigNames) {
 		t.Fatalf("orderedConfigNames has %d entries but validConfigNames has %d",
@@ -89,7 +89,7 @@ func TestValidConfigNamesCompleteness(t *testing.T) {
 	}
 }
 
-func TestBuildReplaceConfigs(t *testing.T) {
+func TestOnlyTheNamedConfigsAreReplaced(t *testing.T) {
 	allDeployerKeys := []string{"Niri", "Hyprland", "Mango", "Ghostty", "Kitty", "Alacritty"}
 
 	tests := []struct {
@@ -187,7 +187,7 @@ func TestBuildReplaceConfigs(t *testing.T) {
 	}
 }
 
-func TestBuildDisabledItems(t *testing.T) {
+func TestOptionalPackagesStayOffUntilTheyAreNamed(t *testing.T) {
 	dependencies := []deps.Dependency{
 		{Name: "niri", Status: deps.StatusInstalled, Required: true},
 		{Name: "ghostty", Status: deps.StatusMissing, Required: true},
@@ -391,7 +391,7 @@ func TestBuildDisabledItems(t *testing.T) {
 	}
 }
 
-func TestApplyGitVariants(t *testing.T) {
+func TestOnlyPackagesWithAGitVariantChangeToIt(t *testing.T) {
 	freshDeps := func() []deps.Dependency {
 		return []deps.Dependency{
 			{Name: "niri", Status: deps.StatusInstalled, Variant: deps.VariantStable, CanToggle: true},
@@ -526,7 +526,7 @@ func TestApplyGitVariants(t *testing.T) {
 	}
 }
 
-func TestApplyPrivescTool(t *testing.T) {
+func TestAnUnknownPrivilegeToolIsRefused(t *testing.T) {
 	if err := NewRunner(Config{}).applyPrivescTool(); err != nil {
 		t.Errorf("empty PrivescTool should be a no-op, got error: %v", err)
 	}
@@ -540,7 +540,7 @@ func TestApplyPrivescTool(t *testing.T) {
 	}
 }
 
-func TestGitDepsDuxFilesPerDistro(t *testing.T) {
+func TestDuxFilesFromGitNeedAGitPackageOfTheDistro(t *testing.T) {
 	cases := []struct {
 		distro  string
 		wantPkg string // empty: no git build on this distro
@@ -566,7 +566,7 @@ func TestGitDepsDuxFilesPerDistro(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			got := distro.GetPackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-files": d[0].Variant})["dux-files"].Name
+			got := distro.PackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-files": d[0].Variant})["dux-files"].Name
 			if got != tc.wantPkg {
 				t.Errorf("installs %q, want %q", got, tc.wantPkg)
 			}

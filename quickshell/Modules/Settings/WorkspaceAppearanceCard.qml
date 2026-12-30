@@ -193,7 +193,7 @@ SettingsCard {
         borderThicknessKey: "workspaceUnfocusedMonitorBorderThickness"
     }
 
-    readonly property var namedWorkspaces: NiriService.getNamedWorkspaces().filter(name => !WorkspaceModel.niriScratchpadName(name)).concat(CompositorService.isHyprland ? CompositorService.specialWorkspaceNames : [])
+    readonly property var namedWorkspaces: NiriService.currentNamedWorkspaces().filter(name => !WorkspaceModel.niriScratchpadName(name)).concat(CompositorService.isHyprland ? CompositorService.specialWorkspaceNames : [])
 
     SettingsRow {
         visible: root.namedWorkspaces.length > 0
@@ -216,7 +216,7 @@ SettingsCard {
                 anchors.verticalCenter: parent.verticalCenter
 
                 Component.onCompleted: {
-                    const iconData = SettingsData.getWorkspaceNameIcon(modelData);
+                    const iconData = SettingsData.workspaceNameIcon(modelData);
                     if (iconData)
                         setIcon(iconData.value, iconData.type);
                 }
@@ -232,7 +232,7 @@ SettingsCard {
                 Connections {
                     target: SettingsData
                     function onWorkspaceIconsUpdated() {
-                        const iconData = SettingsData.getWorkspaceNameIcon(modelData);
+                        const iconData = SettingsData.workspaceNameIcon(modelData);
                         if (iconData) {
                             iconPicker.setIcon(iconData.value, iconData.type);
                             return;

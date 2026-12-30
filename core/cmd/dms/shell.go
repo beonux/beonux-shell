@@ -80,7 +80,7 @@ func buildQsIPCBaseArgs() ([]string, error) {
 	return cmdArgs, nil
 }
 
-func getShellIPCCompletions(args []string, _ string) []string {
+func completeShellIPC(args []string, _ string) []string {
 	baseArgs, err := buildQsIPCBaseArgs()
 	if err != nil {
 		log.Debugf("Error building IPC args for completions: %v", err)

@@ -28,7 +28,7 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	conn.Respond(req.ID, m.GetState())
+	conn.Respond(req.ID, m.State())
 }
 
 func handleSetBrightness(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
@@ -52,7 +52,7 @@ func handleSetBrightness(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 		return
 	}
 
-	conn.Respond(req.ID, m.GetState())
+	conn.Respond(req.ID, m.State())
 }
 
 func handleIncrement(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
@@ -71,7 +71,7 @@ func handleIncrement(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 		return
 	}
 
-	conn.Respond(req.ID, m.GetState())
+	conn.Respond(req.ID, m.State())
 }
 
 func handleDecrement(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
@@ -90,12 +90,12 @@ func handleDecrement(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 		return
 	}
 
-	conn.Respond(req.ID, m.GetState())
+	conn.Respond(req.ID, m.State())
 }
 
 func handleRescan(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 	m.Rescan()
-	conn.Respond(req.ID, m.GetState())
+	conn.Respond(req.ID, m.State())
 }
 
 func handleSubscribe(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {

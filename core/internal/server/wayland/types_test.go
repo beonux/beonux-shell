@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-func TestConfigValidate(t *testing.T) {
+func TestGammaConfigValidationRefusesOutOfRangeAndUnpairedValues(t *testing.T) {
 	tests := []struct {
 		name    string
 		config  Config
@@ -123,7 +123,7 @@ func TestConfigValidate(t *testing.T) {
 	}
 }
 
-func TestStateChanged(t *testing.T) {
+func TestGammaStateCountsAsChangedOnlyWhenAFieldDiffers(t *testing.T) {
 	baseState := &State{
 		CurrentTemp:    5000,
 		NextTransition: time.Now(),

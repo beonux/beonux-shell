@@ -88,7 +88,7 @@ func TestOpenSegmentShowsInSummaryWithoutBeingStored(t *testing.T) {
 	c.advance(25 * time.Second)
 
 	assert.Equal(t, int64(25), m.Summary(1)[0].Apps["firefox"])
-	assert.Equal(t, int64(25), m.GetState().Today.Active)
+	assert.Equal(t, int64(25), m.State().Today.Active)
 	assert.Equal(t, int64(25), m.Summary(1)[0].Apps["firefox"], "a read must not credit twice")
 }
 

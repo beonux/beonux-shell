@@ -27,7 +27,7 @@ Item {
         WellbeingService.setAppLimit(appId, WellbeingMetrics.defaultLimitMinutes);
     }
 
-    Component.onCompleted: desktopApps = AppSearchService.getVisibleApplications() || []
+    Component.onCompleted: desktopApps = AppSearchService.visibleApplications() || []
     Component.onDestruction: desktopApps = []
 
     ConfirmModal {

@@ -36,9 +36,9 @@ BasePill {
     property var activeDesktopEntry: null
     readonly property string coreIcon: AppSearchService.windowIcon(activeWindow?.appId, activeWindow)
     readonly property string liveAppId: activeWindow?.appId ?? ""
-    readonly property string liveAppName: liveAppId ? Paths.getAppName(liveAppId, activeDesktopEntry) : ""
+    readonly property string liveAppName: liveAppId ? Paths.appNameFor(liveAppId, activeDesktopEntry) : ""
     readonly property string liveTitle: activeWindow?.title ?? ""
-    readonly property string liveIconSource: liveAppId ? IconThemeService.bareIcon(coreIcon || Paths.getAppIcon(liveAppId, activeDesktopEntry)) : ""
+    readonly property string liveIconSource: liveAppId ? IconThemeService.bareIcon(coreIcon || Paths.appIconFor(liveAppId, activeDesktopEntry)) : ""
     readonly property bool liveIsDms: !!liveAppId && !coreIcon && Paths.isDmsAppId(liveAppId)
     readonly property bool liveIsSteam: !!liveAppId && Paths.isSteamApp(liveAppId)
     // Retain plain window fields atomically while sliding out after activeWindow turns null (e.g. empty niri workspace).

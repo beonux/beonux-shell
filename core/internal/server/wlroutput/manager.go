@@ -327,7 +327,7 @@ func (m *Manager) notifier() {
 		MinGap:   100 * time.Millisecond,
 		Stop:     m.stopChan,
 		Dirty:    m.dirty,
-		Snapshot: m.GetState,
+		Snapshot: m.State,
 		Changed:  stateChanged,
 		Broker:   &m.subscribers,
 	})

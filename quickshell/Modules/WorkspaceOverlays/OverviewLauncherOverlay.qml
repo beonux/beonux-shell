@@ -101,7 +101,7 @@ Scope {
                 id: overlayWindow
                 required property var modelData
 
-                readonly property real dpr: CompositorService.getScreenScale(screen)
+                readonly property real dpr: CompositorService.screenScaleFor(screen)
                 readonly property bool isActiveScreen: screen.name === overviewScope.activeOutput
                 readonly property bool shouldShowSpotlight: overviewScope.searchActive && screen.name === overviewScope.searchActiveScreen && !overviewScope.isClosing
                 readonly property bool isSpotlightScreen: screen.name === overviewScope.searchActiveScreen

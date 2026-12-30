@@ -93,7 +93,7 @@ function sunCoords(d) {
 
 // calculates sun position for a given date and latitude/longitude
 
-function getPosition(date, lat, lng) {
+function placeOfSun(date, lat, lng) {
 
     const lw  = rad * -lng,
         phi = rad * lat,
@@ -135,7 +135,7 @@ function hourAngle(h, phi, d) { return acos((sin(h) - sin(phi) * sin(d)) / (cos(
 function observerAngle(height) { return -2.076 * Math.sqrt(height) / 60; }
 
 // returns set time for the given sun altitude
-function getSetJ(h, lw, phi, dec, n, M, L) {
+function julianSunset(h, lw, phi, dec, n, M, L) {
 
     const w = hourAngle(h, phi, dec),
         a = approxTransit(w, lw, n);
@@ -146,7 +146,7 @@ function getSetJ(h, lw, phi, dec, n, M, L) {
 // calculates sun times for a given date, latitude/longitude, and, optionally,
 // the observer height (in meters) relative to the horizon
 
-function getTimes(date, lat, lng, height) {
+function sunTimesOn(date, lat, lng, height) {
 
     height = height || 0;
 
@@ -168,7 +168,7 @@ function getTimes(date, lat, lng, height) {
 
     for (const time of times) {
         const h0 = (time[0] + dh) * rad;
-        const Jset = getSetJ(h0, lw, phi, dec, n, M, L);
+        const Jset = julianSunset(h0, lw, phi, dec, n, M, L);
         const Jrise = Jnoon - (Jset - Jnoon);
 
         result[time[1]] = fromJulian(Jrise);
@@ -198,7 +198,7 @@ function moonCoords(d) { // geocentric ecliptic coordinates of the moon
     };
 }
 
-function getMoonPosition(date, lat, lng) {
+function moonPosition(date, lat, lng) {
 
     const lw = rad * -lng,
         phi = rad * lat,
@@ -222,7 +222,7 @@ function getMoonPosition(date, lat, lng) {
 // based on http://idlastro.gsfc.nasa.gov/ftp/pro/astro/mphase.pro formulas and
 // Chapter 48 of "Astronomical Algorithms" 2nd edition by Jean Meeus (Willmann-Bell, Richmond) 1998.
 
-function getMoonIllumination(date) {
+function moonIllumination(date) {
 
     const d = toDays(date || new Date()),
         s = sunCoords(d),

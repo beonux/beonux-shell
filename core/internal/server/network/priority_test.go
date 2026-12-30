@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestManager_SetConnectionPreference(t *testing.T) {
+func TestAnInvalidConnectionPreferenceIsRefused(t *testing.T) {
 	t.Run("invalid preference", func(t *testing.T) {
 		manager := &Manager{
 			state: &NetworkState{

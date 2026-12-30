@@ -58,7 +58,7 @@ func emergeInstallArgs(packages []string) []string {
 	return append(args, packages...)
 }
 
-func (g *GentooDistribution) getArchKeyword() string {
+func (g *GentooDistribution) archKeyword() string {
 	arch := runtime.GOARCH
 	switch arch {
 	case "amd64":
@@ -70,19 +70,19 @@ func (g *GentooDistribution) getArchKeyword() string {
 	}
 }
 
-func (g *GentooDistribution) GetID() string {
+func (g *GentooDistribution) ID() string {
 	return g.config.ID
 }
 
-func (g *GentooDistribution) GetColorHex() string {
+func (g *GentooDistribution) ColorHex() string {
 	return g.config.ColorHex
 }
 
-func (g *GentooDistribution) GetFamily() DistroFamily {
+func (g *GentooDistribution) Family() DistroFamily {
 	return g.config.Family
 }
 
-func (g *GentooDistribution) GetPackageManager() PackageManagerType {
+func (g *GentooDistribution) PackageManager() PackageManagerType {
 	return PackageManagerPortage
 }
 
@@ -154,12 +154,12 @@ func (g *GentooDistribution) packageInstalled(pkg string) bool {
 	return err == nil
 }
 
-func (g *GentooDistribution) GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping {
-	return g.GetPackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
+func (g *GentooDistribution) PackageMapping(wm deps.WindowManager) map[string]PackageMapping {
+	return g.PackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
 }
 
-func (g *GentooDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
-	archKeyword := g.getArchKeyword()
+func (g *GentooDistribution) PackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+	archKeyword := g.archKeyword()
 	packages := map[string]PackageMapping{
 		"git":                    {Name: "dev-vcs/git", Repository: RepoTypeSystem},
 		"kitty":                  {Name: "x11-terms/kitty", Repository: RepoTypeSystem, UseFlags: "X wayland"},
@@ -173,21 +173,21 @@ func (g *GentooDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		"mesa":          {Name: "media-libs/mesa", Repository: RepoTypeSystem, UseFlags: "opengl vulkan"},
 
 		"matugen":         {Name: "x11-misc/matugen", Repository: RepoTypeGURU, AcceptKeywords: archKeyword},
-		"dms (Dux Shell)": g.getDmsMapping(),
+		"dms (Dux Shell)": g.dmsMapping(),
 		"dux-search":      {Name: "dux-desktop/dux-search", Repository: RepoTypeGURU, AcceptKeywords: archKeyword},
 		"dux-files":       {Name: "dux-desktop/dux-files", Repository: RepoTypeGURU, AcceptKeywords: archKeyword},
 	}
 
 	switch wm {
 	case deps.WindowManagerHyprland:
-		packages["hyprland"] = g.getHyprlandMapping(variants["hyprland"])
-		packages["hyprctl"] = g.getHyprlandMapping(variants["hyprland"])
+		packages["hyprland"] = g.hyprlandMapping(variants["hyprland"])
+		packages["hyprctl"] = g.hyprlandMapping(variants["hyprland"])
 		packages["jq"] = PackageMapping{Name: "app-misc/jq", Repository: RepoTypeSystem}
 	case deps.WindowManagerNiri:
-		packages["niri"] = g.getNiriMapping(variants["niri"])
+		packages["niri"] = g.niriMapping(variants["niri"])
 		packages["xwayland-satellite"] = PackageMapping{Name: "gui-apps/xwayland-satellite", Repository: RepoTypeGURU, AcceptKeywords: archKeyword}
 	case deps.WindowManagerMango:
-		packages["mango"] = g.getMangoMapping(variants["mango"])
+		packages["mango"] = g.mangoMapping(variants["mango"])
 		packages["scenefx"] = PackageMapping{Name: "gui-libs/scenefx", Repository: RepoTypeGURU, AcceptKeywords: archKeyword}
 		packages["xwayland-satellite"] = PackageMapping{Name: "gui-apps/xwayland-satellite", Repository: RepoTypeGURU, AcceptKeywords: archKeyword}
 	}
@@ -195,23 +195,23 @@ func (g *GentooDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 	return packages
 }
 
-func (g *GentooDistribution) getDmsMapping() PackageMapping {
-	return PackageMapping{Name: "dux-desktop/dux-shell", Repository: RepoTypeGURU, AcceptKeywords: g.getArchKeyword()}
+func (g *GentooDistribution) dmsMapping() PackageMapping {
+	return PackageMapping{Name: "dux-desktop/dux-shell", Repository: RepoTypeGURU, AcceptKeywords: g.archKeyword()}
 }
 
-func (g *GentooDistribution) getHyprlandMapping(_ deps.PackageVariant) PackageMapping {
-	return PackageMapping{Name: "gui-wm/hyprland", Repository: RepoTypeSystem, UseFlags: "X", AcceptKeywords: g.getArchKeyword()}
+func (g *GentooDistribution) hyprlandMapping(_ deps.PackageVariant) PackageMapping {
+	return PackageMapping{Name: "gui-wm/hyprland", Repository: RepoTypeSystem, UseFlags: "X", AcceptKeywords: g.archKeyword()}
 }
 
-func (g *GentooDistribution) getNiriMapping(_ deps.PackageVariant) PackageMapping {
-	return PackageMapping{Name: "gui-wm/niri", Repository: RepoTypeGURU, UseFlags: "dbus screencast", AcceptKeywords: g.getArchKeyword()}
+func (g *GentooDistribution) niriMapping(_ deps.PackageVariant) PackageMapping {
+	return PackageMapping{Name: "gui-wm/niri", Repository: RepoTypeGURU, UseFlags: "dbus screencast", AcceptKeywords: g.archKeyword()}
 }
 
-func (g *GentooDistribution) getMangoMapping(_ deps.PackageVariant) PackageMapping {
-	return PackageMapping{Name: "gui-wm/mangowm", Repository: RepoTypeGURU, AcceptKeywords: g.getArchKeyword()}
+func (g *GentooDistribution) mangoMapping(_ deps.PackageVariant) PackageMapping {
+	return PackageMapping{Name: "gui-wm/mangowm", Repository: RepoTypeGURU, AcceptKeywords: g.archKeyword()}
 }
 
-func (g *GentooDistribution) getPrerequisites() []string {
+func (g *GentooDistribution) prerequisites() []string {
 	return []string{
 		"app-eselect/eselect-repository",
 		"dev-vcs/git",
@@ -246,7 +246,7 @@ func (g *GentooDistribution) setGlobalUseFlags(ctx context.Context, sudoPassword
 }
 
 func (g *GentooDistribution) InstallPrerequisites(ctx context.Context, sudoPassword string, progressChan chan<- InstallProgressMsg) error {
-	prerequisites := g.getPrerequisites()
+	prerequisites := g.prerequisites()
 	var missingPkgs []string
 
 	if !g.skipGlobalUseFlags {
@@ -460,7 +460,7 @@ func (g *GentooDistribution) categorizePackages(dependencies []deps.Dependency, 
 		variantMap[dep.Name] = dep.Variant
 	}
 
-	packageMap := g.GetPackageMappingWithVariants(wm, variantMap)
+	packageMap := g.PackageMappingWithVariants(wm, variantMap)
 
 	for _, dep := range dependencies {
 		if disabledFlags[dep.Name] {

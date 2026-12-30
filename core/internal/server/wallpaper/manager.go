@@ -58,7 +58,7 @@ func newManager(lastFires map[string]time.Time, persistFires func(map[string]tim
 		lastFires:     lastFires,
 		persistFires:  persistFires,
 	}
-	m.state = &State{Config: m.getConfig()}
+	m.state = &State{Config: m.currentConfig()}
 
 	m.wg.Add(1)
 	go m.schedulerLoop()
@@ -66,11 +66,11 @@ func newManager(lastFires map[string]time.Time, persistFires func(map[string]tim
 	return m
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	if m.state == nil {
-		return State{Config: m.getConfig()}
+		return State{Config: m.currentConfig()}
 	}
 	return *m.state
 }
@@ -153,7 +153,7 @@ func (m *Manager) schedulerLoop() {
 
 	for {
 		now := time.Now()
-		config := m.getConfig()
+		config := m.currentConfig()
 		active := activeSchedules(config)
 
 		for key := range schedules {
@@ -170,7 +170,7 @@ func (m *Manager) schedulerLoop() {
 				schedules[key] = s
 				if cfg.Mode == "time" {
 					last := m.lastFires[key]
-					prev, valid := prevDailyTime(now, cfg.Time)
+					prev, valid := previousDailyTime(now, cfg.Time)
 					switch {
 					case last.IsZero():
 						// First enable (or no history): seed instead of firing.
@@ -257,10 +257,10 @@ func (m *Manager) setState(config Config, next time.Time, seq uint64, target str
 }
 
 func (m *Manager) notifySubscribers() {
-	m.subscribers.Publish(m.GetState())
+	m.subscribers.Publish(m.State())
 }
 
-func (m *Manager) getConfig() Config {
+func (m *Manager) currentConfig() Config {
 	m.configMutex.RLock()
 	defer m.configMutex.RUnlock()
 	return m.config
@@ -304,7 +304,7 @@ func nextDailyTime(now time.Time, hhmm string) time.Time {
 	return next
 }
 
-func prevDailyTime(now time.Time, hhmm string) (time.Time, bool) {
+func previousDailyTime(now time.Time, hhmm string) (time.Time, bool) {
 	hour, minute, ok := parseHHMM(hhmm)
 	if !ok {
 		return time.Time{}, false

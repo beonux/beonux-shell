@@ -13,15 +13,15 @@ function functionSource(file, name) {
 }
 
 test("the lock IPC switch drops the lock demo keybind action and keeps the others", () => {
-    const getDmsActions = functionSource("../Services/KeybindsService.qml", "getDmsActions");
+    const dmsActionsFor = functionSource("../Services/KeybindsService.qml", "dmsActionsFor");
     const Actions = loadScript(new URL("../Common/KeybindActions.js", import.meta.url));
     for (const disableLockIpcUnlock of [false, true]) {
         const context = vm.createContext({ Actions, CompositorService: { isNiri: false, isHyprland: false }, AdminPolicy: { disableLockIpcUnlock } });
-        vm.runInContext(getDmsActions, context);
-        const ids = context.getDmsActions().map(action => action.id);
+        vm.runInContext(dmsActionsFor, context);
+        const ids = context.dmsActionsFor().map(action => action.id);
         assert.equal(ids.includes("spawn dms ipc call lock demo"), !disableLockIpcUnlock);
         assert.ok(ids.includes("spawn dms ipc call lock lock"));
-        assert.equal(ids.length, Actions.getDmsActions(false, false).length - (disableLockIpcUnlock ? 1 : 0));
+        assert.equal(ids.length, Actions.dmsActionsFor(false, false).length - (disableLockIpcUnlock ? 1 : 0));
     }
 });
 
@@ -143,7 +143,7 @@ test("managed settings win over every settings file, on the first load and on ea
         _parseError: false,
         frameEnabled: false,
         frameMode: "",
-        _getSettingsObjectFromFiles: () => JSON.parse(JSON.stringify(files)),
+        _settingsObjectFromFiles: () => JSON.parse(JSON.stringify(files)),
         _mergeSessionState() {},
         Qt: { callLater() {} },
         checkIconThemeDrift() {},
@@ -169,7 +169,7 @@ test("a save leaves managed keys out of the settings files, and a user's own val
     const context = settingsDataContext({
         AdminPolicy: { lockSettings: { lockBeforeSuspend: true, customPowerActionLock: "", batteryLockTimeout: 300 } },
         _settingsFilesPaths: [main, overlay],
-        _settingsFiles: new Map(Object.keys(fileSettings).map(path => [path, { getSettings: () => Object.assign({}, fileSettings[path]) }])),
+        _settingsFiles: new Map(Object.keys(fileSettings).map(path => [path, { settingsOfFile: () => Object.assign({}, fileSettings[path]) }])),
         defaultSettingsFile: { filePath: main }
     }, ["isManaged", "_splitSettingsByFile"]);
     const split = context._splitSettingsByFile({ configVersion: 42, lockBeforeSuspend: true, customPowerActionLock: "", batteryLockTimeout: 300, acLockTimeout: 120, fadeToLockEnabled: true, lockAtStartup: true });

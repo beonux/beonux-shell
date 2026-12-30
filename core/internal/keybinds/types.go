@@ -101,7 +101,7 @@ func (s *CheatSheet) SetMod(mod ModKey) {
 
 type Provider interface {
 	Name() string
-	GetCheatSheet() (*CheatSheet, error)
+	CheatSheet() (*CheatSheet, error)
 	ModKey() ModKey
 }
 

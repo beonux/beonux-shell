@@ -24,7 +24,7 @@ Item {
     property bool savingRuleOrder: false
     property var windowRules: []
     property var externalRules: []
-    property var activeWindows: getActiveWindows()
+    property var activeWindows: windowsOfActiveWorkspace()
     property string expandedExternalId: ""
     property string searchQuery: ""
     readonly property string normalizedQuery: searchQuery.trim().toLowerCase()
@@ -202,7 +202,7 @@ Item {
 
     signal rulesChanged
 
-    function getActiveWindows() {
+    function windowsOfActiveWorkspace() {
         const toplevels = ToplevelManager.toplevels?.values || [];
         return toplevels.map(t => ({
                     appId: t.appId || "",
@@ -213,7 +213,7 @@ Item {
     Connections {
         target: ToplevelManager.toplevels
         function onValuesChanged() {
-            root.activeWindows = root.getActiveWindows();
+            root.activeWindows = root.windowsOfActiveWorkspace();
         }
     }
 

@@ -56,7 +56,7 @@ func makeTestStatus() *tsapi.Status {
 	}
 }
 
-func TestConvertStatus_Running(t *testing.T) {
+func TestTailscaleRunningStatusBecomesAConnectedState(t *testing.T) {
 	status := makeTestStatus()
 	state := convertStatus(status)
 
@@ -85,7 +85,7 @@ func TestConvertStatus_Running(t *testing.T) {
 	assert.True(t, peer.Online)
 }
 
-func TestConvertStatus_NotRunning(t *testing.T) {
+func TestTailscaleStoppedStatusIsNotConnected(t *testing.T) {
 	status := &tsapi.Status{
 		BackendState: "Stopped",
 	}
@@ -96,7 +96,7 @@ func TestConvertStatus_NotRunning(t *testing.T) {
 	assert.Empty(t, state.Peers)
 }
 
-func TestConvertStatus_NilSelf(t *testing.T) {
+func TestTailscaleStatusWithoutSelfHasAnEmptySelf(t *testing.T) {
 	status := &tsapi.Status{
 		BackendState: "Running",
 	}
@@ -106,7 +106,7 @@ func TestConvertStatus_NilSelf(t *testing.T) {
 	assert.Equal(t, Peer{}, state.Self)
 }
 
-func TestConvertPeerStatus_HostnameFromDNS(t *testing.T) {
+func TestTailscalePeerHostnameComesFromItsDNSName(t *testing.T) {
 	// Hostname should always be derived from DNSName, not OS HostName
 	ps := &tsapi.PeerStatus{
 		HostName: "GL-MT6000",
@@ -118,7 +118,7 @@ func TestConvertPeerStatus_HostnameFromDNS(t *testing.T) {
 	assert.Equal(t, "gl-mt6000-2", peer.Hostname)
 }
 
-func TestConvertPeerStatus_FallbackToHostName(t *testing.T) {
+func TestTailscalePeerWithoutADNSNameUsesItsHostName(t *testing.T) {
 	// When DNSName is empty, fall back to OS HostName
 	ps := &tsapi.PeerStatus{
 		HostName: "my-device",
@@ -129,7 +129,7 @@ func TestConvertPeerStatus_FallbackToHostName(t *testing.T) {
 	assert.Equal(t, "my-device", peer.Hostname)
 }
 
-func TestPeerSorting(t *testing.T) {
+func TestTailscalePeersSortOnlineFirstThenByHostname(t *testing.T) {
 	status := &tsapi.Status{
 		BackendState: "Running",
 		Peer: map[string]*tsapi.PeerStatus{

@@ -30,7 +30,7 @@ Variants {
         const dockReservation = SettingsData.dockReservationForEdge(screen, edge);
         return barReservation + dockReservation + desktopEdgeInset;
     }
-    model: SettingsData.getFilteredScreens("wallpaper")
+    model: SettingsData.filteredScreens("wallpaper")
 
     PanelWindow {
         id: wallpaperWindow
@@ -133,7 +133,7 @@ Variants {
                 return "file://" + path.split('/').map(s => encodeURIComponent(s)).join('/');
             }
 
-            property string wallpaperSource: SessionData.getMonitorWallpaper(modelData.name) || ""
+            property string wallpaperSource: SessionData.monitorWallpaper(modelData.name) || ""
             readonly property bool isVideoSource: WallpaperFormats.isVideo(wallpaperSource)
             // A video drives the image pipeline below with its still frame.
             readonly property string resolvedSource: VideoWallpaperService.imageFor(wallpaperSource)
@@ -148,7 +148,7 @@ Variants {
             property bool contentReady: false
             property bool surfaceBounce: false
 
-            readonly property bool scrollingEnabled: SessionData.getMonitorWallpaperFillMode(modelData.name) === "Scrolling"
+            readonly property bool scrollingEnabled: SessionData.monitorWallpaperFillMode(modelData.name) === "Scrolling"
             property int currentWorkspaceIndex: 0
             property int totalWorkspaces: 1
             // Also requires the image to overflow on the compositor's scroll
@@ -161,7 +161,7 @@ Variants {
                 enabled: SessionData.perModeWallpaper
 
                 function onIsLightModeChanged() {
-                    const newSource = SessionData.getMonitorWallpaper(modelData.name) || "";
+                    const newSource = SessionData.monitorWallpaper(modelData.name) || "";
                     if (newSource !== root.wallpaperSource)
                         root.wallpaperSource = newSource;
                 }
@@ -190,14 +190,14 @@ Variants {
             onTransitionTypeChanged: actualTransitionType = WallpaperTransitions.pick(transitionType, SessionData.includedTransitions)
 
             property real transitionProgress: 0
-            readonly property string activeFillMode: SessionData.getMonitorWallpaperFillMode(modelData.name)
+            readonly property string activeFillMode: SessionData.monitorWallpaperFillMode(modelData.name)
             readonly property bool livePositionActive: {
                 SettingsUiState.liveWallpaperPosition;
                 SessionData.perMonitorWallpaper;
                 return SettingsUiState.isLiveWallpaperPositionFor(modelData.name, currentWallpaper.activePath);
             }
             readonly property bool editorWarm: SettingsUiState.wallpaperEditorActive && !root.effectiveScrolling && WallpaperPosition.supportsPosition(root.activeFillMode)
-            property real shaderFillMode: Theme.getFillMode(activeFillMode)
+            property real shaderFillMode: Theme.fillModeFor(activeFillMode)
             property bool _positionDirty: false
             property vector4d fillColor: Qt.vector4d(0, 0, 0, 1)
             property real edgeSmoothness: 0.1
@@ -437,7 +437,7 @@ Variants {
             }
 
             function _recheckScreenScale() {
-                const newScale = CompositorService.getScreenScale(modelData);
+                const newScale = CompositorService.screenScaleFor(modelData);
                 if (newScale !== root.screenScale) {
                     log.info("screen scale corrected for", modelData.name + ":", root.screenScale, "->", newScale);
                     root.screenScale = newScale;
@@ -768,7 +768,7 @@ Variants {
                 transitionAnimation.stop();
                 root.transitionProgress = 0.0;
                 root.effectActive = false;
-                root.screenScale = CompositorService.getScreenScale(modelData);
+                root.screenScale = CompositorService.screenScaleFor(modelData);
                 nextWallpaper.source = "";
                 resetScrollState();
                 if (!newSource) {
@@ -835,7 +835,7 @@ Variants {
                     root.changePending = false;
                     return;
                 }
-                root.screenScale = CompositorService.getScreenScale(modelData);
+                root.screenScale = CompositorService.screenScaleFor(modelData);
                 if (ConfigProfileService.switching) {
                     setWallpaperImmediate(newPath);
                     return;
@@ -870,7 +870,7 @@ Variants {
                     return;
                 }
 
-                root.transitionParams = WallpaperTransitions.params(root.actualTransitionType);
+                root.transitionParams = WallpaperTransitions.transitionParametersFor(root.actualTransitionType);
                 positionFreezeTimer.stop();
                 root._positionDirty = false;
 
@@ -904,7 +904,7 @@ Variants {
 
             QtObject {
                 id: imageMetrics
-                readonly property var _cachedDims: root.currentSource ? SessionData.getWallpaperDimensions(root.currentSource) : null
+                readonly property var _cachedDims: root.currentSource ? SessionData.wallpaperDimensions(root.currentSource) : null
                 readonly property real nativeWidth: currentWallpaper.hasNativeSize ? currentWallpaper.nativeWidth : (_cachedDims?.width ?? 0)
                 readonly property real nativeHeight: currentWallpaper.hasNativeSize ? currentWallpaper.nativeHeight : (_cachedDims?.height ?? 0)
                 readonly property bool ready: nativeWidth > 0 && nativeHeight > 0
@@ -942,7 +942,7 @@ Variants {
                     SessionData.wallpaperPositions;
                     SettingsUiState.liveWallpaperPosition;
                     SessionData.perMonitorWallpaper;
-                    return SettingsUiState.getLiveWallpaperPosition(modelData.name, activePath);
+                    return SettingsUiState.liveWallpaperPositionFor(modelData.name, activePath);
                 }
 
                 anchors.fill: parent
@@ -1012,7 +1012,7 @@ Variants {
                 readonly property var wallpaperPos: {
                     SessionData.wallpaperPositions;
                     SessionData.perMonitorWallpaper;
-                    return SessionData.getWallpaperPosition(modelData.name, nextPath);
+                    return SessionData.wallpaperPositionFor(modelData.name, nextPath);
                 }
 
                 anchors.fill: parent
@@ -1241,7 +1241,7 @@ Variants {
                 Binding {
                     target: videoLoader.item
                     property: "fillMode"
-                    value: SessionData.getMonitorWallpaperFillMode(modelData.name)
+                    value: SessionData.monitorWallpaperFillMode(modelData.name)
                     when: videoLoader.item !== null
                 }
 

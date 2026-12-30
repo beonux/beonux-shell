@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestUncoveredOutputs(t *testing.T) {
+func TestOnlyRealOutputsWithoutBacklightOrDDCAreUncovered(t *testing.T) {
 	tests := []struct {
 		name         string
 		outputs      []string
@@ -33,7 +33,7 @@ func TestUncoveredOutputs(t *testing.T) {
 	}
 }
 
-func TestTakenOverOutputs(t *testing.T) {
+func TestADimmedOutputIsTakenOverOnceHardwareCoversIt(t *testing.T) {
 	dimmed := map[string]int{"DP-1": 40}
 	tests := []struct {
 		name      string

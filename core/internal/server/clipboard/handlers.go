@@ -88,11 +88,11 @@ func HandleRequest(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 }
 
 func handleGetState(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	conn.Respond(req.ID, m.GetState())
+	conn.Respond(req.ID, m.State())
 }
 
 func handleGetHistory(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	conn.Respond(req.ID, m.GetHistory())
+	conn.Respond(req.ID, m.History())
 }
 
 func handleGetEntry(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
@@ -102,7 +102,7 @@ func handleGetEntry(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 		return
 	}
 
-	entry, err := m.GetEntry(uint64(id))
+	entry, err := m.Entry(uint64(id))
 	if err != nil {
 		if errors.Is(err, errEntryNotFound) {
 			conn.Respond[any](req.ID, nil)
@@ -227,7 +227,7 @@ func handleExportEntryFile(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 		return
 	}
 
-	entry, err := m.GetEntry(uint64(id))
+	entry, err := m.Entry(uint64(id))
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -286,12 +286,12 @@ func handleExportEntryFile(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 
 func handleGetEntries(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 	var ids []uint64
-	if err := decodeParam(req, "ids", &ids); err != nil {
+	if err := decodeParameter(req, "ids", &ids); err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
 
-	entries, err := m.GetEntries(ids)
+	entries, err := m.Entries(ids)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -302,7 +302,7 @@ func handleGetEntries(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 
 func handleImport(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 	var entries []ImportEntry
-	if err := decodeParam(req, "entries", &entries); err != nil {
+	if err := decodeParameter(req, "entries", &entries); err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
@@ -316,7 +316,7 @@ func handleImport(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 	conn.Respond(req.ID, map[string]int{"imported": imported})
 }
 
-func decodeParam(req ipc.Request, name string, out any) error {
+func decodeParameter(req ipc.Request, name string, out any) error {
 	raw, ok := params.Any(req.Params, name)
 	if !ok {
 		return fmt.Errorf("missing '%s' parameter", name)
@@ -414,7 +414,7 @@ func toEntryID(value any) (uint64, error) {
 }
 
 func handleDeleteMatching(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	deleted, err := m.DeleteMatching(searchParams(req))
+	deleted, err := m.DeleteMatching(searchParameters(req))
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -452,7 +452,7 @@ func handleCopyEntry(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 		return
 	}
 
-	entry, err := m.GetEntry(uint64(id))
+	entry, err := m.Entry(uint64(id))
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
@@ -531,10 +531,10 @@ func handleSubscribe(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 }
 
 func handleSearch(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	conn.Respond(req.ID, m.Search(searchParams(req)))
+	conn.Respond(req.ID, m.Search(searchParameters(req)))
 }
 
-func searchParams(req ipc.Request) SearchParams {
+func searchParameters(req ipc.Request) SearchParams {
 	p := SearchParams{
 		Query:    params.StringOpt(req.Params, "query", ""),
 		MimeType: params.StringOpt(req.Params, "mimeType", ""),
@@ -613,12 +613,12 @@ func handleUnpinEntry(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 }
 
 func handleGetPinnedEntries(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	pinned := m.GetPinnedEntries()
+	pinned := m.PinnedEntries()
 	conn.Respond(req.ID, pinned)
 }
 
 func handleGetPinnedCount(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
-	count := m.GetPinnedCount()
+	count := m.PinnedCount()
 	conn.Respond(req.ID, map[string]int{"count": count})
 }
 

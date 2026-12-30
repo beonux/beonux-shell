@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/mock"
 )
 
-func TestManager_SetBrightness_LogindSuccess(t *testing.T) {
+func TestBrightnessIsSetThroughLogindWithoutWritingSysfs(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	backlightDir := filepath.Join(tmpDir, "backlight", "test_backlight")
@@ -82,7 +82,7 @@ func TestManager_SetBrightness_LogindSuccess(t *testing.T) {
 	}
 }
 
-func TestManager_SetBrightness_LogindFailsFallbackToSysfs(t *testing.T) {
+func TestBrightnessFallsBackToSysfsWhenLogindFails(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	backlightDir := filepath.Join(tmpDir, "backlight", "test_backlight")
@@ -154,7 +154,7 @@ func TestManager_SetBrightness_LogindFailsFallbackToSysfs(t *testing.T) {
 	}
 }
 
-func TestManager_SetBrightness_NoLogind(t *testing.T) {
+func TestBrightnessIsWrittenToSysfsWithoutLogind(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	backlightDir := filepath.Join(tmpDir, "backlight", "test_backlight")

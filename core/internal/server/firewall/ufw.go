@@ -206,18 +206,18 @@ func (b *ufwBackend) Unlock() error {
 	return nil
 }
 
-func ufwSpecParams(spec RuleSpec) map[string]any {
+func ufwRuleValues(spec RuleSpec) map[string]any {
 	return map[string]any{
 		"kind": spec.Kind, "action": spec.Action, "target": spec.Target, "proto": spec.Proto, "source": spec.Source, "name": spec.Name,
 	}
 }
 
 func (b *ufwBackend) AddRule(_ string, spec RuleSpec) error {
-	return b.call("rule.add", ufwSpecParams(spec), nil)
+	return b.call("rule.add", ufwRuleValues(spec), nil)
 }
 
 func (b *ufwBackend) UpdateRule(_, id string, spec RuleSpec) error {
-	params := ufwSpecParams(spec)
+	params := ufwRuleValues(spec)
 	params["id"] = id
 	return b.call("rule.update", params, nil)
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/windowrules"
 )
 
-func TestParseMangoWindowRuleLineSplitsFields(t *testing.T) {
+func TestAMangoWindowRuleLineSplitsIntoFields(t *testing.T) {
 	for _, line := range []string{
 		"app_id:firefox,title:Gmail,is_floating:1,tags:2,monitor:HDMI-A-1",
 		"app_id: firefox , title:Gmail,is_floating:1,tags:2,monitor:HDMI-A-1",
@@ -24,7 +24,7 @@ func TestParseMangoWindowRuleLineSplitsFields(t *testing.T) {
 	}
 }
 
-func TestMangoRulesWrittenInSnakeCase(t *testing.T) {
+func TestMangoRulesAreWrittenAndReadInSnakeCase(t *testing.T) {
 	floating := true
 	rule := windowrules.WindowRule{MatchCriteria: windowrules.MatchCriteria{AppID: "discord"}, Actions: windowrules.Actions{OpenFloating: &floating, NoAnim: &floating}}
 	if got, want := formatMangoRule(rule), "window_rule=app_id:discord,is_floating:1,no_animation:1"; got != want {
@@ -41,7 +41,7 @@ func TestMangoRulesWrittenInSnakeCase(t *testing.T) {
 	}
 }
 
-func TestConvertMangoRulesToWindowRules(t *testing.T) {
+func TestMangoRuleFieldsBecomeWindowRuleMatchAndActions(t *testing.T) {
 	mangoRules := []MangoWindowRule{
 		{Source: "config.conf", Fields: parseMangoWindowRuleLine("app_id:discord,tags:9,is_floating:1,no_blur:1")},
 	}
@@ -64,7 +64,7 @@ func TestConvertMangoRulesToWindowRules(t *testing.T) {
 	}
 }
 
-func TestMangoSetAndLoadRoundTrip(t *testing.T) {
+func TestAMangoRuleCanBeSavedLoadedAndRemoved(t *testing.T) {
 	tmpDir := t.TempDir()
 	provider := NewMangoWritableProvider(tmpDir)
 
@@ -162,7 +162,7 @@ func TestMangoRuleSaveKeepsUnmodeledFieldsAndOnceRules(t *testing.T) {
 	}
 }
 
-func TestParseMangoWindowRulesReadsConfigToml(t *testing.T) {
+func TestMangoWindowRulesAreReadFromConfigToml(t *testing.T) {
 	dir := t.TempDir()
 	toml := `window_rule = "app_id:mpv,is_floating:1"
 [[rule.window_rule]]
@@ -191,7 +191,7 @@ source = "./dms/windowrules.conf"
 	}
 }
 
-func TestParseMangoWindowRulesExpandsMainConfigVars(t *testing.T) {
+func TestMangoWindowRulesExpandVariablesFromTheMainConfig(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(dir, "dms"), 0o755); err != nil {
 		t.Fatal(err)
@@ -215,7 +215,7 @@ func TestParseMangoWindowRulesExpandsMainConfigVars(t *testing.T) {
 	}
 }
 
-func TestMangoDMSRulesIncludedResolvesLikeMango(t *testing.T) {
+func TestMangoDMSRulesIncludeResolvesPathsLikeMango(t *testing.T) {
 	dir := t.TempDir()
 	for source, want := range map[string]bool{"./dms/windowrules.conf": true, "dms/windowrules.conf": false, "./other/dms/windowrules.conf": false} {
 		if err := os.WriteFile(filepath.Join(dir, "config.conf"), []byte("source="+source+"\n"), 0o644); err != nil {
@@ -227,7 +227,7 @@ func TestMangoDMSRulesIncludedResolvesLikeMango(t *testing.T) {
 	}
 }
 
-func TestParseMangoWindowRulesFollowsMangoOrder(t *testing.T) {
+func TestMangoWindowRulesAreReadInMangoOrder(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(dir, "dms"), 0o755); err != nil {
 		t.Fatal(err)
@@ -257,7 +257,7 @@ func TestParseMangoWindowRulesFollowsMangoOrder(t *testing.T) {
 	}
 }
 
-func TestParseMangoWindowRulesRereadsRepeatedSources(t *testing.T) {
+func TestMangoWindowRulesRereadARepeatedSource(t *testing.T) {
 	dir := t.TempDir()
 	files := map[string]string{
 		"config.conf": "var=app,firefox\nvar=next,mpv\nsource=./vars.conf\nvar=next,firefox\nsource=./vars.conf\nwindow_rule=app_id:$app,is_floating:1\n",

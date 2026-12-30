@@ -19,6 +19,8 @@ DContextMenu {
     signal clearRequested
 
     minMenuWidth: NotificationMetrics.menuWidth
+    // Beonux: the person opened this menu, so the arrows, Return and Escape are for it until it closes.
+    keyboardNavigable: !durations.openState
     onOpenStateChanged: {
         if (!openState) {
             durations.hide();
@@ -45,7 +47,7 @@ DContextMenu {
             {
                 type: "item",
                 icon: "notifications_off",
-                text: I18n.tr("Mute Popups", "notification rule action option"),
+                text: I18n.tr("Mute popups", "notification rule action option"),
                 trailingIcon: I18n.isRtl ? "chevron_left" : "chevron_right",
                 keepOpen: true,
                 action: () => openDurations()
@@ -134,8 +136,7 @@ DContextMenu {
 
         transientSurfaceTracker: root.transientSurfaceTracker
         minMenuWidth: NotificationMetrics.menuWidth
-        // Keyboard focus only while the custom fields are open, so the plain menu never steals it.
-        keyboardNavigable: customOpen
+        keyboardNavigable: true
         // Its fullscreen backdrop covers the main menu, so any dismissal closes both.
         onOpenStateChanged: {
             if (!openState) {

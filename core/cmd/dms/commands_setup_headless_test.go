@@ -9,7 +9,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/config"
 )
 
-func TestSetupHeadlessStockBindsOnKeptNiriConfig(t *testing.T) {
+func TestHeadlessSetupReplacesNiriBindsAndKeepsTheConfig(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("TERMINAL", "kitty")

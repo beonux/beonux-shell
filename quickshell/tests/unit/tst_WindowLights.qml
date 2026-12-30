@@ -53,7 +53,7 @@ Item {
             return item;
         }
 
-        function test_order_and_colours() {
+        function test_orderAndColours() {
             const close = button("closeWindow");
             const hide = button("hideWindow");
             const maximize = button("maximizeWindow");
@@ -63,7 +63,7 @@ Item {
             compare(maximize.dotColor, "#5ad08f");
         }
 
-        function test_each_asks_for_its_own_action() {
+        function test_eachAsksForItsOwnAction() {
             mouseClick(button("closeWindow"));
             compare([closeSpy.count, hideSpy.count, maximizeSpy.count], [1, 0, 0]);
             mouseClick(button("hideWindow"));
@@ -72,7 +72,7 @@ Item {
             compare([closeSpy.count, hideSpy.count, maximizeSpy.count], [1, 1, 1]);
         }
 
-        function test_keyboard() {
+        function test_theKeyboardReachesEachButton() {
             button("closeWindow").forceActiveFocus(Qt.TabFocusReason);
             verify(button("closeWindow").visualFocus);
             keyClick(Qt.Key_Tab);
@@ -82,7 +82,7 @@ Item {
         }
 
         // Colour alone must not carry the meaning.
-        function test_names_and_signs() {
+        function test_namesAndSigns() {
             compare(button("closeWindow").Accessible.name, "Close");
             compare(button("hideWindow").Accessible.name, "Hide");
             compare(button("maximizeWindow").Accessible.name, "Maximize");
@@ -94,7 +94,7 @@ Item {
             mouseMove(lights.parent, 190, 55);
         }
 
-        function test_grey_when_another_window_is_in_use() {
+        function test_greyWhenAnotherWindowIsInUse() {
             lights.windowActive = false;
             mouseMove(lights.parent, 190, 55);
             tryCompare(button("closeWindow"), "dotColor", "#404050");

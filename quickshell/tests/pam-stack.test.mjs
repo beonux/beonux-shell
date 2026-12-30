@@ -128,5 +128,5 @@ test("a locked account says so, with the minutes that are left", () => {
         assert.equal(pam.lockedMinutes(other), -1);
     const dialog = readFileSync(new URL("../Modals/PolkitAuthContent.qml", import.meta.url), "utf8");
     assert.match(dialog, /text: root\.systemMessage/);
-    assert.match(dialog, /labelText: root\.inputPromptLabel \|\| I18n\.tr\("Password"\)/);
+    assert.match(dialog, /labelText: root\.inputPromptLabel \|\| root\.passwordLabel/);
 });

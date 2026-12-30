@@ -44,6 +44,7 @@ QtObject {
         }
     ]
 
+    // Name asked for by plugins
     function getItems(query) {
         const lowerQuery = query ? query.toLowerCase().trim() : "";
 
@@ -82,6 +83,7 @@ QtObject {
         }
     }
 
+    // Name asked for by plugins
     function getContextMenuActions(item) {
         if (!item)
             return [];

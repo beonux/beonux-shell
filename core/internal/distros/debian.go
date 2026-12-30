@@ -38,19 +38,19 @@ func NewDebianDistribution(config DistroConfig, logChan chan<- string) *DebianDi
 	}
 }
 
-func (d *DebianDistribution) GetID() string {
+func (d *DebianDistribution) ID() string {
 	return d.config.ID
 }
 
-func (d *DebianDistribution) GetColorHex() string {
+func (d *DebianDistribution) ColorHex() string {
 	return d.config.ColorHex
 }
 
-func (d *DebianDistribution) GetFamily() DistroFamily {
+func (d *DebianDistribution) Family() DistroFamily {
 	return d.config.Family
 }
 
-func (d *DebianDistribution) GetPackageManager() PackageManagerType {
+func (d *DebianDistribution) PackageManager() PackageManagerType {
 	return PackageManagerAPT
 }
 
@@ -140,11 +140,11 @@ func debianRepoArchitecture(arch string) string {
 	}
 }
 
-func (d *DebianDistribution) GetPackageMapping(wm deps.WindowManager) map[string]PackageMapping {
-	return d.GetPackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
+func (d *DebianDistribution) PackageMapping(wm deps.WindowManager) map[string]PackageMapping {
+	return d.PackageMappingWithVariants(wm, make(map[string]deps.PackageVariant))
 }
 
-func (d *DebianDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+func (d *DebianDistribution) PackageMappingWithVariants(wm deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
 	if d.isPika() {
 		return d.pikaPackageMapping(wm, variants)
 	}
@@ -157,7 +157,7 @@ func (d *DebianDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		"accountsservice":        {Name: "accountsservice", Repository: RepoTypeSystem},
 
 		// DMS packages from OBS with variant support
-		"dms (Dux Shell)": d.getDmsMapping(variants["dms (Dux Shell)"]),
+		"dms (Dux Shell)": d.dmsMapping(variants["dms (Dux Shell)"]),
 		"dux-qt-runtime":  variantMapping("libdux-qt-runtime0", variants["dux-qt-runtime"], RepoTypeOBS, obsDeps),
 		"dux-greeter":     variantMapping("dux-greeter", variants["dux-greeter"], RepoTypeOBS, obsDeps),
 		"matugen":         {Name: "matugen", Repository: RepoTypeOBS, RepoURL: obsDeps},
@@ -169,28 +169,28 @@ func (d *DebianDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 
 	if wm == deps.WindowManagerNiri {
 		niriVariant := variants["niri"]
-		packages["niri"] = d.getNiriMapping(niriVariant)
-		packages["xwayland-satellite"] = d.getXwaylandSatelliteMapping(niriVariant)
+		packages["niri"] = d.niriMapping(niriVariant)
+		packages["xwayland-satellite"] = d.xwaylandSatelliteMapping(niriVariant)
 	}
 
 	return packages
 }
 
-func (d *DebianDistribution) getDmsMapping(variant deps.PackageVariant) PackageMapping {
+func (d *DebianDistribution) dmsMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dms-git", Repository: RepoTypeOBS, RepoURL: obsDMSGit}
 	}
 	return PackageMapping{Name: "dms", Repository: RepoTypeOBS, RepoURL: obsDMS}
 }
 
-func (d *DebianDistribution) getNiriMapping(variant deps.PackageVariant) PackageMapping {
+func (d *DebianDistribution) niriMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "niri-git", Repository: RepoTypeOBS, RepoURL: obsDeps}
 	}
 	return PackageMapping{Name: "niri", Repository: RepoTypeOBS, RepoURL: obsDeps}
 }
 
-func (d *DebianDistribution) getXwaylandSatelliteMapping(variant deps.PackageVariant) PackageMapping {
+func (d *DebianDistribution) xwaylandSatelliteMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "xwayland-satellite-git", Repository: RepoTypeOBS, RepoURL: obsDeps}
 	}
@@ -382,7 +382,7 @@ func (d *DebianDistribution) categorizePackages(dependencies []deps.Dependency, 
 		variantMap[dep.Name] = dep.Variant
 	}
 
-	packageMap := d.GetPackageMappingWithVariants(wm, variantMap)
+	packageMap := d.PackageMappingWithVariants(wm, variantMap)
 
 	for _, dep := range dependencies {
 		if disabledFlags[dep.Name] {
@@ -465,7 +465,7 @@ func (d *DebianDistribution) ApplyRepoMoves(ctx context.Context, moves []RepoMov
 }
 
 func (d *DebianDistribution) RepoMoveCommands(moves []RepoMove) []string {
-	osInfo, err := GetOSInfo()
+	osInfo, err := ReadOSInfo()
 	if err != nil {
 		osInfo = &OSInfo{}
 	}
@@ -501,7 +501,7 @@ func debianRepoMoveCommands(moves []RepoMove, sources []aptSource, renames []str
 func (d *DebianDistribution) enableOBSRepos(ctx context.Context, obsPkgs []PackageMapping, sudoPassword string, progressChan chan<- InstallProgressMsg) error {
 	enabledRepos := make(map[string]bool)
 
-	osInfo, err := GetOSInfo()
+	osInfo, err := ReadOSInfo()
 	if err != nil {
 		return fmt.Errorf("failed to get OS info: %w", err)
 	}

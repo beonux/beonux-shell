@@ -19,7 +19,7 @@ Item {
         excludeEditor.value = "";
     }
 
-    Component.onCompleted: desktopApps = AppSearchService.getVisibleApplications() || []
+    Component.onCompleted: desktopApps = AppSearchService.visibleApplications() || []
     Component.onDestruction: desktopApps = []
 
     component StatusTile: Rectangle {

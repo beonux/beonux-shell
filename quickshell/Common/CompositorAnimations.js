@@ -164,7 +164,7 @@ function slowdownOf(settings) {
     return Math.round(clamp(v, SLOWDOWN_MIN, SLOWDOWN_MAX) * 100) / 100;
 }
 
-function num(v, decimals) {
+function roundedTo(v, decimals) {
     const f = Math.pow(10, decimals);
     return String(Math.round(v * f) / f);
 }
@@ -265,7 +265,7 @@ var NIRI_PRESETS = {
 };
 
 function formatFloat(v) {
-    const s = num(v, 2);
+    const s = roundedTo(v, 2);
     return s.indexOf(".") >= 0 ? s : s + ".0";
 }
 
@@ -469,9 +469,9 @@ function generateHyprland(preset, overrides, slowdown) {
     for (const c of used) {
         const v = curves[c];
         if (Array.isArray(v))
-            out += "hl.curve(\"dms_" + c + "\", { type = \"bezier\", points = { { " + num(v[0], 2) + ", " + num(v[1], 2) + " }, { " + num(v[2], 2) + ", " + num(v[3], 2) + " } } })\n";
+            out += "hl.curve(\"dms_" + c + "\", { type = \"bezier\", points = { { " + roundedTo(v[0], 2) + ", " + roundedTo(v[1], 2) + " }, { " + roundedTo(v[2], 2) + ", " + roundedTo(v[3], 2) + " } } })\n";
         else
-            out += "hl.curve(\"dms_" + c + "\", { type = \"spring\", mass = 1, stiffness = " + num(v.stiffness / (slowdown * slowdown), 4) + ", dampening = " + num(v.damping / slowdown, 4) + " })\n";
+            out += "hl.curve(\"dms_" + c + "\", { type = \"spring\", mass = 1, stiffness = " + roundedTo(v.stiffness / (slowdown * slowdown), 4) + ", dampening = " + roundedTo(v.damping / slowdown, 4) + " })\n";
     }
     out += "\n";
 
@@ -480,7 +480,7 @@ function generateHyprland(preset, overrides, slowdown) {
         const n = nodes[name];
         const ms = clamp(Math.round(n.ms * slowdown), 10, 10000);
         const kind = Array.isArray(curves[n.curve]) ? "bezier" : "spring";
-        out += "hl.animation({ leaf = \"" + name + "\", enabled = true, speed = " + num(ms / 100, 2) + ", " + kind + " = \"dms_" + n.curve + "\"" + (n.style ? ", style = \"" + n.style + "\"" : "") + " })\n";
+        out += "hl.animation({ leaf = \"" + name + "\", enabled = true, speed = " + roundedTo(ms / 100, 2) + ", " + kind + " = \"dms_" + n.curve + "\"" + (n.style ? ", style = \"" + n.style + "\"" : "") + " })\n";
     }
     // Gradient-rotation loops are off upstream and redraw every frame while on; 0.55 rejects the 0.56 leaves
     out += "hl.animation({ leaf = \"borderangle\", enabled = false })\n";
@@ -598,9 +598,9 @@ function generateMango(preset, overrides, slowdown) {
         const v = values[key];
         let text = v;
         if (Array.isArray(v))
-            text = v.map(x => num(x, 2)).join(",");
+            text = v.map(x => roundedTo(x, 2)).join(",");
         else if (typeof v === "number")
-            text = num(v, 2);
+            text = roundedTo(v, 2);
         out += key + "=" + text + "\n";
     }
     return out;

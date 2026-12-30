@@ -119,7 +119,7 @@ Singleton {
             return false;
         if (target === "")
             return SessionData.wallpaperCyclingEnabled && SessionData.wallpaperCyclingMode === "time";
-        const settings = SessionData.getMonitorCyclingSettings(target);
+        const settings = SessionData.monitorCyclingSettingsFor(target);
         return settings.enabled && settings.mode === "time";
     }
 
@@ -148,8 +148,8 @@ Singleton {
             var screens = Quickshell.screens;
             for (var i = 0; i < screens.length; i++) {
                 var name = screens[i].name;
-                var s = SessionData.getMonitorCyclingSettings(name);
-                var wp = SessionData.getMonitorWallpaper(name);
+                var s = SessionData.monitorCyclingSettingsFor(name);
+                var wp = SessionData.monitorWallpaper(name);
                 monitors[name] = {
                     "enabled": !!(s.enabled && wp && !wp.startsWith("#")),
                     "mode": s.mode || "interval",
@@ -196,11 +196,11 @@ Singleton {
     }
 
     function cycle(screenName, wallpaperPath, goToPrevious) {
-        const currentWallpaper = wallpaperPath || (screenName ? SessionData.getMonitorWallpaper(screenName) : SessionData.wallpaperPath);
+        const currentWallpaper = wallpaperPath || (screenName ? SessionData.monitorWallpaper(screenName) : SessionData.wallpaperPath);
         if (!currentWallpaper || currentWallpaper.startsWith("#"))
             return;
 
-        const explicit = screenName ? SessionData.getMonitorCyclingSettings(screenName).folderPath : SessionData.wallpaperCyclingFolderPath;
+        const explicit = screenName ? SessionData.monitorCyclingSettingsFor(screenName).folderPath : SessionData.wallpaperCyclingFolderPath;
         const explicitHolds = explicit && currentWallpaper.startsWith(explicit + "/");
         if (explicitHolds || !WallpaperLibraryService.enabled) {
             cycleDirectory(currentWallpaper, screenName, goToPrevious);
@@ -222,7 +222,7 @@ Singleton {
         let recursive = false;
 
         if (screenName) {
-            const monitorSettings = SessionData.getMonitorCyclingSettings(screenName);
+            const monitorSettings = SessionData.monitorCyclingSettingsFor(screenName);
             recursive = !!monitorSettings.recursive;
             if (monitorSettings.folderPath && currentWallpaper.startsWith(monitorSettings.folderPath + "/")) {
                 wallpaperDir = monitorSettings.folderPath;
@@ -256,7 +256,7 @@ Singleton {
         cycle(screenName, wallpaperPath, false);
     }
 
-    function cycleToPrevWallpaper(screenName, wallpaperPath) {
+    function cycleToPreviousWallpaper(screenName, wallpaperPath) {
         cycle(screenName, wallpaperPath, true);
     }
 
@@ -267,7 +267,7 @@ Singleton {
         let recursive = false;
         if (screenName) {
             SessionData.setMonitorCyclingFolderPath(screenName, folderPath);
-            recursive = !!SessionData.getMonitorCyclingSettings(screenName).recursive;
+            recursive = !!SessionData.monitorCyclingSettingsFor(screenName).recursive;
         } else {
             SessionData.wallpaperCyclingFolderPath = folderPath;
             SessionData.saveSettings();
@@ -295,7 +295,7 @@ Singleton {
         if (!serverSchedulingAvailable)
             return false;
         if (SessionData.perMonitorWallpaper) {
-            const settings = SessionData.getMonitorCyclingSettings(screenName);
+            const settings = SessionData.monitorCyclingSettingsFor(screenName);
             return !!(settings.enabled && settings.videoEnd);
         }
         return SessionData.wallpaperCyclingEnabled && SessionData.wallpaperCyclingVideoEnd;
@@ -325,28 +325,28 @@ Singleton {
         resetScheduleAfterManual();
     }
 
-    function cyclePrevManually() {
+    function cyclePreviousManually() {
         if (!SessionData.wallpaperPath)
             return;
-        cycleToPrevWallpaper();
+        cycleToPreviousWallpaper();
         resetScheduleAfterManual();
     }
 
     function cycleNextForMonitor(screenName) {
         if (!screenName)
             return;
-        var currentWallpaper = SessionData.getMonitorWallpaper(screenName);
+        var currentWallpaper = SessionData.monitorWallpaper(screenName);
         if (currentWallpaper) {
             cycleToNextWallpaper(screenName, currentWallpaper);
         }
     }
 
-    function cyclePrevForMonitor(screenName) {
+    function cyclePreviousForMonitor(screenName) {
         if (!screenName)
             return;
-        var currentWallpaper = SessionData.getMonitorWallpaper(screenName);
+        var currentWallpaper = SessionData.monitorWallpaper(screenName);
         if (currentWallpaper) {
-            cycleToPrevWallpaper(screenName, currentWallpaper);
+            cycleToPreviousWallpaper(screenName, currentWallpaper);
         }
     }
 
@@ -376,7 +376,7 @@ Singleton {
 
         let isRandom = false;
         if (targetScreenName) {
-            isRandom = !!SessionData.getMonitorCyclingSettings(targetScreenName).random;
+            isRandom = !!SessionData.monitorCyclingSettingsFor(targetScreenName).random;
         } else {
             isRandom = !!SessionData.wallpaperCyclingRandom;
         }
@@ -415,10 +415,10 @@ Singleton {
             return;
         const targets = SessionData.perMonitorWallpaper ? Quickshell.screens.map(s => s.name) : [""];
         for (const screenName of targets) {
-            const currentWallpaper = screenName ? SessionData.getMonitorWallpaper(screenName) : SessionData.wallpaperPath;
+            const currentWallpaper = screenName ? SessionData.monitorWallpaper(screenName) : SessionData.wallpaperPath;
             if (!currentWallpaper || currentWallpaper.startsWith("#"))
                 continue;
-            const explicit = screenName ? SessionData.getMonitorCyclingSettings(screenName).folderPath : SessionData.wallpaperCyclingFolderPath;
+            const explicit = screenName ? SessionData.monitorCyclingSettingsFor(screenName).folderPath : SessionData.wallpaperCyclingFolderPath;
             if (explicit && currentWallpaper.startsWith(explicit + "/"))
                 continue;
             fn(screenName, currentWallpaper);
@@ -541,6 +541,7 @@ Singleton {
             }
         }
 
+        // Name asked for by the command line
         function prev(): string {
             if (SessionData.perMonitorWallpaper) {
                 return "ERROR: Per-monitor mode enabled. Use prevFor(screenName) instead.";
@@ -551,18 +552,19 @@ Singleton {
             }
 
             try {
-                root.cyclePrevManually();
+                root.cyclePreviousManually();
                 return "SUCCESS: Cycling to previous wallpaper";
             } catch (e) {
                 return "ERROR: Failed to cycle wallpaper: " + e.toString();
             }
         }
 
+        // Name asked for by the command line
         function getFor(screenName: string): string {
             if (!screenName) {
                 return "ERROR: No screen name provided";
             }
-            return SessionData.getMonitorWallpaper(screenName) || "";
+            return SessionData.monitorWallpaper(screenName) || "";
         }
 
         function setFor(screenName: string, path: string): string {
@@ -593,7 +595,7 @@ Singleton {
                 return "ERROR: No screen name provided";
             }
 
-            var currentWallpaper = SessionData.getMonitorWallpaper(screenName);
+            var currentWallpaper = SessionData.monitorWallpaper(screenName);
             if (!currentWallpaper) {
                 return "ERROR: No wallpaper set for " + screenName;
             }
@@ -606,18 +608,19 @@ Singleton {
             }
         }
 
+        // Name asked for by the command line
         function prevFor(screenName: string): string {
             if (!screenName) {
                 return "ERROR: No screen name provided";
             }
 
-            var currentWallpaper = SessionData.getMonitorWallpaper(screenName);
+            var currentWallpaper = SessionData.monitorWallpaper(screenName);
             if (!currentWallpaper) {
                 return "ERROR: No wallpaper set for " + screenName;
             }
 
             try {
-                root.cyclePrevForMonitor(screenName);
+                root.cyclePreviousForMonitor(screenName);
                 return "SUCCESS: Cycling to previous wallpaper for " + screenName;
             } catch (e) {
                 return "ERROR: Failed to cycle wallpaper for " + screenName + ": " + e.toString();

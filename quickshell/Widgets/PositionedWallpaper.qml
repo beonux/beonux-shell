@@ -26,7 +26,7 @@ Item {
 
     readonly property alias status: img.status
     readonly property string _sourceKey: source.toString()
-    readonly property var _cachedDims: _sourceKey ? SessionData.getWallpaperDimensions(_sourceKey) : null
+    readonly property var _cachedDims: _sourceKey ? SessionData.wallpaperDimensions(_sourceKey) : null
     readonly property real nativeWidth: _measuredSource === _sourceKey && _nativeWidth > 0 ? _nativeWidth : (_cachedDims?.width ?? 0)
     readonly property real nativeHeight: _measuredSource === _sourceKey && _nativeHeight > 0 ? _nativeHeight : (_cachedDims?.height ?? 0)
     readonly property bool hasNativeSize: nativeWidth > 0 && nativeHeight > 0
@@ -45,7 +45,7 @@ Item {
         if (!srcKey)
             return Qt.size(0, 0);
         const isVector = WallpaperPosition.isVectorPath(source);
-        const dims = SessionData.getWallpaperDimensions(srcKey);
+        const dims = SessionData.wallpaperDimensions(srcKey);
         const natW = (_measuredSource === srcKey && _nativeWidth > 0) ? _nativeWidth : (dims?.width ?? 0);
         const natH = (_measuredSource === srcKey && _nativeHeight > 0) ? _nativeHeight : (dims?.height ?? 0);
         const hasNat = natW > 0 && natH > 0;
@@ -225,7 +225,7 @@ Item {
         _displayedZoomScale = zoomScale;
 
         const unconstrainedVector = !WallpaperPosition.isVectorPath(imgSource) || (img.sourceSize.width <= 0 && img.sourceSize.height <= 0);
-        const cached = SessionData.getWallpaperDimensions(imgSource);
+        const cached = SessionData.wallpaperDimensions(imgSource);
         if (_measuredSource !== imgSource && (unconstrainedVector || cached)) {
             if (!unconstrainedVector && cached) {
                 _nativeWidth = cached.width;
@@ -258,7 +258,7 @@ Item {
         y: root.bypassPosition ? 0 : root._paintGeom.y
         width: root.bypassPosition ? root._effW : root._paintGeom.width
         height: root.bypassPosition ? root._effH : root._paintGeom.height
-        fillMode: Theme.getFillMode(root.fillModeName)
+        fillMode: Theme.fillModeFor(root.fillModeName)
         asynchronous: root.asynchronous
         retainWhileLoading: root.retainWhileLoading
         smooth: root.smooth

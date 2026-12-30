@@ -8,7 +8,7 @@ import (
 	mocks_version "github.com/duxlabs-dev/dux-shell/core/internal/mocks/version"
 )
 
-func TestCompareVersions(t *testing.T) {
+func TestCompareVersionsOrdersNumbersAndIgnoresTheVPrefix(t *testing.T) {
 	tests := []struct {
 		v1       string
 		v2       string
@@ -32,7 +32,7 @@ func TestCompareVersions(t *testing.T) {
 	}
 }
 
-func TestGetDMSVersionInfo_Structure(t *testing.T) {
+func TestANewerTagMeansThatDMSHasAnUpdate(t *testing.T) {
 	// Create a temp directory with a fake DMS installation
 	tempDir := t.TempDir()
 	dmsPath := filepath.Join(tempDir, ".config", "quickshell", "dms")
@@ -47,10 +47,10 @@ func TestGetDMSVersionInfo_Structure(t *testing.T) {
 
 	// Create mock fetcher
 	mockFetcher := mocks_version.NewMockVersionFetcher(t)
-	mockFetcher.EXPECT().GetCurrentVersion(dmsPath).Return("v0.1.0", nil)
-	mockFetcher.EXPECT().GetLatestVersion(dmsPath).Return("v0.1.1", nil)
+	mockFetcher.EXPECT().CurrentVersion(dmsPath).Return("v0.1.0", nil)
+	mockFetcher.EXPECT().LatestVersion(dmsPath).Return("v0.1.1", nil)
 
-	info, err := GetDMSVersionInfoWithFetcher(mockFetcher)
+	info, err := DMSVersionInfoFrom(mockFetcher)
 	if err != nil {
 		t.Fatalf("GetDMSVersionInfoWithFetcher() failed: %v", err)
 	}
@@ -64,7 +64,7 @@ func TestGetDMSVersionInfo_Structure(t *testing.T) {
 	}
 }
 
-func TestGetDMSVersionInfo_BranchVersion(t *testing.T) {
+func TestANewerCommitOnABranchMeansThatDMSHasAnUpdate(t *testing.T) {
 	tempDir := t.TempDir()
 	dmsPath := filepath.Join(tempDir, ".config", "quickshell", "dms")
 	os.MkdirAll(dmsPath, 0o755)
@@ -75,10 +75,10 @@ func TestGetDMSVersionInfo_BranchVersion(t *testing.T) {
 	os.Setenv("HOME", tempDir)
 
 	mockFetcher := mocks_version.NewMockVersionFetcher(t)
-	mockFetcher.EXPECT().GetCurrentVersion(dmsPath).Return("master@abc1234", nil)
-	mockFetcher.EXPECT().GetLatestVersion(dmsPath).Return("master@def5678", nil)
+	mockFetcher.EXPECT().CurrentVersion(dmsPath).Return("master@abc1234", nil)
+	mockFetcher.EXPECT().LatestVersion(dmsPath).Return("master@def5678", nil)
 
-	info, err := GetDMSVersionInfoWithFetcher(mockFetcher)
+	info, err := DMSVersionInfoFrom(mockFetcher)
 	if err != nil {
 		t.Fatalf("GetDMSVersionInfoWithFetcher() failed: %v", err)
 	}
@@ -96,7 +96,7 @@ func TestGetDMSVersionInfo_BranchVersion(t *testing.T) {
 	}
 }
 
-func TestGetDMSVersionInfo_NoUpdate(t *testing.T) {
+func TestTheSameVersionMeansThatDMSHasNoUpdate(t *testing.T) {
 	tempDir := t.TempDir()
 	dmsPath := filepath.Join(tempDir, ".config", "quickshell", "dms")
 	os.MkdirAll(dmsPath, 0o755)
@@ -107,10 +107,10 @@ func TestGetDMSVersionInfo_NoUpdate(t *testing.T) {
 	os.Setenv("HOME", tempDir)
 
 	mockFetcher := mocks_version.NewMockVersionFetcher(t)
-	mockFetcher.EXPECT().GetCurrentVersion(dmsPath).Return("v0.1.0", nil)
-	mockFetcher.EXPECT().GetLatestVersion(dmsPath).Return("v0.1.0", nil)
+	mockFetcher.EXPECT().CurrentVersion(dmsPath).Return("v0.1.0", nil)
+	mockFetcher.EXPECT().LatestVersion(dmsPath).Return("v0.1.0", nil)
 
-	info, err := GetDMSVersionInfoWithFetcher(mockFetcher)
+	info, err := DMSVersionInfoFrom(mockFetcher)
 	if err != nil {
 		t.Fatalf("GetDMSVersionInfoWithFetcher() failed: %v", err)
 	}
@@ -120,14 +120,14 @@ func TestGetDMSVersionInfo_NoUpdate(t *testing.T) {
 	}
 }
 
-func TestGetCurrentDMSVersion_NotInstalled(t *testing.T) {
+func TestGettingTheDMSVersionFailsWhenNotInstalled(t *testing.T) {
 	originalHome := os.Getenv("HOME")
 	defer os.Setenv("HOME", originalHome)
 
 	tempDir := t.TempDir()
 	os.Setenv("HOME", tempDir)
 
-	_, err := GetCurrentDMSVersion()
+	_, err := CurrentDMSVersion()
 	if err == nil {
 		t.Error("Expected error when DMS not installed, got nil")
 	}

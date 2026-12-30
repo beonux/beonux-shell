@@ -38,7 +38,7 @@ func hctOf(t *testing.T, hex string) color.Hct {
 	return hct
 }
 
-func TestHarmonize(t *testing.T) {
+func TestHarmonizeTurnsHueTowardTheKeyByAtMostFifteenDegrees(t *testing.T) {
 	tests := []struct {
 		name     string
 		hue, key float64
@@ -60,7 +60,7 @@ func TestHarmonize(t *testing.T) {
 	}
 }
 
-func TestStyleChroma(t *testing.T) {
+func TestStyleChromaCapsTonalAndNeutralButNotContent(t *testing.T) {
 	tests := []struct {
 		style  string
 		chroma float64
@@ -78,7 +78,7 @@ func TestStyleChroma(t *testing.T) {
 	}
 }
 
-func TestGuardTone(t *testing.T) {
+func TestGuardToneMovesTileTonesAwayFromTheLogoTone(t *testing.T) {
 	tests := []struct {
 		name          string
 		tone, against float64
@@ -106,7 +106,7 @@ func TestGuardTone(t *testing.T) {
 	}
 }
 
-func TestAppTile(t *testing.T) {
+func TestAppTileToneFollowsModeLogoAndSetTone(t *testing.T) {
 	primary := hctOf(t, "#69b2ff")
 	red := hctOf(t, "#e53935")
 	navy := color.Hct{Hue: 260, Chroma: 40, Tone: 25}
@@ -140,7 +140,7 @@ func TestAppTile(t *testing.T) {
 	}
 }
 
-func TestThemeRamp(t *testing.T) {
+func TestThemeRampFollowsTheSetTileToneOrTheTheme(t *testing.T) {
 	o := Options{TileTone: ToneAuto}
 	auto, err := o.themeRamp("#69b2ff", "#003055")
 	require.NoError(t, err)
@@ -176,7 +176,7 @@ func TestThemeRamp(t *testing.T) {
 	require.Error(t, err)
 }
 
-func TestTileOptionsDefault(t *testing.T) {
+func TestUnsetOrUnknownTileOptionsFallBackToDefaults(t *testing.T) {
 	var o Options
 	assert.Equal(t, TileTheme, o.tileColor())
 	assert.Equal(t, SourceScore, o.colorSource())
@@ -203,7 +203,7 @@ func TestTileOptionsDefault(t *testing.T) {
 	assert.Equal(t, 100, clampTone(101))
 }
 
-func TestDuxIconsOptions(t *testing.T) {
+func TestDuxIconsOptionsCarryTheRampAndTheUsersChoices(t *testing.T) {
 	ramp := Ramp{Front: "#111111", Glyph: "#222222", Back: "#333333"}
 	checkBase := func(t *testing.T, got duxicons.Options, style string, grad bool) {
 		t.Helper()
@@ -300,7 +300,7 @@ func TestDuxIconsOptions(t *testing.T) {
 }
 
 // The 3D finish and finish strength propagate when enabled and leave strength unset at ToneAuto.
-func TestDuxIconsOptionsFinish(t *testing.T) {
+func TestDuxIconsOptionsCarryShadowAndClampedStrength(t *testing.T) {
 	ramp := Ramp{Front: "#111111", Glyph: "#222222", Back: "#333333"}
 	o := NewOptions()
 	o.Gradient, o.Shadow = true, true
@@ -319,7 +319,7 @@ func TestDuxIconsOptionsFinish(t *testing.T) {
 	}
 }
 
-func TestParseOwnTile(t *testing.T) {
+func TestParseOwnTileIgnoresCaseAndRefusesUnknownValues(t *testing.T) {
 	for in, want := range map[string]string{"": OwnTileAuto, "auto": OwnTileAuto, "Deep": OwnTileDeep, "theme": OwnTileTheme} {
 		got, err := ParseOwnTile(in)
 		require.NoError(t, err, in)
@@ -329,7 +329,7 @@ func TestParseOwnTile(t *testing.T) {
 	assert.ErrorContains(t, err, "bad own tile")
 }
 
-func TestParseFileStyle(t *testing.T) {
+func TestParseFileStyleIgnoresCaseAndRefusesUnknownStyles(t *testing.T) {
 	for in, want := range map[string]string{"": FilesStandard, "standard": FilesStandard, "STANDARD": FilesStandard, "color": FilesColor, "Color": FilesColor} {
 		got, err := ParseFileStyle(in)
 		require.NoError(t, err, in)
@@ -341,7 +341,7 @@ func TestParseFileStyle(t *testing.T) {
 	}
 }
 
-func TestAppStyle(t *testing.T) {
+func TestAppStylesIgnoreCaseAndUnknownOnesMeanColor(t *testing.T) {
 	for in, want := range map[string]string{"": AppColor, "color": AppColor, "Tinted": AppTinted, "Themed": AppThemed, "monochrome": AppMonochrome, "Glass": AppGlass} {
 		got, err := ParseAppStyle(in)
 		require.NoError(t, err, in)
@@ -357,7 +357,7 @@ func TestAppStyle(t *testing.T) {
 	}
 }
 
-func TestTintedTiles(t *testing.T) {
+func TestTintedTilesRepaintLogosInTheirOwnHue(t *testing.T) {
 	primary := hctOf(t, "#69b2ff")
 	ramp, err := NewRamp("#69b2ff", "#003055")
 	require.NoError(t, err)
@@ -415,7 +415,7 @@ func writePNG(t *testing.T, path string, fill imgcolor.NRGBA) {
 	require.NoError(t, png.Encode(f, img))
 }
 
-func TestPlateSeedCache(t *testing.T) {
+func TestPlateSeedCacheIsReusedUntilTheLogoChanges(t *testing.T) {
 	dir := t.TempDir()
 	state := filepath.Join(dir, "state")
 	red, gray := filepath.Join(dir, "red.png"), filepath.Join(dir, "gray.png")
@@ -606,7 +606,7 @@ func ratio(t *testing.T, a, b string) float64 {
 }
 
 // The outlines agree with the tile reaches the shell draws by (IconFolders.js REACH), corner to center.
-func TestTileOutlines(t *testing.T) {
+func TestTileOutlinesWidenFromTheSidesToTheCorners(t *testing.T) {
 	for shape, diagonal := range map[string]float64{"circle": 0.5, "squircle": 0.5946, "rounded": 0.6165, "square": 0.7071} {
 		outline := tileOutlines[shape]
 		assert.InDelta(t, 1, outline(0), 1e-9, shape)
@@ -619,7 +619,7 @@ func TestTileOutlines(t *testing.T) {
 
 // A rounded-square logo grows into a squircle's or square's corners, never past the outline, and keeps its
 // plain reach on a circle, on a shape with no known outline, and when sampled without a spread.
-func TestFitReach(t *testing.T) {
+func TestFitReachGrowsLogosOnTilesWithCorners(t *testing.T) {
 	img := image.NewNRGBA(image.Rect(0, 0, 128, 128))
 	for y := range 128 {
 		for x := range 128 {
@@ -651,7 +651,7 @@ func TestFitReach(t *testing.T) {
 	assert.InDelta(t, fitReach(l, "squircle"), spec.tileFor(l).Reach, 0.001)
 }
 
-func TestEdgeTiles(t *testing.T) {
+func TestEdgeTilesMatchThePlateOrGuardTheLogoSeed(t *testing.T) {
 	primary := hctOf(t, "#69b2ff")
 	red := hctOf(t, "#e53935")
 	navy := color.Hct{Hue: 260, Chroma: 40, Tone: 25}
@@ -686,7 +686,7 @@ func TestEdgeTiles(t *testing.T) {
 	assert.Equal(t, tileOf(appTile(primary, spec)), spec.tileFor(logo{}), "a colorless logo takes the theme hue")
 }
 
-func TestRingTiles(t *testing.T) {
+func TestRingTilesAreNeutralWithARingInTheLogoHue(t *testing.T) {
 	primary := hctOf(t, "#69b2ff")
 	red := logo{seed: hctOf(t, "#e53935"), seeded: true}
 	tests := []struct {
@@ -724,7 +724,7 @@ func TestRingTiles(t *testing.T) {
 	}
 }
 
-func TestRingTilesOnAGrayTheme(t *testing.T) {
+func TestRingTilesOnAGrayThemeHaveGrayRings(t *testing.T) {
 	ramp := Ramp{Front: "#c6c6c6", Glyph: "#303030", Back: "#9a9a9a"}
 	for _, hex := range []string{"#c6c6c6", "#808080", "#ffffff", "#000000"} {
 		for _, dark := range []bool{true, false} {
@@ -748,7 +748,7 @@ func writeSVG(t *testing.T, path, body string) {
 	require.NoError(t, os.WriteFile(path, []byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">`+body+`</svg>`), 0o644))
 }
 
-func TestSelfBuiltPackEdgeAndRingTiles(t *testing.T) {
+func TestSelfBuiltPackTilesFollowTheEdgeAndRingChoice(t *testing.T) {
 	e := newSelfEnv(t)
 	e.colors("#69b2ff", "#003055")
 	icons := t.TempDir()
@@ -802,7 +802,7 @@ func TestSelfBuiltPackEdgeAndRingTiles(t *testing.T) {
 	assert.InDelta(t, primary.Hue, hctOf(t, ring["org.old.App"].Ring).Hue, 3)
 }
 
-func TestOwnPalettes(t *testing.T) {
+func TestOwnPalettesDifferFromTheThemeTileOnlyOnRingTiles(t *testing.T) {
 	primary := hctOf(t, "#69b2ff")
 	ramp, err := NewRamp("#69b2ff", "#003055")
 	require.NoError(t, err)
@@ -876,7 +876,7 @@ func TestOwnPalettes(t *testing.T) {
 	}
 }
 
-func TestSelfBuiltPackOwnPalettes(t *testing.T) {
+func TestSelfBuiltPackGivesOwnIconsPalettesOnlyOnRingTiles(t *testing.T) {
 	e := newSelfEnv(t)
 	icons := t.TempDir()
 	red := filepath.Join(icons, "red.svg")
@@ -947,7 +947,7 @@ func TestSelfBuiltPackOwnPalettes(t *testing.T) {
 	}
 }
 
-func TestUniformTile(t *testing.T) {
+func TestUniformTileToneFollowsStyleModeAndSetTone(t *testing.T) {
 	blue, gray := hctOf(t, "#69b2ff"), hctOf(t, "#808080")
 	tests := []struct {
 		name              string
@@ -1012,7 +1012,7 @@ func TestUniformTile(t *testing.T) {
 }
 
 // A set tone moves Glass's tint, and its glyph, tiled and bare alike, turns to whichever side of it reads.
-func TestGlassTileTone(t *testing.T) {
+func TestGlassTileTakesTheSetToneAndAReadableGlyph(t *testing.T) {
 	blue := hctOf(t, "#69b2ff")
 	for _, tc := range []struct {
 		dark        bool
@@ -1027,7 +1027,7 @@ func TestGlassTileTone(t *testing.T) {
 	}
 }
 
-func TestSelfBuiltPackThemedStyles(t *testing.T) {
+func TestSelfBuiltThemedPacksGiveEveryAppOneTile(t *testing.T) {
 	e := newSelfEnv(t)
 	e.colors("#69b2ff", "#003055")
 	icons := t.TempDir()

@@ -104,7 +104,7 @@ func expectStoredSecrets(obj *mock_dbus.MockBusObject, held error) {
 	}})
 }
 
-func TestUpdateConnectionSettings_SecretsMergedAndPatchWins(t *testing.T) {
+func TestConnectionUpdateMergesStoredSecretsAndThePatchWins(t *testing.T) {
 	obj := mock_dbus.NewMockBusObject(t)
 	expectGetSettings(obj, secretsFixture())
 	expectStoredSecrets(obj, agentHeld)

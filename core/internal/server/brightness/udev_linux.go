@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"github.com/duxlabs-dev/dux-shell/core/internal/log"
-	"github.com/pilebones/go-udev/netlink"
 )
 
 const (
@@ -39,22 +38,10 @@ func NewUdevMonitor(manager *Manager) *UdevMonitor {
 }
 
 func (m *UdevMonitor) run(manager *Manager) {
-	matcher := &netlink.RuleDefinitions{
-		Rules: []netlink.RuleDefinition{
-			{Env: map[string]string{"SUBSYSTEM": "backlight"}},
-			{Env: map[string]string{"SUBSYSTEM": "drm"}},
-			{Env: map[string]string{"SUBSYSTEM": "i2c"}},
-		},
-	}
-	if err := matcher.Compile(); err != nil {
-		log.Errorf("Failed to compile udev matcher: %v", err)
-		return
-	}
-
 	failures := 0
 	for {
 		started := time.Now()
-		if err := m.monitorLoop(manager, matcher, failures > 0); err != nil {
+		if err := m.monitorLoop(manager, failures > 0); err != nil {
 			log.Errorf("Udev monitor error: %v", err)
 		}
 
@@ -85,9 +72,9 @@ func (m *UdevMonitor) run(manager *Manager) {
 	}
 }
 
-func (m *UdevMonitor) monitorLoop(manager *Manager, matcher *netlink.RuleDefinitions, reconnect bool) error {
-	conn := &netlink.UEventConn{ReceiveBufferSize: udevRecvBufSize}
-	if err := conn.Connect(netlink.UdevEvent); err != nil {
+func (m *UdevMonitor) monitorLoop(manager *Manager, reconnect bool) error {
+	socket, err := openUevents(udevRecvBufSize)
+	if err != nil {
 		return err
 	}
 
@@ -96,17 +83,11 @@ func (m *UdevMonitor) monitorLoop(manager *Manager, matcher *netlink.RuleDefinit
 		// Nobody listened in between.
 		m.debouncedRescan(manager)
 	}
-	return m.readEvents(manager, conn, matcher)
+	return m.readEvents(manager, socket)
 }
 
-// go-udev's own monitor loop wakes five times a second to look at its context. Go's poller sleeps until an event
-// comes, and closing the file ends that sleep.
-func (m *UdevMonitor) readEvents(manager *Manager, conn *netlink.UEventConn, matcher *netlink.RuleDefinitions) error {
-	if err := syscall.SetNonblock(conn.Fd, true); err != nil {
-		conn.Close()
-		return err
-	}
-	socket := os.NewFile(uintptr(conn.Fd), "udev")
+// Go's poller sleeps until an event comes, and closing the file ends that sleep.
+func (m *UdevMonitor) readEvents(manager *Manager, socket *os.File) error {
 	done := make(chan struct{})
 	defer close(done)
 	go func() {
@@ -121,8 +102,9 @@ func (m *UdevMonitor) readEvents(manager *Manager, conn *netlink.UEventConn, mat
 	if err != nil {
 		return err
 	}
+	room := make([]byte, ueventMost)
 	for {
-		msg, err := nextMessage(raw, conn)
+		event, err := nextUevent(raw, room)
 		select {
 		case <-m.stop:
 			return nil
@@ -134,61 +116,43 @@ func (m *UdevMonitor) readEvents(manager *Manager, conn *netlink.UEventConn, mat
 			log.Warn("Udev monitor: events were lost in a burst, rescanning")
 			m.debouncedRescan(manager)
 			continue
-		case errors.Is(err, netlink.ErrTruncatedMessage):
+		case errors.Is(err, errTruncatedUevent):
 			log.Warnf("Udev monitor: %v, rescanning", err)
 			m.debouncedRescan(manager)
 			continue
-		case errors.Is(err, netlink.ErrUntrustedSender):
+		case errors.Is(err, errUntrustedUevent), errors.Is(err, errMalformedUevent):
 			log.Warnf("Udev monitor: %v", err)
 			continue
 		case err != nil:
 			return err
 		}
-
-		event, err := netlink.ParseUEvent(msg)
-		if err != nil {
-			log.Warnf("Udev monitor: %v", err)
-			continue
-		}
-		if matcher.Evaluate(*event) {
-			m.handleEvent(manager, *event)
-		}
+		m.handleEvent(manager, event)
 	}
 }
 
-func nextMessage(raw syscall.RawConn, conn *netlink.UEventConn) (msg []byte, err error) {
+func nextUevent(raw syscall.RawConn, room []byte) (event uevent, err error) {
 	waitErr := raw.Read(func(fd uintptr) bool {
-		// ReadMsg retries on an empty socket, so only call it when a message is there.
-		if _, _, err = syscall.Recvfrom(int(fd), nil, syscall.MSG_PEEK); errors.Is(err, syscall.EAGAIN) {
-			return false
-		}
-		if err == nil {
-			msg, err = conn.ReadMsg()
-		}
-		return true
+		event, err = readUevent(int(fd), room)
+		return !errors.Is(err, syscall.EAGAIN)
 	})
 	if waitErr != nil {
-		return nil, waitErr
+		return uevent{}, waitErr
 	}
-	return msg, err
+	return event, err
 }
 
-func (m *UdevMonitor) handleEvent(manager *Manager, event netlink.UEvent) {
-	subsystem := event.Env["SUBSYSTEM"]
-	devpath := event.Env["DEVPATH"]
-
-	if subsystem == "" || devpath == "" {
+func (m *UdevMonitor) handleEvent(manager *Manager, event uevent) {
+	if event.devpath == "" {
 		return
 	}
 
-	sysname := filepath.Base(devpath)
-	action := string(event.Action)
+	sysname := filepath.Base(event.devpath)
 
-	switch subsystem {
+	switch event.subsystem {
 	case "drm", "i2c":
-		m.handleDisplayEvent(manager, action, subsystem, sysname)
+		m.handleDisplayEvent(manager, event.action, event.subsystem, sysname)
 	case "backlight":
-		m.handleBacklightEvent(manager, action, sysname)
+		m.handleBacklightEvent(manager, event.action, sysname)
 	}
 }
 
@@ -268,7 +232,7 @@ func (m *Manager) handleUdevBrightnessChange(deviceID string, rawBrightness int)
 		return
 	}
 
-	dev, err := m.sysfsBackend.GetDevice(deviceID)
+	dev, err := m.sysfsBackend.DeviceByID(deviceID)
 	if err != nil {
 		log.Debugf("Udev event for unknown device %s: %v", deviceID, err)
 		return

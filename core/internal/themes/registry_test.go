@@ -15,7 +15,7 @@ import (
 	"github.com/spf13/afero"
 )
 
-func TestLoadThemeWCAGInvalidJSON(t *testing.T) {
+func TestLoadingAnInvalidThemeWCAGFileGivesNothing(t *testing.T) {
 	fs := afero.NewMemMapFs()
 	if err := afero.WriteFile(fs, "/themes/bad/wcag.json", []byte("{"), 0o644); err != nil {
 		t.Fatal(err)
@@ -50,7 +50,7 @@ func writeTestTheme(t *testing.T, fs afero.Fs, registryDir, themeID, name string
 	}
 }
 
-func TestUpdateMultiRegistry(t *testing.T) {
+func TestUpdatingRegistriesLetsTheFirstOneWinDuplicateThemeIDs(t *testing.T) {
 	fs := afero.NewMemMapFs()
 	base := "/test-cache"
 	r := &Registry{
@@ -88,15 +88,15 @@ func TestUpdateMultiRegistry(t *testing.T) {
 		}
 	}
 
-	if dir := r.GetThemeDir("two"); dir != base+"/extra/themes/two" {
+	if dir := r.ThemeDir("two"); dir != base+"/extra/themes/two" {
 		t.Fatalf("expected theme dir under extra registry, got %q", dir)
 	}
-	if path := r.GetThemeSourcePath("one"); path != base+"/official/themes/one/theme.json" {
+	if path := r.ThemeSourcePath("one"); path != base+"/official/themes/one/theme.json" {
 		t.Fatalf("expected theme source under official registry, got %q", path)
 	}
 }
 
-func TestRegistriesDisabledByPolicy(t *testing.T) {
+func TestPolicyDisabledThemeRegistriesAreNeverCloned(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", "/xdg")
 	fs := afero.NewMemMapFs()
 	if err := registries.Add(fs, "extra", "https://example.com/extra.git"); err != nil {
@@ -130,7 +130,7 @@ func TestRegistriesDisabledByPolicy(t *testing.T) {
 	}
 }
 
-func TestNewRegistryWithFsMalformedPolicy(t *testing.T) {
+func TestNewThemeRegistryFailsOnAMalformedPolicy(t *testing.T) {
 	fs := afero.NewMemMapFs()
 	if err := afero.WriteFile(fs, clipolicy.AdminPath, []byte("{not json"), 0o644); err != nil {
 		t.Fatal(err)
@@ -141,7 +141,7 @@ func TestNewRegistryWithFsMalformedPolicy(t *testing.T) {
 	}
 }
 
-func TestNewRegistryCachesPerUser(t *testing.T) {
+func TestNewThemeRegistryCachesPerUser(t *testing.T) {
 	cache := t.TempDir()
 	t.Setenv("XDG_CACHE_HOME", cache)
 
@@ -154,7 +154,7 @@ func TestNewRegistryCachesPerUser(t *testing.T) {
 	}
 }
 
-func TestRealGitClientShallowRegistrySync(t *testing.T) {
+func TestTheRealGitClientKeepsThemeRegistryClonesShallow(t *testing.T) {
 	gitBin, err := exec.LookPath("git")
 	if err != nil {
 		t.Skip("git binary not available")

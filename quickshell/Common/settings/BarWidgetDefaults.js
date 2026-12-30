@@ -264,7 +264,7 @@ var DEFAULTS = {
         showBatteryIcon: false,
         showPrinterIcon: false,
         showScreenSharingIcon: true,
-        showIdleInhibitorIcon: false,
+        showIdleInhibitorIcon: true,
         showDoNotDisturbIcon: false,
         scrollEnabled: true,
         controlCenterGroupOrder: CONTROL_CENTER_GROUP_ORDER

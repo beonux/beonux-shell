@@ -7,7 +7,7 @@ import (
 	"github.com/duxlabs-dev/dux-shell/core/internal/deps"
 )
 
-func TestParseMossInstalled(t *testing.T) {
+func TestMossListOutputParsesIntoPackageVersions(t *testing.T) {
 	out := "\x1b[1mdux-shell\x1b[0m      \x1b[35m2.1.2\x1b[0m-\x1b[2m5\x1b[0m - Dux Modular Shell\n" +
 		"\x1b[2mniri\x1b[0m           \x1b[35m26.04\x1b[0m-\x1b[2m3\x1b[0m - Scrollable-tiling compositor\n"
 	got := parseMossList(out)
@@ -24,7 +24,7 @@ func TestAerynOSMapsEveryDetectedDependency(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		mapping := d.GetPackageMapping(wm)
+		mapping := d.PackageMapping(wm)
 		for _, dep := range dependencies {
 			pkg, ok := mapping[dep.Name]
 			if !ok {

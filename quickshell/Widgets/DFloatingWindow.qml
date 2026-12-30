@@ -15,7 +15,7 @@ FloatingWindow {
 
     property color surfaceColor: Theme.floatingWindowSurface
     property bool contentVisible: true
-    readonly property var openingScreen: parentWindow ? null : CompositorService.getFocusedScreen()
+    readonly property var openingScreen: parentWindow ? null : CompositorService.currentFocusedScreen()
 
     function widthWithin(preferred, inset) {
         return WindowFit.bounded(preferred, WindowFit.openingExtent(root, "width", openingScreen), inset);

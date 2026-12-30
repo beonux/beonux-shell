@@ -223,7 +223,7 @@ BasePill {
         StyledText {
             id: tooltipText
             anchors.centerIn: parent
-            text: PrivacyService.getPrivacySummary()
+            text: PrivacyService.privacySummary()
             font.pixelSize: Theme.barTextSize(barThickness, barConfig?.fontScale, barConfig?.maximizeWidgetText)
             color: root.contentColor
         }

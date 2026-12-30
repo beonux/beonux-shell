@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestResizeHandleAt(t *testing.T) {
+func TestResizeHandleAtFindsOnlyACornerNearThePoint(t *testing.T) {
 	r := &RegionSelector{}
 	r.selectRect(100, 200, 400, 350)
 
@@ -41,7 +41,7 @@ func TestResizeHandleAt(t *testing.T) {
 	}
 }
 
-func TestBeginSelectionResize(t *testing.T) {
+func TestResizingACornerAnchorsTheOppositeCorner(t *testing.T) {
 	tests := []struct {
 		handle      resizeHandle
 		wantAnchorX float64
@@ -77,7 +77,7 @@ func TestBeginSelectionResize(t *testing.T) {
 	}
 }
 
-func TestDrawOverlayIncrementalWithHandles(t *testing.T) {
+func TestIncrementalOverlayFramesWithHandlesEqualFullRenders(t *testing.T) {
 	const w, h = 160, 120
 	r, os := newOverlayFixture(t, w, h)
 	incr := newFrameBuffer(t, r, os)
@@ -120,7 +120,7 @@ func TestDrawOverlayIncrementalWithHandles(t *testing.T) {
 	}
 }
 
-func TestResizeInvertedDrag(t *testing.T) {
+func TestResizingPastTheAnchorFlipsTheSelection(t *testing.T) {
 	r := &RegionSelector{}
 	r.selectRect(100, 100, 200, 200)
 
@@ -149,7 +149,7 @@ func TestResizeInvertedDrag(t *testing.T) {
 	}
 }
 
-func TestResizeTinySelectionHitTest(t *testing.T) {
+func TestATinySelectionPicksTheNearestResizeHandle(t *testing.T) {
 	r := &RegionSelector{}
 	// 4x4 tiny selection
 	r.selectRect(100, 100, 104, 104)
@@ -165,7 +165,7 @@ func TestResizeTinySelectionHitTest(t *testing.T) {
 	}
 }
 
-func TestOverlayDeltaIdenticalOverlayNoHandleDimming(t *testing.T) {
+func TestAnUnchangedOverlayDoesNotDimItsHandlesAgain(t *testing.T) {
 	o1 := &overlay{
 		interior:    dirtyRect{10, 10, 100, 100},
 		top:         true,
@@ -195,7 +195,7 @@ func TestOverlayDeltaIdenticalOverlayNoHandleDimming(t *testing.T) {
 	}
 }
 
-func TestHUDDimensionsContainText(t *testing.T) {
+func TestTheHUDDrawsNothingOutsideItsPill(t *testing.T) {
 	const bufW, bufH = 1920, 1080
 	stride := bufW * 4
 
@@ -236,7 +236,7 @@ func TestHUDDimensionsContainText(t *testing.T) {
 	}
 }
 
-func TestHUDScale(t *testing.T) {
+func TestHUDScaleFollowsTheOptionOrTheOutputScale(t *testing.T) {
 	tests := []struct {
 		hudOpt         string
 		effectiveScale float64
@@ -265,7 +265,7 @@ func TestHUDScale(t *testing.T) {
 	}
 }
 
-func TestOverlayDeltaHandlesClampedMonitorEdge(t *testing.T) {
+func TestOverlayDeltaRedimsAHandleWhenItsEdgeLeavesTheScreen(t *testing.T) {
 	prev := &overlay{
 		interior:    dirtyRect{100, 100, 1920, 1080},
 		top:         true,

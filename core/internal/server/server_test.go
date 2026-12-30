@@ -15,19 +15,19 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestGetCapabilities(t *testing.T) {
+func TestCapabilitiesListOnlyTheServicesThatArePresent(t *testing.T) {
 	originalNetworkManager := networkManager
 	defer func() { networkManager = originalNetworkManager }()
 
 	t.Run("capabilities without network manager", func(t *testing.T) {
 		networkManager = nil
-		caps := getCapabilities()
+		caps := capabilities()
 		assert.NotContains(t, caps.Capabilities, "network")
 	})
 
 	t.Run("capabilities with network manager", func(t *testing.T) {
 		networkManager = &network.Manager{}
-		caps := getCapabilities()
+		caps := capabilities()
 		assert.Contains(t, caps.Capabilities, "network")
 	})
 
@@ -35,7 +35,7 @@ func TestGetCapabilities(t *testing.T) {
 		original := niriCapabilities
 		defer func() { niriCapabilities = original }()
 		niriCapabilities = func() []string { return []string{config.NiriCapTypeInOverview} }
-		caps := getCapabilities()
+		caps := capabilities()
 		assert.Contains(t, caps.Capabilities, "niri.type-in-overview")
 	})
 }
@@ -49,15 +49,15 @@ func TestCupsCapabilityIsSticky(t *testing.T) {
 	}()
 
 	cupsEverAvailable = false
-	assert.NotContains(t, getCapabilities().Capabilities, "cups")
+	assert.NotContains(t, capabilities().Capabilities, "cups")
 
 	cupsEverAvailable = true
 	cupsSubscriberCount = 1
-	assert.Contains(t, getCapabilities().Capabilities, "cups")
+	assert.Contains(t, capabilities().Capabilities, "cups")
 
 	releaseCupsSubscriber()
 	assert.Equal(t, 0, cupsSubscriberCount)
-	assert.Contains(t, getCapabilities().Capabilities, "cups", "capability must survive the manager shutting down")
+	assert.Contains(t, capabilities().Capabilities, "cups", "capability must survive the manager shutting down")
 
 	releaseCupsSubscriber()
 	assert.Equal(t, 0, cupsSubscriberCount, "release must not drive the subscriber count negative")

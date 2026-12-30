@@ -160,7 +160,7 @@ PanelWindow {
                     readonly property string placementLabel: {
                         if (Quickshell.screens.length < 2)
                             return "";
-                        const output = SettingsData.getScreenDisplayName(Quickshell.screens.find(screen => screen.name === placement.output)) || placement.output;
+                        const output = SettingsData.screenDisplayName(Quickshell.screens.find(screen => screen.name === placement.output)) || placement.output;
                         return [placement.workspace, output].filter(text => text !== "").join(" · ");
                     }
 
@@ -243,7 +243,7 @@ PanelWindow {
                                 const size = DCommon.Paths.iconLoadSize(placeholder.source, placeholder.width, Screen.devicePixelRatio);
                                 return Qt.size(size, size);
                             }
-                            source: AppSearchService.windowIcon(tile.toplevel?.appId, tile.toplevel) || (root.anchorButton?.appData ? Paths.getAppIcon(root.anchorButton.appData.appId, root.anchorButton.cachedDesktopEntry) : "")
+                            source: AppSearchService.windowIcon(tile.toplevel?.appId, tile.toplevel) || (root.anchorButton?.appData ? Paths.appIconFor(root.anchorButton.appData.appId, root.anchorButton.cachedDesktopEntry) : "")
                             asynchronous: true
                             visible: !capture.hasContent
                             opacity: 0

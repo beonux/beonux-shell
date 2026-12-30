@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-func TestCalculateSunTimes(t *testing.T) {
+func TestSunriseAndSunsetFallInTheExpectedHours(t *testing.T) {
 	tests := []struct {
 		name      string
 		lat       float64

@@ -1,5 +1,34 @@
 # beonux shell 0.0.1 (unreleased)
 
+- A tray icon says its name while the pointer or a finger rests on it. Holding an icon opens its menu, which needed a
+  right click before.
+- A text file opens in a window of the Notepad (`dms ipc call notepad editFile /path`), and a text that could not be
+  saved says so. It was silent.
+- A text from the clipboard history keeps its bold, its links and its lists where the app can use them. "Paste as text"
+  leaves them out (idea of Dux Shell pull request 4582, written anew without its reader for web pages).
+- One click on the bell of a new message keeps its app quiet for an hour. The menu of its messages in the message centre undoes it.
+- A version of Beonux that did not start well on this computer is not offered again. The one after it is.
+- A message has a fine edge, so you see where it ends when it lies on a window of the same colour.
+- The automatic place of the weather follows a time zone that was changed in System Settings, and its name is read from
+  the list of the system. Before, nominatim.openstreetmap.org was asked for the name after such a change.
+- Nobody on the internet is asked where this computer is. The automatic place of the weather and of the evening colours
+  is the city of your time zone. It was a question to ip-api.com without encryption.
+- The launcher opens a file or folder whose whole path you type, such as `~/Notes` or `/etc/hosts`, also when it may not
+  search your files (idea of Dux Shell pull request 4819, written anew).
+- An unlock is never lost: if the background service was away, it hears of it when it is back, and the screen does not
+  lock again (issue 4020).
+- The notepad asks before it opens a text above 512 kB. The limit was 5 MB, and a text of 1 MB held the desktop for
+  about a second (issue 3435).
+- `dms ipc call brightness keyboard up` and `down` change the light of the keyboard, also one with two or
+  three levels only (Dux Shell issue 4752).
+- What a browser extension copies, mostly a password, stays out of the clipboard history (Dux Shell issue 4858).
+- The key that turns the screen on is no longer the first letter of the password (issue 3007).
+- A volume key at the end of the scale shows the volume, so you see that it was heard (issue 1938).
+- Down goes down in the launcher of the island too, and not to the right (issue 4811).
+- Some moving album covers were missing: they are found by their songs now (from Dux Shell pull request 4868).
+- Where the weather is for has its name in your language. When two services did not answer, the third one gave a Chinese name.
+- While you share the screen, others never see the window that asks for your password, nor those with a Wi-Fi password or a Bluetooth code.
+- The menu of a message works by keyboard: the arrows, Return and Escape.
 - "Hide while sharing the screen" works: messages, the message centre and the clipboard are on your screen and not on the one that others see (with a part from Dux Shell pull request 4726).
 - Every message has a visible button for its menu: silence the app for a time, let it through Do Not Disturb, or clear the message. It opened with the right button of a mouse only (from Dux Shell pull request 4427). There is no Block, because nothing could undo it.
 - The buttons on a message are always seen. They appeared under a mouse pointer only.

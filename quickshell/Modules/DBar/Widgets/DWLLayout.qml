@@ -17,7 +17,7 @@ BasePill {
 
     visible: layout.isMango && MangoService.available
 
-    property var outputState: parentScreen ? MangoService.getOutputState(parentScreen.name) : null
+    property var outputState: parentScreen ? MangoService.outputStateFor(parentScreen.name) : null
     property string currentLayoutSymbol: outputState?.layoutSymbol || ""
     property int currentLayoutIndex: outputState?.layout || 0
 
@@ -35,14 +35,14 @@ BasePill {
             "VT": "clarify"
         })
 
-    function getLayoutIcon(symbol) {
+    function layoutIconFor(symbol) {
         return layoutIcons[symbol] || "view_quilt";
     }
 
     Connections {
         target: MangoService
         function onStateChanged() {
-            outputState = parentScreen ? MangoService.getOutputState(parentScreen.name) : null;
+            outputState = parentScreen ? MangoService.outputStateFor(parentScreen.name) : null;
         }
     }
 
@@ -58,7 +58,7 @@ BasePill {
                 spacing: 1
 
                 DIcon {
-                    name: layout.getLayoutIcon(layout.currentLayoutSymbol)
+                    name: layout.layoutIconFor(layout.currentLayoutSymbol)
                     size: Theme.barIconSize(layout.barThickness, undefined, layout.barConfig?.maximizeWidgetIcons, layout.barConfig?.iconScale)
                     color: Theme.widgetIconColor
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -79,7 +79,7 @@ BasePill {
                 spacing: (barConfig?.noBackground ?? false) ? 1 : 2
 
                 DIcon {
-                    name: layout.getLayoutIcon(layout.currentLayoutSymbol)
+                    name: layout.layoutIconFor(layout.currentLayoutSymbol)
                     size: Theme.barIconSize(layout.barThickness, -4, layout.barConfig?.maximizeWidgetIcons, layout.barConfig?.iconScale)
                     color: Theme.widgetIconColor
                     anchors.verticalCenter: parent.verticalCenter

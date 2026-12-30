@@ -13,7 +13,7 @@ type swapFake struct {
 	swapped   []VariantSwap
 }
 
-func (f *swapFake) GetPackageMappingWithVariants(_ deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
+func (f *swapFake) PackageMappingWithVariants(_ deps.WindowManager, variants map[string]deps.PackageVariant) map[string]PackageMapping {
 	return map[string]PackageMapping{
 		"dux-greeter": variantMapping("dux-greeter", variants["dux-greeter"], RepoTypeCOPR, "duxlabs/dux-repo"),
 		"matugen":     {Name: "matugen", Repository: RepoTypeSystem},
@@ -31,7 +31,7 @@ func (f *swapFake) SwapVariants(_ context.Context, swaps []VariantSwap, _ string
 	return nil
 }
 
-func TestPlanVariantSwap(t *testing.T) {
+func TestPlanVariantSwapFindsThePackagesToExchange(t *testing.T) {
 	cases := []struct {
 		name      string
 		dep       string

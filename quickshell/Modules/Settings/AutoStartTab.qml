@@ -362,7 +362,7 @@ Item {
 
     Component.onCompleted: {
         DesktopService.refreshAutostartStatus();
-        desktopApps = AppSearchService.getVisibleApplications() || [];
+        desktopApps = AppSearchService.visibleApplications() || [];
         autostartInitMkDirComp.createObject(root, {
             running: true
         });
@@ -530,11 +530,11 @@ Item {
                     iconName: "delete_sweep"
                     iconSize: Theme.iconSizeSmall
                     iconColor: Theme.error
-                    tooltipText: I18n.tr("Clear All")
+                    tooltipText: I18n.tr("Clear all")
                     onClicked: clearAllConfirm.showWithOptions({
-                        "title": I18n.tr("Clear All"),
+                        "title": I18n.tr("Clear all"),
                         "message": I18n.tr("Remove all autostart entries?", "confirm dialog message before deleting every autostart entry"),
-                        "confirmText": I18n.tr("Clear All"),
+                        "confirmText": I18n.tr("Clear all"),
                         "danger": true,
                         "onConfirm": () => root.entries.forEach(e => root.removeEntry(e.filePath))
                     })

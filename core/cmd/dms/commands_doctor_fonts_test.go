@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestCheckBundledFonts(t *testing.T) {
+func TestABundledFontPassesTheCheckOnlyWhenItsFileExists(t *testing.T) {
 	for family, relPaths := range bundledFontRelPaths {
 		t.Run(family, func(t *testing.T) {
 			shellPath := t.TempDir()
@@ -30,7 +30,7 @@ func TestCheckBundledFonts(t *testing.T) {
 	}
 }
 
-func TestQtFontFamilies(t *testing.T) {
+func TestQtFontNamesWithFoundriesAreFoundInTheFontList(t *testing.T) {
 	fcOutput := "RobotoMono Nerd Font\tBold\tGOOG\n" +
 		"RobotoMono Nerd Font\tBold Italic\tpyrs\n" +
 		"Nimbus Sans\tRegular\tURW \n" +

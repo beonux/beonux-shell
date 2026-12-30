@@ -82,7 +82,7 @@ func InitializeManager() (*Manager, error) {
 	return m, nil
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	return m.state

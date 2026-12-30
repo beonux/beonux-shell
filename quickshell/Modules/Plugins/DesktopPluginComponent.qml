@@ -54,9 +54,10 @@ Item {
             pluginData = instanceConfig;
             return;
         }
-        _globalPluginData = SettingsData.getPluginSettingsForPlugin(pluginId);
+        _globalPluginData = SettingsData.pluginSettingsForPlugin(pluginId);
     }
 
+    // Name asked for by plugins
     function getData(key, defaultValue) {
         if (!pluginService || !pluginId)
             return defaultValue;

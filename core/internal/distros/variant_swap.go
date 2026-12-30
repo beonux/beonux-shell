@@ -39,11 +39,11 @@ func PlanVariantSwap(d Distribution, wm deps.WindowManager, dep string, target d
 		return VariantSwap{}, SwapUnsupported
 	}
 	dep = deps.CanonicalName(dep)
-	stable, ok := d.GetPackageMappingWithVariants(wm, map[string]deps.PackageVariant{dep: deps.VariantStable})[dep]
+	stable, ok := d.PackageMappingWithVariants(wm, map[string]deps.PackageVariant{dep: deps.VariantStable})[dep]
 	if !ok {
 		return VariantSwap{}, SwapNoVariant
 	}
-	git := d.GetPackageMappingWithVariants(wm, map[string]deps.PackageVariant{dep: deps.VariantGit})[dep]
+	git := d.PackageMappingWithVariants(wm, map[string]deps.PackageVariant{dep: deps.VariantGit})[dep]
 	if stable == git {
 		return VariantSwap{}, SwapNoVariant
 	}

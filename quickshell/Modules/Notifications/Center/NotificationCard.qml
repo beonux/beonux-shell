@@ -14,6 +14,7 @@ Item {
     property bool expanded: NotificationService.expandedGroups[notificationGroup?.key] || false
     property bool animateExpansion: true
     property bool isGroupSelected: false
+    property QtObject menuSource: null
     property int selectedNotificationIndex: -1
     property bool keyboardNavigationActive: false
     property bool implicitTarget: false
@@ -128,6 +129,7 @@ Item {
         showDismiss: false
         showClose: true
         transientSurfaceTracker: root.transientSurfaceTracker
+        menuSource: root.menuSource
         closeTooltip: I18n.tr("Close (keep in history)", "notification card close button tooltip")
         onDescriptionExpandedChanged: root.animateResize()
         onExpandRequested: NotificationService.toggleMessageExpansion((notificationData?.notification?.id || "") + "_desc")
@@ -274,6 +276,7 @@ Item {
                         showDismiss: false
                         showClose: true
                         transientSurfaceTracker: root.transientSurfaceTracker
+                        menuSource: root.menuSource
                         closeTooltip: I18n.tr("Close (keep in history)", "notification card close button tooltip")
                         onDescriptionExpandedChanged: root.animateResize()
                         onExpandRequested: NotificationService.toggleMessageExpansion((notificationData?.notification?.id || "") + "_desc")

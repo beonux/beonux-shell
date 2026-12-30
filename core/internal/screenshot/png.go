@@ -36,7 +36,7 @@ type pngSource struct {
 	pack          func(dst, src []byte)
 }
 
-func (s pngSource) dstBpp() int {
+func (s pngSource) outputBytesPerPixel() int {
 	channels := 4
 	if s.colorType == pngColorRGB {
 		channels = 3
@@ -143,7 +143,7 @@ type pngBand struct {
 }
 
 func (s pngSource) compressBand(y0, y1 int, final bool) (pngBand, error) {
-	bpp := s.dstBpp()
+	bpp := s.outputBytesPerPixel()
 	rowLen := s.width * bpp
 	line := make([]byte, rowLen+1)
 	line[0] = pngFilterSub

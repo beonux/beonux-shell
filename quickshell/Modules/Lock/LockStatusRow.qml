@@ -268,7 +268,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
 
         DIcon {
-            name: WeatherService.getWeatherIcon(WeatherService.weather.wCode)
+            name: WeatherService.weatherIcon(WeatherService.weather.wCode)
             size: Theme.iconSize
             color: root.contentColor
             anchors.verticalCenter: parent.verticalCenter
@@ -370,7 +370,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
 
         DIcon {
-            name: BatteryService.getBatteryIcon()
+            name: BatteryService.batteryIcon()
             size: Theme.iconSize
             color: root.batteryColor
             anchors.verticalCenter: parent.verticalCenter

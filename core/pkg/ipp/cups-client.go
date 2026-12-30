@@ -22,11 +22,11 @@ func NewCUPSClientWithAdapter(username string, adapter Adapter) *CUPSClient {
 	return &CUPSClient{ippClient}
 }
 
-// GetDevices returns a map of device uris and printer attributes
-func (c *CUPSClient) GetDevices() (map[string]Attributes, error) {
+// Devices returns a map of device uris and printer attributes
+func (c *CUPSClient) Devices() (map[string]Attributes, error) {
 	req := NewRequest(OperationCupsGetDevices, 1)
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("", nil), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("", nil), req, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -43,28 +43,28 @@ func (c *CUPSClient) GetDevices() (map[string]Attributes, error) {
 // MoveJob moves a job to a other printer
 func (c *CUPSClient) MoveJob(jobID int, destPrinter string) error {
 	req := NewRequest(OperationCupsMoveJob, 1)
-	req.OperationAttributes[AttributeJobURI] = c.getJobUri(jobID)
-	req.PrinterAttributes[AttributeJobPrinterURI] = c.getPrinterUri(destPrinter)
+	req.OperationAttributes[AttributeJobURI] = c.jobUri(jobID)
+	req.PrinterAttributes[AttributeJobPrinterURI] = c.printerUri(destPrinter)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("jobs", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("jobs", ""), req, nil)
 	return err
 }
 
 // MoveAllJob moves all job from a printer to a other printer
 func (c *CUPSClient) MoveAllJob(srcPrinter, destPrinter string) error {
 	req := NewRequest(OperationCupsMoveJob, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(srcPrinter)
-	req.PrinterAttributes[AttributeJobPrinterURI] = c.getPrinterUri(destPrinter)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(srcPrinter)
+	req.PrinterAttributes[AttributeJobPrinterURI] = c.printerUri(destPrinter)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("jobs", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("jobs", ""), req, nil)
 	return err
 }
 
-// GetPPDs returns a map of ppd names and attributes
-func (c *CUPSClient) GetPPDs() (map[string]Attributes, error) {
+// PPDs returns a map of ppd names and attributes
+func (c *CUPSClient) PPDs() (map[string]Attributes, error) {
 	req := NewRequest(OperationCupsGetPPDs, 1)
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("", nil), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("", nil), req, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -81,24 +81,24 @@ func (c *CUPSClient) GetPPDs() (map[string]Attributes, error) {
 // AcceptJobs lets a printer accept jobs again
 func (c *CUPSClient) AcceptJobs(printer string) error {
 	req := NewRequest(OperationCupsAcceptJobs, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // RejectJobs does not let a printer accept jobs
 func (c *CUPSClient) RejectJobs(printer string) error {
 	req := NewRequest(OperationCupsRejectJobs, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // AddPrinterToClass adds a printer to a class, if the class does not exists it will be created
 func (c *CUPSClient) AddPrinterToClass(class, printer string) error {
-	attributes, err := c.GetPrinterAttributes(class, []string{AttributeMemberURIs})
+	attributes, err := c.PrinterAttributes(class, []string{AttributeMemberURIs})
 	if err != nil && !IsNotExistsError(err) {
 		return err
 	}
@@ -118,19 +118,19 @@ func (c *CUPSClient) AddPrinterToClass(class, printer string) error {
 		}
 	}
 
-	memberURIList = append(memberURIList, c.getPrinterUri(printer))
+	memberURIList = append(memberURIList, c.printerUri(printer))
 
 	req := NewRequest(OperationCupsAddModifyClass, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getClassUri(class)
+	req.OperationAttributes[AttributePrinterURI] = c.classUri(class)
 	req.PrinterAttributes[AttributeMemberURIs] = memberURIList
 
-	_, err = c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err = c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // DeletePrinterFromClass removes a printer from a class, if a class has no more printer it will be deleted
 func (c *CUPSClient) DeletePrinterFromClass(class, printer string) error {
-	attributes, err := c.GetPrinterAttributes(class, []string{AttributeMemberURIs})
+	attributes, err := c.PrinterAttributes(class, []string{AttributeMemberURIs})
 	if err != nil {
 		return err
 	}
@@ -151,26 +151,26 @@ func (c *CUPSClient) DeletePrinterFromClass(class, printer string) error {
 	}
 
 	req := NewRequest(OperationCupsAddModifyClass, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getClassUri(class)
+	req.OperationAttributes[AttributePrinterURI] = c.classUri(class)
 	req.PrinterAttributes[AttributeMemberURIs] = memberURIList
 
-	_, err = c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err = c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // DeleteClass deletes a class
 func (c *CUPSClient) DeleteClass(class string) error {
 	req := NewRequest(OperationCupsDeleteClass, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getClassUri(class)
+	req.OperationAttributes[AttributePrinterURI] = c.classUri(class)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // CreatePrinter creates a new printer
 func (c *CUPSClient) CreatePrinter(name, deviceURI, ppd string, shared bool, errorPolicy string, information, location string) error {
 	req := NewRequest(OperationCupsAddModifyPrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(name)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(name)
 	req.OperationAttributes[AttributePPDName] = ppd
 	req.OperationAttributes[AttributePrinterIsShared] = shared
 	req.PrinterAttributes[AttributePrinterStateReasons] = "none"
@@ -179,81 +179,81 @@ func (c *CUPSClient) CreatePrinter(name, deviceURI, ppd string, shared bool, err
 	req.PrinterAttributes[AttributePrinterLocation] = location
 	req.PrinterAttributes[AttributePrinterErrorPolicy] = errorPolicy
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // SetPrinterPPD sets the ppd for a printer
 func (c *CUPSClient) SetPrinterPPD(printer, ppd string) error {
 	req := NewRequest(OperationCupsAddModifyPrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	req.OperationAttributes[AttributePPDName] = ppd
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // SetPrinterDeviceURI sets the device uri for a printer
 func (c *CUPSClient) SetPrinterDeviceURI(printer, deviceURI string) error {
 	req := NewRequest(OperationCupsAddModifyPrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	req.PrinterAttributes[AttributeDeviceURI] = deviceURI
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // SetPrinterIsShared shares or unshares a printer in the network
 func (c *CUPSClient) SetPrinterIsShared(printer string, shared bool) error {
 	req := NewRequest(OperationCupsAddModifyPrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	req.OperationAttributes[AttributePrinterIsShared] = shared
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // SetPrinterErrorPolicy sets the error policy for a printer
 func (c *CUPSClient) SetPrinterErrorPolicy(printer string, errorPolicy string) error {
 	req := NewRequest(OperationCupsAddModifyPrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	req.PrinterAttributes[AttributePrinterErrorPolicy] = errorPolicy
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // SetPrinterInformation sets general printer information
 func (c *CUPSClient) SetPrinterInformation(printer, information string) error {
 	req := NewRequest(OperationCupsAddModifyPrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	req.PrinterAttributes[AttributePrinterInfo] = information
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // SetPrinterLocation sets the printer location
 func (c *CUPSClient) SetPrinterLocation(printer, location string) error {
 	req := NewRequest(OperationCupsAddModifyPrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 	req.PrinterAttributes[AttributePrinterLocation] = location
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
 // DeletePrinter deletes a printer
 func (c *CUPSClient) DeletePrinter(printer string) error {
 	req := NewRequest(OperationCupsDeletePrinter, 1)
-	req.OperationAttributes[AttributePrinterURI] = c.getPrinterUri(printer)
+	req.OperationAttributes[AttributePrinterURI] = c.printerUri(printer)
 
-	_, err := c.SendRequest(c.adapter.GetHttpUri("admin", ""), req, nil)
+	_, err := c.SendRequest(c.adapter.HttpUri("admin", ""), req, nil)
 	return err
 }
 
-// GetPrinters returns a map of printer names and attributes
-func (c *CUPSClient) GetPrinters(attributes []string) (map[string]Attributes, error) {
+// Printers returns a map of printer names and attributes
+func (c *CUPSClient) Printers(attributes []string) (map[string]Attributes, error) {
 	req := NewRequest(OperationCupsGetPrinters, 1)
 
 	if attributes == nil {
@@ -262,7 +262,7 @@ func (c *CUPSClient) GetPrinters(attributes []string) (map[string]Attributes, er
 		req.OperationAttributes[AttributeRequestedAttributes] = append(attributes, AttributePrinterName)
 	}
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("", nil), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("", nil), req, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -276,8 +276,8 @@ func (c *CUPSClient) GetPrinters(attributes []string) (map[string]Attributes, er
 	return printerNameMap, nil
 }
 
-// GetClasses returns a map of class names and attributes
-func (c *CUPSClient) GetClasses(attributes []string) (map[string]Attributes, error) {
+// Classes returns a map of class names and attributes
+func (c *CUPSClient) Classes(attributes []string) (map[string]Attributes, error) {
 	req := NewRequest(OperationCupsGetClasses, 1)
 
 	if attributes == nil {
@@ -286,7 +286,7 @@ func (c *CUPSClient) GetClasses(attributes []string) (map[string]Attributes, err
 		req.OperationAttributes[AttributeRequestedAttributes] = append(attributes, AttributePrinterName)
 	}
 
-	resp, err := c.SendRequest(c.adapter.GetHttpUri("", nil), req, nil)
+	resp, err := c.SendRequest(c.adapter.HttpUri("", nil), req, nil)
 	if err != nil {
 		return nil, err
 	}

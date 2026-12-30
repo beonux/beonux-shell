@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestBuildImportDataInjections(t *testing.T) {
+func TestMatugenImportDataNamespacesInjectedPalettesAndDropsRepeats(t *testing.T) {
 	const dank16 = `{"color0":"#000000"}`
 	const pal = `{"color0":"#111111"}`
 	const pal2 = `{"color0":"#222222"}`
@@ -42,7 +42,7 @@ func TestBuildImportDataInjections(t *testing.T) {
 		"injections missing a namespace or JSON are skipped")
 }
 
-func TestLoadPaletteInjectConfig(t *testing.T) {
+func TestPaletteInjectConfigFillsNamespacesAndSkipsDisabledEntries(t *testing.T) {
 	write := func(t *testing.T, body string) string {
 		t.Helper()
 		dir := t.TempDir()
@@ -75,7 +75,7 @@ func TestLoadPaletteInjectConfig(t *testing.T) {
 	assert.Equal(t, "palette4", got[1].Namespace, "positional default uses the original config index")
 }
 
-func TestRunPaletteEntry(t *testing.T) {
+func TestPaletteCommandsYieldOnlyNonEmptyJSONObjects(t *testing.T) {
 	sh := func(script string) paletteEntry {
 		return paletteEntry{Enabled: true, Command: "sh", Args: []string{"-c", script}, Namespace: "p"}
 	}

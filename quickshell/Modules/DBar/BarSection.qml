@@ -138,7 +138,7 @@ Item {
         }
         stepping = true;
         const coefficients = !spring ? null : dt <= 0 ? [1, 0, 0, 1] : DCommon.SpringSolver.frameCoefficients(spring.stiffness, spring.damping, spring.mass, dt / 1000);
-        const dpr = parentScreen ? CompositorService.getScreenScale(parentScreen) : 1;
+        const dpr = parentScreen ? CompositorService.screenScaleFor(parentScreen) : 1;
         let still = true;
         for (let index = 0; index < (entryRepeater?.count ?? 0); index++) {
             const wrapper = entryRepeater.itemAt(index);

@@ -251,7 +251,7 @@ Item {
             const thickness = context.thickness;
             const spacing = barConfig?.spacing ?? 4;
             const position = barConfig?.position ?? 0;
-            const trigger = SettingsData.getPopupTriggerPosition(point, screen, thickness, 1, spacing, position, barConfig);
+            const trigger = SettingsData.popupTriggerPosition(point, screen, thickness, 1, spacing, position, barConfig);
             popout.setTriggerPosition(trigger.x, trigger.y, trigger.width, "center", screen, position, thickness, spacing, barConfig, clickItem);
         }
         loader.item.triggerScreen = screen;
@@ -773,7 +773,7 @@ Item {
     readonly property string _barId: barConfig?.id ?? "default"
     readonly property real _backgroundAlpha: SettingsData.barTransparency(barConfig)
     readonly property color _bgColor: (FrameTransitionState.effectiveFrameEnabled && usesFrameBarChrome) ? Theme.frameSurfaceColor : Theme.glass(Theme.ceramic.surface_glass, _backgroundAlpha)
-    readonly property real _dpr: CompositorService.getScreenScale(barWindow.screen)
+    readonly property real _dpr: CompositorService.screenScaleFor(barWindow.screen)
 
     property string screenName: modelData?.name ?? ""
 

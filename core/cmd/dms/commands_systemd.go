@@ -75,7 +75,7 @@ var systemdStatusCmd = &cobra.Command{
 	Short: "Show which compositor sessions start dms.service",
 	Args:  cobra.NoArgs,
 	Run: func(cmd *cobra.Command, args []string) {
-		state := getServiceState("dms", true)
+		state := readServiceState("dms", true)
 		if !state.exists {
 			fmt.Println("dms.service: not installed")
 			return

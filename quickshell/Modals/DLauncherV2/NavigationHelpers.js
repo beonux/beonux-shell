@@ -1,6 +1,6 @@
 .pragma library
 
-function getFirstItemIndex(flatModel) {
+function firstItemIndex(flatModel) {
     for (var i = 0; i < flatModel.length; i++) {
         if (!flatModel[i].isHeader)
             return i;
@@ -16,7 +16,7 @@ function findNextNonHeaderIndex(flatModel, startIndex) {
     return -1;
 }
 
-function findPrevNonHeaderIndex(flatModel, startIndex) {
+function findPreviousNonHeaderIndex(flatModel, startIndex) {
     for (var i = startIndex; i >= 0; i--) {
         if (!flatModel[i].isHeader)
             return i;
@@ -24,7 +24,7 @@ function findPrevNonHeaderIndex(flatModel, startIndex) {
     return -1;
 }
 
-function getSectionBounds(flatModel, sectionId) {
+function sectionBounds(flatModel, sectionId) {
     if (flatModel._sectionBounds && flatModel._sectionBounds[sectionId])
         return flatModel._sectionBounds[sectionId];
 
@@ -45,7 +45,7 @@ function getSectionBounds(flatModel, sectionId) {
     };
 }
 
-function getGridColumns(viewMode, gridColumns, iconColumns) {
+function gridColumnsFor(viewMode, gridColumns, iconColumns) {
     switch (viewMode) {
     case "tile":
         return 3;
@@ -75,8 +75,8 @@ function calculateNextIndex(flatModel, selectedFlatIndex, sectionId, viewMode, g
         return next !== -1 ? next : selectedFlatIndex;
     }
 
-    var bounds = getSectionBounds(flatModel, entry.sectionId);
-    var cols = getGridColumns(actualViewMode, gridColumns, iconColumns);
+    var bounds = sectionBounds(flatModel, entry.sectionId);
+    var cols = gridColumnsFor(actualViewMode, gridColumns, iconColumns);
     var posInSection = selectedFlatIndex - bounds.start;
     var newPosInSection = posInSection + cols;
 
@@ -94,24 +94,24 @@ function calculateNextIndex(flatModel, selectedFlatIndex, sectionId, viewMode, g
     return nextSection !== -1 ? nextSection : selectedFlatIndex;
 }
 
-function calculatePrevIndex(flatModel, selectedFlatIndex, sectionId, viewMode, gridColumns, getSectionViewModeFn, iconColumns) {
+function calculatePreviousIndex(flatModel, selectedFlatIndex, sectionId, viewMode, gridColumns, getSectionViewModeFn, iconColumns) {
     if (flatModel.length === 0)
         return selectedFlatIndex;
 
     var entry = flatModel[selectedFlatIndex];
     if (!entry || entry.isHeader) {
-        var prev = findPrevNonHeaderIndex(flatModel, selectedFlatIndex - 1);
+        var prev = findPreviousNonHeaderIndex(flatModel, selectedFlatIndex - 1);
         return prev !== -1 ? prev : selectedFlatIndex;
     }
 
     var actualViewMode = viewMode || getSectionViewModeFn(entry.sectionId);
     if (actualViewMode === "list") {
-        var prev = findPrevNonHeaderIndex(flatModel, selectedFlatIndex - 1);
+        var prev = findPreviousNonHeaderIndex(flatModel, selectedFlatIndex - 1);
         return prev !== -1 ? prev : selectedFlatIndex;
     }
 
-    var bounds = getSectionBounds(flatModel, entry.sectionId);
-    var cols = getGridColumns(actualViewMode, gridColumns, iconColumns);
+    var bounds = sectionBounds(flatModel, entry.sectionId);
+    var cols = gridColumnsFor(actualViewMode, gridColumns, iconColumns);
     var posInSection = selectedFlatIndex - bounds.start;
     var newPosInSection = posInSection - cols;
 
@@ -119,7 +119,7 @@ function calculatePrevIndex(flatModel, selectedFlatIndex, sectionId, viewMode, g
         return bounds.start + newPosInSection;
     }
 
-    var prevItem = findPrevNonHeaderIndex(flatModel, bounds.start - 1);
+    var prevItem = findPreviousNonHeaderIndex(flatModel, bounds.start - 1);
     return prevItem !== -1 ? prevItem : selectedFlatIndex;
 }
 
@@ -139,7 +139,7 @@ function calculateRightIndex(flatModel, selectedFlatIndex, getSectionViewModeFn)
         return next !== -1 ? next : selectedFlatIndex;
     }
 
-    var bounds = getSectionBounds(flatModel, entry.sectionId);
+    var bounds = sectionBounds(flatModel, entry.sectionId);
     var posInSection = selectedFlatIndex - bounds.start;
     if (posInSection + 1 < bounds.count) {
         return bounds.start + posInSection + 1;
@@ -153,17 +153,17 @@ function calculateLeftIndex(flatModel, selectedFlatIndex, getSectionViewModeFn) 
 
     var entry = flatModel[selectedFlatIndex];
     if (!entry || entry.isHeader) {
-        var prev = findPrevNonHeaderIndex(flatModel, selectedFlatIndex - 1);
+        var prev = findPreviousNonHeaderIndex(flatModel, selectedFlatIndex - 1);
         return prev !== -1 ? prev : selectedFlatIndex;
     }
 
     var viewMode = getSectionViewModeFn(entry.sectionId);
     if (viewMode === "list") {
-        var prev = findPrevNonHeaderIndex(flatModel, selectedFlatIndex - 1);
+        var prev = findPreviousNonHeaderIndex(flatModel, selectedFlatIndex - 1);
         return prev !== -1 ? prev : selectedFlatIndex;
     }
 
-    var bounds = getSectionBounds(flatModel, entry.sectionId);
+    var bounds = sectionBounds(flatModel, entry.sectionId);
     var posInSection = selectedFlatIndex - bounds.start;
     if (posInSection > 0) {
         return bounds.start + posInSection - 1;
@@ -194,7 +194,7 @@ function calculateNextSectionIndex(flatModel, selectedFlatIndex) {
     return selectedFlatIndex;
 }
 
-function calculatePrevSectionIndex(flatModel, selectedFlatIndex) {
+function calculatePreviousSectionIndex(flatModel, selectedFlatIndex) {
     var currentSection = null;
     if (selectedFlatIndex >= 0 && selectedFlatIndex < flatModel.length) {
         currentSection = flatModel[selectedFlatIndex].sectionId;
@@ -227,7 +227,7 @@ function rowEdge(flatModel, index, getSectionViewModeFn, forward) {
     var sectionId = flatModel[index]?.sectionId;
     if (!getSectionViewModeFn || getSectionViewModeFn(sectionId) !== "row")
         return index;
-    var bounds = getSectionBounds(flatModel, sectionId);
+    var bounds = sectionBounds(flatModel, sectionId);
     return forward ? bounds.end : bounds.start;
 }
 
@@ -256,7 +256,7 @@ function calculatePageUpIndex(flatModel, selectedFlatIndex, visibleItems, getSec
     var newIndex = selectedFlatIndex;
 
     for (var i = 0; i < itemsToSkip; i++) {
-        var prev = findPrevNonHeaderIndex(flatModel, rowEdge(flatModel, newIndex, getSectionViewModeFn, false) - 1);
+        var prev = findPreviousNonHeaderIndex(flatModel, rowEdge(flatModel, newIndex, getSectionViewModeFn, false) - 1);
         if (prev === -1)
             break;
         newIndex = prev;

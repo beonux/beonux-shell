@@ -60,7 +60,7 @@ Item {
     }
     readonly property color defaultContentColor: Theme.widgetTextColor
     property color contentColor: defaultContentColor
-    readonly property real dpr: parentScreen ? CompositorService.getScreenScale(parentScreen) : 1
+    readonly property real dpr: parentScreen ? CompositorService.screenScaleFor(parentScreen) : 1
     readonly property real horizontalPadding: Theme.snap((barConfig?.widgetPadding ?? SettingsData.barWidgetPaddingDefault) * (widgetThickness / 30), dpr)
     readonly property real contentThickness: Math.max(0, widgetThickness - horizontalPadding * 2)
     readonly property real visualWidth: Theme.snap(isVerticalOrientation ? widgetThickness : (contentLoader.item ? (contentLoader.item.implicitWidth + horizontalPadding * 2) : 0), dpr)
@@ -222,7 +222,7 @@ Item {
         const globalPos = (visual || root.visualContent).mapToItem(null, 0, 0);
         const currentScreen = parentScreen || Screen;
         const barPosition = root.axis?.edge === "left" ? 2 : (root.axis?.edge === "right" ? 3 : (root.axis?.edge === "top" ? 0 : 1));
-        const pos = SettingsData.getPopupTriggerPosition(globalPos, currentScreen, barThickness, width ?? root.visualWidth, root.barSpacing, barPosition, root.barConfig);
+        const pos = SettingsData.popupTriggerPosition(globalPos, currentScreen, barThickness, width ?? root.visualWidth, root.barSpacing, barPosition, root.barConfig);
         popout.setTriggerPosition(pos.x, pos.y, pos.width, section, currentScreen, barPosition, barThickness, root.barSpacing, root.barConfig, root);
         return true;
     }

@@ -13,8 +13,10 @@ git fetch --no-tags upstream master
 base=$(cat upstream.lock)
 git merge-base --is-ancestor "$base" upstream/master
 git diff --stat "$base" upstream/master
-git diff --binary "$base" upstream/master -- core quickshell dux-qml-common dux-qt-runtime | git apply --3way --index
+git diff --binary "$base" upstream/master -- core quickshell dux-qml-common dux-qt-runtime | python3 scripts/translate-upstream.py | git apply --3way --index
 ```
+
+`translate-upstream.py` gives the patch the names of `docs/renamed.tsv`, as many functions have other names here than in Dux Shell. It writes each name that it is not sure of to the error output, and those are for you to decide.
 
 Resolve conflicts with the Beonux UI and review packaging, licensing and workflow changes separately. Refresh the two submodules. Record the reviewed commit using `git rev-parse upstream/master > upstream.lock`. Run `make fetch`, `make check` and `make test-qml`. After committing, `make verify-upstream` checks both submodule pointers against the source revision. Keep contributions to Dux on a separate checkout based on upstream/master.
 

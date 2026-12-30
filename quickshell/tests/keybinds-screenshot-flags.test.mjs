@@ -3,7 +3,7 @@ import test from "node:test";
 import { loadScript } from "./qml-script.mjs";
 
 const Actions = loadScript(new URL("../Common/KeybindActions.js", import.meta.url));
-const flag = name => Actions.getDmsActionArgs().screenshot.args.find(f => f.name === name);
+const flag = name => Actions.dmsActionArgs().screenshot.args.find(f => f.name === name);
 
 test("screenshot binds are read only when every word is one the editor writes", () => {
     const cases = [

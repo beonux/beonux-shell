@@ -171,6 +171,7 @@ func (a *SecretAgent) unexport() {
 	_ = a.conn.Export(nil, a.objPath, "org.freedesktop.DBus.Introspectable")
 }
 
+// Name asked for by NetworkManager over D-Bus (its SecretAgent interface).
 func (a *SecretAgent) GetSecrets(
 	conn map[string]nmVariantMap,
 	path dbus.ObjectPath,

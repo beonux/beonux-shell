@@ -8,7 +8,7 @@ import (
 	"testing/iotest"
 )
 
-func TestReadIslandActivityInput(t *testing.T) {
+func TestIslandActivityPublishReadsStdinOnlyForADash(t *testing.T) {
 	args := []string{"call", "islandActivity", "publish", "calendar", "event", "-"}
 	payload := "{\n  \"title\": \"Check-in\", \"body\": \"$(literal) `text`\"\n}\n"
 	got, err := readIslandActivityInput(args, strings.NewReader(payload))
@@ -28,7 +28,7 @@ func TestReadIslandActivityInput(t *testing.T) {
 	}
 }
 
-func TestReadIslandActivityInputRejectsEmptyOversizedAndFailedReads(t *testing.T) {
+func TestIslandActivityInputRejectsEmptyOversizedAndFailedReads(t *testing.T) {
 	args := []string{"call", "islandActivity", "publish", "calendar", "event", "-"}
 	for _, payload := range []string{"", " \n\t", strings.Repeat("x", 64*1024+1)} {
 		if _, err := readIslandActivityInput(args, strings.NewReader(payload)); err == nil {

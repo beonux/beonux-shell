@@ -18,7 +18,7 @@ func writeConfigTestFile(t *testing.T, path, content string) {
 	}
 }
 
-func TestIncludeFilesRequiredBeforeOptionalAndQuotedForms(t *testing.T) {
+func TestUmbrielIncludeFilesListRequiredOnesFirst(t *testing.T) {
 	content := `[general]
 xwayland = true
 
@@ -53,7 +53,7 @@ files = ["ignored.toml"]
 	}
 }
 
-func TestWalkFilesFollowsDeduplicatesCyclesAndMissing(t *testing.T) {
+func TestWalkFilesVisitsCyclicAndMissingIncludesOnce(t *testing.T) {
 	dir := t.TempDir()
 	mainPath := filepath.Join(dir, "config.toml")
 	writeConfigTestFile(t, mainPath, `[include]
@@ -107,7 +107,7 @@ files = ["a.toml"]
 	}
 }
 
-func TestResolvePathRelativeTildeAndEnv(t *testing.T) {
+func TestResolvePathExpandsRelativeTildeAndEnvPaths(t *testing.T) {
 	base := t.TempDir()
 	home := t.TempDir()
 	t.Setenv("HOME", home)
@@ -138,7 +138,7 @@ func TestResolvePathRelativeTildeAndEnv(t *testing.T) {
 	}
 }
 
-func TestIncludeFilesRootDottedFormsAndInlineIgnored(t *testing.T) {
+func TestIncludeFilesReadsDottedKeysAndIgnoresInlineTables(t *testing.T) {
 	content := `include.files = ["required.toml"]
 include.optional.files = [
   "optional.toml", # comment

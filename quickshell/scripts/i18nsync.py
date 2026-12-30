@@ -74,7 +74,7 @@ def info(msg):
 def success(msg):
     print(f"\033[92m{msg}\033[0m")
 
-def get_env_or_error(var):
+def required_setting(var):
     value = os.environ.get(var)
     if not value:
         error(f"{var} environment variable not set")
@@ -405,8 +405,8 @@ def download_translations(api_token, project_id, common_keys, greeter_keys):
     return any_changed, common_changed
 
 def check_sync_status():
-    api_token = get_env_or_error('POEDITOR_API_TOKEN')
-    project_id = get_env_or_error('POEDITOR_PROJECT_ID')
+    api_token = required_setting('POEDITOR_API_TOKEN')
+    project_id = required_setting('POEDITOR_PROJECT_ID')
 
     extract_strings()
 
@@ -516,8 +516,8 @@ def main():
             error(f"Check failed: {e}")
 
     elif command == "sync":
-        api_token = get_env_or_error('POEDITOR_API_TOKEN')
-        project_id = get_env_or_error('POEDITOR_PROJECT_ID')
+        api_token = required_setting('POEDITOR_API_TOKEN')
+        project_id = required_setting('POEDITOR_PROJECT_ID')
         prune = "--prune" in sys.argv[2:]
         if prune:
             warn("--prune deletes every POEditor term missing from the local en.json, including its translations.")

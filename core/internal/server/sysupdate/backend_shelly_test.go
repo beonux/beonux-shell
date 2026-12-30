@@ -16,7 +16,7 @@ import (
 const shellyRepoFixture = `[{"Name":"linux","CurrentVersion":"2:6.18-1","NewVersion":"2:6.19-1","DownloadSize":1024,"Repository":"core"}]`
 const shellyAURFixture = `[{"Name":"example-git","Version":"r1-1","NewVersion":"r2-1","DownloadSize":-1,"PackageBase":"example"}]`
 
-func TestParseShellyUpdates(t *testing.T) {
+func TestShellyUpdatesAreParsedAndUnusableOutputFails(t *testing.T) {
 	tests := []struct {
 		name string
 		out  string
@@ -55,7 +55,7 @@ func writeUpdateExecutable(t *testing.T, dir, name, body string) {
 	}
 }
 
-func TestShellySelection(t *testing.T) {
+func TestShellyIsChosenOnlyWithoutParuOrYayAndWithItsSchema(t *testing.T) {
 	for _, tt := range []struct {
 		name    string
 		bins    []string
@@ -116,7 +116,7 @@ func readUpdateCalls(t *testing.T, path string) string {
 	return string(data)
 }
 
-func TestShellyCheckUpdates(t *testing.T) {
+func TestShellyCheckListsStandardThenAURUpdates(t *testing.T) {
 	_, log := fakeShelly(t)
 	pkgs, err := (shellyBackend{}).CheckUpdates(t.Context())
 	if err != nil {
@@ -130,7 +130,7 @@ func TestShellyCheckUpdates(t *testing.T) {
 	}
 }
 
-func TestShellyCheckFailures(t *testing.T) {
+func TestShellyCheckReportsFailedAndCancelledQueries(t *testing.T) {
 	t.Run("exit status", func(t *testing.T) {
 		dir, _ := fakeShelly(t)
 		writeUpdateExecutable(t, dir, "shelly", "echo 'database unavailable' >&2; exit 1")
@@ -153,7 +153,7 @@ func TestShellyCheckFailures(t *testing.T) {
 	})
 }
 
-func TestShellyUpgrade(t *testing.T) {
+func TestShellyUpgradeCommandFollowsTheAURChoice(t *testing.T) {
 	for _, tt := range []struct {
 		name       string
 		includeAUR bool
@@ -191,7 +191,7 @@ exec /bin/sh "$@"`)
 	}
 }
 
-func TestShellyUpgradeHolds(t *testing.T) {
+func TestShellyRefusesToUpgradeAroundAHeldAURPackage(t *testing.T) {
 	for _, tt := range []struct {
 		name       string
 		includeAUR bool
@@ -230,7 +230,7 @@ func TestShellyUpgradeHolds(t *testing.T) {
 	}
 }
 
-func TestShellyHoldCheckFailure(t *testing.T) {
+func TestShellyStopsTheUpgradeWhenTheHoldCheckFails(t *testing.T) {
 	dir, log := fakeShelly(t)
 	writeUpdateExecutable(t, dir, "shelly", `printf '%s\n' "$*" >> "$DMS_TEST_SHELLY_LOG"
 echo 'AUR unavailable' >&2
@@ -245,7 +245,7 @@ exit 1`)
 	}
 }
 
-func TestShellyDryRun(t *testing.T) {
+func TestShellyDryRunListsUpdatesWithoutUpgrading(t *testing.T) {
 	for _, includeAUR := range []bool{false, true} {
 		_, log := fakeShelly(t)
 		var lines []string
@@ -265,7 +265,7 @@ func TestShellyDryRun(t *testing.T) {
 	}
 }
 
-func TestShellySkipsExcludedTargets(t *testing.T) {
+func TestShellyRunsNothingWithoutItsOwnRepositoryTargets(t *testing.T) {
 	for _, targets := range [][]Package{
 		nil,
 		{{Name: "example-git", Backend: "shelly", Repo: RepoAUR}},
@@ -282,7 +282,7 @@ func TestShellySkipsExcludedTargets(t *testing.T) {
 	}
 }
 
-func TestShellyUpgradeFailure(t *testing.T) {
+func TestShellyUpgradeFailureReachesTheCaller(t *testing.T) {
 	_, _ = fakeShelly(t)
 	t.Setenv("DMS_FORCE_PKEXEC", "1")
 	t.Setenv("DMS_TEST_SHELLY_EXIT", "126")

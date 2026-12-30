@@ -247,7 +247,7 @@ DListItem {
                 readonly property string pluginId: root.item?.data?.pluginId ?? ""
                 readonly property bool isAllowed: {
                     SettingsData.launcherPluginVisibility;
-                    return pluginId.length > 0 && SettingsData.getPluginAllowWithoutTrigger(pluginId);
+                    return pluginId.length > 0 && SettingsData.pluginAllowWithoutTrigger(pluginId);
                 }
                 radius: Theme.fullRadius(width, height)
                 color: allModeToggleArea.containsMouse ? Theme.surfaceHover : Theme.withAlpha(Theme.surfaceHover, 0)

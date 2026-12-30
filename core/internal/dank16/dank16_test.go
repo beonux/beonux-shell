@@ -11,7 +11,7 @@ import (
 	"github.com/duxlabs-dev/dux-go/material/num"
 )
 
-func TestHexToRGB(t *testing.T) {
+func TestHexColorsParseToRGBWithOrWithoutAHash(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    string
@@ -44,7 +44,7 @@ func TestHexToRGB(t *testing.T) {
 	}
 }
 
-func TestRGBToHex(t *testing.T) {
+func TestRGBToHexClampsOutOfRangeChannels(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    RGB
@@ -77,7 +77,7 @@ func TestRGBToHex(t *testing.T) {
 	}
 }
 
-func TestRGBToHSL(t *testing.T) {
+func TestRGBColorsConvertToTheExpectedHSLValues(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    RGB
@@ -120,7 +120,7 @@ func TestRGBToHSL(t *testing.T) {
 	}
 }
 
-func TestRGBToHSV(t *testing.T) {
+func TestRGBColorsConvertToTheExpectedHSVValues(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    RGB
@@ -158,7 +158,7 @@ func TestRGBToHSV(t *testing.T) {
 	}
 }
 
-func TestHSVToRGB(t *testing.T) {
+func TestHSVColorsConvertToTheExpectedRGBValues(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    HSV
@@ -196,7 +196,7 @@ func TestHSVToRGB(t *testing.T) {
 	}
 }
 
-func TestLuminance(t *testing.T) {
+func TestLuminanceOfPureRedGreenAndBlueMatchesTheirWeights(t *testing.T) {
 	tests := []struct {
 		name     string
 		input    string
@@ -229,7 +229,7 @@ func TestLuminance(t *testing.T) {
 	}
 }
 
-func TestContrastRatio(t *testing.T) {
+func TestContrastRatioRunsFromOneToTwentyOne(t *testing.T) {
 	tests := []struct {
 		name     string
 		fg       string
@@ -266,7 +266,7 @@ func TestContrastRatio(t *testing.T) {
 	}
 }
 
-func TestEnsureContrast(t *testing.T) {
+func TestEnsureContrastReachesTheMinimumRatio(t *testing.T) {
 	tests := []struct {
 		name        string
 		color       string
@@ -302,7 +302,7 @@ func TestEnsureContrast(t *testing.T) {
 	}
 }
 
-func TestGeneratePalette(t *testing.T) {
+func TestPaletteHasSixteenHexColorsOnTheRequestedBackground(t *testing.T) {
 	tests := []struct {
 		name          string
 		base          string
@@ -372,7 +372,7 @@ func TestGeneratePalette(t *testing.T) {
 	}
 }
 
-func TestFormatOutput(t *testing.T) {
+func TestColorInfoEncodesEveryHexFormatAsJSON(t *testing.T) {
 	tests := []struct {
 		in  string
 		out []byte
@@ -409,7 +409,7 @@ func floatEqual(a, b float64) bool {
 	return math.Abs(a-b) < 1e-9
 }
 
-func TestDeltaPhiStar(t *testing.T) {
+func TestDeltaPhiStarMeetsTheMinimumForEachColorPair(t *testing.T) {
 	tests := []struct {
 		name             string
 		fg               string
@@ -451,7 +451,7 @@ func TestDeltaPhiStar(t *testing.T) {
 	}
 }
 
-func TestEnsureContrastDPS(t *testing.T) {
+func TestEnsureContrastDPSReachesTheMinimumLc(t *testing.T) {
 	tests := []struct {
 		name        string
 		color       string
@@ -487,7 +487,7 @@ func TestEnsureContrastDPS(t *testing.T) {
 	}
 }
 
-func TestGeneratePaletteWithDPS(t *testing.T) {
+func TestDPSPaletteColorsAreValidAndReadableOnTheBackground(t *testing.T) {
 	tests := []struct {
 		name string
 		base string
@@ -540,7 +540,7 @@ func TestGeneratePaletteWithDPS(t *testing.T) {
 	}
 }
 
-func TestDeriveContainer(t *testing.T) {
+func TestDerivedContainerMatchesTheExpectedDarkAndLightColors(t *testing.T) {
 	tests := []struct {
 		name     string
 		primary  string
@@ -604,7 +604,7 @@ func TestEnsureContrastDPSLightModeStaysLight(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			lstar := getLstar(tt.result)
+			lstar := lightnessOf(tt.result)
 			if lstar < tt.minLstar {
 				t.Errorf("result %s has L* %.2f on light bg %s, expected >= %.2f (collapsed to near-black)",
 					tt.result, lstar, tt.bg, tt.minLstar)
@@ -613,7 +613,7 @@ func TestEnsureContrastDPSLightModeStaysLight(t *testing.T) {
 	}
 }
 
-func TestGeneratePaletteColor8Dim(t *testing.T) {
+func TestDarkPaletteColor8StaysDimAndApartFromBlue(t *testing.T) {
 	hues := []string{"#e91e63", "#f59e0b", "#22c55e", "#06b6d4", "#8b5cf6", "#ef4444"}
 
 	for _, base := range hues {
@@ -638,7 +638,7 @@ func TestGeneratePaletteColor8Dim(t *testing.T) {
 func TestGeneratePaletteLightColor8StaysLight(t *testing.T) {
 	palette := GeneratePalette("#f59e0b", PaletteOptions{IsLight: true, UseDPS: true})
 
-	lstar := getLstar(palette.Color8.Hex)
+	lstar := lightnessOf(palette.Color8.Hex)
 	if lstar < 60.0 {
 		t.Errorf("light mode Color8 %s has L* %.2f, expected >= 60 (dim grey, not near-black)",
 			palette.Color8.Hex, lstar)
@@ -687,7 +687,7 @@ func TestGenerateVariantPaletteUsesPerVariantBackground(t *testing.T) {
 	}
 
 	lightDim := variants.Color8.Light.Hex
-	if lstar := getLstar(lightDim); lstar < 60.0 {
+	if lstar := lightnessOf(lightDim); lstar < 60.0 {
 		t.Errorf("light Color8 %s has L* %.2f, expected >= 60 (derived from the dark surface it collapses to near-black)",
 			lightDim, lstar)
 	}
@@ -814,7 +814,7 @@ func hctHue(hex string) float64 {
 	return color.ARGBFromHexMust(hex).ToHct().Hue
 }
 
-func TestDefaultProfileUnchanged(t *testing.T) {
+func TestDefaultAndUnknownProfilesKeepTheOriginalPalette(t *testing.T) {
 	tests := []struct {
 		name  string
 		light bool
@@ -835,7 +835,7 @@ func TestDefaultProfileUnchanged(t *testing.T) {
 	}
 }
 
-func TestProfileGoldens(t *testing.T) {
+func TestEachPaletteProfileMatchesItsRecordedColors(t *testing.T) {
 	tests := []struct {
 		profile string
 		light   bool
@@ -870,7 +870,7 @@ func TestProfileMalformedPrimaryDoesNotPanic(t *testing.T) {
 
 var profiles = []string{ProfileLow, ProfileMedium, ProfileHigh}
 
-func TestProfileInvariants(t *testing.T) {
+func TestPaletteProfilesKeepFixedSlotsAndReadableAccents(t *testing.T) {
 	for _, primary := range []string{"#e91e63", "#f59e0b", "#22c55e", "#06b6d4", "#8b5cf6", "#8ad0ee"} {
 		for _, light := range []bool{false, true} {
 			def := PaletteOptions{UseDPS: true, IsLight: light}
@@ -910,7 +910,7 @@ func TestProfileHueApproachesPrimaryWithStrength(t *testing.T) {
 	}
 }
 
-func TestHighRotatesByCappedAmount(t *testing.T) {
+func TestHighPaletteProfileRotatesRedByTheCappedAmount(t *testing.T) {
 	def := hctHue(GeneratePalette("#8ad0ee", PaletteOptions{UseDPS: true}).Color1.Hex)
 	got := hctHue(GeneratePalette("#8ad0ee", PaletteOptions{UseDPS: true, Profile: ProfileHigh}).Color1.Hex)
 	if d := num.DifferenceDegrees(def, got); math.Abs(d-85) > 3 {
@@ -926,7 +926,7 @@ func TestProfileGreyPrimaryKeepsDefault(t *testing.T) {
 	}
 }
 
-func TestGenerateVariantPaletteProfile(t *testing.T) {
+func TestHighPaletteProfileChangesColor1InBothVariants(t *testing.T) {
 	opts := VariantOptions{PrimaryDark: "#8ad0ee", PrimaryLight: "#1c5070", UseDPS: true}
 	def := GenerateVariantPalette(opts)
 	opts.Profile = ProfileHigh

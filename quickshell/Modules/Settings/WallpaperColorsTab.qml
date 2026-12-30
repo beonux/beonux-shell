@@ -27,7 +27,7 @@ Column {
     readonly property string selectedScreen: SettingsUiState.wallpaperScreenName
     readonly property string currentWallpaper: {
         SessionData.monitorWallpapers;
-        return perMonitor ? SessionData.getMonitorWallpaper(selectedScreen) : SessionData.wallpaperPath;
+        return perMonitor ? SessionData.monitorWallpaper(selectedScreen) : SessionData.wallpaperPath;
     }
     readonly property var materialTarget: SessionData.materialWallpaperTarget(selectedScreen)
     readonly property var materialEntry: SessionData.materialWallpaperEntry(materialTarget)
@@ -39,12 +39,12 @@ Column {
     readonly property real displayAspectRatio: selectedDisplay ? selectedDisplay.width / selectedDisplay.height : Art.designWidth / Art.designHeight
     readonly property bool wallpaperIsImage: currentWallpaper !== "" && !currentWallpaper.startsWith("#")
     readonly property bool wallpaperIsStaticImage: wallpaperIsImage && !WallpaperFormats.isVideo(currentWallpaper)
-    readonly property string effectiveFillMode: SessionData.getMonitorWallpaperFillMode(selectedScreen)
+    readonly property string effectiveFillMode: SessionData.monitorWallpaperFillMode(selectedScreen)
     readonly property var currentPos: {
         SessionData.wallpaperPositions;
         SettingsUiState.liveWallpaperPosition;
         SessionData.perMonitorWallpaper;
-        return SettingsUiState.getLiveWallpaperPosition(selectedScreen, currentWallpaper);
+        return SettingsUiState.liveWallpaperPositionFor(selectedScreen, currentWallpaper);
     }
     readonly property bool canUndoPosition: {
         SettingsUiState.wallpaperPositionUndoStack;
@@ -216,7 +216,7 @@ Column {
                 visible: root.perMonitor && Quickshell.screens.length > 1
                 text: I18n.tr("Display")
                 currentValue: root.selectedScreen
-                options: Quickshell.screens.map(screen => SettingsData.getScreenDisplayName(screen))
+                options: Quickshell.screens.map(screen => SettingsData.screenDisplayName(screen))
                 optionValues: Quickshell.screens.map(screen => screen.name)
                 onValueChanged: value => SettingsUiState.selectedWallpaperScreen = value
             }
@@ -227,7 +227,7 @@ Column {
                     width: parent.width
                     screenName: root.selectedDisplay?.name ?? ""
                     homePath: root.currentWallpaper
-                    homeComposition: SessionData.getMonitorMaterialWallpaper(root.selectedScreen)
+                    homeComposition: SessionData.monitorMaterialWallpaper(root.selectedScreen)
                     homeFillModeName: root.effectiveFillMode
                     homePosX: root.currentPos.x
                     homePosY: root.currentPos.y
@@ -359,7 +359,7 @@ Column {
                 tags: ["theme", "color", "palette", "matugen", "dynamic", "custom", "registry", "auto", "seed"]
                 settingKey: "themeNav"
                 title: SettingsTabs.page("theme")?.text ?? ""
-                hint: root.dynamicTheme ? Theme.getMatugenScheme(SettingsData.matugenScheme).label : Theme.currentThemeLabel
+                hint: root.dynamicTheme ? Theme.matugenSchemeFor(SettingsData.matugenScheme).label : Theme.currentThemeLabel
                 showChevron: false
                 onClicked: keyboard => root.parentModal?.navigateTo("theme", keyboard)
 

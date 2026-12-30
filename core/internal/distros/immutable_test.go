@@ -17,7 +17,7 @@ func writeOSRelease(t *testing.T, fs afero.Fs, body string) {
 	}
 }
 
-func TestDetectImmutable(t *testing.T) {
+func TestDetectImmutableKnowsImageBasedHostsFromOthers(t *testing.T) {
 	cases := []struct {
 		name      string
 		files     []string
@@ -50,14 +50,14 @@ func TestDetectImmutable(t *testing.T) {
 	}
 }
 
-func TestGetOSInfoImmutable(t *testing.T) {
+func TestImmutableDerivativesAreAcceptedAndFlagged(t *testing.T) {
 	t.Run("unregistered image id is accepted when immutable", func(t *testing.T) {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, "ID=\"zirconium\"\nID_LIKE=\"zirconium\"\nPRETTY_NAME=\"Zirconium\"\nVERSION_ID=44\n")
 		if err := afero.WriteFile(fs, "/run/ostree-booted", nil, 0o644); err != nil {
 			t.Fatal(err)
 		}
-		info, err := getOSInfo(fs, "amd64")
+		info, err := readOSInfo(fs, "amd64")
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
@@ -69,7 +69,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 	t.Run("fedora derivative resolves through id_like", func(t *testing.T) {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, "ID=bazzite\nID_LIKE=fedora\nPRETTY_NAME=Bazzite\nVERSION_ID=44\n")
-		info, err := getOSInfo(fs, "amd64")
+		info, err := readOSInfo(fs, "amd64")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -81,7 +81,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 	t.Run("unregistered mutable id still errors", func(t *testing.T) {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, "ID=slackware\nPRETTY_NAME=Slackware\n")
-		if _, err := getOSInfo(fs, "amd64"); err == nil {
+		if _, err := readOSInfo(fs, "amd64"); err == nil {
 			t.Fatal("expected unsupported distribution error")
 		}
 	})
@@ -89,7 +89,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 	t.Run("silverblue resolves to fedora but is flagged", func(t *testing.T) {
 		fs := afero.NewMemMapFs()
 		writeOSRelease(t, fs, "ID=fedora\nVARIANT_ID=silverblue\nPRETTY_NAME=\"Fedora Linux 44 (Silverblue)\"\nVERSION_ID=44\n")
-		info, err := getOSInfo(fs, "amd64")
+		info, err := readOSInfo(fs, "amd64")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -99,7 +99,7 @@ func TestGetOSInfoImmutable(t *testing.T) {
 	})
 }
 
-func TestPendingDependencies(t *testing.T) {
+func TestPendingDependenciesAreMissingOrMarkedForReinstall(t *testing.T) {
 	all := []deps.Dependency{
 		{Name: "dms (Dux Shell)", Status: deps.StatusMissing},
 		{Name: "niri", Status: deps.StatusInstalled},
@@ -112,7 +112,7 @@ func TestPendingDependencies(t *testing.T) {
 	}
 }
 
-func TestApplyImmutableDetection(t *testing.T) {
+func TestADMSBinaryOnThePathCountsAsInstalled(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "dms"), []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
@@ -124,7 +124,7 @@ func TestApplyImmutableDetection(t *testing.T) {
 	}
 }
 
-func TestFedoraLayerCommands(t *testing.T) {
+func TestFedoraLayerCommandsInstallOnlyWhatIsMissing(t *testing.T) {
 	f := NewFedoraDistribution(Registry["fedora"], nil)
 	f.ostreeRequested = func() []string { return nil }
 	dependencies := []deps.Dependency{
@@ -158,7 +158,7 @@ func TestFedoraLayerCommands(t *testing.T) {
 	}
 }
 
-func TestFedoraLayerCommandsSwapVariants(t *testing.T) {
+func TestFedoraLayerCommandsSwapTheOldVariantOut(t *testing.T) {
 	f := NewFedoraDistribution(Registry["fedora"], nil)
 	installed := map[string]bool{"dms-greeter": true, "dms": true}
 	f.rpmInstalled = func(pkg string) bool { return installed[pkg] }
@@ -188,7 +188,7 @@ func TestFedoraLayerCommandsSwapVariants(t *testing.T) {
 	}
 }
 
-func TestFedoraLayerCommandsRenamedRequests(t *testing.T) {
+func TestFedoraLayerCommandsUninstallOldPackageRequests(t *testing.T) {
 	cases := []struct {
 		name      string
 		rpm       string

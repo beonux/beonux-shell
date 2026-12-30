@@ -48,20 +48,20 @@ Singleton {
         BrightnessService.setCurrentDevice(deviceName, saveToSession);
     }
 
-    function getDeviceBrightness(deviceName) {
-        return BrightnessService.getDeviceBrightness(deviceName);
+    function deviceBrightnessFor(deviceName) {
+        return BrightnessService.deviceBrightnessFor(deviceName);
     }
 
-    function getDefaultDevice() {
-        return BrightnessService.getDefaultDevice();
+    function defaultBrightnessDevice() {
+        return BrightnessService.defaultBrightnessDevice();
     }
 
-    function getCurrentDeviceInfo() {
-        return BrightnessService.getCurrentDeviceInfo();
+    function currentDeviceInfo() {
+        return BrightnessService.currentDeviceInfo();
     }
 
-    function getCurrentDeviceInfoByName(deviceName) {
-        return BrightnessService.getCurrentDeviceInfoByName(deviceName);
+    function currentDeviceInfoByName(deviceName) {
+        return BrightnessService.currentDeviceInfoByName(deviceName);
     }
 
     function brightnessMinimum(deviceInfo) {

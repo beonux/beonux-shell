@@ -67,12 +67,12 @@ func (m *Manager) Unsubscribe(id string, ch chan State) {
 
 // Snapshot opens every subscription; Resync asks the shell to push its state again.
 func (m *Manager) Snapshot() State {
-	state := m.GetState()
+	state := m.State()
 	state.Resync = true
 	return state
 }
 
-func (m *Manager) GetState() State {
+func (m *Manager) State() State {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return State{Today: m.summaryLocked(1)[0]}

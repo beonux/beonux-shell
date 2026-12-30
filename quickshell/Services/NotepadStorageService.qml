@@ -13,7 +13,8 @@ Singleton {
     readonly property var log: Log.scoped("NotepadStorageService")
 
     property int refCount: 0
-    readonly property int largeFileBytes: 5 * 1024 * 1024
+    // A text of 1 MB held the whole desktop for about a second on a fast computer, and so did each start after it.
+    readonly property int largeFileBytes: 512 * 1024
     property var approvedLargeFiles: ({})
 
     readonly property string baseDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.GenericStateLocation) + "/dms")
@@ -46,7 +47,7 @@ Singleton {
         sessionBufferRevision++;
     }
 
-    function getSessionBuffer(tabId) {
+    function sessionBuffer(tabId) {
         return sessionBuffers[tabId];
     }
 
@@ -159,7 +160,7 @@ Singleton {
         metadataFile.setText(JSON.stringify(metadata, null, 2));
     }
 
-    function getTabById(tabId) {
+    function tabById(tabId) {
         for (var i = 0; i < tabs.length; i++) {
             if (tabs[i].id === tabId)
                 return tabs[i];
@@ -185,7 +186,7 @@ Singleton {
         }
 
         readFileSize(fullPath, size => {
-            var currentTab = root.getTabById(requestTabId);
+            var currentTab = root.tabById(requestTabId);
             var currentPath = currentTab ? (currentTab.isTemporary ? baseDir + "/" + currentTab.filePath : currentTab.filePath) : "";
 
             if (!currentTab || currentPath !== fullPath) {

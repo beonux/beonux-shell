@@ -340,7 +340,7 @@ Singleton {
         return Math.round(fixedScale * 120) / 120;
     }
 
-    function getScreenScale(screen) {
+    function screenScaleFor(screen) {
         if (!screen)
             return 1;
 
@@ -350,7 +350,7 @@ Singleton {
 
         // Live wlr-output state outranks the one-shot randr snapshot so scale changes propagate
         if (WlrOutputService.wlrOutputAvailable) {
-            const wlrOutput = WlrOutputService.getOutput(screen.name);
+            const wlrOutput = WlrOutputService.outputNamed(screen.name);
             if (wlrOutput?.enabled && wlrOutput.scale !== undefined && wlrOutput.scale > 0) {
                 return fractionalScale(wlrOutput.scale);
             }
@@ -373,7 +373,7 @@ Singleton {
         }
 
         if (isMango && screen) {
-            const mangoScale = MangoService.getOutputScale(screen.name);
+            const mangoScale = MangoService.outputScaleFor(screen.name);
             if (mangoScale !== undefined && mangoScale > 0)
                 return mangoScale;
         }
@@ -409,7 +409,7 @@ Singleton {
         return key;
     }
 
-    function getFocusedScreenName() {
+    function nameOfFocusedScreen() {
         if (isHyprland && Hyprland.focusedMonitor)
             return Hyprland.focusedMonitor.name;
         if (isNiri && NiriService.currentOutput)
@@ -426,8 +426,8 @@ Singleton {
         return "";
     }
 
-    function getFocusedScreen() {
-        const screenName = getFocusedScreenName();
+    function currentFocusedScreen() {
+        const screenName = nameOfFocusedScreen();
         if (!screenName)
             return Quickshell.screens.length > 0 ? Quickshell.screens[0] : null;
 
@@ -1933,10 +1933,10 @@ Singleton {
                 return NiriService.allWorkspaces;
             },
             get currentOutputWorkspaces() {
-                return NiriService.getCurrentOutputWorkspaces();
+                return NiriService.workspacesOfCurrentOutput();
             },
             get focusedIdx() {
-                return NiriService.getCurrentWorkspaceNumber();
+                return NiriService.currentWorkspaceNumber();
             },
             get windows() {
                 return NiriService.windows;
@@ -1979,13 +1979,13 @@ Singleton {
                 return MangoService.tagCount;
             },
             get output() {
-                return MangoService.getOutputState(screenName);
+                return MangoService.outputStateFor(screenName);
             },
             get visibleTags() {
-                return MangoService.getVisibleTags(screenName);
+                return MangoService.visibleTagsFor(screenName);
             },
             get activeTags() {
-                return MangoService.getActiveTags(screenName);
+                return MangoService.activeTagsFor(screenName);
             }
         };
     }
@@ -1999,7 +1999,7 @@ Singleton {
     }
 
     function _followedScreen(screenName, followFocus) {
-        return followFocus ? (getFocusedScreenName() || screenName) : screenName;
+        return followFocus ? (nameOfFocusedScreen() || screenName) : screenName;
     }
 
     function _workspaceKey(record) {
@@ -2038,7 +2038,7 @@ Singleton {
     function currentWorkspaceKey(screenName, followFocus) {
         switch (compositor) {
         case "niri":
-            return WorkspaceModel.niriCurrentIdx(_niriWorkspaceState(), screenName, followFocus);
+            return WorkspaceModel.niriCurrentIndex(_niriWorkspaceState(), screenName, followFocus);
         case "hyprland":
             return WorkspaceModel.hyprlandCurrentId(_hyprlandWorkspaceState(), screenName, followFocus);
         case "mango":
@@ -2218,7 +2218,7 @@ Singleton {
         case "niri":
             {
                 const state = _niriWorkspaceState();
-                stepWorkspace(WorkspaceModel.niriWorkspacesForScreen(state, screenName, followFocus, false, _workspaceRecords), WorkspaceModel.niriCurrentIdx(state, screenName, followFocus), direction);
+                stepWorkspace(WorkspaceModel.niriWorkspacesForScreen(state, screenName, followFocus, false, _workspaceRecords), WorkspaceModel.niriCurrentIndex(state, screenName, followFocus), direction);
                 return;
             }
         case "hyprland":
@@ -2281,7 +2281,7 @@ Singleton {
             UmbrielService.sendAction("overview-toggle");
             return;
         case "mango":
-            if (MangoService.getOutputState(screenName))
+            if (MangoService.outputStateFor(screenName))
                 MangoService.dispatchOnOutput(screenName, "toggleoverview");
             else
                 MangoService.dispatch("toggleoverview");

@@ -59,8 +59,8 @@ TestCase {
 
 class ShellTests(unittest.TestCase):
     """Class `ShellTests`."""
-    def test_image_presets(self):
-        """Function `test_image_presets`."""
+    def test_the_first_settings_have_the_colours_of_the_theme(self):
+        """The first settings of the image take their colours from the theme."""
         settings = json.loads(Path("dms/settings.json").read_text())
         session = json.loads(Path("dms/session.json").read_text())
         themes = json.loads(Path("theme/tokens.json").read_text())
@@ -95,8 +95,8 @@ class ShellTests(unittest.TestCase):
                 self.assertIn(part, text, name)
         self.assertNotIn('"Dux Icons"', (shell / "Common/IconFolders.js").read_text(encoding="utf-8"))
 
-    def test_icons(self):
-        """Function `test_icons`."""
+    def test_each_symbol_is_a_file_of_beonux_icons(self):
+        """Each symbol that the shell names is a file of the pinned beonux-icons."""
         tree = subprocess.check_output(
             ["git", "-C", icons, "ls-tree", "-r", "--name-only", "HEAD"], text=True
         ).splitlines()
@@ -120,9 +120,17 @@ class ShellTests(unittest.TestCase):
         """These names come from a table, so the review above does not see them. A missing one shows a plug."""
         service = (shell / "Services/WeatherService.qml").read_text()
         start = service.index("weatherIcons: ({")
-        names = set(re.findall(r'"\d+": "(\w+)"', service[start:service.index("function getWeatherIcon")]))
+        names = set(re.findall(r'"\d+": "(\w+)"', service[start:service.index("function weatherIcon")]))
         self.assertGreater(len(names), 8)
         self.assertEqual(names - json.loads(Path("overlay/symbols.json").read_text()).keys(), set())
+
+    def test_places_have_names_in_the_language_of_the_person(self):
+        """One of the services that name a place was asked for Chinese names, whatever the language was."""
+        service = (shell / "Services/WeatherService.qml").read_text()
+        asked = re.findall(r"&(?:accept-language|lang|language|localityLanguage)=(.*)", service)
+        self.assertEqual(len(asked), 4)
+        for rest in asked:
+            self.assertRegex(rest, r'^" \+ placeLanguage\(\)')
 
     def test_weather_starts_in_london(self):
         """The defaults come from the shared submodule, which starts in New York."""
@@ -209,7 +217,7 @@ class ShellTests(unittest.TestCase):
         script = (shell / "Common/Beonux.js").read_text().split("var tokens = ", 1)[1].rstrip().removesuffix(";")
         self.assertEqual(json.loads(script), json.loads(Path("theme/tokens.json").read_text()))
 
-    def test_text_fonts(self):
+    def test_the_shell_has_no_font_but_ours(self):
         """The built shell carries Beonux text fonts and no other typeface."""
         fonts = {path.parent.name for path in shell.rglob("*.ttf")}
         self.assertEqual(fonts, {"beonux-sans", "beonux-sans-mono"})
@@ -277,8 +285,8 @@ class ShellTests(unittest.TestCase):
         self.assertEqual([re.match(pattern, version)[0] for version in ("0.0.1", "0.0.2-3")], ["0.0.1", "0.0.2"])
         self.assertIn("!FirstLaunchService.isFirstLaunch && !markerSeen", news)
 
-    def test_shell_logo(self):
-        """Function `test_shell_logo`."""
+    def test_the_symbol_is_the_one_of_the_brand(self):
+        """The symbol is that of the brand kit, unchanged."""
         url = "https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg"
         self.assertIn(f'<img src="{url}"', Path("README.md").read_text())
         # The files of the brand kit, unchanged. The symbol never sits on a tile or in a circle.
@@ -304,8 +312,8 @@ class ShellTests(unittest.TestCase):
         symbols = json.loads(Path("overlay/symbols.json").read_text())
         self.assertEqual(symbols["beonux"], "symbolic/places/start-here-symbolic.svg")
 
-    def test_contrast(self):
-        """Function `test_contrast`."""
+    def test_text_stands_out_from_its_ground(self):
+        """Text has enough contrast on each ground, dark and light."""
         def luminance(rgb):
             """Function `luminance`."""
             values = [int(rgb[i:i + 2], 16) / 255 for i in (1, 3, 5)]
@@ -330,7 +338,7 @@ class ShellTests(unittest.TestCase):
             for name in ("surfaceTextSecondary", "surfaceTextMedium"):
                 self.assertNotRegex(file.read_text(), rf"property color {name}:.*withAlpha", (file, name))
 
-    def test_settings(self):
+    def test_the_old_settings_window_is_left_out(self):
         """The settings window of upstream is not installed: System Settings is an app of its own."""
         self.assertFalse((shell / "Modals/Settings/SettingsModal.qml").exists())
         self.assertFalse((shell / "Services/SettingsSearchService.qml").exists())
@@ -359,14 +367,14 @@ class ShellTests(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertNotIn("Binding loop", done.stdout + done.stderr)
 
-    def test_qml(self):
-        """Function `test_qml`."""
+    def test_each_patched_file_is_valid_qml(self):
+        """Each QML file that the patch changes can be read."""
         patch = Path("overlay/shell.patch").read_text().splitlines()
         files = [shell / line[6:] for line in patch if line.startswith("+++ b/") and line.endswith(".qml")]
         for path in files + [shell / "Modules/Settings" / name for name in ("Finish.qml",)]:
             subprocess.run(["qmlformat", path], stdout=subprocess.DEVNULL, check=True)
 
-    def test_bar_blur(self):
+    def test_the_bar_blurs_by_the_colour_it_is_painted_with(self):
         """Test the bar asks for blur by the colour it is painted with."""
         body = Path("quickshell/Modules/DBar/DBarBody.qml").read_text()
         rule = next(line for line in body.splitlines() if "bool barHasTransparency:" in line)

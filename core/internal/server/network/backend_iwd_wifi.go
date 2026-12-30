@@ -103,7 +103,7 @@ func (b *IWDBackend) updateState() error {
 	return nil
 }
 
-func (b *IWDBackend) GetWiFiEnabled() (bool, error) {
+func (b *IWDBackend) WiFiEnabled() (bool, error) {
 	b.stateMutex.RLock()
 	defer b.stateMutex.RUnlock()
 	return b.state.WiFiEnabled, nil
@@ -168,7 +168,7 @@ func (b *IWDBackend) updateWiFiNetworks() ([]WiFiNetwork, error) {
 		return nil, fmt.Errorf("failed to get networks: %w", err)
 	}
 
-	savedProfiles, err := b.getIWDSavedWiFiProfiles()
+	savedProfiles, err := b.savedIWDProfiles()
 	if err != nil {
 		savedProfiles = make(map[string]savedWiFiProfile)
 	}
@@ -258,7 +258,7 @@ func (b *IWDBackend) updateWiFiNetworks() ([]WiFiNetwork, error) {
 }
 
 func (b *IWDBackend) updateSavedWiFiNetworks() error {
-	savedProfiles, err := b.getIWDSavedWiFiProfiles()
+	savedProfiles, err := b.savedIWDProfiles()
 	if err != nil {
 		return err
 	}
@@ -379,7 +379,7 @@ func iwdSavedWiFiProfilesFromManagedObjects(objects map[dbus.ObjectPath]map[stri
 	return profiles
 }
 
-func (b *IWDBackend) getIWDSavedWiFiProfiles() (map[string]savedWiFiProfile, error) {
+func (b *IWDBackend) savedIWDProfiles() (map[string]savedWiFiProfile, error) {
 	obj := b.conn.Object(iwdBusName, iwdObjectPath)
 
 	var objects map[dbus.ObjectPath]map[string]map[string]dbus.Variant
@@ -391,7 +391,7 @@ func (b *IWDBackend) getIWDSavedWiFiProfiles() (map[string]savedWiFiProfile, err
 	return iwdSavedWiFiProfilesFromManagedObjects(objects), nil
 }
 
-func (b *IWDBackend) GetWiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
+func (b *IWDBackend) WiFiNetworkDetails(ssid string) (*NetworkInfoResponse, error) {
 	b.stateMutex.RLock()
 	networks := b.state.WiFiNetworks
 	b.stateMutex.RUnlock()

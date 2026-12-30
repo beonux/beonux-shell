@@ -2175,7 +2175,7 @@ for (const key of ["lockScreenWidgetInstances", "greeterWidgetInstances"])
         def: stillClock(SPEC[key].def)
     });
 
-function getValidKeys() {
+function currentValidKeys() {
     return Object.keys(SPEC).filter(function (k) {
         return SPEC[k].persist !== false;
     }).concat(["configVersion"]);

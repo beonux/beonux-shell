@@ -32,7 +32,7 @@ Item {
         BrightnessService.devices;
         BrightnessService.currentDevice;
         const defaults = BrightnessService.sliderDefaultTargets(screenName, widgetDeviceName, widgetExplicitDevice);
-        if (initialDeviceName && !defaults.includes(initialDeviceName) && BrightnessService.getCurrentDeviceInfoByName(initialDeviceName))
+        if (initialDeviceName && !defaults.includes(initialDeviceName) && BrightnessService.currentDeviceInfoByName(initialDeviceName))
             return [initialDeviceName];
         return defaults;
     }
@@ -43,8 +43,8 @@ Item {
         iconSize: CcMetrics.headerActionIconSize
         iconName: "keep_off"
         iconColor: Theme.surfaceText
-        tooltipText: I18n.tr("Clear All")
-        Accessible.name: I18n.tr("Clear All")
+        tooltipText: I18n.tr("Clear all")
+        Accessible.name: I18n.tr("Clear all")
         onClicked: root.clearScreenPins()
     }
 
@@ -112,14 +112,14 @@ Item {
                         readonly property bool curveExpanded: root.expandedCurveDevice === deviceName
                         readonly property real deviceBrightness: {
                             BrightnessService.brightnessVersion;
-                            return BrightnessService.getDeviceBrightness(deviceName);
+                            return BrightnessService.deviceBrightnessFor(deviceName);
                         }
                         readonly property bool pinnedHere: {
                             CacheData.brightnessDevicePins;
                             return root.isDevicePinnedToScreen(deviceName);
                         }
-                        readonly property bool exponential: SessionData.getBrightnessExponential(deviceName)
-                        readonly property real exponent: SessionData.getBrightnessExponent(deviceName)
+                        readonly property bool exponential: SessionData.brightnessExponential(deviceName)
+                        readonly property real exponent: SessionData.brightnessExponent(deviceName)
                         readonly property string brightnessUnit: {
                             exponential;
                             return BrightnessService.brightnessUnit(modelData);

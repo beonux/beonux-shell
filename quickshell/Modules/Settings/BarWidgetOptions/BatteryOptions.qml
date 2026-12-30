@@ -11,7 +11,7 @@ Column {
 
     readonly property var barConfig: {
         SettingsData.barConfigs;
-        return SettingsData.getBarConfig(page?.barId ?? "");
+        return SettingsData.barConfigFor(page?.barId ?? "");
     }
     readonly property var barStore: ({
             "isDefault": keys => keys.every(key => (root.barConfig?.[key] ?? SettingsData.barConfigDefault(key)) === SettingsData.barConfigDefault(key)),
@@ -25,7 +25,7 @@ Column {
         })
 
     readonly property bool verticalHost: {
-        const host = page?.dockHosted ? SettingsData.getDockConfig(page.dockId) : barConfig;
+        const host = page?.dockHosted ? SettingsData.dockConfigWithId(page.dockId) : barConfig;
         return host?.position === SettingsData.Position.Left || host?.position === SettingsData.Position.Right;
     }
     readonly property string defaultDirection: SettingsData.defaultBatteryDirection(page?.value("batteryStyle") ?? "", verticalHost)

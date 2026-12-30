@@ -103,7 +103,7 @@ func TestSelfBuiltPackIsListedByItsOwnName(t *testing.T) {
 	assert.Equal(t, []string{SelfBuilt}, names, "the generation "+state.Applied+" stays hidden")
 }
 
-func TestRemoveThemeGuards(t *testing.T) {
+func TestRemoveThemeRefusesThemesInUseOrNotTheUsers(t *testing.T) {
 	setup := func(t *testing.T) env {
 		e := newEnv(t)
 		put(t, e.sys, map[string]string{

@@ -26,7 +26,7 @@ func tuneRuntime() {
 }
 
 func startPprof() {
-	addr := pprofAddr(os.Getenv("DMS_PPROF"))
+	addr := profilerAddress(os.Getenv("DMS_PPROF"))
 	if addr == "" {
 		return
 	}
@@ -38,8 +38,8 @@ func startPprof() {
 	}()
 }
 
-// pprofAddr binds a bare ":port" to loopback; pprof exposes heap and goroutine dumps.
-func pprofAddr(addr string) string {
+// profilerAddress binds a bare ":port" to loopback; pprof exposes heap and goroutine dumps.
+func profilerAddress(addr string) string {
 	host, port, err := net.SplitHostPort(addr)
 	if err != nil || host != "" {
 		return addr

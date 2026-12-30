@@ -324,7 +324,7 @@ func (m *Manager) updateAccountsState() error {
 	}
 
 	ctx := context.Background()
-	props, err := m.getAccountProperties(ctx)
+	props, err := m.readAccountProperties(ctx)
 	if err != nil {
 		return err
 	}
@@ -382,7 +382,7 @@ func (m *Manager) updateSettingsState(record bool) error {
 	return nil
 }
 
-func (m *Manager) getAccountProperties(ctx context.Context) (map[string]dbus.Variant, error) {
+func (m *Manager) readAccountProperties(ctx context.Context) (map[string]dbus.Variant, error) {
 	var props map[string]dbus.Variant
 	err := m.accountsObj.CallWithContext(ctx, dbusPropsInterface+".GetAll", 0, dbusAccountsUserInterface).Store(&props)
 	if err != nil {
@@ -391,7 +391,7 @@ func (m *Manager) getAccountProperties(ctx context.Context) (map[string]dbus.Var
 	return props, nil
 }
 
-func (m *Manager) GetState() FreedeskState {
+func (m *Manager) State() FreedeskState {
 	m.stateMutex.RLock()
 	defer m.stateMutex.RUnlock()
 	return *m.state
@@ -406,7 +406,7 @@ func (m *Manager) Unsubscribe(id string, ch chan FreedeskState) {
 }
 
 func (m *Manager) NotifySubscribers() {
-	m.subscribers.PublishLatest(m.GetState())
+	m.subscribers.PublishLatest(m.State())
 }
 
 func (m *Manager) Close() {

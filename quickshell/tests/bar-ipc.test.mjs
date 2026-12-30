@@ -4,7 +4,7 @@ import vm from "node:vm";
 import test from "node:test";
 
 const source = readFileSync(new URL("../DMSShellIPC.qml", import.meta.url), "utf8");
-const barBlock = source.slice(source.indexOf("    function getBarConfig("), source.indexOf('        target: "bar"'));
+const barBlock = source.slice(source.indexOf("    function barConfigFor("), source.indexOf('        target: "bar"'));
 const functions = [...barBlock.matchAll(/^ {4,8}function (\w+)\(([^)]*)\)(?:: \w+)? \{\n[\s\S]*?^\s{4,8}\}$/gm)];
 const untyped = functions.map(match => match[0].replace(/\((.*?)\)(?:: \w+)? \{/, (_, params) => "(" + params.replace(/: \w+/g, "") + ") {"));
 
@@ -82,12 +82,12 @@ test("toggleReveal only works on auto hide bars and unhides first", () => {
     assert.deepEqual(fullscreen.reveals, [["toggle", "main"]]);
 });
 
-const ipcBarBody = source.slice(source.indexOf("    function getPreferredBar("), source.indexOf("    readonly property var defaultAppMimeTypes"));
+const ipcBarBody = source.slice(source.indexOf("    function preferredBar("), source.indexOf("    readonly property var defaultAppMimeTypes"));
 const serviceSource = readFileSync(new URL("../Services/BarWidgetService.qml", import.meta.url), "utf8");
 const serviceFunctions = ["registrationActive", "registrationShown", "registrationLive", "resolveWidget", "resolveIpcWidget", "currentWidgetId"].map(name => serviceSource.match(new RegExp(`^ {4}function ${name}\\([\\s\\S]*?^ {4}\\}$`, "m"))[0]);
 const registrySource = readFileSync(new URL("../Common/InstanceRegistry.js", import.meta.url), "utf8").replace(/^\.pragma.*$/m, "");
 
-// Both IPC paths, getPreferredBar for control center and updates, resolveIpcWidget for `widget`, over one registry.
+// Both IPC paths, preferredBar for control center and updates, resolveIpcWidget for `widget`, over one registry.
 function ipcBarChoice(bars, { focused = "", lastUsed = {}, screens = ["A", "B"] } = {}) {
     const registry = vm.createContext({});
     vm.runInContext(registrySource, registry);
@@ -114,12 +114,12 @@ function ipcBarChoice(bars, { focused = "", lastUsed = {}, screens = ["A", "B"] 
         SettingsData: { barConfigs: windows.map(bar => bar.barConfig), dockConfigs: [], lastUsedBarByScreen: lastUsed, Position: { Top: 0, Bottom: 1, Left: 2, Right: 3 } },
         ShellLayout: { forScreen: name => ({ instances: windows.filter(bar => bar.modelData.name === name).map(bar => ({ barId: bar.id })) }) },
         root: { dankBarRepeater: { count: windows.length, itemAt: i => ({ item: { barVariants: { instances: [windows[i]] } } }) } },
-        getFocusedScreenName: () => focused
+        nameOfFocusedScreen: () => focused
     });
     for (const fn of serviceFunctions)
         vm.runInContext(fn.replace(/^ {4}/gm, ""), context);
     context.BarWidgetService = {
-        getFocusedScreenName: () => focused,
+        nameOfFocusedScreen: () => focused,
         frameHostedBars: {},
         frameBarsForScreen: () => [],
         registrationForItem: item => Object.values(widgetRegistry).find(entry => entry.item === item) ?? null,
@@ -127,7 +127,7 @@ function ipcBarChoice(bars, { focused = "", lastUsed = {}, screens = ["A", "B"] 
         registrationLive: context.registrationLive
     };
     vm.runInContext(ipcBarBody.replace(/^ {4}/gm, ""), context);
-    return [context.getPreferredBar("controlCenterButtonRef")?.id ?? null, context.resolveIpcWidget("controlCenterButton")?.context.barId ?? null];
+    return [context.preferredBar("controlCenterButtonRef")?.id ?? null, context.resolveIpcWidget("controlCenterButton")?.context.barId ?? null];
 }
 
 test("every IPC path picks the same bar, visible first", () => {

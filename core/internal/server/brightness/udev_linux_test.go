@@ -6,8 +6,6 @@ import (
 	"syscall"
 	"testing"
 	"time"
-
-	"github.com/pilebones/go-udev/netlink"
 )
 
 func setupTestManager(t *testing.T) (*Manager, string) {
@@ -55,12 +53,12 @@ func setupTestManager(t *testing.T) (*Manager, string) {
 	return m, tmpDir
 }
 
-func TestHandleUdevBrightnessChange_UpdatesState(t *testing.T) {
+func TestAUdevBrightnessChangeUpdatesTheState(t *testing.T) {
 	m, _ := setupTestManager(t)
 
 	m.handleUdevBrightnessChange("backlight:intel_backlight", 750)
 
-	state := m.GetState()
+	state := m.State()
 	if len(state.Devices) != 1 {
 		t.Fatalf("expected 1 device, got %d", len(state.Devices))
 	}
@@ -74,7 +72,7 @@ func TestHandleUdevBrightnessChange_UpdatesState(t *testing.T) {
 	}
 }
 
-func TestHandleUdevBrightnessChange_NoChangeWhenSameValue(t *testing.T) {
+func TestAnUnchangedUdevBrightnessIsNotBroadcast(t *testing.T) {
 	m, _ := setupTestManager(t)
 
 	updateCh := m.SubscribeUpdates("test")
@@ -89,7 +87,7 @@ func TestHandleUdevBrightnessChange_NoChangeWhenSameValue(t *testing.T) {
 	}
 }
 
-func TestHandleUdevBrightnessChange_BroadcastsOnChange(t *testing.T) {
+func TestAChangedUdevBrightnessIsBroadcast(t *testing.T) {
 	m, _ := setupTestManager(t)
 
 	updateCh := m.SubscribeUpdates("test")
@@ -107,7 +105,7 @@ func TestHandleUdevBrightnessChange_BroadcastsOnChange(t *testing.T) {
 	}
 }
 
-func TestHandleUdevBrightnessChange_DeviceNotInState(t *testing.T) {
+func TestAUdevChangeDoesNotAddAnUnlistedDevice(t *testing.T) {
 	m, _ := setupTestManager(t)
 
 	m.sysfsBackend.deviceCache.Store("backlight:other_device", &sysfsDevice{
@@ -120,7 +118,7 @@ func TestHandleUdevBrightnessChange_DeviceNotInState(t *testing.T) {
 
 	m.handleUdevBrightnessChange("backlight:other_device", 50)
 
-	state := m.GetState()
+	state := m.State()
 	for _, d := range state.Devices {
 		if d.ID == "backlight:other_device" {
 			t.Error("device should not be added to state via udev change event")
@@ -128,7 +126,7 @@ func TestHandleUdevBrightnessChange_DeviceNotInState(t *testing.T) {
 	}
 }
 
-func TestHandleEvent_ChangeAction(t *testing.T) {
+func TestAUdevChangeEventReadsTheNewBrightness(t *testing.T) {
 	m, tmpDir := setupTestManager(t)
 	um := &UdevMonitor{stop: make(chan struct{})}
 
@@ -137,23 +135,21 @@ func TestHandleEvent_ChangeAction(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	event := netlink.UEvent{
-		Action: netlink.CHANGE,
-		Env: map[string]string{
-			"SUBSYSTEM": "backlight",
-			"DEVPATH":   "/devices/pci0000:00/0000:00:02.0/drm/card0/card0-eDP-1/intel_backlight",
-		},
+	event := uevent{
+		action:    "change",
+		subsystem: "backlight",
+		devpath:   "/devices/pci0000:00/0000:00:02.0/drm/card0/card0-eDP-1/intel_backlight",
 	}
 
 	um.handleEvent(m, event)
 
-	state := m.GetState()
+	state := m.State()
 	if state.Devices[0].Current != 800 {
 		t.Errorf("expected Current=800 after change event, got %d", state.Devices[0].Current)
 	}
 }
 
-func TestHandleChange_InvalidBrightnessValue(t *testing.T) {
+func TestAnInvalidBrightnessValueLeavesTheStateUnchanged(t *testing.T) {
 	m, tmpDir := setupTestManager(t)
 	um := &UdevMonitor{stop: make(chan struct{})}
 
@@ -164,24 +160,23 @@ func TestHandleChange_InvalidBrightnessValue(t *testing.T) {
 
 	um.handleChange(m, "backlight", "intel_backlight")
 
-	state := m.GetState()
+	state := m.State()
 	if state.Devices[0].Current != 500 {
 		t.Error("state should be unchanged with invalid brightness value")
 	}
 }
 
-func TestReadEvents_CloseEndsTheWait(t *testing.T) {
+func TestClosingTheUdevMonitorEndsItsWait(t *testing.T) {
 	m, _ := setupTestManager(t)
 	um := &UdevMonitor{stop: make(chan struct{})}
-	fds, err := syscall.Socketpair(syscall.AF_UNIX, syscall.SOCK_DGRAM, 0)
+	fds, err := syscall.Socketpair(syscall.AF_UNIX, syscall.SOCK_DGRAM|syscall.SOCK_NONBLOCK, 0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer syscall.Close(fds[1])
 
 	done := make(chan error, 1)
-	conn := &netlink.UEventConn{NetlinkConn: netlink.NetlinkConn{Fd: fds[0]}}
-	go func() { done <- um.readEvents(m, conn, &netlink.RuleDefinitions{}) }()
+	go func() { done <- um.readEvents(m, os.NewFile(uintptr(fds[0]), "udev")) }()
 
 	// Not from udev, so it is dropped and the monitor goes on waiting.
 	if err := syscall.Sendto(fds[1], []byte("forged"), 0, nil); err != nil {

@@ -65,7 +65,7 @@ func runUFW(args ...string) (string, error) {
 	return string(output), nil
 }
 
-func stringParam(params map[string]any, key string) string {
+func stringValue(params map[string]any, key string) string {
 	value, _ := params[key].(string)
 	return value
 }
@@ -83,11 +83,11 @@ func (h *Helper) Call(method string, params map[string]any) (any, error) {
 	case "rule.add":
 		return h.addRule(params)
 	case "rule.update":
-		return h.updateRule(stringParam(params, "id"), params)
+		return h.updateRule(stringValue(params, "id"), params)
 	case "rule.delete":
-		return h.deleteRule(stringParam(params, "spec"))
+		return h.deleteRule(stringValue(params, "spec"))
 	case "default.set":
-		return h.setDefault(stringParam(params, "direction"), stringParam(params, "policy"))
+		return h.setDefault(stringValue(params, "direction"), stringValue(params, "policy"))
 	}
 	return nil, fmt.Errorf("unknown method: %s", method)
 }
@@ -129,12 +129,12 @@ func (h *Helper) appList() ([]string, error) {
 
 func (h *Helper) checkedSpec(params map[string]any) (RuleSpec, error) {
 	spec := RuleSpec{
-		Kind:   stringParam(params, "kind"),
-		Action: stringParam(params, "action"),
-		Target: stringParam(params, "target"),
-		Proto:  stringParam(params, "proto"),
-		Source: stringParam(params, "source"),
-		Name:   stringParam(params, "name"),
+		Kind:   stringValue(params, "kind"),
+		Action: stringValue(params, "action"),
+		Target: stringValue(params, "target"),
+		Proto:  stringValue(params, "proto"),
+		Source: stringValue(params, "source"),
+		Name:   stringValue(params, "name"),
 	}
 	if err := spec.Validate(); err != nil {
 		return RuleSpec{}, err
