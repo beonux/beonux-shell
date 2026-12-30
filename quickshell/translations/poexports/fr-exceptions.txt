@@ -1,0 +1,14 @@
+# Texts that break a rule of beonux-i18n for a good reason, as "rule: English text".
+# negative: is what a person types, so no space goes before it.
+space: Prefix a tag with negative: to match windows without it.
+# The quotes are part of the code.
+quotes: e.g., hl.dsp.focus({ workspace = "3" })
+# "déverrouiller l’écran" says better what the person does.
+word: Use a security key for lock screen authentication
+word: Use fingerprint authentication for the lock screen
+# Here it is the window that takes the keyboard, not the quiet mode.
+word: Focus
+# To dock a window here is to put it back into the panel, not the Dock.
+name: Dock window
+# The most memory that a program has used, not the wallpaper.
+word: Peak

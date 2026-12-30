@@ -1,0 +1,20 @@
+{
+  "name": "Beonux Porcelain",
+  "primary": "#3E429A",
+  "primaryText": "#FFFFFF",
+  "primaryContainer": "#3E429A",
+  "secondary": "#6A5040",
+  "surface": "#FAF6F0",
+  "surfaceText": "#2A2320",
+  "surfaceVariant": "#F2ECE3",
+  "surfaceVariantText": "#4A403A",
+  "surfaceTint": "#3E429A",
+  "background": "#F2ECE3",
+  "backgroundText": "#2A2320",
+  "outline": "#85776B",
+  "surfaceContainerLowest": "#FFFFFF",
+  "surfaceContainerLow": "#FBF8F3",
+  "surfaceContainer": "#F6F1EA",
+  "surfaceContainerHigh": "#F2ECE3",
+  "surfaceContainerHighest": "#F1EAE0"
+}
