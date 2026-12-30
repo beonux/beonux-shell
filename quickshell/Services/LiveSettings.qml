@@ -12,10 +12,13 @@ Singleton {
 
     readonly property var table: ({
             "appearance": {
-                read: () => Theme.isLightMode ? "light" : "dark",
+                read: () => SessionData.themeModeAutoEnabled ? "sun" : Theme.isLightMode ? "light" : "dark",
                 write: value => {
+                    if (value === "sun")
+                        return root.followSunWithLook();
                     if (!["light", "dark"].includes(value))
                         return false;
+                    SessionData.setThemeModeAutoEnabled(false);
                     Theme.setLightMode(value === "light", true, true);
                     return true;
                 }
@@ -59,7 +62,7 @@ Singleton {
                         showRunningApps: value === "true"
                     })
             },
-            // The night light. "sunset" follows the sun at the place of the weather.
+            // The night light. "sunset" follows the sun, as "sun" does for light and dark.
             "nightLight": {
                 read: () => {
                     if (!NightModeService.gammaControlAvailable)
@@ -70,12 +73,13 @@ Singleton {
                 },
                 write: value => ["never", "always", "evening", "sunset"].includes(value) && NightModeService.gammaControlAvailable && root.setNightLight(value)
             },
+            // From 0, hardly warmer (6000 K), to 100, deep red (1200 K).
             "nightWarmth": {
-                read: () => NightModeService.gammaControlAvailable ? SessionData.nightModeTemperature : undefined,
+                read: () => NightModeService.gammaControlAvailable ? Math.min(100, Math.max(0, Math.round((6000 - SessionData.nightModeTemperature) / 48))) : undefined,
                 write: value => {
-                    if (!["5500", "4500", "3400"].includes(value))
+                    if (!/^\d{1,3}$/.test(value) || Number(value) > 100)
                         return false;
-                    SessionData.setNightModeTemperature(Number(value));
+                    SessionData.setNightModeTemperature(6000 - 48 * Number(value));
                     return true;
                 }
             },
@@ -143,19 +147,34 @@ Singleton {
         return true;
     }
 
+    // The sun of the chosen place, or of the city of the time zone. Nobody is asked, and nothing is looked up.
+    function moveSun() {
+        const own = SessionData.weatherCoordinates.split(",").map(Number);
+        const city = SettingsData.useAutoLocation ? ClockPlaceService.here() : null;
+        const [latitude, longitude] = city ? [city.latitude, city.longitude] : own;
+        if (isNaN(latitude) || isNaN(longitude))
+            return false;
+        SessionData.setNightModeUseIPLocation(false);
+        SessionData.setLatitude(latitude);
+        SessionData.setLongitude(longitude);
+        return true;
+    }
+
+    function followSunWithLook() {
+        if (!moveSun())
+            return false;
+        SessionData.setThemeModeAutoMode("location");
+        SessionData.setThemeModeAutoEnabled(true);
+        return true;
+    }
+
     function setNightLight(when) {
         if (when === "never") {
             NightModeService.disableNightMode();
             return true;
         }
-        if (when === "sunset") {
-            const [latitude, longitude] = SessionData.weatherCoordinates.split(",").map(Number);
-            if (isNaN(latitude) || isNaN(longitude))
-                return false;
-            SessionData.setNightModeUseIPLocation(false);
-            SessionData.setLatitude(latitude);
-            SessionData.setLongitude(longitude);
-        }
+        if (when === "sunset" && !moveSun())
+            return false;
         if (when !== "always")
             SessionData.setNightModeAutoMode(when === "sunset" ? "location" : "time");
         SessionData.setNightModeAutoEnabled(when !== "always");
@@ -171,9 +190,9 @@ Singleton {
             return false;
         SettingsData.set("useAutoLocation", false);
         SessionData.setWeatherLocation(place, `${Number(latitude)},${Number(longitude)}`);
-        // The night light follows the sun at the new place.
-        if (table.nightLight.read() === "sunset")
-            setNightLight("sunset");
+        // Whatever follows the sun does so at the new place.
+        if (table.nightLight.read() === "sunset" || SessionData.themeModeAutoEnabled)
+            moveSun();
         return true;
     }
 

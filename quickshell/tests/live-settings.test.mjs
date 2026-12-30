@@ -38,6 +38,7 @@ function live(parts = true) {
             doNotDisturb: false, setDoNotDisturb: tell("quiet"), nightModeEnabled: false, nightModeAutoEnabled: false, nightModeAutoMode: "time", nightModeTemperature: 4500,
             weatherLocation: "London", weatherCoordinates: "51.5074,-0.1278", wallpaperCyclingEnabled: false, wallpaperCyclingInterval: 300, wallpaperCyclingFolderPath: "",
             setNightModeTemperature: tell("warmth"), setNightModeUseIPLocation: tell("ip"), setLatitude: tell("latitude"), setLongitude: tell("longitude"),
+            themeModeAutoEnabled: false, setThemeModeAutoMode: tell("schedule"), setThemeModeAutoEnabled(on) { this.themeModeAutoEnabled = on; tell("automatic")(on); },
             setNightModeAutoMode(mode) { this.nightModeAutoMode = mode; }, setNightModeAutoEnabled(on) { this.nightModeAutoEnabled = on; },
             setWeatherLocation(name, at) { this.weatherLocation = name; this.weatherCoordinates = at; },
             setWallpaperCyclingMode: tell("mode"), setWallpaperCyclingInterval(n) { this.wallpaperCyclingInterval = n; }, setWallpaperCyclingEnabled(on) { this.wallpaperCyclingEnabled = on; }
@@ -55,6 +56,7 @@ function live(parts = true) {
             isAppMuted: (name, id) => muted.has(id || name), addMuteRuleForApp: tell("mute"), removeMuteRuleForApp: tell("allow")
         },
         NightModeService: { gammaControlAvailable: parts, enableNightMode: () => (world.SessionData.nightModeEnabled = true), disableNightMode: () => (world.SessionData.nightModeEnabled = false) },
+        ClockPlaceService: { here: () => ({ city: "Sydney", latitude: -33.87, longitude: 151.21 }) },
         WallpaperCyclingService: { cycleFromFolder: tell("folder") },
         BatteryService: { batteryAvailable: parts, isPluggedIn: false },
         PowerProfiles: { profile: 1 },
@@ -70,7 +72,7 @@ test("the values are the ones in use", () => {
     const read = Object.fromEntries(Object.entries(settings).map(([key, entry]) => [key, entry.read()]));
     assert.deepEqual(read, {
         appearance: "dark", doNotDisturb: false, volume: 43, microphone: 43, dockHides: "covered", dockIconSize: 39, dockShowsOpenApps: true,
-        nightLight: "never", nightWarmth: 4500, weatherPlace: "London", increaseContrast: false, pointerSize: 24, pictureChanges: 0, pictureFolder: "",
+        nightLight: "never", nightWarmth: 31, weatherPlace: "London", increaseContrast: false, pointerSize: 24, pictureChanges: 0, pictureFolder: "",
         speaker: [{ id: "hdmi", name: "HDMI", used: true }, { id: "headset", name: "HEADSET", used: false }],
         recorder: [{ id: "mic", name: "MIC", used: true }], powerMode: 1, quietApps: ["chat"]
     });
@@ -84,14 +86,17 @@ test("a value that fits is written, and nothing else", () => {
         assert.deepEqual(said, written.concat(expected), key);
         written.push(...expected);
     };
-    change("appearance", "light", ["light", true]);
+    change("appearance", "light", ["automatic", false], ["light", true]);
     change("doNotDisturb", "true", ["quiet", true]);
     change("volume", "55", ["volume", 55]);
     change("microphone", "34", ["microphone", 34]);
     change("dockHides", "always", ["dock", { autoHide: true, smartAutoHide: false }]);
     change("dockIconSize", "55", ["dock", { iconSize: 55 }]);
     change("dockShowsOpenApps", "false", ["dock", { showRunningApps: false }]);
-    change("nightWarmth", "3400", ["warmth", 3400]);
+    change("nightWarmth", "100", ["warmth", 1200]);
+    change("nightWarmth", "0", ["warmth", 6000]);
+    for (const wrong of ["101", "-1", "1.5", ""])
+        assert.equal(settings.nightWarmth.write(wrong), false, wrong);
     change("increaseContrast", "true");
     assert.equal(world.Theme.ceramicPreferences.increaseContrast, true);
     change("pointerSize", "48", ["pointer", 48]);
@@ -119,6 +124,30 @@ test("the night light is off, on, by the clock or by the sun", () => {
         assert.equal(settings.nightLight.read(), when);
     }
     assert.deepEqual(said, [["ip", false], ["latitude", 51.5074], ["longitude", -0.1278]]);
+});
+
+test("light and dark follow the sun until a person chooses one", () => {
+    const { settings, said } = live();
+    const london = [["ip", false], ["latitude", 51.5074], ["longitude", -0.1278]];
+    assert.equal(settings.appearance.write("sun"), true);
+    assert.equal(settings.appearance.read(), "sun");
+    assert.deepEqual(said, [...london, ["schedule", "location"], ["automatic", true]]);
+    said.length = 0;
+    settings.weatherPlace.write("48.85,2.35,Paris, France");
+    assert.deepEqual(said.slice(1), [["ip", false], ["latitude", 48.85], ["longitude", 2.35]]);
+    settings.appearance.write("dark");
+    assert.equal(settings.appearance.read(), "dark");
+});
+
+test("without a chosen place the sun is that of the time zone", () => {
+    const { settings, said, world } = live();
+    world.SettingsData.useAutoLocation = true;
+    settings.nightLight.write("sunset");
+    assert.deepEqual(said, [["ip", false], ["latitude", -33.87], ["longitude", 151.21]]);
+    world.ClockPlaceService.here = () => null;
+    world.SessionData.weatherCoordinates = "nowhere";
+    assert.equal(settings.appearance.write("sun"), false);
+    assert.equal(settings.appearance.read(), "dark");
 });
 
 test("a new place needs real coordinates, and the night light moves with it", () => {
