@@ -27,7 +27,6 @@ Singleton {
     property bool pluginDirectoryExists: false
     // The assistant comes with the image, in the folder of the shell.
     readonly property string systemPluginDirectory: Theme.shellDir + "/PLUGINS"
-    readonly property string previewApiBase: Site.api + "/previews/"
 
     property var knownManifests: ({})
     property var pathToPluginId: ({})
@@ -1413,31 +1412,13 @@ Singleton {
         globalVarChanged(pluginId, varName);
     }
 
-    // The directory ignores the query; it keys the on-disk thumbnail cache so an updated plugin gets a fresh render.
-    function previewVersion(plugin) {
-        var stamp = plugin.updated_at || plugin.version || "";
-        return stamp ? "?v=" + encodeURIComponent(stamp) : "";
-    }
-
+    // There is no server that draws pictures of plugins, so only what a plugin brings itself is shown.
     function previewUrl(plugin) {
-        if (!plugin)
-            return "";
-        if (plugin.previewUrl)
-            return plugin.previewUrl;
-        if (plugin.id)
-            return previewApiBase + plugin.id + previewVersion(plugin);
-        return plugin.screenshot || "";
+        return plugin?.previewUrl || plugin?.screenshot || "";
     }
 
-    // 16:10 screenshot-only render; the full preview card bakes in title text the card already shows
     function thumbUrl(plugin) {
-        if (!plugin)
-            return "";
-        if (plugin.thumbUrl)
-            return plugin.thumbUrl;
-        if (plugin.id)
-            return previewApiBase + plugin.id + "/thumb" + previewVersion(plugin);
-        return "";
+        return plugin?.thumbUrl || plugin?.screenshot || "";
     }
 
     function heroUrl(plugin) {
