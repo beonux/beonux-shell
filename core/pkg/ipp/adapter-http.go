@@ -25,7 +25,9 @@ func NewHttpAdapter(host string, port int, username, password string, useTLS boo
 		Timeout: 0,
 		Transport: &http.Transport{
 			TLSClientConfig: &tls.Config{
-				InsecureSkipVerify: true,
+				// Printers sign their own certificates, so a plain question goes to any of them.
+				// A password only goes to a server whose certificate the system trusts.
+				InsecureSkipVerify: username == "" && password == "",
 			},
 			ResponseHeaderTimeout: 90 * time.Second,
 			IdleConnTimeout:       120 * time.Second,
