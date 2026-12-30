@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- Light and dark can follow the sun, with a wallpaper for each. The night light goes down to deep red. When no place was
+  chosen, both take the sun of the city of the time zone. The night light took that of London.
 - Escape closes the menu of the dock, and so does any press beside it. The small pictures of windows step aside while all
   windows are shown.
 - The menu of an app in the dock shows all of its windows side by side, when it has more than one. Hold the icon, or
