@@ -571,8 +571,15 @@ Singleton {
         return /^https?:\/\/(www\.)?youtube\.com\/?($|\?|#)/i.test(url);
     }
 
+    // At the end of a song a player says "Stopped", and the bar lets go of it. The keys still reach it: the one
+    // that played last, or else any that can play.
+    function _playerAtRest(): MprisPlayer {
+        const ready = availablePlayers.filter(player => player.canPlay);
+        return ready.find(player => player.identity === SessionData.lastPlayerIdentity) ?? ready[0] ?? null;
+    }
+
     function play(): void {
-        const player = activePlayer;
+        const player = activePlayer ?? _playerAtRest();
         if (!player?.canPlay)
             return;
         player.play();
@@ -586,6 +593,10 @@ Singleton {
     }
 
     function playPause(): void {
+        if (!activePlayer) {
+            play();
+            return;
+        }
         const player = activePlayer;
         if (!player?.canTogglePlaying)
             return;

@@ -33,6 +33,11 @@ function question(mode, query, trigger) {
     return trigger && mode === "all" && asked.length > 1 && !asked.startsWith(trigger) ? `${trigger} ${asked}` : "";
 }
 
+// Whether a search is a question to Beonux AI: it is in there, or it begins with its sign.
+function isQuestion(query, plugin, trigger) {
+    return plugin === "beonuxAI" || !!trigger && query.trim().startsWith(trigger);
+}
+
 // Whether an empty search should offer to look in files too. A word of one letter is not looked for.
 function offers(mode, query, available, allowed) {
     return available && !allowed && (mode === "all" || mode === "files") && query.trim().length > 1;

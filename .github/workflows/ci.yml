@@ -1,5 +1,7 @@
 name: Shell
 on:
+  push:
+    branches: ["night/*"]
   pull_request:
     branches: [main]
   workflow_dispatch:

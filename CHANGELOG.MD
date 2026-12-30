@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The play key starts a song again that has played to its end. It did nothing.
 - A tray icon says its name while the pointer or a finger rests on it. Holding an icon opens its menu, which needed a
   right click before.
 - A text file opens in a window of the Notepad (`dms ipc call notepad editFile /path`), and a text that could not be

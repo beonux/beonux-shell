@@ -46,6 +46,22 @@ test("a search that found nothing offers to look in files, where a person search
     assert.match(list, /visible: emptyColumn\.offersFiles[\s\S]{0,200}SystemSettings\.open\("ai"\)/);
 });
 
+test("a question to Beonux AI leaves nothing in the history of the launcher", () => {
+    for (const [query, plugin, trigger, asked] of [
+        ["? how do i lock", "beonuxAI", "?", true],
+        ["  ?how do i lock", "", "?", true],
+        ["how do i lock", "beonuxAI", null, true],
+        ["how do i lock", "", "?", false],
+        ["is it on?", "", "?", false],
+        ["? how", "", null, false],
+        ["", "", "?", false]
+    ])
+        assert.equal(Found.isQuestion(query, plugin, trigger), asked, `${query} ${plugin}`);
+    const controller = readFileSync(new URL("../Modals/DLauncherV2/Controller.qml", import.meta.url), "utf8");
+    assert.equal(controller.split("SessionData.addLauncherHistory(").length, 2, "one place writes the history");
+    assert.match(controller, /function remember\(\) \{\s+if \(!Found\.isQuestion\(searchQuery, activePluginId, PluginService\.pluginTrigger\("beonuxAI"\)\)\)\s+SessionData\.addLauncherHistory/);
+});
+
 test("what the launcher does not find is asked with Enter or a touch", () => {
     for (const [mode, query, trigger, asked] of [
         ["all", " how do i lock ", "?", "? how do i lock"],
