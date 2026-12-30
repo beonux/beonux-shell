@@ -10,7 +10,7 @@
   "dockPins": {
     "dock": [
       "org.gnome.Nautilus",
-      "kitty",
+      "org.beonux.Terminal",
       "io.github.kolunmi.Bazaar",
       "org.beonux.Settings"
     ]
