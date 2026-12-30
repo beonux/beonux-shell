@@ -87,6 +87,7 @@
   "bug_report": "symbolic/apps/bug-buddy-symbolic.svg",
   "build": "symbolic/actions/wrench-symbolic.svg",
   "cake": "symbolic/actions/cake-symbolic.svg",
+  "calculate": "symbolic/apps/accessories-calculator-symbolic.svg",
   "calendar_month": "symbolic/mimetypes/x-office-calendar-symbolic.svg",
   "calendar_today": "symbolic/apps/calendar-symbolic.svg",
   "call": "symbolic/actions/call-start-symbolic.svg",

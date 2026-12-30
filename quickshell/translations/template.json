@@ -4081,6 +4081,13 @@
     "comment": "memory used as file cache"
   },
   {
+    "term": "Calculator",
+    "translation": "",
+    "context": "Calculator",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Calendar",
     "translation": "",
     "context": "Calendar",
@@ -17311,6 +17318,13 @@
     "comment": "settings: button that opens the bar Appearance tab"
   },
   {
+    "term": "Open Calculator",
+    "translation": "",
+    "context": "Open Calculator",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Open Calendar",
     "translation": "",
     "context": "Open Calendar",
@@ -26164,6 +26178,13 @@
     "context": "Type",
     "reference": "",
     "comment": "firewall rule target type | noun, dropdown label for the kind of entry"
+  },
+  {
+    "term": "Type a sum",
+    "translation": "",
+    "context": "Type a sum",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Type at least 2 characters",

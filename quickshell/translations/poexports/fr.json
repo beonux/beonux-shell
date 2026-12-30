@@ -1721,6 +1721,9 @@
   "Cached": {
     "Cached": "En cache"
   },
+  "Calculator": {
+    "Calculator": "Calculatrice"
+  },
   "Calendar": {
     "Calendar": "Calendrier"
   },
@@ -7425,6 +7428,9 @@
   "Open Appearance": {
     "Open Appearance": "Ouvrir Apparence"
   },
+  "Open Calculator": {
+    "Open Calculator": "Ouvrir Calculatrice"
+  },
   "Open Calendar": {
     "Open Calendar": "Ouvrir Calendrier"
   },
@@ -11231,6 +11237,9 @@
   },
   "Two-finger": {
     "Two-finger": "Deux doigts"
+  },
+  "Type a sum": {
+    "Type a sum": "Tapez un calcul"
   },
   "Type at least 2 characters": {
     "Type at least 2 characters": "Tapez au moins 2 caractères"
