@@ -32,9 +32,23 @@ function degrees(text, digits) {
     return (text[0] === "-" ? -size : size).toFixed(4);
 }
 
-// "48.8667,2.3333" from the list of the system, zone.tab, or nothing when it does not know the zone.
-function pointOf(zone, table) {
-    const line = table.split("\n").map(row => row.split("\t")).find(row => row[2] === zone);
-    const point = line?.[1].match(/^([+-]\d{4}(?:\d{2})?)([+-]\d{5}(?:\d{2})?)$/);
+// "48.8667,2.3333" from a row of the list of the system, zone.tab, or nothing when it names no place.
+function pointIn(row) {
+    const point = row?.[1]?.match(/^([+-]\d{4}(?:\d{2})?)([+-]\d{5}(?:\d{2})?)$/);
     return point ? `${degrees(point[1], 2)},${degrees(point[2], 3)}` : "";
+}
+
+// The place of a zone, or nothing when the list does not know it.
+function pointOf(zone, table) {
+    return pointIn(table.split("\n").map(row => row.split("\t")).find(row => row[2] === zone));
+}
+
+// The city at this place, or nothing. The list of the system knows it, so no service is asked.
+function cityAt(latitude, longitude, table) {
+    const row = table.split("\n").map(line => line.split("\t")).find(columns => {
+        const point = pointIn(columns);
+        const [north, east] = point.split(",").map(Number);
+        return point && Math.abs(north - latitude) < 0.01 && Math.abs(east - longitude) < 0.01;
+    });
+    return row ? cityOf(row[2]) : "";
 }

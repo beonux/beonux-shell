@@ -38,20 +38,25 @@ test("the weather follows the clock only from the city it starts with", () => {
     assert.ok(session.includes(`property string weatherLocation: "${Place.firstWeather}"`));
 });
 
-test("the city of the time zone is named without asking a service on the internet", () => {
+test("the city at a place comes from the list of the system", () => {
+    assert.equal(Place.cityAt(48.8667, 2.3333, table), "Paris");
+    assert.equal(Place.cityAt(48.87, 2.334, table), "Paris");
+    assert.equal(Place.cityAt(48.7, 2.1, table), "");
+    assert.equal(Place.cityAt(0, 0, table), "");
+});
+
+test("no service is asked where this computer is, also after another program changed the time zone", () => {
     const weather = readFileSync(new URL("../Services/WeatherService.qml", import.meta.url), "utf8");
     const start = weather.indexOf("function findLocationOfCoordinates(lat, lon) {");
     const body = weather.slice(weather.indexOf("{", start) + 1, weather.indexOf("\n    }", start));
-    const places = { paris: [48.8667, 2.3333], near: [48.87, 2.334], home: [48.7, 2.1] };
-    const asked = place => {
+    const asked = (place, useAutoLocation) => {
         const calls = [];
-        const root = { location: null, movedFrom: (from, lat, lon) => Math.abs(from.latitude - lat) > 0.01 || Math.abs(from.longitude - lon) > 0.01 };
-        const note = name => () => calls.push(name);
-        const run = new Function("root", "ClockPlaceService", "I18n", "findLocationByClock", "setLocation", "fetchWeather", "resolveCityName", "lat", "lon", body);
-        run(root, { here: () => ({ latitude: 48.8667, longitude: 2.3333, city: "Paris" }) }, { tr: text => text }, note("clock"), note("place"), note("weather"), note("internet"), ...place);
+        const run = new Function("root", "ClockPlaceService", "SettingsData", "I18n", "setLocation", "fetchWeather", "resolveCityName", "lat", "lon", body);
+        const names = { cityAt: (latitude, longitude) => Place.cityAt(latitude, longitude, table) };
+        run({ location: null }, names, { useAutoLocation }, { tr: text => text }, (lat, lon, city) => calls.push(city), () => calls.push("weather"), () => calls.push("internet"), ...place);
         return calls;
     };
-    assert.deepEqual(asked(places.paris), ["clock"]);
-    assert.deepEqual(asked(places.near), ["clock"]);
-    assert.deepEqual(asked(places.home), ["place", "weather", "internet"]);
+    assert.deepEqual(asked([48.8667, 2.3333], true), ["Paris", "weather"]);
+    assert.deepEqual(asked([48.7, 2.1], true), ["Local Weather", "weather"]);
+    assert.deepEqual(asked([48.7, 2.1], false), ["Local Weather", "weather", "internet"]);
 });

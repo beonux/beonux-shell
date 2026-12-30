@@ -34,3 +34,10 @@ func TestThePlaceIsTheCityOfTheTimeZone(t *testing.T) {
 	_, err = zoneLocation(filepath.Join(folder, "clock"), filepath.Join(folder, "no.tab"))
 	assert.Error(t, err)
 }
+
+func TestWithoutAFolderToWatchThePlaceIsStillTold(t *testing.T) {
+	client := newZoneClient()
+	client.link = filepath.Join(t.TempDir(), "missing", "localtime")
+	assert.Empty(t, client.Subscribe("one"))
+	client.Close()
+}

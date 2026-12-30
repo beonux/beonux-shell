@@ -5,6 +5,8 @@
 - One click on the bell of a new message keeps its app quiet for an hour. The menu of its messages in the message centre undoes it.
 - A version of Beonux that did not start well on this computer is not offered again. The one after it is.
 - A message has a fine edge, so you see where it ends when it lies on a window of the same colour.
+- The automatic place of the weather follows a time zone that was changed in System Settings, and its name is read from
+  the list of the system. Before, nominatim.openstreetmap.org was asked for the name after such a change.
 - Nobody on the internet is asked where this computer is. The automatic place of the weather and of the evening colours
   is the city of your time zone. It was a question to ip-api.com without encryption.
 - The launcher opens a file or folder whose whole path you type, such as `~/Notes` or `/etc/hosts`, also when it may not
