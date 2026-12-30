@@ -15,6 +15,7 @@
   <a href="https://github.com/beonux/beonux-shell/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-development-4466bb?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-shell"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-shell?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://www.bestpractices.dev/projects/19074"><img src="https://img.shields.io/cii/percentage/19074?style=for-the-badge&amp;label=OpenSSF%20Best%20Practices&amp;logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="core/go.mod"><img src="https://img.shields.io/badge/Go-1.27.3%2B-93450a.svg?style=for-the-badge&amp;logo=go" alt="Go 1.27.3 or newer" height="28" /></a>
 </p>
