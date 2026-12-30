@@ -22,7 +22,6 @@ Singleton {
     readonly property real actionPadding: Theme.spacingS
     readonly property real controlSize: compact ? Theme.buttonHeightXXS : Theme.buttonHeightXS
     readonly property real railHeight: Theme.spacingXS
-    readonly property real railStopSize: railHeight
     readonly property real contentSpacing: compact ? Theme.spacingXXS : Theme.notificationContentSpacing
     readonly property real popupRadius: Theme.cornerRadiusXL
     readonly property real menuRadius: Theme.cornerRadiusM

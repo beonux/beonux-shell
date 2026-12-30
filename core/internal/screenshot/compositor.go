@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"slices"
 	"sync"
 
 	"github.com/duxlabs-dev/dux-go/wayland/client"
@@ -81,8 +82,10 @@ func ActiveWindow() (*WindowGeometry, error) {
 		return hyprlandActiveWindow()
 	case CompositorMango:
 		return mangoActiveWindow()
+	case CompositorUmbriel:
+		return umbrielActiveWindow()
 	default:
-		return nil, fmt.Errorf("window capture requires Hyprland, Mango, or niri")
+		return nil, fmt.Errorf("window capture requires Hyprland, Mango, niri, or Umbriel")
 	}
 }
 
@@ -389,6 +392,47 @@ func niriFocusedMonitor() string {
 		}
 	}
 	return ""
+}
+
+type umbrielWindow struct {
+	Active  bool   `json:"active"`
+	Focused bool   `json:"focused"`
+	Visible bool   `json:"visible"`
+	Output  string `json:"output"`
+	X       int32  `json:"x"`
+	Y       int32  `json:"y"`
+	W       int32  `json:"w"`
+	H       int32  `json:"h"`
+}
+
+func umbrielActiveWindow() (*WindowGeometry, error) {
+	output, err := exec.Command("umbriel", "windows", "--json").Output()
+	if err != nil {
+		return nil, fmt.Errorf("umbriel windows: %w", err)
+	}
+	return pickUmbrielWindow(output, umbrielFocusedMonitor)
+}
+
+// "focused" is per workspace. No window is "active" while a layer surface holds the keyboard.
+func pickUmbrielWindow(windowsJSON []byte, focusedOutput func() string) (*WindowGeometry, error) {
+	var windows []umbrielWindow
+	if err := json.Unmarshal(windowsJSON, &windows); err != nil {
+		return nil, fmt.Errorf("parse umbriel windows: %w", err)
+	}
+
+	i := slices.IndexFunc(windows, func(w umbrielWindow) bool { return w.Active })
+	if i < 0 {
+		name := focusedOutput()
+		i = slices.IndexFunc(windows, func(w umbrielWindow) bool {
+			return w.Focused && w.Visible && w.Output == name
+		})
+	}
+	if i < 0 || windows[i].W <= 0 || windows[i].H <= 0 {
+		return nil, fmt.Errorf("no active window")
+	}
+
+	w := windows[i]
+	return &WindowGeometry{X: w.X, Y: w.Y, Width: w.W, Height: w.H, Output: w.Output}, nil
 }
 
 type umbrielWorkspace struct {

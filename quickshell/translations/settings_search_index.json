@@ -9772,8 +9772,7 @@
       "windows"
     ],
     "parentLabel": "Applications",
-    "icon": "find_replace",
-    "conditionKey": "isHyprlandOrNiri"
+    "icon": "find_replace"
   },
   {
     "section": "_tab_19",
@@ -9800,8 +9799,7 @@
     ],
     "icon": "app_registration",
     "parentLabel": "Applications",
-    "description": "App ID substitutions",
-    "conditionKey": "isHyprlandOrNiri"
+    "description": "App ID substitutions"
   },
   {
     "section": "systemUpdaterAdvanced",
