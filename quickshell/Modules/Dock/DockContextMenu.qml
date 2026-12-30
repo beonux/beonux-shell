@@ -235,6 +235,18 @@ DockContextMenuBase {
     }
 
     DMenuItem {
+        readonly property var windowId: root.appData?.allWindows?.find(window => window.toplevel?.niriWindowId !== undefined)?.toplevel.niriWindowId
+
+        visible: root.appData?.type === "grouped" && root.appData.windowCount > 1 && windowId !== undefined
+        iconName: "select_window"
+        text: I18n.tr("Show All Windows")
+        onClicked: {
+            NiriService.showAppWindows(windowId);
+            root.close();
+        }
+    }
+
+    DMenuItem {
         visible: root.appData && (root.appData.type === "window" || (root.appData.type === "grouped" && root.appData.windowCount > 0))
         danger: true
         iconName: "close"

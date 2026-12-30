@@ -1002,6 +1002,17 @@ Singleton {
         });
     }
 
+    // All windows of the app of this window, and the desk again when they are shown.
+    function showAppWindows(windowId) {
+        return send({
+            "Action": {
+                "ShowAppWindows": {
+                    "id": windowId
+                }
+            }
+        });
+    }
+
     function closeOverview() {
         return send({
             "Action": {

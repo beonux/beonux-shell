@@ -2201,6 +2201,9 @@
   "Close All Windows": {
     "Close All Windows": "Fermer toutes les fenêtres"
   },
+  "Show All Windows": {
+    "Show All Windows": "Afficher toutes les fenêtres"
+  },
   "Close Tab": {
     "Close Tab": "Fermer l’onglet"
   },

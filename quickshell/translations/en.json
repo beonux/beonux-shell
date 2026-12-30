@@ -101,7 +101,7 @@
   {
     "term": "%1 Startup Failed",
     "context": "%1 Startup Failed",
-    "reference": "Services/PluginService.qml:993, Services/PluginService.qml:1094",
+    "reference": "Services/PluginService.qml:992, Services/PluginService.qml:1093",
     "comment": "plugin error title, %1 is the plugin name",
     "tags": [
       "shell"
@@ -1204,7 +1204,7 @@
   {
     "term": "3rd party",
     "context": "3rd party",
-    "reference": "Services/PluginService.qml:1512",
+    "reference": "Services/PluginService.qml:1493",
     "comment": "",
     "tags": [
       "shell"
@@ -1304,7 +1304,7 @@
   {
     "term": "A plugin file was added or renamed while the shell was running. Restart DMS to load it. If the plugin was not updated, check that its imports match the file name capitalization.",
     "context": "A plugin file was added or renamed while the shell was running. Restart DMS to load it. If the plugin was not updated, check that its imports match the file name capitalization.",
-    "reference": "Services/PluginService.qml:580",
+    "reference": "Services/PluginService.qml:579",
     "comment": "plugin load error hint shown under Qt's 'File name case mismatch' error",
     "tags": [
       "shell"
@@ -1385,7 +1385,7 @@
   {
     "term": "About",
     "context": "About",
-    "reference": "Common/SettingsTabs.qml:877, Modules/ProcessList/SystemView.qml:303",
+    "reference": "Common/SettingsTabs.qml:876, Modules/ProcessList/SystemView.qml:303",
     "comment": "settings page name",
     "tags": [
       "shell"
@@ -2015,7 +2015,7 @@
   {
     "term": "Add window rule",
     "context": "Add window rule",
-    "reference": "Modules/Settings/WindowRulesTab.qml:684, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:304",
+    "reference": "Modules/Settings/WindowRulesTab.qml:684, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:306",
     "comment": "",
     "tags": [
       "settings",
@@ -2535,7 +2535,7 @@
   {
     "term": "Already upvoted, click again to remove",
     "context": "Already upvoted, click again to remove",
-    "reference": "Services/PluginService.qml:1642",
+    "reference": "Services/PluginService.qml:1623",
     "comment": "plugin upvote toast",
     "tags": [
       "shell"
@@ -2761,7 +2761,7 @@
   {
     "term": "Animations",
     "context": "Animations",
-    "reference": "Common/SettingsTabs.qml:820, Modules/Settings/CompositorAnimationsTab.qml:171, Modules/Settings/CompositorIncludesTab.qml:110, Modules/Settings/LockScreenTab.qml:513",
+    "reference": "Common/SettingsTabs.qml:819, Modules/Settings/CompositorAnimationsTab.qml:171, Modules/Settings/CompositorIncludesTab.qml:110, Modules/Settings/LockScreenTab.qml:513",
     "comment": "",
     "tags": [
       "settings",
@@ -2834,7 +2834,7 @@
   {
     "term": "App ID",
     "context": "App ID",
-    "reference": "Modules/Settings/WindowRulesTab.qml:54, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:190",
+    "reference": "Modules/Settings/WindowRulesTab.qml:54, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:192",
     "comment": "",
     "tags": [
       "settings",
@@ -2871,7 +2871,7 @@
   {
     "term": "App ID substitutions",
     "context": "App ID substitutions",
-    "reference": "Common/SettingsTabs.qml:740, Modules/Settings/RunningAppsTab.qml:16",
+    "reference": "Common/SettingsTabs.qml:739, Modules/Settings/RunningAppsTab.qml:16",
     "comment": "",
     "tags": [
       "settings",
@@ -3300,7 +3300,7 @@
   {
     "term": "Ask Beonux AI",
     "context": "Ask Beonux AI",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1623",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1625",
     "comment": "button that asks the assistant what the launcher did not find",
     "tags": [
       "shell"
@@ -3499,7 +3499,7 @@
   {
     "term": "Authentication",
     "context": "Authentication",
-    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1483, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
+    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1494, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
     "comment": "noun, polkit dialog title and settings section title",
     "tags": [
       "settings",
@@ -5085,7 +5085,7 @@
   {
     "term": "Browse or search plugins",
     "context": "Browse or search plugins",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1611",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1613",
     "comment": "",
     "tags": [
       "shell"
@@ -5112,7 +5112,7 @@
   {
     "term": "Browse, install, registries",
     "context": "Browse, install, registries",
-    "reference": "Common/SettingsTabs.qml:857",
+    "reference": "Common/SettingsTabs.qml:856",
     "comment": "",
     "tags": [
       "shell"
@@ -5275,7 +5275,7 @@
   {
     "term": "CUPS printers, jobs and classes",
     "context": "CUPS printers, jobs and classes",
-    "reference": "Common/SettingsTabs.qml:849",
+    "reference": "Common/SettingsTabs.qml:848",
     "comment": "",
     "tags": [
       "shell"
@@ -6016,7 +6016,7 @@
   {
     "term": "Check that Umbriel accepts the generated config",
     "context": "Check that Umbriel accepts the generated config",
-    "reference": "Services/UmbrielService.qml:480",
+    "reference": "Services/UmbrielService.qml:553",
     "comment": "warning toast when a generated Umbriel config could not be written",
     "tags": [
       "shell"
@@ -6636,7 +6636,7 @@
   {
     "term": "Clipboard",
     "context": "Clipboard",
-    "reference": "Common/SettingsTabs.qml:797, Services/AppSearchService.qml:302, Modals/DLauncherV2/Controller.qml:431, Modals/DLauncherV2/Controller.qml:2214, Modals/DLauncherV2/Components/LauncherRow.qml:300, Modules/Settings/KeybindEditorDialog.qml:348, Modules/DIsland/DIslandSurface.qml:1010, Modules/Settings/Widgets/IslandBehaviorCard.qml:83, Modules/Settings/Widgets/IslandActivitiesCard.qml:157",
+    "reference": "Common/SettingsTabs.qml:796, Services/AppSearchService.qml:302, Modals/DLauncherV2/Controller.qml:431, Modals/DLauncherV2/Controller.qml:2214, Modals/DLauncherV2/Components/LauncherRow.qml:300, Modules/Settings/KeybindEditorDialog.qml:348, Modules/DIsland/DIslandSurface.qml:1010, Modules/Settings/Widgets/IslandBehaviorCard.qml:83, Modules/Settings/Widgets/IslandActivitiesCard.qml:157",
     "comment": "island activity settings | noun, settings page name and launcher section title",
     "tags": [
       "settings",
@@ -6691,7 +6691,7 @@
   {
     "term": "Clock format, calendar",
     "context": "Clock format, calendar",
-    "reference": "Common/SettingsTabs.qml:756, Modules/Settings/BarWidgetOptions/ClockOptions.qml:203",
+    "reference": "Common/SettingsTabs.qml:755, Modules/Settings/BarWidgetOptions/ClockOptions.qml:203",
     "comment": "",
     "tags": [
       "settings",
@@ -6719,7 +6719,7 @@
   {
     "term": "Clock, weather, locale",
     "context": "Clock, weather, locale",
-    "reference": "Common/SettingsTabs.qml:749",
+    "reference": "Common/SettingsTabs.qml:748",
     "comment": "settings sidebar hint for the date, time and region page",
     "tags": [
       "shell"
@@ -6746,7 +6746,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modals/MuxModal.qml:544, Modals/SwitchUserModal.qml:205, Modals/DisplayConfirmationModal.qml:207, Modals/QRGeneratorModal.qml:168, Modals/PowerProfileModal.qml:161, Modals/NetworkInfoModal.qml:84, Modals/NetworkInfoModal.qml:135, Modules/Toast.qml:190, Widgets/DSlideout.qml:400, Modals/Settings/SettingsModal.qml:602, Modals/Greeter/GreeterModal.qml:82, Modals/Changelog/ChangelogModal.qml:104, Modals/Clipboard/ClipboardEditor.qml:236, Modals/Clipboard/ClipboardKeyboardHints.qml:79, Modals/Clipboard/ClipboardActions.qml:68, Modules/DDash/WallpaperTab.qml:1125, Modules/Settings/PluginUpdatesDialog.qml:26, Modules/Settings/SoftwareUpdatesTab.qml:905, Modules/Settings/PluginBrowser.qml:1481, Modules/Network/WifiQRCodeDialog.qml:77, Modules/Markup/AnnotateOverlay.qml:148, Modules/SystemUpdate/SystemUpdatePanel.qml:441, Modules/Notifications/NotificationCard.qml:28, Modules/Notepad/NotepadSettings.qml:89, Modules/Notepad/NotepadSettings.qml:286, Modules/Notepad/NotepadTabs.qml:236, Modules/Notepad/NotepadTextEditor.qml:482, Modules/Dock/DockWindowPreview.qml:217, Modules/DDash/Overview/CalendarEventDetail.qml:193, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:242, Modules/DIsland/Activities/LiveActivityFace.qml:281, Modules/ControlCenter/Details/RunningAppsDetail.qml:89, Modules/ControlCenter/Components/CcDockedEditPanel.qml:309, Modules/ControlCenter/Components/CcDetailBand.qml:228, Modules/ControlCenter/Widgets/UserTile.qml:71, Modules/DBar/Widgets/RunningApps.qml:588, Modules/Notifications/Center/NotificationKeyboardHints.qml:92, Modules/Notifications/Center/NotificationKeyboardHints.qml:106",
+    "reference": "Modals/MuxModal.qml:544, Modals/SwitchUserModal.qml:205, Modals/DisplayConfirmationModal.qml:207, Modals/QRGeneratorModal.qml:168, Modals/PowerProfileModal.qml:161, Modals/NetworkInfoModal.qml:84, Modals/NetworkInfoModal.qml:135, Modules/Toast.qml:190, Widgets/DSlideout.qml:400, Modals/Settings/SettingsModal.qml:602, Modals/Greeter/GreeterModal.qml:82, Modals/Changelog/ChangelogModal.qml:104, Modals/Clipboard/ClipboardEditor.qml:236, Modals/Clipboard/ClipboardKeyboardHints.qml:79, Modals/Clipboard/ClipboardActions.qml:68, Modules/DDash/WallpaperTab.qml:1125, Modules/Settings/PluginUpdatesDialog.qml:26, Modules/Settings/SoftwareUpdatesTab.qml:905, Modules/Settings/PluginBrowser.qml:1481, Modules/Network/WifiQRCodeDialog.qml:77, Modules/Markup/AnnotateOverlay.qml:148, Modules/SystemUpdate/SystemUpdatePanel.qml:441, Modules/Notifications/NotificationCard.qml:28, Modules/Notepad/NotepadSettings.qml:89, Modules/Notepad/NotepadSettings.qml:286, Modules/Notepad/NotepadTabs.qml:236, Modules/Notepad/NotepadTextEditor.qml:482, Modules/Dock/DockWindowPreview.qml:217, Modules/DDash/Overview/CalendarEventDetail.qml:193, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:242, Modules/DIsland/Activities/LiveActivityFace.qml:281, Modules/ControlCenter/Details/RunningAppsDetail.qml:89, Modules/ControlCenter/Components/CcDockedEditPanel.qml:309, Modules/ControlCenter/Components/CcDetailBand.qml:228, Modules/ControlCenter/Widgets/UserTile.qml:71, Modules/DBar/Widgets/RunningApps.qml:589, Modules/Notifications/Center/NotificationKeyboardHints.qml:92, Modules/Notifications/Center/NotificationKeyboardHints.qml:106",
     "comment": "Close",
     "tags": [
       "settings",
@@ -6774,7 +6774,7 @@
   {
     "term": "Close All Windows",
     "context": "Close All Windows",
-    "reference": "Modules/Dock/DockContextMenu.qml:241",
+    "reference": "Modules/Dock/DockContextMenu.qml:253",
     "comment": "",
     "tags": [
       "shell"
@@ -6783,7 +6783,7 @@
   {
     "term": "Close Window",
     "context": "Close Window",
-    "reference": "Modules/Settings/DockGeneralTab.qml:137, Modules/Dock/DockContextMenu.qml:129, Modules/Dock/DockContextMenu.qml:241",
+    "reference": "Modules/Settings/DockGeneralTab.qml:137, Modules/Dock/DockContextMenu.qml:129, Modules/Dock/DockContextMenu.qml:253",
     "comment": "dock middle-click action option",
     "tags": [
       "settings",
@@ -7233,7 +7233,7 @@
   {
     "term": "Config files DMS writes, stop managing",
     "context": "Config files DMS writes, stop managing",
-    "reference": "Common/SettingsTabs.qml:833",
+    "reference": "Common/SettingsTabs.qml:832",
     "comment": "settings sidebar hint for the managed compositor files page",
     "tags": [
       "shell"
@@ -7719,7 +7719,7 @@
   {
     "term": "Copied to clipboard",
     "context": "Copied to clipboard",
-    "reference": "Modals/AppPickerModal.qml:202, Services/ClipboardService.qml:343, Modals/Settings/SettingsModal.qml:481, Modals/Settings/SettingsModal.qml:496, Modules/ProcessList/SystemView.qml:230, Modules/Settings/NetworkTailscaleTab.qml:115, Modules/Settings/DesktopWidgetTab.qml:169, Modules/Settings/SoftwareUpdatesTab.qml:508, Modules/Notifications/NotificationActions.qml:46, Modules/Notepad/NotepadTextEditor.qml:337, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:153, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:95",
+    "reference": "Modals/AppPickerModal.qml:202, Services/ClipboardService.qml:343, Modals/Settings/SettingsModal.qml:481, Modals/Settings/SettingsModal.qml:496, Modules/ProcessList/SystemView.qml:230, Modules/Settings/NetworkTailscaleTab.qml:115, Modules/Settings/DesktopWidgetTab.qml:169, Modules/Settings/SoftwareUpdatesTab.qml:508, Modules/Notifications/NotificationActions.qml:46, Modules/Notepad/NotepadTextEditor.qml:337, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:153, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:97",
     "comment": "",
     "tags": [
       "settings",
@@ -7775,7 +7775,7 @@
   {
     "term": "Copy App ID",
     "context": "Copy App ID",
-    "reference": "Modules/DBar/Widgets/FocusedWindowContextMenu.qml:193",
+    "reference": "Modules/DBar/Widgets/FocusedWindowContextMenu.qml:195",
     "comment": "tooltip in the focused window popout, copies the window's app ID",
     "tags": [
       "shell"
@@ -7811,7 +7811,7 @@
   {
     "term": "Copy PID",
     "context": "Copy PID",
-    "reference": "Modules/ProcessList/ProcessContextMenu.qml:48, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:205",
+    "reference": "Modules/ProcessList/ProcessContextMenu.qml:48, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:207",
     "comment": "",
     "tags": [
       "shell"
@@ -7829,7 +7829,7 @@
   {
     "term": "Copy Title",
     "context": "Copy Title",
-    "reference": "Modules/DBar/Widgets/FocusedWindowContextMenu.qml:199",
+    "reference": "Modules/DBar/Widgets/FocusedWindowContextMenu.qml:201",
     "comment": "tooltip in the focused window popout, copies the window title",
     "tags": [
       "shell"
@@ -7974,7 +7974,7 @@
   {
     "term": "Could not update the generated %1 config",
     "context": "Could not update the generated %1 config",
-    "reference": "Services/UmbrielService.qml:481",
+    "reference": "Services/UmbrielService.qml:554",
     "comment": "warning toast when a generated Umbriel config could not be written, %1 is layout or cursor",
     "tags": [
       "shell"
@@ -8283,7 +8283,7 @@
   {
     "term": "Cursor",
     "context": "Cursor",
-    "reference": "Common/SettingsTabs.qml:73, Services/UmbrielService.qml:481, Services/ConfigProfileService.qml:66, Modules/ProcessList/SystemView.qml:174, Modules/Settings/CompositorIncludesTab.qml:104, Modules/Settings/ThemeCursorTab.qml:103",
+    "reference": "Common/SettingsTabs.qml:73, Services/UmbrielService.qml:554, Services/ConfigProfileService.qml:66, Modules/ProcessList/SystemView.qml:174, Modules/Settings/CompositorIncludesTab.qml:104, Modules/Settings/ThemeCursorTab.qml:103",
     "comment": "cursor theme and size | settings card title for mouse cursor theme | settings page for the mouse cursor theme and cursor options",
     "tags": [
       "settings",
@@ -8537,7 +8537,7 @@
   {
     "term": "DMS and system updates",
     "context": "DMS and system updates",
-    "reference": "Common/SettingsTabs.qml:785, Modules/Settings/BarWidgetOptions/SystemUpdateOptions.qml:25",
+    "reference": "Common/SettingsTabs.qml:784, Modules/Settings/BarWidgetOptions/SystemUpdateOptions.qml:25",
     "comment": "settings sidebar hint for the software updates page",
     "tags": [
       "settings",
@@ -8814,7 +8814,7 @@
   {
     "term": "Date & time",
     "context": "Date & time",
-    "reference": "Common/SettingsTabs.qml:753, Services/ConfigProfileService.qml:67, Modules/Settings/BarWidgetOptions/ClockOptions.qml:185, Modules/Settings/BarWidgetOptions/ClockOptions.qml:202",
+    "reference": "Common/SettingsTabs.qml:752, Services/ConfigProfileService.qml:67, Modules/Settings/BarWidgetOptions/ClockOptions.qml:185, Modules/Settings/BarWidgetOptions/ClockOptions.qml:202",
     "comment": "",
     "tags": [
       "settings",
@@ -8842,7 +8842,7 @@
   {
     "term": "Date, time & region",
     "context": "Date, time & region",
-    "reference": "Common/SettingsTabs.qml:747",
+    "reference": "Common/SettingsTabs.qml:746",
     "comment": "",
     "tags": [
       "shell"
@@ -10688,7 +10688,7 @@
   {
     "term": "Edit Window Rule",
     "context": "Edit Window Rule",
-    "reference": "Modules/Settings/WindowRuleEditorDialog.qml:232, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:304",
+    "reference": "Modules/Settings/WindowRuleEditorDialog.qml:232, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:306",
     "comment": "",
     "tags": [
       "settings",
@@ -10763,7 +10763,7 @@
   {
     "term": "Edit widgets",
     "context": "Edit widgets",
-    "reference": "Modules/DesktopContextMenu.qml:58, Modules/Settings/GreeterTab.qml:528, Modules/Settings/LockScreenTab.qml:385, Modules/Settings/LockScreenTab.qml:932, Modules/Settings/DBarTab.qml:851, Modules/Settings/DesktopWidgetsTab.qml:274, Modules/Dock/DockContextMenu.qml:254, Modules/ControlCenter/Models/WidgetModel.qml:264",
+    "reference": "Modules/DesktopContextMenu.qml:58, Modules/Settings/GreeterTab.qml:528, Modules/Settings/LockScreenTab.qml:385, Modules/Settings/LockScreenTab.qml:932, Modules/Settings/DBarTab.qml:851, Modules/Settings/DesktopWidgetsTab.qml:274, Modules/Dock/DockContextMenu.qml:266, Modules/ControlCenter/Models/WidgetModel.qml:264",
     "comment": "",
     "tags": [
       "settings",
@@ -11846,7 +11846,7 @@
   {
     "term": "Failed to enable plugin: %1",
     "context": "Failed to enable plugin: %1",
-    "reference": "Services/PluginService.qml:1095, Services/PluginService.qml:1662, Modules/Settings/PluginSettingsPage.qml:85, Modules/Settings/PluginsHubHeader.qml:293, Modules/Settings/PluginsHubHeader.qml:314",
+    "reference": "Services/PluginService.qml:1094, Services/PluginService.qml:1643, Modules/Settings/PluginSettingsPage.qml:85, Modules/Settings/PluginsHubHeader.qml:293, Modules/Settings/PluginsHubHeader.qml:314",
     "comment": "plugin error message, %1 is the plugin name or id",
     "tags": [
       "settings",
@@ -12579,7 +12579,7 @@
   {
     "term": "File search is not available",
     "context": "File search is not available",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1596",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1598",
     "comment": "",
     "tags": [
       "shell"
@@ -12697,7 +12697,7 @@
   {
     "term": "Find my files too",
     "context": "Find my files too",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1630",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1632",
     "comment": "button that opens the setting which lets search read files",
     "tags": [
       "shell"
@@ -13547,7 +13547,7 @@
   {
     "term": "Forecast and conditions",
     "context": "Forecast and conditions",
-    "reference": "Common/SettingsTabs.qml:763, Modules/DDash/DashRegistry.qml:189",
+    "reference": "Common/SettingsTabs.qml:762, Modules/DDash/DashRegistry.qml:189",
     "comment": "",
     "tags": [
       "shell"
@@ -13983,7 +13983,7 @@
   {
     "term": "Gaps, window borders, corner radius",
     "context": "Gaps, window borders, corner radius",
-    "reference": "Common/SettingsTabs.qml:816",
+    "reference": "Common/SettingsTabs.qml:815",
     "comment": "",
     "tags": [
       "shell"
@@ -15021,7 +15021,7 @@
   {
     "term": "History size, retention, paste behavior",
     "context": "History size, retention, paste behavior",
-    "reference": "Common/SettingsTabs.qml:801",
+    "reference": "Common/SettingsTabs.qml:800",
     "comment": "",
     "tags": [
       "shell"
@@ -16269,7 +16269,7 @@
   {
     "term": "Install failed: %1",
     "context": "Install failed: %1",
-    "reference": "Services/PluginService.qml:1713, Modules/Settings/ThemeBrowser.qml:161",
+    "reference": "Services/PluginService.qml:1694, Modules/Settings/ThemeBrowser.qml:161",
     "comment": "installation error",
     "tags": [
       "settings",
@@ -16405,7 +16405,7 @@
   {
     "term": "Installed plugin could not be loaded: %1",
     "context": "Installed plugin could not be loaded: %1",
-    "reference": "Services/PluginService.qml:1678",
+    "reference": "Services/PluginService.qml:1659",
     "comment": "plugin manifest unavailable after installation",
     "tags": [
       "shell"
@@ -17001,7 +17001,7 @@
   {
     "term": "Kill Process",
     "context": "Kill Process",
-    "reference": "Modules/DBar/Widgets/FocusedWindowContextMenu.qml:315",
+    "reference": "Modules/DBar/Widgets/FocusedWindowContextMenu.qml:317",
     "comment": "",
     "tags": [
       "shell"
@@ -17109,7 +17109,7 @@
   {
     "term": "Language, time and date locale",
     "context": "Language, time and date locale",
-    "reference": "Common/SettingsTabs.qml:770",
+    "reference": "Common/SettingsTabs.qml:769",
     "comment": "",
     "tags": [
       "shell"
@@ -17408,7 +17408,7 @@
   {
     "term": "Layout",
     "context": "Layout",
-    "reference": "Common/BarWidgetCatalog.qml:15, Services/UmbrielService.qml:481, Services/ConfigProfileService.qml:79, Modules/DDash/DashRegistry.qml:169, Modules/Settings/DockHubHeader.qml:147, Modules/Settings/BarHubHeader.qml:203, Modules/Settings/CompositorIncludesTab.qml:86, Modules/Settings/ThemeSurfacesTab.qml:480, Modules/Settings/DockGeneralTab.qml:47, Modules/Settings/CompositorLayoutTab.qml:330, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1540, Modules/Settings/Widgets/IslandHomeCard.qml:27, Modules/Settings/Widgets/SettingsMonitorConfig.qml:52, Modules/Settings/Widgets/SettingsMonitorConfig.qml:57",
+    "reference": "Common/BarWidgetCatalog.qml:15, Services/UmbrielService.qml:554, Services/ConfigProfileService.qml:79, Modules/DDash/DashRegistry.qml:169, Modules/Settings/DockHubHeader.qml:147, Modules/Settings/BarHubHeader.qml:203, Modules/Settings/CompositorIncludesTab.qml:86, Modules/Settings/ThemeSurfacesTab.qml:480, Modules/Settings/DockGeneralTab.qml:47, Modules/Settings/CompositorLayoutTab.qml:330, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1540, Modules/Settings/Widgets/IslandHomeCard.qml:27, Modules/Settings/Widgets/SettingsMonitorConfig.qml:52, Modules/Settings/Widgets/SettingsMonitorConfig.qml:57",
     "comment": "noun, settings section title for arrangement options",
     "tags": [
       "settings",
@@ -18027,7 +18027,7 @@
   {
     "term": "Locale",
     "context": "Locale",
-    "reference": "Common/SettingsTabs.qml:767, Modules/ProcessList/SystemView.qml:174",
+    "reference": "Common/SettingsTabs.qml:766, Modules/ProcessList/SystemView.qml:174",
     "comment": "settings page name for language and region",
     "tags": [
       "shell"
@@ -18531,7 +18531,7 @@
   {
     "term": "Manage Registries",
     "context": "Manage Registries",
-    "reference": "Common/SettingsTabs.qml:864, Modules/Settings/PluginsHubHeader.qml:459, Modules/Settings/PluginsHubHeader.qml:555",
+    "reference": "Common/SettingsTabs.qml:863, Modules/Settings/PluginsHubHeader.qml:459, Modules/Settings/PluginsHubHeader.qml:555",
     "comment": "plugin registry management",
     "tags": [
       "settings",
@@ -18587,7 +18587,7 @@
   {
     "term": "Managed files",
     "context": "Managed files",
-    "reference": "Common/SettingsTabs.qml:829",
+    "reference": "Common/SettingsTabs.qml:828",
     "comment": "settings page name, compositor config files dms writes",
     "tags": [
       "shell"
@@ -19466,7 +19466,7 @@
   {
     "term": "Minimize",
     "context": "Minimize",
-    "reference": "Modules/Dock/DockContextMenu.qml:115, Modules/DBar/Widgets/RunningApps.qml:558",
+    "reference": "Modules/Dock/DockContextMenu.qml:115, Modules/DBar/Widgets/RunningApps.qml:559",
     "comment": "verb, action minimizing a window",
     "tags": [
       "shell"
@@ -19950,7 +19950,7 @@
   {
     "term": "Move out of scratchpad",
     "context": "Move out of scratchpad",
-    "reference": "Modules/DBar/Widgets/RunningApps.qml:574, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:268",
+    "reference": "Modules/DBar/Widgets/RunningApps.qml:575, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:270",
     "comment": "window context menu action, brings the window back from the special workspace",
     "tags": [
       "shell"
@@ -19968,7 +19968,7 @@
   {
     "term": "Move to scratchpad",
     "context": "Move to scratchpad",
-    "reference": "Modules/WorkspaceOverlays/OverviewWidget.qml:40, Modules/DBar/Widgets/RunningApps.qml:581, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:278",
+    "reference": "Modules/WorkspaceOverlays/OverviewWidget.qml:40, Modules/DBar/Widgets/RunningApps.qml:582, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:280",
     "comment": "window context menu action, sends the window to the unnamed special workspace",
     "tags": [
       "shell"
@@ -19977,7 +19977,7 @@
   {
     "term": "Move to scratchpad: %1",
     "context": "Move to scratchpad: %1",
-    "reference": "Modules/WorkspaceOverlays/OverviewWidget.qml:40, Modules/DBar/Widgets/RunningApps.qml:581, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:278",
+    "reference": "Modules/WorkspaceOverlays/OverviewWidget.qml:40, Modules/DBar/Widgets/RunningApps.qml:582, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:280",
     "comment": "%1 is the named special workspace",
     "tags": [
       "shell"
@@ -20058,7 +20058,7 @@
   {
     "term": "Multiplexers",
     "context": "Multiplexers",
-    "reference": "Common/SettingsTabs.qml:838",
+    "reference": "Common/SettingsTabs.qml:837",
     "comment": "settings page name for terminal multiplexers like tmux",
     "tags": [
       "shell"
@@ -20765,7 +20765,7 @@
   {
     "term": "No apps found",
     "context": "No apps found",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1613",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1615",
     "comment": "",
     "tags": [
       "shell"
@@ -20992,7 +20992,7 @@
   {
     "term": "No files found",
     "context": "No files found",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1606",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1608",
     "comment": "",
     "tags": [
       "shell"
@@ -21019,7 +21019,7 @@
   {
     "term": "No folders found",
     "context": "No folders found",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1604",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1606",
     "comment": "",
     "tags": [
       "shell"
@@ -21277,7 +21277,7 @@
   {
     "term": "No plugin results",
     "context": "No plugin results",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1611",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1613",
     "comment": "",
     "tags": [
       "shell"
@@ -21369,7 +21369,7 @@
   {
     "term": "No results found",
     "context": "No results found",
-    "reference": "Modals/KeybindsContent.qml:922, Modals/DLauncherV2/ResultsList.qml:1585, Modals/DLauncherV2/ResultsList.qml:1608, Modals/DLauncherV2/ResultsList.qml:1615, Modules/DDash/WallpaperTab.qml:956",
+    "reference": "Modals/KeybindsContent.qml:922, Modals/DLauncherV2/ResultsList.qml:1587, Modals/DLauncherV2/ResultsList.qml:1610, Modals/DLauncherV2/ResultsList.qml:1617, Modules/DDash/WallpaperTab.qml:956",
     "comment": "",
     "tags": [
       "shell"
@@ -21964,7 +21964,7 @@
   {
     "term": "Nothing found. Beonux does not look in your files yet.",
     "context": "Nothing found. Beonux does not look in your files yet.",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1589",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1591",
     "comment": "",
     "tags": [
       "shell"
@@ -22742,7 +22742,7 @@
   {
     "term": "Opening GitHub to remove the upvote",
     "context": "Opening GitHub to remove the upvote",
-    "reference": "Services/PluginService.qml:1622",
+    "reference": "Services/PluginService.qml:1603",
     "comment": "plugin upvote toast, shown when the GitHub CLI is missing or signed out",
     "tags": [
       "shell"
@@ -22751,7 +22751,7 @@
   {
     "term": "Opening GitHub to upvote",
     "context": "Opening GitHub to upvote",
-    "reference": "Services/PluginService.qml:1636",
+    "reference": "Services/PluginService.qml:1617",
     "comment": "plugin upvote toast, shown when the GitHub CLI is missing or signed out",
     "tags": [
       "shell"
@@ -23333,7 +23333,7 @@
   {
     "term": "PID",
     "context": "PID",
-    "reference": "Modules/ProcessList/ProcessListMetrics.qml:405, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:202",
+    "reference": "Modules/ProcessList/ProcessListMetrics.qml:405, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:204",
     "comment": "Label for the process ID row in the focused window popout",
     "tags": [
       "shell"
@@ -24333,7 +24333,7 @@
   {
     "term": "Plugin dependency missing",
     "context": "Plugin dependency missing",
-    "reference": "Services/PluginService.qml:951",
+    "reference": "Services/PluginService.qml:950",
     "comment": "",
     "tags": [
       "shell"
@@ -24351,7 +24351,7 @@
   {
     "term": "Plugin directory and registries",
     "context": "Plugin directory and registries",
-    "reference": "Common/SettingsTabs.qml:867",
+    "reference": "Common/SettingsTabs.qml:866",
     "comment": "",
     "tags": [
       "shell"
@@ -24415,7 +24415,7 @@
   {
     "term": "Plugins",
     "context": "Plugins",
-    "reference": "Common/SettingsTabs.qml:479, Common/SettingsTabs.qml:489, Common/SettingsTabs.qml:855, Modules/DesktopContextMenu.qml:63, Services/ConfigProfileService.qml:74, Modals/DLauncherV2/LauncherContent.qml:326, Modals/DLauncherV2/Components/LauncherSearchField.qml:28, Modules/DDash/DashRegistry.qml:491, Modules/ProcessList/SystemView.qml:163, Modules/Settings/LauncherTab.qml:49, Modules/Settings/Fcitx5Tab.qml:565, Modules/Settings/AboutTab.qml:166, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:28",
+    "reference": "Common/SettingsTabs.qml:479, Common/SettingsTabs.qml:489, Common/SettingsTabs.qml:854, Modules/DesktopContextMenu.qml:63, Services/ConfigProfileService.qml:74, Modals/DLauncherV2/LauncherContent.qml:326, Modals/DLauncherV2/Components/LauncherSearchField.qml:28, Modules/DDash/DashRegistry.qml:491, Modules/ProcessList/SystemView.qml:163, Modules/Settings/LauncherTab.qml:49, Modules/Settings/Fcitx5Tab.qml:565, Modules/Settings/AboutTab.qml:166, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:28",
     "comment": "",
     "tags": [
       "settings",
@@ -25216,7 +25216,7 @@
   {
     "term": "Printers",
     "context": "Printers",
-    "reference": "Common/SettingsTabs.qml:845, Modules/Settings/PrinterTab.qml:152, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:19, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:25, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:35, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:65, Modules/ControlCenter/Models/WidgetModel.qml:465",
+    "reference": "Common/SettingsTabs.qml:844, Modules/Settings/PrinterTab.qml:152, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:19, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:25, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:35, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:65, Modules/ControlCenter/Models/WidgetModel.qml:465",
     "comment": "settings page name and control center widget title",
     "tags": [
       "settings",
@@ -26216,7 +26216,7 @@
   {
     "term": "Release notes",
     "context": "Release notes",
-    "reference": "Common/SettingsTabs.qml:790, Modals/Changelog/ChangelogModal.qml:95, Modules/Settings/SoftwareUpdatesTab.qml:485",
+    "reference": "Common/SettingsTabs.qml:789, Modals/Changelog/ChangelogModal.qml:95, Modules/Settings/SoftwareUpdatesTab.qml:485",
     "comment": "settings page and card title, notes for a DMS release",
     "tags": [
       "settings",
@@ -26778,7 +26778,7 @@
   {
     "term": "Requires DMS %1",
     "context": "Requires DMS %1",
-    "reference": "Services/PluginService.qml:504, Modules/Settings/PluginUpdatesDialog.qml:112, Modules/Settings/PluginSettingsPage.qml:207",
+    "reference": "Services/PluginService.qml:503, Modules/Settings/PluginUpdatesDialog.qml:112, Modules/Settings/PluginSettingsPage.qml:207",
     "comment": "plugin incompatibility notice, %1 is the required DMS version",
     "tags": [
       "settings",
@@ -26999,7 +26999,7 @@
   {
     "term": "Restore",
     "context": "Restore",
-    "reference": "Modals/Settings/SettingsModal.qml:604, Modules/Settings/PluginsHubHeader.qml:442, Modules/Settings/WallpaperFoldersTab.qml:520, Modules/Dock/DockContextMenu.qml:115, Modules/Settings/Widgets/MaterialWallpaperCarousel.qml:161, Modules/DBar/Widgets/RunningApps.qml:558",
+    "reference": "Modals/Settings/SettingsModal.qml:604, Modules/Settings/PluginsHubHeader.qml:442, Modules/Settings/WallpaperFoldersTab.qml:520, Modules/Dock/DockContextMenu.qml:115, Modules/Settings/Widgets/MaterialWallpaperCarousel.qml:161, Modules/DBar/Widgets/RunningApps.qml:559",
     "comment": "re-enable plugins disabled by Disable All | verb, action restoring a minimized window",
     "tags": [
       "settings",
@@ -27727,7 +27727,7 @@
   {
     "term": "Save location, format, capture behavior",
     "context": "Save location, format, capture behavior",
-    "reference": "Common/SettingsTabs.qml:808",
+    "reference": "Common/SettingsTabs.qml:807",
     "comment": "settings sidebar hint for the screenshot page",
     "tags": [
       "shell"
@@ -28042,7 +28042,7 @@
   {
     "term": "Screenshot",
     "context": "Screenshot",
-    "reference": "Common/SettingsTabs.qml:805, Services/AppSearchService.qml:247, Modules/ControlCenter/Details/ScreenshotDetail.qml:16, Modules/ControlCenter/Models/WidgetModel.qml:445, Modules/ControlCenter/Widgets/ScreenshotTile.qml:11",
+    "reference": "Common/SettingsTabs.qml:804, Services/AppSearchService.qml:247, Modules/ControlCenter/Details/ScreenshotDetail.qml:16, Modules/ControlCenter/Models/WidgetModel.qml:445, Modules/ControlCenter/Widgets/ScreenshotTile.qml:11",
     "comment": "noun, settings page name for screenshot defaults",
     "tags": [
       "shell"
@@ -28353,7 +28353,7 @@
   {
     "term": "Searching. The first time takes a little longer.",
     "context": "Searching. The first time takes a little longer.",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1587",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1589",
     "comment": "",
     "tags": [
       "shell"
@@ -29489,6 +29489,15 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Show All Windows",
+    "context": "Show All Windows",
+    "reference": "Modules/Dock/DockContextMenu.qml:242",
+    "comment": "",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -30638,7 +30647,7 @@
   {
     "term": "Software updates",
     "context": "Software updates",
-    "reference": "Modals/SystemUpdateModal.qml:21, Common/SettingsTabs.qml:782, Modules/Settings/AboutTab.qml:352, Modules/Settings/BarWidgetOptions/SystemUpdateOptions.qml:24",
+    "reference": "Modals/SystemUpdateModal.qml:21, Common/SettingsTabs.qml:781, Modules/Settings/AboutTab.qml:352, Modules/Settings/BarWidgetOptions/SystemUpdateOptions.qml:24",
     "comment": "settings page, modal and bar widget title, DMS and system package updates",
     "tags": [
       "settings",
@@ -31436,7 +31445,7 @@
   {
     "term": "Style, speed, bounce",
     "context": "Style, speed, bounce",
-    "reference": "Common/SettingsTabs.qml:824",
+    "reference": "Common/SettingsTabs.qml:823",
     "comment": "settings sidebar hint for the compositor animations page",
     "tags": [
       "shell"
@@ -31508,7 +31517,7 @@
   {
     "term": "Summary, highlights, links",
     "context": "Summary, highlights, links",
-    "reference": "Common/SettingsTabs.qml:793",
+    "reference": "Common/SettingsTabs.qml:792",
     "comment": "settings sidebar hint for the release notes page",
     "tags": [
       "shell"
@@ -31970,7 +31979,7 @@
   {
     "term": "System & integrations",
     "context": "System & integrations",
-    "reference": "Common/SettingsTabs.qml:776",
+    "reference": "Common/SettingsTabs.qml:775",
     "comment": "",
     "tags": [
       "shell"
@@ -33371,7 +33380,7 @@
   {
     "term": "Title",
     "context": "Title",
-    "reference": "Modules/Settings/KeybindEditorDialog.qml:1121, Modules/Settings/WindowRulesTab.qml:55, Modules/DDash/Overview/CalendarEventEditor.qml:146, Modules/Settings/BarWidgetOptions/MusicOptions.qml:126, Modules/Settings/Widgets/SettingsMonitorConfig.qml:99, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:196",
+    "reference": "Modules/Settings/KeybindEditorDialog.qml:1121, Modules/Settings/WindowRulesTab.qml:55, Modules/DDash/Overview/CalendarEventEditor.qml:146, Modules/Settings/BarWidgetOptions/MusicOptions.qml:126, Modules/Settings/Widgets/SettingsMonitorConfig.qml:99, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:198",
     "comment": "noun, window title match field, also name field label",
     "tags": [
       "settings",
@@ -34062,7 +34071,7 @@
   {
     "term": "Type at least 2 characters",
     "context": "Type at least 2 characters",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1600",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1602",
     "comment": "",
     "tags": [
       "shell"
@@ -34080,7 +34089,7 @@
   {
     "term": "Type to search files",
     "context": "Type to search files",
-    "reference": "Modals/DLauncherV2/ResultsList.qml:1598",
+    "reference": "Modals/DLauncherV2/ResultsList.qml:1600",
     "comment": "",
     "tags": [
       "shell"
@@ -34153,7 +34162,7 @@
   {
     "term": "Unavailable",
     "context": "Unavailable",
-    "reference": "Modals/Clipboard/ClipboardContent.qml:379, Modules/Settings/NetworkVpnTab.qml:46, Modules/Settings/WidgetsTab.qml:475, Modules/Settings/NetworkWifiTab.qml:543, Modules/Settings/NetworkCellularTab.qml:43, Modules/Settings/NetworkEthernetTab.qml:145, Modules/Settings/SoftwareUpdatesTab.qml:167, Modules/Settings/ThemeCursorTab.qml:96, Modules/Settings/PrinterTab.qml:144, Modules/DDash/Media/LyricsOverlay.qml:60, Modules/ControlCenter/Details/AudioPortSelector.qml:74, Modules/ControlCenter/Details/NetworkDetail.qml:436, Modules/ControlCenter/Details/NetworkDetail.qml:506, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:203",
+    "reference": "Modals/Clipboard/ClipboardContent.qml:379, Modules/Settings/NetworkVpnTab.qml:46, Modules/Settings/WidgetsTab.qml:475, Modules/Settings/NetworkWifiTab.qml:543, Modules/Settings/NetworkCellularTab.qml:43, Modules/Settings/NetworkEthernetTab.qml:145, Modules/Settings/SoftwareUpdatesTab.qml:167, Modules/Settings/ThemeCursorTab.qml:96, Modules/Settings/PrinterTab.qml:144, Modules/DDash/Media/LyricsOverlay.qml:60, Modules/ControlCenter/Details/AudioPortSelector.qml:74, Modules/ControlCenter/Details/NetworkDetail.qml:436, Modules/ControlCenter/Details/NetworkDetail.qml:506, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:205",
     "comment": "audio port availability status | cursor settings page note when the compositor has no cursor config support",
     "tags": [
       "settings",
@@ -34552,7 +34561,7 @@
   {
     "term": "Untitled",
     "context": "Untitled",
-    "reference": "Services/NotepadStorageService.qml:137, Services/NotepadStorageService.qml:252, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:197",
+    "reference": "Services/NotepadStorageService.qml:137, Services/NotepadStorageService.qml:252, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:199",
     "comment": "default title of a new notepad tab or untitled window",
     "tags": [
       "shell"
@@ -34716,7 +34725,7 @@
   {
     "term": "Updates, clipboard, %1",
     "context": "Updates, clipboard, %1",
-    "reference": "Common/SettingsTabs.qml:778",
+    "reference": "Common/SettingsTabs.qml:777",
     "comment": "settings sidebar hint for the system and integrations page, %1 is the compositor name",
     "tags": [
       "shell"
@@ -34771,7 +34780,7 @@
   {
     "term": "Upvote removed",
     "context": "Upvote removed",
-    "reference": "Services/PluginService.qml:1627",
+    "reference": "Services/PluginService.qml:1608",
     "comment": "plugin upvote toast",
     "tags": [
       "shell"
@@ -34780,7 +34789,7 @@
   {
     "term": "Upvoted on GitHub",
     "context": "Upvoted on GitHub",
-    "reference": "Services/PluginService.qml:1642",
+    "reference": "Services/PluginService.qml:1623",
     "comment": "plugin upvote toast",
     "tags": [
       "shell"
@@ -35335,7 +35344,7 @@
   {
     "term": "Version, links, diagnostics",
     "context": "Version, links, diagnostics",
-    "reference": "Common/SettingsTabs.qml:879",
+    "reference": "Common/SettingsTabs.qml:878",
     "comment": "",
     "tags": [
       "shell"
@@ -35857,7 +35866,7 @@
   {
     "term": "Weather",
     "context": "Weather",
-    "reference": "Common/BarWidgetCatalog.qml:73, Common/BarWidgetCatalog.qml:361, Common/SettingsTabs.qml:760, Services/ConfigProfileService.qml:68, Modules/DDash/DashRegistry.qml:187, Modules/DDash/DashRegistry.qml:486, Modules/Settings/WeatherSettingsTab.qml:47, Modules/Settings/KeybindEditorDialog.qml:324, Modules/Settings/KeybindEditorDialog.qml:336, Modules/Settings/KeybindEditorDialog.qml:1027, Modules/Settings/BarWidgetTab.qml:157, Modules/Settings/BarWidgetTab.qml:160, Modules/Settings/DDashTab.qml:72, Modules/Settings/DDashTab.qml:77, Modules/DIsland/DIslandSurface.qml:869, Modules/Settings/LockWidgetSettings/LockStatusSettings.qml:27, Modules/Settings/Widgets/IslandBehaviorCard.qml:115",
+    "reference": "Common/BarWidgetCatalog.qml:73, Common/BarWidgetCatalog.qml:361, Common/SettingsTabs.qml:759, Services/ConfigProfileService.qml:68, Modules/DDash/DashRegistry.qml:187, Modules/DDash/DashRegistry.qml:486, Modules/Settings/WeatherSettingsTab.qml:47, Modules/Settings/KeybindEditorDialog.qml:324, Modules/Settings/KeybindEditorDialog.qml:336, Modules/Settings/KeybindEditorDialog.qml:1027, Modules/Settings/BarWidgetTab.qml:157, Modules/Settings/BarWidgetTab.qml:160, Modules/Settings/DDashTab.qml:72, Modules/Settings/DDashTab.qml:77, Modules/DIsland/DIslandSurface.qml:869, Modules/Settings/LockWidgetSettings/LockStatusSettings.qml:27, Modules/Settings/Widgets/IslandBehaviorCard.qml:115",
     "comment": "island compact face: weather label | island settings: weather slot row",
     "tags": [
       "settings",
@@ -36967,7 +36976,7 @@
   {
     "term": "broken",
     "context": "broken",
-    "reference": "Services/PluginService.qml:1465",
+    "reference": "Services/PluginService.qml:1446",
     "comment": "plugin status",
     "tags": [
       "shell"
@@ -37035,7 +37044,7 @@
   {
     "term": "deprecated",
     "context": "deprecated",
-    "reference": "Services/PluginService.qml:1469",
+    "reference": "Services/PluginService.qml:1450",
     "comment": "plugin status",
     "tags": [
       "shell"
@@ -37179,7 +37188,7 @@
   {
     "term": "featured",
     "context": "featured",
-    "reference": "Services/PluginService.qml:1500, Modules/Settings/DesktopWidgetBrowser.qml:86",
+    "reference": "Services/PluginService.qml:1481, Modules/Settings/DesktopWidgetBrowser.qml:86",
     "comment": "adjective, lowercase plugin badge",
     "tags": [
       "settings",
@@ -37297,7 +37306,7 @@
   {
     "term": "new",
     "context": "new",
-    "reference": "Services/PluginService.qml:1519",
+    "reference": "Services/PluginService.qml:1500",
     "comment": "adjective, lowercase plugin badge, recently added",
     "tags": [
       "shell"
@@ -37324,7 +37333,7 @@
   {
     "term": "official",
     "context": "official",
-    "reference": "Services/PluginService.qml:1506, Modules/Settings/PluginsManageTab.qml:149",
+    "reference": "Services/PluginService.qml:1487, Modules/Settings/PluginsManageTab.qml:149",
     "comment": "adjective, lowercase first party plugin or registry badge",
     "tags": [
       "settings",
@@ -37397,7 +37406,7 @@
   {
     "term": "reviewed",
     "context": "reviewed",
-    "reference": "Services/PluginService.qml:1471",
+    "reference": "Services/PluginService.qml:1452",
     "comment": "plugin status",
     "tags": [
       "shell"
@@ -37442,7 +37451,7 @@
   {
     "term": "tmux, zellij, and herdr sessions",
     "context": "tmux, zellij, and herdr sessions",
-    "reference": "Common/SettingsTabs.qml:841",
+    "reference": "Common/SettingsTabs.qml:840",
     "comment": "settings page description for terminal multiplexer sessions; tmux, zellij, and herdr are product names",
     "tags": [
       "shell"
@@ -37460,7 +37469,7 @@
   {
     "term": "unmaintained",
     "context": "unmaintained",
-    "reference": "Services/PluginService.qml:1467",
+    "reference": "Services/PluginService.qml:1448",
     "comment": "plugin status",
     "tags": [
       "shell"
@@ -37487,7 +37496,7 @@
   {
     "term": "updated",
     "context": "updated",
-    "reference": "Services/PluginService.qml:1519",
+    "reference": "Services/PluginService.qml:1500",
     "comment": "adjective, lowercase plugin badge, recently updated",
     "tags": [
       "shell"

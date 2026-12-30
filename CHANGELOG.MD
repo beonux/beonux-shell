@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- The menu of an app in the dock shows all of its windows side by side, when it has more than one. Hold the icon, or
+  press the right button of the mouse.
 - Six known faults in Go and in one of its libraries are out. A bad website or server could have used up memory or
   processor time. A check now looks for such faults on every change.
 - The play key starts a song again that has played to its end. It did nothing.
