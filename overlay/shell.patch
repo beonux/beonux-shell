@@ -869,7 +869,7 @@
      // Only the button cluster, for a row the app shares with it; the caller gives the height and owns dragging.
      property bool buttonsOnly: false
 @@ -123,7 +124,7 @@
- 
+
          WindowButton {
              objectName: "minimizeWindow"
 -            visible: !root.compositorDecorated && (root.controls?.canMinimize ?? false)
@@ -878,7 +878,7 @@
              Accessible.name: I18n.tr("Minimize")
              onClicked: root.controls.tryMinimize()
 @@ -131,7 +132,7 @@
- 
+
          WindowButton {
              objectName: "maximizeWindow"
 -            visible: !root.compositorDecorated && (root.controls?.canMaximize ?? false)
@@ -889,7 +889,7 @@
 --- a/DCommon/Widgets/DButton.qml
 +++ b/DCommon/Widgets/DButton.qml
 @@ -9,7 +9,10 @@
- 
+
      property bool busy: false
      property string reserveText: ""
 -    property string shape: "round"
@@ -930,7 +930,7 @@
 @@ -60,13 +63,16 @@
      readonly property color contentColor: enabled ? textColor : Style.onSurface_38
      readonly property real maximumLabelWidth: Math.max(0, maximumWidth - horizontalPadding * 2 - (busy || iconName ? iconSize + contentRow.spacing : 0))
- 
+
 -    readonly property real restRadius: Style.buttonRadius(width, height, buttonHeight, false, shape === "round")
 -    readonly property real pressedRadius: Style.buttonRadius(width, height, buttonHeight, true, shape === "round")
 +    readonly property real restRadius: shape === "round" ? Style.fullRadius(width, seenHeight) : Style.spacingS
