@@ -95,6 +95,26 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "expected one match for .size., found 0"):
             build.replace_numbers(self.write("Style.qml"), {"(size)": 1})
 
+    def test_the_interface_has_no_picture_made_of_points(self):
+        """Every symbol and control is an SVG, and none hides points inside."""
+        self.write("assets/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>')
+        build.only_vectors(self.folder)
+        self.write("assets/old.PNG")
+        self.write("assets/trick.svg", '<svg><image href="data:image/png;base64,AA"/></svg>')
+        with self.assertRaisesRegex(SystemExit, "but not: assets/old.PNG, assets/trick.svg"):
+            build.only_vectors(self.folder)
+
+    def test_a_window_of_the_desktop_has_no_buttons_of_its_own(self):
+        """Its handle closes it and sets its size. Escape closes it too."""
+        shutil.copytree(ROOT / "quickshell", self.folder / "shell")
+        build.assemble(self.folder / "shell", inventory_enabled=False)
+        header = (self.folder / "shell/DCommon/Widgets/DWindowHeader.qml").read_text()
+        self.assertIn("property bool closeVisible: controls === null", header)
+        for name in "minimizeWindow", "maximizeWindow":
+            self.assertRegex(header, rf'objectName: "{name}"\n +visible: false\n')
+        for name in "Modals/SystemUpdateModal", "Modals/KeybindsModalWindow", "Modules/Notepad/NotepadPopoutWindow":
+            self.assertIn("sequences: [StandardKey.Cancel]", (self.folder / f"shell/{name}.qml").read_text())
+
     def test_the_old_settings_window(self):
         """It must be where it was, and nothing may still open it."""
         with self.assertRaisesRegex(SystemExit, "has moved"):

@@ -30,6 +30,11 @@ Item {
             "about": I18n.tr("Press Super and Tab.", "welcome window tip")
         },
         {
+            "icon": "drag_indicator",
+            "title": I18n.tr("Move, hide or close a window", "welcome window tip title"),
+            "about": I18n.tr("Point at the small bar at its top, or tap it.", "welcome window tip")
+        },
+        {
             "icon": "contrast",
             "title": I18n.tr("Make it yours", "welcome window tip title"),
             "about": I18n.tr("Change colours and text size in System Settings.", "welcome window tip")

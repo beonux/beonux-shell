@@ -1,4 +1,10 @@
 # beonux shell 0.0.1 (unreleased)
+- A window of the desktop has no buttons for closing or for its size: its handle does that, and Escape closes it.
+- The pill of a window has six dots to move it by, plain words, and room for a finger on each. "Width" is new.
+- Buttons have one height, one corner and one size of words. All but the main one have a line around them.
+- Every symbol and control is an SVG. The build stops at a picture made of points.
+- A security key that is waited for no longer holds a typed password back, and a finger can leave the wait. A key that
+  was added or taken away counts at the next lock.
 
 - An agent asks before it sees or uses a terminal, for each window anew. The question says what a yes means: it can run
   any command as you.

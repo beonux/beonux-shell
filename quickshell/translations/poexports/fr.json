@@ -11971,7 +11971,7 @@
     "Widgets, layout, style": "Widgets, disposition, style"
   },
   "Width": {
-    "Width": "Longueur"
+    "Width": "Largeur"
   },
   "Wiggle": {
     "Wiggle": "Tremblement"
@@ -12643,5 +12643,50 @@
   },
   "Allow This Window": {
     "Allow This Window": "Autoriser cette fenêtre"
+  },
+  "Keep in view": {
+    "Keep in view": "Garder visible"
+  },
+  "Let it scroll": {
+    "Let it scroll": "Laisser défiler"
+  },
+  "Close": {
+    "Close": "Fermer"
+  },
+  "Put back": {
+    "Put back": "Remettre"
+  },
+  "Got it": {
+    "Got it": "Compris"
+  },
+  "Approve": {
+    "Approve": "Approuver"
+  },
+  "Show changes": {
+    "Show changes": "Voir les changements"
+  },
+  "Stop the agent": {
+    "Stop the agent": "Arrêter l’agent"
+  },
+  "Hide all": {
+    "Hide all": "Tout masquer"
+  },
+  "Show all": {
+    "Show all": "Tout afficher"
+  },
+  "Accept and close all": {
+    "Accept and close all": "Tout accepter et fermer"
+  },
+  "New agent": {
+    "New agent": "Nouvel agent"
+  },
+  "Hide together": {
+    "Hide together": "Masquer ensemble"
+  },
+  "Move, hide or close a window": {
+    "Move, hide or close a window": "Déplacer, masquer ou fermer une fenêtre"
+  },
+  "Point at the small bar at its top, or tap it.": {
+    "Point at the small bar at its top, or tap it.": "Pointez la petite barre en haut de la fenêtre, ou touchez-la."
   }
 }

@@ -40,6 +40,13 @@ DFloatingWindow {
 
     onClosed: win.visible = false
 
+    // The window has no button for closing: Escape does it, as in the others.
+    Shortcut {
+        sequences: [StandardKey.Cancel]
+        enabled: win.visible
+        onActivated: win.hide()
+    }
+
     Item {
         anchors.fill: parent
 

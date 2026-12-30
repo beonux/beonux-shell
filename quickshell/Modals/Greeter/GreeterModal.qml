@@ -80,7 +80,6 @@ DFloatingWindow {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: Theme.spacingL
             text: root.checking ? I18n.tr("Close") : I18n.tr("Get Started", "greeter first page button")
-            buttonHeight: Theme.buttonHeightM
             onClicked: root.finish()
         }
     }

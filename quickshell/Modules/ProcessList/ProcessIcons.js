@@ -21,14 +21,6 @@ const PROGRAM_ICONS = [
         logo: "sway.svg"
     },
     {
-        programs: ["mango"],
-        logo: "mango.png"
-    },
-    {
-        programs: ["labwc"],
-        logo: "labwc.png"
-    },
-    {
         programs: ["miracle-wm"],
         logo: "miraclewm.svg"
     },

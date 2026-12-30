@@ -5,7 +5,7 @@
 
 const symbols = {
     acknowledge: "check", approve: "check_circle", diff: "compare_arrows", yield: "visibility_off",
-    terminate: "cancel", pin: "push_pin", pop_out: "open_in_new", dismiss: "close",
+    terminate: "cancel", width: "width", pin: "push_pin", pop_out: "open_in_new", dismiss: "close",
     spawn_agent: "add", split_column: "view_column", archive: "archive",
     park: "visibility_off", promote: "fullscreen", commit: "check_circle"
 };
@@ -16,7 +16,7 @@ const statuses = {
     error: { label: "Failed", icon: "error", tone: "error" }
 };
 
-const group = [["park", "Park Group"], ["promote", "Promote Group"], ["commit", "Commit & Dismiss"]];
+const group = [["park", "Hide all"], ["promote", "Show all"], ["commit", "Accept and close all"]];
 
 function symbol(name) {
     return symbols[name] ?? "bolt";

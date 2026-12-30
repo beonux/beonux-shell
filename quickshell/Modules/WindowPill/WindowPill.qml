@@ -16,7 +16,7 @@ PanelWindow {
 
     required property var pill
     readonly property var rows: Pill.rows(NiriService.windows, pill.window)
-    readonly property int target: 34
+    readonly property int target: 44
     readonly property int space: Theme.spacingXS
 
     screen: Quickshell.screens.find(s => s.name === pill.output) ?? null
@@ -44,8 +44,7 @@ PanelWindow {
         color: Theme.surfaceContainer
         border.color: Theme.outline
         border.width: 1
-        // Concentric: the corner of a target and the space around it.
-        radius: Theme.spacingS + root.space
+        radius: 18
 
         Column {
             id: content
@@ -61,6 +60,24 @@ PanelWindow {
                     required property int index
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: root.space
+
+                    // The window manager moves the window with a press that pulls, here and on all of the pill.
+                    Item {
+                        visible: line.index === 0
+                        width: root.target
+                        height: root.target
+
+                        DIcon {
+                            anchors.centerIn: parent
+                            name: "drag_indicator"
+                            size: Theme.iconSizeSmall
+                            color: Theme.surfaceVariantText
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.OpenHandCursor
+                        }
+                    }
 
                     Row {
                         visible: line.modelData.label !== ""
@@ -96,7 +113,7 @@ PanelWindow {
                             radius: Theme.spacingS
                             color: area.containsMouse ? Theme.primary : "transparent"
                             Accessible.role: Accessible.Button
-                            Accessible.name: modelData.label
+                            Accessible.name: I18n.tr(modelData.label)
                             Accessible.onPressAction: NiriService.send(Pill.request(modelData, root.pill.window))
 
                             Row {
@@ -116,7 +133,7 @@ PanelWindow {
                                     id: name
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: I18n.tr(offer.modelData.label)
-                                    font.pixelSize: Theme.fontSizeSmall
+                                    font.pixelSize: Theme.fontSizeMedium
                                     color: area.containsMouse ? Theme.primaryText : Theme.surfaceText
                                 }
                                 StyledText {

@@ -120,6 +120,15 @@ def drop_old_settings(shell):
     print(f"{len(old - used)} of {len(old)} files of the old settings window left out")
 
 
+def only_vectors(shell):
+    """Stop when a symbol or a control of the interface is a picture made of points: it is soft on a sharp screen."""
+    points = sorted(str(path.relative_to(shell)) for path in shell.rglob("*")
+                    if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".ico"})
+    points += [str(path.relative_to(shell)) for path in sorted(shell.rglob("*.svg")) if "<image" in path.read_text()]
+    if points:
+        raise SystemExit("Every part of the interface is an SVG, but not: " + ", ".join(points))
+
+
 def assemble(shell, *, inventory_enabled=True):
     """Function `assemble`."""
     if (shell / "DCommon").is_symlink():
@@ -134,6 +143,7 @@ def assemble(shell, *, inventory_enabled=True):
     # Examples for people who write plugins. Nothing loads them; they stay in the repository.
     shutil.rmtree(shell / "PLUGINS")
     drop_old_settings(shell)
+    only_vectors(shell)
     (shell / "DCommon/Widgets/DLogoShape.js").write_text(logo_shape(OVERLAY / "logo-shape.svg"))
     start_in_london(shell / "DCommon/Common/settings/SharedSessionSpec.js")
     golden_sizes(shell / "DCommon/Common")

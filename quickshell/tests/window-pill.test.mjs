@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loadScript } from "./qml-script.mjs";
 
@@ -28,6 +29,15 @@ test("windows that belong together have a row for all of them", () => {
     assert.equal(rows[1].label, "2 windows");
     assert.deepEqual(rows[1].offers.map(o => o.name), ["park", "promote", "commit"]);
     assert.deepEqual(plain(Pill.request(rows[1].offers[0], 2)), { Action: { ClusterAction: { id: 2, action: "park" } } });
+});
+
+test("every word of the pill is there in French", () => {
+    const french = JSON.parse(readFileSync(new URL("../translations/poexports/fr.json", import.meta.url), "utf8"));
+    // The words of the window manager, crates/makiniri-desk/src/status.rs, then those of this file.
+    const words = ["Width", "Keep in view", "Let it scroll", "Hide", "Close", "Put back", "Got it", "Approve", "Show changes", "Stop the agent",
+        ...plain(Pill.rows([window(1, 1), window(2, 1)], 1))[1].offers.map(offer => offer.label)];
+    for (const word of words)
+        assert.ok(french[word]?.[word], word);
 });
 
 test("no pill for a window that is gone, or of another window manager", () => {

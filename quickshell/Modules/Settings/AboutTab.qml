@@ -76,7 +76,7 @@ Item {
             };
         case CompositorService.isMango:
             return {
-                logo: "mango.png",
+                logo: "",
                 url: "https://github.com/mangowm/mango",
                 label: I18n.tr("mangowc GitHub"),
                 discordUrl: "https://discord.gg/CPjbDxesh5",
@@ -84,7 +84,7 @@ Item {
             };
         case CompositorService.isLabwc:
             return {
-                logo: "labwc.png",
+                logo: "",
                 url: "https://labwc.github.io/",
                 label: I18n.tr("LabWC website"),
                 ircUrl: "https://web.libera.chat/gamja/?channels=#labwc"

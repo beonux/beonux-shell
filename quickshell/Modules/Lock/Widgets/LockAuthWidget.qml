@@ -122,6 +122,19 @@ Item {
         pam.u2f.startForAlternativeAuth();
     }
 
+    // Whether the lock waits for a key that a password can stand in for.
+    readonly property bool canLeaveKey: !demoMode && (pam?.u2fPending ?? false) && pam.u2fPendingMode === "or"
+
+    // A typed password is always sent: waiting for a key never swallows it.
+    function sendPassword() {
+        if (demoMode || unlocking || pam.inputBusy)
+            return;
+        if (canLeaveKey && passwordBuffer.length > 0)
+            pam.cancelU2fPending();
+        if (!pam.u2fPending)
+            pam.submitTyped();
+    }
+
     function securityKeyShortcutMatches(event) {
         return SettingsData.lockScreenSecurityKeyShortcutEnabled && KeyUtils.eventMatchesCombo(event, SettingsData.lockScreenSecurityKeyShortcut);
     }
@@ -721,8 +734,7 @@ Item {
                     }
                     onAllSelectedChanged: allSelected ? passwordDisplay.selectAll() : passwordDisplay.deselect()
                     onAccepted: {
-                        if (!root.demoMode && !root.unlocking && !root.pam.inputBusy && !root.pam.u2fPending)
-                            root.pam.submitTyped();
+                        root.sendPassword();
                     }
                     Keys.onPressed: event => handleKey(event)
 
@@ -1174,18 +1186,22 @@ Item {
                     id: enterButton
 
                     focusPolicy: Qt.NoFocus
-                    Accessible.name: I18n.tr("Unlock", "verb, lock screen submit button")
+                    // While the lock waits for a key and nothing is typed, this is the way back to the password.
+                    readonly property bool leavesKey: root.canLeaveKey && root.passwordBuffer.length === 0
+                    Accessible.name: leavesKey ? I18n.tr("Cancel") : I18n.tr("Unlock", "verb, lock screen submit button")
 
                     anchors.right: parent.right
                     anchors.rightMargin: Theme.spacingXXS
                     anchors.verticalCenter: parent.verticalCenter
-                    iconName: "keyboard_return"
+                    iconName: leavesKey ? "close" : "keyboard_return"
                     buttonSize: Theme.buttonHeightXS
-                    visible: !root.ring && !root.minimal && (root.demoMode || (!(root.pam?.inputBusy ?? false) && !root.unlocking && !(root.pam?.u2fPending ?? false)))
+                    visible: !root.ring && !root.minimal && (root.demoMode || root.canLeaveKey || (!(root.pam?.inputBusy ?? false) && !root.unlocking && !(root.pam?.u2fPending ?? false)))
                     enabled: !root.demoMode && root.showPasswordField
                     onClicked: {
-                        if (!root.demoMode && !root.unlocking && !root.pam.u2fPending)
-                            root.pam.submitTyped();
+                        if (leavesKey)
+                            root.pam.cancelU2fPending();
+                        else
+                            root.sendPassword();
                     }
 
                     Behavior on opacity {

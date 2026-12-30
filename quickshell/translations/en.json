@@ -5130,7 +5130,7 @@
   {
     "term": "Browse the web",
     "context": "Browse the web",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:196",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:201",
     "comment": "welcome window tip title",
     "tags": [
       "shell"
@@ -5393,7 +5393,7 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "DMSShell.qml:373, DMSShell.qml:397, Modals/BluetoothPairingModal.qml:269, Modals/WorkspaceRenameModal.qml:90, Modals/GlobalShortcutsModal.qml:138, Modals/PolkitAuthContent.qml:210, Modals/WifiPasswordModal.qml:87, Modules/ProfileCaptureBar.qml:74, Modals/Common/ConfirmModal.qml:14, Modals/Common/ConfirmModal.qml:32, Modals/Common/ConfirmDialogOverlay.qml:13, Modals/Common/ConfirmDialogOverlay.qml:36, Modals/Common/InputModal.qml:17, Modals/Common/InputModal.qml:28, Modals/Common/InputModal.qml:41, Modals/DLauncherV2/AppEditView.qml:325, Modals/Clipboard/ClipboardEditor.qml:290, Modules/ProcessList/ProcessActionDialog.qml:77, Modules/Settings/WindowRuleEditorDialog.qml:886, Modules/Settings/WeatherSettingsTab.qml:248, Modules/Settings/DockHubHeader.qml:121, Modules/Settings/BarHubHeader.qml:177, Modules/Settings/KeybindEditorDialog.qml:716, Modules/Settings/NetworkWifiConnectTab.qml:74, Modules/Settings/PluginUpdatesDialog.qml:156, Modules/Settings/NetworkHotspotTab.qml:365, Modules/Settings/NetworkTailscaleAddTab.qml:71, Modules/Settings/SoftwareUpdatesTab.qml:209, Modules/Settings/PluginBrowser.qml:799, Modules/Settings/PluginBrowser.qml:883, Modules/Settings/Fcitx5Tab.qml:229, Modules/Settings/WallpaperFoldersTab.qml:272, Modules/Settings/ThemeBrowser.qml:248, Modules/Settings/WallpaperColorsTab.qml:183, Modules/Settings/NotificationRuleEditorDialog.qml:109, Modules/Settings/GreeterTab.qml:37, Modules/Settings/GreeterTab.qml:49, Modules/Settings/GreeterTab.qml:167, Modules/Settings/PrinterTab.qml:177, Modules/Settings/PrinterTab.qml:692, Modules/Settings/NetworkConnectionsTab.qml:162, Modules/Settings/DisplayConfigTab.qml:228, Modules/Settings/DisplayConfigTab.qml:250, Modules/Settings/DisplayConfigTab.qml:298, Modules/Markup/MarkupOverlay.qml:613, Modules/SystemUpdate/SystemUpdatePanel.qml:431, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:251, Modules/Settings/BarWidgetOptions/ClockOptions.qml:280, Modules/Settings/Widgets/SettingsShortcutDialog.qml:112, Modules/Settings/Widgets/SettingsPositionDialog.qml:81, Modules/Settings/Widgets/ThemePackManager.qml:83, Modules/Settings/Widgets/ThemePackManager.qml:95, Modules/Settings/Widgets/SettingsRenameDialog.qml:79, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:142, Modules/ControlCenter/Details/VpnProfileDelegate.qml:94, Modules/ControlCenter/Details/VpnProfileDelegate.qml:95",
+    "reference": "DMSShell.qml:373, DMSShell.qml:397, Modals/BluetoothPairingModal.qml:269, Modals/WorkspaceRenameModal.qml:90, Modals/GlobalShortcutsModal.qml:138, Modals/PolkitAuthContent.qml:210, Modals/WifiPasswordModal.qml:87, Modules/ProfileCaptureBar.qml:74, Modals/Common/ConfirmModal.qml:14, Modals/Common/ConfirmModal.qml:32, Modals/Common/ConfirmDialogOverlay.qml:13, Modals/Common/ConfirmDialogOverlay.qml:36, Modals/Common/InputModal.qml:17, Modals/Common/InputModal.qml:28, Modals/Common/InputModal.qml:41, Modals/DLauncherV2/AppEditView.qml:325, Modals/Clipboard/ClipboardEditor.qml:290, Modules/ProcessList/ProcessActionDialog.qml:77, Modules/Settings/WindowRuleEditorDialog.qml:886, Modules/Settings/WeatherSettingsTab.qml:248, Modules/Settings/DockHubHeader.qml:121, Modules/Settings/BarHubHeader.qml:177, Modules/Settings/KeybindEditorDialog.qml:716, Modules/Settings/NetworkWifiConnectTab.qml:74, Modules/Settings/PluginUpdatesDialog.qml:156, Modules/Settings/NetworkHotspotTab.qml:365, Modules/Settings/NetworkTailscaleAddTab.qml:71, Modules/Settings/SoftwareUpdatesTab.qml:209, Modules/Settings/PluginBrowser.qml:799, Modules/Settings/PluginBrowser.qml:883, Modules/Settings/Fcitx5Tab.qml:229, Modules/Settings/WallpaperFoldersTab.qml:272, Modules/Settings/ThemeBrowser.qml:248, Modules/Settings/WallpaperColorsTab.qml:183, Modules/Settings/NotificationRuleEditorDialog.qml:109, Modules/Settings/GreeterTab.qml:37, Modules/Settings/GreeterTab.qml:49, Modules/Settings/GreeterTab.qml:167, Modules/Settings/PrinterTab.qml:177, Modules/Settings/PrinterTab.qml:692, Modules/Settings/NetworkConnectionsTab.qml:162, Modules/Settings/DisplayConfigTab.qml:228, Modules/Settings/DisplayConfigTab.qml:250, Modules/Settings/DisplayConfigTab.qml:298, Modules/Markup/MarkupOverlay.qml:613, Modules/SystemUpdate/SystemUpdatePanel.qml:431, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:251, Modules/Settings/BarWidgetOptions/ClockOptions.qml:280, Modules/Settings/Widgets/SettingsShortcutDialog.qml:112, Modules/Settings/Widgets/SettingsPositionDialog.qml:81, Modules/Settings/Widgets/ThemePackManager.qml:83, Modules/Settings/Widgets/ThemePackManager.qml:95, Modules/Settings/Widgets/SettingsRenameDialog.qml:79, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:142, Modules/ControlCenter/Details/VpnProfileDelegate.qml:94, Modules/ControlCenter/Details/VpnProfileDelegate.qml:95, Modules/Lock/Widgets/LockAuthWidget.qml:1191",
     "comment": "cancel a pending VPN connection | cancel hotspot editing action | screenshot draw, closes without capturing",
     "tags": [
       "settings",
@@ -5532,7 +5532,7 @@
   {
     "term": "Caps Lock is on",
     "context": "Caps Lock is on",
-    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1256",
+    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1272",
     "comment": "",
     "tags": [
       "shell"
@@ -5753,7 +5753,7 @@
   {
     "term": "Change colours and text size in System Settings.",
     "context": "Change colours and text size in System Settings.",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:35",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:40",
     "comment": "welcome window tip",
     "tags": [
       "shell"
@@ -10134,7 +10134,7 @@
   {
     "term": "Dock window",
     "context": "Dock window",
-    "reference": "Modals/KeybindsContent.qml:602, Modals/KeybindsModalWindow.qml:64",
+    "reference": "Modals/KeybindsContent.qml:602, Modals/KeybindsModalWindow.qml:71",
     "comment": "",
     "tags": [
       "shell"
@@ -14839,7 +14839,7 @@
   {
     "term": "Hide password",
     "context": "Hide password",
-    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1079",
+    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1091",
     "comment": "",
     "tags": [
       "shell"
@@ -16233,7 +16233,7 @@
   {
     "term": "Insert your security key...",
     "context": "Insert your security key...",
-    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:92, Modules/Lock/Widgets/LockAuthWidget.qml:931",
+    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:92, Modules/Lock/Widgets/LockAuthWidget.qml:943",
     "comment": "",
     "tags": [
       "shell"
@@ -16260,7 +16260,7 @@
   {
     "term": "Install Beonux",
     "context": "Install Beonux",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:172",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:177",
     "comment": "",
     "tags": [
       "shell"
@@ -16269,7 +16269,7 @@
   {
     "term": "Install Chrome",
     "context": "Install Chrome",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:218, Modals/Greeter/GreeterWelcomePage.qml:219",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:223, Modals/Greeter/GreeterWelcomePage.qml:224",
     "comment": "",
     "tags": [
       "shell"
@@ -16825,7 +16825,7 @@
   {
     "term": "Keep Beonux",
     "context": "Keep Beonux",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:152",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:157",
     "comment": "welcome window tip title, on a USB key",
     "tags": [
       "shell"
@@ -16989,7 +16989,7 @@
   {
     "term": "Keybinds",
     "context": "Keybinds",
-    "reference": "Modals/KeybindsModalWindow.qml:28, Modals/KeybindsModalWindow.qml:56, Modules/Settings/CompositorIncludesTab.qml:116",
+    "reference": "Modals/KeybindsModalWindow.qml:28, Modals/KeybindsModalWindow.qml:63, Modules/Settings/CompositorIncludesTab.qml:116",
     "comment": "",
     "tags": [
       "settings",
@@ -18576,7 +18576,7 @@
   {
     "term": "Make it yours",
     "context": "Make it yours",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:34",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:39",
     "comment": "welcome window tip title",
     "tags": [
       "shell"
@@ -20053,6 +20053,15 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Move, hide or close a window",
+    "context": "Move, hide or close a window",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:34",
+    "comment": "welcome window tip title",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -21981,7 +21990,7 @@
   {
     "term": "Notepad",
     "context": "Notepad",
-    "reference": "DMSShell.qml:1059, Common/BarWidgetCatalog.qml:185, Services/AppSearchService.qml:214, Modules/Settings/DisplayWidgetsTab.qml:46, Modules/Notepad/NotepadPopoutWindow.qml:26, Modules/Notepad/NotepadPopoutWindow.qml:53",
+    "reference": "DMSShell.qml:1059, Common/BarWidgetCatalog.qml:185, Services/AppSearchService.qml:214, Modules/Settings/DisplayWidgetsTab.qml:46, Modules/Notepad/NotepadPopoutWindow.qml:26, Modules/Notepad/NotepadPopoutWindow.qml:60",
     "comment": "Notepad",
     "tags": [
       "settings",
@@ -22412,7 +22421,7 @@
   {
     "term": "On-screen keyboard",
     "context": "On-screen keyboard",
-    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1118",
+    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1130",
     "comment": "",
     "tags": [
       "shell"
@@ -22613,7 +22622,7 @@
   {
     "term": "Open Chrome",
     "context": "Open Chrome",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:218",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:223",
     "comment": "",
     "tags": [
       "shell"
@@ -23694,7 +23703,7 @@
   {
     "term": "Password",
     "context": "Password",
-    "reference": "Modals/PolkitAuthContent.qml:24, Services/DesktopWidgetRegistry.qml:122, Modules/Settings/NetworkHotspotTab.qml:280, Modules/Settings/CreateUserTab.qml:120, Modules/Network/EnterpriseAuthForm.qml:320, Modules/Network/WifiConnectForm.qml:240, Modules/Network/WifiConnectForm.qml:250, Modules/Network/WifiConnectForm.qml:468, Modules/Settings/NetworkConnection/ConnectionSecuritySection.qml:124, Modules/ControlCenter/Details/VpnProfileDelegate.qml:200, Modules/Lock/Widgets/LockAuthWidget.qml:383, Modules/Lock/Widgets/LockAuthWidget.qml:587, Modules/Lock/Widgets/LockAuthWidget.qml:938",
+    "reference": "Modals/PolkitAuthContent.qml:24, Services/DesktopWidgetRegistry.qml:122, Modules/Settings/NetworkHotspotTab.qml:280, Modules/Settings/CreateUserTab.qml:120, Modules/Network/EnterpriseAuthForm.qml:320, Modules/Network/WifiConnectForm.qml:240, Modules/Network/WifiConnectForm.qml:250, Modules/Network/WifiConnectForm.qml:468, Modules/Settings/NetworkConnection/ConnectionSecuritySection.qml:124, Modules/ControlCenter/Details/VpnProfileDelegate.qml:200, Modules/Lock/Widgets/LockAuthWidget.qml:396, Modules/Lock/Widgets/LockAuthWidget.qml:600, Modules/Lock/Widgets/LockAuthWidget.qml:950",
     "comment": "hotspot password field label | lock screen password field placeholder",
     "tags": [
       "settings",
@@ -24510,6 +24519,15 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Point at the small bar at its top, or tap it.",
+    "context": "Point at the small bar at its top, or tap it.",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:35",
+    "comment": "welcome window tip",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -28527,7 +28545,7 @@
   {
     "term": "Security key",
     "context": "Security key",
-    "reference": "Modules/Settings/LockScreenTab.qml:634, Modules/Lock/Widgets/LockAuthWidget.qml:1103",
+    "reference": "Modules/Settings/LockScreenTab.qml:634, Modules/Lock/Widgets/LockAuthWidget.qml:1115",
     "comment": "lock screen security key button tooltip",
     "tags": [
       "settings",
@@ -28537,7 +28555,7 @@
   {
     "term": "Security key (%1)",
     "context": "Security key (%1)",
-    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1103",
+    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1115",
     "comment": "lock screen security key button tooltip with shortcut",
     "tags": [
       "shell"
@@ -30019,7 +30037,7 @@
   {
     "term": "Show password",
     "context": "Show password",
-    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1079",
+    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:1091",
     "comment": "",
     "tags": [
       "shell"
@@ -31636,7 +31654,7 @@
   {
     "term": "Super + Alt",
     "context": "Super + Alt",
-    "reference": "Modules/WindowPill/WindowPill.qml:146",
+    "reference": "Modules/WindowPill/WindowPill.qml:163",
     "comment": "hint in the pill of a window: the keys for the letters shown",
     "tags": [
       "shell"
@@ -31654,7 +31672,7 @@
   {
     "term": "Super is the Windows key, or Command on a Mac.",
     "context": "Super is the Windows key, or Command on a Mac.",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:226",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:231",
     "comment": "welcome window note about the Super key",
     "tags": [
       "shell"
@@ -33860,7 +33878,7 @@
   {
     "term": "Touch your security key...",
     "context": "Touch your security key...",
-    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:94, Modules/Lock/Widgets/LockAuthWidget.qml:932",
+    "reference": "Modules/Lock/Widgets/LockAuthWidget.qml:94, Modules/Lock/Widgets/LockAuthWidget.qml:944",
     "comment": "",
     "tags": [
       "shell"
@@ -34503,7 +34521,7 @@
   {
     "term": "Unlock",
     "context": "Unlock",
-    "reference": "Modals/ProcessListModal.qml:326, Modules/Settings/NetworkFirewallTab.qml:226, Modules/Lock/Widgets/LockAuthWidget.qml:1177",
+    "reference": "Modals/ProcessListModal.qml:326, Modules/Settings/NetworkFirewallTab.qml:226, Modules/Lock/Widgets/LockAuthWidget.qml:1191",
     "comment": "reveal firewall rules after entering a password | verb, lock screen submit button",
     "tags": [
       "settings",
@@ -36014,7 +36032,7 @@
   {
     "term": "Welcome to %1",
     "context": "Welcome to %1",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:74",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:79",
     "comment": "greeter welcome page title, %1 is the product name",
     "tags": [
       "shell"
@@ -36859,7 +36877,7 @@
   {
     "term": "You are using a USB key. What you save on it is not encrypted.",
     "context": "You are using a USB key. What you save on it is not encrypted.",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:161",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:166",
     "comment": "welcome window, about the button that installs Beonux on a disk",
     "tags": [
       "shell"

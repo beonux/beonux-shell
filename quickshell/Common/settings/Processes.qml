@@ -628,6 +628,8 @@ Singleton {
                 id: u2fKeysWatcher
                 path: root.u2fKeysPath
                 watchChanges: true
+                // A key that was added or taken away counts at the next lock, not at the next start.
+                onFileChanged: reload()
                 printErrors: false
                 onLoaded: root.u2fKeysText = text()
                 onLoadFailed: root.u2fKeysText = ""

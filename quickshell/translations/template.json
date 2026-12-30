@@ -15414,6 +15414,13 @@
     "comment": ""
   },
   {
+    "term": "Move, hide or close a window",
+    "translation": "",
+    "context": "Move, hide or close a window",
+    "reference": "",
+    "comment": "welcome window tip title"
+  },
+  {
     "term": "Movement",
     "translation": "",
     "context": "Movement",
@@ -18828,6 +18835,13 @@
     "context": "Plugins shown in All mode without a trigger. Drag to reorder",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Point at the small bar at its top, or tap it.",
+    "translation": "",
+    "context": "Point at the small bar at its top, or tap it.",
+    "reference": "",
+    "comment": "welcome window tip"
   },
   {
     "term": "Pointer",
