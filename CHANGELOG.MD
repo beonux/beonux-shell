@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- A tray icon says its name while the pointer or a finger rests on it. Holding an icon opens its menu, which needed a
+  right click before.
 - A text file opens in a window of the Notepad (`dms ipc call notepad editFile /path`), and a text that could not be
   saved says so. It was silent.
 - A text from the clipboard history keeps its bold, its links and its lists where the app can use them. "Paste as text"

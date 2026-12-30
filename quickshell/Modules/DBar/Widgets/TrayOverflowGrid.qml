@@ -87,6 +87,8 @@ Grid {
                 property point dragStartPos: Qt.point(0, 0)
                 property real dragAxisOffset: 0
                 property bool longPressing: false
+                // The release comes before the click, so it says what the press became.
+                property string became: "click"
 
                 Timer {
                     id: popupLongPressTimer
@@ -123,6 +125,7 @@ Grid {
                     if (root.bar) {
                         popupLongPressTimer.stop();
                         const wasDragging = popupDragHandler.dragging;
+                        popupDragHandler.became = wasDragging ? "drag" : popupDragHandler.longPressing ? "hold" : "click";
                         if (wasDragging)
                             root.bar.finishPopupDrag();
 
@@ -146,7 +149,7 @@ Grid {
                     root.bar.updatePopupDrag(axisDelta, overflowItemRoot.index);
                 }
                 onClicked: mouse => {
-                    if (popupDragHandler.dragging)
+                    if (popupDragHandler.became === "drag")
                         return;
                     if (!overflowItemRoot.trayItem)
                         return;
@@ -156,7 +159,7 @@ Grid {
                         return;
                     }
 
-                    if (mouse.button === Qt.LeftButton && !overflowItemRoot.trayItem.onlyMenu) {
+                    if (mouse.button === Qt.LeftButton && popupDragHandler.became !== "hold" && !overflowItemRoot.trayItem.onlyMenu) {
                         overflowItemRoot.trayItem.activate();
                         root.bar.menuOpen = false;
                         return;
