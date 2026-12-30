@@ -12611,5 +12611,11 @@
   },
   "Only Look": {
     "Only Look": "Voir seulement"
+  },
+  "notepad, %1 is the name of the file": {
+    "\"%1\" was not saved": "« %1 » n’a pas été enregistré"
+  },
+  "notepad, a file could not be written": {
+    "Your text is still here. Try another name or folder.": "Votre texte est toujours là. Essayez un autre nom ou un autre dossier."
   }
 }

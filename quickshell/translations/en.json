@@ -1,5 +1,14 @@
 [
   {
+    "term": "\"%1\" was not saved",
+    "context": "\"%1\" was not saved",
+    "reference": "Modules/Notepad/Notepad.qml:548",
+    "comment": "notepad, %1 is the name of the file",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "%1 %2",
     "context": "%1 %2",
     "reference": "Modules/Settings/DDashTab.qml:292",
@@ -10179,7 +10188,7 @@
   {
     "term": "Don't Save",
     "context": "Don't Save",
-    "reference": "Modules/Notepad/Notepad.qml:704",
+    "reference": "Modules/Notepad/Notepad.qml:705",
     "comment": "",
     "tags": [
       "shell"
@@ -18000,7 +18009,7 @@
   {
     "term": "Local Weather",
     "context": "Local Weather",
-    "reference": "Services/WeatherService.qml:571, Services/WeatherService.qml:661",
+    "reference": "Services/WeatherService.qml:571, Services/WeatherService.qml:656",
     "comment": "",
     "tags": [
       "shell"
@@ -22559,7 +22568,7 @@
   {
     "term": "Open Notepad File",
     "context": "Open Notepad File",
-    "reference": "Modules/Notepad/Notepad.qml:631",
+    "reference": "Modules/Notepad/Notepad.qml:632",
     "comment": "",
     "tags": [
       "shell"
@@ -27654,7 +27663,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:332, Modals/Clipboard/ClipboardEditor.qml:302, Modals/Clipboard/ClipboardEditor.qml:309, Modals/Clipboard/ClipboardEditor.qml:321, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:703, Modules/Notepad/NotepadTextEditor.qml:876, Modules/DDash/Overview/CalendarOverviewCard.qml:1020, Modules/DDash/Overview/CalendarEventEditor.qml:244, Modules/Settings/BarWidgetOptions/ClockOptions.qml:271, Modules/Settings/BarWidgetOptions/ClockOptions.qml:272, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
+    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:332, Modals/Clipboard/ClipboardEditor.qml:302, Modals/Clipboard/ClipboardEditor.qml:309, Modals/Clipboard/ClipboardEditor.qml:321, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:704, Modules/Notepad/NotepadTextEditor.qml:876, Modules/DDash/Overview/CalendarOverviewCard.qml:1020, Modules/DDash/Overview/CalendarEventEditor.qml:244, Modules/Settings/BarWidgetOptions/ClockOptions.qml:271, Modules/Settings/BarWidgetOptions/ClockOptions.qml:272, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
     "comment": "save hotspot configuration action | screenshot markup, saves the annotated image to a file",
     "tags": [
       "settings",
@@ -27673,7 +27682,7 @@
   {
     "term": "Save Notepad File",
     "context": "Save Notepad File",
-    "reference": "Modules/Notepad/Notepad.qml:570",
+    "reference": "Modules/Notepad/Notepad.qml:571",
     "comment": "",
     "tags": [
       "shell"
@@ -34286,7 +34295,7 @@
   {
     "term": "Unknown",
     "context": "Unknown",
-    "reference": "Common/Theme.qml:1873, Services/WeatherService.qml:235, Services/WeatherService.qml:809, Services/WeatherService.qml:893, Services/WeatherService.qml:894, Services/WeatherService.qml:935, Services/WeatherService.qml:936, Services/WeatherService.qml:971, Services/WeatherService.qml:972, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
+    "reference": "Common/Theme.qml:1873, Services/WeatherService.qml:235, Services/WeatherService.qml:805, Services/WeatherService.qml:889, Services/WeatherService.qml:890, Services/WeatherService.qml:931, Services/WeatherService.qml:932, Services/WeatherService.qml:967, Services/WeatherService.qml:968, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
     "comment": "battery status | power profile option | process network value that could not be measured | unknown author",
     "tags": [
       "settings",
@@ -34479,7 +34488,7 @@
   {
     "term": "Unsaved changes",
     "context": "Unsaved changes",
-    "reference": "Modules/Settings/ProfileEditTab.qml:173, Modules/Settings/ProfileEditTab.qml:310, Modules/Notepad/Notepad.qml:701, Modules/Notepad/NotepadTextEditor.qml:1012",
+    "reference": "Modules/Settings/ProfileEditTab.qml:173, Modules/Settings/ProfileEditTab.qml:310, Modules/Notepad/Notepad.qml:702, Modules/Notepad/NotepadTextEditor.qml:1012",
     "comment": "",
     "tags": [
       "settings",
@@ -36778,7 +36787,7 @@
   {
     "term": "You have unsaved changes. Save before continuing?",
     "context": "You have unsaved changes. Save before continuing?",
-    "reference": "Modules/Notepad/Notepad.qml:702",
+    "reference": "Modules/Notepad/Notepad.qml:703",
     "comment": "",
     "tags": [
       "shell"
@@ -36870,6 +36879,15 @@
     "context": "Your system is up to date!",
     "reference": "Modules/SystemUpdate/SystemUpdatePanel.qml:299",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Your text is still here. Try another name or folder.",
+    "context": "Your text is still here. Try another name or folder.",
+    "reference": "Modules/Notepad/Notepad.qml:548",
+    "comment": "notepad, a file could not be written",
     "tags": [
       "shell"
     ]

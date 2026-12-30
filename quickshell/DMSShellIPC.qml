@@ -548,6 +548,14 @@ Item {
             return "NOTEPAD_OPEN_FILE_FAILED";
         }
 
+        // A file from another program comes in a window of its own. The notes stay where the person has them.
+        function editFile(path: string): string {
+            if (!path.startsWith("/"))
+                return "NOTEPAD_EDIT_FILE_FAILED";
+            PopoutService.openNotepadPopoutWithFile(path);
+            return "NOTEPAD_EDIT_FILE_SUCCESS";
+        }
+
         function close(): string {
             if (PopoutService.notepadResolvedMode === "popout") {
                 PopoutService.notepadPopout?.hide();

@@ -1,5 +1,12 @@
 [
   {
+    "term": "\"%1\" was not saved",
+    "translation": "",
+    "context": "\"%1\" was not saved",
+    "reference": "",
+    "comment": "notepad, %1 is the name of the file"
+  },
+  {
     "term": "%1 %2",
     "translation": "",
     "context": "%1 %2",
@@ -28306,6 +28313,13 @@
     "context": "Your system is up to date!",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Your text is still here. Try another name or folder.",
+    "translation": "",
+    "context": "Your text is still here. Try another name or folder.",
+    "reference": "",
+    "comment": "notepad, a file could not be written"
   },
   {
     "term": "Zombie",
