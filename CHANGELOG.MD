@@ -1,5 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
 
+- Six known faults in Go and in one of its libraries are out. A bad website or server could have used up memory or
+  processor time. A check now looks for such faults on every change.
 - The play key starts a song again that has played to its end. It did nothing.
 - A tray icon says its name while the pointer or a finger rests on it. Holding an icon opens its menu, which needed a
   right click before.
