@@ -7,6 +7,7 @@ DListHighlight {
     property bool ring: false
     color: ring ? Theme.primaryHoverLight : Style.selectedContainer
     radius: ring ? Theme.cornerRadiusXL : Style.groupedListInnerRadius
-    border.width: ring ? Theme.outlineWidth : 0
+    // The fill alone differs from the ground by 1.4 to 1. The line says which row Return opens.
+    border.width: ring ? Theme.outlineWidth : Theme.outlineWidthFocused
     border.color: Theme.primary
 }

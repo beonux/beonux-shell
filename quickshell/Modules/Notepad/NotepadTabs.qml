@@ -143,8 +143,8 @@ Column {
                                 anchors.fill: parent
                                 radius: Theme.cornerRadius
                                 color: isActive ? Theme.selectedContainer : isHovered ? Theme.primaryHoverLight : Theme.withAlpha(Theme.primaryPressed, 0)
-                                border.width: isActive || dragging ? 0 : 1
-                                border.color: dragging ? Theme.primary : Theme.outlineMedium
+                                border.width: dragging ? 0 : 1
+                                border.color: isActive ? Theme.primary : Theme.outlineMedium
                                 clip: true
 
                                 DRipple {

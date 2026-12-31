@@ -120,3 +120,9 @@ test("a note that lost its tab gets one again, and only once", () => {
     assert.deepEqual(world.tabs.map(tab => tab.id), [5, 9]);
     assert.equal(world.saved, 1);
 });
+
+test("what is chosen in the launcher and among the tabs has a line around it", () => {
+    const row = read("Modals/DLauncherV2/Components/LauncherHighlight.qml");
+    assert.match(row, /border\.width: ring \? Theme\.outlineWidth : Theme\.outlineWidthFocused\n\s+border\.color: Theme\.primary/);
+    assert.match(read("Modules/Notepad/NotepadTabs.qml"), /border\.width: dragging \? 0 : 1\n\s+border\.color: isActive \? Theme\.primary/);
+});
