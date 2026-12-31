@@ -85,3 +85,38 @@ test("a tab behind the shown one is not closed with words that nobody saved", ()
     notepad.closeTab(3);
     assert.deepEqual(seen.slice(3), ["shown 4"]);
 });
+
+test("a file that is opened first does not replace the tabs of last time", () => {
+    const made = [];
+    const NotepadStorageService = { tabs: [], metadataLoaded: false, createTabForFile: path => made.push(path) };
+    const root = { fileToOpen: "" };
+    const notepad = functionsOf("Modules/Notepad/Notepad.qml", ["openExternalFile"], { NotepadStorageService, root, textEditor: { autoSaveToSession: () => {} } });
+    notepad.openExternalFile("/home/me/list.txt");
+    assert.deepEqual([made, root.fileToOpen], [[], "/home/me/list.txt"]);
+    NotepadStorageService.metadataLoaded = true;
+    notepad.openExternalFile(root.fileToOpen);
+    assert.deepEqual(made, ["/home/me/list.txt"]);
+});
+
+test("a list of tabs that was not read is not written over", () => {
+    const written = [];
+    const world = { metadataLoaded: false, currentTabIndex: 0, tabs: [], metadataFile: { setText: text => written.push(text) } };
+    const { saveMetadata } = functionsOf("Services/NotepadStorageService.qml", ["saveMetadata"], world);
+    saveMetadata();
+    assert.equal(written.length, 0);
+    world.metadataLoaded = true;
+    saveMetadata();
+    assert.equal(written.length, 1);
+});
+
+test("a note that lost its tab gets one again, and only once", () => {
+    const folder = "/home/me/.local/state/dms/notepad-files";
+    const world = { filesDir: folder, saved: 0, tabs: [{ id: 5, filePath: "notepad-files/untitled-5.txt" }], I18n: { tr: text => text } };
+    world.Proc = { runCommand: (_id, _command, done) => done(`${folder}/untitled-9.txt\n${folder}/untitled-5.txt\n${folder}/untitled-x.txt\n`, 0) };
+    world.saveMetadata = () => world.saved++;
+    const { findNotesWithoutTab } = functionsOf("Services/NotepadStorageService.qml", ["findNotesWithoutTab", "noteId"], world);
+    findNotesWithoutTab();
+    findNotesWithoutTab();
+    assert.deepEqual(world.tabs.map(tab => tab.id), [5, 9]);
+    assert.equal(world.saved, 1);
+});

@@ -233,9 +233,25 @@ Item {
         });
     }
 
+    // A file that was opened before the tabs of last time were read. It waits for them.
+    property string fileToOpen: ""
+
+    Connections {
+        target: NotepadStorageService
+        function onMetadataLoadedChanged() {
+            const path = root.fileToOpen;
+            root.fileToOpen = "";
+            root.openExternalFile(path);
+        }
+    }
+
     function openExternalFile(path) {
         if (!path)
             return;
+        if (!NotepadStorageService.metadataLoaded) {
+            root.fileToOpen = path;
+            return;
+        }
 
         for (var i = 0; i < NotepadStorageService.tabs.length; i++) {
             var tab = NotepadStorageService.tabs[i];

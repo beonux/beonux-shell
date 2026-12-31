@@ -26,6 +26,7 @@ Singleton {
     property var tabs: []
     property int currentTabIndex: 0
     property var tabsBeingCreated: ({})
+    // Until then the list of tabs is not known, so nothing is added to it and nothing is written over the old one.
     property bool metadataLoaded: false
     property double closingLastTabId: -1
 
@@ -133,8 +134,11 @@ Singleton {
                 root.tabs = data.tabs || [];
                 root.currentTabIndex = data.currentTabIndex || 0;
                 root.restoreDrafts();
-                root.metadataLoaded = true;
                 root.validateTabs();
+                if (root.tabs.length > 0) {
+                    root.metadataLoaded = true;
+                    root.findNotesWithoutTab();
+                }
             } catch (e) {
                 log.warn("Failed to parse notepad metadata:", e);
                 root.createDefaultTab();
@@ -196,11 +200,39 @@ Singleton {
             var updatedTabsBeingCreated = Object.assign({}, tabsBeingCreated);
             delete updatedTabsBeingCreated[id];
             tabsBeingCreated = updatedTabsBeingCreated;
+            root.metadataLoaded = true;
             root.saveMetadata();
+            root.findNotesWithoutTab();
+        });
+    }
+
+    function noteId(name) {
+        return parseInt(name.slice("untitled-".length));
+    }
+
+    // Closing a tab removes its note, so a note without a tab lost it by a fault or a damaged list. It gets a tab again.
+    function findNotesWithoutTab() {
+        Proc.runCommand("", ["find", filesDir, "-maxdepth", "1", "-type", "f", "-name", "untitled-*.txt", "-size", "+0"], (output, exitCode) => {
+            const known = tabs.map(tab => tab.filePath);
+            const found = output.split("\n").map(path => path.trim().split("/").pop()).filter(name => /^untitled-\d+\.txt$/.test(name) && !known.includes("notepad-files/" + name)).sort();
+            if (found.length === 0)
+                return;
+            tabs = tabs.concat(found.map(name => ({
+                        id: noteId(name),
+                        title: I18n.tr("Untitled", "default title of a new notepad tab or untitled window"),
+                        filePath: "notepad-files/" + name,
+                        isTemporary: true,
+                        lastModified: new Date().toISOString(),
+                        cursorPosition: 0,
+                        scrollPosition: 0
+                    })));
+            saveMetadata();
         });
     }
 
     function saveMetadata() {
+        if (!metadataLoaded)
+            return;
         var metadata = {
             version: 1,
             currentTabIndex: currentTabIndex,

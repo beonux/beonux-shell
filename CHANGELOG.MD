@@ -1,5 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
 - Notepad keeps the words of an opened file that you have not saved, also after a restart. Before, they were only in memory. A tab in the background is shown, and asks, before it closes with such words.
+- A text file that is opened as the first thing after a start no longer takes the place of your notes in Notepad. Notes that lost their tab that way are back.
 - "Today" beside the month is there only while another day is chosen. Switched off, it looked like a fault.
 - The panel under the clock shows the next events of Calendar and the time in up to three cities of Clock.
 - The card for a sum is there. The engine refused it, because one of its parts was called "escape".
