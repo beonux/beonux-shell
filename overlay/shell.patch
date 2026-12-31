@@ -958,6 +958,18 @@
      scale: (enableScaleAnimation && pressed) ? Style.pressScale : 1.0
      Accessible.role: Accessible.Button
      Accessible.name: text || tooltipText || iconName
+--- a/DCommon/Widgets/DDialog.qml
++++ b/DCommon/Widgets/DDialog.qml
+@@ -213,7 +213,8 @@
+                 horizontalPadding: root.nativeWindow ? -1 : 0
+                 verticalPadding: root.nativeWindow ? Style.windowInset : 0
+                 closeEnabled: root.closeEnabled
+-                closeVisible: root.nativeWindow
++                // Beonux: Cancel and Escape leave a question, and no window has an x.
++                closeVisible: false
+                 onCloseRequested: root.rejected()
+             }
+
 --- a/DCommon/Widgets/DTextField.qml
 +++ b/DCommon/Widgets/DTextField.qml
 @@ -46,15 +46,19 @@
@@ -1035,15 +1047,3 @@
 
          StyledText {
              id: labelGlyph
---- a/DCommon/Widgets/DDialog.qml
-+++ b/DCommon/Widgets/DDialog.qml
-@@ -213,7 +213,8 @@
-                 horizontalPadding: root.nativeWindow ? -1 : 0
-                 verticalPadding: root.nativeWindow ? Style.windowInset : 0
-                 closeEnabled: root.closeEnabled
--                closeVisible: root.nativeWindow
-+                // Beonux: Cancel and Escape leave a question, and no window has an x.
-+                closeVisible: false
-                 onCloseRequested: root.rejected()
-             }
-
