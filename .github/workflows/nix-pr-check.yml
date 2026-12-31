@@ -1,11 +1,10 @@
 name: Nix flake and NixOS tests
 
 on:
+  # On every pull request, whatever it changes: main waits for this check.
   pull_request:
     branches: [master, main, "stable-*"]
-    paths:
-      - "flake.*"
-      - "distro/nix/**"
+
 permissions:
   contents: read
 

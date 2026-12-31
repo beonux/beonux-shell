@@ -14,18 +14,9 @@ on:
       - "scripts/manpage.py"
       - "upstream.lock"
       - ".github/workflows/go-ci.yml"
+  # On every pull request, whatever it changes: main waits for this check.
   pull_request:
     branches: [master, main, "stable-*"]
-    paths:
-      - "core/**"
-      - "assets/**"
-      - "Makefile"
-      - "scripts/check-install.sh"
-      - "scripts/go_*.py"
-      - "scripts/complexity_check.py"
-      - "scripts/manpage.py"
-      - "upstream.lock"
-      - ".github/workflows/go-ci.yml"
 
 concurrency:
   group: go-ci-${{ github.ref }}
