@@ -464,10 +464,7 @@ func buildOnce(opts *Options) (bool, error) {
 
 		dank16JSON = generateDank16Variants(primaryDark, primaryLight, surfaceDark, surfaceLight, containerDark, containerLight, opts.Mode, "", themePalettes{})
 		dank16TermJSON := generateDank16Variants(primaryDark, primaryLight, surfaceDark, surfaceLight, containerDark, containerLight, opts.Mode, opts.TerminalPalette, parseTerminalColors(opts.TerminalColors))
-		importData, err := importJSON(opts.StockColors, dank16JSON, dank16TermJSON)
-		if err != nil {
-			return false, err
-		}
+		importData := fmt.Sprintf(`{"colors": %s, "dank16": %s, "dank16term": %s}`, opts.StockColors, dank16JSON, dank16TermJSON)
 		importArgs = []string{"--import-json-string", importData}
 
 		log.Info("Running matugen color hex with stock color overrides")
@@ -1304,22 +1301,8 @@ func detectMatugenVersionLocked() (matugenFlags, error) {
 	return matugenFlags{matugenSupportsCOE, matugenIsV4, matugenIsV42, matugenSupportsPrefer, matugenVersionStr}, nil
 }
 
-// importJSON puts the colors of a theme beside our palettes. A theme file can come from anybody, so its colors must be one
-// whole JSON value: a stray brace would otherwise change what stands around them.
-func importJSON(colors, dank16, dank16Term string) (string, error) {
-	data, err := json.Marshal(map[string]json.RawMessage{
-		"colors":     json.RawMessage(colors),
-		"dank16":     json.RawMessage(dank16),
-		"dank16term": json.RawMessage(dank16Term),
-	})
-	if err != nil {
-		return "", fmt.Errorf("the colors of the theme cannot be read: %w", err)
-	}
-	return string(data), nil
-}
-
 func buildMatugenArgs(baseArgs []string, flags matugenFlags, sourceMode string) []string {
-	var args []string
+	args := make([]string, 0, len(baseArgs)+4)
 	if flags.supportsCOE {
 		args = append(args, "--continue-on-error")
 	}
