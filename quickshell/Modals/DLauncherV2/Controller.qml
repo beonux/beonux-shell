@@ -318,10 +318,19 @@ Item {
             const effectiveQuery = clipboardBuiltInActive && triggerMatch.pluginId === "dms_clipboard_search" ? triggerMatch.query : trimmed;
             if (query !== effectiveQuery)
                 return;
-            if (!clipboardBuiltInActive && _refreshClipboardResults())
+            if (!clipboardBuiltInActive && _refreshSharedResults())
                 return;
 
             root.requestSearch();
+        }
+    }
+
+    // The list of parts answers a moment after the words were typed.
+    Connections {
+        target: PartsSearch
+        function onAnswered() {
+            if (active && searchMode === "all" && PartsSearch.question === searchQuery.trim() && !_refreshSharedResults())
+                root.requestSearch();
         }
     }
 
@@ -2245,6 +2254,11 @@ Item {
             settingsItems[i]._preScored = 890 - i;
             items.push(transformBuiltInSearchItem(settingsItems[i], "dms_settings_search"));
         }
+        // Below every setting: who types the name of a page means the page.
+        AppSearchService.partsItems(query).forEach(function (item) {
+            item._preScored = 881;
+            items.push(transformBuiltInSearchItem(item, "dms_settings_search"));
+        });
         return items;
     }
 
@@ -2261,13 +2275,15 @@ Item {
         return items;
     }
 
-    function _refreshClipboardResults() {
+    function _refreshSharedResults() {
         if (searchMode !== "all" || searchQuery.length < 2 || _lastPhase1Query !== searchQuery)
             return false;
         var fresh = _clipboardSharedItems(searchQuery);
-        if (_samePluginItems(_lastClipboardItems, fresh))
+        var freshSettings = _settingsSharedItems(searchQuery);
+        if (_samePluginItems(_lastClipboardItems, fresh) && _samePluginItems(_lastSettingsItems, freshSettings))
             return true;
         _lastClipboardItems = fresh;
+        _lastSettingsItems = freshSettings;
         var phase1 = _lastAppItems.slice();
         for (var i = 0; i < _lastSettingsItems.length; i++)
             phase1.push(_lastSettingsItems[i]);

@@ -505,6 +505,28 @@ Singleton {
         return items;
     }
 
+    // The one line that leads to the list of everything Beonux is made of. The list itself is in System Settings.
+    function partsItems(query) {
+        const words = query.trim();
+        if (PartsSearch.count(words) === 0)
+            return [];
+        return [
+            {
+                name: I18n.tr("Find “%1” in all parts", "launcher line, %1 is what was typed; parts are the programs and libraries of the system").arg(words),
+                type: "setting",
+                section: "settings",
+                icon: "material:inventory_2",
+                comment: I18n.tr("What it is, its licence and where it comes from"),
+                action: "parts:" + words,
+                keywords: [words],
+                source: I18n.tr("Settings", "settings window title"),
+                isCore: true,
+                isBuiltInLauncher: true,
+                builtInPluginId: "dms_settings_search"
+            }
+        ];
+    }
+
     function executeBuiltInLauncherItem(item) {
         if (!item?.action)
             return false;
@@ -513,6 +535,9 @@ Singleton {
         switch (parts[0]) {
         case "settings_page":
             SystemSettings.openFound(parts.slice(1).join(":"));
+            return true;
+        case "parts":
+            SystemSettings.openParts(parts.slice(1).join(":"));
             return true;
         case "qr_generate":
             PopoutService.showQRGeneratorModal(parts.slice(1).join(":"));

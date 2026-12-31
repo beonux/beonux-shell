@@ -12709,5 +12709,11 @@
   },
   "Event": {
     "Event": "Événement"
+  },
+  "Find “%1” in all parts": {
+    "Find “%1” in all parts": "Chercher « %1 » dans tous les composants"
+  },
+  "What it is, its licence and where it comes from": {
+    "What it is, its licence and where it comes from": "À quoi il sert, sa licence et son origine"
   }
 }

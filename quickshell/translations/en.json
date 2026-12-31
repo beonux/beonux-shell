@@ -1141,7 +1141,7 @@
   {
     "term": "+%1",
     "context": "+%1",
-    "reference": "Modals/DLauncherV2/Controller.qml:2654",
+    "reference": "Modals/DLauncherV2/Controller.qml:2670",
     "comment": "launcher live section card standing for the hidden cards, %1 is their count",
     "tags": [
       "shell"
@@ -2306,7 +2306,7 @@
   {
     "term": "All",
     "context": "All",
-    "reference": "Modals/KeybindsContent.qml:639, Modals/KeybindsContent.qml:655, Services/AppSearchService.qml:828, Services/AppSearchService.qml:845, Modals/DLauncherV2/Controller.qml:1523, Modals/DLauncherV2/LauncherContent.qml:314, Modals/DLauncherV2/LauncherContent.qml:617, Modals/DLauncherV2/LauncherContent.qml:620, Modals/Clipboard/ClipboardContent.qml:32, Modals/DLauncherV2/Components/LauncherSearchField.qml:16, Modules/DDash/WallpaperTab.qml:250, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/Settings/LauncherTab.qml:46, Modules/Settings/PluginsHubHeader.qml:39, Modules/Settings/PluginBrowser.qml:347, Modules/Settings/WallpaperFoldersTab.qml:704, Modules/Settings/ThemeBrowser.qml:325, Modules/Settings/KeybindsTab.qml:65, Modules/Settings/BarWidgetOptions/RunningAppsOptions.qml:34, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:101, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:112, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:87, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:90, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:102, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:190, Modules/Notifications/Center/HistoryNotificationList.qml:99",
+    "reference": "Modals/KeybindsContent.qml:639, Modals/KeybindsContent.qml:655, Services/AppSearchService.qml:853, Services/AppSearchService.qml:870, Modals/DLauncherV2/Controller.qml:1532, Modals/DLauncherV2/LauncherContent.qml:314, Modals/DLauncherV2/LauncherContent.qml:617, Modals/DLauncherV2/LauncherContent.qml:620, Modals/Clipboard/ClipboardContent.qml:32, Modals/DLauncherV2/Components/LauncherSearchField.qml:16, Modules/DDash/WallpaperTab.qml:250, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/Settings/LauncherTab.qml:46, Modules/Settings/PluginsHubHeader.qml:39, Modules/Settings/PluginBrowser.qml:347, Modules/Settings/WallpaperFoldersTab.qml:704, Modules/Settings/ThemeBrowser.qml:325, Modules/Settings/KeybindsTab.qml:65, Modules/Settings/BarWidgetOptions/RunningAppsOptions.qml:34, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:101, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:112, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:87, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:90, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:102, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:190, Modules/Notifications/Center/HistoryNotificationList.qml:99",
     "comment": "Running apps workspace filter: show apps from all workspaces | Tailscale filter: all devices | notification history filter | plugin browser category filter | wallpaper folder menu option | wallpaper folder used in both light and dark mode",
     "tags": [
       "settings",
@@ -2733,7 +2733,7 @@
   {
     "term": "An uninstallation is already in progress",
     "context": "An uninstallation is already in progress",
-    "reference": "Services/AppSearchService.qml:1044",
+    "reference": "Services/AppSearchService.qml:1069",
     "comment": "toast warning message",
     "tags": [
       "shell"
@@ -3026,7 +3026,7 @@
   {
     "term": "Applications",
     "context": "Applications",
-    "reference": "Common/SettingsTabs.qml:708, Modals/DLauncherV2/Controller.qml:417, Modules/SurfaceWidgets/ApplicationItem.qml:22, Modules/Dock/DockLauncherButton.qml:19",
+    "reference": "Common/SettingsTabs.qml:708, Modals/DLauncherV2/Controller.qml:426, Modules/SurfaceWidgets/ApplicationItem.qml:22, Modules/Dock/DockLauncherButton.qml:19",
     "comment": "launcher section title and settings page name",
     "tags": [
       "shell"
@@ -5084,7 +5084,7 @@
   {
     "term": "Browse",
     "context": "Browse",
-    "reference": "Modals/DLauncherV2/Controller.qml:438, Modals/DLauncherV2/Controller.qml:2410, Modules/DDash/WallpaperTab.qml:221, Modules/Settings/MediaPlayerTab.qml:207, Modules/Settings/GammaControlTab.qml:316, Modules/Settings/PluginsHubHeader.qml:547, Modules/Settings/PluginsHubHeader.qml:873, Modules/Settings/WallpaperFoldersTab.qml:783, Modules/Settings/LockScreenTab.qml:586, Modules/Settings/ScreenshotTab.qml:57, Modules/Settings/ScreenshotTab.qml:58, Modules/Settings/DisplayConfig/OutputCard.qml:302, Modules/Settings/Widgets/SettingsWallpaperHero.qml:318, Modules/Settings/Widgets/SettingsWallpaperThumb.qml:370",
+    "reference": "Modals/DLauncherV2/Controller.qml:447, Modals/DLauncherV2/Controller.qml:2426, Modules/DDash/WallpaperTab.qml:221, Modules/Settings/MediaPlayerTab.qml:207, Modules/Settings/GammaControlTab.qml:316, Modules/Settings/PluginsHubHeader.qml:547, Modules/Settings/PluginsHubHeader.qml:873, Modules/Settings/WallpaperFoldersTab.qml:783, Modules/Settings/LockScreenTab.qml:586, Modules/Settings/ScreenshotTab.qml:57, Modules/Settings/ScreenshotTab.qml:58, Modules/Settings/DisplayConfig/OutputCard.qml:302, Modules/Settings/Widgets/SettingsWallpaperHero.qml:318, Modules/Settings/Widgets/SettingsWallpaperThumb.qml:370",
     "comment": "Browse | wallpaper folder menu option",
     "tags": [
       "settings",
@@ -6681,7 +6681,7 @@
   {
     "term": "Clipboard",
     "context": "Clipboard",
-    "reference": "Common/SettingsTabs.qml:796, Services/AppSearchService.qml:302, Modals/DLauncherV2/Controller.qml:431, Modals/DLauncherV2/Controller.qml:2214, Modals/DLauncherV2/Components/LauncherRow.qml:300, Modules/Settings/KeybindEditorDialog.qml:348, Modules/DIsland/DIslandSurface.qml:1010, Modules/Settings/Widgets/IslandBehaviorCard.qml:83, Modules/Settings/Widgets/IslandActivitiesCard.qml:157",
+    "reference": "Common/SettingsTabs.qml:796, Services/AppSearchService.qml:302, Modals/DLauncherV2/Controller.qml:440, Modals/DLauncherV2/Controller.qml:2223, Modals/DLauncherV2/Components/LauncherRow.qml:300, Modules/Settings/KeybindEditorDialog.qml:348, Modules/DIsland/DIslandSurface.qml:1010, Modules/Settings/Widgets/IslandBehaviorCard.qml:83, Modules/Settings/Widgets/IslandActivitiesCard.qml:157",
     "comment": "island activity settings | noun, settings page name and launcher section title",
     "tags": [
       "settings",
@@ -7149,7 +7149,7 @@
   {
     "term": "Commands",
     "context": "Commands",
-    "reference": "Modals/DLauncherV2/Controller.qml:452",
+    "reference": "Modals/DLauncherV2/Controller.qml:461",
     "comment": "noun, launcher results section title",
     "tags": [
       "shell"
@@ -7801,7 +7801,7 @@
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Modals/QRGeneratorModal.qml:245, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2210, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1157, Modules/DDash/Overview/CalculatorCard.qml:136, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
+    "reference": "Modals/QRGeneratorModal.qml:245, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2219, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1157, Modules/DDash/Overview/CalculatorCard.qml:136, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
     "comment": "Copy to clipboard | screenshot markup, copies the annotated image to the clipboard",
     "tags": [
       "settings",
@@ -7901,7 +7901,7 @@
   {
     "term": "Copy path",
     "context": "Copy path",
-    "reference": "Modals/DLauncherV2/Controller.qml:2206, Modules/Settings/KeybindEditorDialog.qml:350, Modules/Notepad/NotepadTextEditor.qml:1247",
+    "reference": "Modals/DLauncherV2/Controller.qml:2215, Modules/Settings/KeybindEditorDialog.qml:350, Modules/Notepad/NotepadTextEditor.qml:1247",
     "comment": "",
     "tags": [
       "settings",
@@ -9374,7 +9374,7 @@
   {
     "term": "Development",
     "context": "Development",
-    "reference": "Services/AppSearchService.qml:764, Services/AppSearchService.qml:765, Services/AppSearchService.qml:766",
+    "reference": "Services/AppSearchService.qml:789, Services/AppSearchService.qml:790, Services/AppSearchService.qml:791",
     "comment": "launcher app category",
     "tags": [
       "shell"
@@ -10863,7 +10863,7 @@
   {
     "term": "Education",
     "context": "Education",
-    "reference": "Services/AppSearchService.qml:767",
+    "reference": "Services/AppSearchService.qml:792",
     "comment": "launcher app category",
     "tags": [
       "shell"
@@ -12660,7 +12660,7 @@
   {
     "term": "Files",
     "context": "Files",
-    "reference": "Modals/DLauncherV2/Controller.qml:445, Modals/DLauncherV2/Controller.qml:1964, Modals/DLauncherV2/Controller.qml:1985, Modals/DLauncherV2/LauncherContent.qml:322, Modals/DLauncherV2/LauncherContent.qml:613, Modals/DLauncherV2/LauncherContent.qml:620, Modals/DLauncherV2/LauncherContent.qml:624, Modals/DLauncherV2/Components/LauncherSearchField.qml:24, Modules/Settings/LauncherTab.qml:48, Modules/Settings/LauncherTab.qml:669, Modules/DBar/Widgets/RunningApps.qml:228",
+    "reference": "Modals/DLauncherV2/Controller.qml:454, Modals/DLauncherV2/Controller.qml:1973, Modals/DLauncherV2/Controller.qml:1994, Modals/DLauncherV2/LauncherContent.qml:322, Modals/DLauncherV2/LauncherContent.qml:613, Modals/DLauncherV2/LauncherContent.qml:620, Modals/DLauncherV2/LauncherContent.qml:624, Modals/DLauncherV2/Components/LauncherSearchField.qml:24, Modules/Settings/LauncherTab.qml:48, Modules/Settings/LauncherTab.qml:669, Modules/DBar/Widgets/RunningApps.qml:228",
     "comment": "Placeholder running app label while editing the bar | launcher file search section title and filter option",
     "tags": [
       "settings",
@@ -12762,6 +12762,15 @@
     "context": "Find something you copied",
     "reference": "Services/AppSearchService.qml:304",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Find “%1” in all parts",
+    "context": "Find “%1” in all parts",
+    "reference": "Services/AppSearchService.qml:515",
+    "comment": "launcher line, %1 is what was typed; parts are the programs and libraries of the system",
     "tags": [
       "shell"
     ]
@@ -13346,7 +13355,7 @@
   {
     "term": "Folder",
     "context": "Folder",
-    "reference": "Common/SettingsTabs.qml:58, Modals/DLauncherV2/Controller.qml:2175, Modals/DLauncherV2/AppEditView.qml:288, Modals/DLauncherV2/FolderPopup.qml:300, Modals/DLauncherV2/Components/LauncherRow.qml:302, Modules/Settings/WallpaperCyclingTab.qml:199, Modules/Settings/ScreenshotTab.qml:45, Modules/SurfaceWidgets/ApplicationStrip.qml:101, Modules/SurfaceWidgets/ApplicationStrip.qml:130, Modules/Dock/DockAppButton.qml:105, Modules/Dock/DockContextMenu.qml:51, Modules/Dock/DockFolderMenu.qml:290, Modules/Dock/DockFolderMenu.qml:316, Modules/Settings/Widgets/ThemePackPicker.qml:58",
+    "reference": "Common/SettingsTabs.qml:58, Modals/DLauncherV2/Controller.qml:2184, Modals/DLauncherV2/AppEditView.qml:288, Modals/DLauncherV2/FolderPopup.qml:300, Modals/DLauncherV2/Components/LauncherRow.qml:302, Modules/Settings/WallpaperCyclingTab.qml:199, Modules/Settings/ScreenshotTab.qml:45, Modules/SurfaceWidgets/ApplicationStrip.qml:101, Modules/SurfaceWidgets/ApplicationStrip.qml:130, Modules/Dock/DockAppButton.qml:105, Modules/Dock/DockContextMenu.qml:51, Modules/Dock/DockFolderMenu.qml:290, Modules/Dock/DockFolderMenu.qml:316, Modules/Settings/Widgets/ThemePackPicker.qml:58",
     "comment": "button, picks a folder to install a theme from | noun, launcher result type label for a directory | noun, screenshot settings label for the save directory | wallpaper folder settings tab",
     "tags": [
       "settings",
@@ -13374,7 +13383,7 @@
   {
     "term": "Folders",
     "context": "Folders",
-    "reference": "Common/SettingsTabs.qml:53, Modals/DLauncherV2/Controller.qml:1975, Modals/DLauncherV2/Controller.qml:1985, Modals/DLauncherV2/LauncherContent.qml:615, Modals/DLauncherV2/LauncherContent.qml:620, Modals/DLauncherV2/LauncherContent.qml:627, Modules/Settings/LauncherTab.qml:680, Modules/Settings/WallpaperFoldersTab.qml:655",
+    "reference": "Common/SettingsTabs.qml:53, Modals/DLauncherV2/Controller.qml:1984, Modals/DLauncherV2/Controller.qml:1994, Modals/DLauncherV2/LauncherContent.qml:615, Modals/DLauncherV2/LauncherContent.qml:620, Modals/DLauncherV2/LauncherContent.qml:627, Modules/Settings/LauncherTab.qml:680, Modules/Settings/WallpaperFoldersTab.qml:655",
     "comment": "launcher file search section title and filter option | wallpaper folders card title | wallpaper folders settings tab hint",
     "tags": [
       "settings",
@@ -13947,7 +13956,7 @@
   {
     "term": "Games",
     "context": "Games",
-    "reference": "Services/AppSearchService.qml:768",
+    "reference": "Services/AppSearchService.qml:793",
     "comment": "launcher app category",
     "tags": [
       "shell"
@@ -14291,7 +14300,7 @@
   {
     "term": "Graphics",
     "context": "Graphics",
-    "reference": "Services/AppSearchService.qml:769, Services/AppSearchService.qml:770, Services/SysmonService.qml:111",
+    "reference": "Services/AppSearchService.qml:794, Services/AppSearchService.qml:795, Services/SysmonService.qml:111",
     "comment": "launcher app category",
     "tags": [
       "shell"
@@ -15785,7 +15794,7 @@
   {
     "term": "Image",
     "context": "Image",
-    "reference": "Modals/DLauncherV2/Controller.qml:2214, Modals/Clipboard/ClipboardEntry.qml:45, Modals/Clipboard/ClipboardEntry.qml:243, Modals/Clipboard/ClipboardContent.qml:32, Modules/Settings/ProfileEditTab.qml:255",
+    "reference": "Modals/DLauncherV2/Controller.qml:2223, Modals/Clipboard/ClipboardEntry.qml:45, Modals/Clipboard/ClipboardEntry.qml:243, Modals/Clipboard/ClipboardContent.qml:32, Modules/Settings/ProfileEditTab.qml:255",
     "comment": "config profile thumbnail | noun, clipboard entry type and filter option",
     "tags": [
       "settings",
@@ -16596,7 +16605,7 @@
   {
     "term": "Internet",
     "context": "Internet",
-    "reference": "Services/AppSearchService.qml:771, Services/AppSearchService.qml:772, Services/AppSearchService.qml:773, Modules/ProcessList/ProcessDetailStrip.qml:510, Modules/Settings/NetworkStatusTab.qml:123, Modules/Settings/DefaultAppsTab.qml:226",
+    "reference": "Services/AppSearchService.qml:796, Services/AppSearchService.qml:797, Services/AppSearchService.qml:798, Modules/ProcessList/ProcessDetailStrip.qml:510, Modules/Settings/NetworkStatusTab.qml:123, Modules/Settings/DefaultAppsTab.qml:226",
     "comment": "Internet",
     "tags": [
       "settings",
@@ -17370,7 +17379,7 @@
   {
     "term": "Launch",
     "context": "Launch",
-    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:117, Modals/DLauncherV2/Controller.qml:2184, Modals/DLauncherV2/Controller.qml:2874, Modules/Settings/LauncherTab.qml:361, Modules/DDash/Overview/CalendarOverviewCard.qml:337",
+    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:117, Modals/DLauncherV2/Controller.qml:2193, Modals/DLauncherV2/Controller.qml:2890, Modules/Settings/LauncherTab.qml:361, Modules/DDash/Overview/CalendarOverviewCard.qml:337",
     "comment": "verb, start an application",
     "tags": [
       "settings",
@@ -19218,7 +19227,7 @@
   {
     "term": "Media",
     "context": "Media",
-    "reference": "Common/BarWidgetCatalog.qml:80, Services/AppSearchService.qml:761, Services/AppSearchService.qml:762, Services/AppSearchService.qml:763, Modules/DDash/DashRegistry.qml:109, Modules/DDash/DashRegistry.qml:511, Modules/Settings/MediaPlayerTab.qml:87, Modules/Settings/KeybindEditorDialog.qml:320, Modules/Settings/KeybindEditorDialog.qml:332, Modules/Settings/KeybindEditorDialog.qml:1027, Modules/Settings/Widgets/IslandBehaviorCard.qml:107, Modules/Settings/Widgets/IslandActivitiesCard.qml:157, Modules/ControlCenter/Details/BluetoothCodecSelector.qml:124",
+    "reference": "Common/BarWidgetCatalog.qml:80, Services/AppSearchService.qml:786, Services/AppSearchService.qml:787, Services/AppSearchService.qml:788, Modules/DDash/DashRegistry.qml:109, Modules/DDash/DashRegistry.qml:511, Modules/Settings/MediaPlayerTab.qml:87, Modules/Settings/KeybindEditorDialog.qml:320, Modules/Settings/KeybindEditorDialog.qml:332, Modules/Settings/KeybindEditorDialog.qml:1027, Modules/Settings/Widgets/IslandBehaviorCard.qml:107, Modules/Settings/Widgets/IslandActivitiesCard.qml:157, Modules/ControlCenter/Details/BluetoothCodecSelector.qml:124",
     "comment": "dashboard media player tab name | island activity settings | launcher app category for audio and video apps",
     "tags": [
       "settings",
@@ -21604,7 +21613,7 @@
   {
     "term": "No trigger",
     "context": "No trigger",
-    "reference": "Modals/DLauncherV2/Controller.qml:2412, Modules/Settings/LauncherTab.qml:714",
+    "reference": "Modals/DLauncherV2/Controller.qml:2428, Modules/Settings/LauncherTab.qml:714",
     "comment": "",
     "tags": [
       "settings",
@@ -22339,7 +22348,7 @@
   {
     "term": "Office",
     "context": "Office",
-    "reference": "Services/AppSearchService.qml:774, Services/AppSearchService.qml:775, Services/AppSearchService.qml:776, Services/AppSearchService.qml:777",
+    "reference": "Services/AppSearchService.qml:799, Services/AppSearchService.qml:800, Services/AppSearchService.qml:801, Services/AppSearchService.qml:802",
     "comment": "launcher app category",
     "tags": [
       "shell"
@@ -22612,7 +22621,7 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:222, Modals/DLauncherV2/Controller.qml:2022, Modals/DLauncherV2/Controller.qml:2188, Modals/DLauncherV2/Controller.qml:2192, Modals/DLauncherV2/Controller.qml:2206, Modules/DIsland/IslandNotificationSource.qml:108, Modules/Notifications/NotificationCard.qml:536, Modules/Notepad/NotepadSettings.qml:254, Modules/Notepad/Notepad.qml:295, Modules/Notepad/NotepadTextEditor.qml:890, Modules/Notifications/Center/NotificationKeyboardHints.qml:57",
+    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:222, Modals/DLauncherV2/Controller.qml:2031, Modals/DLauncherV2/Controller.qml:2197, Modals/DLauncherV2/Controller.qml:2201, Modals/DLauncherV2/Controller.qml:2215, Modules/DIsland/IslandNotificationSource.qml:108, Modules/Notifications/NotificationCard.qml:536, Modules/Notepad/NotepadSettings.qml:254, Modules/Notepad/Notepad.qml:295, Modules/Notepad/NotepadTextEditor.qml:890, Modules/Notifications/Center/NotificationKeyboardHints.qml:57",
     "comment": "island notification face: default action button",
     "tags": [
       "shell"
@@ -22775,7 +22784,7 @@
   {
     "term": "Open folder",
     "context": "Open folder",
-    "reference": "Modals/DLauncherV2/Controller.qml:2206, Modules/Settings/PluginsManageTab.qml:79",
+    "reference": "Modals/DLauncherV2/Controller.qml:2215, Modules/Settings/PluginsManageTab.qml:79",
     "comment": "",
     "tags": [
       "settings",
@@ -22794,7 +22803,7 @@
   {
     "term": "Open in terminal",
     "context": "Open in terminal",
-    "reference": "Modals/DLauncherV2/Controller.qml:2206, Modules/Settings/SoftwareUpdatesTab.qml:420",
+    "reference": "Modals/DLauncherV2/Controller.qml:2215, Modules/Settings/SoftwareUpdatesTab.qml:420",
     "comment": "",
     "tags": [
       "settings",
@@ -22840,7 +22849,7 @@
   {
     "term": "Open with",
     "context": "Open with",
-    "reference": "Modals/BrowserPickerModal.qml:14, Modals/OpenWithModal.qml:10, Modals/DLauncherV2/Controller.qml:2206, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:256",
+    "reference": "Modals/BrowserPickerModal.qml:14, Modals/OpenWithModal.qml:10, Modals/DLauncherV2/Controller.qml:2215, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:256",
     "comment": "app picker title, followed by a list of apps | trash setting label, which file manager opens the trash",
     "tags": [
       "settings",
@@ -23822,7 +23831,7 @@
   {
     "term": "Paste",
     "context": "Paste",
-    "reference": "Modals/DLauncherV2/Controller.qml:2211, Modals/Clipboard/ClipboardEntry.qml:152, Modals/Clipboard/ClipboardKeyboardHints.qml:36, Modals/Clipboard/ClipboardContextMenu.qml:59, Modules/Settings/ClipboardTab.qml:156, Modules/Notepad/NotepadTextEditor.qml:1164",
+    "reference": "Modals/DLauncherV2/Controller.qml:2220, Modals/Clipboard/ClipboardEntry.qml:152, Modals/Clipboard/ClipboardKeyboardHints.qml:36, Modals/Clipboard/ClipboardContextMenu.qml:59, Modules/Settings/ClipboardTab.qml:156, Modules/Notepad/NotepadTextEditor.qml:1164",
     "comment": "verb, clipboard entry action",
     "tags": [
       "settings",
@@ -24231,7 +24240,7 @@
   {
     "term": "Pinned",
     "context": "Pinned",
-    "reference": "Modals/DLauncherV2/Controller.qml:410, Modals/DLauncherV2/Controller.qml:2214, Modules/Settings/WindowRuleEditorDialog.qml:1078, Modules/Settings/WindowRulesTab.qml:65, Modules/ControlCenter/Widgets/CcPinChip.qml:26, Modules/ControlCenter/Widgets/CcPinChip.qml:75",
+    "reference": "Modals/DLauncherV2/Controller.qml:419, Modals/DLauncherV2/Controller.qml:2223, Modules/Settings/WindowRuleEditorDialog.qml:1078, Modules/Settings/WindowRulesTab.qml:65, Modules/ControlCenter/Widgets/CcPinChip.qml:26, Modules/ControlCenter/Widgets/CcPinChip.qml:75",
     "comment": "adjective, state of a pinned window, clipboard entry or item",
     "tags": [
       "settings",
@@ -28103,7 +28112,7 @@
   {
     "term": "Science",
     "context": "Science",
-    "reference": "Services/AppSearchService.qml:778",
+    "reference": "Services/AppSearchService.qml:803",
     "comment": "launcher app category",
     "tags": [
       "shell"
@@ -28698,7 +28707,7 @@
   {
     "term": "Select",
     "context": "Select",
-    "reference": "Modals/DLauncherV2/Controller.qml:2571, Modules/Settings/KeybindEditorDialog.qml:43, Modules/Settings/PowerSleepTab.qml:337, Modules/Settings/BarWidgetOptions/ClockOptions.qml:147, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:88, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:90, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:107",
+    "reference": "Modals/DLauncherV2/Controller.qml:2587, Modules/Settings/KeybindEditorDialog.qml:43, Modules/Settings/PowerSleepTab.qml:337, Modules/Settings/BarWidgetOptions/ClockOptions.qml:147, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:88, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:90, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:107",
     "comment": "verb, dropdown placeholder or option that opens a picker | verb, primary action label for a launcher plugin item",
     "tags": [
       "settings",
@@ -29228,7 +29237,7 @@
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Services/SystemUpdateService.qml:232, Services/SystemUpdateService.qml:437, Services/AppSearchService.qml:498, Services/AppSearchService.qml:779, Modals/Settings/SettingsModal.qml:244, Modals/DLauncherV2/Controller.qml:424, Modals/Clipboard/ClipboardActions.qml:50, Modules/DDash/WeatherTab.qml:32, Modules/DDash/WeatherTab.qml:361, Modules/DDash/WallpaperTab.qml:226, Modules/DDash/DDashPopout.qml:714, Modules/DDash/DashRegistry.qml:254, Modules/DDash/WellbeingTab.qml:23, Modules/Settings/NetworkTailscaleTab.qml:367, Modules/Settings/ThemeSurfacesTab.qml:463, Modules/Settings/PluginSettingsPage.qml:249, Modules/Settings/PluginsHubHeader.qml:837, Modules/Settings/DockWidgetsTab.qml:231, Modules/OSD/OsdDetailSheet.qml:61, Modules/Notepad/NotepadTextEditor.qml:955, Modules/Dock/DockEditChrome.qml:65, Modules/Dock/DockTrashContextMenu.qml:43, Modules/ControlCenter/Details/VpnDetailContent.qml:136, Modules/ControlCenter/Models/WidgetModel.qml:236, Modules/ControlCenter/Widgets/CcSettingsButton.qml:15, Modules/DBar/Popouts/BatteryPopoutContent.qml:451, Modules/DBar/Popouts/BatteryHero.qml:125, Modules/Notifications/Center/NotificationShortcutSlot.qml:50, Modules/Notifications/Center/NotificationShortcutSheet.qml:88",
+    "reference": "Services/SystemUpdateService.qml:232, Services/SystemUpdateService.qml:437, Services/AppSearchService.qml:498, Services/AppSearchService.qml:522, Services/AppSearchService.qml:804, Modals/Settings/SettingsModal.qml:244, Modals/DLauncherV2/Controller.qml:433, Modals/Clipboard/ClipboardActions.qml:50, Modules/DDash/WeatherTab.qml:32, Modules/DDash/WeatherTab.qml:361, Modules/DDash/WallpaperTab.qml:226, Modules/DDash/DDashPopout.qml:714, Modules/DDash/DashRegistry.qml:254, Modules/DDash/WellbeingTab.qml:23, Modules/Settings/NetworkTailscaleTab.qml:367, Modules/Settings/ThemeSurfacesTab.qml:463, Modules/Settings/PluginSettingsPage.qml:249, Modules/Settings/PluginsHubHeader.qml:837, Modules/Settings/DockWidgetsTab.qml:231, Modules/OSD/OsdDetailSheet.qml:61, Modules/Notepad/NotepadTextEditor.qml:955, Modules/Dock/DockEditChrome.qml:65, Modules/Dock/DockTrashContextMenu.qml:43, Modules/ControlCenter/Details/VpnDetailContent.qml:136, Modules/ControlCenter/Models/WidgetModel.qml:236, Modules/ControlCenter/Widgets/CcSettingsButton.qml:15, Modules/DBar/Popouts/BatteryPopoutContent.qml:451, Modules/DBar/Popouts/BatteryHero.qml:125, Modules/Notifications/Center/NotificationShortcutSlot.qml:50, Modules/Notifications/Center/NotificationShortcutSheet.qml:88",
     "comment": "battery popout button that opens the battery settings page | settings window title | wallpaper folder menu option",
     "tags": [
       "settings",
@@ -29429,7 +29438,7 @@
   {
     "term": "Shift+Enter to copy",
     "context": "Shift+Enter to copy",
-    "reference": "Modals/DLauncherV2/Controller.qml:2213",
+    "reference": "Modals/DLauncherV2/Controller.qml:2222",
     "comment": "",
     "tags": [
       "shell"
@@ -29438,7 +29447,7 @@
   {
     "term": "Shift+Enter to paste",
     "context": "Shift+Enter to paste",
-    "reference": "Modals/DLauncherV2/Controller.qml:2213",
+    "reference": "Modals/DLauncherV2/Controller.qml:2222",
     "comment": "",
     "tags": [
       "shell"
@@ -32104,7 +32113,7 @@
   {
     "term": "System",
     "context": "System",
-    "reference": "Modals/ProcessListModal.qml:270, Services/AppSearchService.qml:780, Modules/DDash/DashRegistry.qml:506, Modules/ProcessList/ProcessDetailStrip.qml:557, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/SystemUpdate/SystemUpdatePanel.qml:138, Modules/SystemUpdate/SystemUpdatePanel.qml:142, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:23",
+    "reference": "Modals/ProcessListModal.qml:270, Services/AppSearchService.qml:805, Modules/DDash/DashRegistry.qml:506, Modules/ProcessList/ProcessDetailStrip.qml:557, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/SystemUpdate/SystemUpdatePanel.qml:138, Modules/SystemUpdate/SystemUpdatePanel.qml:142, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:23",
     "comment": "noun, tab name, process filter and app category",
     "tags": [
       "shell"
@@ -32624,7 +32633,7 @@
   {
     "term": "Text",
     "context": "Text",
-    "reference": "Modals/DLauncherV2/Controller.qml:2214, Modals/Clipboard/ClipboardEntry.qml:45, Modals/Clipboard/ClipboardEntry.qml:247, Modals/Clipboard/ClipboardContent.qml:32, Modules/Settings/LauncherTab.qml:313, Modules/Markup/MarkupToolbar.qml:59, Modules/Notifications/Center/NotificationKeyboardHints.qml:61",
+    "reference": "Modals/DLauncherV2/Controller.qml:2223, Modals/Clipboard/ClipboardEntry.qml:45, Modals/Clipboard/ClipboardEntry.qml:247, Modals/Clipboard/ClipboardContent.qml:32, Modules/Settings/LauncherTab.qml:313, Modules/Markup/MarkupToolbar.qml:59, Modules/Notifications/Center/NotificationKeyboardHints.qml:61",
     "comment": "screenshot markup tool, adds a text label | text color",
     "tags": [
       "settings",
@@ -34077,7 +34086,7 @@
   {
     "term": "Trigger: %1",
     "context": "Trigger: %1",
-    "reference": "Modals/DLauncherV2/Controller.qml:2411, Modules/Settings/LauncherTab.qml:714",
+    "reference": "Modals/DLauncherV2/Controller.qml:2427, Modules/Settings/LauncherTab.qml:714",
     "comment": "launcher plugin subtitle, %1 is the trigger prefix text",
     "tags": [
       "settings",
@@ -34426,7 +34435,7 @@
   {
     "term": "Uninstall failed: %1",
     "context": "Uninstall failed: %1",
-    "reference": "Services/AppSearchService.qml:1029, Modules/Settings/PluginSettingsPage.qml:174, Modules/Settings/ThemeBrowser.qml:199",
+    "reference": "Services/AppSearchService.qml:1054, Modules/Settings/PluginSettingsPage.qml:174, Modules/Settings/ThemeBrowser.qml:199",
     "comment": "uninstallation error",
     "tags": [
       "settings",
@@ -34445,7 +34454,7 @@
   {
     "term": "Uninstalled: %1",
     "context": "Uninstalled: %1",
-    "reference": "Services/AppSearchService.qml:1022, Modules/Settings/ThemeBrowser.qml:202",
+    "reference": "Services/AppSearchService.qml:1047, Modules/Settings/ThemeBrowser.qml:202",
     "comment": "uninstallation success",
     "tags": [
       "settings",
@@ -34455,7 +34464,7 @@
   {
     "term": "Uninstalling: %1",
     "context": "Uninstalling: %1",
-    "reference": "Services/AppSearchService.qml:1054, Modules/Settings/PluginsHubHeader.qml:818, Modules/Settings/ThemeBrowser.qml:193",
+    "reference": "Services/AppSearchService.qml:1079, Modules/Settings/PluginsHubHeader.qml:818, Modules/Settings/ThemeBrowser.qml:193",
     "comment": "uninstallation progress",
     "tags": [
       "settings",
@@ -35350,7 +35359,7 @@
   {
     "term": "Utilities",
     "context": "Utilities",
-    "reference": "Services/AppSearchService.qml:781, Services/AppSearchService.qml:782, Services/AppSearchService.qml:783, Services/AppSearchService.qml:784, Modules/Settings/DefaultAppsTab.qml:253",
+    "reference": "Services/AppSearchService.qml:806, Services/AppSearchService.qml:807, Services/AppSearchService.qml:808, Services/AppSearchService.qml:809, Modules/Settings/DefaultAppsTab.qml:253",
     "comment": "Utilities",
     "tags": [
       "settings",
@@ -36105,6 +36114,15 @@
     "context": "What changed",
     "reference": "Modals/Changelog/ChangelogContent.qml:179",
     "comment": "changelog section heading listing the changes in a release",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "What it is, its licence and where it comes from",
+    "context": "What it is, its licence and where it comes from",
+    "reference": "Services/AppSearchService.qml:519",
+    "comment": "",
     "tags": [
       "shell"
     ]

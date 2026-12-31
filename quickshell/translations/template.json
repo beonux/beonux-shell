@@ -9807,6 +9807,13 @@
     "comment": ""
   },
   {
+    "term": "Find “%1” in all parts",
+    "translation": "",
+    "context": "Find “%1” in all parts",
+    "reference": "",
+    "comment": "launcher line, %1 is what was typed; parts are the programs and libraries of the system"
+  },
+  {
     "term": "Fingerprint",
     "translation": "",
     "context": "Fingerprint",
@@ -27718,6 +27725,13 @@
     "context": "What changed",
     "reference": "",
     "comment": "changelog section heading listing the changes in a release"
+  },
+  {
+    "term": "What it is, its licence and where it comes from",
+    "translation": "",
+    "context": "What it is, its licence and where it comes from",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "What's New",

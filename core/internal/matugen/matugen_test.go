@@ -1406,3 +1406,19 @@ func TestIconFolderOptionsCarryEveryIconSetting(t *testing.T) {
 		FileStyle: "color", NoHighlight: true, OwnTile: "theme", NoInitials: true,
 	}, opts.iconFolderOptions())
 }
+
+func TestThemeColorsMustBeOneWholeJSONValue(t *testing.T) {
+	const palette = `{"color0":"#000000"}`
+	joined, err := importJSON(`{"primary": "#4349C8"}`, palette, palette)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `{"colors":{"primary":"#4349C8"},"dank16":{"color0":"#000000"},"dank16term":{"color0":"#000000"}}`; joined != want {
+		t.Errorf("got %s, want %s", joined, want)
+	}
+	for _, colors := range []string{`{}, "dank16": {}`, `{"primary": `, ``} {
+		if joined, err := importJSON(colors, palette, palette); err == nil {
+			t.Errorf("%q was taken as %s", colors, joined)
+		}
+	}
+}

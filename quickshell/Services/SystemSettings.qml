@@ -25,6 +25,11 @@ Singleton {
         Quickshell.execDetached([app, ...SettingsPages.placeOf(found)]);
     }
 
+    // The list of everything Beonux is made of, with these words in its search field.
+    function openParts(words: string) {
+        Quickshell.execDetached([app, "about", "Attributions", "find=" + words]);
+    }
+
     function search(query: string): var {
         return SettingsPages.search(catalogue, query).slice(0, 15);
     }

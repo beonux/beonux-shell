@@ -8,4 +8,5 @@ RUN apt-get update -qq \
         qt6-declarative-dev-tools qml6-module-qttest qml6-module-qtquick qml6-module-qtquick-controls \
         qml6-module-qtquick-templates qml6-module-qtquick-window qml6-module-qtqml-workerscript
 USER ubuntu
-ENV PATH=/usr/lib/qt6/bin:$PATH
+# The runtime of Qt is a library of its own, and the checks do not need it.
+ENV PATH=/usr/lib/qt6/bin:$PATH QTRUNTIME=0

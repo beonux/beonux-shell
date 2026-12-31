@@ -139,7 +139,7 @@ func Read(fd int, size uint32) (string, error) {
 func Parse(text string) *Keymap {
 	xkbCodes := map[string]uint32{}
 	for _, m := range keycodeDefRe().FindAllStringSubmatch(text, -1) {
-		if code, err := strconv.Atoi(m[2]); err == nil {
+		if code, err := strconv.ParseUint(m[2], 10, 32); err == nil {
 			xkbCodes[m[1]] = uint32(code)
 		}
 	}
