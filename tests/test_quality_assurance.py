@@ -12,6 +12,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def without_docstring(path: Path) -> list[str]:
+    """What has no docstring in a file: the module, its classes and its public functions."""
+    rel = path.relative_to(ROOT).as_posix()
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=rel)
+    kinds = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+    named = [n for n in ast.walk(tree) if isinstance(n, kinds) and not n.name.startswith("_")]
+    missing = [] if ast.get_docstring(tree) else [f"{rel}:<module>"]
+    return missing + [f"{rel}:{n.name}" for n in named if not ast.get_docstring(n)]
+
+
 class TestQualityAssurance(unittest.TestCase):
     """Rules that hold for the repository as a whole."""
 
@@ -42,20 +52,8 @@ class TestQualityAssurance(unittest.TestCase):
 
     def test_python_100_percent_docstring_coverage(self):
         """Verify every module, class, and public function in scripts/ and tests/ has a docstring."""
-        missing = []
-        for folder in ("scripts", "tests"):
-            d = ROOT / folder
-            if not d.is_dir():
-                continue
-            for p in sorted(d.glob("*.py")):
-                rel = p.relative_to(ROOT).as_posix()
-                tree = ast.parse(p.read_text(encoding="utf-8"), filename=rel)
-                if not ast.get_docstring(tree):
-                    missing.append(f"{rel}:<module>")
-                for node in ast.walk(tree):
-                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                        if not node.name.startswith("_") and not ast.get_docstring(node):
-                            missing.append(f"{rel}:{node.name}")
+        files = [p for folder in ("scripts", "tests") for p in sorted((ROOT / folder).glob("*.py"))]
+        missing = [name for p in files for name in without_docstring(p)]
         self.assertEqual(missing, [], f"Missing Python docstrings: {missing}")
 
 

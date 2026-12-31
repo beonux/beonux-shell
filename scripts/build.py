@@ -15,6 +15,17 @@ BUILD = ROOT / "build"
 # Text is set in Beonux Sans and icons are Beonux drawings, so no upstream typeface is built in.
 
 
+def drawn_to(command, points, start):
+    """The two points that pull a curve, none for a line, and where the command ends."""
+    if command == "C" and len(points) == 6:
+        return points[:4], points[4:]
+    if command == "L" and len(points) == 2:
+        return None, points
+    if command == "Z":
+        return None, start
+    raise ValueError(f"Unexpected beonux logo path command {command}")
+
+
 def logo_shape(svg):
     """Convert the official b path to the shared wallpaper's unit-square cubics."""
     root = ElementTree.parse(svg).getroot()
@@ -26,16 +37,13 @@ def logo_shape(svg):
                   for i, n in enumerate(data.split())]
         if command == "M" and len(points) == 2:
             start = current = points
-        elif command == "C" and len(points) == 6:
-            curves.append(current + points)
-            current = points[-2:]
-        elif (command == "L" and len(points) == 2) or command == "Z":
-            end = start if command == "Z" else points
-            if current != end:
-                curves.append(current + current + end + end)
-            current = end
-        else:
-            raise ValueError(f"Unexpected beonux logo path command {command}")
+            continue
+        pulls, end = drawn_to(command, points, start)
+        if pulls:
+            curves.append(current + pulls + end)
+        elif current != end:
+            curves.append(current + current + end + end)
+        current = end
     return ".pragma library\nvar cubics = " + json.dumps(curves) + ";\n"
 
 
@@ -93,6 +101,17 @@ def replace_numbers(path, values):
     path.write_text(text)
 
 
+def still_used(code, old, names):
+    """The files in `old` that the rest of the code needs. `names` has them by the name of what they hold."""
+    word = re.compile(r"\b[A-Z]\w+\b")
+    used, todo = set(), [path for path in code if path not in old]
+    while todo:
+        found = {names[name] for name in word.findall(code[todo.pop()]) if name in names} - used
+        used |= found
+        todo += found
+    return used
+
+
 def drop_old_settings(shell):
     """Leave out what only the settings window of upstream used. System Settings is an app of its own.
 
@@ -104,12 +123,7 @@ def drop_old_settings(shell):
     names = {path.stem: path for path in old}
     if "SettingsModal" not in names:
         raise SystemExit("The settings window of upstream has moved")
-    word = re.compile(r"\b[A-Z]\w+\b")
-    used, todo = set(), [path for path in code if path not in old]
-    while todo:
-        found = {names[name] for name in word.findall(code[todo.pop()]) if name in names} - used
-        used |= found
-        todo += found
+    used = still_used(code, old, names)
     if names["SettingsModal"] in used:
         raise SystemExit("Something still opens the settings window of upstream")
     for path in old - used:

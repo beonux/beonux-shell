@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 """Check the generated shell against the exact Linux theme file names."""
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -55,6 +56,13 @@ TestCase {
     }
 }
 """
+
+
+def luminance(rgb):
+    """How light a colour is, from 0 to 1, as WCAG counts it."""
+    values = [int(rgb[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in values]
+    return sum(v * w for v, w in zip(linear, (.2126, .7152, .0722)))
 
 
 def ids_within(lines, depth):
@@ -343,27 +351,22 @@ class ShellTests(unittest.TestCase):
         symbols = json.loads(Path("overlay/symbols.json").read_text())
         self.assertEqual(symbols["beonux"], "symbolic/places/start-here-symbolic.svg")
 
+    def stands_out(self, colours, inks, grounds, mode):
+        """Each ink has a contrast of 7 to 1 or more on each ground."""
+        for ink, ground in itertools.product(inks, grounds):
+            lo, hi = sorted(luminance(colours[k]) for k in (ink, ground))
+            self.assertGreaterEqual((hi + .05) / (lo + .05), 7, (mode, ink, ground))
+
     def test_text_stands_out_from_its_ground(self):
         """Text has enough contrast on each ground, dark and light."""
-        def luminance(rgb):
-            """Function `luminance`."""
-            values = [int(rgb[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-            linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in values]
-            return sum(v * w for v, w in zip(linear, (.2126, .7152, .0722)))
-
         tokens = json.loads((shell / "Common/Beonux.js").read_text().split("var tokens = ")[1].strip().rstrip(";"))
         for mode in ("dark", "light"):
-            for ink in ("text_primary", "text_secondary", "text_tertiary", "accent"):
-                for base in ("surface_page", "surface_card", "surface_raised"):
-                    lo, hi = sorted(luminance(tokens[mode][k]) for k in (ink, base))
-                    self.assertGreaterEqual((hi + .05) / (lo + .05), 7, (mode, ink, base))
-
+            self.stands_out(tokens[mode], ("text_primary", "text_secondary", "text_tertiary", "accent"),
+                            ("surface_page", "surface_card", "surface_raised"), mode)
         for mode in ("", "-light"):
             theme = json.loads(Path(f"theme/dms-theme{mode}.json").read_text())
-            for ink in ("surfaceText", "surfaceVariantText", "primary"):
-                for base in (k for k in theme if k.startswith("surfaceContainer") or k in ("surface", "background")):
-                    lo, hi = sorted(luminance(theme[k]) for k in (ink, base))
-                    self.assertGreaterEqual((hi + .05) / (lo + .05), 7, (mode, ink, base))
+            grounds = [k for k in theme if k.startswith("surfaceContainer") or k in ("surface", "background")]
+            self.stands_out(theme, ("surfaceText", "surfaceVariantText", "primary"), grounds, mode)
         # Text that is only less important is no fainter: a share of the ink fell to 3.9 on light surfaces.
         for file in (shell / "Common/Theme.qml", shell / "DCommon/Common/Style.qml"):
             for name in ("surfaceTextSecondary", "surfaceTextMedium"):

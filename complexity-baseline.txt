@@ -14,8 +14,6 @@ quickshell/translations/extract_settings_index.py::find_settings_components cogn
 quickshell/translations/extract_settings_index.py::validate cognitive=46 cyclomatic=42 sloc=65
 quickshell/translations/extract_settings_index.py::visibility_condition cognitive=37 cyclomatic=44 sloc=68
 quickshell/translations/extract_translations.py::scan_line cyclomatic=14
-scripts/build.py::drop_old_settings cyclomatic=15
-scripts/build.py::logo_shape cognitive=18 cyclomatic=13
 scripts/format-staged.py::main cognitive=47 cyclomatic=32 sloc=126
 scripts/release-notes.py lines=631
 scripts/release-notes.py::build_entries cognitive=38 cyclomatic=26
@@ -24,6 +22,3 @@ scripts/release-notes.py::format_blog cognitive=23 cyclomatic=30 sloc=67
 scripts/release-notes.py::main cognitive=21 cyclomatic=19 sloc=64
 scripts/release-notes.py::suite_entries cyclomatic=14
 scripts/release-notes.py::translation_activity cognitive=20 cyclomatic=16
-scripts/sbom.py::list_tracked_files cyclomatic=14
-tests/check.py::test_text_stands_out_from_its_ground cognitive=18 cyclomatic=19
-tests/test_quality_assurance.py::test_python_100_percent_docstring_coverage cognitive=21

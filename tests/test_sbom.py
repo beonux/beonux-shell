@@ -53,6 +53,17 @@ class ListOfFiles(unittest.TestCase):
             self.assertEqual(sbom.main(["--verify"]), 1)
         self.assertIn("FAIL", err_buf.getvalue())
 
+    def test_without_git_every_file_of_the_folder_is_listed(self) -> None:
+        """The files of git itself and links are left out."""
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(sbom.shutil, "which", return_value=None):
+            tmp = Path(td)
+            (tmp / ".git").mkdir()
+            (tmp / ".git/config").write_text("", encoding="utf-8")
+            (tmp / "b").write_text("", encoding="utf-8")
+            (tmp / "a").write_text("", encoding="utf-8")
+            (tmp / "link").symlink_to(tmp / "a")
+            self.assertEqual(sbom.list_tracked_files(tmp), [tmp / "a", tmp / "b"])
+
 
 if __name__ == "__main__":
     unittest.main()

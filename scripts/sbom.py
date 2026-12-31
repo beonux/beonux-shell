@@ -50,25 +50,28 @@ def with_libraries(doc: dict[str, object], root: Path) -> dict[str, object]:
     }
 
 
+def known_to_git(root: Path) -> list[Path] | None:
+    """The files that git knows and that are still there, or nothing without git."""
+    git_bin = shutil.which("git")
+    if not git_bin:
+        return None
+    res = subprocess.run(  # noqa: S603
+        [git_bin, "-C", str(root), "ls-files", "-z"],
+        capture_output=True,
+        check=False,
+    )
+    if res.returncode != 0 or not res.stdout:
+        return None
+    rels = [p for p in res.stdout.decode("utf-8").split("\0") if p]
+    return [root / r for r in sorted(rels)]
+
+
 def list_tracked_files(root: Path) -> list[Path]:
     """Return sorted regular tracked files (falling back to tree scan)."""
-    git_bin = shutil.which("git")
-    if git_bin:
-        res = subprocess.run(  # noqa: S603
-            [git_bin, "-C", str(root), "ls-files", "-z"],
-            capture_output=True,
-            check=False,
-        )
-        if res.returncode == 0 and res.stdout:
-            rels = [p for p in res.stdout.decode("utf-8").split("\0") if p]
-            files = [root / r for r in sorted(rels) if (root / r).is_file()]
-            return [f for f in files if not f.is_symlink()]
-    out = [
-        p
-        for p in sorted(root.rglob("*"))
-        if p.is_file() and not p.is_symlink() and ".git" not in p.parts
-    ]
-    return out
+    files = known_to_git(root)
+    if files is None:
+        files = [p for p in sorted(root.rglob("*")) if ".git" not in p.parts]
+    return [f for f in files if f.is_file() and not f.is_symlink()]
 
 
 def sha256_file(path: Path) -> str:
