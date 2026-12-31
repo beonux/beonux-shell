@@ -388,7 +388,7 @@ Card {
                     }
 
                     iconName: "today"
-                    enabled: !isToday
+                    visible: !isToday
                     Accessible.name: I18n.tr("Today")
                     onClicked: root.goToToday()
                 }
