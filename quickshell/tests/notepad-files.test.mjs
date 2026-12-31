@@ -158,3 +158,18 @@ test("the open tab is never cut off at an edge", () => {
     assert.equal(shown(0, 92), 0);
     assert.equal(shown(1, 50), 50);
 });
+
+test("in a narrow window the number of lines goes before the state of the file", () => {
+    const row = read("Modules/Notepad/NotepadTextEditor.qml").split("id: statusRow")[1];
+    const [, wanted] = row.match(/real wanted: (.*)/);
+    const [, seen] = row.match(/id: lines[\s\S]*?visible: (.*)/);
+    const wide = implicitWidth => ({ implicitWidth, width: implicitWidth });
+    const shows = (width, state) => {
+        const world = { textArea: { text: "a" }, characters: wide(90), lines: wide(60), fileState: wide(state), stateDivider: wide(1), infoButton: wide(32), spacing: 12 };
+        world.statusRow = { width, wanted: new Function("w", `with (w) return ${wanted}`)(world) };
+        return new Function("w", `with (w) return ${seen}`)(world);
+    };
+    assert.equal(shows(480, 80), true);
+    assert.equal(shows(360, 80), false, "a quarter of the screen in French");
+    assert.equal(row.split("id: infoButton")[0].match(/^            \w+ \{/gm).length, 8, "a new part of the row belongs in `wanted`");
+});

@@ -966,7 +966,12 @@ ColumnLayout {
             width: parent.width - Theme.spacingS
             spacing: Theme.spacingM
 
+            // What the row needs with everything in it: seven parts with six spaces between them. In a narrow
+            // window the number of lines goes first, so that the state of the file can be read.
+            readonly property real wanted: characters.implicitWidth + lines.implicitWidth + fileState.implicitWidth + stateDivider.width + 3 * infoButton.implicitWidth + 6 * spacing
+
             StyledText {
+                id: characters
                 Layout.alignment: Qt.AlignVCenter
                 verticalAlignment: Text.AlignVCenter
                 font.features: ({
@@ -983,6 +988,7 @@ ColumnLayout {
             }
 
             StyledText {
+                id: lines
                 Layout.alignment: Qt.AlignVCenter
                 verticalAlignment: Text.AlignVCenter
                 font.features: ({
@@ -991,7 +997,7 @@ ColumnLayout {
                 text: textArea.lineCount === 1 ? I18n.tr("Line: %1", "singular, notepad status bar line count, %1 is 1").arg(textArea.lineCount) : I18n.tr("Lines: %1", "plural, notepad status bar line count, %1 is a count").arg(textArea.lineCount)
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.surfaceTextMedium
-                visible: textArea.text.length > 0
+                visible: textArea.text.length > 0 && statusRow.wanted <= statusRow.width
                 opacity: 1.0
             }
 
@@ -1002,6 +1008,7 @@ ColumnLayout {
 
             // Words of another language can be longer than a narrow window has room for: these give way.
             StyledText {
+                id: fileState
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
                 horizontalAlignment: Text.AlignRight
@@ -1027,6 +1034,7 @@ ColumnLayout {
             }
 
             DDivider {
+                id: stateDivider
                 vertical: true
                 Layout.alignment: Qt.AlignVCenter
                 Layout.preferredHeight: Theme.iconSizeSmall

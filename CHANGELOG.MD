@@ -9,6 +9,7 @@
 
 ## Changes
 
+- Notepad in a narrow window leaves out the number of lines, so that "Saved" can be read in every language.
 - After "Stop" on the lock screen typing goes to the password again, and the large clock makes room for the card of an alarm.
 - Notepad closes the empty note it started with when you open a first file, and the open tab is never cut off at an edge.
 - A question of its own when an agent wants to use one of the tools that you gave it: the name of the tool, what it is
