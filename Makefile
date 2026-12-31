@@ -10,8 +10,9 @@ INSTALL_DIR=$(DESTDIR)$(PREFIX)/bin
 DATA_DIR=$(DESTDIR)$(PREFIX)/share
 ICON_DIR=$(DATA_DIR)/icons/hicolor/scalable/apps
 
-USER_HOME := $(if $(SUDO_USER),$(shell getent passwd $(SUDO_USER) | cut -d: -f6),$(HOME))
-SYSTEMD_USER_DIR=$(USER_HOME)/.config/systemd/user
+# systemd reads user services from here for /usr and for /usr/local.
+SYSTEMD_USER_DIR=$(DESTDIR)$(PREFIX)/lib/systemd/user
+MAN_DIR=$(DATA_DIR)/man/man1
 
 SHELL_DIR=quickshell
 QMLTESTRUNNER ?=
@@ -26,7 +27,7 @@ POLKIT_RULES_DIR ?= $(if $(filter /usr,$(PREFIX)),$(DATA_DIR),$(DESTDIR)/etc)/po
 QTRUNTIME ?= $(or $(QTBASE),$(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -E 'libdux-qt-(runtime|base)\.so\.0'),0,1))
 export QTRUNTIME
 
-.PHONY: all build dev run clean lint-qml install install-bin install-completions install-systemd install-icon install-desktop install-polkit uninstall uninstall-bin uninstall-shell uninstall-completions uninstall-systemd uninstall-icon uninstall-desktop uninstall-polkit help
+.PHONY: all build dev run clean lint-qml install install-bin install-completions install-man install-systemd install-icon install-desktop install-polkit check-install uninstall uninstall-bin uninstall-shell uninstall-completions uninstall-systemd uninstall-icon uninstall-desktop uninstall-polkit help
 
 all: build
 
@@ -80,10 +81,16 @@ install-completions:
 	@mkdir -p $(DATA_DIR)/bash-completion/completions
 	@mkdir -p $(DATA_DIR)/zsh/site-functions
 	@mkdir -p $(DATA_DIR)/fish/vendor_completions.d
-	@$(BUILD_DIR)/$(BINARY_NAME) completion bash > $(DATA_DIR)/bash-completion/completions/dms 2>/dev/null || true
-	@$(BUILD_DIR)/$(BINARY_NAME) completion zsh > $(DATA_DIR)/zsh/site-functions/_dms 2>/dev/null || true
-	@$(BUILD_DIR)/$(BINARY_NAME) completion fish > $(DATA_DIR)/fish/vendor_completions.d/dms.fish 2>/dev/null || true
+	@$(BUILD_DIR)/$(BINARY_NAME) completion bash > $(DATA_DIR)/bash-completion/completions/dms
+	@$(BUILD_DIR)/$(BINARY_NAME) completion zsh > $(DATA_DIR)/zsh/site-functions/_dms
+	@$(BUILD_DIR)/$(BINARY_NAME) completion fish > $(DATA_DIR)/fish/vendor_completions.d/dms.fish
 	@echo "Shell completions installed"
+
+install-man:
+	@echo "Installing the manual page..."
+	@mkdir -p $(MAN_DIR)
+	@python3 scripts/manpage.py $(BUILD_DIR)/$(BINARY_NAME) > $(MAN_DIR)/dms.1
+	@echo "Manual page installed"
 
 install-systemd:
 ifneq ($(shell uname),Linux)
@@ -91,10 +98,8 @@ ifneq ($(shell uname),Linux)
 else
 	@echo "Installing systemd user service..."
 	@mkdir -p $(SYSTEMD_USER_DIR)
-	@if [ -n "$(SUDO_USER)" ]; then chown -R $(SUDO_USER):"$(id -gn $SUDO_USER)" $(SYSTEMD_USER_DIR); fi
 	@sed 's|/usr/bin/dms|$(PREFIX)/bin/dms|g' $(ASSETS_DIR)/systemd/dms.service > $(SYSTEMD_USER_DIR)/dms.service
 	@chmod 644 $(SYSTEMD_USER_DIR)/dms.service
-	@if [ -n "$(SUDO_USER)" ]; then chown $(SUDO_USER):"$(id -gn $SUDO_USER)" $(SYSTEMD_USER_DIR)/dms.service; fi
 	@echo "Systemd service installed to $(SYSTEMD_USER_DIR)/dms.service"
 endif
 
@@ -119,11 +124,11 @@ install-polkit:
 	@install -D -m 644 $(ASSETS_DIR)/polkit/dev.duxlabs.shell.rules $(POLKIT_RULES_DIR)/dev.duxlabs.shell.rules
 	@echo "Polkit rules installed"
 
-install: install-bin install-completions install-systemd install-icon install-desktop install-polkit
+install: install-bin install-completions install-man install-systemd install-icon install-desktop install-polkit
 	@echo ""
 	@echo "Installation complete!"
 	@echo ""
-	@echo "=== Cheers, the DMS Team! ==="
+	@echo "Start it: systemctl --user enable --now dms"
 
 # Uninstallation targets
 uninstall-bin:
@@ -142,6 +147,9 @@ uninstall-completions:
 	@rm -f $(DATA_DIR)/zsh/site-functions/_dms
 	@rm -f $(DATA_DIR)/fish/vendor_completions.d/dms.fish
 	@echo "Shell completions removed"
+
+check-install:
+	bash scripts/check-install.sh
 
 uninstall-systemd:
 	@echo "Removing systemd user service..."
@@ -173,7 +181,7 @@ uninstall-polkit:
 
 uninstall: uninstall-systemd uninstall-desktop uninstall-polkit uninstall-icon uninstall-completions uninstall-shell uninstall-bin
 	@echo ""
-	@echo "Uninstallation complete!"
+	@echo "Uninstallation complete! The manual page stays: $(MAN_DIR)/dms.1"
 
 # Target assist
 help:
@@ -194,7 +202,9 @@ help:
 	@echo "  install              - Build and install everything (requires sudo)"
 	@echo "  install-bin          - Install only the binary"
 	@echo "  install-completions  - Install only shell completions"
+	@echo "  install-man          - Install only the manual page"
 	@echo "  install-systemd      - Install only systemd service"
+	@echo "  check-install        - Install into an empty folder and take it out again"
 	@echo "  install-icon         - Install only icon"
 	@echo "  install-desktop      - Install only desktop entry"
 	@echo "  install-polkit       - Install only polkit rules"
@@ -242,11 +252,12 @@ latest:
 .PHONY: verify-upstream
 verify-upstream:
 	@set -eu; revision=$$(cat upstream.lock); \
-	git fetch --no-tags --no-write-fetch-head --depth=1 --filter=blob:none https://github.com/duxlabs-dev/dux-shell.git "$$revision"; \
+	git fetch --no-tags --no-write-fetch-head --depth=1 https://github.com/duxlabs-dev/dux-shell.git "$$revision"; \
 	for module in dux-qml-common dux-qt-runtime; do \
 		test "$$(git rev-parse "$$revision:$$module")" = "$$(git rev-parse "HEAD:$$module")" || \
 		{ echo "Submodule differs from the reviewed Dux revision: $$module" >&2; exit 1; }; \
 	done
+	python3 scripts/licences.py check
 
 .PHONY: demo capture-demo
 DEMO_DIR ?= build/demo

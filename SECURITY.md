@@ -2,7 +2,7 @@
 
 Report vulnerabilities privately to `https://github.com/beonux/beonux-shell/security/advisories/new` or via GitHub Private Vulnerability Reporting.
 
-You will get an acknowledgement within 7 days, and an assessment with a plan or a fix within 30 days. The advisory names you unless you ask otherwise. Please give us that time before you make the problem public.
+You will get an answer within 14 days. The advisory names you unless you ask otherwise. Please wait for that answer before you make the problem public.
 
 ## Supported versions
 

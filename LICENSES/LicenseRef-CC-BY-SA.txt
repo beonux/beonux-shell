@@ -1,0 +1,17 @@
+Creative Commons Attribution-ShareAlike
+
+The sound theme of freedesktop.org says "CC-BY-SA" for these sounds and names no version of the licence. This is all that
+it says, in quickshell/assets/sounds/freedesktop/CREDITS:
+
+audio-volume-change
+        Copyright: Lucas McCallister
+        URL: http://www.freesound.org/samplesViewSingle.php?id=67091
+        License: CC-BY-SA (relicensed with permission from author)
+
+message
+        Copyright: Ivica Bukvic
+        URL: http://gnome-look.org/content/show.php/%22Borealis%22+sound+theme?content=12584
+        License: CC-BY-SA
+
+You may share and change them, also for money, when you name the author, say what you changed, and pass your version on
+under the same licence. The licences are at https://creativecommons.org/licenses/by-sa/.

@@ -2,7 +2,7 @@
 
 Sebastien Rousseau maintains beonux-shell and decides what it does.
 
-- **Decisions** are made in pull requests. [CHANGELOG.md](CHANGELOG.md) says what changed.
+- **Decisions** are made in pull requests. [CHANGELOG.MD](CHANGELOG.MD) says what changed.
 - **Versions** start at 0.0.1 and go up by 0.0.1. Work for the next one happens on `feat/v<next-version>`.
 - **Merging** into `main` and tagging a release are the maintainer's alone. Agents prepare branches and pull requests, and never merge or tag.
 - **Conduct** is covered by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

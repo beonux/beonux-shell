@@ -1,4 +1,9 @@
 # beonux shell 0.0.1 (unreleased)
+- `REUSE.toml` names the people who made each file. Most files are Dux Shell's, under MIT, and some sounds, a picture and
+  the Wayland protocols have licences of their own. A check keeps it true (F524).
+- `make install` writes only below `DESTDIR` and `PREFIX`. The service went into the home of whoever built a package. There is a
+  manual page, made from the program's own help (F525).
+- Whoever reports a security fault gets an answer within 14 days.
 - The panel under the clock, which lists your messages, stays out of a shared screen too. The launcher lists nothing that you copied while the screen is shared.
 - Two files for the window manager are written again: what a shared screen leaves out, and the colours of windows. A test runs the real command now.
 - The chosen row of the launcher and the open tab of Notepad have a line around them. Their colour alone was too close to the ground.

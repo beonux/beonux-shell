@@ -63,6 +63,9 @@ jobs:
       - name: Build dms (embedded shell, no runtime)
         run: QTRUNTIME=0 make build
 
+      - name: Install into an empty folder and take it out again
+        run: make -C .. check-install
+
       - name: Build dms (embedded runtime, placeholder library)
         run: |
           mkdir -p internal/qtruntimeembed/lib
