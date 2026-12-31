@@ -116,7 +116,17 @@ Item {
         textEditor.textArea.forceActiveFocus();
     }
 
+    // A tab behind the one that is shown. Whoever closes it sees its words first and is asked about them.
+    property var closeOnceShown: -1
+
     function closeTab(tabIndex) {
+        const tab = NotepadStorageService.tabs[tabIndex];
+        const behind = tabIndex !== NotepadStorageService.currentTabIndex;
+        if (behind && tab && (tab.isTemporary || NotepadStorageService.sessionBuffer(tab.id) !== undefined)) {
+            switchToTab(tabIndex);
+            root.closeOnceShown = tab.id;
+            return;
+        }
         if (tabIndex === NotepadStorageService.currentTabIndex && hasUnsavedChanges()) {
             root.pendingAction = "close_tab_" + tabIndex;
             root.confirmationDialogOpen = true;
@@ -126,6 +136,15 @@ Item {
         } else {
             performCloseTab(tabIndex);
         }
+    }
+
+    function closeShownTab() {
+        if (root.closeOnceShown === -1 || !textEditor.contentLoaded)
+            return;
+        const wanted = root.closeOnceShown;
+        root.closeOnceShown = -1;
+        if (textEditor.loadedTabId === wanted)
+            Qt.callLater(() => closeTab(NotepadStorageService.tabs.findIndex(tab => tab.id === wanted)));
     }
 
     function performCloseTab(tabIndex) {
@@ -437,6 +456,8 @@ Item {
             Layout.fillHeight: true
             inPopout: root.inPopout
             surfaceVisible: root.surfaceVisible
+
+            onContentLoadedChanged: root.closeShownTab()
 
             onSaveRequested: {
                 if (currentTab && !currentTab.isTemporary && currentTab.filePath) {

@@ -20,6 +20,8 @@ Singleton {
     readonly property string baseDir: Paths.strip(StandardPaths.writableLocation(StandardPaths.GenericStateLocation) + "/dms")
     readonly property string filesDir: baseDir + "/notepad-files"
     readonly property string metadataPath: baseDir + "/notepad-session.json"
+    // The words of an opened file that are not in it yet. They come back after a restart.
+    readonly property string draftsPath: baseDir + "/notepad-drafts.json"
 
     property var tabs: []
     property int currentTabIndex: 0
@@ -45,6 +47,7 @@ Singleton {
         }
         sessionBuffers = next;
         sessionBufferRevision++;
+        saveDrafts();
     }
 
     function sessionBuffer(tabId) {
@@ -58,6 +61,36 @@ Singleton {
         delete next[tabId];
         sessionBuffers = next;
         sessionBufferRevision++;
+        saveDrafts();
+    }
+
+    property string _savedDrafts: ""
+
+    // Untitled notes have a file of their own, so only opened files need a draft.
+    function saveDrafts() {
+        const drafts = {};
+        for (const tab of tabs) {
+            if (!tab.isTemporary && sessionBuffers[tab.id] !== undefined)
+                drafts[tab.id] = sessionBuffers[tab.id];
+        }
+        const text = Object.keys(drafts).length > 0 ? JSON.stringify(drafts) : "";
+        if (text === _savedDrafts)
+            return;
+        _savedDrafts = text;
+        draftsFile.setText(text);
+    }
+
+    function restoreDrafts() {
+        const text = draftsFile.text();
+        if (!text)
+            return;
+        try {
+            sessionBuffers = Object.assign(JSON.parse(text), sessionBuffers);
+            _savedDrafts = text;
+            sessionBufferRevision++;
+        } catch (e) {
+            log.warn("Failed to parse notepad drafts:", e);
+        }
     }
 
     property var conflictTabId: -1
@@ -74,6 +107,21 @@ Singleton {
     }
 
     FileView {
+        id: draftsFile
+        path: root.draftsPath
+        preload: false
+        blockLoading: true
+        blockWrites: true
+        atomicWrites: true
+        // Without a draft there is no file.
+        printErrors: false
+        onSaveFailed: error => {
+            root._savedDrafts = "";
+            log.error("Failed to save notepad drafts:", error);
+        }
+    }
+
+    FileView {
         id: metadataFile
         path: root.refCount > 0 ? root.metadataPath : ""
         blockWrites: true
@@ -84,6 +132,7 @@ Singleton {
                 var data = JSON.parse(text());
                 root.tabs = data.tabs || [];
                 root.currentTabIndex = data.currentTabIndex || 0;
+                root.restoreDrafts();
                 root.metadataLoaded = true;
                 root.validateTabs();
             } catch (e) {

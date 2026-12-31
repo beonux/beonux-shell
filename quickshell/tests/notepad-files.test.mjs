@@ -22,3 +22,66 @@ test("a text that could not be saved is not lost in silence", () => {
     new Function("ToastService", "I18n", "saveFileView", "textEditor", "pendingSaveContent", body)({ showError: (what, why) => said.push(`${what}. ${why}`) }, texts, { path: "/etc/hosts" }, {}, "");
     assert.deepEqual(said, ['"hosts" was not saved. Your text is still here. Try another name or folder.']);
 });
+
+// The functions of a QML file as JavaScript, with what they use given from outside.
+const functionsOf = (path, names, world) => {
+    const text = read(path);
+    const bodies = names.map(name => text.match(new RegExp(`    (function ${name}\\([^)]*\\) \\{[\\s\\S]*?\\n    \\})`))[1]);
+    return new Function("world", `with (world) { ${bodies.join("\n")}\nreturn { ${names.join(", ")} }; }`)(world);
+};
+
+const storage = (disk, tabs) => {
+    const world = { tabs, sessionBuffers: {}, sessionBufferRevision: 0, _savedDrafts: "", writes: 0, log: { warn: () => {} } };
+    world.draftsFile = { text: () => disk.text, setText: text => { disk.text = text; world.writes++; } };
+    return Object.assign(world, functionsOf("Services/NotepadStorageService.qml", ["setSessionBuffer", "clearSessionBuffer", "sessionBuffer", "saveDrafts", "restoreDrafts"], world));
+};
+
+test("words of an opened file are there again after a restart", () => {
+    const disk = { text: "" };
+    const tabs = [{ id: 7, isTemporary: false }, { id: 8, isTemporary: true }];
+    const before = storage(disk, tabs);
+    before.setSessionBuffer(7, "old and new", "old");
+    before.setSessionBuffer(7, "old and new", "old");
+    before.setSessionBuffer(8, "a note", "");
+    assert.equal(before.writes, 1);
+
+    const after = storage(disk, tabs);
+    after.restoreDrafts();
+    assert.deepEqual(after.sessionBuffer(7), { content: "old and new", baseline: "old" });
+    assert.equal(after.sessionBuffer(8), undefined);
+
+    after.clearSessionBuffer(7);
+    assert.equal(disk.text, "");
+});
+
+test("a broken draft file does not stop the notepad", () => {
+    const service = storage({ text: "{ not json" }, [{ id: 7, isTemporary: false }]);
+    service.restoreDrafts();
+    assert.deepEqual(service.sessionBuffers, {});
+});
+
+test("a tab behind the shown one is not closed with words that nobody saved", () => {
+    const seen = [];
+    const tabs = [{ id: 1, isTemporary: false }, { id: 2, isTemporary: false }, { id: 3, isTemporary: false }, { id: 4, isTemporary: true }];
+    const NotepadStorageService = { tabs, currentTabIndex: 0, sessionBuffer: id => (id === 2 ? { content: "new" } : undefined) };
+    const root = { closeOnceShown: -1 };
+    const textEditor = { contentLoaded: false, loadedTabId: -1 };
+    const world = {
+        NotepadStorageService, root, textEditor, Qt: { callLater: run => run() },
+        hasUnsavedChanges: () => true,
+        performCloseTab: index => seen.push(`closed ${tabs[index].id}`),
+        switchToTab: index => { NotepadStorageService.currentTabIndex = index; seen.push(`shown ${tabs[index].id}`); },
+        confirmationDialogLoader: { set active(_) { seen.push("asked"); } }
+    };
+    const notepad = functionsOf("Modules/Notepad/Notepad.qml", ["closeTab", "closeShownTab"], world);
+    notepad.closeTab(2);
+    notepad.closeTab(1);
+    assert.deepEqual(seen, ["closed 3", "shown 2"]);
+    notepad.closeShownTab();
+    assert.equal(seen.length, 2);
+    Object.assign(textEditor, { contentLoaded: true, loadedTabId: 2 });
+    notepad.closeShownTab();
+    assert.deepEqual(seen.slice(2), ["asked"]);
+    notepad.closeTab(3);
+    assert.deepEqual(seen.slice(3), ["shown 4"]);
+});
