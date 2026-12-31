@@ -2,7 +2,7 @@
 
 This shell is made from Dux Shell and brings in its changes. The table compares a new account of each. The settings of an existing account stay as they are.
 
-| Question | Beonux shell 0.0.1 | Dux Shell at the [revision we reviewed](https://github.com/duxlabs-dev/dux-shell/tree/8be3a2b947a1679aa8344c078134ab3390c168a4/quickshell) |
+| Question | Beonux shell 0.0.1 | Dux Shell at the [revision we reviewed](https://github.com/duxlabs-dev/dux-shell/tree/e5444e041df238f449507136ab11100f4bdf7433/quickshell) |
 | :--- | :--- | :--- |
 | What is in the centre of the bar? | Nothing | Music, clock and weather |
 | Where is the clock? | At the right end | In the centre |

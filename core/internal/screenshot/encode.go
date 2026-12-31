@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"image"
 	"image/jpeg"
@@ -148,24 +149,61 @@ func EncodeJPEG(w io.Writer, img image.Image, quality int) error {
 	return jpeg.Encode(w, img, &jpeg.Options{Quality: quality})
 }
 
-func EncodePPM(w io.Writer, img *image.RGBA) error {
-	bw := bufio.NewWriter(w)
-	bounds := img.Bounds()
-	if _, err := fmt.Fprintf(bw, "P6\n%d %d\n255\n", bounds.Dx(), bounds.Dy()); err != nil {
+func packPPM2101010(swapRB bool) func(dst, src []byte) {
+	return func(dst, src []byte) {
+		for x := range len(dst) / 3 {
+			v := binary.LittleEndian.Uint32(src[x*4:])
+			c0, c1, c2 := uint8(v>>2), uint8(v>>12), uint8(v>>22)
+			if swapRB {
+				c0, c2 = c2, c0
+			}
+			d := dst[x*3 : x*3+3]
+			d[0], d[1], d[2] = c0, c1, c2
+		}
+	}
+}
+
+// ppmPacker turns one row of the capture into red, green and blue.
+func ppmPacker(format uint32) func(dst, src []byte) {
+	switch {
+	case PixelFormat(format).Is10Bit():
+		return packPPM2101010(tenBitSwapRB(format))
+	case format == uint32(FormatABGR8888) || format == uint32(FormatXBGR8888):
+		return packRGBX
+	default:
+		return packBGRX
+	}
+}
+
+// ppmRow fills one row. What the buffer does not hold stays black.
+func ppmRow(row, data []byte, start int, pack func(dst, src []byte)) {
+	have := min(len(row)/3, max(0, len(data)-start)/4)
+	if have > 0 {
+		pack(row[:have*3], data[start:start+have*4])
+	}
+	clear(row[have*3:])
+}
+
+// EncodeBufferPPM writes an 8-bit binary P6 PPM directly from the capture buffer without allocating an intermediate RGBA image.
+func EncodeBufferPPM(w io.Writer, buf *ShmBuffer, format uint32) error {
+	width, height := buf.Width, buf.Height
+	if width <= 0 || height <= 0 {
+		return errors.New("ppm: empty image")
+	}
+
+	header := fmt.Sprintf("P6\n%d %d\n255\n", width, height)
+	rowBytes := width * 3
+	bw := bufio.NewWriterSize(w, min(256*1024, max(4096, len(header)+height*rowBytes)))
+	if _, err := bw.WriteString(header); err != nil {
 		return err
 	}
-	for y := bounds.Min.Y; y < bounds.Max.Y; y++ {
-		for x := bounds.Min.X; x < bounds.Max.X; x++ {
-			off := (y-bounds.Min.Y)*img.Stride + (x-bounds.Min.X)*4
-			if err := bw.WriteByte(img.Pix[off+0]); err != nil {
-				return err
-			}
-			if err := bw.WriteByte(img.Pix[off+1]); err != nil {
-				return err
-			}
-			if err := bw.WriteByte(img.Pix[off+2]); err != nil {
-				return err
-			}
+
+	data, pack := buf.Data(), ppmPacker(format)
+	row := make([]byte, rowBytes)
+	for y := range height {
+		ppmRow(row, data, y*buf.Stride, pack)
+		if _, err := bw.Write(row); err != nil {
+			return err
 		}
 	}
 	return bw.Flush()
@@ -258,7 +296,7 @@ func WriteToFileWithFormat(buf *ShmBuffer, path string, format Format, quality i
 	case FormatJPEG:
 		return EncodeBufferJPEG(f, buf, pixelFormat, quality)
 	case FormatPPM:
-		return EncodePPM(f, BufferToImageWithFormat(buf, pixelFormat))
+		return EncodeBufferPPM(f, buf, pixelFormat)
 	default:
 		return EncodeBufferPNG(f, buf, pixelFormat, cicp)
 	}
