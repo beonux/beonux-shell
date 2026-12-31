@@ -1,6 +1,6 @@
 # Choosing a shell
 
-The comparison uses the [reviewed Dux revision](https://github.com/duxlabs-dev/dux-shell/tree/98a2a820af5a62f3ac985634039820620192fc13/quickshell) and a fresh Beonux profile. Existing profiles can override the layout.
+The comparison uses the [reviewed Dux revision](https://github.com/duxlabs-dev/dux-shell/tree/8be3a2b947a1679aa8344c078134ab3390c168a4/quickshell) and a fresh Beonux profile. Existing profiles can override the layout.
 
 | Decision | Beonux shell 0.0.1 | Dux at the reviewed revision |
 | :--- | :--- | :--- |
