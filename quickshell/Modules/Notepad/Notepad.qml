@@ -423,16 +423,17 @@ Item {
                         DButton {
                             variant: "outlined"
                             buttonHeight: Theme.buttonHeightXS
-                            text: I18n.tr("Keep My Edits")
+                            text: I18n.tr("Reload From Disk")
                             textColor: Theme.surfaceText
-                            onClicked: root.resolveConflictKeepEdits()
+                            onClicked: root.resolveConflictReload()
                         }
 
+                        // The main button is the one that keeps the person's words.
                         DButton {
                             variant: "filled"
                             buttonHeight: Theme.buttonHeightXS
-                            text: I18n.tr("Reload From Disk")
-                            onClicked: root.resolveConflictReload()
+                            text: I18n.tr("Keep My Edits")
+                            onClicked: root.resolveConflictKeepEdits()
                         }
                     }
                 }
