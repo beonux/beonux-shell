@@ -81,7 +81,9 @@ Item {
         id: hand
 
         property real angle
+        property real other
         property real length
+        readonly property real tail: Clock.tail(angle, other)
 
         anchors.fill: parent
 
@@ -92,9 +94,10 @@ Item {
         }
 
         Bar {
+            visible: hand.tail > 0
             rotation: hand.angle + 180
             from: root.thick * 0.96
-            to: 13 - 4.5 * root.settled
+            to: from + (13 - 4.5 * root.settled - from) * hand.tail
         }
     }
 
@@ -167,11 +170,13 @@ Item {
 
     Hand {
         angle: root.hour
+        other: root.minute
         length: 24
     }
 
     Hand {
         angle: root.minute
+        other: root.hour
         length: 39.5
     }
 

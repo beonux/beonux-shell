@@ -26,6 +26,12 @@ function between(from, to, part) {
     return from + turn * part;
 }
 
+// How much of its tail a hand shows. A tail that lies on the other hand would make that one look bent.
+function tail(hand, other) {
+    const apart = Math.abs(between(hand + 180, other, 1) - hand - 180);
+    return apart < 45 ? 0 : Math.min(1, 0.4 + 0.6 * (apart - 45) / 17);
+}
+
 // How far round the minute hand still goes until the end: a whole round at most.
 function arc(milliseconds) {
     return Math.max(0, Math.min(360, milliseconds / 10000));

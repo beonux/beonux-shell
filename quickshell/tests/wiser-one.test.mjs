@@ -22,6 +22,16 @@ test("the hands leave the x of Beonux by the shorter way", () => {
     assert.ok(Math.abs(clock.between(clock.x.minute, 350, 1) + 10) < 1e-9);
 });
 
+test("a tail never lies on the other hand", () => {
+    assert.equal(clock.tail(0, 180), 0);
+    assert.equal(clock.tail(46.5, 198), 0);
+    assert.equal(clock.tail(0, 135), 0.4);
+    assert.ok(Math.abs(clock.tail(0, 126.5) - 0.7) < 1e-9);
+    assert.equal(clock.tail(0, 118), 1);
+    assert.equal(clock.tail(350, 10), 1);
+    assert.equal(clock.tail(clock.x.hour, clock.x.minute), 1);
+});
+
 test("the arc is as long as the way of the minute hand until the end", () => {
     assert.equal(clock.arc(5 * 60000), 30);
     assert.equal(clock.arc(90 * 60000), 360);
