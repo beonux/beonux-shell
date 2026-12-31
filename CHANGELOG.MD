@@ -12,7 +12,7 @@
 - A break shows "Remind me in 5 min" and "End break" again. The two buttons and their row waited for each other to be
   seen, so only Escape ended a break. A test now refuses such a pair in every file.
 - While the break timer is paused, the card says "Paused".
-- Ten new commits of Dux Shell are in: a panel opens on the first click when the desktop has just started, Control and
+- Eleven new commits of Dux Shell are in: a panel opens on the first click when the desktop has just started, Control and
   the wheel change the size of the letters in Notepad, and the bar names no window of another screen.
 - The full screen of a break has larger buttons, and the fine marks of its watch no longer break up into dots.
 - The Wiser One is in the bar: a small tree opens the quote of the day beside the clock and the month. A break timer
