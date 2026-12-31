@@ -181,6 +181,10 @@ class FormTests(unittest.TestCase):
                     with contextlib.redirect_stdout(out):
                         self.assertEqual(form.main(), code)
                 self.assertEqual(out.getvalue().splitlines()[-1], last)
+            with mock.patch.object(subprocess, "run", return_value=said), mock.patch.object(sys, "argv", ["x", "--except", "bad.md"]):
+                with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as end:
+                    runpy.run_path(str(SCRIPTS / "check_form.py"), run_name="__main__")
+        self.assertEqual(end.exception.code, 0)
 
 
 if __name__ == "__main__":
