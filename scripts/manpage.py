@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: MIT OR Apache-2.0
-"""Write the manual page of the program from what its own --help says, so that it is never old.
+"""Write the manual page of the program from what its own help says, so that it is never old.
 
     scripts/manpage.py PROGRAM > dms.1
 """
@@ -17,8 +17,11 @@ ENTRY = re.compile(r"^\s+(\S.*?)\s{2,}(\S.*)$")
 
 
 def told(program, *words):
-    """What the program says about itself or about one of its commands."""
-    return subprocess.run([program, *words, "--help"], check=True, capture_output=True, text=True).stdout
+    """What the program says about itself or about one of its commands.
+
+    `dms help X` and not `dms X --help`: root may ask it too, and a command that hands its words on to another program answers as well.
+    """
+    return subprocess.run([program, "help", *words], check=True, capture_output=True, text=True).stdout
 
 
 def plain(text):

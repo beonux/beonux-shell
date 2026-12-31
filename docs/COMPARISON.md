@@ -1,16 +1,18 @@
-# Choosing a shell
+# This shell and Dux Shell
 
-The comparison uses the [reviewed Dux revision](https://github.com/duxlabs-dev/dux-shell/tree/8be3a2b947a1679aa8344c078134ab3390c168a4/quickshell) and a fresh Beonux profile. Existing profiles can override the layout.
+This shell is made from Dux Shell and brings in its changes. The table compares a new account of each. The settings of an existing account stay as they are.
 
-| Decision | Beonux shell 0.0.1 | Dux at the reviewed revision |
+| Question | Beonux shell 0.0.1 | Dux Shell at the [revision we reviewed](https://github.com/duxlabs-dev/dux-shell/tree/8be3a2b947a1679aa8344c078134ab3390c168a4/quickshell) |
 | :--- | :--- | :--- |
-| What goes in the centre of the bar? | Empty by default | Music, clock and weather |
-| Where is the clock? | Right edge | Centre |
-| How do I change colour? | Select Dusk or Porcelain | Choose a stock, dynamic or custom theme |
-| Which icons appear? | Beonux by mode, with a drawing for every symbol and no icon font | System theme by default |
-| How large are dock icons? | 44 px at comfortable density | 42 px at comfortable density |
-| Can I reuse existing bindings? | Uses the Dux IPC targets | Provides the Dux IPC targets |
+| What is in the centre of the bar? | Nothing | Music, clock and weather |
+| Where is the clock? | At the right end | In the centre |
+| How do I change the colours? | Light, dark, or with the sun | A ready theme, one from the wallpaper, or your own |
+| What are the symbols? | An SVG of beonux-icons for each | Letters of an icon font |
+| Where are the settings? | In System Settings, an app of its own | In a window of the shell |
+| What does a shared screen show? | No message, no clipboard, no password | What the person set |
+| Which window managers does it know? | The same. Beonux tests it with beonux-makiniri | niri, Hyprland, Sway and more |
+| Do my shortcuts work? | Yes, the calls `dms ipc` are the same | Yes |
 
-Check [bar and icon defaults](../quickshell/Common/settings/SettingsSpec.js), [density presets](../quickshell/Common/settings/DensityPresets.js), [appearance controls](../quickshell/Modules/Settings/ThemeColorsTab.qml) and [IPC handlers](../quickshell/DMSShellIPC.qml). Compare the corresponding files under the upstream link above.
+Choose Dux Shell if you want to change every part of the look, or use a window manager other than ours. Choose this one if you want it to look finished from the start.
 
-The compositor is a separate choice. niri arranges windows and handles shortcuts. The shell draws the controls and responds to those shortcuts.
+The values are in [settings.json](../dms/settings.json) and [SettingsSpec.js](../quickshell/Common/settings/SettingsSpec.js).

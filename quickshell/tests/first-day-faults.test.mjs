@@ -32,3 +32,13 @@ test("a helper of the launcher says what it does, not that it has no trigger", (
     assert.equal(make("qr", vpn, "qr", true, true, "", "Trigger: %1", "No trigger").subtitle, "Trigger: qr");
     assert.equal(make("other", {}, "", true, true, "", "Trigger: %1", "No trigger").subtitle, "No trigger");
 });
+
+test("the card says about before a rounded answer, and copies the number alone", () => {
+    const card = read("Modules/DDash/Overview/CalculatorCard.qml");
+    const shown = vm.runInNewContext(`(root => ${card.match(/text: (root\.answer === "" [^\n]+)/)[1]})`);
+    assert.equal(shown({ answer: "≈ 0.67", fault: "" }), "≈ 0.67");
+    assert.equal(shown({ answer: "4", fault: "" }), "= 4");
+    assert.equal(shown({ answer: "", fault: "No" }), "No");
+    const copied = vm.runInNewContext(`(answer => ${card.match(/"copy", ([^\]]+)\]/)[1]})`);
+    assert.equal(copied("≈ 0.67"), "0.67");
+});

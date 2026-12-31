@@ -1,24 +1,53 @@
-# Verification for 0.0.1
+# Change the shell
 
-Run `make fetch`, `make check`, `actionlint` and `make latest`. The build assembles the UI from the fork and regenerates the settings index. Run `make test-qml` with GNU find and the C locale on macOS. Use `make -C core sync-shell` to validate the embedded copy. Qt tests exercise the preview control, keyboard and pointer actions, labels and icon resolution. Python checks file names against the case-sensitive Git tree, parses changed QML and checks normal text and accent contrast against solid surfaces at 4.5 to 1.
+How to set up a computer, run every check that CI runs, and try what you changed. [ARCHITECTURE.md](docs/ARCHITECTURE.md) says how the parts fit together, [CONTRIBUTING.md](CONTRIBUTING.md) how a change gets in.
 
-## Review scope
+## Set up
 
-The source is Dux 2.3 beta. The workbook describes an earlier shell. Review the generated paths below when the base changes.
+You need Git, `make`, Python 3.12, Node.js, the Go version of [core/go.mod](core/go.mod), and Qt 6.8 or later with `qmlformat` and `qmltestrunner`. Then:
 
-| Surface | Source under build/shell | Session check |
-| --- | --- | --- |
-| Bar and workspaces | Modules/DBar | Verify 12 px insets, numbered workspaces, a 32 px strip and no collisions on a narrow output. |
-| Dock | Modules/Dock | Launch, pin and switch apps, then verify the reserved space and 19 px corners. |
-| Control centre | Modules/ControlCenter | Test Wi-Fi, audio and Bluetooth, then check 12 px tile corners and padding. |
-| Launcher | Modals/DLauncherV2 | Search, navigate by keyboard, open an app and dismiss with Escape. |
-| Appearance | Modules/Settings | Switch modes and accessibility controls. Restart and check persistence and automatic switching. |
-| Alerts and indicators | Modules/Notifications and Modules/OSD | Send an actionable alert. Check volume, mute, brightness and long content. |
-| Session | Modules/Lock, Modules/PowerMenu and Modals/Greeter | In a disposable VM verify unlock, authentication failures, suspend and resume. |
-| Shared controls | DCommon/Widgets | Inspect fallback icons, focus rings, contrast, right-to-left layouts and 200% scaling. |
+```sh
+git clone --recurse-submodules https://github.com/beonux/beonux-shell.git
+cd beonux-shell
+make fetch
+make test
+```
 
-Repeat in both finishes on light and dark wallpapers at 1x and fractional scale. Check a second display, existing settings, missing icon assets and reduced motion. Inspect frame timing with the panel open.
+`make test` builds the interface and runs what needs no screen. It works on Linux and macOS. The whole program builds on Linux only, with `make build`.
 
-## Outstanding validation
+On macOS the checks need the GNU tools `find` and `sed` ahead of the system's own in `PATH`, and `LC_ALL=C`.
 
-The macOS component run cannot establish visual parity, compositor blur, runtime loading or session security. The generated `build/review.json` lists candidate icon names, literal colours and possible upstream references per QML file. These include internal identifiers and omit dynamic strings. Review translations, plug-ins, first run, lock and greeter separately. Full visual sign-off, Linux session testing, release provenance and complete standards scoring remain open.
+## What CI runs, and how you run it
+
+| Check on GitHub | On your computer |
+| :--- | :--- |
+| Shell: interface, tests, coverage of the scripts | `make fetch verify-upstream test bench coverage` |
+| Shell: newest Dux Shell and beonux-icons | `make latest` |
+| Shell: links, README and the reasons for each library | `make check-docs` |
+| QML tests | `make test-qml` |
+| Go CI: tests, builds, installation | `cd core && go test -race ./...`, then `make build check-install` |
+| Go CI: FreeBSD | `cd core && GOOS=freebsd CGO_ENABLED=0 go build ./...` with the `GOFLAGS` of the workflow |
+| Fuzzing | `make fuzz SECONDS_EACH=20` |
+| Pre-commit: format, shellcheck, golangci-lint, index of settings | `prek run --all-files` |
+| Python lint | `ruff check .` |
+| No function gets harder to read | `python3 -I scripts/complexity_check.py` |
+| French | `beonux-i18n check` with the two files that [ci.yml](.github/workflows/ci.yml) names |
+| Lean 4 | `make lean` |
+| Known faults | `cd core && go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...` |
+| CodeQL and Scorecard | on GitHub only |
+
+## Fuzzing
+
+`scripts/fuzz.sh` finds every Go function that begins with `Fuzz` and feeds it made-up data. These tests stand beside the code that reads what we do not write ourselves: answers of printers, names of networks, colour profiles, icon themes, what an app copied, lists of plugins, key layouts and messages of the kernel.
+
+Go brings its own fuzzer, so nothing has to be added for it. ClusterFuzzLite would need one more library in the program for the same tests. When a test breaks, Go writes the input below `testdata/fuzz` beside it. Commit that file with the repair: from then on `go test` repeats it.
+
+## Try it on a screen
+
+Tests do not see a glow that is cut off or a word that is too long. Look at each change in a session of its own: `make run` starts the shell from `build/shell`, in a window manager that it knows and with no other shell running.
+
+Look at it in light and in dark, at 100 % and 200 %, on a narrow and a wide screen, with the keyboard alone and with a finger. The images of [beonux-core](https://github.com/beonux/beonux-core) then try it as a whole: signing in, locking, two screens, a shared screen.
+
+## Text
+
+Every text goes through `I18n.tr`. After a new one, run `python3 quickshell/translations/extract_translations.py` and add the French to `quickshell/translations/poexports/fr.json`.

@@ -454,8 +454,8 @@ func (d *AttributeDecoder) decodeString() (string, error) {
 	}
 
 	bs := make([]byte, length)
-	if _, err := d.reader.Read(bs); err != nil {
-		return "", nil
+	if _, err := io.ReadFull(d.reader, bs); err != nil {
+		return "", err
 	}
 
 	return string(bs), nil
@@ -524,5 +524,8 @@ func (d *AttributeDecoder) decodeResolution() (res Resolution, err error) {
 
 func (d *AttributeDecoder) readValueLength() (length int16, err error) {
 	err = binary.Read(d.reader, binary.BigEndian, &length)
+	if err == nil && length < 0 {
+		err = fmt.Errorf("ipp: a value of %d bytes", length)
+	}
 	return
 }

@@ -1,4 +1,11 @@
 # beonux shell 0.0.1 (unreleased)
+- A printer that sends a broken answer gets a clear message. It ended the question with an internal error. Nine fuzz tests
+  now read what printers, networks, themes and other apps send, on each change and every night.
+- The calculator under the clock says `≈` before a rounded answer. It copies the number without the sign.
+- The installer of Dux Shell is gone, with seven libraries. It would have installed Dux Shell and not this one.
+- `docs/DEPENDENCIES.md` gives the reason for each library, and a check keeps the number from growing.
+- There is a short manual, a page for those who make packages, a page on coming from another version, and the decisions with
+  their reasons. The pages on how the shell is built and what it protects from describe this shell now, and not any program.
 - While the screen is shared, no field for a password has an eye, on the lock screen neither. A word that was shown goes back
   to dots (F520).
 - The first opening of the launcher after a sign-in is there at once (F512). A helper that is an app is listed once, and

@@ -1,51 +1,29 @@
-# Operations Runbook: Beonux Desktop Shell (`beonux-shell`)
+# When something is wrong
 
-## Purpose
+For people who look after a computer with this shell, or who maintain this repository.
 
-This runbook defines deterministic verification, release readiness,
-observability, and rollback procedures for `beonux/beonux-shell`.
+## On a computer
 
-## Local Verification Checklist
+| What you see | What to do |
+| :--- | :--- |
+| No bar and no dock | `systemctl --user status dms` says whether it runs. `systemctl --user restart dms` starts it again. Open windows stay |
+| It ends again and again | `journalctl --user -u dms -b` shows the last lines before it ended |
+| Something is missing in the bar | `dms doctor` checks the parts that the shell needs, and says which one is not there |
+| A setting broke it | Rename `~/.config/dms/settings.json` and restart the shell. It starts with the built-in values, which differ a little from those of a new Beonux account |
+| Notepad opens the wrong text | The texts are in `~/.local/state/dms/notepad-files`, the list of tabs beside them in `notepad-session.json` |
+| The screen is locked and nothing answers | Ctrl+Alt+F3 opens a text console. Sign in there, then `loginctl unlock-session` with the number that `loginctl` shows |
 
-Run every verification gate from the repository root:
+Nothing of this deletes a file of yours. When you report a fault, add the answer of `dms doctor` and the lines of the journal, and read them first: they can hold names of files and networks.
 
-```bash
-make lean
-make test
-make coverage
-make bench
-make sbom
-make telemetry
-```
+## In this repository
 
-## Telemetry and SBOM Contracts
+| What failed | Where to look first |
+| :--- | :--- |
+| Shell, step `make latest` | Dux Shell or beonux-icons has a newer head. [CONTRIBUTING.md](../CONTRIBUTING.md) says how to bring it in |
+| Shell, step `make verify-upstream` | The licence record is old: stage your files, then `python3 scripts/licences.py write` |
+| French | A new text has no French, or one that breaks a rule of beonux-i18n |
+| No function gets harder to read | The step names the function and its limit. Make it smaller, the list of known ones only gets shorter |
+| Fuzzing | The run keeps the input that broke a test. Put it into `testdata/fuzz` beside that test, and repair the reader |
+| Known faults | A library that we use has a fault. Raise its version in `core/go.mod` |
 
-### Telemetry (`beonux.telemetry.v1`)
-
-`python3 scripts/observability.py` emits a deterministic JSON document
-recording:
-
-- `lean_theorems` and `lean_sorry_free`: count and soundness of Lean 4 proofs.
-- `security_proofs`: confirmation that `Security.lean` is present and verified.
-- `fuzz_targets`: number of ClusterFuzzLite targets under `fuzz/`.
-- `workflows` and `workflows_sha_pinned`: strict 40-character SHA pinning audit.
-- `reuse_present` and `licenses_dir`: REUSE 3.3 compliance status.
-- `sbom_generator`, `architecture_doc`, `threat_model_doc`, `runbook_doc`:
-  supply-chain and governance readiness flags.
-
-### Deterministic SBOM (`SPDX-2.3`)
-
-`python3 scripts/sbom.py` generates a byte-deterministic SPDX 2.3 JSON
-bill of materials with SHA-256 digests for every tracked source file and
-verifies double-run byte identity via `--verify`.
-
-## Incident Response and Rollback
-
-1. **Failed CI or Regression:** Halt merge on `feat/v0.0.1`, inspect failing
-   gate logs, reproduce locally with `make test` / `make lean` / `make coverage`,
-   and fix root cause before re-pushing signed commits.
-2. **Supply-Chain Alert:** Rotate credentials if needed, audit workflow SHAs
-   via `python3 scripts/observability.py`, regenerate and compare SPDX SBOM
-   digests via `python3 scripts/sbom.py --verify`.
-3. **Runtime / Boot Regression (OS Components):** Rely on automatic A/B
-   rollback to the last known-good verified slot and inspect health telemetry.
+`make sbom` writes the list of all files with their checksums.

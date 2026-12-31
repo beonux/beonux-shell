@@ -49,7 +49,7 @@ Card {
     function take() {
         if (answer === "" || asks.running)
             return;
-        Quickshell.execDetached([Proc.dmsBin, "cl", "copy", answer]);
+        Quickshell.execDetached([Proc.dmsBin, "cl", "copy", answer.replace(/^≈ /, "")]);
         copied = true;
     }
 
@@ -120,7 +120,7 @@ Card {
                 anchors.right: hint.left
                 anchors.margins: Theme.spacingM
                 anchors.verticalCenter: parent.verticalCenter
-                text: root.answer !== "" ? "= " + root.answer : root.fault
+                text: root.answer === "" ? root.fault : root.answer.startsWith("≈") ? root.answer : "= " + root.answer
                 font.pixelSize: root.answer !== "" ? Theme.fontSizeLarge : Theme.fontSizeSmall
                 color: root.answer !== "" ? Theme.surfaceText : Theme.onSurfaceVariant
                 elide: Text.ElideRight

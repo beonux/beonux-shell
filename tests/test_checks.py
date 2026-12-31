@@ -114,16 +114,10 @@ class TestChecks(unittest.TestCase):
             picture.unlink()
             picture.symlink_to(right)
 
-    def test_both_reports_end_well_by_themselves(self) -> None:
-        """The two reports end well when they are started by themselves."""
-        names = ("observability.py", "sbom.py")
-        for path in filter(Path.is_file, (ROOT / "scripts" / name for name in names)):
-            done = subprocess.run(
-                [sys.executable, str(path)],
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(done.returncode, 0, done.stderr)
+    def test_the_list_of_files_can_be_made_by_its_command(self) -> None:
+        """The program for the list of files works when it is started by itself."""
+        done = subprocess.run([sys.executable, str(ROOT / "scripts/sbom.py")], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_coverage_finds_a_line_that_never_runs(self) -> None:
         """A program that a test starts is measured, and one line that never runs is a fault."""

@@ -14,7 +14,3 @@ ignore = ["E501", "E731", "B905"]
 
 [lint.mccabe]
 max-complexity = 10
-
-[lint.per-file-ignores]
-# They add the folder of our scripts before they load them.
-"tests/test_quality_assurance.py" = ["E402"]

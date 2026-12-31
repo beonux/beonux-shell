@@ -269,7 +269,7 @@ demo:
 
 .PHONY: bench
 bench:
-	@bash scripts/bench.sh
+	@python3 scripts/benchmark-shell.py
 
 .PHONY: test
 test: check
@@ -283,9 +283,15 @@ coverage:
 lean:
 	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
 
-.PHONY: telemetry
-telemetry:
-	@python3 scripts/observability.py
+.PHONY: fuzz
+fuzz:
+	@scripts/fuzz.sh $(SECONDS_EACH)
+
+.PHONY: check-docs
+check-docs:
+	@python3 scripts/check-readme.py
+	@python3 -I scripts/check_links.py
+	@python3 -I scripts/check_dependencies.py
 
 .PHONY: sbom
 sbom:

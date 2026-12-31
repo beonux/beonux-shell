@@ -1028,7 +1028,7 @@
      property bool morph: false
 @@ -148,17 +156,17 @@
      }
- 
+
      readonly property real labelBandHeight: Math.round(Style.fontSizeSmall * 1.4) + Style.spacingXS * 2
 -    readonly property bool labelFloated: root.alwaysFloatLabel || root.inputFocused || text.length > 0 || root.composing
 +    readonly property bool labelFloated: false
@@ -1046,7 +1046,7 @@
 -    readonly property color labelTargetColor: !enabled ? Style.onSurface_38 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : root.inputFocused ? Style.primary : fieldHover.hovered ? Style.onSurface : Style.onSurfaceVariant
 +    readonly property real outlineStrokeWidth: !enabled ? borderWidth : isError ? errorBorderWidth : borderWidth + (focusedBorderWidth - borderWidth) * Math.max(0, Math.min(1, strokeMotion.value))
 +    readonly property color labelTargetColor: !enabled ? Style.onSurface_38 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : Style.onSurfaceVariant
- 
+
      width: Style.fieldDefaultWidth
      implicitHeight: outlined ? Math.max(controlHeight, textInput.contentHeight + topPadding + bottomPadding) + containerTop + supportingHeight : expressive ? controlHeight + supportingHeight : fieldHeight + (labelText ? labelBandHeight : 0)
 @@ -166,7 +174,7 @@
@@ -1055,7 +1055,7 @@
      border.color: isError ? Style.error : root.inputFocused ? focusedBorderColor : normalBorderColor
 -    border.width: outlined || expressive ? 0 : root.inputFocused || isError ? focusedBorderWidth : borderWidth
 +    border.width: outlined || expressive ? 0 : isError ? errorBorderWidth : root.inputFocused ? focusedBorderWidth : borderWidth
- 
+
      Component.onCompleted: {
          labelMotion.snapTo(labelFloated ? 1 : 0);
 @@ -262,7 +270,7 @@
@@ -1073,7 +1073,7 @@
          height: root.outlined ? root.font.pixelSize + Style.spacingS + (Style.outlinedFieldLabelLineHeight - root.font.pixelSize - Style.spacingS) * root.labelProgress : Style.outlinedFieldLabelLineHeight
 -        visible: root.labelText !== "" && !root.expressive
 +        visible: root.labelText !== "" && !root.expressive && !(root.outlined && (textInput.text.length > 0 || root.composing))
- 
+
          StyledText {
              id: labelGlyph
 @@ -581,10 +589,10 @@
@@ -1082,7 +1082,7 @@
          spacing: root.outlined || root.expressive ? 0 : Style.spacingXS
 -        visible: showPasswordToggle || (showClearButton && !readOnly && (text.length > 0 || composing)) || trailingContent !== null || showAcceptButton || (busy && expressive && !morph)
 +        visible: (showPasswordToggle && !watched) || (showClearButton && !readOnly && (text.length > 0 || composing)) || trailingContent !== null || showAcceptButton || (busy && expressive && !morph)
- 
+
          Loader {
 -            active: root.showPasswordToggle
 +            active: root.showPasswordToggle && !root.watched

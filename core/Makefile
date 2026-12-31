@@ -1,7 +1,5 @@
 BINARY_NAME=dms
-BINARY_NAME_INSTALL=duxinstall
 SOURCE_DIR=cmd/dms
-SOURCE_DIR_INSTALL=cmd/duxinstall
 BUILD_DIR=bin
 SHELL_SRC=../quickshell
 EMBED_DIR=internal/shellembed/dist
@@ -34,7 +32,7 @@ else
 DIST_ARCHS = $(ARCH)
 endif
 
-.PHONY: all build qtruntime clean-qtruntime build-distro sync-shell duxinstall dist clean install install-all install-duxinstall uninstall uninstall-all uninstall-duxinstall install-config uninstall-config test fmt vet deps print-version help
+.PHONY: all build qtruntime clean-qtruntime build-distro sync-shell dist clean install uninstall install-config uninstall-config test fmt vet deps print-version help
 
 # Default target
 all: build
@@ -100,12 +98,6 @@ build-distro: sync-shell $(QTRUNTIME_DEP)
 	CGO_ENABLED=0 $(GO) build -tags 'distro_binary withshell $(QTRUNTIME_TAG)' $(BUILD_LDFLAGS) -o $(BUILD_DIR)/$(BINARY_NAME) ./$(SOURCE_DIR)
 	@echo "Build complete: $(BUILD_DIR)/$(BINARY_NAME)"
 
-duxinstall:
-	@echo "Building $(BINARY_NAME_INSTALL)..."
-	@mkdir -p $(BUILD_DIR)
-	CGO_ENABLED=0 $(GO) build $(BUILD_LDFLAGS) -o $(BUILD_DIR)/$(BINARY_NAME_INSTALL) ./$(SOURCE_DIR_INSTALL)
-	@echo "Build complete: $(BUILD_DIR)/$(BINARY_NAME_INSTALL)"
-
 # Build distro binaries (no update/greeter support) for each DIST_OSES/DIST_ARCHS pair
 dist: sync-shell
 	@echo "Building $(BINARY_NAME) for distribution ($(DIST_OSES) x $(DIST_ARCHS))..."
@@ -120,40 +112,14 @@ dist: sync-shell
 	done
 	@echo "Distribution builds complete"
 
-build-all: build duxinstall
-
 install:
 	@echo "Installing $(BINARY_NAME) to $(INSTALL_DIR)..."
 	@install -D -m 755 $(BUILD_DIR)/$(BINARY_NAME) $(INSTALL_DIR)/$(BINARY_NAME)
 	@echo "Installation complete"
 
-install-all:
-	@echo "Installing $(BINARY_NAME) to $(INSTALL_DIR)..."
-	@install -D -m 755 $(BUILD_DIR)/$(BINARY_NAME) $(INSTALL_DIR)/$(BINARY_NAME)
-	@echo "Installing $(BINARY_NAME_INSTALL) to $(INSTALL_DIR)..."
-	@install -D -m 755 $(BUILD_DIR)/$(BINARY_NAME_INSTALL) $(INSTALL_DIR)/$(BINARY_NAME_INSTALL)
-	@echo "Installation complete"
-
-install-duxinstall:
-	@echo "Installing $(BINARY_NAME_INSTALL) to $(INSTALL_DIR)..."
-	@install -D -m 755 $(BUILD_DIR)/$(BINARY_NAME_INSTALL) $(INSTALL_DIR)/$(BINARY_NAME_INSTALL)
-	@echo "Installation complete"
-
 uninstall:
 	@echo "Uninstalling $(BINARY_NAME) from $(INSTALL_DIR)..."
 	@rm -f $(INSTALL_DIR)/$(BINARY_NAME)
-	@echo "Uninstall complete"
-
-uninstall-all:
-	@echo "Uninstalling $(BINARY_NAME) from $(INSTALL_DIR)..."
-	@rm -f $(INSTALL_DIR)/$(BINARY_NAME)
-	@echo "Uninstalling $(BINARY_NAME_INSTALL) from $(INSTALL_DIR)..."
-	@rm -f $(INSTALL_DIR)/$(BINARY_NAME_INSTALL)
-	@echo "Uninstall complete"
-
-uninstall-duxinstall:
-	@echo "Uninstalling $(BINARY_NAME_INSTALL) from $(INSTALL_DIR)..."
-	@rm -f $(INSTALL_DIR)/$(BINARY_NAME_INSTALL)
 	@echo "Uninstall complete"
 
 clean:
@@ -205,17 +171,11 @@ help:
 	@echo "                        dms needs an installed dux-qt-runtime; QTRUNTIME=1 embeds it from the submodule"
 	@echo "  build-distro        - Native build for distro packages (distro_binary tag, same QTRUNTIME switch)"
 	@echo "  sync-shell          - Copy quickshell/ into the embed dir (runs before tagged builds)"
-	@echo "  duxinstall         - Build duxinstall binary"
 	@echo "  dist                - Build dms for linux/freebsd amd64/arm64 (no update/greeter)"
 	@echo "                        Use ARCH=amd64 or ARCH=arm64 and/or DIST_OSES=linux to narrow"
 	@echo "                        No embedded runtime: dist binaries need an installed dux-qt-runtime"
-	@echo "  build-all           - Build both binaries"
 	@echo "  install             - Install dms to $(INSTALL_DIR)"
-	@echo "  install-all         - Install both dms and duxinstall to $(INSTALL_DIR)"
-	@echo "  install-duxinstall - Install only duxinstall to $(INSTALL_DIR)"
 	@echo "  uninstall           - Remove dms from $(INSTALL_DIR)"
-	@echo "  uninstall-all       - Remove both binaries from $(INSTALL_DIR)"
-	@echo "  uninstall-duxinstall - Remove only duxinstall from $(INSTALL_DIR)"
 	@echo "  clean               - Clean build artifacts"
 	@echo "  test                - Run tests"
 	@echo "  fmt                 - Format Go code"

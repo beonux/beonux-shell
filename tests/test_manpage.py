@@ -14,10 +14,13 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRAM = """#!/bin/sh
+test "$1" != greeter || exit 1
+test "$1" != help || shift
 case $1 in
 completion) echo "completion of $2" ;;
+greeter) printf 'Signs in\\n' ;;
 run) printf 'Start the shell\\n\\nUsage:\\n  dms run [flags]\\n\\nFlags:\\n  -d, --daemon   Keep running\\\\now\\n' ;;
-*) printf '.dms is a shell\\n\\nUsage:\\n  dms [command]\\n\\nAvailable Commands:\\n  run         Start the shell\\n\\nUse "dms [command] --help".\\n' ;;
+*) printf '.dms is a shell\\n\\nUsage:\\n  dms [command]\\n\\nAvailable Commands:\\n  run         Start the shell\\n  greeter     Handed on\\n\\nUse "dms [command] --help".\\n' ;;
 esac
 """
 
@@ -53,6 +56,7 @@ class InstallTests(unittest.TestCase):
                      ".I Options\n.br\n.TP\n.B \\-d, \\-\\-daemon\nKeep running\\enow"):
             self.assertIn(text, page)
         self.assertNotIn('Use "dms', page)
+        self.assertIn('.SS "dms greeter"\nSigns in', page)
 
     def test_a_package_is_installed_without_touching_a_home(self):
         """The service went into the home of whoever built the package, over their own one."""

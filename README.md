@@ -7,16 +7,16 @@
 <h1 align="center">Beonux shell</h1>
 
 <p align="center">
-  Give every window room. Scroll between apps on Linux with niri, keep your favourites in the dock and switch from the deep tones of Dusk to the soft light of Porcelain.
+  The bar, launcher, dock and lock screen of Beonux. Find an app, a file or a setting with one key, and let the colours follow the sun.
 </p>
 
 <p align="center">
   <a href="https://github.com/beonux/beonux-shell/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-shell/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
   <a href="https://github.com/beonux/beonux-shell/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
-  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-development-4466bb?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="docs/manual/README.md"><img src="https://img.shields.io/badge/docs-user%20manual-4466bb?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-shell"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-shell?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/19074"><img src="https://img.shields.io/cii/percentage/19074?style=for-the-badge&amp;label=OpenSSF%20Best%20Practices&amp;logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20and%20others-blue.svg?style=for-the-badge" alt="License: MIT and others, see License" height="28" /></a>
   <a href="core/go.mod"><img src="https://img.shields.io/badge/Go-1.27.3%2B-93450a.svg?style=for-the-badge&amp;logo=go" alt="Go 1.27.3 or newer" height="28" /></a>
 </p>
 
@@ -34,13 +34,13 @@
 
 **Getting started**
 
-- [Install](#install) covers the source build and [installation](#installation) for one user.
+- [Install](#install): try it with Beonux, or build it. [Installation](#installation) puts it on a system.
 - [Requirements](#requirements) lists the Linux and Qt dependencies.
 - [Quick Start](#quick-start) launches a test session.
 
 **The Beonux shell ecosystem**
 
-- [The Beonux shell ecosystem](#the-beonux-shell-ecosystem) explains how niri, Dux and Beonux work together.
+- [The Beonux shell ecosystem](#the-beonux-shell-ecosystem) names every repository of Beonux and what it is for.
 - [Repository Structure](#repository-structure) maps the code and design files.
 
 **Desktop reference**
@@ -65,9 +65,9 @@
 
 ## Install
 
-### Build from source on Linux
+The easiest way to use this shell is Beonux itself, which has it from the first start. There is no release yet.
 
-The first preview lives on `feat/v0.0.1`. Install the [build dependencies](#requirements) first. Run the build as a regular user.
+To build it on Linux, get the [requirements](#requirements) and run this as a regular user:
 
 ```sh
 git clone --branch feat/v0.0.1 --recurse-submodules https://github.com/beonux/beonux-shell.git
@@ -77,20 +77,19 @@ make check
 make build
 ```
 
-The build embeds the assembled interface in `core/bin/dms`. The executable keeps its upstream name so existing shortcuts and scripts can still call it.
+The program is then `core/bin/dms`, with the interface inside. It keeps the name that Dux Shell gave it, so shortcuts and plugins go on working.
 
 ### Installation
 
-Install the binary under its own name to keep your existing shell available. Run these commands from the repository root in a disposable niri session with no other shell running. To try the build without installing it, skip to [Quick Start](#quick-start).
+[Quick Start](#quick-start) tries it without installing anything. To put it on the system, in place of Dux Shell:
 
 ```sh
-install -Dm755 core/bin/dms "$HOME/.local/bin/beonux-shell"
-"$HOME/.local/bin/beonux-shell" run
+sudo make install PREFIX=/usr/local
 ```
 
-Both executables use the same Dux profile. To remove this local installation, delete `~/.local/bin/beonux-shell`. Your settings stay in place.
+This installs the program, its manual page, completions, the service that starts it with the session, and two [polkit rules](assets/polkit/dev.duxlabs.shell.rules). `sudo make uninstall PREFIX=/usr/local` takes them out again, except the manual page. Your settings stay in both cases.
 
-For the complete artwork, use the [Beonux icon themes](https://github.com/beonux/beonux-icons#install) at the revision in [icons.lock](icons.lock). The build fetches only a subset. Image builders should install the full themes under `/usr/share/icons/` so the shell can load its symbolic controls.
+Making a package for a distribution? Read [docs/packaging.md](docs/packaging.md).
 
 ---
 
@@ -108,7 +107,7 @@ Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIM
 
 **On a Beonux desktop**, start with two windows. Press **Super + Return** for Terminal, then **Super + Alt + E** for Files. The new window opens beside the first. Use **Super + Alt + ←** and **Super + Alt + →** to move between them. Your terminal stays the size you left it. These shortcuts come from the [configuration of beonux-core](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl). On most PC keyboards, Super is the Windows key.
 
-**Trying the shell from source?** Open a terminal in a disposable niri session with no other shell running. From the checkout, run
+**Trying the shell from source?** Open a terminal in a test session of a window manager that it knows, such as beonux-makiniri, with no other shell running. From the checkout, run
 
 ```sh
 ./core/bin/dms run
@@ -160,30 +159,6 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 For the whole desktop, start with the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md). The [system image](https://github.com/beonux/beonux-core/tree/main) supplies the CachyOS kernel and read-only system files. [Beonux Upgrade](https://github.com/beonux/beonux-upgrade/tree/main) provides diagnostics. Installing this shell on another distribution leaves its kernel and update system in place.
 
-### Find your way around Beonux
-
-Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
-
-| Area | Repository | What you’ll find |
-| --- | --- | --- |
-| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
-| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
-| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Look up the earlier builder of a live USB key. The image of beonux-core replaces it. |
-| Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
-| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Look up the earlier graphical installer. The image of beonux-core brings its own. |
-| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
-| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
-| Desktop | [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | Follow the scrolling window manager: a Mac app today, and the start of our own for Beonux. |
-| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
-| Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
-| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
-| Desktop | [beonux-ai](https://github.com/beonux/beonux-ai) | Meet the offline assistant, which is off until you turn it on. |
-| System | [beonux-decisions](https://github.com/beonux/beonux-decisions) | Read the yes-or-no rules for updates and rollback, and their proofs. |
-| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
-| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
-| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
-| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
-
 ### Repository Structure
 
 ```text
@@ -201,7 +176,7 @@ beonux-shell/
 ├── dux-qt-runtime/         Pinned Qt runtime
 ├── scripts/                Assembly, capture and verification
 ├── tests/                  Shell and theme checks
-└── docs/                   Screenshots, benchmarks and comparison
+└── docs/                   Manual, decisions, packaging and pictures
 ```
 
 To change a panel, start in [Modules](quickshell/Modules/). To update a shared control, edit [the overlay](overlay/) and run `make beonux-shell`. The build replaces `build/shell/` on every run. See [Contributing](CONTRIBUTING.md) for the upstream review process.
@@ -289,7 +264,7 @@ The supplied profile pairs each palette with its own wallpaper. The bar, workspa
 | :--- | :--- |
 | Bar, dock and launcher | [System Settings](https://github.com/beonux/beonux-settings) or `$XDG_CONFIG_HOME/dms/settings.json` |
 | Active mode, wallpaper and pins | `$XDG_STATE_HOME/dms/session.json` |
-| Shell directory for a packaged image | Set `DMS_SHELL_DIR=/usr/share/beonux/shell` on the service |
+| Shell directory for a packaged image | Set `DMS_SHELL_DIR` to the folder, on the service |
 
 The default roots are `~/.config` and `~/.local/state`. Seed [the optional presets](dms/) only on new profiles. Image builders can install [theme files](theme/) under `/usr/share/beonux/theme` and use the [service override](systemd/dms.service.d/). Remove the directory override and restart the service to use the embedded UI again.
 
@@ -297,7 +272,7 @@ The default roots are `~/.config` and `~/.local/state`. Seed [the optional prese
 
 ## Examples
 
-With the shell running, try these commands individually from another terminal. They also work as niri shortcut commands when you use the absolute path to the executable.
+With the shell running, try these commands individually from another terminal. A shortcut of the window manager can call them too, with the full path of the program.
 
 ```sh
 ./core/bin/dms ipc call launcher open
@@ -321,29 +296,26 @@ This preview needs a matching runtime and a Wayland compositor. Avoid replacing 
 
 ```bash
 make fetch
-make latest
-make verify-upstream
-make check
-make test-qml
+make test
+make fuzz
 ```
 
-Edit the sources under `quickshell/` and the shared widget changes in [the overlay](overlay/shell.patch). The build recreates `build/shell`. Follow [Contributing](CONTRIBUTING.md) to review a new upstream revision or send a fix back to Dux. See [the demo recipe](docs/DEMO.md) to regenerate the screenshots and animation.
+Change the interface under `quickshell/`, the shared controls in [the overlay](overlay/shell.patch), and the program under `core/`. `build/shell` is made anew each time. [DEVELOPMENT.md](DEVELOPMENT.md) lists every check of CI with its command, and [CONTRIBUTING.md](CONTRIBUTING.md) says how to bring in a new Dux Shell or send a repair back to it.
 
 ---
 
 ## Security
 
-The build executes the pinned settings indexer. Review changes to that code, both submodules and the overlay when updating dependencies. Use a separate user profile for desktop testing.
-
-Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
+The shell locks the screen, shows messages and keeps the clipboard. The [threat model](docs/THREAT_MODEL.md) says what it protects, from whom, and what it does not. Found a gap? [SECURITY.md](SECURITY.md) says how to report it in private.
 
 ---
 
 ## Documentation
 
-- [Release notes](CHANGELOG.MD) and [verification checklist](DEVELOPMENT.md)
-- [Upstream reference](UPSTREAM.md) and [repository standards](https://github.com/sebastienrousseau/standards)
-- [Design guidelines 0.0.4](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-design-guidelines-0.0.4.pdf) and [build workbook 0.0.2](https://cloudcdn.pro/beonux-icons/v1/documents/beonux-build-workbook-0.0.2.pdf)
+- Use it: [the manual](docs/manual/README.md), [when something is wrong](docs/RUNBOOK.md), [coming from another version](docs/MIGRATION.md)
+- Change it: [how it is built](docs/ARCHITECTURE.md), [the decisions](docs/adr/README.md), [development](DEVELOPMENT.md)
+- Package it: [packaging](docs/packaging.md), [dependencies](docs/DEPENDENCIES.md)
+- [Changelog](CHANGELOG.MD), [the README of Dux Shell](UPSTREAM.md) and the [standards](https://github.com/sebastienrousseau/standards) we follow
 
 ---
 
@@ -355,4 +327,10 @@ Version 0.0.1 is a preview. Settings, IPC targets and toolchain requirements may
 
 ## License
 
-Original Beonux overlay code is available under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT). Dux retains its [MIT licence](LICENSE) and shared components retain their own notices. The [Beonux icon licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) covers the icon artwork and trademarks.
+[REUSE.toml](REUSE.toml) names the authors and the licence of every file. In short:
+
+- What comes from Dux Shell, and our changes to those files: [MIT](LICENSE), by Avenge Media LLC.
+- What we wrote ourselves: [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), as you prefer.
+- The finished program holds the library `go-udev`, so as a whole it is under the GPL-3.0.
+- A few sounds and symbols have licences of their own.
+- The symbols and the mark of Beonux follow the [licence of beonux-icons](https://github.com/beonux/beonux-icons/blob/main/LICENSE).
