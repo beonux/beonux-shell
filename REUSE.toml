@@ -1198,6 +1198,7 @@ path = [
     "scripts/check-name.py",
     "scripts/check-readme.py",
     "scripts/check_dependencies.py",
+    "scripts/check_form.py",
     "scripts/check_links.py",
     "scripts/complexity_check.py",
     "scripts/coverage.py",

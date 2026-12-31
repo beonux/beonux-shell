@@ -111,7 +111,7 @@ An embedded copy always wins over an installed one. `dms doctor` shows which run
 
 The Go core depends on [dankgo](https://github.com/duxlabs-dev/dux-go) for logging, XDG paths, the IPC transport, and the quickshell process lifecycle. To develop against a local dankgo checkout, create a gitignored `go.work` at the repo root:
 
-```
+```sh
 go work init ./core ../dankgo
 ```
 
