@@ -9,6 +9,7 @@
 
 ## Changes
 
+- The file with the colours of windows held a line for the ring that the window manager never used. The line is gone.
 - The pages said that a library puts the finished program under the GPL-3.0. That library left on 29 December; the pages are right now.
 - A release names the 62 Go libraries inside the program with their licences, in SPDX and in CycloneDX. Its text has the
   same four parts as in every other repository of Beonux.

@@ -22,17 +22,18 @@ function writer(mode, running = false) {
     return scope;
 }
 
-test("the ring and the shadow of windows take the colours of the mode", () => {
+test("the shadow of windows and the desktop behind them take the colours of the mode", () => {
     for (const mode of ["dark", "light"]) {
         const process = writer(mode).writeColorProcess;
         const [path, content] = process.command;
         assert.equal(path, "/config/niri/dms/colors.kdl");
         assert.match(content, new RegExp(`overview \\{ backdrop-color "${tokens[mode].surface_page}"`));
-        assert.match(content, new RegExp(`focus-ring \\{ active-color "${tokens[mode].window_ring}"`));
+        // The window manager draws the rings in colours of its own, and calls such a line useless.
+        assert.doesNotMatch(content, /focus-ring/);
         assert.match(content, new RegExp(`shadow \\{ on; color "${tokens[mode].window_shadow}"`));
         assert.equal(process.running, true);
     }
-    assert.notEqual(tokens.dark.window_ring, tokens.light.window_ring);
+    assert.notEqual(tokens.dark.window_shadow, tokens.light.window_shadow);
 });
 
 test("a change of mode during a write is written afterwards", () => {

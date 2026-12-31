@@ -21,7 +21,7 @@ function written(call, names) {
         Paths: { strip: path => path },
         Proc: { dmsBin: program, runCommand: (_name, command) => commands.push(command) },
         StandardPaths: { ConfigLocation: 0, writableLocation: () => folder },
-        Theme: { ceramic: { window_ring: "#111111", window_shadow: "#222222", surface_page: "#333333" } },
+        Theme: { ceramic: { window_shadow: "#222222", surface_page: "#333333" } },
         privateRules: { content: "layer-rule { }" },
         reportConfigWrite: () => {},
         writeColorProcess: { running: false, colorContent: "" }
@@ -43,7 +43,7 @@ test("the rules for a shared screen arrive in their file", () => {
 });
 
 test("the colours of windows arrive in their file", () => {
-    assert.match(written("generateNiriColorConfig", ["generateNiriColorConfig"]), /active-color "#111111"/);
+    assert.match(written("generateNiriColorConfig", ["generateNiriColorConfig"]), /shadow \{ on; color "#222222"/);
 });
 
 test("no caller wraps the command that writes a file in a second one", () => {
