@@ -997,11 +997,16 @@ ColumnLayout {
 
             Item {
                 Layout.fillWidth: true
+                visible: textArea.text.length === 0
             }
 
+            // Words of another language can be longer than a narrow window has room for: these give way.
             StyledText {
+                Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
+                horizontalAlignment: Text.AlignRight
                 verticalAlignment: Text.AlignVCenter
+                elide: Text.ElideRight
                 visible: textArea.text.length > 0
                 readonly property bool savingToDisk: autoSaveTimer.running && currentTab && (currentTab.isTemporary || SettingsData.notepadAutoSave)
                 text: {

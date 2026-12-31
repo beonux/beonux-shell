@@ -168,6 +168,7 @@ class FormTests(unittest.TestCase):
         """A template begins with a heading of the second level."""
         self.assertEqual(form.faults(".github/a.md", "## What\n"), [])
         self.assertEqual([fault for _, fault in form.faults("a.md", "Text\n")], ["no title"])
+        self.assertEqual(form.faults("a.md", "## Two\n"), [(1, "a heading of level 2 after one of level 0"), (1, "no title")])
 
     def test_the_form_of_each_page_is_told_and_a_fault_ends_it(self):
         """Git says which pages there are, and `--except` leaves some out."""

@@ -85,7 +85,7 @@ def tables(prose: list[Line]) -> Iterator[Line]:
 
 def faults(name: str, text: str) -> list[Line]:
     """Everything that is wrong in one page, in its order. GitHub gives a template or the text of a release its title."""
-    titled = name.startswith(".github/")
+    titled = int(name.startswith(".github/"))
     prose, blocks = split(text)
     found = [(number, "a picture without words for it") for number, line in prose if SILENT.search(line)]
     found += [(number, "a block of code without its language") for number, language in blocks if not language]

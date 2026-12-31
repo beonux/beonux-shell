@@ -898,7 +898,18 @@
      property string closeTooltipText: ""
      // Only the button cluster, for a row the app shares with it; the caller gives the height and owns dragging.
      property bool buttonsOnly: false
-@@ -123,7 +124,7 @@
+@@ -66,7 +67,9 @@
+         id: titleColumn
+         width: root.centered ? Math.max(0, root.width - 2 * Math.max(root.edgeInset, root.buttonsReserve)) : Math.max(0, root.width - root.edgeInset - root.buttonsReserve)
+         x: root.centered ? (root.width - width) / 2 : (LayoutMirroring.enabled ? root.buttonsReserve : root.edgeInset)
+-        y: root.verticalPadding + Math.max(0, (Style.windowButtonSize - implicitHeight) / 2)
++        // The handle of the window is above it. Beside a button the title stays on the line of the button.
++        readonly property real belowHandle: root.controls !== null && !root.hasActions ? Style.spacingXS : 0
++        y: root.verticalPadding + Math.max(0, (Style.windowButtonSize - implicitHeight) / 2) + belowHandle
+         spacing: Style.spacingXS
+         visible: !root.compositorDecorated && !root.buttonsOnly
+
+@@ -123,7 +126,7 @@
 
          WindowButton {
              objectName: "minimizeWindow"
@@ -907,7 +918,7 @@
              iconName: "minimize"
              Accessible.name: I18n.tr("Minimize")
              onClicked: root.controls.tryMinimize()
-@@ -131,7 +132,7 @@
+@@ -131,7 +134,7 @@
 
          WindowButton {
              objectName: "maximizeWindow"

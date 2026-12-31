@@ -1,4 +1,5 @@
 # beonux shell 0.0.1 (unreleased)
+- The last line of Notepad fits a narrow window in every language, and the title of a window stands further from the handle above it.
 - The launcher finds what Beonux is made of: a line below the settings opens the list of all parts with the words that you typed.
 - Our own Go code has two more gates: no function gets harder to read, and the tests never reach less of it than before. CodeQL reads the Go and JavaScript code too.
 - The power menu says "Restart the desktop" for what restarts only the desktop. It had the name of the whole system there.
