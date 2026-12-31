@@ -15,7 +15,7 @@ function writer(mode, running = false) {
         Theme: { ceramic: tokens[mode] },
         StandardPaths: { ConfigLocation: 0, writableLocation: () => "/config" },
         Paths: { strip: path => path },
-        replaceFileCommand: (path, content) => JSON.stringify([path, content]),
+        replaceFileCommand: (path, content) => [path, content],
         writeColorProcess: { running, colorContent: "" }
     });
     vm.runInContext(found[0] + "\ngenerateNiriColorConfig();", scope);
@@ -25,7 +25,7 @@ function writer(mode, running = false) {
 test("the ring and the shadow of windows take the colours of the mode", () => {
     for (const mode of ["dark", "light"]) {
         const process = writer(mode).writeColorProcess;
-        const [path, content] = JSON.parse(process.command[2]);
+        const [path, content] = process.command;
         assert.equal(path, "/config/niri/dms/colors.kdl");
         assert.match(content, new RegExp(`overview \\{ backdrop-color "${tokens[mode].surface_page}"`));
         assert.match(content, new RegExp(`focus-ring \\{ active-color "${tokens[mode].window_ring}"`));

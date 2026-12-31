@@ -1499,7 +1499,7 @@ window-rule {
         if (!CompositorService.isNiri)
             return;
         const path = Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation)) + "/niri/dms/private.kdl";
-        Proc.runCommand("niri-write-private", ["sh", "-c", replaceFileCommand(path, privateRules.content)], (output, exitCode) => reportConfigWrite("private", path, exitCode, output));
+        Proc.runCommand("niri-write-private", replaceFileCommand(path, privateRules.content), (output, exitCode) => reportConfigWrite("private", path, exitCode, output));
     }
 
     property bool _dmsConfigFilesEnsured: false
@@ -1906,7 +1906,7 @@ window-rule {
         const path = Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation)) + "/niri/dms/colors.kdl";
         writeColorProcess.colorContent = content;
         writeColorProcess.colorPath = path;
-        writeColorProcess.command = ["sh", "-c", replaceFileCommand(path, content)];
+        writeColorProcess.command = replaceFileCommand(path, content);
         writeColorProcess.running = true;
     }
 

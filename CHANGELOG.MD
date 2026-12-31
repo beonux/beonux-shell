@@ -1,4 +1,5 @@
 # beonux shell 0.0.1 (unreleased)
+- Two files for the window manager are written again: what a shared screen leaves out, and the colours of windows. A test runs the real command now.
 - The chosen row of the launcher and the open tab of Notepad have a line around them. Their colour alone was too close to the ground.
 - Notepad keeps the words of an opened file that you have not saved, also after a restart. Before, they were only in memory. A tab in the background is shown, and asks, before it closes with such words.
 - A text file that is opened as the first thing after a start no longer takes the place of your notes in Notepad. Notes that lost their tab that way are back.
