@@ -1897,10 +1897,11 @@ window-rule {
     }
 
     // The ring and the shadow of windows, and the cards of the overview, follow light and dark. The colours are Beonux tokens.
+    // A shadow without the word "on" switches the shadow of every window off.
     function generateNiriColorConfig() {
         if (!CompositorService.isNiri || writeColorProcess.running)
             return;
-        const content = ["// Written by Beonux at every change between light and dark. Do not edit.", "layout {", `    focus-ring { active-color "${Theme.ceramic.window_ring}"; }`, `    shadow { color "${Theme.ceramic.window_shadow}"; }`, "}", `overview { backdrop-color "${Theme.ceramic.surface_page}"; }`].join("\n");
+        const content = ["// Written by Beonux at every change between light and dark. Do not edit.", "layout {", `    focus-ring { active-color "${Theme.ceramic.window_ring}"; }`, `    shadow { on; color "${Theme.ceramic.window_shadow}"; }`, "}", `overview { backdrop-color "${Theme.ceramic.surface_page}"; }`].join("\n");
         if (content === writeColorProcess.colorContent)
             return;
         const path = Paths.strip(StandardPaths.writableLocation(StandardPaths.ConfigLocation)) + "/niri/dms/colors.kdl";
