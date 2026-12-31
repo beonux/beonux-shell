@@ -1,4 +1,6 @@
 # beonux shell 0.0.1 (unreleased)
+- A release has a source that builds without a network, a finished program for two processors, and checksums. A recipe for
+  Arch Linux is in `pkg/`. Each change of them is tried in Arch, Debian and Fedora.
 - A printer that sends a broken answer gets a clear message. It ended the question with an internal error. Nine fuzz tests
   now read what printers, networks, themes and other apps send, on each change and every night.
 - The calculator under the clock says `≈` before a rounded answer. It copies the number without the sign.

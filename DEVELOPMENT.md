@@ -29,6 +29,7 @@ On macOS the checks need the GNU tools `find` and `sed` ahead of the system's ow
 | Go CI: FreeBSD | `cd core && GOOS=freebsd CGO_ENABLED=0 go build ./...` with the `GOFLAGS` of the workflow |
 | Fuzzing | `make fuzz SECONDS_EACH=20` |
 | Pre-commit: format, shellcheck, golangci-lint, index of settings | `prek run --all-files` |
+| Release: the files of a release, tried on Arch, Debian and Fedora | `scripts/release.sh source`, `program` and `sums`, then `scripts/try-package.sh` in a container |
 | Python lint | `ruff check .` |
 | No function gets harder to read | `python3 -I scripts/complexity_check.py` |
 | French | `beonux-i18n check` with the two files that [ci.yml](.github/workflows/ci.yml) names |

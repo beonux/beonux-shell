@@ -1,0 +1,178 @@
+# A signed tag makes a draft of a release, and the owner publishes it. Started by hand, or by a
+# change of these files, this is a trial: the same files, kept for a week with the
+# run, and nothing else. The owner looks at the draft and publishes it.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+    branches: ["night/**"]
+    paths: [".github/workflows/release.yml", "scripts/*.sh", "scripts/sbom.py", "pkg/**", "Makefile", "core/Makefile", "core/go.mod"]
+  pull_request:
+    paths: [".github/workflows/release.yml", "scripts/*.sh", "scripts/sbom.py", "pkg/**", "Makefile", "core/Makefile", "core/go.mod"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: The tag is right
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # to ask how the checks of this commit ended
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every file names the same version
+        run: |
+          version=$(cat quickshell/VERSION)
+          grep -qx "version: $version" CITATION.cff
+          grep -qx "pkgver=$version" pkg/arch/PKGBUILD
+          test "$(head -1 CHANGELOG.MD | cut -d" " -f1-4)" = "# beonux shell $version"
+      - name: The tag is signed and names that version, and all checks of its commit passed
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repository="repos/$GITHUB_REPOSITORY"
+          test "$GITHUB_REF_NAME" = "v$(cat quickshell/VERSION)"
+          tag=$(gh api "$repository/git/ref/tags/$GITHUB_REF_NAME" --jq 'select(.object.type == "tag").object.sha')
+          test "$(gh api "$repository/git/tags/$tag" --jq .verification.verified)" = true
+          runs=$(gh api "$repository/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&status=success" --jq .total_count)
+          test "$runs" -gt 0
+
+  source:
+    name: Source and list of files
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: core/go.mod
+          cache: false
+      - run: scripts/release.sh source
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-source
+          path: dist/
+          retention-days: 7
+
+  program:
+    name: The program (${{ matrix.system }})
+    needs: gate
+    strategy:
+      matrix:
+        system: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: core/go.mod
+          cache: false
+      - run: scripts/release.sh program
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ matrix.system }}
+          path: dist/
+          retention-days: 7
+
+  sums:
+    name: Checksums
+    needs: [source, program]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # to take the files of this run
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the files of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --pattern 'part-*' --dir parts && mkdir dist && mv parts/*/* dist/
+      - run: scripts/release.sh sums
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: dist/
+          retention-days: 7
+
+  packages:
+    name: Try it (${{ matrix.system }})
+    needs: sums
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Arch Linux, how: arch, image: "archlinux:base-devel@sha256:b24d40a3edadc14246e3a45f250e92e4f3b64a2ba56d0ba9af91e22e3f5f9dd8" }
+          - { system: Debian, how: archive, image: "debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979" }
+          - { system: Fedora, how: archive, image: "fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5" }
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read # to take the files of this run
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the files of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name release --dir dist
+      - name: Install, ask and take away
+        env:
+          HOW: ${{ matrix.how }}
+          IMAGE: ${{ matrix.image }}
+        run: |
+          docker run --rm -v "$PWD/dist:/dist:ro" -v "$PWD/scripts:/scripts:ro" "$IMAGE" \
+            /scripts/try-package.sh "$HOW" /dist "$(cat quickshell/VERSION)"
+
+  draft:
+    name: Draft of the release
+    if: github.ref_type == 'tag'
+    needs: [sums, packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the draft
+      actions: read # to take the files of this run
+      id-token: write # who built the files
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the files of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name release --dir dist
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/release.sh notes > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+            --title "beonux-shell ${GITHUB_REF_NAME#v} ($(cat quickshell/CODENAME))" --notes-file "$RUNNER_TEMP/notes.md" dist/*

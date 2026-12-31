@@ -4,7 +4,7 @@ Beonux needs no manual for a first day. This one is for when you want to know wh
 
 ## Find things
 
-Press **Super + Space** and type. The launcher finds apps, settings and open windows, and works out a sum. Return opens the first result, the arrow keys choose another.
+Press **Super + Space** and type. The launcher finds apps and settings, and your files when you allow it. Return opens the first result, the arrow keys choose another.
 
 ## Windows
 
@@ -23,7 +23,7 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 
 - The **b** on the left opens the launcher. The numbers beside it are your workspaces: a workspace is a desk of its own for one task.
 - The symbols on the right open the control centre: network, sound, brightness, light and dark. **Super + Alt + Space** does the same.
-- The clock opens the calendar, the weather, timers and a calculator.
+- The clock opens the calendar with your next events and alarms, the weather, and a small calculator.
 
 ## Messages, clipboard and pictures
 

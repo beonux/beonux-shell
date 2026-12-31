@@ -48,7 +48,8 @@ Each library, action and tool that we ask for ourselves, with the reason for it.
 | `actions/checkout` | Fetches the repository |
 | `actions/setup-go` | Installs the Go version of `core/go.mod` |
 | `actions/cache` | Keeps the Flatpak runtime that one test needs |
-| `actions/upload-artifact` | Keeps the input that broke a fuzz test |
+| `actions/upload-artifact` | Keeps the input that broke a fuzz test, and the files of a release |
+| `actions/attest-build-provenance` | States who built the files of a release. The owner approved it by name on 2026-12-30 |
 | `cachix/install-nix-action` | Tries the Nix package when it changes |
 | `github/codeql-action/analyze` | Looks for unsafe code |
 | `github/codeql-action/init` | The same |
