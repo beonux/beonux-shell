@@ -51,14 +51,14 @@ func For(scale int) *Lettering {
 }
 
 func newLettering(parsed *opentype.Font, scale int) *Lettering {
-	if parsed == nil {
-		return nil
+	var made *Lettering
+	if parsed != nil {
+		how := &opentype.FaceOptions{Size: float64(size * scale), DPI: 72, Hinting: font.HintingNone}
+		if face, err := opentype.NewFace(parsed, how); err == nil {
+			made = &Lettering{face}
+		}
 	}
-	face, err := opentype.NewFace(parsed, &opentype.FaceOptions{Size: float64(size * scale), DPI: 72, Hinting: font.HintingNone})
-	if err != nil {
-		return nil
-	}
-	return &Lettering{face}
+	return made
 }
 
 // Width is the room that a text needs.

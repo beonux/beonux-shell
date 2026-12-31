@@ -60,6 +60,35 @@ func TestOnlyRootSpeaksForUdev(t *testing.T) {
 	}
 }
 
+func TestAWholeMessageOfRootIsReadAndNoOther(t *testing.T) {
+	root, person := syscall.UnixCredentials(&syscall.Ucred{Pid: 1}), syscall.UnixCredentials(&syscall.Ucred{Pid: 1, Uid: 1000})
+	message := ueventMessage(backlightChange)
+	for _, tt := range []struct {
+		sender []byte
+		flags  int
+		want   error
+	}{{root, 0, nil}, {root, syscall.MSG_TRUNC, errTruncatedUevent}, {person, 0, errUntrustedUevent}, {person, syscall.MSG_TRUNC, errUntrustedUevent}} {
+		event, err := trustedUevent(message, tt.sender, tt.flags)
+		if !errors.Is(err, tt.want) || (event.action == "change") != (tt.want == nil) {
+			t.Errorf("flags %d: got %+v, %v, want %v", tt.flags, event, err, tt.want)
+		}
+	}
+}
+
+func TestWhatIsNoSocketHearsNothingOfUdev(t *testing.T) {
+	var pipe [2]int
+	if err := syscall.Pipe(pipe[:]); err != nil {
+		t.Fatal(err)
+	}
+	defer syscall.Close(pipe[1])
+	if socket, err := listenToUdev(pipe[0], udevRecvBufSize); socket != nil || !errors.Is(err, syscall.ENOTSOCK) {
+		t.Errorf("got %v, %v", socket, err)
+	}
+	if err := syscall.Close(pipe[0]); !errors.Is(err, syscall.EBADF) {
+		t.Errorf("it was left open: %v", err)
+	}
+}
+
 func TestTheSocketOfUdevOpensAndHoldsNothing(t *testing.T) {
 	socket, err := openUevents(udevRecvBufSize)
 	if err != nil {

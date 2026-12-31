@@ -284,6 +284,7 @@ coverage:
 .PHONY: go-gates
 go-gates:
 	python3 scripts/go_complexity.py
+	mkdir -p core/bin
 	cd core && go test -coverprofile=bin/coverage.out ./...
 	python3 scripts/go_coverage.py core/bin/coverage.out
 

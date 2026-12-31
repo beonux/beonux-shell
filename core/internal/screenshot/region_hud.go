@@ -29,15 +29,16 @@ func (r *RegionSelector) hudAt(x, y float64) string {
 	if bx < left || bx >= left+width || by < top || by >= top+height+hudMargin*scale {
 		return ""
 	}
-	// Each entry has half of the space on both of its sides.
+	// Each entry has half of the space on both of its sides, and the last one what is left.
 	end, items := left+hudPadX*scale, r.hudItems()
-	for _, item := range items {
+	last := len(items) - 1
+	for _, item := range items[:last] {
 		end += item.width(scale) + hudSpace*scale
 		if bx < end-hudSpace*scale/2 {
 			return item.act
 		}
 	}
-	return items[len(items)-1].act
+	return items[last].act
 }
 
 // hudPress notes a press on the bar. False when it is somewhere else.

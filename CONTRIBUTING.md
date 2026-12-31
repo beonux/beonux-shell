@@ -31,7 +31,7 @@ To contribute fork this repository, make your changes, and open a pull request.
 Clone with submodules — the shared widget library ([dux-qml-common](https://github.com/duxlabs-dev/dux-qml-common)) is vendored at `dux-qml-common/` and symlinked into `quickshell/DCommon`:
 
 ```bash
-git clone --branch feat/v0.0.1 --recurse-submodules https://github.com/beonux/beonux-shell.git
+git clone --recurse-submodules https://github.com/beonux/beonux-shell.git
 # or, in an existing clone:
 git submodule update --init
 ```
@@ -218,7 +218,7 @@ Strings inside `quickshell/DCommon/` are owned by the dux-qml-common repo but st
 
 1. Install the [Go Extension](https://code.visualstudio.com/docs/languages/go)
 2. Ensure code is formatted with `make fmt`
-3. Add appropriate test coverage and ensure tests pass with `make test`
+3. Add appropriate test coverage and ensure tests pass with `make test`. In a Go or Python file that is new here every statement has to run in a test. In a file of Dux Shell the tests may only reach more than before: `make go-gates` and `make coverage` check both
 4. Run `go mod tidy`
 5. Open pull request
 
@@ -255,4 +255,4 @@ Include screenshots/video if applicable in your pull request if applicable, to v
 
 ## Typography
 
-Bind editorial headings to the display role in Theme. Keep user font preferences, reading text and the vector wordmark separate. [Beonux typography standard](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/TYPOGRAPHY.md).
+Bind editorial headings to the display role in Theme. Keep user font preferences, reading text and the vector wordmark separate. [Beonux typography standard](https://github.com/beonux/beonux-core/blob/main/docs/TYPOGRAPHY.md).

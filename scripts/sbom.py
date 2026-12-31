@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic SPDX 2.3 JSON SBOM generator for `beonux/beonux-shell`."""
+"""Deterministic SPDX 2.3 JSON SBOM generator for `beonux/beonux-shell`.
+
+    scripts/sbom.py [--libraries] [--output FILE]   the files, and with --libraries the Go libraries inside `dms` too
+    scripts/sbom.py --verify                        write it twice, and compare
+"""
 
 from __future__ import annotations
 
@@ -10,10 +14,40 @@ import subprocess
 import sys
 from pathlib import Path
 
+import go_libraries
+
 SPDX_VERSION = "SPDX-2.3"
 SCHEMA_VERSION = "beonux.sbom.v1"
 REPO_NAME = "beonux-shell"
 NAMESPACE_BASE = "https://beonux.org/spdx"
+SHELL = "SPDXRef-Package-beonux-shell"
+
+
+def relation(first: str, kind: str, second: str) -> dict[str, str]:
+    """Who has to do with whom."""
+    return {"spdxElementId": first, "relationshipType": kind, "relatedSpdxElement": second}
+
+
+def with_libraries(doc: dict[str, object], root: Path) -> dict[str, object]:
+    """The same document with the program and the libraries inside it."""
+    libraries = go_libraries.packages(root / "core")
+    shell = {
+        "SPDXID": SHELL,
+        "name": REPO_NAME,
+        "versionInfo": (root / "quickshell/VERSION").read_text(encoding="utf-8").strip(),
+        "downloadLocation": f"git+https://github.com/beonux/{REPO_NAME}",
+        "filesAnalyzed": False,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": go_libraries.together(root, libraries),
+        "licenseComments": "REUSE.toml names the licence of each of our files.",
+        "copyrightText": "NOASSERTION",
+    }
+    needs = [relation(SHELL, "DEPENDS_ON", str(library["SPDXID"])) for library in libraries]
+    return {
+        **doc,
+        "packages": [shell, *libraries],
+        "relationships": [relation("SPDXRef-DOCUMENT", "DESCRIBES", SHELL), *needs],
+    }
 
 
 def list_tracked_files(root: Path) -> list[Path]:
@@ -108,7 +142,8 @@ def main(argv: list[str] | None = None) -> int:
             f"(files={count}, tree_sha256={digest[:16]}...)"
         )
         return 0
-    payload = serialize_spdx(build_spdx_document(root))
+    doc = build_spdx_document(root)
+    payload = serialize_spdx(with_libraries(doc, root) if "--libraries" in args else doc)
     if "--output" in args:
         out_path = Path(args[args.index("--output") + 1])
         out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -250,3 +250,22 @@ func TestRefreshTellsNoReleaseFromFailure(t *testing.T) {
 		}
 	}
 }
+
+func TestTheUpdaterOfBeonuxSaysWhoItIs(t *testing.T) {
+	if b := (beonuxBackend{}); b.DisplayName() != "Beonux" || !b.NeedsAuth() || b.RunsInTerminal() {
+		t.Errorf("got %q, a password: %v, a terminal: %v", b.DisplayName(), b.NeedsAuth(), b.RunsInTerminal())
+	}
+}
+
+func TestASourceThatCannotBeReadIsLeftOut(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "a.transfer"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if source := releaseSource(dir); source != "" {
+		t.Errorf("a folder gave %q", source)
+	}
+	if err := askSource(context.Background(), "http://%zz"); err == nil {
+		t.Error("an address that is none was asked")
+	}
+}

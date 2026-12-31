@@ -1,6 +1,6 @@
 # Decisions
 
-One page for each decision that shapes the shell: what the question was, what we chose, and what follows from it. Decisions on the whole of Beonux are in [beonux-core](https://github.com/beonux/beonux-core/tree/feat/v0.0.1/docs/adr).
+One page for each decision that shapes the shell: what the question was, what we chose, and what follows from it. Decisions on the whole of Beonux are in [beonux-core](https://github.com/beonux/beonux-core/tree/main/docs/adr).
 
 | Decision | State | Date |
 | :--- | :--- | :--- |

@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/fsnotify/fsnotify"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -40,4 +41,20 @@ func TestWithoutAFolderToWatchThePlaceIsStillTold(t *testing.T) {
 	client.link = filepath.Join(t.TempDir(), "missing", "localtime")
 	assert.Empty(t, client.Subscribe("one"))
 	client.Close()
+}
+
+func TestNobodyWaitsForSomeoneWhoLeft(t *testing.T) {
+	folder := t.TempDir()
+	client := newZoneClient()
+	client.link, client.table = filepath.Join(folder, "localtime"), filepath.Join(folder, "zone.tab")
+	require.NoError(t, os.WriteFile(client.table, []byte("FR\t+4852+00220\tEurope/Paris"), 0o600))
+	require.NoError(t, os.Symlink("/usr/share/zoneinfo/Europe/Paris", client.link))
+	full, stop := make(chan Location), make(chan struct{})
+	close(stop)
+	client.tell(full, stop)
+
+	watcher, err := fsnotify.NewWatcher()
+	require.NoError(t, err)
+	require.NoError(t, watcher.Close())
+	client.follow(watcher, full, make(chan struct{}))
 }

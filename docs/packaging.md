@@ -1,8 +1,10 @@
 # For those who package the shell
 
-This page is for the maintainers of a distribution. There is no release yet, and only [beonux-core](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/packages/beonux-shell/PKGBUILD) packages this shell.
+This page is for the maintainers of a distribution. There is no release yet, and only [beonux-core](https://github.com/beonux/beonux-core/blob/main/packages/beonux-shell/PKGBUILD) packages this shell.
 
 [`pkg/arch/PKGBUILD`](../pkg/arch/PKGBUILD) builds a package without a network. On GitHub each change of it is built, installed and removed in Arch Linux, and the finished program answers in Debian and Fedora. A window was seen only on Beonux.
+
+**Why no recipe for Debian and Fedora.** The shell runs in `dux-qt-runtime`, which is in the archive of neither (looked up on 2026-12-31). A package there would install and never start. So a release has the finished program for both processors, which is asked for its version, help, manual page and licences in containers of both. When a distribution has the runtime, `scripts/package.sh` is all that its recipe has to call.
 
 The folder `distro/` came with Dux Shell and builds *its* packages, not these. We keep it unchanged so that its changes still apply.
 
@@ -12,12 +14,12 @@ The folder `distro/` came with Dux Shell and builds *its* packages, not these. W
 
 | What | Licence | Can be left out |
 | :--- | :--- | :--- |
-| The library `go-udev` inside `dms` | GPL-3.0-only, so the finished program is too | no |
+| The 62 Go libraries inside `dms` | MIT, BSD, Apache-2.0, and FTL or GPL-2.0-or-later for FreeType | no |
 | Four sounds of the freedesktop theme | CC-BY-SA, GPL-2.0-or-later and GPL-2.0-only | yes, the shell is silent then |
 | Two sounds of Harmony 2, one symbol | CC-BY-SA-4.0 | yes |
 | Beonux Sans | OFL-1.1 | yes, with the package beonux-fonts |
 
-The mark of Beonux is not free to use: see [TRADEMARK.md of beonux-icons](https://github.com/beonux/beonux-icons/blob/feat/v0.0.1/TRADEMARK.md). A shell that you changed needs a name and a mark of its own.
+The mark of Beonux is not free to use: see [TRADEMARK.md of beonux-icons](https://github.com/beonux/beonux-icons/blob/main/TRADEMARK.md). A shell that you changed needs a name and a mark of its own.
 
 ## What it needs
 

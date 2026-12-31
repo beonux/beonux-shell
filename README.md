@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/beonux/beonux-shell/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-shell/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
   <a href="https://github.com/beonux/beonux-shell/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
-  <a href="docs/manual/README.md"><img src="https://img.shields.io/badge/docs-user%20manual-4466bb?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="docs/USER-MANUAL.md"><img src="https://img.shields.io/badge/docs-user%20manual-4466bb?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-shell"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-shell?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/19074"><img src="https://img.shields.io/cii/percentage/19074?style=for-the-badge&amp;label=OpenSSF%20Best%20Practices&amp;logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20and%20others-blue.svg?style=for-the-badge" alt="License: MIT and others, see License" height="28" /></a>
@@ -70,7 +70,7 @@ The easiest way to use this shell is Beonux itself, which has it from the first 
 To build it on Linux, get the [requirements](#requirements) and run this as a regular user:
 
 ```sh
-git clone --branch feat/v0.0.1 --recurse-submodules https://github.com/beonux/beonux-shell.git
+git clone --recurse-submodules https://github.com/beonux/beonux-shell.git
 cd beonux-shell
 make fetch
 make check
@@ -105,7 +105,7 @@ Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIM
 
 ## Quick Start
 
-**On a Beonux desktop**, start with two windows. Press **Super + Return** for Terminal, then **Super + Alt + E** for Files. The new window opens beside the first. Use **Super + Alt + ←** and **Super + Alt + →** to move between them. Your terminal stays the size you left it. These shortcuts come from the [configuration of beonux-core](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl). On most PC keyboards, Super is the Windows key.
+**On a Beonux desktop**, start with two windows. Press **Super + Return** for Terminal, then **Super + Alt + E** for Files. The new window opens beside the first. Use **Super + Alt + ←** and **Super + Alt + →** to move between them. Your terminal stays the size you left it. These shortcuts come from the [configuration of beonux-core](https://github.com/beonux/beonux-core/blob/main/mkosi.extra/usr/share/beonux/niri/config.kdl). On most PC keyboards, Super is the Windows key.
 
 **Trying the shell from source?** Open a terminal in a test session of a window manager that it knows, such as beonux-makiniri, with no other shell running. From the checkout, run
 
@@ -313,7 +313,7 @@ The shell locks the screen, shows messages and keeps the clipboard. The [threat 
 
 ## Documentation
 
-- Use it: [the manual](docs/manual/README.md), [when something is wrong](docs/RUNBOOK.md), [coming from another version](docs/MIGRATION.md)
+- Use it: [the manual](docs/USER-MANUAL.md), [when something is wrong](docs/RUNBOOK.md), [coming from another version](docs/MIGRATION.md)
 - Change it: [how it is built](docs/ARCHITECTURE.md), [the decisions](docs/adr/README.md), [development](DEVELOPMENT.md)
 - Package it: [packaging](docs/packaging.md), [dependencies](docs/DEPENDENCIES.md)
 - [Changelog](CHANGELOG.MD), [the README of Dux Shell](UPSTREAM.md) and the [standards](https://github.com/sebastienrousseau/standards) we follow
@@ -332,6 +332,6 @@ Version 0.0.1 is a preview. Settings, IPC targets and toolchain requirements may
 
 - What comes from Dux Shell, and our changes to those files: [MIT](LICENSE), by Avenge Media LLC.
 - What we wrote ourselves: [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), as you prefer.
-- The finished program holds the library `go-udev`, so as a whole it is under the GPL-3.0.
+- The finished program holds 62 Go libraries, all under free licences. The list of parts beside a release names each one.
 - A few sounds and symbols have licences of their own.
 - The symbols and the mark of Beonux follow the [licence of beonux-icons](https://github.com/beonux/beonux-icons/blob/main/LICENSE).

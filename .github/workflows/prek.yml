@@ -33,7 +33,7 @@ jobs:
 
       - name: Download Go modules
         working-directory: core
-        run: for attempt in 1 2 3; do go mod download && exit 0; sleep 15; done; exit 1
+        run: for _ in 1 2 3; do go mod download && exit 0; sleep 15; done; exit 1
 
       - name: run pre-commit hooks
         uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87 # v3.1.3

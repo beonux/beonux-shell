@@ -1,4 +1,20 @@
 # beonux shell 0.0.1 (unreleased)
+
+## Highlights
+
+* **One field finds it all**: apps, settings and, if you allow it, your files. Every part that Beonux is made of is there too.
+* **Private while you share**: messages, the clipboard and password windows stay out of a shared screen, and you still see them.
+* **The day under the clock**: your next events, the time in other cities, the weather and a small calculator.
+* **Sharp on every screen**: every symbol of the interface is a vector drawing, in light and dark.
+
+## Changes
+
+- The pages said that a library puts the finished program under the GPL-3.0. That library left on 29 December; the pages are right now.
+- A release names the 62 Go libraries inside the program with their licences, in SPDX and in CycloneDX. Its text has the
+  same four parts as in every other repository of Beonux.
+- Every statement of the Go files that we wrote runs in a test, and a check keeps it so. The rest is Dux Shell's; there the
+  tests may only reach more than before.
+- The manual is one page, `docs/USER-MANUAL.md`, with steps for people who come from Windows, macOS or another Linux.
 - The last line of Notepad fits a narrow window in every language, and the title of a window stands further from the handle above it.
 - The launcher finds what Beonux is made of: a line below the settings opens the list of all parts with the words that you typed.
 - Our own Go code has two more gates: no function gets harder to read, and the tests never reach less of it than before. CodeQL reads the Go and JavaScript code too.

@@ -36,12 +36,15 @@ type uevent struct {
 // openUevents listens to udev. The kernel keeps up to `room` bytes of messages that nobody has read yet.
 func openUevents(room int) (*os.File, error) {
 	fd, err := syscall.Socket(syscall.AF_NETLINK, syscall.SOCK_RAW|syscall.SOCK_CLOEXEC|syscall.SOCK_NONBLOCK, syscall.NETLINK_KOBJECT_UEVENT)
-	if err != nil {
-		return nil, err
-	}
+	socket, refused := listenToUdev(fd, room)
+	return socket, errors.Join(err, refused)
+}
+
+// listenToUdev takes the messages of udev from this socket, or closes it.
+func listenToUdev(fd, room int) (*os.File, error) {
 	// Without the right to a large room the kernel gives a smaller one. A burst that does not fit is noticed.
 	_ = syscall.SetsockoptInt(fd, syscall.SOL_SOCKET, syscall.SO_RCVBUF, room)
-	err = errors.Join(
+	err := errors.Join(
 		syscall.SetsockoptInt(fd, syscall.SOL_SOCKET, syscall.SO_PASSCRED, 1),
 		syscall.Bind(fd, &syscall.SockaddrNetlink{Family: syscall.AF_NETLINK, Groups: udevGroup}),
 	)
@@ -56,15 +59,21 @@ func openUevents(room int) (*os.File, error) {
 func readUevent(fd int, room []byte) (uevent, error) {
 	oob := make([]byte, syscall.CmsgSpace(syscall.SizeofUcred))
 	n, oobn, flags, _, err := syscall.Recvmsg(fd, room, oob, syscall.MSG_DONTWAIT)
-	switch {
-	case err != nil:
+	if err != nil {
 		return uevent{}, err
-	case !isFromRoot(oob[:oobn]):
+	}
+	return trustedUevent(room[:n], oob[:oobn], flags)
+}
+
+// trustedUevent reads a message when root sent it and all of it arrived.
+func trustedUevent(message, oob []byte, flags int) (uevent, error) {
+	switch {
+	case !isFromRoot(oob):
 		return uevent{}, errUntrustedUevent
 	case flags&syscall.MSG_TRUNC != 0:
 		return uevent{}, errTruncatedUevent
 	}
-	return parseUevent(room[:n])
+	return parseUevent(message)
 }
 
 // isFromRoot tells whether the kernel vouches for a sender that is root, as udev is.

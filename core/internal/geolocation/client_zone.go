@@ -74,14 +74,13 @@ func (c *ZoneClient) Location() (Location, error) {
 // The link itself is replaced, so its folder is watched.
 func watchFolder(folder string) (*fsnotify.Watcher, error) {
 	watcher, err := fsnotify.NewWatcher()
-	if err != nil {
-		return nil, err
-	}
-	if err := watcher.Add(folder); err != nil {
+	if err == nil {
+		if err = watcher.Add(folder); err == nil {
+			return watcher, nil
+		}
 		watcher.Close()
-		return nil, err
 	}
-	return watcher, nil
+	return nil, err
 }
 
 func (c *ZoneClient) follow(watcher *fsnotify.Watcher, ch chan Location, stop chan struct{}) {

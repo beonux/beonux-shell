@@ -7,7 +7,8 @@
 #   scripts/release.sh source     everything that the build needs, so that it works without a network
 #   scripts/release.sh program    what `make install` puts on a computer, for this processor
 #   scripts/release.sh sums       the checksums, and the recipe for Arch with the right one
-#   scripts/release.sh notes      prints what the changelog says
+#   scripts/release.sh notes      prints the text beside the files; behind it the file with what GitHub says about the
+#                                 merged changes, or nothing for a trial
 #
 # The same commit gives the same archives: names, owners and times in them are fixed.
 set -euo pipefail
@@ -38,7 +39,8 @@ source)
     (cd "$tree/core" && GOWORK=off go mod vendor)
     git rev-parse HEAD > "$tree/COMMIT"
     pack "$name-$version.tar.gz" "$work" "$name-$version"
-    python3 scripts/sbom.py --output "dist/$name-$version.spdx.json"
+    python3 scripts/sbom.py --libraries --output "dist/$name-$version.spdx.json"
+    python3 -I scripts/cyclonedx.py "$name" "$version" < "dist/$name-$version.spdx.json" > "dist/$name-$version.cdx.json"
     ;;
 program)
     stage=$(mktemp -d)
@@ -54,7 +56,7 @@ sums)
     cat dist/SHA256SUMS
     ;;
 notes)
-    awk '/^# / && ++head == 2 { exit } /^## / { exit } !/^# /' CHANGELOG.MD
+    python3 -I scripts/release_text.py "$version" "${@:2}"
     ;;
 *)
     echo "release.sh: source, program, sums or notes" >&2

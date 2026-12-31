@@ -39,6 +39,20 @@ func tapHUD(t *testing.T, r *RegionSelector, os *OutputSurface, act string) {
 	r.handleTouchUp(1)
 }
 
+func TestWithoutAScreenThereIsNoBar(t *testing.T) {
+	if act := (&RegionSelector{}).hudAt(640, 760); act != "" {
+		t.Errorf("got %q", act)
+	}
+}
+
+func TestTheBarIsAwayWhileAFrameIsDrawn(t *testing.T) {
+	r, _ := hudSelector()
+	r.selection.dragging = true
+	if act := r.hudAt(640, 760); act != "" {
+		t.Errorf("got %q", act)
+	}
+}
+
 func TestTheBarIsHighEnoughForAFinger(t *testing.T) {
 	r, _ := hudSelector()
 	high := 0

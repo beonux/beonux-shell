@@ -36,6 +36,23 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 
 When you share your screen, the others see no message, nothing from the clipboard and no password window. You still see them.
 
+## When you come from another system
+
+| You are used to | In Beonux |
+| :--- | :--- |
+| Windows: the Start menu | Super + Space, or the **b** at the top left |
+| Windows: Control + C to copy | It works as before. Super + C does the same |
+| Windows: Alt + Tab | Super + Tab shows all windows. Choose one with the arrow keys, a click or a tap |
+| Windows: the buttons to close and minimise | Super + Q closes, Super + M puts the window into the dock. Or use the small bar at the top of the window |
+| macOS: Command + Space, Command + C, Command + Q | The same keys do the same. Command + Q closes the window |
+| macOS: Mission Control | Super + Tab, or the lower left corner of the screen |
+| macOS: the menu bar of an app | The menus are in the window of the app |
+| GNOME or KDE: windows that lie over each other | Windows stand in a row, side by side. Super + Alt + Enter lets one float over the others |
+| GNOME: the shell's extensions | They do not run here. Plugins of Dux Shell do |
+| Dux Shell | Your settings stay: see [coming from another version](MIGRATION.md) |
+
+**The first five minutes.** Open two apps from the launcher. Go from one to the other with Super + Alt + ← and →. Press Super + Tab to see both, and Super + Q to close one. That is all you need to work.
+
 ## Lock, sleep and turn off
 
 **Super + Escape** locks the screen. **Super + Shift + Q** shows the choices for sleep, restart and turning off. The screen locks before the computer sleeps, and by itself after a while without a touch.
@@ -44,4 +61,4 @@ When you share your screen, the others see no message, nothing from the clipboar
 
 Open **System Settings** from the launcher and type what you want to change. Light and dark can follow the sun where you are.
 
-Something does not work? See [when something is wrong](../RUNBOOK.md).
+Something does not work? See [when something is wrong](RUNBOOK.md).
