@@ -9,6 +9,8 @@
 
 ## Changes
 
+- A question of its own when an agent wants to use one of the tools that you gave it: the name of the tool, what it is
+  given, and Don't Allow, Allow Once or Allow Until It Closes. It works with the pointer, a finger and the keyboard.
 - The French quotes of The Wiser One were read by the owner. Eighteen have better words, and no line begins with a
   lone colon.
 - When an alarm or a timer rings while the screen is locked, the lock screen says which one and has its two buttons. It

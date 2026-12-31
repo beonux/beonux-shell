@@ -756,6 +756,13 @@
     "comment": "question about an agent, %1 is its name"
   },
   {
+    "term": "%1 wants to use a tool",
+    "translation": "",
+    "context": "%1 wants to use a tool",
+    "reference": "",
+    "comment": "question about a tool, %1 is the name of an agent"
+  },
+  {
     "term": "%1 wants to use your computer",
     "translation": "",
     "context": "%1 wants to use your computer",
@@ -1918,6 +1925,13 @@
     "comment": ""
   },
   {
+    "term": "Allow Once",
+    "translation": "",
+    "context": "Allow Once",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Allow TLS 1.0 and 1.1",
     "translation": "",
     "context": "Allow TLS 1.0 and 1.1",
@@ -1928,6 +1942,13 @@
     "term": "Allow This Window",
     "translation": "",
     "context": "Allow This Window",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Allow Until It Closes",
+    "translation": "",
+    "context": "Allow Until It Closes",
     "reference": "",
     "comment": ""
   },
@@ -21910,6 +21931,13 @@
     "comment": ""
   },
   {
+    "term": "Scroll to see the rest",
+    "translation": "",
+    "context": "Scroll to see the rest",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Scroll wheel",
     "translation": "",
     "context": "Scroll wheel",
@@ -26894,6 +26922,13 @@
     "comment": ""
   },
   {
+    "term": "Until it closes, the agent may then use this tool as often as it likes, also for other things.",
+    "translation": "",
+    "context": "Until it closes, the agent may then use this tool as often as it likes, also for other things.",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Until tomorrow, 8:00 AM",
     "translation": "",
     "context": "Until tomorrow, 8:00 AM",
@@ -29230,5 +29265,12 @@
     "context": "updated",
     "reference": "",
     "comment": "adjective, lowercase plugin badge, recently updated"
+  },
+  {
+    "term": "“%1” from “%2”",
+    "translation": "",
+    "context": "“%1” from “%2”",
+    "reference": "",
+    "comment": "question about a tool, %1 is its name, %2 the program that has it"
   }
 ]

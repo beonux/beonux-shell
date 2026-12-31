@@ -976,6 +976,15 @@
     ]
   },
   {
+    "term": "%1 wants to use a tool",
+    "context": "%1 wants to use a tool",
+    "reference": "Modules/Agent/ToolQuestion.qml:78",
+    "comment": "question about a tool, %1 is the name of an agent",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "%1 wants to use your computer",
     "context": "%1 wants to use your computer",
     "reference": "Modules/Agent/AgentQuestion.qml:80",
@@ -2488,6 +2497,15 @@
     ]
   },
   {
+    "term": "Allow Once",
+    "context": "Allow Once",
+    "reference": "Modules/Agent/ToolQuestion.qml:160",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Allow TLS 1.0 and 1.1",
     "context": "Allow TLS 1.0 and 1.1",
     "reference": "Modules/Network/EnterpriseAuthForm.qml:432",
@@ -2500,6 +2518,15 @@
     "term": "Allow This Window",
     "context": "Allow This Window",
     "reference": "Modules/Agent/AgentQuestion.qml:136",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Allow Until It Closes",
+    "context": "Allow Until It Closes",
+    "reference": "Modules/Agent/ToolQuestion.qml:150",
     "comment": "",
     "tags": [
       "shell"
@@ -3589,7 +3616,7 @@
   {
     "term": "Authentication",
     "context": "Authentication",
-    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1494, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
+    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1499, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
     "comment": "noun, polkit dialog title and settings section title",
     "tags": [
       "settings",
@@ -7386,7 +7413,7 @@
   {
     "term": "Config validation failed",
     "context": "Config validation failed",
-    "reference": "Services/NiriService.qml:140, Modules/Settings/LockScreenTab.qml:245, Modules/Settings/LockScreenTab.qml:250, Modules/Settings/LockScreenTab.qml:285, Modules/Settings/LockScreenTab.qml:290, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1608, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1616",
+    "reference": "Services/NiriService.qml:142, Modules/Settings/LockScreenTab.qml:245, Modules/Settings/LockScreenTab.qml:250, Modules/Settings/LockScreenTab.qml:285, Modules/Settings/LockScreenTab.qml:290, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1608, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1616",
     "comment": "",
     "tags": [
       "settings",
@@ -10332,7 +10359,7 @@
   {
     "term": "Don't Allow",
     "context": "Don't Allow",
-    "reference": "Modules/Agent/AgentQuestion.qml:149",
+    "reference": "Modules/Agent/AgentQuestion.qml:149, Modules/Agent/ToolQuestion.qml:172",
     "comment": "",
     "tags": [
       "shell"
@@ -22170,7 +22197,7 @@
   {
     "term": "Notepad",
     "context": "Notepad",
-    "reference": "DMSShell.qml:1059, Common/BarWidgetCatalog.qml:185, Services/AppSearchService.qml:214, Modules/Settings/DisplayWidgetsTab.qml:46, Modules/Notepad/NotepadPopoutWindow.qml:26, Modules/Notepad/NotepadPopoutWindow.qml:60",
+    "reference": "DMSShell.qml:1068, Common/BarWidgetCatalog.qml:185, Services/AppSearchService.qml:214, Modules/Settings/DisplayWidgetsTab.qml:46, Modules/Notepad/NotepadPopoutWindow.qml:26, Modules/Notepad/NotepadPopoutWindow.qml:60",
     "comment": "Notepad",
     "tags": [
       "settings",
@@ -28535,6 +28562,15 @@
     ]
   },
   {
+    "term": "Scroll to see the rest",
+    "context": "Scroll to see the rest",
+    "reference": "Modules/Agent/ToolQuestion.qml:128",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Scroll wheel",
     "context": "Scroll wheel",
     "reference": "Modules/Settings/DBarTab.qml:556, Modules/Settings/BarWidgetOptions/MusicOptions.qml:172, Modules/Settings/BarWidgetOptions/WorkspaceSwitcherOptions.qml:225, Modules/Settings/BarWidgetOptions/RunningAppsOptions.qml:50, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:75, Modules/Settings/BarWidgetOptions/ControlCenterOptions.qml:132",
@@ -33273,7 +33309,7 @@
   {
     "term": "The window settings have an error",
     "context": "The window settings have an error",
-    "reference": "Services/NiriService.qml:255",
+    "reference": "Services/NiriService.qml:257",
     "comment": "",
     "tags": [
       "shell"
@@ -35020,6 +35056,15 @@
     "term": "Until I turn it off",
     "context": "Until I turn it off",
     "reference": "Modules/Notifications/DndPresets.qml:10, Modules/Notifications/DndPresets.qml:38, Modules/ControlCenter/Details/DoNotDisturbDetail.qml:41, Modules/ControlCenter/Details/IdleInhibitorDetail.qml:41, Modules/ControlCenter/Widgets/CcDurationActions.qml:8, Modules/DBar/Widgets/IdleInhibitPresets.qml:43",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Until it closes, the agent may then use this tool as often as it likes, also for other things.",
+    "context": "Until it closes, the agent may then use this tool as often as it likes, also for other things.",
+    "reference": "Modules/Agent/ToolQuestion.qml:136",
     "comment": "",
     "tags": [
       "shell"
@@ -36881,7 +36926,7 @@
   {
     "term": "Window settings reloaded",
     "context": "Window settings reloaded",
-    "reference": "Services/NiriService.qml:867",
+    "reference": "Services/NiriService.qml:872",
     "comment": "",
     "tags": [
       "shell"
@@ -38065,6 +38110,15 @@
     "context": "updated",
     "reference": "Services/PluginService.qml:1500",
     "comment": "adjective, lowercase plugin badge, recently updated",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "“%1” from “%2”",
+    "context": "“%1” from “%2”",
+    "reference": "Modules/Agent/ToolQuestion.qml:88",
+    "comment": "question about a tool, %1 is its name, %2 the program that has it",
     "tags": [
       "shell"
     ]

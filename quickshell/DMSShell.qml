@@ -441,6 +441,15 @@ Item {
         }
     }
 
+    LazyLoader {
+        active: NiriService.toolQuestion !== null
+
+        component: ToolQuestion {
+            // The loader ends a moment after the question does.
+            question: NiriService.toolQuestion ?? ({ serial: 0, server: "", agent: "", tool: "", about: "" })
+        }
+    }
+
     Variants {
         model: Agent.there(NiriService.agent) ? Quickshell.screens : []
 

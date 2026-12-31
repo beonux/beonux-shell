@@ -47,6 +47,8 @@ Singleton {
 
     // The agent that asks to see the desktop or sees it, and how that stands; null when there is none.
     property var agent: null
+    // The call of a tool that waits for the person's answer; null when there is none.
+    property var toolQuestion: null
 
     // The app that keeps the screen awake, such as one that plays a film; empty when none does. The person's own switch
     // is another matter: it stays as they left it, also when the film ends or the app crashes.
@@ -553,6 +555,9 @@ Singleton {
             break;
         case 'BeonuxAgentChanged':
             agent = event.BeonuxAgentChanged.agent;
+            break;
+        case 'BeonuxToolChanged':
+            toolQuestion = event.BeonuxToolChanged.question;
             break;
         case 'BeonuxAwake':
             awakeApp = event.BeonuxAwake.app ?? "";

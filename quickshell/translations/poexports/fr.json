@@ -809,11 +809,17 @@
   "Allow Looking": {
     "Allow Looking": "Autoriser à voir"
   },
+  "Allow Once": {
+    "Allow Once": "Autoriser une fois"
+  },
   "Allow TLS 1.0 and 1.1": {
     "Allow TLS 1.0 and 1.1": "Autoriser TLS 1.0 et 1.1"
   },
   "Allow This Window": {
     "Allow This Window": "Autoriser cette fenêtre"
+  },
+  "Allow Until It Closes": {
+    "Allow Until It Closes": "Jusqu’à la fermeture"
   },
   "Allow Use": {
     "Allow Use": "Autoriser l’utilisation"
@@ -9420,6 +9426,9 @@
   "Scroll speed": {
     "Scroll speed": "Vitesse de défilement"
   },
+  "Scroll to see the rest": {
+    "Scroll to see the rest": "Faites défiler pour voir la suite"
+  },
   "Scroll wheel": {
     "Scroll wheel": "Molette"
   },
@@ -11535,6 +11544,9 @@
   "Until I turn it off": {
     "Until I turn it off": "Jusqu’à ce que je le désactive"
   },
+  "Until it closes, the agent may then use this tool as often as it likes, also for other things.": {
+    "Until it closes, the agent may then use this tool as often as it likes, also for other things.": "L’agent pourra alors utiliser cet outil autant qu’il veut, aussi pour autre chose, jusqu’à sa fermeture."
+  },
   "Until tomorrow, 8:00 AM": {
     "Until tomorrow, 8:00 AM": "Jusqu’à demain, 8 h 00"
   },
@@ -12605,6 +12617,12 @@
   },
   "px": {
     "px": "px"
+  },
+  "question about a tool, %1 is its name, %2 the program that has it": {
+    "“%1” from “%2”": "« %1 » de « %2 »"
+  },
+  "question about a tool, %1 is the name of an agent": {
+    "%1 wants to use a tool": "%1 souhaite utiliser un outil"
   },
   "question about an agent, %1 is its name": {
     "%1 wants to see your screen": "%1 souhaite voir votre écran",
