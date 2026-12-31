@@ -15,7 +15,7 @@ if re.findall(r"^## (.+)$", readme, re.M) != expected:
     raise SystemExit("README headings differ from README-TEMPLATE.md")
 if re.search(r"{{[A-Z_0-9]+}}", readme):
     raise SystemExit("Unresolved README template variable")
-for section in ("Repository Structure", "See it in Action", "Installation"):
+for section in ("Repository Structure", "See it in Action", "Put it on your system"):
     if f"### {section}\n" not in readme:
         raise SystemExit(f"Missing shell guide section {section}")
 for title in expected[1:]:

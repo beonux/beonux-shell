@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="#repository-structure">Repository Structure</a> · <a href="#see-it-in-action">See it in Action</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a>
+  <a href="#repository-structure">Repository structure</a> · <a href="#see-it-in-action">See it in action</a> · <a href="#install">Install</a> · <a href="#quick-start">Quick start</a>
 </p>
 
 ---
@@ -34,7 +34,7 @@
 
 **Getting started**
 
-- [Install](#install): try it with Beonux, or build it. [Installation](#installation) puts it on a system.
+- [Install](#install): try it with Beonux, or build it and [put it on your system](#put-it-on-your-system).
 - [Requirements](#requirements) lists the Linux and Qt dependencies.
 - [Quick Start](#quick-start) launches a test session.
 
@@ -79,9 +79,9 @@ make build
 
 The program is then `core/bin/dms`, with the interface inside. It keeps the name that Dux Shell gave it, so shortcuts and plugins go on working.
 
-### Installation
+### Put it on your system
 
-[Quick Start](#quick-start) tries it without installing anything. To put it on the system, in place of Dux Shell:
+[Quick Start](#quick-start) tries it without installing anything. To use it on your system, in place of Dux Shell:
 
 ```sh
 sudo make install PREFIX=/usr/local
@@ -105,7 +105,7 @@ Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIM
 
 ## Quick Start
 
-**On a Beonux desktop**, start with two windows. Press **Super + Return** for Terminal, then **Super + Alt + E** for Files. The new window opens beside the first. Use **Super + Alt + ←** and **Super + Alt + →** to move between them. Your terminal stays the size you left it. These shortcuts come from the [configuration of beonux-core](https://github.com/beonux/beonux-core/blob/main/mkosi.extra/usr/share/beonux/niri/config.kdl). On most PC keyboards, Super is the Windows key.
+**On a Beonux desktop**, start with two windows. Press **Super + Enter** for Terminal, then **Super + Alt + E** for Files. The new window opens beside the first. Use **Super + Alt + ←** and **Super + Alt + →** to move between them. Your terminal stays the size you left it. These shortcuts come from the [configuration of beonux-core](https://github.com/beonux/beonux-core/blob/main/mkosi.extra/usr/share/beonux/niri/config.kdl). On most PC keyboards, Super is the Windows key.
 
 **Trying the shell from source?** Open a terminal in a test session of a window manager that it knows, such as beonux-makiniri, with no other shell running. From the checkout, run
 
@@ -119,7 +119,7 @@ Select **b** at the left of the bar to find an app. Choose a numbered workspace 
 
 ## The Beonux shell ecosystem
 
-The window manager, beonux-makiniri, arranges the windows. This repository draws the controls around them. A reviewed snapshot of [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) provides the services behind those controls.
+The window manager, beonux-makiniri, arranges the windows. This repository draws the controls around them. A reviewed snapshot of [Dux Shell](https://github.com/duxlabs-dev/dux-shell) provides the services behind those controls.
 
 Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, or read the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) to try it on your computer.
 
@@ -203,7 +203,7 @@ These defaults apply to new profiles at the reviewed [upstream revision](upstrea
 | Project | Bar centre | Clock | Comfortable dock icon size |
 | :--- | :---: | :---: | :---: |
 | **Beonux shell** | Empty | Right | 44 px |
-| Dux Modular Shell | Music, clock and weather | Centre | 42 px |
+| Dux Shell | Music, clock and weather | Centre | 42 px |
 
 See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
 

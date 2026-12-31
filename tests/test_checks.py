@@ -90,7 +90,7 @@ class TestChecks(unittest.TestCase):
         for old, new, words in (
             ("## Install", "## Setup", "headings differ"),
             (r"\Z", "{{NAME}}", "Unresolved"),
-            ("### Installation", "### Setup", "Missing shell guide section Installation"),
+            ("### Put it on your system", "### Setup", "Missing shell guide section Put it on your system"),
             (r"\]\(#license\)", "](#licence)", "Missing contents entry for License"),
             (r"\Z", "[a](nowhere.md)", "Missing README target nowhere.md"),
             (r"\Z", "<img  >", "Missing alternative text"),
