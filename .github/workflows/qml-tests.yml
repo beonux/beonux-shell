@@ -11,6 +11,11 @@ on:
       - "Makefile"
       - "core/Makefile"
       - "scripts/shell-test-excludes.txt"
+      - "scripts/build.py"
+      - "scripts/load_shell.py"
+      - "overlay/**"
+      - "theme/**"
+      - "*.lock"
       - "flake.nix"
       - ".pre-commit-config.yaml"
       - ".github/workflows/qml-tests.yml"
@@ -26,6 +31,11 @@ on:
       - "Makefile"
       - "core/Makefile"
       - "scripts/shell-test-excludes.txt"
+      - "scripts/build.py"
+      - "scripts/load_shell.py"
+      - "overlay/**"
+      - "theme/**"
+      - "*.lock"
       - "flake.nix"
       - ".pre-commit-config.yaml"
       - ".github/workflows/qml-tests.yml"
@@ -66,3 +76,21 @@ jobs:
           GIT_CONFIG_COUNT: "1"
           GIT_CONFIG_KEY_0: safe.directory
           GIT_CONFIG_VALUE_0: ${{ github.workspace }}
+
+  # A file that Qt refuses takes away all that uses it, and no other test sees that before the image is built.
+  load-shell:
+    name: Qt loads every file
+    runs-on: ubuntu-latest
+    container: ghcr.io/archlinux/archlinux:base
+    timeout-minutes: 10
+    steps:
+      - name: Install Quickshell and a screen without a monitor
+        run: |
+          pacman-key --init
+          pacman -Syu --noconfirm --needed git make python quickshell qt6-declarative qt6-multimedia ttf-dejavu xorg-server-xvfb
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: git config --global --add safe.directory '*'
+      - run: make fetch
+      - run: make load-shell

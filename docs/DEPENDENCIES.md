@@ -65,6 +65,7 @@ Each library, action and tool that we ask for ourselves, with the reason for it.
 - **dux-qml-common** and **dux-qt-runtime**, two submodules by the same authors: the shared controls, and Qt with what the interface needs.
 - **beonux-icons**, ours, at the revision in `icons.lock`.
 - **rust-code-analysis-cli** measures how hard a function is to read, and **govulncheck** looks for known faults. CI installs both at a fixed version.
+- **Xvfb**, a screen without a monitor, lets Qt load every file of the shell in a test. It and Quickshell come from Arch Linux.
 - The hooks of **pre-commit-hooks**, at the version in `.pre-commit-config.yaml`.
 
 ## What left

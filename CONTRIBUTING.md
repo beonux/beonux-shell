@@ -1,6 +1,6 @@
 # Contributing
 
-Use one signed and signed-off feature branch per version, starting with `feat/v0.0.1`. Run `make fetch`, `make check` and `make test-qml` before opening one PR to main.
+Use one signed and signed-off feature branch per version, starting with `feat/v0.0.1`. Run `make fetch`, `make check`, `make test-qml` and, on Linux, `make load-shell` before opening one PR to main.
 
 ## Reconciling upstream
 

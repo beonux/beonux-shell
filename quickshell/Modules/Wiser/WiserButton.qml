@@ -10,7 +10,7 @@ PluginComponent {
 
     readonly property bool timing: BreakReminderService.phase === "work" || BreakReminderService.phase === "warning" || BreakReminderService.phase === "paused"
     readonly property bool soon: timing && BreakReminderService.minutesLeft <= 1
-    readonly property string left: !timing ? "" : (soon ? I18n.tr("Break in 1 min") : I18n.tr("%1 min").arg(BreakReminderService.minutesLeft))
+    readonly property string timeLeft: !timing ? "" : (soon ? I18n.tr("Break in 1 min") : I18n.tr("%1 min").arg(BreakReminderService.minutesLeft))
     readonly property color tint: soon ? Theme.widgetActiveTextColor : Theme.widgetTextColor
 
     pluginId: "dailyQuote"
@@ -19,7 +19,7 @@ PluginComponent {
     popoutPadding: 0
 
     Accessible.role: Accessible.Button
-    Accessible.name: timing ? DailyQuoteService.author + ", " + left : DailyQuoteService.author
+    Accessible.name: timing ? DailyQuoteService.author + ", " + timeLeft : DailyQuoteService.author
     Accessible.onPressAction: triggerPopout()
 
     horizontalBarPill: Component {
@@ -37,7 +37,7 @@ PluginComponent {
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: root.timing
-                text: root.left
+                text: root.timeLeft
                 font.pixelSize: root.textSize
                 font.weight: Font.Medium
                 font.features: {

@@ -242,6 +242,11 @@ check: beonux-shell
 	python3 quickshell/tests/run-qml.py logic
 	QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software $(or $(QMLTESTRUNNER),qmltestrunner) -input tests
 
+# Let Qt load every file of the built shell. Needs quickshell and Xvfb.
+.PHONY: load-shell
+load-shell: beonux-shell
+	python3 scripts/load_shell.py
+
 latest:
 	@set -e; for entry in duxlabs-dev/dux-shell:HEAD:upstream beonux/beonux-icons:refs/heads/feat/v0.0.1:icons; do \
 		repo="$${entry%%:*}"; rest="$${entry#*:}"; ref="$${rest%%:*}"; lock="$${rest#*:}"; \
