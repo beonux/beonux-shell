@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import vm from "node:vm";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const service = read("../Services/NiriService.qml");
@@ -31,6 +32,25 @@ test("the panels in the rules exist", () => {
     assert.match(read("../Modals/NotificationModal.qml"), /layerNamespace: "dms:notification-center-modal"/);
     assert.match(read("../Modals/Clipboard/ClipboardHistoryModal.qml"), /layerNamespace: "dms:clipboard"/);
     assert.match(read("../DMSShell.qml"), /kind: "popout-private"/);
-    for (const popout of ["../Modals/Clipboard/ClipboardHistoryPopout.qml", "../Modules/Notifications/Center/NotificationCenterPopout.qml"])
+    for (const popout of ["../Modals/Clipboard/ClipboardHistoryPopout.qml", "../Modules/Notifications/Center/NotificationCenterPopout.qml", "../Modules/DDash/DDashPopout.qml"])
         assert.match(read(popout), /privateContent: true/);
+});
+
+test("the launcher lists nothing that was copied while the screen is shared", () => {
+    const search = read("../Services/AppSearchService.qml");
+    const found = search.match(/^    function builtInLauncherItems\([\s\S]*?^    \}/m)[0];
+    const listed = (hide, shared) => vm.runInNewContext(`${found}\nbuiltInLauncherItems("dms_clipboard_search", "tea").length`, {
+        ClipboardService: { cachedLauncherSearchEntries: () => [{ id: 1, pinned: false, preview: "tea" }], getEntryPreview: () => "tea" },
+        I18n: { tr: text => text },
+        PrivacyService: { screensharingActive: shared },
+        SettingsData: { notificationHideFromScreenShare: hide },
+        builtInPlugins: { dms_clipboard_search: { isLauncher: true } }
+    });
+    assert.equal(listed(true, true), 0);
+    assert.equal(listed(true, false), 1);
+    assert.equal(listed(false, true), 1, "the person switched it off");
+});
+
+test("somebody looks for a shared screen as long as the switch is on", () => {
+    assert.match(read("../Services/PrivacyService.qml"), /readonly property bool watching: [^\n]*SettingsData\.notificationHideFromScreenShare/);
 });

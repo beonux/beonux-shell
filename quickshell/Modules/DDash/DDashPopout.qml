@@ -14,6 +14,8 @@ DPopout {
     id: root
 
     layerNamespace: "dms:dash"
+    // The messages stand in it, and the events of the day.
+    privateContent: true
     contentHandlesKeys: true
     closesWithSource: false
     resizeMotion: true

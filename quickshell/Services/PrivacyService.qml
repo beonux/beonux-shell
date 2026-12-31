@@ -10,7 +10,7 @@ Singleton {
     id: root
 
     property int refCount: 0
-    readonly property bool watching: refCount > 0 || SettingsData.notificationDndWhileScreenSharing
+    readonly property bool watching: refCount > 0 || SettingsData.notificationDndWhileScreenSharing || SettingsData.notificationHideFromScreenShare
 
     function addRef() {
         refCount++;

@@ -420,6 +420,9 @@ Singleton {
         }
 
         if (pluginId === "dms_clipboard_search") {
+            // The launcher itself is there for all to see on a shared screen. The clipboard panel is not.
+            if (SettingsData.notificationHideFromScreenShare && PrivacyService.screensharingActive)
+                return [];
             const trimmed = (query || "").toString().trim();
             const entries = ClipboardService.cachedLauncherSearchEntries(trimmed, 20).slice().sort((a, b) => {
                 if (a.pinned !== b.pinned)
