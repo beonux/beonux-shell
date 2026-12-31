@@ -16,7 +16,6 @@ MAN_DIR=$(DATA_DIR)/man/man1
 
 SHELL_DIR=quickshell
 QMLTESTRUNNER ?=
-SHELL_INSTALL_DIR=$(DATA_DIR)/quickshell/dms
 ASSETS_DIR=assets
 APPLICATIONS_DIR=$(DATA_DIR)/applications
 # polkit before 126 reads only /etc and /usr/share, so a /usr/local install goes to /etc
@@ -27,7 +26,7 @@ POLKIT_RULES_DIR ?= $(if $(filter /usr,$(PREFIX)),$(DATA_DIR),$(DESTDIR)/etc)/po
 QTRUNTIME ?= $(or $(QTBASE),$(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -E 'libdux-qt-(runtime|base)\.so\.0'),0,1))
 export QTRUNTIME
 
-.PHONY: all build dev run clean lint-qml install install-bin install-completions install-man install-systemd install-icon install-desktop install-polkit check-install uninstall uninstall-bin uninstall-shell uninstall-completions uninstall-systemd uninstall-icon uninstall-desktop uninstall-polkit help
+.PHONY: all build dev run clean lint-qml install install-bin install-completions install-man install-systemd install-icon install-desktop install-polkit check-install uninstall uninstall-bin uninstall-man uninstall-completions uninstall-systemd uninstall-icon uninstall-desktop uninstall-polkit help
 
 all: build
 
@@ -137,10 +136,10 @@ uninstall-bin:
 	@rm -f $(INSTALL_DIR)/$(BINARY_NAME)
 	@echo "Binary removed"
 
-uninstall-shell:
-	@echo "Removing pre-1.6 shell files from $(SHELL_INSTALL_DIR)..."
-	@rm -rf $(SHELL_INSTALL_DIR)
-	@echo "Shell files removed"
+uninstall-man:
+	@echo "Removing the manual page..."
+	@rm -f "$(MAN_DIR)/dms.1"
+	@echo "Manual page removed"
 
 uninstall-completions:
 	@echo "Removing shell completions..."
@@ -180,9 +179,9 @@ uninstall-polkit:
 	@rm -f $(POLKIT_RULES_DIR)/dev.duxlabs.shell.rules
 	@echo "Polkit rules removed"
 
-uninstall: uninstall-systemd uninstall-desktop uninstall-polkit uninstall-icon uninstall-completions uninstall-shell uninstall-bin
+uninstall: uninstall-systemd uninstall-desktop uninstall-polkit uninstall-icon uninstall-completions uninstall-man uninstall-bin
 	@echo ""
-	@echo "Uninstallation complete! The manual page stays: $(MAN_DIR)/dms.1"
+	@echo "Uninstallation complete!"
 
 # Target assist
 help:
@@ -213,7 +212,7 @@ help:
 	@echo "Uninstall:"
 	@echo "  uninstall            - Remove everything (requires sudo)"
 	@echo "  uninstall-bin        - Remove only the binary"
-	@echo "  uninstall-shell      - Remove shell files left by pre-1.6 installs"
+	@echo "  uninstall-man        - Remove only the manual page"
 	@echo "  uninstall-completions - Remove only shell completions"
 	@echo "  uninstall-systemd    - Remove only systemd service"
 	@echo "  uninstall-icon       - Remove only icon"

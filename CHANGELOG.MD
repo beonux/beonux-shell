@@ -12,6 +12,8 @@
 - The pages said that a library puts the finished program under the GPL-3.0. That library left on 29 December; the pages are right now.
 - A release names the 62 Go libraries inside the program with their licences, in SPDX and in CycloneDX. Its text has the
   same four parts as in every other repository of Beonux.
+- `make uninstall` takes the manual page out too. It no longer deletes a whole folder that only old versions of Dux Shell
+  filled: each file goes by its name, and what somebody else put beside it stays.
 - Every statement of the Go files that we wrote runs in a test, and a check keeps it so. The rest is Dux Shell's; there the
   tests may only reach more than before.
 - The manual is one page, `docs/USER-MANUAL.md`, with steps for people who come from Windows, macOS or another Linux.

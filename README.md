@@ -87,7 +87,7 @@ The program is then `core/bin/dms`, with the interface inside. It keeps the name
 sudo make install PREFIX=/usr/local
 ```
 
-This installs the program, its manual page, completions, the service that starts it with the session, and two [polkit rules](assets/polkit/dev.duxlabs.shell.rules). `sudo make uninstall PREFIX=/usr/local` takes them out again, except the manual page. Your settings stay in both cases.
+This installs the program, its manual page, completions, the service that starts it with the session, and two [polkit rules](assets/polkit/dev.duxlabs.shell.rules). `sudo make uninstall PREFIX=/usr/local` takes each of these files out again, and nothing else. Your settings stay.
 
 Making a package for a distribution? Read [docs/packaging.md](docs/packaging.md).
 
