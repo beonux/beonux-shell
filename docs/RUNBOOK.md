@@ -19,7 +19,7 @@ Nothing of this deletes a file of yours. When you report a fault, add the answer
 
 | What failed | Where to look first |
 | :--- | :--- |
-| Shell, step `make latest` | Dux Shell or beonux-icons has a newer head. [CONTRIBUTING.md](../CONTRIBUTING.md) says how to bring it in |
+| Newest Dux Shell and icons | Dux Shell or beonux-icons has a newer head. [CONTRIBUTING.md](../CONTRIBUTING.md) says how to bring it in |
 | Shell, step `make verify-upstream` | The licence record is old: stage your files, then `python3 scripts/licences.py write` |
 | French | A new text has no French, or one that breaks a rule of beonux-i18n |
 | No function gets harder to read | The step names the function and its limit. Make it smaller, the list of known ones only gets shorter |

@@ -16,6 +16,8 @@ Singleton {
 
     function answer(isLater) {
         Quickshell.execDetached(["gapplication", "action", "org.beonux.Clock", isLater ? "later" : "stop"]);
+        // Clock may have ended while it rang. Then nobody takes the file away, and the card would stay for ever.
+        call = null;
     }
 
     FileView {

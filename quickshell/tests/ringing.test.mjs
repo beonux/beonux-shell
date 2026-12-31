@@ -25,3 +25,8 @@ test("the main button gives an alarm more time and ends a timer", () => {
     assert.match(card, /answer\(root\.isTimer\)[\s\S]*answer\(!root\.isTimer\)/);
     assert.match(read("../Services/RingingService.qml"), /isLater \? "later" : "stop"/);
 });
+
+test("a card is gone once it is answered, also when Clock is not there any more", () => {
+    const answer = read("../Services/RingingService.qml").match(/function answer\(isLater\) \{([\s\S]*?)\n    \}/)[1];
+    assert.match(answer, /execDetached[\s\S]*call = null;/);
+});
