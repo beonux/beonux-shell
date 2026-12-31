@@ -203,7 +203,7 @@ DModal {
                 maximumWidth: sessionDialog.actionWidth
                 wrapText: true
                 text: I18n.tr("Close")
-                variant: "text"
+                variant: "tonal"
                 onClicked: root.close()
             },
             DButton {

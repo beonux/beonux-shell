@@ -102,7 +102,7 @@ DModal {
                 maximumWidth: inputDialog.actionWidth
                 wrapText: true
                 text: root.cancelButtonText
-                variant: "text"
+                variant: "tonal"
                 onClicked: root.cancelAndClose()
             },
             DButton {

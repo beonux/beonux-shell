@@ -288,8 +288,7 @@ Item {
             DButton {
                 id: cancelButton
                 text: I18n.tr("Cancel")
-                backgroundColor: Theme.chipSurface
-                textColor: Theme.surfaceText
+                variant: "tonal"
                 onClicked: modal.mode = "history"
             }
 

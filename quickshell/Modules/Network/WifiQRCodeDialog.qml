@@ -75,7 +75,7 @@ DDialog {
     actions: [
         DButton {
             text: I18n.tr("Close")
-            variant: "text"
+            variant: "tonal"
             onClicked: root.rejected()
         }
     ]

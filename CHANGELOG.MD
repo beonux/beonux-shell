@@ -1,4 +1,5 @@
 # beonux shell 0.0.1 (unreleased)
+- "Cancel" and "Close" look the same in every question: a line around quiet words, before the main button.
 - A text field and a switch look and measure as in every app of Beonux. A field says inside what belongs there, and the
   one with a fault has a thick red line. A question has no x: "Cancel" and Escape leave it.
 - The ring of the weather stops when the service refuses, and the page says so in plain words. It turned for ever beside

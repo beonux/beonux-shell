@@ -72,8 +72,7 @@ PanelWindow {
 
             DButton {
                 text: I18n.tr("Cancel")
-                backgroundColor: "transparent"
-                textColor: Theme.surfaceText
+                variant: "tonal"
                 onClicked: ConfigProfileService.cancelScreenshot()
             }
 

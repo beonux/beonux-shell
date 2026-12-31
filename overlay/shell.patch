@@ -1076,6 +1076,46 @@
      readonly property color chipColor: tinted ? Style.foregroundColor(Style.withAlpha(contentColor, Style.stateLayerFocus), floatingWindow) : Style.foregroundColor(Style.chipSurface, floatingWindow)
      readonly property color surfaceColor: Style.foregroundColor(containerColor, floatingWindow)
 
+--- a/DCommon/FileBrowser/FilePicker.qml
++++ b/DCommon/FileBrowser/FilePicker.qml
+@@ -834,7 +834,7 @@
+
+                     DButton {
+                         text: I18n.tr("Cancel", "file browser overwrite dialog cancel button")
+-                        variant: "text"
++                        variant: "tonal"
+                         onClicked: root.rejected()
+                     }
+
+@@ -974,7 +974,7 @@
+         actions: [
+             DButton {
+                 text: I18n.tr("Cancel", "file browser overwrite dialog cancel button")
+-                variant: "text"
++                variant: "tonal"
+                 onClicked: newFolderDialog.rejected()
+             },
+             DButton {
+@@ -1010,7 +1010,7 @@
+         actions: [
+             DButton {
+                 text: I18n.tr("Cancel", "file browser overwrite dialog cancel button")
+-                variant: "text"
++                variant: "tonal"
+                 onClicked: overwriteDialog.rejected()
+             },
+             DButton {
+--- a/DCommon/Widgets/DTimePicker.qml
++++ b/DCommon/Widgets/DTimePicker.qml
+@@ -784,7 +784,7 @@
+
+                 DButton {
+                     text: I18n.tr("Cancel")
+-                    variant: "text"
++                    variant: "tonal"
+                     onClicked: {
+                         root.rejected();
+                         root.close();
 --- a/DCommon/FileBrowser/PathBar.qml
 +++ b/DCommon/FileBrowser/PathBar.qml
 @@ -469,6 +469,6 @@

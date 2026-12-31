@@ -136,7 +136,7 @@ DFloatingWindow {
                 maximumWidth: dialog.actionWidth
                 wrapText: true
                 text: I18n.tr("Cancel")
-                variant: "text"
+                variant: "tonal"
                 onClicked: root.deny()
             },
             DButton {

@@ -323,8 +323,7 @@ FocusScope {
 
             DButton {
                 text: I18n.tr("Cancel")
-                backgroundColor: Theme.chipSurface
-                textColor: Theme.onSurface
+                variant: "tonal"
                 onClicked: root.closeRequested()
             }
 

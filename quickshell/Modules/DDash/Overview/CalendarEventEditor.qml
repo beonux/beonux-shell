@@ -241,16 +241,16 @@ Column {
         layoutDirection: Qt.RightToLeft
 
         DButton {
+            text: I18n.tr("Cancel")
+            variant: "tonal"
+            onClicked: root.closeRequested()
+        }
+
+        DButton {
             text: root.saving ? I18n.tr("Saving...") : I18n.tr("Save")
             iconName: "check"
             enabled: !root.saving
             onClicked: root.save()
-        }
-
-        DButton {
-            text: I18n.tr("Cancel")
-            variant: "text"
-            onClicked: root.closeRequested()
         }
     }
 }

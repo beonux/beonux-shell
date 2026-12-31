@@ -439,7 +439,7 @@ FocusScope {
             DButton {
                 id: closeButton
                 text: I18n.tr("Close")
-                variant: "text"
+                variant: "tonal"
                 maximumWidth: parent.width
                 wrapText: true
                 focus: true

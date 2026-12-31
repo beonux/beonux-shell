@@ -75,7 +75,7 @@ Loader {
         actions: [
             DButton {
                 text: I18n.tr("Cancel")
-                variant: "text"
+                variant: "tonal"
                 onClicked: dialog.rejected()
             },
             DButton {
