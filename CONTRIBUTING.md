@@ -58,7 +58,7 @@ nix develop
 
 This will provide:
 
-- Go 1.25+ toolchain (go, gopls, delve, go-tools), GNU Make, cmake, and ninja
+- Go 1.27.3+ toolchain (go, gopls, delve, go-tools), GNU Make, cmake, and ninja
 - Quickshell and required QML packages
 - Properly configured QML2_IMPORT_PATH
 
@@ -71,10 +71,10 @@ The Quickshell UI is embedded into the `dms` binary at build time. `make build` 
 ```bash
 make build   # embedded binary at core/bin/dms
 make dev     # development build without the embedded UI
-make run     # dev build, then launch against the live quickshell/ tree
+make run     # dev build, then launch against the assembled build/shell tree
 ```
 
-The UI config dir resolves in order: `-c <dir>`, `DMS_SHELL_DIR`, the dir a running instance is using, then the embedded UI. Each candidate must contain `shell.qml`. `make run` uses `-c $(pwd)/quickshell`, so QML edits hot-reload from the working tree.
+The UI config dir resolves in order: `-c <dir>`, `DMS_SHELL_DIR`, the dir a running instance is using, then the embedded UI. Each candidate must contain `shell.qml`. `make run` uses `-c $(pwd)/build/shell`, where the drawings and changes of Beonux are already in place. Run it again after an edit.
 
 ### Quickshell runtime (dux-qt-runtime)
 

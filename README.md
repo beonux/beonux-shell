@@ -96,7 +96,7 @@ For the complete artwork, use the [Beonux icon themes](https://github.com/beonux
 
 ## Requirements
 
-- Run a Linux Wayland session with [niri](https://github.com/niri-wm/niri). Install the [Beonux fonts](https://github.com/beonux/beonux-fonts).
+- Run a Linux Wayland session with [beonux-makiniri](https://github.com/beonux/beonux-makiniri), or with [niri](https://github.com/niri-wm/niri). Install the [Beonux fonts](https://github.com/beonux/beonux-fonts).
 - Build with Git, Make, Python 3.10+, [Go 1.27.3+](core/go.mod), CMake, Ninja and the [pinned Qt runtime dependencies](https://github.com/duxlabs-dev/dux-qt-runtime/blob/f87837a7af6e4307d8e806c6887276d23563dd79/BUILD.md).
 - Provide Qt 6.8+ with Quick Controls, SVG and Qt Test. Put `qmlformat` and `qmltestrunner` on your path.
 
@@ -106,7 +106,7 @@ Use `make build QTRUNTIME=1` to embed the pinned runtime or `make build QTRUNTIM
 
 ## Quick Start
 
-**On a Beonux desktop**, start with two windows. Press **Super + Return** for Kitty, then **Super + E** for your files in Yazi. Niri adds a column alongside the first. Use **Super + H** and **Super + L** to move between them. Your terminal stays the size you left it. These shortcuts come from [Beonux Settings](https://github.com/beonux/beonux-settings/tree/main). On most PC keyboards, Super is the Windows key.
+**On a Beonux desktop**, start with two windows. Press **Super + Return** for Terminal, then **Super + Alt + E** for Files. The new window opens beside the first. Use **Super + Alt + ←** and **Super + Alt + →** to move between them. Your terminal stays the size you left it. These shortcuts come from the [configuration of beonux-core](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl). On most PC keyboards, Super is the Windows key.
 
 **Trying the shell from source?** Open a terminal in a disposable niri session with no other shell running. From the checkout, run
 
@@ -215,7 +215,7 @@ To change a panel, start in [Modules](quickshell/Modules/). To update a shared c
 | Navigation | Numbered workspaces, app search and pinned apps | Included |
 | Appearance | Dusk, Porcelain and separate wallpapers | Included |
 | Accessibility | Increase contrast, reduce transparency and reduce motion | Independently selectable |
-| Symbols | 563 mapped names | Beonux drawings, with no icon font |
+| Symbols | A drawing for every name in [symbols.json](overlay/symbols.json) | Beonux drawings, with no icon font |
 | Device controls | Audio, Wi-Fi and Bluetooth | Depend on host services |
 
 ---
