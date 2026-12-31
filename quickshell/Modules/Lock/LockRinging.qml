@@ -8,9 +8,17 @@ import qs.Widgets
 Rectangle {
     id: root
 
+    // A press on a button takes the keyboard: the page gives it back to the password.
+    signal answered
+
     readonly property var call: RingingService.call
     readonly property bool isTimer: call?.isTimer ?? false
     readonly property string title: isTimer ? I18n.tr("The time is up") : I18n.tr("Alarm")
+
+    function answer(isLater) {
+        RingingService.answer(isLater);
+        answered();
+    }
 
     width: 377
     height: content.implicitHeight + Theme.spacingL * 2
@@ -61,7 +69,7 @@ Rectangle {
                 minimumWidth: 157
                 variant: "tonal"
                 text: root.isTimer ? I18n.tr("One minute more") : I18n.tr("Stop")
-                onClicked: RingingService.answer(root.isTimer)
+                onClicked: root.answer(root.isTimer)
             }
 
             DButton {
@@ -69,7 +77,7 @@ Rectangle {
                 seenHeight: 44
                 minimumWidth: 157
                 text: root.isTimer ? I18n.tr("Stop") : I18n.tr("9 minutes more")
-                onClicked: RingingService.answer(!root.isTimer)
+                onClicked: root.answer(!root.isTimer)
             }
         }
     }

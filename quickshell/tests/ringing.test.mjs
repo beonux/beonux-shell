@@ -30,3 +30,17 @@ test("a card is gone once it is answered, also when Clock is not there any more"
     const answer = read("../Services/RingingService.qml").match(/function answer\(isLater\) \{([\s\S]*?)\n    \}/)[1];
     assert.match(answer, /execDetached[\s\S]*call = null;/);
 });
+
+test("typing goes to the password after an answer", () => {
+    assert.match(read("../Modules/Lock/LockRinging.qml"), /RingingService\.answer\(isLater\);\s*answered\(\);/);
+    assert.match(read("../Modules/Lock/LockScreenContent.qml"), /LockRinging \{[^}]*onAnswered: Qt\.callLater\(\(\) => root\.focusPasswordField\(\)\)/);
+});
+
+test("the clock and the date step aside for the card, and the password stays", () => {
+    const layer = read("../Modules/Plugins/WidgetEditLayer.qml");
+    const [, body] = layer.match(/function shows\(type\) \{([\s\S]*?)\n    \}/);
+    const shows = (clockSteps, type) => new Function("clockSteps", "shownTypes", "type", body)(clockSteps, [], type);
+    assert.deepEqual(["desktopClock", "lockDate", "lockAuth", "lockPower"].map(type => shows(true, type)), [false, false, true, true]);
+    assert.equal(shows(false, "desktopClock"), true);
+    assert.match(layer, /clockSteps: lockScreen && !greeter && !editMode && RingingService\.rings/);
+});

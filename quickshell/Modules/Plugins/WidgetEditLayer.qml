@@ -21,7 +21,12 @@ FocusScope {
     property var shownTypes: []
     property string selectedInstanceId: ""
     property int _itemRevision: 0
+    // The card of an alarm stands where the clock and the date are, and says the time itself.
+    readonly property bool clockSteps: lockScreen && !greeter && !editMode && RingingService.rings
+
     function shows(type) {
+        if (clockSteps && ["desktopClock", "lockDate"].includes(type))
+            return false;
         return shownTypes.length === 0 || shownTypes.indexOf(type) >= 0;
     }
 

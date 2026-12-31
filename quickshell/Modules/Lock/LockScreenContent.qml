@@ -224,6 +224,7 @@ FocusScope {
         anchors.top: parent.top
         anchors.topMargin: Theme.spacingXL
         visible: RingingService.rings && !root.demoMode && !root.greeterPreview
+        onAnswered: Qt.callLater(() => root.focusPasswordField())
     }
 
     LockPowerMenu {
