@@ -9,6 +9,7 @@
 
 ## Changes
 
+- The full screen of a break has larger buttons, and the fine marks of its watch no longer break up into dots.
 - The Wiser One is in the bar: a small tree opens the quote of the day beside the clock and the month. A break timer
   under it takes turns of 25 minutes of work and 5 of break, with 15 after the fourth. A break fills the screen with
   the quote, trees in the fog and a watch whose hands are the x of Beonux. It waits while others see your screen.

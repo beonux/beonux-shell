@@ -935,7 +935,7 @@
      property string reserveText: ""
 -    property string shape: "round"
 +    // The controls of Beonux: 34 high to see, a corner of 8, and a line around all but the main one.
-+    readonly property int seenHeight: 34
++    property int seenHeight: 34
 +    readonly property bool isLined: variant === "tonal" || variant === "outlined"
 +    property string shape: "square"
      property real maximumWidth: Infinity

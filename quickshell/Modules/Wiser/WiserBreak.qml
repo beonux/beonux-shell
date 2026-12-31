@@ -80,6 +80,8 @@ Item {
                 id: laterButton
                 visible: SettingsData.wellbeingBreakAllowSnooze
                 buttonHeight: Theme.minimumTouchTargetSize
+                // Pressed from a distance, after a rest.
+                seenHeight: 44
                 minimumWidth: 178
                 variant: "tonal"
                 text: I18n.tr("Remind me in 5 min")
@@ -90,6 +92,8 @@ Item {
                 id: endButton
                 visible: SettingsData.wellbeingBreakAllowSkip
                 buttonHeight: Theme.minimumTouchTargetSize
+                // Pressed from a distance, after a rest.
+                seenHeight: 44
                 minimumWidth: 178
                 text: I18n.tr("End break")
                 onClicked: root.end()

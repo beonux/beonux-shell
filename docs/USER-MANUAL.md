@@ -1,14 +1,14 @@
 # Using the shell
 
-Beonux needs no manual for a first day. This one is for when you want to know what else there is. All keys below are those of Beonux, and **Super** is the key with the Windows sign, or Command on a Mac.
+Beonux needs no manual for a first day. This one is for when you want to know what else there is. All keys below are those of Beonux. **Super** is the key with the Windows sign, or Command on a Mac.
 
 ## Find things
 
-Press **Super + Space** and type. The launcher finds apps and settings, and your files when you allow it. Return opens the first result, the arrow keys choose another. A line below the settings, such as *Find “heif” in all parts*, opens the list of everything Beonux is made of.
+Press **Super + Space** and type. The launcher finds apps and settings, and your files when you allow it. Return opens the first result, the arrow keys choose another. Below the settings is a line such as *Find “heif” in all parts*. It opens the list of everything Beonux is made of.
 
 ## Windows
 
-A new window opens beside the one you have, and nothing gets smaller. The small bar in the middle of a window's top edge moves it, and a click or a tap on it shows what else you can do.
+A new window opens beside the one you have, and nothing gets smaller. The small bar in the middle of a window's top edge moves it. Click or tap it to see what else you can do.
 
 | To | Press |
 | :--- | :--- |
@@ -29,7 +29,7 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 
 Press the small tree in the bar. You see the quote of the day, the time and the month.
 
-Turn on Break timer there, and Beonux tells you when to rest: 25 minutes of work, then 5 of break. After the fourth round the break has 15 minutes. The bar shows how many minutes are left.
+Turn on Break timer there, and Beonux tells you when to rest. You work for 25 minutes, then take a break of 5. After the fourth round the break has 15 minutes. The bar shows how many minutes are left.
 
 - Pause stops the count until you press Resume.
 - Break now begins a break at once.
@@ -55,7 +55,7 @@ When you share your screen, the others see no message, nothing from the clipboar
 | Windows: the Start menu | Super + Space, or the **b** at the top left |
 | Windows: Control + C to copy | It works as before. Super + C does the same |
 | Windows: Alt + Tab | Super + Tab shows all windows. Choose one with the arrow keys, a click or a tap |
-| Windows: the buttons to close and minimise | Super + Q closes, Super + M puts the window into the dock. Or use the small bar at the top of the window |
+| Windows: the buttons to close and minimise | Super + Q closes. Super + M puts the window into the dock. Or use the small bar at the top of the window |
 | macOS: Command + Space, Command + C, Command + Q | The same keys do the same. Command + Q closes the window |
 | macOS: Mission Control | Super + Tab, or the lower left corner of the screen |
 | macOS: the menu bar of an app | The menus are in the window of the app |
@@ -63,7 +63,9 @@ When you share your screen, the others see no message, nothing from the clipboar
 | GNOME: the shell's extensions | They do not run here. Plugins of Dux Shell do |
 | Dux Shell | Your settings stay: see [coming from another version](MIGRATION.md) |
 
-**The first five minutes.** Open two apps from the launcher. Go from one to the other with Super + Alt + ← and →. Press Super + Tab to see both, and Super + Q to close one. That is all you need to work.
+**The first five minutes.** Open two apps from the launcher. Go from one to the other with Super + Alt + ← and →. Press Super + Tab to see both, and Super + Q to close one.
+
+That is all you need to work.
 
 ## Lock, sleep and turn off
 

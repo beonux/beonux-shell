@@ -26,7 +26,7 @@ Column {
 
     Row {
         width: parent.width
-        spacing: Theme.spacingL
+        spacing: Theme.spacingXL
         visible: root.running || root.paused
 
         WiserClock {

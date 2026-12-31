@@ -157,7 +157,8 @@ Item {
             readonly property bool strong: mark % 5 === 0
 
             rotation: mark * 6
-            thickness: !strong ? 0.28 : (root.large ? 1.1 : 1.4)
+            // never thinner than one pixel, or it breaks up into dots
+            thickness: !strong ? Math.max(0.28, 1 / root.unit) : (root.large ? 1.1 : 1.4)
             to: 41.2 - thickness / 2
             from: to - (mark % 15 === 0 ? 8 : (strong ? 5.5 : 2.4)) + thickness
             opacity: strong ? 1 : 0.72
