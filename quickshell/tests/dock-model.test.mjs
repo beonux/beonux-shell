@@ -66,6 +66,16 @@ test("a window goes to the app whose entry names it", () => {
     assert.equal(model.ownerId("kitty", null), "kitty");
 });
 
+test("a question that has the name of its program stands with the window of the app", () => {
+    const entries = [{ id: "org.beonux.Terminal", startupClass: "org.beonux.Terminal", command: ["beonux-terminal"] },
+        { id: "org.beonux.Install", command: ["beonux-terminal", "--class", "org.beonux.Install"] },
+        { id: "org.beonux.Calendar", command: ["/usr/bin/beonux-calendar", "%F"] },
+        { id: "a", command: ["same"] }, { id: "b", command: ["same"] }, { id: "c", startupClass: "one" }, { id: "d", command: ["one"] }];
+    const owner = id => model.ownerId(id, entries);
+    assert.deepEqual(["beonux-terminal", "beonux-calendar", "same", "one"].map(owner),
+        ["org.beonux.Terminal", "org.beonux.Calendar", "same", "c"]);
+});
+
 test("the windows of the desktop that open, save and print are not apps", () => {
     const names = ["xdg-desktop-portal-gnome", "xdg-desktop-portal-gtk", "org.gnome.Nautilus", "kitty", ""];
     assert.deepEqual(names.filter(appId => !model.isHelper({ appId }, [])), ["org.gnome.Nautilus", "kitty", ""]);

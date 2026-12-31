@@ -1,4 +1,5 @@
 # beonux shell 0.0.1 (unreleased)
+- A question of an app no longer puts a second symbol of that app into the dock.
 - "Light by day" looks at the clock every minute. After a start with a wrong clock it could stay dark all morning.
 - "Cancel" and "Close" look the same in every question: a line around quiet words, before the main button.
 - A text field and a switch look and measure as in every app of Beonux. A field says inside what belongs there, and the

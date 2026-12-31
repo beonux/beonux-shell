@@ -18,8 +18,19 @@ function ownerId(appId, entries) {
     const list = Array.from(entries || []);
     if (!id || list.some(entry => String(entry?.id || "").toLowerCase() === id))
         return appId;
-    const owners = list.filter(entry => String(entry?.startupClass || "").toLowerCase() === id);
-    return owners.length === 1 ? owners[0].id : appId;
+    // GTK gives a question the name of the program, not of the app whose window it belongs to.
+    for (const nameOf of [entry => entry?.startupClass, programName]) {
+        const owners = list.filter(entry => String(nameOf(entry) || "").toLowerCase() === id);
+        if (owners.length)
+            return owners.length === 1 ? owners[0].id : appId;
+    }
+    return appId;
+}
+
+// Nothing for an app that starts another program with words of its own, as the installer starts Terminal.
+function programName(entry) {
+    const [program, ...words] = Array.from(entry?.command || []);
+    return words.every(word => word.startsWith("%")) ? String(program || "").split("/").pop() : "";
 }
 
 function windowIdentity(toplevel, appId, coreApps) {
