@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # Put the files of a release on a system, ask the program, and take them away again. It changes the system, so it runs as
-# root in a container on GitHub. No window opens here: that is tried in the image of Beonux.
+# root in a container of Arch Linux on GitHub. No window opens here: that is tried in the image of Beonux.
 #
 #   scripts/try-package.sh arch FOLDER VERSION      build the package without a network, install it, take it away
 #   scripts/try-package.sh archive FOLDER VERSION   unpack the finished program on any other Linux
@@ -15,13 +15,17 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 chmod 755 "$work"
 
-# The program refuses to be root, so a user without rights asks it.
+# The program refuses to be root. As root we ask as a user without rights; another system starts without rights at once.
 as_nobody() {
-    setpriv --reuid=65534 --regid=65534 --clear-groups env HOME=/tmp "$@"
+    if [[ $(id -u) == 0 ]]; then
+        runuser -u nobody -- env HOME=/tmp "$@"
+    else
+        env HOME=/tmp "$@"
+    fi
 }
 
 ask() { # ROOT
-    test "$(as_nobody "$1/usr/bin/dms" version)" = "$version"
+    test "$(as_nobody "$1/usr/bin/dms" version)" = "dms v$version"
     as_nobody "$1/usr/bin/dms" help > "$work/help"
     test -s "$work/help"
     test -s "$1/usr/share/man/man1/dms.1"

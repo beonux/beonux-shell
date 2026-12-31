@@ -124,9 +124,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { system: Arch Linux, how: arch, image: "archlinux:base-devel@sha256:b24d40a3edadc14246e3a45f250e92e4f3b64a2ba56d0ba9af91e22e3f5f9dd8" }
-          - { system: Debian, how: archive, image: "debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979" }
-          - { system: Fedora, how: archive, image: "fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5" }
+          - { system: Arch Linux, how: arch, user: root, image: "archlinux:base-devel@sha256:b24d40a3edadc14246e3a45f250e92e4f3b64a2ba56d0ba9af91e22e3f5f9dd8" }
+          - { system: Debian, how: archive, user: "65534", image: "debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979" }
+          - { system: Fedora, how: archive, user: "65534", image: "fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5" }
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -144,8 +144,9 @@ jobs:
         env:
           HOW: ${{ matrix.how }}
           IMAGE: ${{ matrix.image }}
+          AS: ${{ matrix.user }}
         run: |
-          docker run --rm -v "$PWD/dist:/dist:ro" -v "$PWD/scripts:/scripts:ro" "$IMAGE" \
+          docker run --rm --user "$AS" -v "$PWD/dist:/dist:ro" -v "$PWD/scripts:/scripts:ro" "$IMAGE" \
             /scripts/try-package.sh "$HOW" /dist "$(cat quickshell/VERSION)"
 
   draft:
