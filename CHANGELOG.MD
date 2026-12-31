@@ -9,6 +9,8 @@
 
 ## Changes
 
+- The question about a tool keeps a gap between the parts of what the tool is given, so that the end of a long one does not
+  look like the next.
 - The rows of the launcher have room above and below their two lines of text. The line that searches all parts has no
   badge any more, since it is no setting, and in French System Settings has one name there.
 - Notepad in a narrow window leaves out the number of lines, so that "Saved" can be read in every language.

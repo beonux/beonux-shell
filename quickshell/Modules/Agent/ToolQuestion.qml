@@ -106,15 +106,26 @@ PanelWindow {
                     contentHeight: words.implicitHeight
                     clip: true
 
-                    StyledText {
+                    // A gap between the parts, so that the end of a long one does not look like the next.
+                    Column {
                         id: words
                         width: given.width - Theme.spacingM
-                        wrapMode: Text.WrapAnywhere
-                        textFormat: Text.PlainText
-                        text: root.question.about
-                        font.family: Theme.monoFontFamily
-                        font.pixelSize: Theme.fontSizeSmall
-                        color: Theme.surfaceText
+                        spacing: Theme.spacingM
+
+                        Repeater {
+                            model: root.question.about.split("\n")
+
+                            StyledText {
+                                required property string modelData
+                                width: words.width
+                                wrapMode: Text.WrapAnywhere
+                                textFormat: Text.PlainText
+                                text: modelData
+                                font.family: Theme.monoFontFamily
+                                font.pixelSize: Theme.fontSizeSmall
+                                color: Theme.surfaceText
+                            }
+                        }
                     }
                 }
             }
