@@ -54,14 +54,10 @@ test("quiet text and the dark accent stay 7:1 under the pointer, on every panel"
     for (const isLight of [true, false]) {
         const colours = Beonux.palette(isLight, false);
         const panels = isLight ? Object.values(Beonux.lightLadder(colours)) : ["#0D0D18", "#16172A", "#1D1E33"];
-        const page = isLight && Beonux.lightLadder(colours).host;
         for (const panel of panels) {
             const plain = mix(colours.surfaceText, panel, strength);
             const tinted = mix(colours.primary, panel, 0.08);
-            const pairs = [["surfaceVariantText", plain]];
-            // Open (plan F213): the light accent has 6.8 on a row straight on the page.
-            if (panel !== page)
-                pairs.push(["primary", plain], ["primary", tinted]);
+            const pairs = [["surfaceVariantText", plain], ["surfaceVariantText", tinted], ["primary", plain], ["primary", tinted]];
             for (const [text, row] of pairs)
                 assert.ok(contrast(colours[text], row) >= 7, `${text} on ${row}: ${contrast(colours[text], row)}`);
         }

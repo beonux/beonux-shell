@@ -115,8 +115,8 @@ var tokens = {
     "rim_border": "rgba(168, 172, 230, 0.16)",
     "rim_light": "rgba(169, 174, 234, 0.45)",
     "text_primary": "#F1F0F8",
-    "text_secondary": "#B4B4CE",
-    "text_tertiary": "#B4B4CE",
+    "text_secondary": "#B6B6CF",
+    "text_tertiary": "#B6B6CF",
     "edge": "#7E80A8",
     "accent": "#ACB2FF",
     "accent_fill": "#4448C1",
@@ -138,9 +138,9 @@ var tokens = {
     "text_secondary": "#4A403A",
     "text_tertiary": "#4A403A",
     "edge": "#85776B",
-    "accent": "#3E429A",
-    "accent_fill": "#3E429A",
-    "window_ring": "#3E429A99",
+    "accent": "#393D8F",
+    "accent_fill": "#393D8F",
+    "window_ring": "#393D8F99",
     "window_shadow": "#4A3A2E47"
   }
 };

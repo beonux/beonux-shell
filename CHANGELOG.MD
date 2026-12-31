@@ -9,6 +9,8 @@
 
 ## Changes
 
+- The accent in light is a little darker and quiet text in dark a little brighter, so that both have 7 to 1 on every
+  panel and row.
 - A break shows "Remind me in 5 min" and "End break" again. The two buttons and their row waited for each other to be
   seen, so only Escape ended a break. A test now refuses such a pair in every file.
 - While the break timer is paused, the card says "Paused".

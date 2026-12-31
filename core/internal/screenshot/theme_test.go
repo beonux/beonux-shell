@@ -16,7 +16,7 @@ func TestThePictureToolHasOurColoursWithoutAFile(t *testing.T) {
 	require.Nil(t, loadColorsFile())
 	style := loadOverlayStyle()
 	accent := [3]uint8{style.AccentR, style.AccentG, style.AccentB}
-	assert.Contains(t, [][3]uint8{{0xAC, 0xB2, 0xFF}, {0x3E, 0x42, 0x9A}}, accent)
+	assert.Contains(t, [][3]uint8{{0xAC, 0xB2, 0xFF}, {0x39, 0x3D, 0x8F}}, accent)
 
 	for _, theme := range []ThemeColors{ourColors.Dark, ourColors.Light} {
 		for _, hex := range []string{theme.Background, theme.OnSurface, theme.Primary} {

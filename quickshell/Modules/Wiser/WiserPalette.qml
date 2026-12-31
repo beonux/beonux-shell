@@ -12,7 +12,7 @@ QtObject {
     readonly property color faceEdge: light ? "#f1f1f4" : "#000000"
     readonly property color rim: light ? "#6c7086" : "#9ca0c8"
     readonly property color hands: light ? "#1c1a24" : "#ececf6"
-    readonly property color accent: light ? "#3e429a" : "#acb2ff"
+    readonly property color accent: light ? "#393d8f" : "#acb2ff"
     readonly property color under: light ? "#d5dce6" : "#2b3058"
     readonly property url sky: Qt.resolvedUrl("../../pictures/sky-" + (light ? "light" : "dark") + ".jpg")
 }
