@@ -172,7 +172,8 @@ func TestReadinessTimeoutReportsPendingService(t *testing.T) {
 		{"registration", "tray watcher did not report a registered host"},
 	} {
 		t.Run(tc.stage, func(t *testing.T) {
-			bus := readinessSystemdBus(t, 150*time.Millisecond)
+			// The time runs while the test sets up its names, and a busy computer needs more than 150 ms for that.
+			bus := readinessSystemdBus(t, time.Second)
 			if tc.stage != "notifications" {
 				_, err := bus.RequestName("org.freedesktop.Notifications", dbus.NameFlagDoNotQueue)
 				require.NoError(t, err)

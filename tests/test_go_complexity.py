@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 import runpy
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -28,7 +29,7 @@ class GoComplexityTests(unittest.TestCase):
         (self.root / "upstream.lock").write_text("abc\n", encoding="utf-8")
         for name in ("ours.go", "theirs.go"):
             (self.root / "core" / name).write_text("package x\n", encoding="utf-8")
-        self.found, self.calls = [], []
+        self.found, self.calls, self.absent = [], [], 0
         for owner, name, value in ((go, "ROOT", self.root), (go.gate, "ROOT", self.root),
                                    (go, "BASELINE", self.root / "known.txt"), (go.gate, "BASELINE", None),
                                    (go.gate, "said_by", self.git), (go.subprocess, "run", self.tool)):
@@ -42,10 +43,13 @@ class GoComplexityTests(unittest.TestCase):
         return "core/ours.go\0"
 
     def tool(self, call, **how):
-        """golangci-lint writes what was found."""
+        """Git says whether the revision is here, and golangci-lint writes what was found."""
+        if "cat-file" in call:
+            return subprocess.CompletedProcess(call, self.absent)
         self.calls.append((call, how["env"]))
         if "run" in call:
             Path(call[call.index("--output.json.path") + 1]).write_text(json.dumps({"Issues": self.found}), encoding="utf-8")
+        return None
 
     def finds(self, text, name="ours.go"):
         """One more finding in a file."""
@@ -56,6 +60,12 @@ class GoComplexityTests(unittest.TestCase):
         out = io.StringIO()
         with mock.patch.object(sys, "argv", ["gate", *words]), redirect_stdout(out):
             return go.main(), out.getvalue()
+
+    def test_a_clone_without_the_revision_says_what_to_do(self):
+        """A stranger reads one sentence and no traceback."""
+        self.absent = 128
+        with self.assertRaisesRegex(SystemExit, "make verify-upstream"):
+            self.run_gate()
 
     def test_go_code_below_every_limit_passes(self):
         """The tool is built for this computer and reads the files of Linux."""

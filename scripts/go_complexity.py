@@ -56,6 +56,8 @@ SAID = {
 def ours() -> list[str]:
     """Every Go file that differs from Dux Shell's, and that is still there."""
     base = (ROOT / "upstream.lock").read_text(encoding="utf-8").strip()
+    if subprocess.run(["git", "cat-file", "-e", f"{base}^{{commit}}"], cwd=ROOT, capture_output=True, check=False).returncode:  # noqa: S603, S607
+        sys.exit(f"Dux Shell's revision {base[:7]} is not in this clone. Fetch it with: make verify-upstream")
     names = gate.said_by("git", "diff", "--name-only", "--diff-filter=d", "-z", base, "--", "core/*.go").split("\0")
     return [name for name in names if name]
 
