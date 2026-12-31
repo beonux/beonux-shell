@@ -59,6 +59,23 @@ Column {
             contentWidth: tabList.width
             contentHeight: height
 
+            // The open tab is never cut off at an edge.
+            function showCurrentTab() {
+                const left = NotepadStorageService.currentTabIndex * root.tabItemSize;
+                const right = left + tabRow.dynamicTabWidth;
+                contentX = Math.max(0, Math.min(left, Math.max(contentX, right - width)));
+            }
+            onWidthChanged: Qt.callLater(showCurrentTab)
+            onContentWidthChanged: Qt.callLater(showCurrentTab)
+            Component.onCompleted: Qt.callLater(showCurrentTab)
+
+            Connections {
+                target: NotepadStorageService
+                function onCurrentTabIndexChanged() {
+                    Qt.callLater(tabScroll.showCurrentTab);
+                }
+            }
+
             Row {
                 id: tabList
                 spacing: Theme.spacingXS

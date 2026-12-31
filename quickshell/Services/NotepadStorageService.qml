@@ -377,8 +377,21 @@ Singleton {
         tabs = newTabs;
         currentTabIndex = tabs.length - 1;
         saveMetadata();
+        if (tabs.length === 2)
+            closeIfUnused(tabs[0]);
 
         return newTab;
+    }
+
+    // The empty note that Notepad starts with makes room for the first file that a person opens.
+    function closeIfUnused(tab) {
+        if (!tab.isTemporary || tab.title !== I18n.tr("Untitled"))
+            return;
+        readFileSize(tabFullPath(tab), size => {
+            const at = tabs.findIndex(other => other.id === tab.id);
+            if (size === 0 && !sessionBuffers[tab.id]?.content && at >= 0 && at !== currentTabIndex)
+                closeTab(at);
+        });
     }
 
     function closeTab(tabIndex) {

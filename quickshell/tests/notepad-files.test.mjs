@@ -126,3 +126,35 @@ test("what is chosen in the launcher and among the tabs has a line around it", (
     assert.match(row, /border\.width: ring \? Theme\.outlineWidth : Theme\.outlineWidthFocused\n\s+border\.color: Theme\.primary/);
     assert.match(read("Modules/Notepad/NotepadTabs.qml"), /border\.width: dragging \? 0 : 1\n\s+border\.color: isActive \? Theme\.primary/);
 });
+
+const opening = (tab, size, buffers = {}) => {
+    const world = { tabs: [tab], currentTabIndex: 0, sessionBuffers: buffers, closed: [], saveMetadata: () => {}, I18n: { tr: text => text } };
+    world.tabFullPath = one => one.filePath;
+    world.readFileSize = (path, callback) => callback(size);
+    world.closeTab = at => world.closed.push(at);
+    Object.assign(world, functionsOf("Services/NotepadStorageService.qml", ["createTabForFile", "closeIfUnused"], world));
+    world.createTabForFile("/home/me/list.txt");
+    return world.closed;
+};
+
+test("the empty note makes room for the first file, and a used one stays", () => {
+    const empty = { id: 1, title: "Untitled", filePath: "untitled-1.txt", isTemporary: true };
+    assert.deepEqual(opening(empty, 0), [0]);
+    assert.deepEqual(opening(empty, 5), []);
+    assert.deepEqual(opening(empty, -1), []);
+    assert.deepEqual(opening(empty, 0, { 1: { content: "not written yet" } }), []);
+    assert.deepEqual(opening({ ...empty, title: "Shopping" }, 0), []);
+    assert.deepEqual(opening({ ...empty, isTemporary: false }, 0), []);
+});
+
+test("the open tab is never cut off at an edge", () => {
+    const [, body] = read("Modules/Notepad/NotepadTabs.qml").match(/function showCurrentTab\(\) \{([\s\S]*?)\n            \}/);
+    const shown = (currentTabIndex, contentX) => {
+        const world = { NotepadStorageService: { currentTabIndex }, root: { tabItemSize: 132 }, tabRow: { dynamicTabWidth: 128 }, contentX, width: 300 };
+        new Function("world", `with (world) {${body}}`)(world);
+        return world.contentX;
+    };
+    assert.equal(shown(2, 0), 92);
+    assert.equal(shown(0, 92), 0);
+    assert.equal(shown(1, 50), 50);
+});
