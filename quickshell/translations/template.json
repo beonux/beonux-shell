@@ -1015,6 +1015,13 @@
     "comment": "avatar shape"
   },
   {
+    "term": "9 minutes more",
+    "translation": "",
+    "context": "9 minutes more",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "A floating companion that works alongside any bar layout",
     "translation": "",
     "context": "A floating companion that works alongside any bar layout",
@@ -1762,6 +1769,13 @@
     "context": "Airplane mode",
     "reference": "",
     "comment": "OSD toggle for airplane mode / rfkill indicator | island system face: airplane mode title"
+  },
+  {
+    "term": "Alarm",
+    "translation": "",
+    "context": "Alarm",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Album art backdrop",
@@ -17388,6 +17402,13 @@
     "comment": "update notification frequency option"
   },
   {
+    "term": "One minute more",
+    "translation": "",
+    "context": "One minute more",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "One tone",
     "translation": "",
     "context": "One tone",
@@ -25513,6 +25534,13 @@
     "context": "The time is now that of %1.",
     "reference": "",
     "comment": "welcome window, %1 is a city"
+  },
+  {
+    "term": "The time is up",
+    "translation": "",
+    "context": "The time is up",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "The weather service does not answer. Beonux tries again by itself.",

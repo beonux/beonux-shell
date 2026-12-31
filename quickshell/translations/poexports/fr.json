@@ -413,6 +413,9 @@
   "8-leaf clover": {
     "8-leaf clover": "Trèfle à 8 feuilles"
   },
+  "9 minutes more": {
+    "9 minutes more": "9 minutes de plus"
+  },
   "A custom seed color overrides this": {
     "A custom seed color overrides this": "Une couleur de base personnalisée remplace celle-ci"
   },
@@ -739,6 +742,9 @@
   },
   "Airplane mode": {
     "Airplane mode": "Mode avion"
+  },
+  "Alarm": {
+    "Alarm": "Alarme"
   },
   "Album art backdrop": {
     "Album art backdrop": "Arrière-plan avec la pochette"
@@ -7476,6 +7482,9 @@
   "Once a week": {
     "Once a week": "Une fois par semaine"
   },
+  "One minute more": {
+    "One minute more": "Une minute de plus"
+  },
   "One tone": {
     "One tone": "Un ton"
   },
@@ -10928,6 +10937,9 @@
   },
   "The time is now that of %1.": {
     "The time is now that of %1.": "L’heure est maintenant réglée sur %1."
+  },
+  "The time is up": {
+    "The time is up": "C’est l’heure"
   },
   "The weather service does not answer. Beonux tries again by itself.": {
     "The weather service does not answer. Beonux tries again by itself.": "Le service météo ne répond pas. Beonux réessaie automatiquement."

@@ -9,6 +9,8 @@
 
 ## Changes
 
+- When an alarm or a timer rings while the screen is locked, the lock screen says which one and has its two buttons. It
+  never shows the name, since everybody can read a lock screen.
 - The accent in light is a little darker and quiet text in dark a little brighter, so that both have 7 to 1 on every
   panel and row.
 - A break shows "Remind me in 5 min" and "End break" again. The two buttons and their row waited for each other to be

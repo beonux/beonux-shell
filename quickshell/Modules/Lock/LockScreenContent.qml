@@ -219,6 +219,13 @@ FocusScope {
         }
     }
 
+    LockRinging {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.topMargin: Theme.spacingXL
+        visible: RingingService.rings && !root.demoMode && !root.greeterPreview
+    }
+
     LockPowerMenu {
         id: powerMenu
         expressive: true

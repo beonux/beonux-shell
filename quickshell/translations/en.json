@@ -1310,6 +1310,15 @@
     ]
   },
   {
+    "term": "9 minutes more",
+    "context": "9 minutes more",
+    "reference": "Modules/Lock/LockRinging.qml:71",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "A floating companion that works alongside any bar layout",
     "context": "A floating companion that works alongside any bar layout",
     "reference": "Common/SettingsTabs.qml:196, Modules/Settings/BarHubHeader.qml:229",
@@ -2282,6 +2291,15 @@
     "comment": "OSD toggle for airplane mode / rfkill indicator | island system face: airplane mode title",
     "tags": [
       "settings",
+      "shell"
+    ]
+  },
+  {
+    "term": "Alarm",
+    "context": "Alarm",
+    "reference": "Modules/Lock/LockRinging.qml:13",
+    "comment": "",
+    "tags": [
       "shell"
     ]
   },
@@ -22635,6 +22653,15 @@
     ]
   },
   {
+    "term": "One minute more",
+    "context": "One minute more",
+    "reference": "Modules/Lock/LockRinging.qml:63",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "One tone",
     "context": "One tone",
     "reference": "Modules/Settings/WallpaperColorsTab.qml:676",
@@ -31675,7 +31702,7 @@
   {
     "term": "Stop",
     "context": "Stop",
-    "reference": "Widgets/KeyCaptureField.qml:268, Modules/Settings/NetworkHotspotTab.qml:407, Modules/Agent/AgentCapsule.qml:67",
+    "reference": "Widgets/KeyCaptureField.qml:268, Modules/Settings/NetworkHotspotTab.qml:407, Modules/Lock/LockRinging.qml:63, Modules/Lock/LockRinging.qml:71, Modules/Agent/AgentCapsule.qml:67",
     "comment": "stop hotspot action",
     "tags": [
       "settings",
@@ -33221,6 +33248,15 @@
     "context": "The time is now that of %1.",
     "reference": "Modals/Greeter/GreeterClock.qml:46",
     "comment": "welcome window, %1 is a city",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "The time is up",
+    "context": "The time is up",
+    "reference": "Modules/Lock/LockRinging.qml:13",
+    "comment": "",
     "tags": [
       "shell"
     ]
