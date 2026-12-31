@@ -20,6 +20,10 @@ const (
 	defaultElevationDaylight = 3.0
 
 	noLocationRecheck = 10 * time.Minute
+	// A timer does not notice when the clock of the computer is set, as the
+	// network does shortly after a start with a wrong one. So the clock is
+	// read again this often.
+	clockRecheck = time.Minute
 )
 
 type Manager struct {
@@ -236,18 +240,10 @@ func (m *Manager) schedulerLoop() {
 
 		m.updateStateWithValues(config, isLight, next)
 
-		waitDur := time.Until(next)
-		if !config.Enabled {
-			waitDur = 24 * time.Hour
-		}
-		if waitDur < time.Second {
-			waitDur = time.Second
-		}
-
 		if timer != nil {
 			timer.Stop()
 		}
-		timer = time.NewTimer(waitDur)
+		timer = time.NewTimer(waitUntil(next, now, config.Enabled))
 
 		select {
 		case <-m.stopChan:
@@ -260,6 +256,14 @@ func (m *Manager) schedulerLoop() {
 			continue
 		}
 	}
+}
+
+// waitUntil is how long the scheduler waits before it reads the clock again.
+func waitUntil(next, now time.Time, enabled bool) time.Duration {
+	if !enabled {
+		return 24 * time.Hour
+	}
+	return min(max(next.Sub(now), time.Second), clockRecheck)
 }
 
 func (m *Manager) updateState(now time.Time) {
