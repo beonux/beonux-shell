@@ -12619,7 +12619,7 @@
     "px": "px"
   },
   "question about a tool, %1 is its name, %2 the program that has it": {
-    "“%1” from “%2”": "« %1 » de « %2 »"
+    "“%1” from “%2”": "« %1 » de « %2 »"
   },
   "question about a tool, %1 is the name of an agent": {
     "%1 wants to use a tool": "%1 souhaite utiliser un outil"
