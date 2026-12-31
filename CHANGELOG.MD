@@ -9,6 +9,8 @@
 
 ## Changes
 
+- The French quotes of The Wiser One were read by the owner. Eighteen have better words, and no line begins with a
+  lone colon.
 - When an alarm or a timer rings while the screen is locked, the lock screen says which one and has its two buttons. It
   never shows the name, since everybody can read a lock screen.
 - The accent in light is a little darker and quiet text in dark a little brighter, so that both have 7 to 1 on every

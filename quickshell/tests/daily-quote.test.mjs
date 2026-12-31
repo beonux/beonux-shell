@@ -49,3 +49,9 @@ test("no quote speaks of death and each has both languages", () => {
         assert.ok(quote.en.length <= 150 && quote.fr.length <= 150, quote.en);
     }
 });
+
+test("a French sign never stands alone at the start of a line", () => {
+    for (const quote of quotes.filter(quote => quote)) {
+        assert.doesNotMatch(quote.fr, /[^\u00a0][:;?!»]|«[^\u00a0]|\u202f/, quote.fr);
+    }
+});
