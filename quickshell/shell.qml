@@ -47,6 +47,7 @@ ShellRoot {
         DC.Host.cache = CacheData;
         DC.Host.files = FilesService;
         DC.Host.hyprlandFocusGrab = Qt.binding(() => CompositorService.useHyprlandFocusGrab);
+        DC.Host.screenShared = Qt.binding(() => PrivacyService.seenByOthers);
         DC.Host.ownWindowDecorations = Qt.binding(() => SettingsData.floatingWindowTitleBars);
         void IconThemeService.ready;
         // Start SNI registration even when no tray widget is visible.

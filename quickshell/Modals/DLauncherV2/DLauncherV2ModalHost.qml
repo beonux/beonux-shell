@@ -603,6 +603,9 @@ Item {
     function _openFloating(query, mode) {
         const focusedScreen = CompositorService.currentFocusedScreen();
         _requestedScreen = focusedScreen;
+        // A window that nobody sees yet can move at once. Closing it first made the first opening after a sign-in fail.
+        if (focusedScreen && !contentWindow.visible)
+            contentWindow.screen = focusedScreen;
         if (focusedScreen && contentWindow.screen !== focusedScreen) {
             spotlightOpen = false;
             isClosing = false;

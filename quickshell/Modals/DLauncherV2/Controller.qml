@@ -2420,6 +2420,9 @@ Item {
 
         var builtInLaunchers = AppSearchService.currentBuiltInLauncherPlugins();
         for (var pluginId in builtInLaunchers) {
+            // One with a window of its own is among the apps already.
+            if (builtInLaunchers[pluginId].action)
+                continue;
             var trigger = AppSearchService.builtInPluginTrigger(pluginId);
             var isAllowed = SettingsData.pluginAllowWithoutTrigger(pluginId);
             items.push(Transform.createPluginBrowseItem(pluginId, builtInLaunchers[pluginId], trigger, true, isAllowed, browseLabel, triggerLabel, noTriggerLabel));

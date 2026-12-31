@@ -1,4 +1,9 @@
 # beonux shell 0.0.1 (unreleased)
+- While the screen is shared, no field for a password has an eye, on the lock screen neither. A word that was shown goes back
+  to dots (F520).
+- The first opening of the launcher after a sign-in is there at once (F512). A helper that is an app is listed once, and
+  says what it does.
+- After a question about a changed file, Notepad has the keyboard again (F513).
 - `REUSE.toml` names the people who made each file. Most files are Dux Shell's, under MIT, and some sounds, a picture and
   the Wayland protocols have licences of their own. A check keeps it true (F524).
 - `make install` writes only below `DESTDIR` and `PREFIX`. The service went into the home of whoever built a package. There is a

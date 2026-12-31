@@ -103,6 +103,9 @@ Singleton {
         return false;
     }
 
+    // The window manager knows a shared screen in any case. What nobody else may see hides by this, whatever the settings say.
+    readonly property bool seenByOthers: (CompositorService.isNiri && NiriService.hasActiveCast) || screensharingActive
+
     readonly property bool anyPrivacyActive: microphoneActive || cameraActive || screensharingActive
 
     function looksLikeSystemVirtualMic(name, props) {

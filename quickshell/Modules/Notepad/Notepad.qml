@@ -85,6 +85,7 @@ Item {
         if (currentTab && currentTab.filePath && !currentTab.isTemporary) {
             root.saveToFile("file://" + currentTab.filePath);
         }
+        textEditor.textArea.forceActiveFocus();
     }
 
     function resolveConflictReload() {
@@ -93,6 +94,7 @@ Item {
         const diskContent = NotepadStorageService.conflictDiskContent;
         NotepadStorageService.clearConflict();
         textEditor.reloadFromDisk(diskContent);
+        textEditor.textArea.forceActiveFocus();
     }
 
     function dismissConflictBanner() {

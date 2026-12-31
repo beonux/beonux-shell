@@ -373,6 +373,10 @@ Item {
                 id: passwordBox
 
                 property bool showPassword: false
+                // Whoever sees the shared screen would read it too: no eye, and a word that was shown goes back.
+                readonly property bool watched: PrivacyService.seenByOthers
+                onWatchedChanged: if (watched)
+                    showPassword = false
                 property real errorOffset: 0
                 readonly property bool focusRingShown: passwordField.activeFocus && Theme.focusRingWidth > 0
                 transform: Translate {
@@ -1095,7 +1099,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     iconName: parent.showPassword ? "visibility_off" : "visibility"
                     buttonSize: Theme.buttonHeightXS
-                    visible: !root.demoMode && !root.ring && !root.minimal && root.passwordBuffer.length > 0 && !(root.pam?.inputBusy ?? false) && !root.unlocking
+                    visible: !parent.watched && !root.demoMode && !root.ring && !root.minimal && root.passwordBuffer.length > 0 && !(root.pam?.inputBusy ?? false) && !root.unlocking
                     enabled: visible
                     onClicked: parent.showPassword = !parent.showPassword
                 }

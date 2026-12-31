@@ -992,7 +992,16 @@
 
 --- a/DCommon/Widgets/DTextField.qml
 +++ b/DCommon/Widgets/DTextField.qml
-@@ -46,15 +46,19 @@
+@@ -41,20 +41,28 @@
+     property bool showPasswordToggle: false
+     property real rightAccessoryWidth: 0
+     property bool passwordVisible: false
++    // Whoever sees the shared screen would read it too: no eye while it is shared, and a word that was shown goes back.
++    readonly property bool watched: Host.screenShared
++    onWatchedChanged: if (watched)
++        passwordVisible = false
+     readonly property bool imeShielded: echoMode === TextInput.Password && !passwordVisible && !textInput.readOnly
+     readonly property bool inputFocused: textInput.activeFocus || imeSink.activeFocus
      readonly property bool composing: textInput.inputMethodComposing || imeSink.inputMethodComposing
      readonly property string preeditText: imeShielded ? imeSink.preeditText : textInput.preeditText
      property bool usePopupTransparency: !Style.isFloatingWindow(root)
@@ -1017,9 +1026,9 @@
      property real fieldHeight: Style.fieldHeight
      property bool expressive: false
      property bool morph: false
-@@ -148,17 +152,17 @@
+@@ -148,17 +156,17 @@
      }
-
+ 
      readonly property real labelBandHeight: Math.round(Style.fontSizeSmall * 1.4) + Style.spacingXS * 2
 -    readonly property bool labelFloated: root.alwaysFloatLabel || root.inputFocused || text.length > 0 || root.composing
 +    readonly property bool labelFloated: false
@@ -1037,19 +1046,19 @@
 -    readonly property color labelTargetColor: !enabled ? Style.onSurface_38 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : root.inputFocused ? Style.primary : fieldHover.hovered ? Style.onSurface : Style.onSurfaceVariant
 +    readonly property real outlineStrokeWidth: !enabled ? borderWidth : isError ? errorBorderWidth : borderWidth + (focusedBorderWidth - borderWidth) * Math.max(0, Math.min(1, strokeMotion.value))
 +    readonly property color labelTargetColor: !enabled ? Style.onSurface_38 : isError ? (fieldHover.hovered && !root.inputFocused ? Style.onErrorContainer : Style.error) : Style.onSurfaceVariant
-
+ 
      width: Style.fieldDefaultWidth
      implicitHeight: outlined ? Math.max(controlHeight, textInput.contentHeight + topPadding + bottomPadding) + containerTop + supportingHeight : expressive ? controlHeight + supportingHeight : fieldHeight + (labelText ? labelBandHeight : 0)
-@@ -166,7 +170,7 @@
+@@ -166,7 +174,7 @@
      radius: cornerRadius
      color: outlined || expressive ? "transparent" : Style.foregroundColor(backgroundColor, !usePopupTransparency)
      border.color: isError ? Style.error : root.inputFocused ? focusedBorderColor : normalBorderColor
 -    border.width: outlined || expressive ? 0 : root.inputFocused || isError ? focusedBorderWidth : borderWidth
 +    border.width: outlined || expressive ? 0 : isError ? errorBorderWidth : root.inputFocused ? focusedBorderWidth : borderWidth
-
+ 
      Component.onCompleted: {
          labelMotion.snapTo(labelFloated ? 1 : 0);
-@@ -262,7 +266,7 @@
+@@ -262,7 +270,7 @@
          y: root.containerTop - parent.y
          width: root.width
          height: root.containerHeight
@@ -1058,15 +1067,28 @@
          radius: root.cornerRadius
          border.color: root.outlineColor
          border.width: root.outlineStrokeWidth
-@@ -432,7 +436,7 @@
+@@ -432,7 +440,7 @@
          implicitWidth: labelGlyph.width * textScale
          width: implicitWidth
          height: root.outlined ? root.font.pixelSize + Style.spacingS + (Style.outlinedFieldLabelLineHeight - root.font.pixelSize - Style.spacingS) * root.labelProgress : Style.outlinedFieldLabelLineHeight
 -        visible: root.labelText !== "" && !root.expressive
 +        visible: root.labelText !== "" && !root.expressive && !(root.outlined && (textInput.text.length > 0 || root.composing))
-
+ 
          StyledText {
              id: labelGlyph
+@@ -581,10 +589,10 @@
+         anchors.rightMargin: (root.outlined || root.expressive ? Style.spacingXS : Style.spacingS) + root.rightAccessoryWidth
+         anchors.verticalCenter: textInput.verticalCenter
+         spacing: root.outlined || root.expressive ? 0 : Style.spacingXS
+-        visible: showPasswordToggle || (showClearButton && !readOnly && (text.length > 0 || composing)) || trailingContent !== null || showAcceptButton || (busy && expressive && !morph)
++        visible: (showPasswordToggle && !watched) || (showClearButton && !readOnly && (text.length > 0 || composing)) || trailingContent !== null || showAcceptButton || (busy && expressive && !morph)
+ 
+         Loader {
+-            active: root.showPasswordToggle
++            active: root.showPasswordToggle && !root.watched
+             visible: active && (!root.expressive || root.text.length > 0 || root.passwordVisible)
+             sourceComponent: DActionButton {
+                 focusPolicy: Qt.TabFocus
 --- a/DCommon/Session/LockPowerMenu.qml
 +++ b/DCommon/Session/LockPowerMenu.qml
 @@ -840,15 +840,6 @@
@@ -1146,3 +1168,12 @@
 +                            color: Style.surfaceTextSecondary
                              font.pixelSize: Style.fontSizeMedium
                          }
+--- a/DCommon/Common/Host.qml
++++ b/DCommon/Common/Host.qml
+@@ -14,4 +14,6 @@
+     property var settingsSearch: null
+     property bool hyprlandFocusGrab: false
+     property bool ownWindowDecorations: true
++    // Somebody else sees this screen, in a call or a recording.
++    property bool screenShared: false
+ }
