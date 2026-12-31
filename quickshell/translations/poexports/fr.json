@@ -12657,6 +12657,9 @@
   "session %1": {
     "session %1": "session %1"
   },
+  "settings window title": {
+    "Settings": "Paramètres système"
+  },
   "shortcut": {
     "Change the width of the window": "Changer la largeur de la fenêtre",
     "Clipboard": "Presse-papiers",

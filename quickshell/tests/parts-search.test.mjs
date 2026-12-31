@@ -67,6 +67,9 @@ test("the line about parts opens the list in System Settings with the same words
     count = 1;
     const [line] = state.partsItems(" a: b");
     assert.equal(line.name, "Find “a: b” in all parts");
+    assert.equal(line.hasBadge, false, "it is a search and not a setting");
+    assert.match(read("Modals/DLauncherV2/ItemTransformers.js"), /hasBadge: item\.hasBadge !== false/);
+    assert.match(read("Modals/DLauncherV2/Components/LauncherRow.qml"), /visible: [^\n]*root\.item\.hasBadge !== false/);
     assert.equal(state.executeBuiltInLauncherItem(line), true);
     assert.deepEqual(calls, ["a: b"]);
     const opens = vm.createContext({ app: "beonux-system-settings", Quickshell: { execDetached: words => calls.push(Array.from(words)) } });

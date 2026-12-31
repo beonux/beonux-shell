@@ -9,6 +9,8 @@
 
 ## Changes
 
+- The rows of the launcher have room above and below their two lines of text. The line that searches all parts has no
+  badge any more, since it is no setting, and in French System Settings has one name there.
 - Notepad in a narrow window leaves out the number of lines, so that "Saved" can be read in every language.
 - After "Stop" on the lock screen typing goes to the password again, and the large clock makes room for the card of an alarm.
 - Notepad closes the empty note it started with when you open a first file, and the open tab is never cut off at an edge.

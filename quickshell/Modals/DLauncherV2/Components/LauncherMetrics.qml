@@ -5,8 +5,8 @@ import Quickshell
 import qs.Common
 
 Singleton {
-    // Dense floor: the 36px row preview needs the room
-    readonly property real rowHeight: 44
+    // Two lines of text need 37 points; a step of our series leaves 9 above and below them
+    readonly property real rowHeight: 55
     readonly property real rowPadding: Theme.spacingL + Theme.densityStepS
     readonly property real rowGap: Theme.groupedListGap + Math.max(0, Theme.densityStepXS)
     readonly property real tileSize: Theme.launcherTileSize

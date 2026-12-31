@@ -24,6 +24,11 @@ test("our settings app is called System Settings, and translations keep their ow
     assert.equal(Beonux.label("Einstellungen", "Settings", "settings window title"), "Einstellungen");
 });
 
+test("our settings app has one name in French too, where the launcher groups its pages", () => {
+    const french = JSON.parse(readFileSync(new URL("fr.json", folder), "utf8"));
+    assert.equal(french["settings window title"].Settings, french["System Settings"]["System Settings"]);
+});
+
 test("separate Dux apps keep their own names", () => {
     assert.equal(Beonux.label("Calendario Dux", "Dux Calendar"), "Calendario Dux");
 });

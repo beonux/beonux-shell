@@ -158,6 +158,7 @@ function transformBuiltInLauncherItem(item, pluginId, openLabel) {
         actions: [],
         source: item.source || "",
         badgeLabel: item.badgeLabel || "",
+        hasBadge: item.hasBadge !== false,
         primaryAction: {
             name: openLabel,
             icon: "open_in_new",

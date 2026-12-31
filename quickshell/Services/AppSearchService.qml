@@ -518,6 +518,7 @@ Singleton {
                 icon: "material:inventory_2",
                 comment: I18n.tr("What it is, its licence and where it comes from"),
                 action: "parts:" + words,
+                hasBadge: false,
                 keywords: [words],
                 source: I18n.tr("Settings", "settings window title"),
                 isCore: true,
