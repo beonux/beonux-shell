@@ -13,10 +13,16 @@ how=$1 from=$(cd "$2" && pwd) version=$3
 name=beonux-shell
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+chmod 755 "$work"
+
+# The program refuses to be root, so a user without rights asks it.
+as_nobody() {
+    setpriv --reuid=65534 --regid=65534 --clear-groups env HOME=/tmp "$@"
+}
 
 ask() { # ROOT
-    test "$("$1/usr/bin/dms" version)" = "$version"
-    "$1/usr/bin/dms" help > "$work/help"
+    test "$(as_nobody "$1/usr/bin/dms" version)" = "$version"
+    as_nobody "$1/usr/bin/dms" help > "$work/help"
     test -s "$work/help"
     test -s "$1/usr/share/man/man1/dms.1"
     test -s "$1/usr/share/licenses/$name/GPL-2.0-only.txt"

@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: MIT OR Apache-2.0
+# shellcheck shell=bash disable=SC2034,SC2154 # makepkg reads the names set here, and sets srcdir and pkgdir.
 # Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 pkgname=beonux-shell
 pkgver=0.0.1
