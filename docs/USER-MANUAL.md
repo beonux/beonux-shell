@@ -4,7 +4,9 @@ Beonux needs no manual for a first day. This one is for when you want to know wh
 
 ## Find things
 
-Press **Super + Space** and type. The launcher finds apps and settings, and your files when you allow it. Return opens the first result, the arrow keys choose another. Below the settings is a line such as *Find “heif” in all parts*. It opens the list of everything Beonux is made of.
+Press **Super + Space** and type. The launcher finds apps and settings, and your files when you allow it. Return opens the first result, the arrow keys choose another.
+
+Below the settings is a line such as *Find “heif” in all parts*. It opens the list of everything Beonux is made of.
 
 ## Windows
 
