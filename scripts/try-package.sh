@@ -24,12 +24,22 @@ as_nobody() {
     fi
 }
 
+must() { # WHAT CONDITION...
+    local what=$1
+    shift
+    "$@" && return
+    echo "try-package.sh: $what" >&2
+    exit 1
+}
+
 ask() { # ROOT
-    test "$(as_nobody "$1/usr/bin/dms" version)" = "dms v$version"
+    local said
+    said=$(as_nobody "$1/usr/bin/dms" version)
+    must "the program says '$said'" test "$said" = "dms v$version"
     as_nobody "$1/usr/bin/dms" help > "$work/help"
-    test -s "$work/help"
-    test -s "$1/usr/share/man/man1/dms.1"
-    test -s "$1/usr/share/licenses/$name/GPL-2.0-only.txt"
+    must "no help" test -s "$work/help"
+    must "no manual page" test -s "$1/usr/share/man/man1/dms.1" -o -s "$1/usr/share/man/man1/dms.1.gz"
+    must "no licence" test -s "$1/usr/share/licenses/$name/GPL-2.0-only.txt"
 }
 
 case $how in

@@ -26,16 +26,18 @@ On macOS the checks need the GNU tools `find` and `sed` ahead of the system's ow
 | Shell: links, README and the reasons for each library | `make check-docs` |
 | QML tests | `make test-qml` |
 | Go CI: tests, builds, installation | `cd core && go test -race ./...`, then `make build check-install` |
+| Go CI: no Go function of ours gets harder to read, and the tests reach as much as before | `make verify-upstream go-gates`, on Linux |
 | Go CI: FreeBSD | `cd core && GOOS=freebsd CGO_ENABLED=0 go build ./...` with the `GOFLAGS` of the workflow |
 | Fuzzing | `make fuzz SECONDS_EACH=20` |
 | Pre-commit: format, shellcheck, golangci-lint, index of settings | `prek run --all-files` |
 | Release: the files of a release, tried on Arch, Debian and Fedora | `scripts/release.sh source`, `program` and `sums`, then `scripts/try-package.sh` in a container |
+| Dev container: built from nothing, then `make fetch check build` in it | `docker build .devcontainer`, or your editor |
 | Python lint | `ruff check .` |
-| No function gets harder to read | `python3 -I scripts/complexity_check.py` |
+| No Python or Rust function gets harder to read | `python3 -I scripts/complexity_check.py` |
 | French | `beonux-i18n check` with the two files that [ci.yml](.github/workflows/ci.yml) names |
 | Lean 4 | `make lean` |
 | Known faults | `cd core && go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...` |
-| CodeQL and Scorecard | on GitHub only |
+| CodeQL (Go, JavaScript, Python, workflows) and Scorecard | on GitHub only |
 
 ## Fuzzing
 

@@ -124,10 +124,9 @@ def long_files(files: list[str]) -> Over:
     return {name: {"lines": count} for name, count in counts.items() if count > CEILINGS["lines"]}
 
 
-def main() -> int:
-    """Measure, compare, and say what is over."""
-    files = sources()
-    found, base = measure(files) | long_files(files), known()
+def judge(found: Over, files: int) -> int:
+    """Compare with the baseline and say what is over, or write the baseline again."""
+    base = known()
     if "--update" in sys.argv[1:]:
         if base and worse(found, base):
             sys.exit("the baseline may not grow")
@@ -135,8 +134,14 @@ def main() -> int:
         print(f"baseline: {len(found)} places")
         return 0
     faults = worse(found, base)
-    print("\n".join(faults) or f"complexity: {len(files)} files, {len(found)} known places over a limit")
+    print("\n".join(faults) or f"complexity: {files} files, {len(found)} known places over a limit")
     return 1 if faults else 0
+
+
+def main() -> int:
+    """Measure every file and judge it."""
+    files = sources()
+    return judge(measure(files) | long_files(files), len(files))
 
 
 if __name__ == "__main__":

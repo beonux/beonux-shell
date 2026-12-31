@@ -6,11 +6,25 @@ on:
       - "**"
     paths:
       - "core/**"
+      - "assets/**"
+      - "Makefile"
+      - "scripts/check-install.sh"
+      - "scripts/go_*.py"
+      - "scripts/complexity_check.py"
+      - "scripts/manpage.py"
+      - "upstream.lock"
       - ".github/workflows/go-ci.yml"
   pull_request:
     branches: [master, main, "stable-*"]
     paths:
       - "core/**"
+      - "assets/**"
+      - "Makefile"
+      - "scripts/check-install.sh"
+      - "scripts/go_*.py"
+      - "scripts/complexity_check.py"
+      - "scripts/manpage.py"
+      - "upstream.lock"
       - ".github/workflows/go-ci.yml"
 
 concurrency:
@@ -55,7 +69,15 @@ jobs:
           cache-dependency-path: ./core/go.sum
 
       - name: Test
-        run: go test -race -v ./...
+        run: go test -race -v -coverprofile=/tmp/coverage.out ./...
+
+      - name: No function of ours gets harder to read
+        run: |
+          git fetch -q --no-tags --no-write-fetch-head --depth=1 https://github.com/duxlabs-dev/dux-shell.git "$(cat ../upstream.lock)"
+          ../scripts/go_complexity.py
+
+      - name: The tests reach as much of the code as before
+        run: ../scripts/go_coverage.py /tmp/coverage.out
 
       - name: Build dms
         run: go build -v ./cmd/dms

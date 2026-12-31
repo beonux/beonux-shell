@@ -1,4 +1,5 @@
 # beonux shell 0.0.1 (unreleased)
+- Our own Go code has two more gates: no function gets harder to read, and the tests never reach less of it than before. CodeQL reads the Go and JavaScript code too.
 - The power menu says "Restart the desktop" for what restarts only the desktop. It had the name of the whole system there.
 - A release has a source that builds without a network, a finished program for two processors, and checksums. A recipe for
   Arch Linux is in `pkg/`. Each change of them is tried in Arch, Debian and Fedora.

@@ -280,6 +280,13 @@ test: check
 coverage:
 	@python3 scripts/coverage.py 100
 
+# Our own Go code: no function gets harder to read, and the tests reach as much as before.
+.PHONY: go-gates
+go-gates:
+	python3 scripts/go_complexity.py
+	cd core && go test -coverprofile=bin/coverage.out ./...
+	python3 scripts/go_coverage.py core/bin/coverage.out
+
 .PHONY: lean
 lean:
 	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
