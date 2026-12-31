@@ -12691,5 +12691,20 @@
   },
   "Point at the small bar at its top, or tap it.": {
     "Point at the small bar at its top, or tap it.": "Pointez la petite barre en haut de la fenêtre, ou touchez-la."
+  },
+  "Next events": {
+    "Next events": "Prochains événements"
+  },
+  "No events in the next 7 days": {
+    "No events in the next 7 days": "Aucun événement dans les 7 prochains jours"
+  },
+  "Add a city": {
+    "Add a city": "Ajouter une ville"
+  },
+  "Tomorrow": {
+    "Tomorrow": "Demain"
+  },
+  "Event": {
+    "Event": "Événement"
   }
 }

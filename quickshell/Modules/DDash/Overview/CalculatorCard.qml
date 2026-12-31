@@ -92,12 +92,12 @@ Card {
             leftIconSize: Theme.iconSizeSmall
             placeholderText: I18n.tr("Type a sum")
             hidePlaceholderOnFocus: false
-            keyForwardTargets: [escape]
+            keyForwardTargets: [leavesField]
             onTextChanged: root.ask()
             onAccepted: root.take()
 
             Item {
-                id: escape
+                id: leavesField
 
                 Keys.onEscapePressed: event => {
                     event.accepted = true;

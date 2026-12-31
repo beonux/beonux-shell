@@ -497,7 +497,7 @@
   {
     "term": "%1 is quiet for 1 hour",
     "context": "%1 is quiet for 1 hour",
-    "reference": "Modules/Notifications/NotificationCard.qml:83",
+    "reference": "Modules/Notifications/NotificationCard.qml:85",
     "comment": "said after the bell on a message was pressed, %1 is the app name",
     "tags": [
       "shell"
@@ -1790,6 +1790,15 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Add a city",
+    "context": "Add a city",
+    "reference": "Modules/DDash/Overview/AgendaCard.qml:286",
+    "comment": "",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -4332,7 +4341,7 @@
   {
     "term": "Battery",
     "context": "Battery",
-    "reference": "Common/BarWidgetCatalog.qml:129, Common/SettingsTabs.qml:520, Modules/DDash/DashRegistry.qml:346, Modules/ProcessList/SystemView.qml:171, Modules/Settings/PowerSleepTab.qml:61, Modules/Settings/BarWidgetOptions/ControlCenterOptions.qml:58, Modules/Settings/Widgets/BatteryDeviceEditor.qml:61, Modules/ControlCenter/Details/BatteryDetail.qml:7, Modules/ControlCenter/Models/WidgetModel.qml:415, Modules/ControlCenter/Widgets/BatteryTile.qml:27, Modules/ControlCenter/Widgets/BatteryTile.qml:43",
+    "reference": "Common/BarWidgetCatalog.qml:129, Common/SettingsTabs.qml:520, Modules/DDash/DashRegistry.qml:361, Modules/ProcessList/SystemView.qml:171, Modules/Settings/PowerSleepTab.qml:61, Modules/Settings/BarWidgetOptions/ControlCenterOptions.qml:58, Modules/Settings/Widgets/BatteryDeviceEditor.qml:61, Modules/ControlCenter/Details/BatteryDetail.qml:7, Modules/ControlCenter/Models/WidgetModel.qml:415, Modules/ControlCenter/Widgets/BatteryTile.qml:27, Modules/ControlCenter/Widgets/BatteryTile.qml:43",
     "comment": "battery bar widget: the laptop battery entry",
     "tags": [
       "settings",
@@ -5329,7 +5338,7 @@
   {
     "term": "Calculator",
     "context": "Calculator",
-    "reference": "Modules/DDash/DashRegistry.qml:301, Modules/DDash/Overview/CalculatorCard.qml:27",
+    "reference": "Modules/DDash/DashRegistry.qml:316, Modules/DDash/Overview/CalculatorCard.qml:27",
     "comment": "",
     "tags": [
       "shell"
@@ -5393,7 +5402,7 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "DMSShell.qml:373, DMSShell.qml:397, Modals/BluetoothPairingModal.qml:269, Modals/WorkspaceRenameModal.qml:90, Modals/GlobalShortcutsModal.qml:138, Modals/PolkitAuthContent.qml:210, Modals/WifiPasswordModal.qml:87, Modules/ProfileCaptureBar.qml:74, Modals/Common/ConfirmModal.qml:14, Modals/Common/ConfirmModal.qml:32, Modals/Common/ConfirmDialogOverlay.qml:13, Modals/Common/ConfirmDialogOverlay.qml:36, Modals/Common/InputModal.qml:17, Modals/Common/InputModal.qml:28, Modals/Common/InputModal.qml:41, Modals/DLauncherV2/AppEditView.qml:325, Modals/Clipboard/ClipboardEditor.qml:290, Modules/ProcessList/ProcessActionDialog.qml:77, Modules/Settings/WindowRuleEditorDialog.qml:886, Modules/Settings/WeatherSettingsTab.qml:248, Modules/Settings/DockHubHeader.qml:121, Modules/Settings/BarHubHeader.qml:177, Modules/Settings/KeybindEditorDialog.qml:716, Modules/Settings/NetworkWifiConnectTab.qml:74, Modules/Settings/PluginUpdatesDialog.qml:156, Modules/Settings/NetworkHotspotTab.qml:365, Modules/Settings/NetworkTailscaleAddTab.qml:71, Modules/Settings/SoftwareUpdatesTab.qml:209, Modules/Settings/PluginBrowser.qml:799, Modules/Settings/PluginBrowser.qml:883, Modules/Settings/Fcitx5Tab.qml:229, Modules/Settings/WallpaperFoldersTab.qml:272, Modules/Settings/ThemeBrowser.qml:248, Modules/Settings/WallpaperColorsTab.qml:183, Modules/Settings/NotificationRuleEditorDialog.qml:109, Modules/Settings/GreeterTab.qml:37, Modules/Settings/GreeterTab.qml:49, Modules/Settings/GreeterTab.qml:167, Modules/Settings/PrinterTab.qml:177, Modules/Settings/PrinterTab.qml:692, Modules/Settings/NetworkConnectionsTab.qml:162, Modules/Settings/DisplayConfigTab.qml:228, Modules/Settings/DisplayConfigTab.qml:250, Modules/Settings/DisplayConfigTab.qml:298, Modules/Markup/MarkupOverlay.qml:613, Modules/SystemUpdate/SystemUpdatePanel.qml:431, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:251, Modules/Settings/BarWidgetOptions/ClockOptions.qml:280, Modules/Settings/Widgets/SettingsShortcutDialog.qml:112, Modules/Settings/Widgets/SettingsPositionDialog.qml:81, Modules/Settings/Widgets/ThemePackManager.qml:83, Modules/Settings/Widgets/ThemePackManager.qml:95, Modules/Settings/Widgets/SettingsRenameDialog.qml:79, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:142, Modules/ControlCenter/Details/VpnProfileDelegate.qml:94, Modules/ControlCenter/Details/VpnProfileDelegate.qml:95, Modules/Lock/Widgets/LockAuthWidget.qml:1191",
+    "reference": "DMSShell.qml:373, DMSShell.qml:397, Modals/BluetoothPairingModal.qml:269, Modals/WorkspaceRenameModal.qml:90, Modals/GlobalShortcutsModal.qml:138, Modals/PolkitAuthContent.qml:210, Modals/WifiPasswordModal.qml:87, Modules/ProfileCaptureBar.qml:74, Modals/Common/ConfirmModal.qml:14, Modals/Common/ConfirmModal.qml:32, Modals/Common/ConfirmDialogOverlay.qml:13, Modals/Common/ConfirmDialogOverlay.qml:36, Modals/Common/InputModal.qml:17, Modals/Common/InputModal.qml:28, Modals/Common/InputModal.qml:41, Modals/DLauncherV2/AppEditView.qml:325, Modals/Clipboard/ClipboardEditor.qml:290, Modules/ProcessList/ProcessActionDialog.qml:77, Modules/Settings/WindowRuleEditorDialog.qml:886, Modules/Settings/WeatherSettingsTab.qml:248, Modules/Settings/DockHubHeader.qml:121, Modules/Settings/BarHubHeader.qml:177, Modules/Settings/KeybindEditorDialog.qml:716, Modules/Settings/NetworkWifiConnectTab.qml:74, Modules/Settings/PluginUpdatesDialog.qml:156, Modules/Settings/NetworkHotspotTab.qml:365, Modules/Settings/NetworkTailscaleAddTab.qml:71, Modules/Settings/SoftwareUpdatesTab.qml:209, Modules/Settings/PluginBrowser.qml:799, Modules/Settings/PluginBrowser.qml:883, Modules/Settings/Fcitx5Tab.qml:229, Modules/Settings/WallpaperFoldersTab.qml:272, Modules/Settings/ThemeBrowser.qml:248, Modules/Settings/WallpaperColorsTab.qml:183, Modules/Settings/NotificationRuleEditorDialog.qml:109, Modules/Settings/GreeterTab.qml:37, Modules/Settings/GreeterTab.qml:49, Modules/Settings/GreeterTab.qml:167, Modules/Settings/PrinterTab.qml:177, Modules/Settings/PrinterTab.qml:692, Modules/Settings/NetworkConnectionsTab.qml:162, Modules/Settings/DisplayConfigTab.qml:228, Modules/Settings/DisplayConfigTab.qml:250, Modules/Settings/DisplayConfigTab.qml:298, Modules/Markup/MarkupOverlay.qml:613, Modules/SystemUpdate/SystemUpdatePanel.qml:431, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:244, Modules/Settings/BarWidgetOptions/ClockOptions.qml:280, Modules/Settings/Widgets/SettingsShortcutDialog.qml:112, Modules/Settings/Widgets/SettingsPositionDialog.qml:81, Modules/Settings/Widgets/ThemePackManager.qml:83, Modules/Settings/Widgets/ThemePackManager.qml:95, Modules/Settings/Widgets/SettingsRenameDialog.qml:79, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:142, Modules/ControlCenter/Details/VpnProfileDelegate.qml:94, Modules/ControlCenter/Details/VpnProfileDelegate.qml:95, Modules/Lock/Widgets/LockAuthWidget.qml:1191",
     "comment": "cancel a pending VPN connection | cancel hotspot editing action | screenshot draw, closes without capturing",
     "tags": [
       "settings",
@@ -6465,7 +6474,7 @@
   {
     "term": "Clear from history",
     "context": "Clear from history",
-    "reference": "Modules/Notifications/NotificationMuteMenu.qml:70, Modules/Notifications/NotificationCard.qml:391",
+    "reference": "Modules/Notifications/NotificationMuteMenu.qml:70, Modules/Notifications/NotificationCard.qml:393",
     "comment": "notification clear action, removes it from history",
     "tags": [
       "shell"
@@ -6883,7 +6892,7 @@
   {
     "term": "Collapse",
     "context": "Collapse",
-    "reference": "Modules/Toast.qml:168, Widgets/DSlideout.qml:384, Modals/DLauncherV2/SectionHeader.qml:178, Modules/ProcessList/DriveCard.qml:313, Modules/ProcessList/CollapsibleHeader.qml:45, Modules/ProcessList/ProcessRow.qml:92, Modules/Settings/NetworkWifiTab.qml:392, Modules/Settings/NetworkWifiTab.qml:587, Modules/Settings/ProfileEditTab.qml:213, Modules/Settings/NetworkEthernetTab.qml:182, Modules/Settings/PrinterTab.qml:509, Modules/Notifications/NotificationCard.qml:338, Modules/Notifications/NotificationCard.qml:351, Modules/ControlCenter/Details/VpnProfileDelegate.qml:119, Modules/Notifications/Center/NotificationCard.qml:201",
+    "reference": "Modules/Toast.qml:168, Widgets/DSlideout.qml:384, Modals/DLauncherV2/SectionHeader.qml:178, Modules/ProcessList/DriveCard.qml:313, Modules/ProcessList/CollapsibleHeader.qml:45, Modules/ProcessList/ProcessRow.qml:92, Modules/Settings/NetworkWifiTab.qml:392, Modules/Settings/NetworkWifiTab.qml:587, Modules/Settings/ProfileEditTab.qml:213, Modules/Settings/NetworkEthernetTab.qml:182, Modules/Settings/PrinterTab.qml:509, Modules/Notifications/NotificationCard.qml:340, Modules/Notifications/NotificationCard.qml:353, Modules/ControlCenter/Details/VpnProfileDelegate.qml:119, Modules/Notifications/Center/NotificationCard.qml:201",
     "comment": "verb, button that collapses an expanded item or section",
     "tags": [
       "settings",
@@ -6911,7 +6920,7 @@
   {
     "term": "Color",
     "context": "Color",
-    "reference": "Modules/DDash/DashRegistry.qml:371, Modules/Settings/DBarAppearanceTab.qml:326, Modules/Settings/DBarAppearanceTab.qml:803, Modules/Settings/LauncherTab.qml:312, Modules/Settings/ThemeSurfacesTab.qml:409, Modules/Settings/ThemeIconsTab.qml:47, Modules/Settings/ThemeIconsTab.qml:323, Modules/Settings/DockAppearanceTab.qml:270, Modules/Settings/ShadowsTab.qml:63, Modules/Settings/ShadowsTab.qml:357, Modules/Settings/ShadowsTab.qml:358, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:61, Modules/Settings/Widgets/IslandHomeCard.qml:146, Modules/Settings/Widgets/SettingsColorPicker.qml:20, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:200",
+    "reference": "Modules/DDash/DashRegistry.qml:386, Modules/Settings/DBarAppearanceTab.qml:326, Modules/Settings/DBarAppearanceTab.qml:803, Modules/Settings/LauncherTab.qml:312, Modules/Settings/ThemeSurfacesTab.qml:409, Modules/Settings/ThemeIconsTab.qml:47, Modules/Settings/ThemeIconsTab.qml:323, Modules/Settings/DockAppearanceTab.qml:270, Modules/Settings/ShadowsTab.qml:63, Modules/Settings/ShadowsTab.qml:357, Modules/Settings/ShadowsTab.qml:358, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:61, Modules/Settings/Widgets/IslandHomeCard.qml:146, Modules/Settings/Widgets/SettingsColorPicker.qml:20, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:200",
     "comment": "Beonux Icons app icon style option, each app keeps its own colors | Beonux Icons files and folders option, colored folders and a color for each file type, like Papirus | battery bar widget: how the battery is colored | noun, settings label for choosing a border, shadow or frame color",
     "tags": [
       "settings",
@@ -10069,7 +10078,7 @@
   {
     "term": "Distro badge",
     "context": "Distro badge",
-    "reference": "Modules/DDash/DashRegistry.qml:326",
+    "reference": "Modules/DDash/DashRegistry.qml:341",
     "comment": "",
     "tags": [
       "shell"
@@ -11280,6 +11289,15 @@
     ]
   },
   {
+    "term": "Event",
+    "context": "Event",
+    "reference": "Modules/DDash/Overview/AgendaCard.qml:186",
+    "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Event title",
     "context": "Event title",
     "reference": "Modules/DDash/Overview/CalendarEventEditor.qml:148",
@@ -11410,7 +11428,7 @@
   {
     "term": "Expand",
     "context": "Expand",
-    "reference": "Modules/Toast.qml:168, Widgets/DSlideout.qml:384, Modals/DLauncherV2/SectionHeader.qml:178, Modules/ProcessList/DriveCard.qml:313, Modules/ProcessList/CollapsibleHeader.qml:45, Modules/ProcessList/ProcessRow.qml:92, Modules/Settings/NetworkWifiTab.qml:392, Modules/Settings/NetworkWifiTab.qml:587, Modules/Settings/ProfileEditTab.qml:213, Modules/Settings/NetworkEthernetTab.qml:182, Modules/Settings/PrinterTab.qml:509, Modules/Notifications/NotificationCard.qml:338, Modules/Notifications/NotificationCard.qml:351, Modules/ControlCenter/Details/VpnProfileDelegate.qml:119, Modules/Notifications/Center/NotificationKeyboardHints.qml:53",
+    "reference": "Modules/Toast.qml:168, Widgets/DSlideout.qml:384, Modals/DLauncherV2/SectionHeader.qml:178, Modules/ProcessList/DriveCard.qml:313, Modules/ProcessList/CollapsibleHeader.qml:45, Modules/ProcessList/ProcessRow.qml:92, Modules/Settings/NetworkWifiTab.qml:392, Modules/Settings/NetworkWifiTab.qml:587, Modules/Settings/ProfileEditTab.qml:213, Modules/Settings/NetworkEthernetTab.qml:182, Modules/Settings/PrinterTab.qml:509, Modules/Notifications/NotificationCard.qml:340, Modules/Notifications/NotificationCard.qml:353, Modules/ControlCenter/Details/VpnProfileDelegate.qml:119, Modules/Notifications/Center/NotificationKeyboardHints.qml:53",
     "comment": "verb, button that expands a collapsed item or section",
     "tags": [
       "settings",
@@ -17635,7 +17653,7 @@
   {
     "term": "Level",
     "context": "Level",
-    "reference": "Modules/DDash/DashRegistry.qml:374, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:65, Modules/Settings/Widgets/IslandHomeCard.qml:148, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:202",
+    "reference": "Modules/DDash/DashRegistry.qml:389, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:65, Modules/Settings/Widgets/IslandHomeCard.qml:148, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:202",
     "comment": "battery settings: charge level indicator colors",
     "tags": [
       "settings",
@@ -19200,7 +19218,7 @@
   {
     "term": "Media",
     "context": "Media",
-    "reference": "Common/BarWidgetCatalog.qml:80, Services/AppSearchService.qml:758, Services/AppSearchService.qml:759, Services/AppSearchService.qml:760, Modules/DDash/DashRegistry.qml:109, Modules/DDash/DashRegistry.qml:496, Modules/Settings/MediaPlayerTab.qml:87, Modules/Settings/KeybindEditorDialog.qml:320, Modules/Settings/KeybindEditorDialog.qml:332, Modules/Settings/KeybindEditorDialog.qml:1027, Modules/Settings/Widgets/IslandBehaviorCard.qml:107, Modules/Settings/Widgets/IslandActivitiesCard.qml:157, Modules/ControlCenter/Details/BluetoothCodecSelector.qml:124",
+    "reference": "Common/BarWidgetCatalog.qml:80, Services/AppSearchService.qml:758, Services/AppSearchService.qml:759, Services/AppSearchService.qml:760, Modules/DDash/DashRegistry.qml:109, Modules/DDash/DashRegistry.qml:511, Modules/Settings/MediaPlayerTab.qml:87, Modules/Settings/KeybindEditorDialog.qml:320, Modules/Settings/KeybindEditorDialog.qml:332, Modules/Settings/KeybindEditorDialog.qml:1027, Modules/Settings/Widgets/IslandBehaviorCard.qml:107, Modules/Settings/Widgets/IslandActivitiesCard.qml:157, Modules/ControlCenter/Details/BluetoothCodecSelector.qml:124",
     "comment": "dashboard media player tab name | island activity settings | launcher app category for audio and video apps",
     "tags": [
       "settings",
@@ -19330,7 +19348,7 @@
   {
     "term": "Message Content",
     "context": "Message Content",
-    "reference": "Modules/Notifications/NotificationCard.qml:158, Modules/Notifications/NotificationCard.qml:475",
+    "reference": "Modules/Notifications/NotificationCard.qml:160, Modules/Notifications/NotificationCard.qml:477",
     "comment": "notification privacy mode placeholder",
     "tags": [
       "shell"
@@ -19804,7 +19822,7 @@
   {
     "term": "More",
     "context": "More",
-    "reference": "Modules/ProcessList/ProcessDetailStrip.qml:689, Modules/Notifications/NotificationCard.qml:378, Modules/ControlCenter/Components/CcEditMenuButton.qml:31, Modules/Notifications/Center/NotificationKeyboardHints.qml:69, Modules/Notifications/Center/NotificationCard.qml:210",
+    "reference": "Modules/ProcessList/ProcessDetailStrip.qml:689, Modules/Notifications/NotificationCard.qml:380, Modules/ControlCenter/Components/CcEditMenuButton.qml:31, Modules/Notifications/Center/NotificationKeyboardHints.qml:69, Modules/Notifications/Center/NotificationCard.qml:210",
     "comment": "tooltip on a button that opens more options",
     "tags": [
       "shell"
@@ -20524,7 +20542,7 @@
   {
     "term": "Next",
     "context": "Next",
-    "reference": "Widgets/MediaTransportButton.qml:68, Modules/Settings/WallpaperCyclingTab.qml:180, Modules/OSD/MediaPlaybackContent.qml:147, Modules/OSD/MediaPlaybackContent.qml:278, Modules/Lock/LockStatusRow.qml:232, Modules/Notepad/NotepadSettings.qml:266, Modules/Notepad/NotepadTextEditor.qml:471, Modules/DDash/Weather/WeatherForecastWidget.qml:100, Modules/DDash/Overview/CalendarOverviewCard.qml:399, Modules/DDash/Overview/CalendarEventEditor.qml:173, Modules/DDash/Wellbeing/WeeklyChart.qml:186, Modules/DBar/Popouts/BatteryHistoryChart.qml:155",
+    "reference": "Widgets/MediaTransportButton.qml:68, Modules/Settings/WallpaperCyclingTab.qml:180, Modules/OSD/MediaPlaybackContent.qml:148, Modules/OSD/MediaPlaybackContent.qml:279, Modules/Lock/LockStatusRow.qml:232, Modules/Notepad/NotepadSettings.qml:266, Modules/Notepad/NotepadTextEditor.qml:471, Modules/DDash/Weather/WeatherForecastWidget.qml:100, Modules/DDash/Overview/CalendarOverviewCard.qml:399, Modules/DDash/Overview/CalendarEventEditor.qml:173, Modules/DDash/Wellbeing/WeeklyChart.qml:186, Modules/DBar/Popouts/BatteryHistoryChart.qml:155",
     "comment": "",
     "tags": [
       "settings",
@@ -20556,6 +20574,15 @@
     "comment": "launcher shortcut that switches to the next mode tab",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Next events",
+    "context": "Next events",
+    "reference": "Modules/DDash/DashRegistry.qml:301, Modules/DDash/Overview/AgendaCard.qml:33",
+    "comment": "",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -20873,7 +20900,7 @@
   {
     "term": "No battery",
     "context": "No battery",
-    "reference": "Services/BatteryService.qml:855, Modules/DDash/DashRegistry.qml:348, Modules/ControlCenter/Models/WidgetModel.qml:421, Modules/ControlCenter/Widgets/BatteryTile.qml:27",
+    "reference": "Services/BatteryService.qml:855, Modules/DDash/DashRegistry.qml:363, Modules/ControlCenter/Models/WidgetModel.qml:421, Modules/ControlCenter/Widgets/BatteryTile.qml:27",
     "comment": "battery status",
     "tags": [
       "shell"
@@ -21030,6 +21057,15 @@
     "context": "No events",
     "reference": "Modules/DDash/Overview/CalendarOverviewCard.qml:636",
     "comment": "calendar agenda empty state for selected day",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "No events in the next 7 days",
+    "context": "No events in the next 7 days",
+    "reference": "Modules/DDash/Overview/AgendaCard.qml:196",
+    "comment": "",
     "tags": [
       "shell"
     ]
@@ -22576,7 +22612,7 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:222, Modals/DLauncherV2/Controller.qml:2022, Modals/DLauncherV2/Controller.qml:2188, Modals/DLauncherV2/Controller.qml:2192, Modals/DLauncherV2/Controller.qml:2206, Modules/DIsland/IslandNotificationSource.qml:108, Modules/Notifications/NotificationCard.qml:534, Modules/Notepad/NotepadSettings.qml:254, Modules/Notepad/Notepad.qml:258, Modules/Notepad/NotepadTextEditor.qml:890, Modules/Notifications/Center/NotificationKeyboardHints.qml:57",
+    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:222, Modals/DLauncherV2/Controller.qml:2022, Modals/DLauncherV2/Controller.qml:2188, Modals/DLauncherV2/Controller.qml:2192, Modals/DLauncherV2/Controller.qml:2206, Modules/DIsland/IslandNotificationSource.qml:108, Modules/Notifications/NotificationCard.qml:536, Modules/Notepad/NotepadSettings.qml:254, Modules/Notepad/Notepad.qml:258, Modules/Notepad/NotepadTextEditor.qml:890, Modules/Notifications/Center/NotificationKeyboardHints.qml:57",
     "comment": "island notification face: default action button",
     "tags": [
       "shell"
@@ -23096,7 +23132,7 @@
   {
     "term": "Outline",
     "context": "Outline",
-    "reference": "Modules/DDash/DashRegistry.qml:365, Modules/Settings/LauncherTab.qml:313, Modules/Settings/ThemeSurfacesTab.qml:159, Modules/Settings/ThemeSurfacesTab.qml:161, Modules/Settings/ThemeSurfacesTab.qml:178, Modules/Settings/ThemeSurfacesTab.qml:410, Modules/Settings/ThemeSurfacesTab.qml:414, Modules/Settings/ThemeSurfacesTab.qml:422, Modules/Settings/ThemeSurfacesTab.qml:434, Modules/Settings/UserAccountsTab.qml:59, Modules/Settings/Widgets/IslandHomeCard.qml:110, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:182",
+    "reference": "Modules/DDash/DashRegistry.qml:380, Modules/Settings/LauncherTab.qml:313, Modules/Settings/ThemeSurfacesTab.qml:159, Modules/Settings/ThemeSurfacesTab.qml:161, Modules/Settings/ThemeSurfacesTab.qml:178, Modules/Settings/ThemeSurfacesTab.qml:410, Modules/Settings/ThemeSurfacesTab.qml:414, Modules/Settings/ThemeSurfacesTab.qml:422, Modules/Settings/ThemeSurfacesTab.qml:434, Modules/Settings/UserAccountsTab.qml:59, Modules/Settings/Widgets/IslandHomeCard.qml:110, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:182",
     "comment": "island settings: outlined battery meter style | outline color | surface border color",
     "tags": [
       "settings",
@@ -23823,7 +23859,7 @@
   {
     "term": "Pause",
     "context": "Pause",
-    "reference": "Widgets/MediaTransportButton.qml:66, Modules/ProcessList/ProcessDetailStrip.qml:662, Modules/ProcessList/ProcessContextMenu.qml:73, Modules/Settings/PrinterTab.qml:586, Modules/Settings/PrinterTab.qml:679, Modules/OSD/MediaPlaybackContent.qml:134, Modules/OSD/MediaPlaybackContent.qml:265, Modules/Lock/LockStatusRow.qml:206, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:87",
+    "reference": "Widgets/MediaTransportButton.qml:66, Modules/ProcessList/ProcessDetailStrip.qml:662, Modules/ProcessList/ProcessContextMenu.qml:73, Modules/Settings/PrinterTab.qml:586, Modules/Settings/PrinterTab.qml:679, Modules/OSD/MediaPlaybackContent.qml:135, Modules/OSD/MediaPlaybackContent.qml:266, Modules/Lock/LockStatusRow.qml:206, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:87",
     "comment": "process action: freeze the process and everything it started (SIGSTOP) | verb, button pausing media playback or a printer or print job",
     "tags": [
       "settings",
@@ -24241,7 +24277,7 @@
   {
     "term": "Play",
     "context": "Play",
-    "reference": "Widgets/MediaTransportButton.qml:66, Modules/OSD/MediaPlaybackContent.qml:134, Modules/OSD/MediaPlaybackContent.qml:265, Modules/Lock/LockStatusRow.qml:206",
+    "reference": "Widgets/MediaTransportButton.qml:66, Modules/OSD/MediaPlaybackContent.qml:135, Modules/OSD/MediaPlaybackContent.qml:266, Modules/Lock/LockStatusRow.qml:206",
     "comment": "verb, media play button accessible name",
     "tags": [
       "shell"
@@ -24386,7 +24422,7 @@
   {
     "term": "Plugin",
     "context": "Plugin",
-    "reference": "Modals/DLauncherV2/Components/LauncherRow.qml:296, Modules/DDash/DashRegistry.qml:405, Modules/Settings/DesktopWidgetBrowser.qml:93, Modules/ControlCenter/Models/WidgetModel.qml:544, Modules/ControlCenter/Widgets/PluginTile.qml:16",
+    "reference": "Modals/DLauncherV2/Components/LauncherRow.qml:296, Modules/DDash/DashRegistry.qml:420, Modules/Settings/DesktopWidgetBrowser.qml:93, Modules/ControlCenter/Models/WidgetModel.qml:544, Modules/ControlCenter/Widgets/PluginTile.qml:16",
     "comment": "noun, item type label and fallback plugin name",
     "tags": [
       "settings",
@@ -24496,7 +24532,7 @@
   {
     "term": "Plugins",
     "context": "Plugins",
-    "reference": "Common/SettingsTabs.qml:479, Common/SettingsTabs.qml:489, Common/SettingsTabs.qml:854, Modules/DesktopContextMenu.qml:63, Services/ConfigProfileService.qml:74, Modals/DLauncherV2/LauncherContent.qml:326, Modals/DLauncherV2/Components/LauncherSearchField.qml:28, Modules/DDash/DashRegistry.qml:506, Modules/ProcessList/SystemView.qml:163, Modules/Settings/LauncherTab.qml:49, Modules/Settings/Fcitx5Tab.qml:565, Modules/Settings/AboutTab.qml:166, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:28",
+    "reference": "Common/SettingsTabs.qml:479, Common/SettingsTabs.qml:489, Common/SettingsTabs.qml:854, Modules/DesktopContextMenu.qml:63, Services/ConfigProfileService.qml:74, Modals/DLauncherV2/LauncherContent.qml:326, Modals/DLauncherV2/Components/LauncherSearchField.qml:28, Modules/DDash/DashRegistry.qml:521, Modules/ProcessList/SystemView.qml:163, Modules/Settings/LauncherTab.qml:49, Modules/Settings/Fcitx5Tab.qml:565, Modules/Settings/AboutTab.qml:166, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:28",
     "comment": "",
     "tags": [
       "settings",
@@ -25159,7 +25195,7 @@
   {
     "term": "Previous",
     "context": "Previous",
-    "reference": "Widgets/MediaTransportButton.qml:64, Modules/Settings/WallpaperCyclingTab.qml:168, Modules/OSD/MediaPlaybackContent.qml:114, Modules/OSD/MediaPlaybackContent.qml:244, Modules/Lock/LockStatusRow.qml:179, Modules/Notepad/NotepadSettings.qml:270, Modules/Notepad/NotepadTextEditor.qml:460, Modules/DDash/Weather/WeatherForecastWidget.qml:84, Modules/DDash/Overview/CalendarOverviewCard.qml:364, Modules/DDash/Overview/CalendarEventEditor.qml:167, Modules/DDash/Wellbeing/WeeklyChart.qml:176, Modules/DBar/Popouts/BatteryHistoryChart.qml:139",
+    "reference": "Widgets/MediaTransportButton.qml:64, Modules/Settings/WallpaperCyclingTab.qml:168, Modules/OSD/MediaPlaybackContent.qml:115, Modules/OSD/MediaPlaybackContent.qml:245, Modules/Lock/LockStatusRow.qml:179, Modules/Notepad/NotepadSettings.qml:270, Modules/Notepad/NotepadTextEditor.qml:460, Modules/DDash/Weather/WeatherForecastWidget.qml:84, Modules/DDash/Overview/CalendarOverviewCard.qml:364, Modules/DDash/Overview/CalendarEventEditor.qml:167, Modules/DDash/Wellbeing/WeeklyChart.qml:176, Modules/DBar/Popouts/BatteryHistoryChart.qml:139",
     "comment": "button going to the previous track, page, day, month or match",
     "tags": [
       "settings",
@@ -25767,7 +25803,7 @@
   {
     "term": "Quiet for 1 hour",
     "context": "Quiet for 1 hour",
-    "reference": "Modules/Notifications/NotificationCard.qml:364",
+    "reference": "Modules/Notifications/NotificationCard.qml:366",
     "comment": "button on a message, no more messages of this app for a while",
     "tags": [
       "shell"
@@ -27284,7 +27320,7 @@
   {
     "term": "Ring",
     "context": "Ring",
-    "reference": "Modules/DDash/DashRegistry.qml:369, Modules/Settings/ThemeIconsTab.qml:287, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:62, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:191, Modules/Settings/LockWidgetSettings/LockAuthSettings.qml:10, Modules/Settings/Widgets/SettingsMonitorConfig.qml:20",
+    "reference": "Modules/DDash/DashRegistry.qml:384, Modules/Settings/ThemeIconsTab.qml:287, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:62, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:191, Modules/Settings/LockWidgetSettings/LockAuthSettings.qml:10, Modules/Settings/Widgets/SettingsMonitorConfig.qml:20",
     "comment": "Beonux Icons tile color option, a neutral tile with a ring in the app's color | noun, battery widget ring gauge style option | system monitor tile style option",
     "tags": [
       "settings",
@@ -27753,7 +27789,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:332, Modals/Clipboard/ClipboardEditor.qml:302, Modals/Clipboard/ClipboardEditor.qml:309, Modals/Clipboard/ClipboardEditor.qml:321, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:704, Modules/Notepad/NotepadTextEditor.qml:876, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:244, Modules/Settings/BarWidgetOptions/ClockOptions.qml:271, Modules/Settings/BarWidgetOptions/ClockOptions.qml:272, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
+    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:331, Modals/Clipboard/ClipboardEditor.qml:301, Modals/Clipboard/ClipboardEditor.qml:308, Modals/Clipboard/ClipboardEditor.qml:320, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:704, Modules/Notepad/NotepadTextEditor.qml:876, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:250, Modules/Settings/BarWidgetOptions/ClockOptions.qml:271, Modules/Settings/BarWidgetOptions/ClockOptions.qml:272, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
     "comment": "save hotspot configuration action | screenshot markup, saves the annotated image to a file",
     "tags": [
       "settings",
@@ -27790,7 +27826,7 @@
   {
     "term": "Save and close",
     "context": "Save and close",
-    "reference": "Modals/Clipboard/ClipboardEditor.qml:330",
+    "reference": "Modals/Clipboard/ClipboardEditor.qml:329",
     "comment": "",
     "tags": [
       "shell"
@@ -27799,7 +27835,7 @@
   {
     "term": "Save and paste",
     "context": "Save and paste",
-    "reference": "Modals/Clipboard/ClipboardEditor.qml:339",
+    "reference": "Modals/Clipboard/ClipboardEditor.qml:338",
     "comment": "",
     "tags": [
       "shell"
@@ -27966,7 +28002,7 @@
   {
     "term": "Saving...",
     "context": "Saving...",
-    "reference": "Modules/Settings/NetworkHotspotTab.qml:385, Modules/Notepad/NotepadTextEditor.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:244",
+    "reference": "Modules/Settings/NetworkHotspotTab.qml:385, Modules/Notepad/NotepadTextEditor.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:250",
     "comment": "hotspot configuration saving status",
     "tags": [
       "settings",
@@ -29738,7 +29774,7 @@
   {
     "term": "Show compositor",
     "context": "Show compositor",
-    "reference": "Modules/DDash/DashRegistry.qml:326",
+    "reference": "Modules/DDash/DashRegistry.qml:341",
     "comment": "",
     "tags": [
       "shell"
@@ -29829,7 +29865,7 @@
   {
     "term": "Show health",
     "context": "Show health",
-    "reference": "Modules/DDash/DashRegistry.qml:380",
+    "reference": "Modules/DDash/DashRegistry.qml:395",
     "comment": "",
     "tags": [
       "shell"
@@ -29847,7 +29883,7 @@
   {
     "term": "Show hostname",
     "context": "Show hostname",
-    "reference": "Modules/DDash/DashRegistry.qml:326",
+    "reference": "Modules/DDash/DashRegistry.qml:341",
     "comment": "",
     "tags": [
       "shell"
@@ -30209,7 +30245,7 @@
   {
     "term": "Show uptime",
     "context": "Show uptime",
-    "reference": "Modules/DDash/DashRegistry.qml:326",
+    "reference": "Modules/DDash/DashRegistry.qml:341",
     "comment": "",
     "tags": [
       "shell"
@@ -30747,7 +30783,7 @@
   {
     "term": "Solid",
     "context": "Solid",
-    "reference": "Modules/DDash/DashRegistry.qml:361, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:154, Modules/Settings/Widgets/IslandHomeCard.qml:105, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:182",
+    "reference": "Modules/DDash/DashRegistry.qml:376, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:154, Modules/Settings/Widgets/IslandHomeCard.qml:105, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:182",
     "comment": "island settings: filled battery meter style",
     "tags": [
       "settings",
@@ -31516,7 +31552,7 @@
   {
     "term": "Style",
     "context": "Style",
-    "reference": "Modules/DDash/DashRegistry.qml:272, Modules/DDash/DashRegistry.qml:358, Modules/Settings/CompositorAnimationsTab.qml:178, Modules/Settings/ThemeSurfacesTab.qml:62, Modules/Settings/DockGeneralTab.qml:54, Modules/Settings/WallpaperFoldersTab.qml:512, Modules/Settings/WallpaperColorsTab.qml:341, Modules/Settings/Fcitx5FontControls.qml:70, Modules/Settings/DBarTab.qml:154, Modules/Settings/DockAppearanceTab.qml:28, Modules/Settings/BarWidgetOptions/MusicOptions.qml:24, Modules/Settings/BarWidgetOptions/WorkspaceSwitcherOptions.qml:54, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:61, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:190, Modules/Settings/LockWidgetSettings/LockPowerSettings.qml:18, Modules/Settings/LockWidgetSettings/LockAuthSettings.qml:19, Modules/Settings/Widgets/SettingsMonitorConfig.qml:67, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:261",
+    "reference": "Modules/DDash/DashRegistry.qml:272, Modules/DDash/DashRegistry.qml:373, Modules/Settings/CompositorAnimationsTab.qml:178, Modules/Settings/ThemeSurfacesTab.qml:62, Modules/Settings/DockGeneralTab.qml:54, Modules/Settings/WallpaperFoldersTab.qml:512, Modules/Settings/WallpaperColorsTab.qml:341, Modules/Settings/Fcitx5FontControls.qml:70, Modules/Settings/DBarTab.qml:154, Modules/Settings/DockAppearanceTab.qml:28, Modules/Settings/BarWidgetOptions/MusicOptions.qml:24, Modules/Settings/BarWidgetOptions/WorkspaceSwitcherOptions.qml:54, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:61, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:190, Modules/Settings/LockWidgetSettings/LockPowerSettings.qml:18, Modules/Settings/LockWidgetSettings/LockAuthSettings.qml:19, Modules/Settings/Widgets/SettingsMonitorConfig.qml:67, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:261",
     "comment": "battery settings: style of the battery popout gauge | font style | noun, visual style option label for a widget or the dock",
     "tags": [
       "settings",
@@ -32060,7 +32096,7 @@
   {
     "term": "System",
     "context": "System",
-    "reference": "Modals/ProcessListModal.qml:270, Services/AppSearchService.qml:777, Modules/DDash/DashRegistry.qml:491, Modules/ProcessList/ProcessDetailStrip.qml:557, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/SystemUpdate/SystemUpdatePanel.qml:138, Modules/SystemUpdate/SystemUpdatePanel.qml:142, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:23",
+    "reference": "Modals/ProcessListModal.qml:270, Services/AppSearchService.qml:777, Modules/DDash/DashRegistry.qml:506, Modules/ProcessList/ProcessDetailStrip.qml:557, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/SystemUpdate/SystemUpdatePanel.qml:138, Modules/SystemUpdate/SystemUpdatePanel.qml:142, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:23",
     "comment": "noun, tab name, process filter and app category",
     "tags": [
       "shell"
@@ -32078,7 +32114,7 @@
   {
     "term": "System Monitor",
     "context": "System Monitor",
-    "reference": "Modals/ProcessListModal.qml:73, Modals/ProcessListModal.qml:97, Modals/ProcessListModal.qml:238, Common/BarWidgetCatalog.qml:94, Services/DesktopWidgetRegistry.qml:92, Services/AppSearchService.qml:225, Modules/DDash/DashRegistry.qml:331, Modules/ProcessList/SysmonMonitorButton.qml:10, Modules/Settings/DDashTab.qml:233, Modules/DBar/Widgets/SystemMonitor.qml:126",
+    "reference": "Modals/ProcessListModal.qml:73, Modals/ProcessListModal.qml:97, Modals/ProcessListModal.qml:238, Common/BarWidgetCatalog.qml:94, Services/DesktopWidgetRegistry.qml:92, Services/AppSearchService.qml:225, Modules/DDash/DashRegistry.qml:346, Modules/ProcessList/SysmonMonitorButton.qml:10, Modules/Settings/DDashTab.qml:233, Modules/DBar/Widgets/SystemMonitor.qml:126",
     "comment": "System monitor widget name | button that opens the system monitor window | sysmon bar widget without entries | sysmon window title | system monitor widget name",
     "tags": [
       "settings",
@@ -32379,7 +32415,7 @@
   {
     "term": "Take screenshot",
     "context": "Take screenshot",
-    "reference": "Modules/ProfileCaptureBar.qml:81, Modules/Settings/ProfileEditTab.qml:276",
+    "reference": "Modules/ProfileCaptureBar.qml:80, Modules/Settings/ProfileEditTab.qml:276",
     "comment": "config profile image: take a screenshot of the current screen",
     "tags": [
       "settings",
@@ -32932,7 +32968,7 @@
   {
     "term": "Theme",
     "context": "Theme",
-    "reference": "Services/ConfigProfileService.qml:51, Modules/DDash/DashRegistry.qml:378, Modules/ProcessList/SystemView.qml:174, Modules/Settings/ThemeCursorTab.qml:119, Modules/Settings/ThemeIconsTab.qml:163, Modules/Settings/ThemeIconsTab.qml:287, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:65, Modules/Settings/Widgets/IslandHomeCard.qml:148, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:202",
+    "reference": "Services/ConfigProfileService.qml:51, Modules/DDash/DashRegistry.qml:393, Modules/ProcessList/SystemView.qml:174, Modules/Settings/ThemeCursorTab.qml:119, Modules/Settings/ThemeIconsTab.qml:163, Modules/Settings/ThemeIconsTab.qml:287, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:65, Modules/Settings/Widgets/IslandHomeCard.qml:148, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:202",
     "comment": "Beonux Icons tile color option, tiles take the theme colors | battery settings: theme accent indicator colors",
     "tags": [
       "settings",
@@ -33388,7 +33424,7 @@
   {
     "term": "Time",
     "context": "Time",
-    "reference": "Modules/DDash/DashRegistry.qml:486, Modules/Settings/GammaControlTab.qml:171, Modules/Settings/WallpaperCyclingTab.qml:249, Modules/Settings/DateTimeTab.qml:43, Modules/Settings/Widgets/IslandHomeCard.qml:57",
+    "reference": "Modules/DDash/DashRegistry.qml:501, Modules/Settings/GammaControlTab.qml:171, Modules/Settings/WallpaperCyclingTab.qml:249, Modules/Settings/DateTimeTab.qml:43, Modules/Settings/Widgets/IslandHomeCard.qml:57",
     "comment": "island settings: clock shows time only | wallpaper cycling mode tab",
     "tags": [
       "settings",
@@ -33597,7 +33633,7 @@
   {
     "term": "Today",
     "context": "Today",
-    "reference": "Services/WellbeingService.qml:151, Modules/Settings/NetworkConnectionsTab.qml:82, Modules/Settings/WellbeingStatsTab.qml:56, Modules/DDash/Weather/WeatherForecastWidget.qml:92, Modules/DDash/Weather/WeatherMetricCard.qml:45, Modules/DDash/Overview/CalendarOverviewCard.qml:392, Modules/DDash/Wellbeing/WeeklyChart.qml:54, Modules/DDash/Wellbeing/WeeklyChart.qml:196, Modules/DBar/Popouts/BatteryHistoryChart.qml:147, Modules/Notifications/Center/HistoryNotificationList.qml:109",
+    "reference": "Services/WellbeingService.qml:151, Modules/Settings/NetworkConnectionsTab.qml:82, Modules/Settings/WellbeingStatsTab.qml:56, Modules/DDash/Weather/WeatherForecastWidget.qml:92, Modules/DDash/Weather/WeatherMetricCard.qml:45, Modules/DDash/Overview/CalendarOverviewCard.qml:392, Modules/DDash/Overview/AgendaCard.qml:65, Modules/DDash/Wellbeing/WeeklyChart.qml:54, Modules/DDash/Wellbeing/WeeklyChart.qml:196, Modules/DBar/Popouts/BatteryHistoryChart.qml:147, Modules/Notifications/Center/HistoryNotificationList.qml:109",
     "comment": "notification history filter",
     "tags": [
       "settings",
@@ -33683,6 +33719,15 @@
     "comment": "wifi status while the radio is switching on or off",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Tomorrow",
+    "context": "Tomorrow",
+    "reference": "Modules/DDash/Overview/AgendaCard.qml:66, Modules/DDash/Overview/AgendaCard.qml:217",
+    "comment": "",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -34412,7 +34457,7 @@
   {
     "term": "Unknown",
     "context": "Unknown",
-    "reference": "Common/Theme.qml:1874, Services/WeatherService.qml:235, Services/WeatherService.qml:805, Services/WeatherService.qml:889, Services/WeatherService.qml:890, Services/WeatherService.qml:931, Services/WeatherService.qml:932, Services/WeatherService.qml:967, Services/WeatherService.qml:968, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
+    "reference": "Common/Theme.qml:1874, Services/WeatherService.qml:235, Services/WeatherService.qml:806, Services/WeatherService.qml:896, Services/WeatherService.qml:897, Services/WeatherService.qml:938, Services/WeatherService.qml:939, Services/WeatherService.qml:974, Services/WeatherService.qml:975, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
     "comment": "battery status | power profile option | process network value that could not be measured | unknown author",
     "tags": [
       "settings",
@@ -34431,7 +34476,7 @@
   {
     "term": "Unknown Artist",
     "context": "Unknown Artist",
-    "reference": "Modules/OSD/MediaPlaybackContent.qml:183, Modules/SurfaceWidgets/MediaActivitySource.qml:14, Modules/DDash/Overview/MediaOverviewCard.qml:27, Modules/DDash/Media/MediaChromeBase.qml:28",
+    "reference": "Modules/OSD/MediaPlaybackContent.qml:184, Modules/SurfaceWidgets/MediaActivitySource.qml:14, Modules/DDash/Overview/MediaOverviewCard.qml:27, Modules/DDash/Media/MediaChromeBase.qml:28",
     "comment": "island media face: fallback artist",
     "tags": [
       "shell"
@@ -34467,7 +34512,7 @@
   {
     "term": "Unknown Title",
     "context": "Unknown Title",
-    "reference": "Modules/OSD/MediaPlaybackContent.qml:171",
+    "reference": "Modules/OSD/MediaPlaybackContent.qml:172",
     "comment": "",
     "tags": [
       "shell"
@@ -35050,7 +35095,7 @@
   {
     "term": "Use keys 1-3 or arrows, Enter/Space to select",
     "context": "Use keys 1-3 or arrows, Enter/Space to select",
-    "reference": "Modals/PowerProfileModal.qml:282",
+    "reference": "Modals/PowerProfileModal.qml:281",
     "comment": "",
     "tags": [
       "shell"
@@ -35141,7 +35186,7 @@
   {
     "term": "User",
     "context": "User",
-    "reference": "Modals/Settings/SettingsSidebar.qml:365, Modules/DDash/DashRegistry.qml:316, Modules/DDash/DashRegistry.qml:481, Modules/ProcessList/ProcessDetailStrip.qml:368, Modules/ProcessList/ProcessDetailStrip.qml:550, Modules/ProcessList/SystemView.qml:165, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/ProcessList/ProcessListMetrics.qml:407, Modules/ControlCenter/Models/WidgetModel.qml:227",
+    "reference": "Modals/Settings/SettingsSidebar.qml:365, Modules/DDash/DashRegistry.qml:331, Modules/DDash/DashRegistry.qml:496, Modules/ProcessList/ProcessDetailStrip.qml:368, Modules/ProcessList/ProcessDetailStrip.qml:550, Modules/ProcessList/SystemView.qml:165, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/ProcessList/ProcessListMetrics.qml:407, Modules/ControlCenter/Models/WidgetModel.qml:227",
     "comment": "noun, process filter and fallback display name",
     "tags": [
       "settings",
@@ -35974,7 +36019,7 @@
   {
     "term": "Weather",
     "context": "Weather",
-    "reference": "Common/BarWidgetCatalog.qml:73, Common/BarWidgetCatalog.qml:361, Common/SettingsTabs.qml:759, Services/ConfigProfileService.qml:68, Modules/DDash/DashRegistry.qml:187, Modules/DDash/DashRegistry.qml:501, Modules/Settings/WeatherSettingsTab.qml:47, Modules/Settings/KeybindEditorDialog.qml:324, Modules/Settings/KeybindEditorDialog.qml:336, Modules/Settings/KeybindEditorDialog.qml:1027, Modules/Settings/BarWidgetTab.qml:157, Modules/Settings/BarWidgetTab.qml:160, Modules/Settings/DDashTab.qml:72, Modules/Settings/DDashTab.qml:77, Modules/DIsland/DIslandSurface.qml:869, Modules/Settings/LockWidgetSettings/LockStatusSettings.qml:27, Modules/Settings/Widgets/IslandBehaviorCard.qml:115",
+    "reference": "Common/BarWidgetCatalog.qml:73, Common/BarWidgetCatalog.qml:361, Common/SettingsTabs.qml:759, Services/ConfigProfileService.qml:68, Modules/DDash/DashRegistry.qml:187, Modules/DDash/DashRegistry.qml:516, Modules/Settings/WeatherSettingsTab.qml:47, Modules/Settings/KeybindEditorDialog.qml:324, Modules/Settings/KeybindEditorDialog.qml:336, Modules/Settings/KeybindEditorDialog.qml:1027, Modules/Settings/BarWidgetTab.qml:157, Modules/Settings/BarWidgetTab.qml:160, Modules/Settings/DDashTab.qml:72, Modules/Settings/DDashTab.qml:77, Modules/DIsland/DIslandSurface.qml:869, Modules/Settings/LockWidgetSettings/LockStatusSettings.qml:27, Modules/Settings/Widgets/IslandBehaviorCard.qml:115",
     "comment": "island compact face: weather label | island settings: weather slot row",
     "tags": [
       "settings",
@@ -36876,7 +36921,7 @@
   {
     "term": "Yesterday",
     "context": "Yesterday",
-    "reference": "Modules/Settings/NetworkConnectionsTab.qml:84, Modules/DDash/Wellbeing/WeeklyChart.qml:56, Modules/Notifications/Center/HistoryNotificationList.qml:114",
+    "reference": "Modules/Settings/NetworkConnectionsTab.qml:84, Modules/DDash/Overview/AgendaCard.qml:217, Modules/DDash/Wellbeing/WeeklyChart.qml:56, Modules/Notifications/Center/HistoryNotificationList.qml:114",
     "comment": "notification history filter",
     "tags": [
       "settings",
@@ -37550,7 +37595,7 @@
   {
     "term": "this app",
     "context": "this app",
-    "reference": "Modules/Notifications/NotificationMuteMenu.qml:30, Modules/Notifications/NotificationCard.qml:83",
+    "reference": "Modules/Notifications/NotificationMuteMenu.qml:30, Modules/Notifications/NotificationCard.qml:85",
     "comment": "",
     "tags": [
       "shell"

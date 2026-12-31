@@ -753,6 +753,26 @@
                          if (cell.weekend)
                              return root.weekendColor;
                          return Style.surfaceText;
+@@ -283,7 +283,8 @@ Item {
+                             width: root.dotSize
+                             height: root.dotSize
+                             radius: Style.fullRadius(width, height)
+-                            color: modelData
++                            // The chosen day is filled with the same colour.
++                            color: cell.isSelected ? Style.onPrimary : modelData
+                         }
+                     }
+ 
+@@ -328,7 +329,8 @@ Item {
+                                 width: (track.width - track.spacing * (bar.segments.length - 1)) / bar.segments.length
+                                 height: track.height
+                                 radius: Style.fullRadius(width, height)
+-                                color: modelData
++                                // The chosen day is filled with the same colour.
++                                color: cell.isSelected ? Style.onPrimary : modelData
+                             }
+                         }
+                     }
 --- a/DCommon/Widgets/DDropdown.qml
 +++ b/DCommon/Widgets/DDropdown.qml
 @@ -235,6 +235,16 @@

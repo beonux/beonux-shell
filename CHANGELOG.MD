@@ -1,4 +1,7 @@
 # beonux shell 0.0.1 (unreleased)
+- The panel under the clock shows the next events of Calendar and the time in up to three cities of Clock.
+- The card for a sum is there. The engine refused it, because one of its parts was called "escape".
+- An event on the chosen day has a mark that can be seen. It had the colour of the day itself.
 - A question of an app no longer puts a second symbol of that app into the dock.
 - "Light by day" looks at the clock every minute. After a start with a wrong clock it could stay dark all morning.
 - "Cancel" and "Close" look the same in every question: a line around quiet words, before the main button.

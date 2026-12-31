@@ -296,6 +296,21 @@ Singleton {
             "options": [toggle("weekends", I18n.tr("Highlight weekends"), false)]
         },
         {
+            "id": "agenda",
+            "category": "time",
+            "text": I18n.tr("Next events"),
+            "icon": "event",
+            "available": DesktopEntries.applications.values.some(app => ["org.beonux.Calendar", "org.beonux.Clock"].includes(app.id)),
+            "card": {
+                "source": Qt.resolvedUrl("Overview/AgendaCard.qml"),
+                "w": 3,
+                "h": 2,
+                "minW": 2,
+                "minH": 1,
+                "maxH": 4
+            }
+        },
+        {
             "id": "calculator",
             "category": "time",
             "text": I18n.tr("Calculator"),

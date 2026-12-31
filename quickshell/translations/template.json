@@ -1386,6 +1386,13 @@
     "comment": ""
   },
   {
+    "term": "Add a city",
+    "translation": "",
+    "context": "Add a city",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Add a profile in Settings",
     "translation": "",
     "context": "Add a profile in Settings",
@@ -8659,6 +8666,13 @@
     "comment": "dashboard tab bar toggle"
   },
   {
+    "term": "Event",
+    "translation": "",
+    "context": "Event",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Event title",
     "translation": "",
     "context": "Event title",
@@ -15799,6 +15813,13 @@
     "comment": "launcher shortcut that switches to the next mode tab"
   },
   {
+    "term": "Next events",
+    "translation": "",
+    "context": "Next events",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Next group",
     "translation": "",
     "context": "Next group",
@@ -16161,6 +16182,13 @@
     "context": "No events",
     "reference": "",
     "comment": "calendar agenda empty state for selected day"
+  },
+  {
+    "term": "No events in the next 7 days",
+    "translation": "",
+    "context": "No events in the next 7 days",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "No excluded apps configured",
@@ -25863,6 +25891,13 @@
     "context": "Toggling...",
     "reference": "",
     "comment": "wifi status while the radio is switching on or off"
+  },
+  {
+    "term": "Tomorrow",
+    "translation": "",
+    "context": "Tomorrow",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Tonal",
