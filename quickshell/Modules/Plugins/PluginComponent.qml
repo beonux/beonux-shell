@@ -65,6 +65,7 @@ Item {
     property Component popoutContent: null
     property real popoutWidth: 400
     property real popoutHeight: 0
+    property real popoutPadding: PopoutMetrics.contentPadding
     property var pillClickAction: null
     property var pillRightClickAction: null
     property var pillMiddleClickAction: null
@@ -455,6 +456,7 @@ Item {
         pluginId: root.pluginId
         contentWidth: root.popoutWidth
         contentHeight: root.popoutHeight
+        contentPadding: root.popoutPadding
         pluginContent: root.popoutContent
     }
 }

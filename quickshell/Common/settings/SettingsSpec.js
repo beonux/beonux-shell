@@ -1184,16 +1184,16 @@ var LOCAL_SPEC = {
         def: false
     },
     wellbeingBreakInterval: {
-        def: 20
+        def: 25
     },
     wellbeingBreakDuration: {
-        def: 20
+        def: 300
     },
     wellbeingBreaksBeforeLong: {
         def: 3
     },
     wellbeingLongBreakDuration: {
-        def: 5
+        def: 15
     },
     wellbeingBreakWarning: {
         def: 5

@@ -9,6 +9,10 @@
 
 ## Changes
 
+- The Wiser One is in the bar: a small tree opens the quote of the day beside the clock and the month. A break timer
+  under it takes turns of 25 minutes of work and 5 of break, with 15 after the fourth. A break fills the screen with
+  the quote, trees in the fog and a watch whose hands are the x of Beonux. It waits while others see your screen.
+- The package holds the licence text of every Go library inside the program.
 - The file with the colours of windows held a line for the ring that the window manager never used. The line is gone.
 - The pages said that a library puts the finished program under the GPL-3.0. That library left on 29 December; the pages are right now.
 - A release names the 62 Go libraries inside the program with their licences, in SPDX and in CycloneDX. Its text has the

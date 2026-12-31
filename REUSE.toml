@@ -477,8 +477,10 @@ path = [
     "flake.nix",
     "quickshell/CODENAME",
     "quickshell/Common/AppUsageHistoryData.qml",
+    "quickshell/Common/BarWidgetCatalog.qml",
     "quickshell/Common/CompositorAnimations.js",
     "quickshell/Common/ConfigIncludeResolve.js",
+    "quickshell/Common/DateOnly.js",
     "quickshell/Common/DmenuFrequencyData.qml",
     "quickshell/Common/GSettings.js",
     "quickshell/Common/I18n.qml",
@@ -613,6 +615,7 @@ path = [
     "quickshell/Modules/DBar/Popouts/BatteryPowerProfile.qml",
     "quickshell/Modules/DBar/Popouts/DWLLayoutPopout.qml",
     "quickshell/Modules/DBar/Popouts/VpnPopout.qml",
+    "quickshell/Modules/DBar/WidgetModel.js",
     "quickshell/Modules/DBar/Widgets/Battery.qml",
     "quickshell/Modules/DBar/Widgets/ClipboardButton.qml",
     "quickshell/Modules/DBar/Widgets/Clock.qml",
@@ -651,6 +654,7 @@ path = [
     "quickshell/Modules/DDash/Weather/WeatherSky.qml",
     "quickshell/Modules/DDash/WeatherTab.qml",
     "quickshell/Modules/DDash/Wellbeing/WeeklyChart.qml",
+    "quickshell/Modules/DDash/Wellbeing/Wellbeing.js",
     "quickshell/Modules/DDash/WellbeingTab.qml",
     "quickshell/Modules/DIsland/Activities/ClipboardExpanded.qml",
     "quickshell/Modules/DIsland/Activities/HomeCompact.qml",
@@ -717,6 +721,7 @@ path = [
     "quickshell/Modules/Plugins/DesktopWidgetContent.qml",
     "quickshell/Modules/Plugins/DesktopWidgetGeometry.qml",
     "quickshell/Modules/Plugins/PluginComponent.qml",
+    "quickshell/Modules/Plugins/PluginPopout.qml",
     "quickshell/Modules/Plugins/PluginSettings.qml",
     "quickshell/Modules/Plugins/WidgetEditItem.qml",
     "quickshell/Modules/Plugins/WidgetEditLayer.qml",
@@ -813,6 +818,7 @@ path = [
     "quickshell/Modules/SystemUpdate/SystemUpdatePanel.qml",
     "quickshell/Modules/Toast.qml",
     "quickshell/Modules/WallpaperBackground.qml",
+    "quickshell/Modules/Wellbeing/BreakOverlay.qml",
     "quickshell/Modules/WorkspaceOverlays/OverviewLauncherOverlay.qml",
     "quickshell/Modules/WorkspaceOverlays/OverviewWidget.qml",
     "quickshell/Modules/WorkspaceOverlays/OverviewWindow.qml",
@@ -828,6 +834,7 @@ path = [
     "quickshell/Services/BarWidgetService.qml",
     "quickshell/Services/BatteryService.qml",
     "quickshell/Services/BluetoothService.qml",
+    "quickshell/Services/BreakReminderService.qml",
     "quickshell/Services/BrightnessService.qml",
     "quickshell/Services/CalendarService.qml",
     "quickshell/Services/ChangelogService.qml",
@@ -940,6 +947,7 @@ path = [
     "quickshell/tests/wallpaper-formats.test.mjs",
     "quickshell/tests/wallpaper-position.test.mjs",
     "quickshell/tests/weather-data.test.mjs",
+    "quickshell/tests/wellbeing-model.test.mjs",
     "quickshell/tests/window-model.test.mjs",
     "quickshell/tests/workspace-model.test.mjs",
     "quickshell/translations/en.json",
@@ -1004,6 +1012,7 @@ path = [
     "LICENSES/GPL-2.0-or-later.txt",
     "LICENSES/HPND-sell-variant.txt",
     "LICENSES/LicenseRef-CC-BY-SA.txt",
+    "LICENSES/LicenseRef-Unsplash.txt",
     "REUSE.toml",
     "SECURITY.md",
     "SUPPORT.md",
@@ -1085,6 +1094,7 @@ path = [
     "quickshell/Common/CalendarDays.js",
     "quickshell/Common/ChromeInstall.js",
     "quickshell/Common/ClockPlace.js",
+    "quickshell/Common/DailyQuote.js",
     "quickshell/Common/DenseType.qml",
     "quickshell/Common/FoundFiles.js",
     "quickshell/Common/LockVeil.js",
@@ -1109,10 +1119,22 @@ path = [
     "quickshell/Modules/Settings/Finish.qml",
     "quickshell/Modules/TouchKeyboard/TouchKeyboard.qml",
     "quickshell/Modules/WindowPill/WindowPill.qml",
+    "quickshell/Modules/Wiser/WiserBreak.qml",
+    "quickshell/Modules/Wiser/WiserButton.qml",
+    "quickshell/Modules/Wiser/WiserCard.qml",
+    "quickshell/Modules/Wiser/WiserClock.js",
+    "quickshell/Modules/Wiser/WiserClock.qml",
+    "quickshell/Modules/Wiser/WiserMark.qml",
+    "quickshell/Modules/Wiser/WiserMonth.qml",
+    "quickshell/Modules/Wiser/WiserPalette.qml",
+    "quickshell/Modules/Wiser/WiserSignature.qml",
+    "quickshell/Modules/Wiser/WiserTimer.qml",
+    "quickshell/Modules/Wiser/WiserWords.qml",
     "quickshell/Services/BrowserService.qml",
     "quickshell/Services/CalendarBeonuxBackend.qml",
     "quickshell/Services/ChromeService.qml",
     "quickshell/Services/ClockPlaceService.qml",
+    "quickshell/Services/DailyQuoteService.qml",
     "quickshell/Services/InstallService.qml",
     "quickshell/Services/LiveSettings.qml",
     "quickshell/Services/NiriPrivateRules.qml",
@@ -1131,6 +1153,9 @@ path = [
     "quickshell/assets/fonts/beonux-sans/beonux-sans-compact.ttf",
     "quickshell/assets/fonts/beonux-sans/beonux-sans-italic.ttf",
     "quickshell/assets/fonts/beonux-sans/beonux-sans.ttf",
+    "quickshell/assets/quotes.json",
+    "quickshell/pictures/sky-dark.jpg",
+    "quickshell/pictures/sky-light.jpg",
     "quickshell/tests/agenda.test.mjs",
     "quickshell/tests/agent.test.mjs",
     "quickshell/tests/app-order.test.mjs",
@@ -1139,6 +1164,7 @@ path = [
     "quickshell/tests/calendar-days.test.mjs",
     "quickshell/tests/chrome-install.test.mjs",
     "quickshell/tests/clock-place.test.mjs",
+    "quickshell/tests/daily-quote.test.mjs",
     "quickshell/tests/dock-show-windows.test.mjs",
     "quickshell/tests/empty-password.test.mjs",
     "quickshell/tests/first-day-faults.test.mjs",
@@ -1188,6 +1214,7 @@ path = [
     "quickshell/tests/wallpaper-pair.test.mjs",
     "quickshell/tests/weather-place.test.mjs",
     "quickshell/tests/window-pill.test.mjs",
+    "quickshell/tests/wiser-one.test.mjs",
     "quickshell/translations/poexports/fr-exceptions-common.txt",
     "quickshell/translations/poexports/fr-exceptions.txt",
     "ruff.toml",
@@ -1276,6 +1303,14 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = ["2025 taseen ahnaf"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+    "quickshell/pictures/*.jpg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["2018 Vitalis Hirschmann"]
+SPDX-License-Identifier = "LicenseRef-Unsplash"
 
 [[annotations]]
 path = [

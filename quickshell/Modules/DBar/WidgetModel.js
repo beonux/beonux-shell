@@ -42,6 +42,7 @@ var componentNames = {
     "vpn": "vpnComponent",
     "notepadButton": "notepadButtonComponent",
     "colorPicker": "colorPickerComponent",
+    "dailyQuote": "dailyQuoteComponent",
     "systemUpdate": "systemUpdateComponent",
     "layout": "layoutComponent",
     "powerMenuButton": "powerMenuButtonComponent",

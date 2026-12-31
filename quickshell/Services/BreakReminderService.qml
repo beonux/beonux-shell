@@ -31,6 +31,12 @@ Singleton {
     property string kind: "short"
     property int shortsDone: 0
     property bool previewing: false
+    property real breakStartsAt: 0
+    property int pausedSeconds: 0
+    // counted once a minute, so that a bar that shows it wakes the computer no more often
+    property int minutesLeft: 0
+    readonly property real workLeft: Math.min(1, minutesLeft * 60 / workSeconds)
+    readonly property var rounds: Wellbeing.breakRounds(shortsDone, SettingsData.wellbeingBreaksBeforeLong)
     property real breakEndsAt: 0
     property real warningEndsAt: 0
     property var pausedPlayers: []
@@ -52,6 +58,11 @@ Singleton {
     }
 
     Timer {
+        id: minuteTimer
+        onTriggered: root.countMinutes()
+    }
+
+    Timer {
         id: previewTimer
         onTriggered: root.endPreview()
     }
@@ -60,13 +71,15 @@ Singleton {
     onCountingChanged: {
         if (phase === "break" && enabled && !sessionLocked)
             return;
+        if (phase === "paused" && enabled)
+            return;
         if (counting)
             startWork(workSeconds);
         else
             stop();
     }
     onSessionLockedChanged: {
-        if (sessionLocked)
+        if (sessionLocked && phase !== "paused")
             stop();
     }
     onWorkSecondsChanged: {
@@ -85,7 +98,7 @@ Singleton {
     }
 
     function suppressed() {
-        if (microphoneActive)
+        if (microphoneActive || PrivacyService.seenByOthers)
             return true;
         return SettingsData.wellbeingBreakSuppressFullscreen && Quickshell.screens.some(screen => CompositorService.fullscreenToplevelOnScreen(screen));
     }
@@ -98,6 +111,7 @@ Singleton {
     function stop() {
         const wasBreak = phase === "break";
         phaseTimer.stop();
+        minuteTimer.stop();
         phase = "idle";
         warningDismissed();
         if (wasBreak)
@@ -106,8 +120,39 @@ Singleton {
 
     function startWork(seconds) {
         phase = "work";
+        breakStartsAt = Date.now() + seconds * 1000;
+        countMinutes();
         warningDismissed();
         wait(seconds - warningSeconds);
+    }
+
+    function countMinutes() {
+        const left = Wellbeing.minutesLeft(breakStartsAt - Date.now());
+        minutesLeft = left.minutes;
+        minuteTimer.interval = left.next;
+        minuteTimer.restart();
+    }
+
+    // The time that is left stays as it is until the person goes on.
+    function pause() {
+        if (phase !== "work" && phase !== "warning")
+            return;
+        pausedSeconds = Math.max(1, Math.round((breakStartsAt - Date.now()) / 1000));
+        phaseTimer.stop();
+        minuteTimer.stop();
+        phase = "paused";
+        warningDismissed();
+    }
+
+    function resume() {
+        if (phase === "paused")
+            startWork(pausedSeconds);
+    }
+
+    // Asked for by the person, so nothing that would hold back a break by itself counts here.
+    function breakNow() {
+        if (enabled && phase !== "break")
+            beginBreak();
     }
 
     function advance() {
@@ -144,7 +189,12 @@ Singleton {
             postpone();
             return;
         }
+        beginBreak();
+    }
+
+    function beginBreak() {
         endPreview();
+        minuteTimer.stop();
         breakEndsAt = Date.now() + breakSeconds * 1000;
         phase = "break";
         warningDismissed();

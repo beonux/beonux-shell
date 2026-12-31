@@ -12,6 +12,7 @@ DPopout {
     property Component pluginContent: null
     property real contentWidth: 400
     property real contentHeight: 0
+    property real contentPadding: PopoutMetrics.contentPadding
 
     popupWidth: contentWidth
     popupHeight: contentHeight
@@ -24,7 +25,7 @@ DPopout {
         Rectangle {
             id: popoutContainer
 
-            implicitHeight: popoutColumn.implicitHeight + PopoutMetrics.contentPadding * 2
+            implicitHeight: popoutColumn.implicitHeight + root.contentPadding * 2
             color: "transparent"
             focus: true
 
@@ -53,9 +54,9 @@ DPopout {
 
             Column {
                 id: popoutColumn
-                width: parent.width - PopoutMetrics.contentPadding * 2
-                x: PopoutMetrics.contentPadding
-                y: PopoutMetrics.contentPadding
+                width: parent.width - root.contentPadding * 2
+                x: root.contentPadding
+                y: root.contentPadding
                 spacing: Theme.spacingS
 
                 Loader {
@@ -74,7 +75,7 @@ DPopout {
                             item.parentPopout = root;
                         }
                         if (item) {
-                            root.contentHeight = Qt.binding(() => item.implicitHeight + PopoutMetrics.contentPadding * 2);
+                            root.contentHeight = Qt.binding(() => item.implicitHeight + root.contentPadding * 2);
                         }
                     }
                 }

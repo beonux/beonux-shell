@@ -194,6 +194,9 @@
   "%1 min left": {
     "%1 min left": "%1 min restante(s)"
   },
+  "%1 min of work, %2 min of break": {
+    "%1 min of work, %2 min of break": "%1 min de travail, %2 min de pause"
+  },
   "%1 minute": {
     "%1 minute": "%1 minute"
   },
@@ -220,6 +223,9 @@
   },
   "%1 notifications": {
     "%1 notifications": "%1 notification(s)"
+  },
+  "%1 of %2": {
+    "%1 of %2": "%1 sur %2"
   },
   "%1 of %2 used": {
     "%1 of %2 used": "%1 utilisés sur %2"
@@ -428,6 +434,9 @@
   "A plugin file was added or renamed while the shell was running. Restart DMS to load it. If the plugin was not updated, check that its imports match the file name capitalization.": {
     "A plugin file was added or renamed while the shell was running. Restart DMS to load it. If the plugin was not updated, check that its imports match the file name capitalization.": "Un fichier de plugin a été ajouté ou renommé pendant l’exécution du shell. Redémarrez DMS pour le charger. Si le plugin n’a pas été mis à jour, vérifiez que ses imports respectent la casse du nom de fichier."
   },
+  "A quote for each day, and a timer for breaks": {
+    "A quote for each day, and a timer for breaks": "Une citation par jour et un minuteur de pause"
+  },
   "A tiled or fullscreen window dragged into floating centers on the cursor": {
     "A tiled or fullscreen window dragged into floating centers on the cursor": "Une fenêtre pavée ou en plein écran que l’on fait passer en flottant se centre sur le curseur"
   },
@@ -460,6 +469,9 @@
   },
   "Accent minutes": {
     "Accent minutes": "Minutes en couleur d’accent"
+  },
+  "Accept and close all": {
+    "Accept and close all": "Tout accepter et fermer"
   },
   "Accept jobs": {
     "Accept jobs": "Accepter les tâches"
@@ -574,6 +586,9 @@
   },
   "Add Title": {
     "Add Title": "Ajouter titre"
+  },
+  "Add a city": {
+    "Add a city": "Ajouter une ville"
   },
   "Add a profile in Settings": {
     "Add a profile in Settings": "Ajoutez un profil dans les paramètres"
@@ -785,8 +800,17 @@
   "Allow LAN access": {
     "Allow LAN access": "Autoriser l’accès au réseau local"
   },
+  "Allow Looking": {
+    "Allow Looking": "Autoriser à voir"
+  },
   "Allow TLS 1.0 and 1.1": {
     "Allow TLS 1.0 and 1.1": "Autoriser TLS 1.0 et 1.1"
+  },
+  "Allow This Window": {
+    "Allow This Window": "Autoriser cette fenêtre"
+  },
+  "Allow Use": {
+    "Allow Use": "Autoriser l’utilisation"
   },
   "Allow critical": {
     "Allow critical": "Autoriser les critiques"
@@ -1009,6 +1033,9 @@
   },
   "Applying auto-login on startup...": {
     "Applying auto-login on startup...": "Application de la connexion automatique au démarrage…"
+  },
+  "Approve": {
+    "Approve": "Approuver"
   },
   "Apps": {
     "Apps": "Applications"
@@ -1595,6 +1622,12 @@
   "Break history and previews": {
     "Break history and previews": "Historique et aperçus des pauses"
   },
+  "Break in 1 min": {
+    "Break in 1 min": "Pause dans 1 min"
+  },
+  "Break now": {
+    "Break now": "Pause maintenant"
+  },
   "Break plan": {
     "Break plan": "Programme de pauses"
   },
@@ -1609,6 +1642,9 @@
   },
   "Break schedule": {
     "Break schedule": "Horaires des pauses"
+  },
+  "Break timer": {
+    "Break timer": "Minuteur de pause"
   },
   "Bright": {
     "Bright": "Lumineux"
@@ -2066,9 +2102,6 @@
   "Classic": {
     "Classic": "Classique"
   },
-  "Clear all": {
-    "Clear all": "Tout effacer"
-  },
   "Clear Filtered": {
     "Clear Filtered": "Effacer les résultats filtrés"
   },
@@ -2077,6 +2110,9 @@
   },
   "Clear Sky": {
     "Clear Sky": "Ciel dégagé"
+  },
+  "Clear all": {
+    "Clear all": "Tout effacer"
   },
   "Clear all jobs": {
     "Clear all jobs": "Effacer toutes les tâches"
@@ -2195,6 +2231,9 @@
   "Cloned MAC address": {
     "Cloned MAC address": "Adresse MAC clonée"
   },
+  "Close": {
+    "Close": "Fermer"
+  },
   "Close (keep in history)": {
     "Close (keep in history)": "Fermer (garder dans l’historique)"
   },
@@ -2203,9 +2242,6 @@
   },
   "Close All Windows": {
     "Close All Windows": "Fermer toutes les fenêtres"
-  },
-  "Show All Windows": {
-    "Show All Windows": "Afficher toutes les fenêtres"
   },
   "Close Tab": {
     "Close Tab": "Fermer l’onglet"
@@ -2494,6 +2530,9 @@
   },
   "Context switches": {
     "Context switches": "Changements de contexte"
+  },
+  "Continue": {
+    "Continue": "Continuer"
   },
   "Contrast": {
     "Contrast": "Contraste"
@@ -3338,6 +3377,9 @@
   "Dominant": {
     "Dominant": "Dominante"
   },
+  "Don't Allow": {
+    "Don't Allow": "Ne pas autoriser"
+  },
   "Don't Save": {
     "Don't Save": "Ne pas enregistrer"
   },
@@ -3605,6 +3647,9 @@
   "End": {
     "End": "Fin"
   },
+  "End break": {
+    "End break": "Finir la pause"
+  },
   "End must be after start": {
     "End must be after start": "La fin doit être postérieure au début"
   },
@@ -3700,6 +3745,9 @@
   },
   "Evenly space tabs": {
     "Evenly space tabs": "Espacer les onglets uniformément"
+  },
+  "Event": {
+    "Event": "Événement"
   },
   "Event title": {
     "Event title": "Titre de l’événement"
@@ -4202,6 +4250,9 @@
   "Find something you copied": {
     "Find something you copied": "Retrouver ce que vous avez copié"
   },
+  "Find “%1” in all parts": {
+    "Find “%1” in all parts": "Chercher « %1 » dans tous les composants"
+  },
   "Fine-tune the seed around the color wheel": {
     "Fine-tune the seed around the color wheel": "Ajustez la couleur de base sur le cercle chromatique"
   },
@@ -4679,6 +4730,9 @@
   "Good": {
     "Good": "Bon"
   },
+  "Got it": {
+    "Got it": "Compris"
+  },
   "Goth corners": {
     "Goth corners": "Coins gothiques"
   },
@@ -4856,6 +4910,9 @@
   "Hide App": {
     "Hide App": "Masquer l’appli"
   },
+  "Hide all": {
+    "Hide all": "Tout masquer"
+  },
   "Hide bar on fullscreen": {
     "Hide bar on fullscreen": "Masquer la barre en plein écran"
   },
@@ -4891,6 +4948,9 @@
   },
   "Hide private content from screen shares": {
     "Hide private content from screen shares": "Masquer le contenu privé pendant le partage d’écran"
+  },
+  "Hide together": {
+    "Hide together": "Masquer ensemble"
   },
   "Hide until typing": {
     "Hide until typing": "Masquer jusqu’à la saisie"
@@ -5499,8 +5559,20 @@
   "Isolate displays": {
     "Isolate displays": "Isoler les écrans"
   },
+  "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.": {
+    "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.": "Il pourra exécuter n’importe quelle commande en votre nom dans la fenêtre au premier plan, dans tous ses onglets, jusqu’à ce que vous l’arrêtiez. Ce qu’il voit est transmis à cet agent et peut quitter votre ordinateur."
+  },
   "It runs in a terminal; restart it from there.": {
     "It runs in a terminal; restart it from there.": "Il s’exécute dans un terminal ; redémarrez-le depuis celui-ci."
+  },
+  "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.": {
+    "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.": "Il verra la fenêtre au premier plan, avec tous ses onglets, jusqu’à ce que vous l’arrêtiez. Il ne peut pas écrire. Ce qu’il voit est transmis à cet agent et peut quitter votre ordinateur."
+  },
+  "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": {
+    "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes jusqu’à ce que vous l’arrêtiez. Il ne peut ni cliquer ni écrire. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
+  },
+  "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": {
+    "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes, y cliquera et y écrira jusqu’à ce que vous l’arrêtiez. Il redemande avant chaque terminal et ne peut utiliser ni les mots de passe ni Paramètres système. Il attend dès que vous touchez quelque chose. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
   },
   "Italic": {
     "Italic": "Italique"
@@ -5540,6 +5612,9 @@
   },
   "Keep in Bar": {
     "Keep in Bar": "Garder dans la barre"
+  },
+  "Keep in view": {
+    "Keep in view": "Garder visible"
   },
   "Keep your favourite apps at the bottom of the screen.": {
     "Keep your favourite apps at the bottom of the screen.": "Gardez vos applications préférées en bas de l’écran."
@@ -5777,6 +5852,9 @@
   },
   "Let activities tint their slot and highlight warnings and errors": {
     "Let activities tint their slot and highlight warnings and errors": "Permettre aux activités de teinter leur emplacement et de mettre en évidence les avertissements et erreurs"
+  },
+  "Let it scroll": {
+    "Let it scroll": "Laisser défiler"
   },
   "Let plugins and IPC clients show progress, timers and other live updates in the island": {
     "Let plugins and IPC clients show progress, timers and other live updates in the island": "Permettre aux plugins et clients IPC d’afficher progression, minuteurs et autres mises à jour en direct dans l’Island"
@@ -6567,6 +6645,9 @@
   "Move workspace to this display": {
     "Move workspace to this display": "Déplacer l’espace de travail vers cet écran"
   },
+  "Move, hide or close a window": {
+    "Move, hide or close a window": "Déplacer, masquer ou fermer une fenêtre"
+  },
   "Movement": {
     "Movement": "Déplacement"
   },
@@ -6600,11 +6681,11 @@
   "Mute": {
     "Mute": "Couper le son"
   },
-  "Mute popups": {
-    "Mute popups": "Mettre les popups en sourdine"
-  },
   "Mute during media playback": {
     "Mute during media playback": "Couper le son pendant la lecture multimédia"
+  },
+  "Mute popups": {
+    "Mute popups": "Mettre les popups en sourdine"
   },
   "Mute popups for %1": {
     "Mute popups for %1": "Popup en sourdine pour %1"
@@ -6702,6 +6783,9 @@
   "New York, NY": {
     "New York, NY": "New York, NY"
   },
+  "New agent": {
+    "New agent": "Nouvel agent"
+  },
   "New distributions": {
     "New distributions": "Nouvelles distributions"
   },
@@ -6743,6 +6827,9 @@
   },
   "Next category": {
     "Next category": "Catégorie suivante"
+  },
+  "Next events": {
+    "Next events": "Prochains événements"
   },
   "Next group": {
     "Next group": "Groupe suivant"
@@ -6917,6 +7004,9 @@
   },
   "No events": {
     "No events": "Aucun événement"
+  },
+  "No events in the next 7 days": {
+    "No events in the next 7 days": "Aucun événement dans les 7 prochains jours"
   },
   "No excluded apps configured": {
     "No excluded apps configured": "Aucune application exclue configurée"
@@ -7121,9 +7211,6 @@
   },
   "No weather data available": {
     "No weather data available": "Aucune donnée météo disponible"
-  },
-  "The weather service does not answer. Beonux tries again by itself.": {
-    "The weather service does not answer. Beonux tries again by itself.": "Le service météo ne répond pas. Beonux réessaie automatiquement."
   },
   "No widgets": {
     "No widgets": "Aucun widget"
@@ -7397,6 +7484,9 @@
   },
   "Online": {
     "Online": "En ligne"
+  },
+  "Only Look": {
+    "Only Look": "Voir seulement"
   },
   "Only continue if you recognize this server certificate fingerprint.": {
     "Only continue if you recognize this server certificate fingerprint.": "Ne continuez que si vous reconnaissez cette empreinte de certificat du serveur."
@@ -8082,6 +8172,9 @@
   "Plugins shown in All mode without a trigger. Drag to reorder": {
     "Plugins shown in All mode without a trigger. Drag to reorder": "Plugins affichés en mode Tout sans déclencheur. Glissez pour réordonner"
   },
+  "Point at the small bar at its top, or tap it.": {
+    "Point at the small bar at its top, or tap it.": "Pointez la petite barre en haut de la fenêtre, ou touchez-la."
+  },
   "Pointer": {
     "Pointer": "Curseur"
   },
@@ -8451,6 +8544,9 @@
   "Push neighboring icons": {
     "Push neighboring icons": "Pousser les icônes voisines"
   },
+  "Put back": {
+    "Put back": "Remettre"
+  },
   "QR Generator": {
     "QR Generator": "Générateur de code QR"
   },
@@ -8702,6 +8798,9 @@
   },
   "Remember type filter": {
     "Remember type filter": "Mémoriser le filtre de type"
+  },
+  "Remind me in 5 min": {
+    "Remind me in 5 min": "Rappel dans 5 min"
   },
   "Reminder": {
     "Reminder": "Rappel"
@@ -9729,6 +9828,9 @@
   "Show AM/PM": {
     "Show AM/PM": "Afficher AM/PM"
   },
+  "Show All Windows": {
+    "Show All Windows": "Afficher toutes les fenêtres"
+  },
   "Show Edit widgets in app context menu": {
     "Show Edit widgets in app context menu": "Afficher Modifier les widgets dans le menu contextuel des applications"
   },
@@ -9749,6 +9851,9 @@
   },
   "Show additional time zones when hovering the clock, e.g. \"UTC\" or \"Asia/Tokyo": {
     "Show additional time zones when hovering the clock, e.g. \"UTC\" or \"Asia/Tokyo\"": "Afficher d’autres fuseaux horaires au survol de l’horloge, par exemple « UTC » ou « Asia/Tokyo »"
+  },
+  "Show all": {
+    "Show all": "Tout afficher"
   },
   "Show all tags": {
     "Show all tags": "Afficher toutes les étiquettes"
@@ -9776,6 +9881,9 @@
   },
   "Show blurred wallpaper instead of a solid background. Disable for OLED burn-in protection.": {
     "Show blurred wallpaper instead of a solid background. Disable for OLED burn-in protection.": "Afficher le fond d’écran flouté au lieu d’un arrière-plan uni. Désactivez pour protéger les écrans OLED du marquage."
+  },
+  "Show changes": {
+    "Show changes": "Voir les changements"
   },
   "Show charge rate": {
     "Show charge rate": "Afficher la puissance de charge"
@@ -10338,6 +10446,9 @@
   "Stop managing comments out the include in your %1 config and keeps the DMS file, so your own settings take over. Setup on the page turns it back on.": {
     "Stop managing comments out the include in your %1 config and keeps the DMS file, so your own settings take over. Setup on the page turns it back on.": "Arrêter la gestion commente l’inclusion dans votre configuration %1 et conserve le fichier DMS, pour que vos propres paramètres prennent le relais. Configurer sur la page la réactive."
   },
+  "Stop the agent": {
+    "Stop the agent": "Arrêter l’agent"
+  },
   "Stopped": {
     "Stopped": "Arrêté"
   },
@@ -10818,6 +10929,9 @@
   "The time is now that of %1.": {
     "The time is now that of %1.": "L’heure est maintenant réglée sur %1."
   },
+  "The weather service does not answer. Beonux tries again by itself.": {
+    "The weather service does not answer. Beonux tries again by itself.": "Le service météo ne répond pas. Beonux réessaie automatiquement."
+  },
   "The window settings have an error": {
     "The window settings have an error": "Les réglages des fenêtres contiennent une erreur"
   },
@@ -11090,6 +11204,9 @@
   },
   "Toggling...": {
     "Toggling...": "Basculage…"
+  },
+  "Tomorrow": {
+    "Tomorrow": "Demain"
   },
   "Tonal": {
     "Tonal": "Tonal"
@@ -11874,6 +11991,9 @@
   "What changed": {
     "What changed": "Nouveautés"
   },
+  "What it is, its licence and where it comes from": {
+    "What it is, its licence and where it comes from": "À quoi il sert, sa licence et son origine"
+  },
   "What's New": {
     "What's New": "Nouveautés"
   },
@@ -12225,6 +12345,13 @@
   "air quality category": {
     "Moderate": "Modéré"
   },
+  "an agent that may not see the screen now, %1 is its name": {
+    "%1 waits": "%1 attend"
+  },
+  "an agent, %1 is its name": {
+    "%1 sees your screen": "%1 voit votre écran",
+    "%1 uses your computer": "%1 utilise votre ordinateur"
+  },
   "and %1 more": {
     "and %1 more": "et %1 de plus"
   },
@@ -12240,8 +12367,14 @@
   "break plan option, short and frequent breaks": {
     "Light": "Léger"
   },
+  "break timer action": {
+    "Pause": "Suspendre"
+  },
   "broken": {
     "broken": "cassé"
+  },
+  "button on a message, no more messages of this app for a while": {
+    "Quiet for 1 hour": "En sourdine pendant 1 heure"
   },
   "by %1": {
     "by %1": "par %1"
@@ -12359,6 +12492,9 @@
   "keyboard tab key name": {
     "Tab": "Tab"
   },
+  "keys that stop an agent": {
+    "Super + Alt + Escape": "Super + Alt + Échap"
+  },
   "last seen %1": {
     "last seen %1": "vu pour la dernière fois %1"
   },
@@ -12416,6 +12552,12 @@
   "notepad status, file has no unsaved changes": {
     "Saved": "Enregistré"
   },
+  "notepad, %1 is the name of the file": {
+    "\"%1\" was not saved": "« %1 » n’a pas été enregistré"
+  },
+  "notepad, a file could not be written": {
+    "Your text is still here. Try another name or folder.": "Votre texte est toujours là. Essayez un autre nom ou un autre dossier."
+  },
   "noun, badge on a keybind that overrides the default": {
     "Override": "Personnalisé"
   },
@@ -12452,6 +12594,15 @@
   "px": {
     "px": "px"
   },
+  "question about an agent, %1 is its name": {
+    "%1 wants to see your screen": "%1 souhaite voir votre écran",
+    "%1 wants to use your computer": "%1 souhaite utiliser votre ordinateur",
+    "%1 wants to use a terminal": "%1 souhaite utiliser un terminal",
+    "%1 wants to see a terminal": "%1 souhaite voir un terminal"
+  },
+  "question about an agent, %1 is the file of a program": {
+    "Started by %1": "Lancé par %1"
+  },
   "r/niri subreddit": {
     "r/niri subreddit": "Subreddit r/niri"
   },
@@ -12466,6 +12617,9 @@
   },
   "reviewed": {
     "reviewed": "vérifié"
+  },
+  "said after the bell on a message was pressed, %1 is the app name": {
+    "%1 is quiet for 1 hour": "%1 est en sourdine pendant 1 heure"
   },
   "screenshot draw tool, select and move annotations": {
     "Select": "Sélection"
@@ -12544,6 +12698,9 @@
   "source": {
     "source": "code source"
   },
+  "status of Keep Awake, %1 is an app such as Video Player": {
+    "%1 keeps the screen on": "%1 garde l’écran allumé"
+  },
   "system monitor bars: short marker for disk write": {
     "W": "É"
   },
@@ -12568,6 +12725,9 @@
   "until %1": {
     "until %1": "jusqu’à %1"
   },
+  "until your break": {
+    "until your break": "avant votre pause"
+  },
   "up": {
     "up": "allumé"
   },
@@ -12585,135 +12745,5 @@
   },
   "wifi network status, network has a saved profile": {
     "Saved": "Enregistré"
-  },
-  "question about an agent, %1 is its name": {
-    "%1 wants to see your screen": "%1 souhaite voir votre écran",
-    "%1 wants to use your computer": "%1 souhaite utiliser votre ordinateur",
-    "%1 wants to use a terminal": "%1 souhaite utiliser un terminal",
-    "%1 wants to see a terminal": "%1 souhaite voir un terminal"
-  },
-  "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": {
-    "It will see your open windows until you stop it. It cannot click or type. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes jusqu’à ce que vous l’arrêtiez. Il ne peut ni cliquer ni écrire. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
-  },
-  "question about an agent, %1 is the file of a program": {
-    "Started by %1": "Lancé par %1"
-  },
-  "Don't Allow": {
-    "Don't Allow": "Ne pas autoriser"
-  },
-  "Allow Looking": {
-    "Allow Looking": "Autoriser à voir"
-  },
-  "an agent that may not see the screen now, %1 is its name": {
-    "%1 waits": "%1 attend"
-  },
-  "an agent, %1 is its name": {
-    "%1 sees your screen": "%1 voit votre écran",
-    "%1 uses your computer": "%1 utilise votre ordinateur"
-  },
-  "Continue": {
-    "Continue": "Continuer"
-  },
-  "keys that stop an agent": {
-    "Super + Alt + Escape": "Super + Alt + Échap"
-  },
-  "status of Keep Awake, %1 is an app such as Video Player": {
-    "%1 keeps the screen on": "%1 garde l’écran allumé"
-  },
-  "said after the bell on a message was pressed, %1 is the app name": {
-    "%1 is quiet for 1 hour": "%1 est en sourdine pendant 1 heure"
-  },
-  "button on a message, no more messages of this app for a while": {
-    "Quiet for 1 hour": "En sourdine pendant 1 heure"
-  },
-  "Allow Use": {
-    "Allow Use": "Autoriser l’utilisation"
-  },
-  "Only Look": {
-    "Only Look": "Voir seulement"
-  },
-  "notepad, %1 is the name of the file": {
-    "\"%1\" was not saved": "« %1 » n’a pas été enregistré"
-  },
-  "notepad, a file could not be written": {
-    "Your text is still here. Try another name or folder.": "Votre texte est toujours là. Essayez un autre nom ou un autre dossier."
-  },
-  "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": {
-    "It will see your open windows, click and type in them until you stop it. It asks again before each terminal, and cannot use passwords or System Settings. It waits as soon as you touch something. The pictures go to this agent and may leave your computer.": "Il verra vos fenêtres ouvertes, y cliquera et y écrira jusqu’à ce que vous l’arrêtiez. Il redemande avant chaque terminal et ne peut utiliser ni les mots de passe ni Paramètres système. Il attend dès que vous touchez quelque chose. Les images sont transmises à cet agent et peuvent quitter votre ordinateur."
-  },
-  "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.": {
-    "It can run any command as you in the window in front, in all its tabs, until you stop it. What it sees goes to this agent and may leave your computer.": "Il pourra exécuter n’importe quelle commande en votre nom dans la fenêtre au premier plan, dans tous ses onglets, jusqu’à ce que vous l’arrêtiez. Ce qu’il voit est transmis à cet agent et peut quitter votre ordinateur."
-  },
-  "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.": {
-    "It will see the window in front, with all its tabs, until you stop it. It cannot type. What it sees goes to this agent and may leave your computer.": "Il verra la fenêtre au premier plan, avec tous ses onglets, jusqu’à ce que vous l’arrêtiez. Il ne peut pas écrire. Ce qu’il voit est transmis à cet agent et peut quitter votre ordinateur."
-  },
-  "Allow This Window": {
-    "Allow This Window": "Autoriser cette fenêtre"
-  },
-  "Keep in view": {
-    "Keep in view": "Garder visible"
-  },
-  "Let it scroll": {
-    "Let it scroll": "Laisser défiler"
-  },
-  "Close": {
-    "Close": "Fermer"
-  },
-  "Put back": {
-    "Put back": "Remettre"
-  },
-  "Got it": {
-    "Got it": "Compris"
-  },
-  "Approve": {
-    "Approve": "Approuver"
-  },
-  "Show changes": {
-    "Show changes": "Voir les changements"
-  },
-  "Stop the agent": {
-    "Stop the agent": "Arrêter l’agent"
-  },
-  "Hide all": {
-    "Hide all": "Tout masquer"
-  },
-  "Show all": {
-    "Show all": "Tout afficher"
-  },
-  "Accept and close all": {
-    "Accept and close all": "Tout accepter et fermer"
-  },
-  "New agent": {
-    "New agent": "Nouvel agent"
-  },
-  "Hide together": {
-    "Hide together": "Masquer ensemble"
-  },
-  "Move, hide or close a window": {
-    "Move, hide or close a window": "Déplacer, masquer ou fermer une fenêtre"
-  },
-  "Point at the small bar at its top, or tap it.": {
-    "Point at the small bar at its top, or tap it.": "Pointez la petite barre en haut de la fenêtre, ou touchez-la."
-  },
-  "Next events": {
-    "Next events": "Prochains événements"
-  },
-  "No events in the next 7 days": {
-    "No events in the next 7 days": "Aucun événement dans les 7 prochains jours"
-  },
-  "Add a city": {
-    "Add a city": "Ajouter une ville"
-  },
-  "Tomorrow": {
-    "Tomorrow": "Demain"
-  },
-  "Event": {
-    "Event": "Événement"
-  },
-  "Find “%1” in all parts": {
-    "Find “%1” in all parts": "Chercher « %1 » dans tous les composants"
-  },
-  "What it is, its licence and where it comes from": {
-    "What it is, its licence and where it comes from": "À quoi il sert, sa licence et son origine"
   }
 }

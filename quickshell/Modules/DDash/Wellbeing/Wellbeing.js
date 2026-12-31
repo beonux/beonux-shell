@@ -176,3 +176,19 @@ function nextBreak(kind, shortsDone, beforeLong) {
         kind: done >= beforeLong ? "long" : "short"
     };
 }
+
+// The state of each round until the long break, for the dots in the card of The Wiser One.
+function breakRounds(shortsDone, beforeLong) {
+    return Array.from({
+        length: beforeLong + 1
+    }, (_, round) => round < shortsDone ? "done" : (round === shortsDone ? "now" : "open"));
+}
+
+// The whole minutes that are left, and the milliseconds until that number changes.
+function minutesLeft(milliseconds) {
+    const minutes = Math.max(1, Math.ceil(milliseconds / 60000));
+    return {
+        minutes: minutes,
+        next: Math.max(1000, milliseconds - (minutes - 1) * 60000)
+    };
+}

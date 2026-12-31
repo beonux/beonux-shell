@@ -73,8 +73,31 @@ def together(root: Path, libraries: list[dict[str, object]]) -> str:
     return " AND ".join(f"({name})" if " OR " in name else name for name in sorted(names))
 
 
-def packages(core: Path) -> list[dict[str, object]]:
-    """Every library in the program that is built from this folder."""
+def lines(core: Path) -> list[str]:
+    """What Go says about every library in the program that is built from this folder."""
     env = {**os.environ, "GOWORK": "off", "CGO_ENABLED": "0", "GOOS": "linux"}
     said = subprocess.run(LIST, cwd=core, env=env, check=True, capture_output=True, text=True).stdout  # noqa: S603
-    return [package(line) for line in sorted({line for line in said.splitlines() if line})]
+    return sorted({line for line in said.splitlines() if line})
+
+
+def packages(core: Path) -> list[dict[str, object]]:
+    """The entry of every library in the program."""
+    return [package(line) for line in lines(core)]
+
+
+def texts(core: Path) -> str:
+    """The licence texts of the libraries, each with the name of what it belongs to."""
+    parts = ["These libraries of others are inside dms. Thank you to everybody who wrote them."]
+    for line in lines(core):
+        name, version, folder = line.split("\t")
+        # Beside a vendor folder, as in the source of a release, Go names no folder.
+        place = Path(folder) if folder else core / "vendor" / name
+        files = sorted(path for path in place.iterdir() if path.is_file() and TEXT.match(path.name))
+        said = [path.read_text(encoding="utf-8", errors="replace").strip() for path in files]
+        text = "\n\n".join(said) or f"No text came with it. Its licence is {ELSEWHERE[f'{name}@{version}']}."
+        parts.append(f"{name} {version}\n\n{text}")
+    return f"\n\n{'=' * 78}\n\n".join(parts) + "\n"
+
+
+if __name__ == "__main__":
+    print(texts(Path(__file__).resolve().parents[1] / "core"), end="")

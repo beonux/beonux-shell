@@ -18,5 +18,7 @@ make --no-print-directory -C core build-distro QTRUNTIME=0 GO='env GOFLAGS=-trim
 make --no-print-directory install DESTDIR="$into" PREFIX=/usr
 texts=$into/usr/share/licenses/beonux-shell
 install -Dm644 -t "$texts" LICENSES/*.txt REUSE.toml
+# Most libraries of Go ask that their licence goes along with the program.
+python3 -I scripts/go_libraries.py > "$texts/libraries.txt"
 install -m644 core/pkg/ipp/CREDITS.MD "$texts/CREDITS-ipp.md"
 install -m644 quickshell/assets/sounds/freedesktop/CREDITS "$texts/CREDITS-sounds"

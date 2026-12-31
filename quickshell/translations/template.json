@@ -469,6 +469,13 @@
     "comment": "time remaining on a timed mode, %1 is minutes"
   },
   {
+    "term": "%1 min of work, %2 min of break",
+    "translation": "",
+    "context": "%1 min of work, %2 min of break",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 minute",
     "translation": "",
     "context": "%1 minute",
@@ -537,6 +544,13 @@
     "context": "%1 notifications",
     "reference": "",
     "comment": "island compact face: unread notification count"
+  },
+  {
+    "term": "%1 of %2",
+    "translation": "",
+    "context": "%1 of %2",
+    "reference": "",
+    "comment": "round of work, 2 of 4"
   },
   {
     "term": "%1 of %2 used",
@@ -1027,6 +1041,13 @@
     "context": "A plugin file was added or renamed while the shell was running. Restart DMS to load it. If the plugin was not updated, check that its imports match the file name capitalization.",
     "reference": "",
     "comment": "plugin load error hint shown under Qt's 'File name case mismatch' error"
+  },
+  {
+    "term": "A quote for each day, and a timer for breaks",
+    "translation": "",
+    "context": "A quote for each day, and a timer for breaks",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "A tiled or fullscreen window dragged into floating centers on the cursor",
@@ -3829,6 +3850,20 @@
     "comment": "settings hint for the break statistics page"
   },
   {
+    "term": "Break in 1 min",
+    "translation": "",
+    "context": "Break in 1 min",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Break now",
+    "translation": "",
+    "context": "Break now",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Break plan",
     "translation": "",
     "context": "Break plan",
@@ -3862,6 +3897,13 @@
     "context": "Break schedule",
     "reference": "",
     "comment": "settings card title, timing of break reminders"
+  },
+  {
+    "term": "Break timer",
+    "translation": "",
+    "context": "Break timer",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Bright",
@@ -8440,6 +8482,13 @@
     "context": "End",
     "reference": "",
     "comment": "noun, end time label for night mode schedule or calendar event"
+  },
+  {
+    "term": "End break",
+    "translation": "",
+    "context": "End break",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "End must be after start",
@@ -14070,13 +14119,6 @@
     "comment": ""
   },
   {
-    "term": "Long break",
-    "translation": "",
-    "context": "Long break",
-    "reference": "",
-    "comment": "break reminder overlay title"
-  },
-  {
     "term": "Long break duration",
     "translation": "",
     "context": "Long break duration",
@@ -18337,7 +18379,7 @@
     "translation": "",
     "context": "Pause",
     "reference": "",
-    "comment": "process action: freeze the process and everything it started (SIGSTOP) | verb, button pausing media playback or a printer or print job"
+    "comment": "break timer action | process action: freeze the process and everything it started (SIGSTOP) | verb, button pausing media playback or a printer or print job"
   },
   {
     "term": "Pause checks on battery",
@@ -20331,6 +20373,13 @@
     "term": "Remember type filter",
     "translation": "",
     "context": "Remember type filter",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Remind me in 5 min",
+    "translation": "",
+    "context": "Remind me in 5 min",
     "reference": "",
     "comment": ""
   },
@@ -22615,13 +22664,6 @@
     "context": "Short",
     "reference": "",
     "comment": "animation duration option | date format option"
-  },
-  {
-    "term": "Short break",
-    "translation": "",
-    "context": "Short break",
-    "reference": "",
-    "comment": "break reminder overlay title"
   },
   {
     "term": "Short break duration",
@@ -28915,6 +28957,13 @@
     "context": "until %1",
     "reference": "",
     "comment": "lowercase, follows the remaining time after a separator, %1 is a clock time"
+  },
+  {
+    "term": "until your break",
+    "translation": "",
+    "context": "until your break",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "up",

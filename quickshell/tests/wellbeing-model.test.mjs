@@ -33,3 +33,22 @@ test("top apps aggregate across days, sort by time, and honour the limit", () =>
     assert.deepEqual(plain(model.topApps(days, 1)), [{ appId: "kitty", seconds: 450 }]);
     assert.deepEqual(plain(model.topApps([{ date: "2026-10-01", active: 5, apps: { idle: 0 } }])), []);
 });
+
+test("the rounds of a break timer end with the one before the long break", () => {
+    assert.deepEqual(plain(model.breakRounds(0, 3)), ["now", "open", "open", "open"]);
+    assert.deepEqual(plain(model.breakRounds(3, 3)), ["done", "done", "done", "now"]);
+    let state = { kind: "short", shortsDone: 0 };
+    const kinds = [];
+    for (let round = 0; round < 5; round++) {
+        kinds.push(state.kind);
+        state = plain(model.nextBreak(state.kind, state.shortsDone, 3));
+    }
+    assert.deepEqual(kinds, ["short", "short", "short", "long", "short"]);
+});
+
+test("the minutes that are left change once a minute and never reach zero", () => {
+    assert.deepEqual(plain(model.minutesLeft(18 * 60000)), { minutes: 18, next: 60000 });
+    assert.deepEqual(plain(model.minutesLeft(17 * 60000 + 1500)), { minutes: 18, next: 1500 });
+    assert.deepEqual(plain(model.minutesLeft(200)), { minutes: 1, next: 1000 });
+    assert.deepEqual(plain(model.minutesLeft(-5000)), { minutes: 1, next: 1000 });
+});

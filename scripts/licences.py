@@ -27,6 +27,7 @@ OTHERS = (
     ("core/pkg/ipp/**", ("The authors of go-ipp, see CREDITS.MD", DUX), "Apache-2.0"),
     ("quickshell/Common/suncalc.js", ("2025 Vladimir Agafonkin",), "BSD-2-Clause"),
     ("quickshell/assets/miraclewm.svg", ("2025 taseen ahnaf",), "CC-BY-SA-4.0"),
+    ("quickshell/pictures/*.jpg", ("2018 Vitalis Hirschmann",), "LicenseRef-Unsplash"),
     ("quickshell/matugen/vsix-build/**", ("2025 DankLinux",), "MIT"),
     (f"{SOUNDS}/plasma/**", ("2024-2025 Gianmarco Gargiulo",), "CC-BY-SA-4.0"),
     (f"{SOUNDS}/freedesktop/audio-volume-change.*", ("Lucas McCallister",), "LicenseRef-CC-BY-SA"),

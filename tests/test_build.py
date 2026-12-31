@@ -96,12 +96,16 @@ class BuildTests(unittest.TestCase):
             build.replace_numbers(self.write("Style.qml"), {"(size)": 1})
 
     def test_the_interface_has_no_picture_made_of_points(self):
-        """Every symbol and control is an SVG, and none hides points inside."""
+        """Every symbol and control is an SVG, none hides points inside, and a photograph has a folder of its own."""
         self.write("assets/logo.svg", '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>')
         build.only_vectors(self.folder)
+        self.write("pictures/sky-light.jpg")
+        build.only_vectors(self.folder)
         self.write("assets/old.PNG")
+        self.write("assets/sky.jpg")
+        self.write("pictures/button.png")
         self.write("assets/trick.svg", '<svg><image href="data:image/png;base64,AA"/></svg>')
-        with self.assertRaisesRegex(SystemExit, "but not: assets/old.PNG, assets/trick.svg"):
+        with self.assertRaisesRegex(SystemExit, "but not: assets/old.PNG, assets/sky.jpg, pictures/button.png, assets/trick.svg"):
             build.only_vectors(self.folder)
 
     def test_a_window_of_the_desktop_has_no_buttons_of_its_own(self):

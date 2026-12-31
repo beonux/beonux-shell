@@ -121,9 +121,13 @@ def drop_old_settings(shell):
 
 
 def only_vectors(shell):
-    """Stop when a symbol or a control of the interface is a picture made of points: it is soft on a sharp screen."""
+    """Stop when a symbol or a control of the interface is a picture made of points: it is soft on a sharp screen.
+
+    A photograph can be nothing else. It has the folder `pictures`, where nothing but a photograph is taken.
+    """
     points = sorted(str(path.relative_to(shell)) for path in shell.rglob("*")
-                    if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".ico"})
+                    if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".ico"}
+                    and not (path.parent == shell / "pictures" and path.suffix == ".jpg"))
     points += [str(path.relative_to(shell)) for path in sorted(shell.rglob("*.svg")) if "<image" in path.read_text()]
     if points:
         raise SystemExit("Every part of the interface is an SVG, but not: " + ", ".join(points))

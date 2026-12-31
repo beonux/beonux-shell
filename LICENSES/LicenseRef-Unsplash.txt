@@ -1,0 +1,15 @@
+Unsplash License
+
+The two pictures in quickshell/pictures are made from one photograph:
+
+    Coniferous forest treetops in thick fog
+    Vitalis Hirschmann, 7 January 2018
+    https://unsplash.com/photos/4ErRQkRiOv4
+
+It is under the Unsplash License, https://unsplash.com/license, as read on 31 December 2026. In short: everybody may
+download, copy, change, share and use it for nothing, also for money, and needs no permission. Naming the photographer
+is not asked for, and we do it gladly. Two things are not allowed: to sell the photograph without a significant change,
+and to gather photographs of Unsplash for a service that is similar to it or competes with it.
+
+What we changed: cut to 16 by 10 with the trees at the foot, the sky smoothed, and for the night coloured from dark blue
+to indigo.

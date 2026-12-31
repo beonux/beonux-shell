@@ -25,6 +25,18 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 - The symbols on the right open the control centre: network, sound, brightness, light and dark. **Super + Alt + Space** does the same.
 - The clock opens the calendar with your next events and alarms, the weather, and a small calculator.
 
+## The Wiser One
+
+Press the small tree in the bar. You see the quote of the day, the time and the month.
+
+Turn on Break timer there, and Beonux tells you when to rest: 25 minutes of work, then 5 of break. After the fourth round the break has 15 minutes. The bar shows how many minutes are left.
+
+- Pause stops the count until you press Resume.
+- Break now begins a break at once.
+- During a break, Remind me in 5 min puts it off. End break or Escape closes it.
+
+A break waits while your microphone is on, while others see your screen, and while a window fills it.
+
 ## Messages, clipboard and pictures
 
 | To | Press |

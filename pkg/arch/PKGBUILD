@@ -9,7 +9,7 @@ pkgdesc='The bar, dock, launcher, control centre and lock screen of Beonux'
 arch=('x86_64' 'aarch64')
 url='https://github.com/beonux/beonux-shell'
 # REUSE.toml names the licence of each file, and the list of parts beside a release those of the libraries.
-license=('Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-SA-4.0 AND (FTL OR GPL-2.0-or-later) AND GPL-2.0-only AND GPL-2.0-or-later AND HPND-sell-variant AND LicenseRef-CC-BY-SA AND MIT AND (MIT OR Apache-2.0) AND OFL-1.1')
+license=('Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-SA-4.0 AND (FTL OR GPL-2.0-or-later) AND GPL-2.0-only AND GPL-2.0-or-later AND HPND-sell-variant AND LicenseRef-CC-BY-SA AND LicenseRef-Unsplash AND MIT AND (MIT OR Apache-2.0) AND OFL-1.1')
 depends=('dux-qt-runtime')
 makedepends=('git' 'go' 'python')
 optdepends=('beonux-icons: the symbols; without them buttons have words and no picture'

@@ -195,6 +195,13 @@ Singleton {
             "section": "right"
         },
         {
+            "id": "dailyQuote",
+            "text": "The Wiser One",
+            "description": I18n.tr("A quote for each day, and a timer for breaks"),
+            "icon": "self_improvement",
+            "section": "right"
+        },
+        {
             "id": "systemUpdate",
             "text": I18n.tr("System update"),
             "description": I18n.tr("Check for system updates"),

@@ -9,7 +9,7 @@ Symbols came from an icon font. They had soft edges on some screens, and a missi
 
 ## Decision
 
-Each symbol has an SVG of [beonux-icons](https://github.com/beonux/beonux-icons), listed in `overlay/symbols.json`. The build stops at a picture that is made of points, and at a symbol without a drawing.
+Each symbol has an SVG of [beonux-icons](https://github.com/beonux/beonux-icons), listed in `overlay/symbols.json`. The build stops at a picture that is made of points, and at a symbol without a drawing. Only a photograph may be made of points. It lies in `quickshell/pictures`, where nothing else is taken.
 
 ## Consequences
 

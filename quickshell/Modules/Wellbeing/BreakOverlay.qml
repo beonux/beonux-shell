@@ -5,13 +5,14 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Common
 import qs.Services
-import qs.DCommon.Widgets
-import "../../Common/Format.js" as Format
+import qs.Modules.Wiser
 
 PanelWindow {
     id: root
 
     property int remainingSeconds: 0
+    // The words stand on the screen that was in use when the break began. Another one shows only the sky.
+    property bool speaks: false
 
     // the surface holds the keyboard on every screen, so each way out hides it before it asks the service for anything
     function updateRemaining() {
@@ -30,7 +31,7 @@ PanelWindow {
         BreakReminderService.snooze();
     }
 
-    color: Theme.surface
+    color: WiserPalette.under
 
     WlrLayershell.namespace: "dms:break-reminder"
     WlrLayershell.layer: WlrLayer.Overlay
@@ -45,6 +46,7 @@ PanelWindow {
     }
 
     Component.onCompleted: {
+        speaks = Quickshell.screens.length < 2 || (CompositorService.currentFocusedScreen() ?? Quickshell.screens[0]) === screen;
         updateRemaining();
         keyScope.forceActiveFocus();
     }
@@ -65,57 +67,13 @@ PanelWindow {
                 root.skip();
         }
 
-        Column {
-            anchors.centerIn: parent
-            spacing: Theme.spacingL
-
-            DIcon {
-                anchors.horizontalCenter: parent.horizontalCenter
-                name: "self_improvement"
-                size: Theme.fontSizeDisplayLarge
-                color: Theme.primary
-            }
-
-            StyledText {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: BreakReminderService.kind === "long" ? I18n.tr("Long break", "break reminder overlay title") : I18n.tr("Short break", "break reminder overlay title")
-                font.pixelSize: Theme.fontSizeXXLarge
-                font.weight: Theme.fontWeightMedium
-                color: Theme.surfaceText
-            }
-
-            NumericText {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: Format.formatDuration(root.remainingSeconds)
-                font.pixelSize: Theme.fontSizeDisplayLarge
-                font.weight: Theme.fontWeightBold
-                font.features: {
-                    "tnum": 1
-                }
-                color: Theme.primary
-            }
-
-            Row {
-                visible: SettingsData.wellbeingBreakAllowSnooze || SettingsData.wellbeingBreakAllowSkip
-                anchors.horizontalCenter: parent.horizontalCenter
-                spacing: Theme.spacingS
-
-                DButton {
-                    visible: SettingsData.wellbeingBreakAllowSnooze
-                    variant: "tonal"
-                    iconName: "snooze"
-                    text: I18n.tr("Snooze", "break reminder action, delay the break by a few minutes")
-                    onClicked: root.snooze()
-                }
-
-                DButton {
-                    visible: SettingsData.wellbeingBreakAllowSkip
-                    variant: "tonal"
-                    iconName: "skip_next"
-                    text: I18n.tr("Skip")
-                    onClicked: root.skip()
-                }
-            }
+        WiserBreak {
+            anchors.fill: parent
+            speaks: root.speaks
+            secondsLeft: root.remainingSeconds
+            until: BreakReminderService.breakEndsAt
+            onLater: root.snooze()
+            onEnd: root.skip()
         }
     }
 }

@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Modules.DBar.Widgets
 import qs.Modules.DDash
+import qs.Modules.Wiser
 import "../DBar/WidgetModel.js" as WidgetModel
 import "../../Services/SysmonCatalog.js" as SysmonCatalog
 
@@ -163,6 +164,7 @@ Item {
             vpnComponent,
             notepadButtonComponent,
             colorPickerComponent,
+            dailyQuoteComponent,
             systemUpdateComponent,
             powerMenuButtonComponent,
             islandComponent
@@ -915,6 +917,20 @@ Item {
                     mode: "click"
                 });
             }
+        }
+    }
+
+    Component {
+        id: dailyQuoteComponent
+
+        WiserButton {
+            surfaceContext: root.surfaceContext
+            widgetThickness: surfaceContext.widgetThickness
+            barThickness: surfaceContext.thickness
+            axis: surfaceContext.axis
+            barConfig: root.barConfig
+            section: root.widgetSectionFor(parent) || "right"
+            parentScreen: surfaceContext.screen
         }
     }
 

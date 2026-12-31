@@ -7,6 +7,7 @@ from __future__ import annotations
 import io
 import json
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -40,6 +41,23 @@ class GoLibraries(unittest.TestCase):
         """What Go answers."""
         answer = subprocess.CompletedProcess([], 0, stdout="\n".join(lines) + "\n")
         return mock.patch.object(go_libraries.subprocess, "run", return_value=answer)
+
+    def test_a_package_gets_the_text_of_each_library(self) -> None:
+        """Also from a vendor folder, for which Go names no place, and from the one that came without a text."""
+        (self.place / "vendor/example.org").mkdir(parents=True)
+        (self.place / "two").rename(self.place / "vendor/example.org/two")
+        (self.place / "none").mkdir()
+        bare = f"github.com/yeqown/reedsolomon\tv1.0.0\t{self.place}/none"
+        with self.said(f"example.org/one\tv1.0.0\t{self.place}/one", "example.org/two\tv2.1.0\t", bare):
+            text = go_libraries.texts(self.place)
+        self.assertIn(f"example.org/one v1.0.0\n\n{MIT}\n", text)
+        self.assertIn(f"example.org/two v2.1.0\n\n{BSD}\n", text)
+        self.assertIn("reedsolomon v1.0.0\n\nNo text came with it. Its licence is MIT.\n", text)
+        self.assertNotIn("Apache License", text)
+        shown = io.StringIO()
+        with self.said(f"example.org/one\tv1.0.0\t{self.place}/one"), redirect_stdout(shown):
+            runpy.run_path(str(ROOT / "scripts/go_libraries.py"), run_name="__main__")
+        self.assertIn(MIT, shown.getvalue())
 
     def test_a_library_has_a_name_a_version_a_licence_and_an_address(self) -> None:
         """Go names a module once for each of its packages, and the list names it once."""

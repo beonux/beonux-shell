@@ -66,3 +66,28 @@ function firstOfMonth(year, month) {
 function lastOfMonth(year, month) {
     return _fromUtc(new Date(Date.UTC(year, month + 1, 0)));
 }
+
+// The cells of a month in weeks of seven: the names of the days first, then nothing until the first, then each day.
+// firstWeekday is 0 for Sunday, as dayOfWeek().
+function monthCells(date, firstWeekday) {
+    const today = fromDate(date);
+    const first = firstOfMonth(today.year, today.month);
+    const names = Array.from({
+        length: 7
+    }, (_, column) => ({
+                weekday: (firstWeekday + column) % 7,
+                text: "",
+                today: false
+            }));
+    const before = Array((first.dayOfWeek() - firstWeekday + 7) % 7).fill({
+        text: "",
+        today: false
+    });
+    const days = Array.from({
+        length: lastOfMonth(today.year, today.month).day
+    }, (_, index) => ({
+                text: String(index + 1),
+                today: index + 1 === today.day
+            }));
+    return names.concat(before, days);
+}
