@@ -57,6 +57,29 @@ TestCase {
 """
 
 
+def ids_within(lines, depth):
+    """The names of the items that stand at least `depth` deep, up to the end of their block."""
+    for line in lines:
+        deep = len(line) - len(line.lstrip())
+        if line.strip() and deep < depth:
+            return
+        named = re.fullmatch(r"\s*id: (\w+)", line)
+        if named and deep > depth:
+            yield named[1]
+
+
+def waiting_for_a_child(text):
+    """The lines of a QML file where an item is seen only while a child of it is."""
+    lines = text.split("\n")
+    found = []
+    for number, line in enumerate(lines, 1):
+        rule = re.match(r"(\s*)visible: (.*)", line)
+        asked = set(re.findall(r"\b([a-z]\w*)\.visible\b", rule[2])) if rule else set()
+        if asked and asked.intersection(ids_within(lines[number:], len(rule[1]))):
+            found.append(number)
+    return found
+
+
 class ShellTests(unittest.TestCase):
     """Class `ShellTests`."""
     def test_the_first_settings_have_the_colours_of_the_theme(self):
@@ -106,6 +129,14 @@ class ShellTests(unittest.TestCase):
         for path in json.loads(Path("overlay/symbols.json").read_text()).values():
             self.assertIn("themes/beonux/" + path, paths)
         self.assertIn("themes/beonux-dark/index.theme", paths)
+
+    def test_no_item_waits_for_its_own_child_to_be_seen(self):
+        """A child of a hidden item counts as hidden, so the two would keep each other hidden for good."""
+        for path in shell.rglob("*.qml"):
+            self.assertEqual(waiting_for_a_child(path.read_text(encoding="utf-8")), [], path)
+        trap = "Row {\n    visible: one.visible\n    Text {\n        id: one\n    }\n}\nText {\n    id: two\n}\n"
+        self.assertEqual(waiting_for_a_child(trap), [2])
+        self.assertEqual(waiting_for_a_child(trap.replace("one.visible", "two.visible")), [])
 
     def test_every_icon_has_a_drawing(self):
         """Names left without a Beonux drawing are view states and compositors, never icons."""

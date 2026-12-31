@@ -72,7 +72,7 @@ Item {
         }
 
         Row {
-            visible: laterButton.visible || endButton.visible
+            visible: SettingsData.wellbeingBreakAllowSnooze || SettingsData.wellbeingBreakAllowSkip
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: 13
 

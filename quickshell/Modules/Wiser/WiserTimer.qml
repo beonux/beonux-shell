@@ -48,7 +48,7 @@ Column {
 
             StyledText {
                 width: parent.width
-                text: I18n.tr("until your break")
+                text: root.paused ? I18n.tr("Paused") : I18n.tr("until your break")
                 color: Theme.surfaceVariantText
                 wrapMode: Text.WordWrap
             }

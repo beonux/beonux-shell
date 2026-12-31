@@ -18379,7 +18379,14 @@
     "translation": "",
     "context": "Pause",
     "reference": "",
-    "comment": "break timer action | process action: freeze the process and everything it started (SIGSTOP) | verb, button pausing media playback or a printer or print job"
+    "comment": "process action: freeze the process and everything it started (SIGSTOP) | verb, button pausing media playback or a printer or print job"
+  },
+  {
+    "term": "Pause",
+    "translation": "",
+    "context": "break timer action",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "Pause checks on battery",
