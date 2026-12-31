@@ -4,6 +4,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
 from extract_translations import STR_DQ, STR_SQ, decode_string_literal
 
@@ -310,30 +311,24 @@ def alias_keywords(text):
     return aliases
 
 
-def enrich_keywords(label, description, category, existing_tags, parent_label=None):
-    keywords = set(existing_tags)
+def long_words(text, separators, shortest):
+    return {w for w in re.split(rf"[{separators}]+", text) if len(w) >= shortest}
 
-    label_lower = label.lower()
-    label_words = re.split(r"[\s\-_&/\"]+", label_lower)
-    keywords.update(w for w in label_words if len(w) > 2)
-    keywords.update(alias_keywords(label_lower))
+
+def enrich_keywords(label, description, category, existing_tags, parent_label=None):
+    label = label.lower()
+    keywords = set(existing_tags) | long_words(label, r"\s\-_&/\"", 3) | alias_keywords(label)
 
     if description:
-        desc_lower = description.lower()
-        desc_words = re.split(r"[\s\-_&/,.]+", desc_lower)
-        keywords.update(w for w in desc_words if len(w) > 3 and w.isalpha())
-        keywords.update(alias_keywords(desc_lower))
+        description = description.lower()
+        keywords.update(w for w in long_words(description, r"\s\-_&/,.", 4) if w.isalpha())
+        keywords.update(alias_keywords(description))
 
-    for name in (category, parent_label):
-        if not name:
-            continue
+    for name in filter(None, (category, parent_label)):
         keywords.update(CATEGORY_KEYWORDS.get(name, []))
-        name_lower = name.lower()
-        keywords.update(w for w in re.split(r"[\s\-_&/]+", name_lower) if len(w) > 2)
-        keywords.update(alias_keywords(name_lower))
+        keywords |= long_words(name.lower(), r"\s\-_&/", 3) | alias_keywords(name.lower())
 
-    keywords = {k for k in keywords if k not in STOPWORDS and len(k) > 1}
-    return sorted(keywords)
+    return sorted(k for k in keywords if k not in STOPWORDS and len(k) > 1)
 
 
 def literal_args(value):
@@ -544,69 +539,48 @@ def local_components(content):
     return local
 
 
+# The key of a condition, by what a `visible` binding holds. The first row whose texts are all there counts.
+VISIBLE_WHEN = [
+    (("CompositorService.supportsSmartDock",), "smartDockCapable"),
+    (("CompositorService.supportsNativeOverview",), "nativeOverviewCapable"),
+    (("CompositorService.supportsWorkspaceFollowFocus",), "workspaceFollowFocusCapable"),
+    (("CompositorService.supportsWindowRules",), "windowRulesCapable"),
+    (("CompositorService.supportsBarAutoHideReveal",), "windowRulesCapable"),
+    (("CompositorService.supportsLayoutConfig",), "layoutCapable"),
+    (("CompositorService.supportsAnimationsConfig",), "animationsCapable"),
+    (("CompositorService.supportsPointerConfig",), "pointerCapable"),
+    (("CompositorService.supportsInputConfig",), "inputCapable"),
+    (("CompositorService.supportsCursorConfig",), "cursorCapable"),
+    (("CompositorService.isNiri", "CompositorService.isHyprland", "CompositorService.isMango"), "windowRulesCapable"),
+    (("CompositorService.isNiri", "CompositorService.isHyprland", "CompositorService.isUmbriel"), "isNiriOrHyprlandOrUmbriel"),
+    (("CompositorService.isNiri", "CompositorService.isHyprland"), "isHyprlandOrNiri"),
+    (("CompositorService.isNiri", "CompositorService.isMango"), "isNiriOrMango"),
+    (("CompositorService.isNiri", "CompositorService.isUmbriel"), "isNiriOrUmbriel"),
+    (("CompositorService.isHyprland", "CompositorService.isUmbriel"), "isHyprlandOrUmbriel"),
+    (("CompositorService.isUmbriel",), "isUmbriel"),
+    (("CompositorService.isNiri",), "isNiri"),
+    (("CompositorService.isHyprland",), "isHyprland"),
+    (("CompositorService.isMango",), "isMango"),
+    (("KeybindsService.available",), "keybindsAvailable"),
+    (("MultimediaService.unavailable",), "soundsAvailable"),
+    (("CupsService.cupsAvailable",), "cupsAvailable"),
+    (("NetworkService.networkAvailable",), "networkAvailable"),
+    (("DMSService.isConnected",), "dmsConnected"),
+    (("SessionData.wallpaperFolders",), "wallpaperFoldersAdded"),
+    (("Theme.matugenAvailable",), "matugenAvailable"),
+    (("dock.config.enabled",), "dockEnabled"),
+    (("selectedBarHasNotch",), "notchDisplay"),
+    (("selectedIslandHasNotch", '!== "below"'), "islandNotchWraps"),
+    (("selectedIslandHasNotch",), "islandNotchDisplay"),
+    (("selectedIslandDocked",), "islandDocked"),
+    (("!root.selectedIslandFree",), "islandDocked"),
+]
+
+
 def visibility_condition(visible_raw):
-    if "CompositorService.supportsSmartDock" in visible_raw:
-        return "smartDockCapable"
-    if "CompositorService.supportsNativeOverview" in visible_raw:
-        return "nativeOverviewCapable"
-    if "CompositorService.supportsWorkspaceFollowFocus" in visible_raw:
-        return "workspaceFollowFocusCapable"
-    if "CompositorService.supportsWindowRules" in visible_raw or "CompositorService.supportsBarAutoHideReveal" in visible_raw:
-        return "windowRulesCapable"
-    if "CompositorService.supportsLayoutConfig" in visible_raw:
-        return "layoutCapable"
-    if "CompositorService.supportsAnimationsConfig" in visible_raw:
-        return "animationsCapable"
-    if "CompositorService.supportsPointerConfig" in visible_raw:
-        return "pointerCapable"
-    if "CompositorService.supportsInputConfig" in visible_raw:
-        return "inputCapable"
-    if "CompositorService.supportsCursorConfig" in visible_raw:
-        return "cursorCapable"
-    if all(c in visible_raw for c in ("CompositorService.isNiri", "CompositorService.isHyprland", "CompositorService.isMango")):
-        return "windowRulesCapable"
-    if all(c in visible_raw for c in ("CompositorService.isNiri", "CompositorService.isHyprland", "CompositorService.isUmbriel")):
-        return "isNiriOrHyprlandOrUmbriel"
-    if all(c in visible_raw for c in ("CompositorService.isNiri", "CompositorService.isHyprland")):
-        return "isHyprlandOrNiri"
-    if all(c in visible_raw for c in ("CompositorService.isNiri", "CompositorService.isMango")):
-        return "isNiriOrMango"
-    if all(c in visible_raw for c in ("CompositorService.isNiri", "CompositorService.isUmbriel")):
-        return "isNiriOrUmbriel"
-    if all(c in visible_raw for c in ("CompositorService.isHyprland", "CompositorService.isUmbriel")):
-        return "isHyprlandOrUmbriel"
-    if "CompositorService.isUmbriel" in visible_raw:
-        return "isUmbriel"
-    if "CompositorService.isNiri" in visible_raw:
-        return "isNiri"
-    if "CompositorService.isHyprland" in visible_raw:
-        return "isHyprland"
-    if "CompositorService.isMango" in visible_raw:
-        return "isMango"
-    if "KeybindsService.available" in visible_raw:
-        return "keybindsAvailable"
-    if "MultimediaService.unavailable" in visible_raw:
-        return "soundsAvailable"
-    if "CupsService.cupsAvailable" in visible_raw:
-        return "cupsAvailable"
-    if "NetworkService.networkAvailable" in visible_raw:
-        return "networkAvailable"
-    if "DMSService.isConnected" in visible_raw:
-        return "dmsConnected"
-    if "SessionData.wallpaperFolders" in visible_raw:
-        return "wallpaperFoldersAdded"
-    if "Theme.matugenAvailable" in visible_raw:
-        return "matugenAvailable"
-    if "dock.config.enabled" in visible_raw:
-        return "dockEnabled"
-    if "selectedBarHasNotch" in visible_raw:
-        return "notchDisplay"
-    if "selectedIslandHasNotch" in visible_raw and '!== "below"' in visible_raw:
-        return "islandNotchWraps"
-    if "selectedIslandHasNotch" in visible_raw:
-        return "islandNotchDisplay"
-    if "selectedIslandDocked" in visible_raw or "!root.selectedIslandFree" in visible_raw:
-        return "islandDocked"
+    for texts, key in VISIBLE_WHEN:
+        if all(text in visible_raw for text in texts):
+            return key
     if "selectedIslandFree" in visible_raw and "!dankBarTab.selectedIslandFree" not in visible_raw:
         return "islandFree"
     if "!Theme.reduceMotion" in visible_raw:
@@ -614,132 +588,153 @@ def visibility_condition(visible_raw):
     return None
 
 
-def find_settings_components(content, filename, wrappers, tab_meta, hub_meta):
-    results = []
-    wrappers = {**wrappers, **local_components(content)}
-    file_tab_index = TAB_INDEX_MAP.get(filename, -1)
-    file_page = FILE_PAGE_MAP.get(filename)
+class Page(NamedTuple):
+    """What the rows of one settings file have in common."""
 
-    if file_tab_index == -1 and not file_page:
-        return results
+    filename: str
+    tab_index: int
+    hub_page: str | None
+    category: str
+    parent_label: str | None
+    condition: str | None
 
-    card_conditions = []
 
+def page_of(filename, tab_meta, hub_meta):
+    tab_index = TAB_INDEX_MAP.get(filename, -1)
+    hub_page = FILE_PAGE_MAP.get(filename)
+    if tab_index == -1 and not hub_page:
+        return None
+    meta = hub_meta.get(hub_page) if hub_page else None
+    return Page(filename, tab_index, hub_page, *(meta or tab_meta.get(tab_index, TAB_META_DEFAULT)))
+
+
+class Row:
+    """One component on a settings page. `defaults` are what its wrapper sets."""
+
+    def __init__(self, component, block, start, content, defaults):
+        self.component, self.block, self.defaults = component, block, defaults
+        self.start, self.end = start, content.index(block, start) + len(block)
+        self.own = own_scope(block)
+        self.visible = own_visible(content, start, self.own) or ""
+        self.own_condition = visibility_condition(self.visible)
+        key = (self.value("settingKey") or "").strip("\"'")
+        self.key = key if re.fullmatch(r"\w+", key) else None
+
+    def value(self, prop):
+        return extract_property(self.own, prop) or self.defaults.get(prop)
+
+    def label(self, page):
+        for raw in filter(None, (self.value("title"), self.value("text"))):
+            label = extract_i18n_string(raw)
+            if label:
+                return label
+        if self.component == "SettingsCard":
+            return CARD_LABELS.get(self.key) or page.category
+        return None
+
+    def icon(self):
+        icon = (self.value("iconName") or "").strip("\"'")
+        return None if icon.startswith("{") or "?" in icon else icon
+
+    def tags(self):
+        return extract_tags(extract_property(self.block, "tags") or self.defaults.get("tags") or "")
+
+    def description(self):
+        """The text, and what its placeholders stand for."""
+        raw = extract_property(self.own, "description") or extract_property(self.own, "summary")
+        raw = raw or self.defaults.get("description") or borrowed_description(self.block, self.key)
+        if not raw or is_status_notice(raw):
+            return None, []
+        return extract_i18n_string(raw), literal_args(raw)
+
+
+# Some pages show a row for a reason that its own binding does not name.
+ROW_CONDITIONS = {
+    ("WorkspacesTab.qml", "workspaceFollowFocus"): "workspaceFollowFocusCapable",
+    # Mango has no Popups row
+    ("CompositorAnimationsTab.qml", "compositorAnimationPopups"): "animationsPopupsCapable",
+}
+
+
+def fallback_condition(row, page):
+    """What a row without any other condition needs on these pages."""
+    if page.filename in BAR_TAB_FILES:
+        parts = {"frame": "frameEnabled", "island": "islandEnabled"}
+        return next((key for part, key in parts.items() if row.key.startswith(part)), None)
+    if page.filename == "DDotTab.qml" and row.key != "dotEnabled":
+        return "dotEnabled"
+    return None
+
+
+def page_condition(row, page):
+    """The condition that a row has by itself and by its page."""
+    special = ROW_CONDITIONS.get((page.filename, row.key))
+    if special and (row.visible or page.filename != "WorkspacesTab.qml"):
+        return special
+    return row.own_condition or page.condition or fallback_condition(row, page)
+
+
+def row_condition(row, page, card_conditions):
+    """The same with the card around the row. A card is remembered for its rows."""
+    condition = page_condition(row, page)
+    if row.component == "SettingsCard":
+        card_conditions.append((row.start, row.end, condition if row.visible else None))
+    if row.own_condition:
+        return condition
+    if row.component != "SettingsCard":
+        cards = (cond for start, end, cond in card_conditions if start < row.start < end)
+        condition = next(cards, None) or condition
+    if "!SettingsData.frameEnabled" in row.visible:
+        return "islandUnframed" if condition == "islandEnabled" else "frameDisabled"
+    return condition
+
+
+def row_entry(row, label, page, condition):
+    description, args = row.description()
+    page_phrase = PAGE_TAGS.get(page.hub_page, "")
+    tags = row.tags() + page_phrase.split() + sorted(alias_keywords(page_phrase))
+    said = apply_args(description, args) if description else description
+    entry = {
+        "section": row.key,
+        "label": label,
+        "tabIndex": page.tab_index,
+        "category": page.category,
+        "keywords": enrich_keywords(label, said, page.category, tags, page.parent_label),
+    }
+    more = {
+        "page": page.hub_page,
+        "parentLabel": page.parent_label,
+        "icon": row.icon(),
+        "description": description,
+        "descriptionArgs": None if None in args else args,
+        "conditionKey": condition,
+    }
+    return entry | {name: value for name, value in more.items() if value}
+
+
+def rows_in(content, wrappers):
+    """Each component that a search can find, by its kind and then by its place."""
     for component in SEARCHABLE_COMPONENTS + sorted(wrappers):
-        defaults = wrappers.get(component, {})
-        pattern = rf"\b{component}\s*\{{"
-        for match in re.finditer(pattern, content):
+        for match in re.finditer(r"\b" + component + r"\s*\{", content):
             block = parse_component_block(content, match.start(), component)
-            if not block:
-                continue
-            block_end = content.index(block, match.start()) + len(block)
+            if block:
+                yield Row(component, block, match.start(), content, wrappers.get(component, {}))
 
-            setting_key = extract_property(own_scope(block), "settingKey") or defaults.get("settingKey")
-            if setting_key:
-                setting_key = setting_key.strip("\"'")
 
-            if not setting_key or not re.fullmatch(r"\w+", setting_key):
-                # An unindexed card still hides its rows
-                if component == "SettingsCard":
-                    visible_raw = own_visible(content, match.start(), own_scope(block))
-                    card_conditions.append((match.start(), block_end, visibility_condition(visible_raw) if visible_raw else None))
-                continue
-
-            tab_index = file_tab_index
-
-            own = own_scope(block)
-            title_raw = extract_property(own, "title") or defaults.get("title")
-            text_raw = extract_property(own, "text") or defaults.get("text")
-            label = None
-            if title_raw:
-                label = extract_i18n_string(title_raw)
-            if not label and text_raw:
-                label = extract_i18n_string(text_raw)
-            if not label and component == "SettingsCard":
-                label = CARD_LABELS.get(setting_key)
-            if not label and component == "SettingsCard":
-                page_label = hub_meta.get(file_page) if file_page else tab_meta.get(file_tab_index, TAB_META_DEFAULT)
-                label = page_label[0]
-
-            if not label:
-                continue
-
-            icon_raw = extract_property(own, "iconName") or defaults.get("iconName")
-            icon = None
-            if icon_raw:
-                icon = icon_raw.strip("\"'")
-                if icon.startswith("{") or "?" in icon:
-                    icon = None
-
-            tags_raw = extract_property(block, "tags") or defaults.get("tags")
-            tags = []
-            if tags_raw:
-                tags = extract_tags(tags_raw)
-
-            desc_raw = extract_property(own, "description") or extract_property(own, "summary") or defaults.get("description") or borrowed_description(block, setting_key)
-            description = None
-            description_args = []
-            if desc_raw and not is_status_notice(desc_raw):
-                description = extract_i18n_string(desc_raw)
-                description_args = literal_args(desc_raw)
-
-            visible_raw = own_visible(content, match.start(), own)
-            page_meta = hub_meta.get(file_page) if file_page else None
-            page_condition = page_meta[2] if page_meta else tab_meta.get(tab_index, TAB_META_DEFAULT)[2]
-            own_condition = visibility_condition(visible_raw) if visible_raw else None
-            condition_key = page_condition
-            if visible_raw:
-                if filename == "WorkspacesTab.qml" and setting_key == "workspaceFollowFocus":
-                    condition_key = "workspaceFollowFocusCapable"
-                else:
-                    condition_key = own_condition or condition_key
-            if filename in BAR_TAB_FILES and not condition_key:
-                if setting_key.startswith("frame"):
-                    condition_key = "frameEnabled"
-                elif setting_key.startswith("island"):
-                    condition_key = "islandEnabled"
-            # Mango has no Popups row
-            if filename == "CompositorAnimationsTab.qml" and setting_key == "compositorAnimationPopups":
-                condition_key = "animationsPopupsCapable"
-            if filename == "DDotTab.qml" and not condition_key and setting_key != "dotEnabled":
-                condition_key = "dotEnabled"
-            if component == "SettingsCard":
-                card_conditions.append((match.start(), block_end, condition_key if visible_raw else None))
-            elif not own_condition:
-                card_condition = next((cond for start, end, cond in card_conditions if start < match.start() < end), None)
-                if card_condition:
-                    condition_key = card_condition
-            if not own_condition and "!SettingsData.frameEnabled" in (visible_raw or ""):
-                condition_key = "islandUnframed" if condition_key == "islandEnabled" else "frameDisabled"
-
-            category, parent_label, _ = page_meta if page_meta else tab_meta.get(tab_index, TAB_META_DEFAULT)
-            page_phrase = PAGE_TAGS.get(file_page, "")
-            page_tags = page_phrase.split() + sorted(alias_keywords(page_phrase))
-            enriched_keywords = enrich_keywords(label, apply_args(description, description_args) if description else description, category, tags + page_tags, parent_label)
-
-            entry = {
-                "section": setting_key,
-                "label": label,
-                "tabIndex": tab_index,
-                "category": category,
-                "keywords": enriched_keywords,
-            }
-
-            if file_page:
-                entry["page"] = file_page
-            if parent_label:
-                entry["parentLabel"] = parent_label
-            if icon:
-                entry["icon"] = icon
-            if description:
-                entry["description"] = description
-            if description_args and None not in description_args:
-                entry["descriptionArgs"] = description_args
-            if condition_key:
-                entry["conditionKey"] = condition_key
-
-            results.append(entry)
-
+def find_settings_components(content, filename, wrappers, tab_meta, hub_meta):
+    page = page_of(filename, tab_meta, hub_meta)
+    if not page:
+        return []
+    results, card_conditions = [], []
+    for row in rows_in(content, {**wrappers, **local_components(content)}):
+        if not row.key:
+            # An unindexed card still hides its rows
+            if row.component == "SettingsCard":
+                card_conditions.append((row.start, row.end, row.own_condition))
+            continue
+        label = row.label(page)
+        if label:
+            results.append(row_entry(row, label, page, row_condition(row, page, card_conditions)))
     return results
 
 
@@ -856,33 +851,70 @@ def build_hub_meta(hubs):
     return {hub["id"]: (hub["label"], None, hub["conditionKey"]) for hub in hubs}
 
 
+def is_searchable(entry):
+    return '"searchable": false' not in entry["own"]
+
+
+def with_details(entry, source, **more):
+    """`entry` with those of its optional members that have a value."""
+    details = {**more, "description": source["hint"], "conditionKey": source["conditionKey"]}
+    return entry | {name: value for name, value in details.items() if value}
+
+
+def hub_keywords(hub):
+    # Connection-editor pages may not exist at runtime, so they don't feed the hub's keywords.
+    child_labels = [
+        child["label"] for child in hub["children"]
+        if child["label"] and child["conditionKey"] != "connectionEditorAvailable" and is_searchable(child)
+    ]
+    keywords = set(enrich_keywords(hub["label"], " ".join(child_labels + [hub["hint"] or ""]), hub["label"], []))
+    for child_label in child_labels:
+        keywords |= long_words(child_label.lower(), r"\s\-_&/", 3)
+    return sorted(k for k in keywords if k not in STOPWORDS)
+
+
 def generate_hub_entries(hubs):
-    entries = []
-    for hub in hubs:
-        # Connection-editor pages may not exist at runtime, so they don't feed the hub's keywords.
-        child_labels = [
-            child["label"]
-            for child in hub["children"]
-            if child["label"] and child["conditionKey"] != "connectionEditorAvailable" and '"searchable": false' not in child["own"]
-        ]
-        keywords = set(enrich_keywords(hub["label"], " ".join(child_labels + [hub["hint"] or ""]), hub["label"], []))
-        for child_label in child_labels:
-            keywords.update(w for w in re.split(r"[\s\-_&/]+", child_label.lower()) if len(w) > 2)
-        entry = {
-            "section": f"_hub_{hub['id']}",
-            "label": hub["label"],
-            "tabIndex": hub["tabIndex"] if hub["tabIndex"] is not None else -1,
-            "page": hub["id"],
-            "category": hub["label"],
-            "keywords": sorted(k for k in keywords if k not in STOPWORDS),
-            "icon": hub["icon"],
-        }
-        if hub["hint"]:
-            entry["description"] = hub["hint"]
-        if hub["conditionKey"]:
-            entry["conditionKey"] = hub["conditionKey"]
-        entries.append(entry)
-    return entries
+    return [
+        with_details(
+            {
+                "section": f"_hub_{hub['id']}",
+                "label": hub["label"],
+                "tabIndex": hub["tabIndex"] if hub["tabIndex"] is not None else -1,
+                "page": hub["id"],
+                "category": hub["label"],
+                "keywords": hub_keywords(hub),
+                "icon": hub["icon"],
+            },
+            hub,
+        )
+        for hub in hubs
+    ]
+
+
+def has_tab_entry(leaf):
+    if leaf["children"] or leaf["dynamicTitle"] or leaf["tabIndex"] in UNSEARCHABLE_TABS:
+        return False
+    return bool(leaf["label"] or leaf["runtimeLabel"]) and is_searchable(leaf)
+
+
+def tab_entry(leaf, label):
+    category, parent_label = leaf_category(leaf)
+    entry = {
+        "section": f"_tab_{leaf['tabIndex']}",
+        "label": label,
+        "tabIndex": leaf["tabIndex"],
+        "category": category,
+        "keywords": enrich_keywords(leaf["label"] or "", leaf["hint"], category, [], parent_label),
+        "icon": leaf["icon"],
+    }
+    entry = with_details(entry, leaf, parentLabel=parent_label)
+    return entry | {"runtimeType": "pageLabel"} if leaf["runtimeLabel"] else entry
+
+
+def tab_label(leaf, label_counts):
+    """The label, with its parent when another page has the same one."""
+    label, parent_label = leaf["label"] or "", leaf["parentLabel"]
+    return f"{parent_label}: {label}" if label_counts[label] > 1 and parent_label else label
 
 
 def generate_tab_entries(leaves, settings_entries):
@@ -891,122 +923,71 @@ def generate_tab_entries(leaves, settings_entries):
         for entry in settings_entries
         if not str(entry["section"]).startswith("_tab_")
     }
-    label_counts = Counter(leaf["label"] for leaf in leaves if leaf["label"] and '"searchable": false' not in leaf["own"])
+    label_counts = Counter(leaf["label"] for leaf in leaves if leaf["label"] and is_searchable(leaf))
 
-    entries = []
-    for leaf in leaves:
-        base_label = leaf["label"] or ""
-        if leaf["children"] or leaf["dynamicTitle"] or not (base_label or leaf["runtimeLabel"]) or leaf["tabIndex"] in UNSEARCHABLE_TABS:
-            continue
-        if '"searchable": false' in leaf["own"]:
-            continue
-        label = (
-            f"{leaf['parentLabel']}: {base_label}"
-            if label_counts[base_label] > 1 and leaf["parentLabel"]
-            else base_label
-        )
-        if (leaf["tabIndex"], label) in highlightable_labels:
-            continue
-
-        category, parent_label = leaf_category(leaf)
-        entry = {
-            "section": f"_tab_{leaf['tabIndex']}",
-            "label": label,
-            "tabIndex": leaf["tabIndex"],
-            "category": category,
-            "keywords": enrich_keywords(base_label, leaf["hint"], category, [], parent_label),
-            "icon": leaf["icon"],
-        }
-        if parent_label:
-            entry["parentLabel"] = parent_label
-        if leaf["hint"]:
-            entry["description"] = leaf["hint"]
-        if leaf["conditionKey"]:
-            entry["conditionKey"] = leaf["conditionKey"]
-        if leaf["runtimeLabel"]:
-            entry["runtimeType"] = "pageLabel"
-        entries.append(entry)
-
-    return entries
+    entries = [tab_entry(leaf, tab_label(leaf, label_counts)) for leaf in leaves if has_tab_entry(leaf)]
+    return [entry for entry in entries if (entry["tabIndex"], entry["label"]) not in highlightable_labels]
 
 
-def extract_settings_index(root_dir, tab_meta, hub_meta):
+def window_rules_entry(tab_meta):
+    category, parent_label, _ = tab_meta.get(38, TAB_META_DEFAULT)
+    label, description, tags = "Window Rules", "Define compositor rules for window behavior", ["matching", "floating", "fullscreen", "opacity"]
+    return {
+        "section": "windowRules",
+        "label": label,
+        "tabIndex": 38,
+        "category": category,
+        "parentLabel": parent_label,
+        "keywords": enrich_keywords(label, description, category, tags, parent_label),
+        "icon": "select_window",
+        "description": description,
+        "conditionKey": "windowRulesCapable",
+    }
+
+
+def island_widgets_entry():
+    """The island bar's widget list is a section on the Bar widgets page, not a card."""
+    label, category = "Island widgets", "Bar widgets"
+    tags = ["home", "compact", "layout", "groups", "order", "activities", "media", "launcher", "weather", "battery", "volume", "brightness", "notifications", "clock"]
+    return {
+        "section": "islandHomeLayout",
+        "label": label,
+        "tabIndex": 22,
+        "category": category,
+        "keywords": enrich_keywords(label, "", category, tags),
+        "icon": "view_in_ar",
+        "conditionKey": "islandEnabled",
+    }
+
+
+def with_condition(entry, condition_key):
+    kept = {name: value for name, value in entry.items() if name != "conditionKey"}
+    return kept | {"conditionKey": condition_key} if condition_key else kept
+
+
+def page_entries(root_dir, tab_meta, hub_meta):
+    """The entries of every page, and then of the files that are parts of a page."""
     settings_dir = Path(root_dir) / "Modules" / "Settings"
     wrappers = load_wrapper_components(root_dir)
-    all_entries = []
-    seen_keys = set()
-
     for qml_file in sorted(settings_dir.glob("*.qml")):
-        if qml_file.name not in TAB_INDEX_MAP and qml_file.name not in FILE_PAGE_MAP:
-            continue
-
-        with open(qml_file, "r", encoding="utf-8") as f:
-            content = inline_shared_cards(root_dir, f.read())
-
-        entries = find_settings_components(content, qml_file.name, wrappers, tab_meta, hub_meta)
-        for entry in entries:
-            key = entry["section"]
-            if key not in seen_keys:
-                seen_keys.add(key)
-                all_entries.append(entry)
+        if qml_file.name in TAB_INDEX_MAP or qml_file.name in FILE_PAGE_MAP:
+            content = inline_shared_cards(root_dir, qml_file.read_text(encoding="utf-8"))
+            yield from find_settings_components(content, qml_file.name, wrappers, tab_meta, hub_meta)
 
     for part_file, (host_file, condition_key) in PAGE_PART_FILES.items():
         content = (settings_dir / part_file).read_text(encoding="utf-8")
         for entry in find_settings_components(content, host_file, wrappers, tab_meta, hub_meta):
-            if entry["section"] in seen_keys:
-                continue
-            seen_keys.add(entry["section"])
-            entry.pop("conditionKey", None)
-            if condition_key:
-                entry["conditionKey"] = condition_key
-            all_entries.append(entry)
+            yield with_condition(entry, condition_key)
 
-    if "windowRules" not in seen_keys:
-        category, parent_label, _ = tab_meta.get(38, TAB_META_DEFAULT)
-        all_entries.append(
-            {
-                "section": "windowRules",
-                "label": "Window Rules",
-                "tabIndex": 38,
-                "category": category,
-                "parentLabel": parent_label,
-                "keywords": enrich_keywords(
-                    "Window Rules",
-                    "Define compositor rules for window behavior",
-                    category,
-                    ["matching", "floating", "fullscreen", "opacity"],
-                    parent_label,
-                ),
-                "icon": "select_window",
-                "description": "Define compositor rules for window behavior",
-                "conditionKey": "windowRulesCapable",
-            }
-        )
 
-    # The island bar's widget list is a section on the Bar widgets page, not a card.
-    if "islandHomeLayout" not in seen_keys:
-        all_entries.append(
-            {
-                "section": "islandHomeLayout",
-                "label": "Island widgets",
-                "tabIndex": 22,
-                "category": "Bar widgets",
-                "keywords": enrich_keywords(
-                    "Island widgets",
-                    "",
-                    "Bar widgets",
-                    ["home", "compact", "layout", "groups", "order", "activities", "media", "launcher", "weather", "battery", "volume", "brightness", "notifications", "clock"],
-                ),
-                "icon": "view_in_ar",
-                "conditionKey": "islandEnabled",
-            }
-        )
-
-    for entry in all_entries:
-        if entry.get("parentLabel") is None:
-            entry.pop("parentLabel", None)
-
-    return all_entries
+def extract_settings_index(root_dir, tab_meta, hub_meta):
+    entries = {}
+    for entry in (*page_entries(root_dir, tab_meta, hub_meta), window_rules_entry(tab_meta), island_widgets_entry()):
+        entries.setdefault(entry["section"], entry)
+    return [
+        {name: value for name, value in entry.items() if (name, value) != ("parentLabel", None)}
+        for entry in entries.values()
+    ]
 
 
 OPTION_LABEL_PATTERN = re.compile(r'\b(?:text|title):\s*I18n\.tr\("((?:[^"\\]|\\.)*)"')
@@ -1053,71 +1034,90 @@ def extract_bar_widget_option_labels(root_dir):
     return entries
 
 
-def validate(all_entries, leaves, hubs, sidebar_file, root_dir):
-    errors = []
-    settings_dir = root_dir / "Modules" / "Settings"
+def repeated(names):
+    return [(name, count) for name, count in Counter(names).items() if count > 1]
+
+
+def page_ids(leaves, hubs):
+    for hub in hubs:
+        yield hub["id"]
+        aliases = re.search(r'"aliases"\s*:\s*\[([^\]]*)\]', hub["own"])
+        yield from re.findall(r'"([^"]+)"', aliases[1] if aliases else "")
+    yield from (leaf["id"] for leaf in leaves if not leaf["children"])
+
+
+def page_errors(leaves, hubs, settings_dir):
     hub_ids = {hub["id"] for hub in hubs}
     for hub in hubs:
         header = string_prop(hub["own"], "hubHeader")
         if header and not (settings_dir / f"{header}.qml").exists():
-            errors.append(f"{hub['id']}: hubHeader '{header}' has no Modules/Settings/{header}.qml")
-    for page in FILE_PAGE_MAP.values():
-        if page not in hub_ids:
-            errors.append(f"FILE_PAGE_MAP page '{page}' is not a hub")
-    seen_ids = Counter()
-    for hub in hubs:
-        seen_ids[hub["id"]] += 1
-        for alias in re.findall(r'"([^"]+)"', (re.search(r'"aliases"\s*:\s*\[([^\]]*)\]', hub["own"]) or [None, ""])[1]):
-            seen_ids[alias] += 1
-    for leaf in leaves:
-        if leaf["children"]:
-            continue
-        seen_ids[leaf["id"]] += 1
-    for page_id, count in seen_ids.items():
-        if count > 1:
-            errors.append(f"page id '{page_id}' is declared {count} times")
-    for tab_index, count in Counter(leaf["tabIndex"] for leaf in leaves).items():
-        if count > 1:
-            errors.append(f"tabIndex {tab_index} is used by {count} pages")
-    for tab_file in sorted(settings_dir.glob("*Tab.qml")):
+            yield f"{hub['id']}: hubHeader '{header}' has no Modules/Settings/{header}.qml"
+    for page in set(FILE_PAGE_MAP.values()) - hub_ids:
+        yield f"FILE_PAGE_MAP page '{page}' is not a hub"
+    for page_id, count in repeated(page_ids(leaves, hubs)):
+        yield f"page id '{page_id}' is declared {count} times"
+    for tab_index, count in repeated(leaf["tabIndex"] for leaf in leaves):
+        yield f"tabIndex {tab_index} is used by {count} pages"
+
+
+def tab_errors(leaves, settings_dir):
+    for tab_file in settings_dir.glob("*Tab.qml"):
         if tab_file.name not in TAB_INDEX_MAP and tab_file.name not in FILE_PAGE_MAP:
-            errors.append(f"{tab_file.name} missing from TAB_INDEX_MAP")
-
-    with open(sidebar_file, "r", encoding="utf-8") as f:
-        sidebar_content = f.read()
-    sidebar_tabs = {leaf["tabIndex"] for leaf in leaves}
+            yield f"{tab_file.name} missing from TAB_INDEX_MAP"
     file_backed_tabs = {leaf["tabIndex"] for leaf in leaves if not leaf["children"]}
-    mapped_tabs = set(TAB_INDEX_MAP.values()) | TAB_INDEX_ALIASES
-    for tab_index in sorted(file_backed_tabs - mapped_tabs):
-        errors.append(f"tabIndex {tab_index} in sidebar has no file in TAB_INDEX_MAP")
-    with open(Path(__file__).parent / "en.json", "r", encoding="utf-8") as f:
-        catalog_terms = {entry["term"] for entry in json.load(f)}
-    known_labels = catalog_terms | set(re.findall(r'I18n\.tr\("([^"]+)"', sidebar_content))
-    service_file = root_dir / "Services" / "SettingsSearchService.qml"
-    with open(service_file, "r", encoding="utf-8") as f:
-        condition_keys = set(re.findall(r'"(\w+)":\s*\(\)\s*=>', f.read()))
+    for tab_index in file_backed_tabs - set(TAB_INDEX_MAP.values()) - TAB_INDEX_ALIASES:
+        yield f"tabIndex {tab_index} in sidebar has no file in TAB_INDEX_MAP"
 
-    for entry in all_entries:
-        page = entry.get("page")
-        if page and page not in hub_ids:
-            errors.append(f"{entry['section']}: page '{page}' is not a hub")
-        if entry["tabIndex"] == -1 and not page:
-            errors.append(f"{entry['section']}: tabIndex -1 without a page")
-        if entry["tabIndex"] != -1 and entry["tabIndex"] not in sidebar_tabs:
-            errors.append(f"{entry['section']}: tabIndex {entry['tabIndex']} not in sidebar")
-        for field in ("category", "parentLabel"):
-            value = entry.get(field)
-            if value and value not in known_labels:
-                errors.append(f"{entry['section']}: {field} '{value}' is not a catalog term")
-        cond = entry.get("conditionKey")
-        if cond and cond not in condition_keys:
-            errors.append(f"{entry['section']}: unknown conditionKey '{cond}'")
 
-    if not errors:
-        return
-    for error in sorted(set(errors)):
+class Known(NamedTuple):
+    """What an entry may name."""
+
+    hub_ids: set
+    tabs: set
+    labels: set
+    conditions: set
+
+
+def known_names(leaves, hubs, sidebar_file, root_dir):
+    catalog = json.loads((Path(__file__).parent / "en.json").read_text(encoding="utf-8"))
+    sidebar = Path(sidebar_file).read_text(encoding="utf-8")
+    service = (root_dir / "Services" / "SettingsSearchService.qml").read_text(encoding="utf-8")
+    return Known(
+        {hub["id"] for hub in hubs},
+        {leaf["tabIndex"] for leaf in leaves},
+        {entry["term"] for entry in catalog} | set(re.findall(r'I18n\.tr\("([^"]+)"', sidebar)),
+        set(re.findall(r'"(\w+)":\s*\(\)\s*=>', service)),
+    )
+
+
+def place_errors(page, tab_index, known):
+    if page and page not in known.hub_ids:
+        yield f"page '{page}' is not a hub"
+    if tab_index == -1 and not page:
+        yield "tabIndex -1 without a page"
+    if tab_index != -1 and tab_index not in known.tabs:
+        yield f"tabIndex {tab_index} not in sidebar"
+
+
+def entry_errors(entry, known):
+    yield from place_errors(entry.get("page"), entry["tabIndex"], known)
+    for field in ("category", "parentLabel"):
+        value = entry.get(field)
+        if value and value not in known.labels:
+            yield f"{field} '{value}' is not a catalog term"
+    cond = entry.get("conditionKey")
+    if cond and cond not in known.conditions:
+        yield f"unknown conditionKey '{cond}'"
+
+
+def validate(all_entries, leaves, hubs, sidebar_file, root_dir):
+    settings_dir, known = root_dir / "Modules" / "Settings", known_names(leaves, hubs, sidebar_file, root_dir)
+    errors = {*page_errors(leaves, hubs, settings_dir), *tab_errors(leaves, settings_dir)}
+    errors.update(f"{entry['section']}: {error}" for entry in all_entries for error in entry_errors(entry, known))
+    for error in sorted(errors):
         print(f"error: {error}", file=sys.stderr)
-    sys.exit(1)
+    if errors:
+        sys.exit(1)
 
 
 def main():

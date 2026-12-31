@@ -318,22 +318,24 @@ def download_translations(api_token, project_id, owners):
         warn(f"POEditor holds terms for plugins with no checkout, left untouched: {', '.join(sorted(unknown))}")
     return changed, seed
 
+def translation_entries(values):
+    return [
+        {'term': term, 'context': f"{plugin_id}:{context}", 'definition': value}
+        for (plugin_id, context, term), value in sorted(values.items())
+    ]
+
+def upload_missing_translations(api_token, project_id, po_lang, entries):
+    return poeditor_upload({
+        'api_token': api_token, 'id': project_id, 'updating': 'translations',
+        'language': po_lang, 'overwrite': '0', 'fuzzy_trigger': '0'
+    }, entries, LANGUAGES[po_lang], required=False)
+
 def seed_plugin_translations(api_token, project_id, seed):
     seeded = {}
     for po_lang, values in sorted(seed.items()):
-        entries = [
-            {'term': term, 'context': f"{plugin_id}:{context}", 'definition': value}
-            for (plugin_id, context, term), value in sorted(values.items())
-        ]
+        entries = translation_entries(values)
         info(f"Seeding {len(entries)} plugin-authored translations into POEditor ({po_lang})...")
-        result = poeditor_upload({
-            'api_token': api_token,
-            'id': project_id,
-            'updating': 'translations',
-            'language': po_lang,
-            'overwrite': '0',
-            'fuzzy_trigger': '0'
-        }, entries, LANGUAGES[po_lang], required=False)
+        result = upload_missing_translations(api_token, project_id, po_lang, entries)
         if not result:
             continue
         translations = result.get('translations', {})
@@ -460,6 +462,21 @@ def plugin_keys(plugin_id, checkout):
         error(f"{checkout.name} has no I18n.trFor(\"{plugin_id}\", ...) calls")
     return entries, [(split_plugin_context(e['context'])[1], e['term']) for e in entries]
 
+def merge_translations(from_main, plugins, filename):
+    merged = {}
+    main_hits = 0
+    for plugin_id, (checkout, keys) in plugins.items():
+        from_repo = checkout_translations(checkout, filename)
+        for context, term in keys:
+            value = from_main.get((context, term))
+            if value:
+                main_hits += 1
+            else:
+                value = from_repo.get(context, {}).get(term, "")
+            if value:
+                merged[(plugin_id, context, term)] = value
+    return merged, main_hits
+
 def cmd_migrate(plugin_ids, flags):
     api_token = required_setting('POEDITOR_API_TOKEN')
     main_id = required_setting('POEDITOR_PROJECT_ID')
@@ -483,33 +500,11 @@ def cmd_migrate(plugin_ids, flags):
     print(f"{'lang':<8} {'merged':>6} {'main':>6} {'repo':>6}")
     for po_lang, filename in LANGUAGES.items():
         from_main = translation_index(list_terms(api_token, main_id, po_lang))
-        merged = {}
-        main_hits = 0
-        for plugin_id, (checkout, keys) in plugins.items():
-            from_repo = checkout_translations(checkout, filename)
-            for context, term in keys:
-                value = from_main.get((context, term))
-                if value:
-                    main_hits += 1
-                else:
-                    value = from_repo.get(context, {}).get(term, "")
-                if value:
-                    merged[(plugin_id, context, term)] = value
+        merged, main_hits = merge_translations(from_main, plugins, filename)
         print(f"{po_lang:<8} {len(merged):>6} {main_hits:>6} {len(merged) - main_hits:>6}")
         if dry_run or not merged:
             continue
-        payload = [
-            {'term': term, 'context': f"{plugin_id}:{context}", 'definition': value}
-            for (plugin_id, context, term), value in sorted(merged.items())
-        ]
-        result = poeditor_upload({
-            'api_token': api_token,
-            'id': project_id,
-            'updating': 'translations',
-            'language': po_lang,
-            'overwrite': '0',
-            'fuzzy_trigger': '0'
-        }, payload, filename, required=False)
+        result = upload_missing_translations(api_token, project_id, po_lang, translation_entries(merged))
         if result:
             translations = result.get('translations', {})
             info(f"  {po_lang}: {translations.get('added', 0)} added, {translations.get('updated', 0)} updated")
@@ -528,40 +523,17 @@ def head_en_json():
         error("Cannot read translations/en.json from git HEAD")
     return json.loads(result.stdout)
 
-def cmd_purge_main(plugin_ids, flags):
-    api_token = required_setting('POEDITOR_API_TOKEN')
-    main_id = required_setting('POEDITOR_PROJECT_ID')
-    project_id = required_setting('POEDITOR_PLUGINS_PROJECT_ID')
-    dry_run = '--dry-run' in flags
-    confirmed = '--yes' in flags
-
-    update_plugin_checkouts()
-    owners = {}
-    current = {}
-    for plugin_id in plugin_ids:
-        checkout = find_checkout(plugin_id)
-        _, keys = plugin_keys(plugin_id, checkout)
-        owners[f"plugin-{plugin_id.lower()}"] = plugin_id
-        current[plugin_id] = set(keys)
-
+def purge_candidates(owners):
     shared = entry_keys(load_common_entries())
     candidates = {}
     for entry in head_en_json():
         tags = entry.get('tags') or []
-        if not tags or not set(tags) <= set(owners):
-            continue
         key = (entry['context'] or entry['term'], entry['term'])
-        if key in shared:
-            continue
-        candidates[key] = [owners[tag] for tag in tags]
-    if not candidates:
-        error(f"No terms in the committed en.json are used only by {', '.join(plugin_ids)}; nothing to purge")
-    info(f"{len(candidates)} terms in the committed en.json are used only by these plugins")
+        if tags and set(tags) <= set(owners) and key not in shared:
+            candidates[key] = [owners[tag] for tag in tags]
+    return candidates
 
-    main_keys = entry_keys(list_terms(api_token, main_id))
-    candidates = {key: ids for key, ids in candidates.items() if key in main_keys}
-    info(f"{len(candidates)} of them exist in the main project")
-
+def split_by_use(candidates, current):
     users = {key: [pid for pid in ids if key in current[pid]] for key, ids in candidates.items()}
     dead = sorted(key for key, ids in users.items() if not ids)
     live = {key: ids for key, ids in users.items() if ids}
@@ -570,17 +542,19 @@ def cmd_purge_main(plugin_ids, flags):
         print(f"  dead: {context}")
     if len(dead) > 15:
         print(f"  ... and {len(dead) - 15} more")
+    return live, dead
 
-    plugin_keys_remote = entry_keys(list_terms(api_token, project_id))
+def require_migrated_terms(live, remote_keys):
     missing = [
         (key, pid) for key, ids in live.items() for pid in ids
-        if (f"{pid}:{key[0]}", key[1]) not in plugin_keys_remote
+        if (f"{pid}:{key[0]}", key[1]) not in remote_keys
     ]
     if missing:
         for (context, term), pid in missing[:15]:
             print(f"  missing in DankPlugins: {pid}:{context}")
         error(f"{len(missing)} plugin terms are not in DankPlugins yet; run 'migrate' first")
 
+def require_migrated_translations(api_token, main_id, project_id, live):
     print(f"{'lang':<8} {'main':>6} {'plugins':>8} {'lost':>6}")
     lost_any = False
     for po_lang in LANGUAGES:
@@ -596,13 +570,7 @@ def cmd_purge_main(plugin_ids, flags):
     if lost_any:
         error("Some main translations are missing in DankPlugins; run 'migrate' again before purging")
 
-    doomed = sorted(set(live) | set(dead))
-    if dry_run:
-        info(f"Dry run: nothing deleted. {len(doomed)} terms would go.")
-        return
-    if not confirmed:
-        error(f"Re-run with --yes to delete these {len(doomed)} terms from the main project")
-
+def delete_terms(api_token, main_id, doomed):
     deleted = 0
     for start in range(0, len(doomed), DELETE_BATCH):
         batch = [{'term': term, 'context': context} for context, term in doomed[start:start + DELETE_BATCH]]
@@ -610,33 +578,65 @@ def cmd_purge_main(plugin_ids, flags):
         if resp.get('response', {}).get('status') != 'success':
             error(f"terms/delete failed after {deleted} deletions: {resp}")
         deleted += resp.get('result', {}).get('terms', {}).get('deleted', 0)
+    return deleted
+
+def cmd_purge_main(plugin_ids, flags):
+    api_token = required_setting('POEDITOR_API_TOKEN')
+    main_id = required_setting('POEDITOR_PROJECT_ID')
+    project_id = required_setting('POEDITOR_PLUGINS_PROJECT_ID')
+
+    update_plugin_checkouts()
+    owners, current = {}, {}
+    for plugin_id in plugin_ids:
+        checkout = find_checkout(plugin_id)
+        _, keys = plugin_keys(plugin_id, checkout)
+        owners[f"plugin-{plugin_id.lower()}"] = plugin_id
+        current[plugin_id] = set(keys)
+
+    candidates = purge_candidates(owners)
+    if not candidates:
+        error(f"No terms in the committed en.json are used only by {', '.join(plugin_ids)}; nothing to purge")
+    info(f"{len(candidates)} terms in the committed en.json are used only by these plugins")
+
+    main_keys = entry_keys(list_terms(api_token, main_id))
+    candidates = {key: ids for key, ids in candidates.items() if key in main_keys}
+    info(f"{len(candidates)} of them exist in the main project")
+
+    live, dead = split_by_use(candidates, current)
+    require_migrated_terms(live, entry_keys(list_terms(api_token, project_id)))
+    require_migrated_translations(api_token, main_id, project_id, live)
+
+    doomed = sorted(set(live) | set(dead))
+    if '--dry-run' in flags:
+        info(f"Dry run: nothing deleted. {len(doomed)} terms would go.")
+        return
+    if '--yes' not in flags:
+        error(f"Re-run with --yes to delete these {len(doomed)} terms from the main project")
+
+    deleted = delete_terms(api_token, main_id, doomed)
     success(f"Deleted {deleted} terms from the main project. Run 'i18nsync.py sync' to refresh en.json and poexports.")
+
+COMMANDS = {
+    'sync': lambda _, flags: cmd_sync(flags),
+    'check': lambda *_: cmd_check(),
+    'pr': lambda *_: report_pending_prs(True),
+    'migrate': cmd_migrate,
+    'purge-main': cmd_purge_main,
+}
 
 def main():
     usage = "Usage: i18nsync_plugins.py sync [--prune] [--no-pr] [--seed] [--dry-run] | check | pr | migrate <pluginId>... [--dry-run] | purge-main <pluginId>... [--dry-run] [--yes]"
     if len(sys.argv) < 2:
         error(usage)
-    command = sys.argv[1]
-    args = sys.argv[2:]
+    command, args = sys.argv[1], sys.argv[2:]
     flags = [a for a in args if a.startswith('--')]
-    positional = [pid for a in args if not a.startswith('--') for pid in a.split()]
+    plugin_ids = [pid for a in args if not a.startswith('--') for pid in a.split()]
 
-    if command == 'sync':
-        cmd_sync(flags)
-    elif command == 'check':
-        cmd_check()
-    elif command == 'pr':
-        report_pending_prs(True)
-    elif command == 'migrate':
-        if not positional:
-            error(usage)
-        cmd_migrate(positional, flags)
-    elif command == 'purge-main':
-        if not positional:
-            error(usage)
-        cmd_purge_main(positional, flags)
-    else:
+    if command not in COMMANDS:
         error(f"Unknown command: {command}")
+    if command in ('migrate', 'purge-main') and not plugin_ids:
+        error(usage)
+    COMMANDS[command](plugin_ids, flags)
 
 if __name__ == '__main__':
     main()

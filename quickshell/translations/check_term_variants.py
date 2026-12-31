@@ -33,10 +33,8 @@ ALLOWED = [
 
 
 def normalize(term):
-    t = term.replace("…", "...")
-    ellipsis = t.rstrip().endswith("...")
-    t = t.lower().rstrip(".:?! ")
-    return t + "..." if ellipsis else t
+    t = term.replace("…", "...").lower().rstrip(".:?! ")
+    return t + "..." if has_ellipsis(term) else t
 
 
 def owned_occurrences(data):
@@ -44,41 +42,49 @@ def owned_occurrences(data):
             if not occ["file"].startswith(EXTERNAL_PLUGIN_PREFIX)]
 
 
-def main():
-    extracted = extract_qstr_strings(ROOT_DIR)
-    translations = {}
-    for term, data in extracted.items():
-        occurrences = owned_occurrences(data)
-        if occurrences:
-            translations[term] = occurrences
+def has_ellipsis(term):
+    return term.replace("…", "...").rstrip().endswith("...")
 
+
+def owned_terms():
+    """Each term that this repo uses, with the places."""
+    owned = {term: owned_occurrences(data) for term, data in extract_qstr_strings(ROOT_DIR).items()}
+    return {term: occurrences for term, occurrences in owned.items() if occurrences}
+
+
+def near_variants(terms):
     groups = defaultdict(set)
-    for term in translations:
+    for term in terms:
         groups[normalize(term)].add(term)
 
     failures = []
     for variants in groups.values():
-        if len(variants) < 2 or any(variants == a for a in ALLOWED):
+        if variants in ALLOWED:
             continue
         # term vs term+"..." is allowed; flag only same-ellipsis-class variants
-        plain = {v for v in variants if not v.replace("…", "...").rstrip().endswith("...")}
-        dotted = variants - plain
-        for cls in (plain, dotted):
-            if len(cls) > 1:
-                failures.append(sorted(cls))
+        dotted = {v for v in variants if has_ellipsis(v)}
+        failures += [sorted(cls) for cls in (variants - dotted, dotted) if len(cls) > 1]
+    return sorted(failures)
 
-    if not failures:
-        print(f"No term variants ({len(translations)} terms checked)")
-        return 0
 
+def report(failures, translations):
     print("Near-variant terms found - reuse one exact term (or add to ALLOWED "
           "in check_term_variants.py if genuinely intentional):", file=sys.stderr)
-    for variants in sorted(failures):
+    for variants in failures:
         print(f"  {variants}", file=sys.stderr)
         for v in variants:
             for occ in translations[v][:3]:
                 print(f"      {v!r}: {occ['file']}:{occ['line']}", file=sys.stderr)
-    return 1
+
+
+def main():
+    translations = owned_terms()
+    failures = near_variants(translations)
+    if failures:
+        report(failures, translations)
+        return 1
+    print(f"No term variants ({len(translations)} terms checked)")
+    return 0
 
 
 if __name__ == "__main__":

@@ -91,30 +91,6 @@ def poeditor_request(endpoint, data):
     except Exception as e:
         error(f"POEditor API request failed: {e}")
 
-def export_language(api_token, project_id, po_lang):
-    export_resp = poeditor_request('projects/export', {
-        'api_token': api_token,
-        'id': project_id,
-        'language': po_lang,
-        'type': 'key_value_json'
-    })
-
-    if export_resp.get('response', {}).get('status') != 'success':
-        warn(f"Export request failed for {po_lang}")
-        return None
-
-    url = export_resp.get('result', {}).get('url')
-    if not url:
-        warn(f"No export URL for {po_lang}")
-        return None
-
-    try:
-        with request.urlopen(url) as response:
-            return json.loads(response.read().decode())
-    except Exception as e:
-        warn(f"Failed to download {po_lang}: {e}")
-        return None
-
 def list_terms(api_token, project_id, language=None):
     data = {'api_token': api_token, 'id': project_id}
     if language:
@@ -144,9 +120,11 @@ def normalize_json(file_path):
     with open(file_path) as f:
         return json.load(f)
 
+def differ(old, new):
+    return json.dumps(old, sort_keys=True) != json.dumps(new, sort_keys=True)
+
 def json_changed(file_path, new_data):
-    old_data = normalize_json(file_path)
-    return json.dumps(old_data, sort_keys=True) != json.dumps(new_data, sort_keys=True)
+    return differ(normalize_json(file_path), new_data)
 
 def load_common_entries():
     if not COMMON_EN_JSON.exists():
@@ -404,6 +382,9 @@ def download_translations(api_token, project_id, common_keys, greeter_keys):
 
     return any_changed, common_changed
 
+def exports_changed(filename, app_part, common_part):
+    return json_changed(POEXPORTS_DIR / filename, app_part) or json_changed(COMMON_POEXPORTS_DIR / filename, common_part)
+
 def check_sync_status():
     api_token = required_setting('POEDITOR_API_TOKEN')
     project_id = required_setting('POEDITOR_PROJECT_ID')
@@ -421,21 +402,14 @@ def check_sync_status():
     with open(SYNC_STATE) as f:
         state = json.load(f)
 
-    last_en = state.get('en_json', {})
-    last_common_en = state.get('common_en_json', {})
     last_translations = state.get('translations', {})
     last_common_translations = state.get('common_translations', {})
 
-    if json.dumps(current_en, sort_keys=True) != json.dumps(last_en, sort_keys=True):
+    if differ(current_en, state.get('en_json', {})) or differ(common_entries, state.get('common_en_json', {})):
         return True
 
-    if json.dumps(common_entries, sort_keys=True) != json.dumps(last_common_en, sort_keys=True):
-        return True
-
-    for po_lang, filename in LANGUAGES.items():
-        if json_changed(POEXPORTS_DIR / filename, last_translations.get(filename, {})):
-            return True
-        if json_changed(COMMON_POEXPORTS_DIR / filename, last_common_translations.get(filename, {})):
+    for filename in LANGUAGES.values():
+        if exports_changed(filename, last_translations.get(filename, {}), last_common_translations.get(filename, {})):
             return True
 
     first_lang, first_file = next(iter(LANGUAGES.items()))
@@ -443,13 +417,7 @@ def check_sync_status():
     if remote_data is None:
         return False
 
-    app_part, common_part = split_export(remote_data, common_keys, greeter_keys)
-    if json_changed(POEXPORTS_DIR / first_file, app_part):
-        return True
-    if json_changed(COMMON_POEXPORTS_DIR / first_file, common_part):
-        return True
-
-    return False
+    return exports_changed(first_file, *split_export(remote_data, common_keys, greeter_keys))
 
 def save_sync_state():
     state = {
@@ -479,131 +447,130 @@ def staged_en():
     except json.JSONDecodeError:
         return {}
 
+def cmd_test():
+    info("Running in test mode (no POEditor upload/download)")
+    extract_strings()
+
+    current_en = normalize_json(EN_JSON)
+
+    success(f"✓ Extracted {len(current_en)} terms")
+
+    terms_with_context = sum(1 for entry in current_en if entry.get('context') and entry['context'] != entry['term'])
+    if terms_with_context > 0:
+        success(f"✓ Found {terms_with_context} terms with custom contexts")
+
+    info("\nFiles generated:")
+    info(f"  - {EN_JSON}")
+    info(f"  - {TEMPLATE_JSON}")
+
+def cmd_check():
+    try:
+        out_of_sync = check_sync_status()
+    except Exception as e:
+        error(f"Check failed: {e}")
+    if out_of_sync:
+        error("i18n out of sync - run 'python3 scripts/i18nsync.py sync' first")
+    success("i18n in sync")
+
+def warn_of_prune():
+    warn("--prune deletes every POEditor term missing from the local en.json, including its translations.")
+    warn("The official plugin checkout is refreshed first, so pruning keeps official plugin terms.")
+    warn("dux-qml-common terms are included from the submodule, so pruning keeps them as long as the submodule is current.")
+    warn("dms-greeter terms are fetched from POEditor and re-included, so pruning keeps them.")
+
+def last_common_entries():
+    if not SYNC_STATE.exists():
+        return {}
+    with open(SYNC_STATE) as f:
+        return json.load(f).get('common_en_json', {})
+
+def finish_sync(changed, common_files_changed):
+    if changed:
+        subprocess.run(['git', 'add', 'translations/'], cwd=REPO_ROOT)
+        save_sync_state()
+        success("Sync complete - changes staged for commit")
+    else:
+        save_sync_state()
+        info("Already in sync")
+
+    if common_files_changed:
+        info(f"dux-qml-common poexports updated: {', '.join(common_files_changed)}")
+        info("Commit those in dux-qml-common and bump the pointer here (make update-common).")
+
+def cmd_sync():
+    api_token = required_setting('POEDITOR_API_TOKEN')
+    project_id = required_setting('POEDITOR_PROJECT_ID')
+    prune = "--prune" in sys.argv[2:]
+    if prune:
+        warn_of_prune()
+
+    common_entries = load_common_entries()
+    greeter_entries = load_greeter_entries(api_token, project_id)
+
+    clone_or_update(OFFICIAL_PLUGINS_REPO, OFFICIAL_PLUGINS_DIR)
+    extract_strings()
+
+    current_en = normalize_json(EN_JSON)
+    strings_changed = differ(current_en, staged_en())
+    common_changed = differ(common_entries, last_common_entries())
+
+    renames = load_term_renames() if strings_changed else {}
+    carry = collect_rename_translations(api_token, project_id, renames)
+
+    if strings_changed or common_changed or prune:
+        combined = combine_entries(current_en, common_entries)
+        combined = combine_entries(combined, greeter_entries)
+        upload_source_strings(api_token, project_id, combined, prune)
+        apply_rename_translations(api_token, project_id, carry)
+        if renames:
+            TERM_RENAMES_JSON.unlink()
+    else:
+        info("No changes in source strings")
+
+    translations_changed, common_files_changed = download_translations(
+        api_token, project_id, entry_keys(common_entries), entry_keys(greeter_entries))
+    finish_sync(strings_changed or translations_changed, common_files_changed)
+
+def terms_by_name():
+    entries = normalize_json(EN_JSON)
+    return entries, {entry['term']: entry for entry in entries} if isinstance(entries, list) else {}
+
+def print_terms(terms, sign, what):
+    if not terms:
+        return
+    info(f"\n{sign}{len(terms)} {what} terms:")
+    for term in sorted(terms)[:20]:
+        print(f"  {sign} {term[:60]}...")
+    if len(terms) > 20:
+        print(f"  ... and {len(terms) - 20} more")
+
+def cmd_local():
+    info("Updating en.json locally (no POEditor sync)")
+
+    _, old_terms = terms_by_name()
+    extract_strings()
+    new_en, new_terms = terms_by_name()
+
+    added = set(new_terms.keys()) - set(old_terms.keys())
+    removed = set(old_terms.keys()) - set(new_terms.keys())
+    print_terms(added, '+', "new")
+    print_terms(removed, '-', "removed")
+
+    success(f"\n✓ {len(new_en)} total terms")
+
+    if not added and not removed:
+        info("No changes detected")
+
+COMMANDS = {'test': cmd_test, 'check': cmd_check, 'sync': cmd_sync, 'local': cmd_local}
+
 def main():
     if len(sys.argv) < 2:
         error("Usage: i18nsync.py [check|sync [--prune]|test|local]")
 
     command = sys.argv[1]
-
-    if command == "test":
-        info("Running in test mode (no POEditor upload/download)")
-        extract_strings()
-
-        current_en = normalize_json(EN_JSON)
-        current_template = normalize_json(TEMPLATE_JSON)
-
-        success(f"✓ Extracted {len(current_en)} terms")
-
-        terms_with_context = sum(1 for entry in current_en if entry.get('context') and entry['context'] != entry['term'])
-        if terms_with_context > 0:
-            success(f"✓ Found {terms_with_context} terms with custom contexts")
-
-        info("\nFiles generated:")
-        info(f"  - {EN_JSON}")
-        info(f"  - {TEMPLATE_JSON}")
-
-        sys.exit(0)
-    elif command == "check":
-        try:
-            if check_sync_status():
-                error("i18n out of sync - run 'python3 scripts/i18nsync.py sync' first")
-            else:
-                success("i18n in sync")
-                sys.exit(0)
-        except SystemExit:
-            raise
-        except Exception as e:
-            error(f"Check failed: {e}")
-
-    elif command == "sync":
-        api_token = required_setting('POEDITOR_API_TOKEN')
-        project_id = required_setting('POEDITOR_PROJECT_ID')
-        prune = "--prune" in sys.argv[2:]
-        if prune:
-            warn("--prune deletes every POEditor term missing from the local en.json, including its translations.")
-            warn("The official plugin checkout is refreshed first, so pruning keeps official plugin terms.")
-            warn("dux-qml-common terms are included from the submodule, so pruning keeps them as long as the submodule is current.")
-            warn("dms-greeter terms are fetched from POEditor and re-included, so pruning keeps them.")
-
-        common_entries = load_common_entries()
-        common_keys = entry_keys(common_entries)
-        greeter_entries = load_greeter_entries(api_token, project_id)
-        greeter_keys = entry_keys(greeter_entries)
-
-        clone_or_update(OFFICIAL_PLUGINS_REPO, OFFICIAL_PLUGINS_DIR)
-        extract_strings()
-
-        current_en = normalize_json(EN_JSON)
-        strings_changed = json.dumps(current_en, sort_keys=True) != json.dumps(staged_en(), sort_keys=True)
-
-        last_common_en = {}
-        if SYNC_STATE.exists():
-            with open(SYNC_STATE) as f:
-                last_common_en = json.load(f).get('common_en_json', {})
-        common_changed = json.dumps(common_entries, sort_keys=True) != json.dumps(last_common_en, sort_keys=True)
-
-        renames = load_term_renames() if strings_changed else {}
-        carry = collect_rename_translations(api_token, project_id, renames)
-
-        if strings_changed or common_changed or prune:
-            combined = combine_entries(current_en, common_entries)
-            combined = combine_entries(combined, greeter_entries)
-            upload_source_strings(api_token, project_id, combined, prune)
-            apply_rename_translations(api_token, project_id, carry)
-            if renames:
-                TERM_RENAMES_JSON.unlink()
-        else:
-            info("No changes in source strings")
-
-        translations_changed, common_files_changed = download_translations(api_token, project_id, common_keys, greeter_keys)
-
-        if strings_changed or translations_changed:
-            subprocess.run(['git', 'add', 'translations/'], cwd=REPO_ROOT)
-            save_sync_state()
-            success("Sync complete - changes staged for commit")
-        else:
-            save_sync_state()
-            info("Already in sync")
-
-        if common_files_changed:
-            info(f"dux-qml-common poexports updated: {', '.join(common_files_changed)}")
-            info("Commit those in dux-qml-common and bump the pointer here (make update-common).")
-
-    elif command == "local":
-        info("Updating en.json locally (no POEditor sync)")
-
-        old_en = normalize_json(EN_JSON)
-        old_terms = {entry['term']: entry for entry in old_en} if isinstance(old_en, list) else {}
-
-        extract_strings()
-
-        new_en = normalize_json(EN_JSON)
-        new_terms = {entry['term']: entry for entry in new_en} if isinstance(new_en, list) else {}
-
-        added = set(new_terms.keys()) - set(old_terms.keys())
-        removed = set(old_terms.keys()) - set(new_terms.keys())
-
-        if added:
-            info(f"\n+{len(added)} new terms:")
-            for term in sorted(added)[:20]:
-                print(f"  + {term[:60]}...")
-            if len(added) > 20:
-                print(f"  ... and {len(added) - 20} more")
-
-        if removed:
-            info(f"\n-{len(removed)} removed terms:")
-            for term in sorted(removed)[:20]:
-                print(f"  - {term[:60]}...")
-            if len(removed) > 20:
-                print(f"  ... and {len(removed) - 20} more")
-
-        success(f"\n✓ {len(new_en)} total terms")
-
-        if not added and not removed:
-            info("No changes detected")
-
-    else:
+    if command not in COMMANDS:
         error(f"Unknown command: {command}")
+    COMMANDS[command]()
 
 if __name__ == '__main__':
     main()
