@@ -270,7 +270,6 @@ DModal {
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: Theme.spacingXS
-                    opacity: 0.5
 
                     DIcon {
                         name: "keyboard"

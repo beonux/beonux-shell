@@ -41,6 +41,8 @@ Rectangle {
     property real topRoundness: 0
     property real bottomRoundness: 0
     property real contentOpacity: 1
+    // On the ground of what is chosen, quiet text and links would fall under 7:1.
+    readonly property color quietColor: keyboardSelected ? Theme.onSelectedContainer : Theme.onSurfaceVariant
     readonly property bool hasMoreText: bodyText.truncated || summaryText.truncated
     readonly property bool hasBody: (notificationData?.htmlBody || "").replace(/<[^>]*>/g, "").trim().length > 0
     readonly property string appIcon: NotificationService.notificationAppIcon(notificationData?.appIcon || "", notificationData?.desktopEntry || "")
@@ -283,7 +285,7 @@ Rectangle {
                     text: (root.notificationData?.appName || "") + (root.showTime && root.notificationData?.timeStr ? " · " + root.notificationData.timeStr : "")
                     horizontalAlignment: Text.AlignLeft
                     font.pixelSize: Theme.fontSizeSmall
-                    color: Theme.onSurfaceVariant
+                    color: root.quietColor
                     elide: Text.ElideRight
                 }
 
@@ -438,11 +440,11 @@ Rectangle {
                     textFormat: root.interactive ? Text.StyledText : Text.PlainText
                     horizontalAlignment: Text.AlignLeft
                     font.pixelSize: NotificationMetrics.bodySize
-                    color: Theme.onSurfaceVariant
+                    color: root.quietColor
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                     maximumLineCount: root.descriptionExpanded ? -1 : NotificationMetrics.collapsedLines
                     elide: root.descriptionExpanded ? Text.ElideNone : Text.ElideRight
-                    linkColor: Theme.primary
+                    linkColor: root.keyboardSelected ? Theme.onSelectedContainer : Theme.primary
                     onLinkActivated: link => {
                         if (root.interactive && HtmlSanitize.isSafeLink(link))
                             Qt.openUrlExternally(link);
@@ -475,7 +477,7 @@ Rectangle {
                     text: I18n.tr("Message Content", "notification privacy mode placeholder")
                     horizontalAlignment: Text.AlignLeft
                     font.pixelSize: NotificationMetrics.bodySize
-                    color: Theme.onSurfaceVariant
+                    color: root.quietColor
                 }
             }
 

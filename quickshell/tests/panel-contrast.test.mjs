@@ -78,3 +78,47 @@ test("text on what is chosen, such as a tab of the launcher, is 7:1", () => {
         assert.ok(contrast(colours.surfaceText, ground) >= 7, `${ground}: ${contrast(colours.surfaceText, ground)}`);
     }
 });
+
+const read = file => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+const hex = parts => "#" + parts.map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+const part = (colour, i) => parseInt(colour.slice(i, i + 2), 16);
+const layer = (over, ground, share) => hex([1, 3, 5].map(i => part(ground, i) * (1 - share) + part(over, i) * share));
+
+test("the text in the box of an error is 7:1", () => {
+    const share = Number(theme.match(/blend\(surfaceContainerHigh, error, ([\d.]+)\)/)[1]);
+    for (const isLight of [true, false]) {
+        const colours = Beonux.palette(isLight, false);
+        const box = layer(colours.error, colours.surfaceContainerHigh, share);
+        assert.ok(contrast(colours.errorContainerText, box) >= 7, `${box}: ${contrast(colours.errorContainerText, box)}`);
+    }
+});
+
+test("the accent stays on what is chosen only where it is 7:1", () => {
+    assert.match(theme, /Contrast\.ratio\(primary, selectedContainer\) >= 7 \? primary/);
+    assert.match(theme, /Contrast\.ratio\(primary, primaryContainer\) >= 7 \? primary/);
+    const card = read("Modules/Notifications/NotificationCard.qml");
+    assert.match(card, /quietColor: keyboardSelected \? Theme\.onSelectedContainer : Theme\.onSurfaceVariant/);
+    assert.match(card, /linkColor: root\.keyboardSelected \? Theme\.onSelectedContainer : Theme\.primary/);
+});
+
+test("the title of a song is 7:1 over any cover", () => {
+    const words = read("Modules/OSD/MediaPlaybackContent.qml");
+    const veil = Number(words.match(/color: Theme\.hostSurface[^}]*?opacity: ([\d.]+)/)[1]);
+    for (const isLight of [true, false]) {
+        const colours = Beonux.palette(isLight, false);
+        const host = isLight ? Beonux.lightLadder(colours).host : colours.surface;
+        for (const cover of ["#000000", "#FFFFFF", "#FF0000", "#00FF00", "#0000FF"]) {
+            const ground = layer(host, cover, veil);
+            assert.ok(contrast(colours.surfaceText, ground) >= 7, `${cover}, light ${isLight}: ${contrast(colours.surfaceText, ground)}`);
+        }
+    }
+});
+
+test("the mark of another workspace is 3:1", () => {
+    const marks = read("Modules/DBar/Widgets/WorkspaceSwitcher.qml");
+    assert.match(marks, /lined \? Theme\.outline : delegateRoot\.displayColor/);
+    for (const isLight of [true, false]) {
+        const colours = Beonux.palette(isLight, false);
+        assert.ok(contrast(colours.outline, colours.surface) >= 3);
+    }
+});

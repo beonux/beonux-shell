@@ -71,7 +71,7 @@ Rectangle {
             text: root.forecastData ? root.dateText : I18n.tr("Forecast Not Available")
             font.pixelSize: Theme.fontSizeSmall
             font.weight: Theme.fontWeightMedium
-            color: root.forecastData ? root.foreground : Theme.outline
+            color: root.forecastData ? root.foreground : Theme.onSurfaceVariant
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
         }

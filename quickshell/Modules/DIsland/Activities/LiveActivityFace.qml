@@ -265,7 +265,7 @@ Item {
                     text: root.activity?.subtitle ?? ""
                     textFormat: Text.PlainText
                     color: root.foreground
-                    opacity: 0.75
+                    opacity: 0.85
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.NoWrap
                     elide: Text.ElideRight
@@ -305,7 +305,7 @@ Item {
                 text: root.activity?.status ?? ""
                 textFormat: Text.PlainText
                 color: root.foreground
-                opacity: 0.75
+                opacity: 0.85
                 font.pixelSize: Theme.fontSizeSmall
                 wrapMode: Text.Wrap
                 maximumLineCount: 2
@@ -320,7 +320,7 @@ Item {
             textFormat: Text.PlainText
             color: root.foreground
             font.pixelSize: Theme.fontSizeSmall
-            opacity: 0.8
+            opacity: 0.85
             wrapMode: Text.Wrap
             maximumLineCount: 4
             elide: Text.ElideRight

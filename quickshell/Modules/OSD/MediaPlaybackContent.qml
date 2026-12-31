@@ -73,7 +73,8 @@ Item {
             anchors.fill: parent
             radius: root.backgroundRadius >= 0 ? root.backgroundRadius : Theme.fullRadius(width, height)
             color: Theme.hostSurface
-            opacity: 0.3
+            // As much as the lock screen: the cover behind the words can be any picture.
+            opacity: 0.809
         }
     }
 

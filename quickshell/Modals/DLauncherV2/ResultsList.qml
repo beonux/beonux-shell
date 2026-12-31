@@ -1548,7 +1548,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: emptyIcon()
                 size: LauncherMetrics.gridIconSize
-                color: Theme.outlineButton
+                color: Theme.surfaceTextMedium
 
                 function emptyIcon() {
                     if (root.controller?.activePluginId)

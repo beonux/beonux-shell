@@ -26,7 +26,7 @@ function palette(light, contrast) {
         surfaceContainer: p.surface_card, surfaceContainerHigh: p.surface_raised,
         surfaceContainerHighest: p.surface_raised, outline: contrast ? ink : p.edge,
         success: semantics.success[mode], warning: semantics.warning[mode],
-        error: semantics.danger[mode]
+        error: semantics.danger[mode], errorContainerText: ink
     };
 }
 

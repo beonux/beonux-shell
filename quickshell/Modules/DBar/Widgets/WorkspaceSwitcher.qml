@@ -1284,8 +1284,10 @@ BasePill {
                     radiusOverride: BarMetrics.indicatorRadius(root.indicatorStyle, thickness, root.roundness)
                     opacity: delegateRoot.shrunk ? 0 : (dragHandler.dragging ? root.dragOpacity : 1.0)
 
-                    border.width: root.cardsStyle && !isActive ? Math.max(Theme.outlineWidth, delegateRoot.outlineWidth) : delegateRoot.outlineWidth
-                    border.color: delegateRoot.outlineWidth > 0 ? delegateRoot.outlineColor : delegateRoot.displayColor
+                    // The fill of the others is faint so that a number on it can be read: the line shows where they are.
+                    readonly property bool lined: !isActive && !root.linesStyle && !root.expressiveStyle
+                    border.width: lined ? Math.max(Theme.outlineWidth, delegateRoot.outlineWidth) : delegateRoot.outlineWidth
+                    border.color: delegateRoot.outlineWidth > 0 ? delegateRoot.outlineColor : lined ? Theme.outline : delegateRoot.displayColor
 
                     // an empty frame is an empty desktop; a window block marks it occupied
                     Rectangle {

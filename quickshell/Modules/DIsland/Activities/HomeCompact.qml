@@ -639,7 +639,7 @@ Item {
                     vertical: group.vertical
                     dotSize: Math.round(root.iconSize / 2)
                     occupiedColor: root.mediumForeground
-                    emptyColor: Theme.withAlpha(root.foreground, Theme.surfaceTextAlpha.a)
+                    emptyColor: Theme.withAlpha(root.foreground, 0.55)
                 }
             }
 

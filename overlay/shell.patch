@@ -1047,3 +1047,42 @@
 
          StyledText {
              id: labelGlyph
+--- a/DCommon/Session/LockPowerMenu.qml
++++ b/DCommon/Session/LockPowerMenu.qml
+@@ -840,15 +840,6 @@
+                         anchors.bottomMargin: Style.spacingS
+                         spacing: Style.spacingXS
+                         visible: root.needsConfirmation
+-                        opacity: root.showHoldHint ? 1 : 0.5
+-
+-                        Behavior on opacity {
+-                            NumberAnimation {
+-                                duration: Style.expressiveDurations.expressiveFastEffects
+-                                easing.type: Easing.BezierSpline
+-                                easing.bezierCurve: Style.expressiveCurves.expressiveFastEffects
+-                            }
+-                        }
+
+                         DIcon {
+                             name: root.showHoldHint ? "warning" : "touch_app"
+--- a/DCommon/Widgets/DTone.qml
++++ b/DCommon/Widgets/DTone.qml
+@@ -32,7 +32,7 @@
+     }
+     readonly property color accentColor: tinted ? contentColor : Style.primary
+     property color onAccentColor
+-    readonly property color mutedColor: tinted ? Style.withAlpha(contentColor, 0.72) : Style.onSurfaceVariant
++    readonly property color mutedColor: tinted ? contentColor : Style.onSurfaceVariant
+     readonly property color chipColor: tinted ? Style.foregroundColor(Style.withAlpha(contentColor, Style.stateLayerFocus), floatingWindow) : Style.foregroundColor(Style.chipSurface, floatingWindow)
+     readonly property color surfaceColor: Style.foregroundColor(containerColor, floatingWindow)
+
+--- a/DCommon/FileBrowser/PathBar.qml
++++ b/DCommon/FileBrowser/PathBar.qml
+@@ -469,6 +469,6 @@
+                             anchors.verticalCenter: parent.verticalCenter
+                             visible: segment.index > 0
+                             text: "/"
+-                            color: Style.outline
++                            color: Style.surfaceTextSecondary
+                             font.pixelSize: Style.fontSizeMedium
+                         }
