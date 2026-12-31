@@ -37,6 +37,11 @@ function onDay(event, day, from, to) {
     };
 }
 
+// The last moment of an event. What ends at midnight is over on that day.
+function overAt(event, from, to) {
+    return event.all_day || to - from === 0 ? to : new Date(to - 1);
+}
+
 // Every day with its events, in the answer to `beonux-calendar list FIRST LAST`. Days outside of these are left out.
 function byDate(answer, first, last) {
     const days = {};
@@ -45,8 +50,7 @@ function byDate(answer, first, last) {
         const to = moment(event.to);
         if (!from || !to || to < from)
             continue;
-        // What ends at midnight is over on that day.
-        const over = event.all_day || to - from === 0 ? to : new Date(to - 1);
+        const over = overAt(event, from, to);
         let day = dayAfter(from > first ? from : first, 0);
         for (; day <= over && day <= last; day = dayAfter(day, 1)) {
             const key = keyOf(day);

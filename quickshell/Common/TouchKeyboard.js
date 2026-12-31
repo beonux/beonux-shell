@@ -88,6 +88,14 @@ function joined(accent, sign) {
     return !accent || letter.length === 1 ? letter : accent + sign;
 }
 
+// The same as `write` for a key with a sign on it.
+function writeSign(key, held, waiting) {
+    const sign = key.says ? says(key, held) : "";
+    if (sign && !waiting && key.waits[level(held)])
+        return { text: "", asks: "", waiting: sign };
+    return { text: sign ? joined(waiting, sign) : "", asks: "", waiting: sign ? "" : waiting };
+}
+
 // What a key does in a field that has no real keyboard: the text it writes, what it asks for, and the accent
 // that waits for the next letter.
 function write(key, held, waiting) {
@@ -97,10 +105,7 @@ function write(key, held, waiting) {
         return { text: waiting, asks: "accept", waiting: "" };
     if (key.code === space)
         return { text: waiting || " ", asks: "", waiting: "" };
-    const sign = key.says ? says(key, held) : "";
-    if (sign && !waiting && key.waits[level(held)])
-        return { text: "", asks: "", waiting: sign };
-    return { text: sign ? joined(waiting, sign) : "", asks: "", waiting: sign ? "" : waiting };
+    return writeSign(key, held, waiting);
 }
 
 // What is still held after a key was typed.
