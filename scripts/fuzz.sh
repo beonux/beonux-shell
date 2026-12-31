@@ -6,13 +6,9 @@
 set -eu
 seconds=${1:-20}
 cd "$(dirname "$0")/../core"
-ran=0
-for file in $(git ls-files --cached --others --exclude-standard '*_test.go'); do
-    for name in $(sed -n 's/^func \(Fuzz[A-Za-z0-9_]*\)(.*/\1/p' "$file"); do
-        echo "== $name in $(dirname "$file")"
-        go test -run '^$' -fuzz "^$name\$" -fuzztime "${seconds}s" -parallel "${FUZZ_WORKERS:-2}" "./$(dirname "$file")"
-        ran=$((ran + 1))
-    done
+tests=$(git grep --untracked -oE '^func Fuzz[A-Za-z0-9_]+' -- '*_test.go' | sed 's|/[^/]*:func | |')
+test -n "$tests"
+echo "$tests" | while read -r folder name; do
+    echo "== $name in $folder"
+    go test -run '^$' -fuzz "^$name\$" -fuzztime "${seconds}s" -parallel "${FUZZ_WORKERS:-2}" "./$folder" </dev/null
 done
-echo "$ran fuzz tests, $seconds seconds each"
-test "$ran" -gt 0

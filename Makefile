@@ -103,11 +103,12 @@ else
 	@echo "Systemd service installed to $(SYSTEMD_USER_DIR)/dms.service"
 endif
 
+# The two caches belong to the computer, so a package leaves them to whoever installs it.
 install-icon:
 	@echo "Installing icon..."
 	@install -D -m 644 $(ASSETS_DIR)/dev.duxlabs.shell.svg $(ICON_DIR)/dev.duxlabs.shell.svg
 	@rm -f $(ICON_DIR)/com.danklinux.dms.svg
-	@gtk-update-icon-cache -q $(DATA_DIR)/icons/hicolor 2>/dev/null || true
+	@test -n "$(DESTDIR)" || gtk-update-icon-cache -q $(DATA_DIR)/icons/hicolor 2>/dev/null || true
 	@echo "Icon installed"
 
 install-desktop:
@@ -116,7 +117,7 @@ install-desktop:
 	@install -D -m 644 $(ASSETS_DIR)/dev.duxlabs.shell.desktop $(APPLICATIONS_DIR)/dev.duxlabs.shell.desktop
 	@install -D -m 644 $(ASSETS_DIR)/dev.duxlabs.shell.notepad.desktop $(APPLICATIONS_DIR)/dev.duxlabs.shell.notepad.desktop
 	@rm -f $(APPLICATIONS_DIR)/com.danklinux.dms.desktop $(APPLICATIONS_DIR)/com.danklinux.dms.notepad.desktop
-	@update-desktop-database -q $(APPLICATIONS_DIR) 2>/dev/null || true
+	@test -n "$(DESTDIR)" || update-desktop-database -q $(APPLICATIONS_DIR) 2>/dev/null || true
 	@echo "Desktop entries installed"
 
 install-polkit:
@@ -162,7 +163,7 @@ uninstall-icon:
 	@rm -f $(ICON_DIR)/dev.duxlabs.shell.svg
 	@rm -f $(ICON_DIR)/com.danklinux.dms.svg
 	@rm -f $(ICON_DIR)/danklogo.svg
-	@gtk-update-icon-cache -q $(DATA_DIR)/icons/hicolor 2>/dev/null || true
+	@test -n "$(DESTDIR)" || gtk-update-icon-cache -q $(DATA_DIR)/icons/hicolor 2>/dev/null || true
 	@echo "Icon removed"
 
 uninstall-desktop:
@@ -171,7 +172,7 @@ uninstall-desktop:
 	@rm -f $(APPLICATIONS_DIR)/dev.duxlabs.shell.desktop
 	@rm -f $(APPLICATIONS_DIR)/dev.duxlabs.shell.notepad.desktop
 	@rm -f $(APPLICATIONS_DIR)/com.danklinux.dms.desktop $(APPLICATIONS_DIR)/com.danklinux.dms.notepad.desktop
-	@update-desktop-database -q $(APPLICATIONS_DIR) 2>/dev/null || true
+	@test -n "$(DESTDIR)" || update-desktop-database -q $(APPLICATIONS_DIR) 2>/dev/null || true
 	@echo "Desktop entries removed"
 
 uninstall-polkit:
