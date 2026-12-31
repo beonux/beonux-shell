@@ -762,7 +762,7 @@
 +                            color: cell.isSelected ? Style.onPrimary : modelData
                          }
                      }
- 
+
 @@ -328,7 +329,8 @@ Item {
                                  width: (track.width - track.spacing * (bar.segments.length - 1)) / bar.segments.length
                                  height: track.height
