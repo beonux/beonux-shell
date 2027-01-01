@@ -13430,7 +13430,7 @@
     "translation": "",
     "context": "Keep Beonux",
     "reference": "",
-    "comment": "welcome window tip title, on a USB key"
+    "comment": "welcome window tip title, on a USB stick"
   },
   {
     "term": "Keep Changes",
@@ -29442,9 +29442,9 @@
     "comment": "notification history filter"
   },
   {
-    "term": "You are using a USB key. What you save on it is not encrypted.",
+    "term": "You are using a USB stick. What you save on it is not encrypted.",
     "translation": "",
-    "context": "You are using a USB key. What you save on it is not encrypted.",
+    "context": "You are using a USB stick. What you save on it is not encrypted.",
     "reference": "",
     "comment": "welcome window, about the button that installs Beonux on a disk"
   },

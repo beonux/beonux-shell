@@ -17464,7 +17464,7 @@
     "term": "Keep Beonux",
     "context": "Keep Beonux",
     "reference": "Modals/Greeter/GreeterWelcomePage.qml:157",
-    "comment": "welcome window tip title, on a USB key",
+    "comment": "welcome window tip title, on a USB stick",
     "tags": [
       "shell"
     ]
@@ -38332,8 +38332,8 @@
     ]
   },
   {
-    "term": "You are using a USB key. What you save on it is not encrypted.",
-    "context": "You are using a USB key. What you save on it is not encrypted.",
+    "term": "You are using a USB stick. What you save on it is not encrypted.",
+    "context": "You are using a USB stick. What you save on it is not encrypted.",
     "reference": "Modals/Greeter/GreeterWelcomePage.qml:166",
     "comment": "welcome window, about the button that installs Beonux on a disk",
     "tags": [

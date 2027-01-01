@@ -154,7 +154,7 @@ Item {
 
                     StyledText {
                         width: parent.width
-                        text: I18n.tr("Keep Beonux", "welcome window tip title, on a USB key")
+                        text: I18n.tr("Keep Beonux", "welcome window tip title, on a USB stick")
                         font.pixelSize: Theme.fontSizeMedium
                         font.weight: Theme.fontWeightMedium
                         color: Theme.surfaceText
@@ -163,7 +163,7 @@ Item {
 
                     StyledText {
                         width: parent.width
-                        text: I18n.tr("You are using a USB key. What you save on it is not encrypted.", "welcome window, about the button that installs Beonux on a disk")
+                        text: I18n.tr("You are using a USB stick. What you save on it is not encrypted.", "welcome window, about the button that installs Beonux on a disk")
                         font.pixelSize: Theme.fontSizeMedium
                         color: Theme.surfaceVariantText
                         wrapMode: Text.WordWrap

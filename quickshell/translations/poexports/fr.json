@@ -12645,8 +12645,8 @@
   "Yesterday": {
     "Yesterday": "Hier"
   },
-  "You are using a USB key. What you save on it is not encrypted.": {
-    "You are using a USB key. What you save on it is not encrypted.": "Vous utilisez une clé USB. Ce que vous y enregistrez n’est pas chiffré."
+  "You are using a USB stick. What you save on it is not encrypted.": {
+    "You are using a USB stick. What you save on it is not encrypted.": "Vous utilisez une clé USB. Ce que vous y enregistrez n’est pas chiffré."
   },
   "You don't have permission to change this connection.": {
     "You don't have permission to change this connection.": "Vous n’avez pas l’autorisation de modifier cette connexion."

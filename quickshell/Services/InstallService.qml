@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 import qs.Common
 
-// Beonux on a USB key can be put on a disk. The first sign-in adds the installer to the apps only on a key.
+// Beonux on a USB stick can be put on a disk. The first sign-in adds the installer to the apps only on a key.
 Singleton {
     id: root
 
