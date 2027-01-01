@@ -17,18 +17,24 @@ func clockWasSet(before, now time.Time, passed time.Duration) bool {
 func (m *Manager) WatchClock() {
 	ticker := time.NewTicker(clockRecheck)
 	defer ticker.Stop()
-	before := time.Now()
+	start := time.Now()
+	m.compareClock(ticker.C, func() (time.Time, time.Duration) { return time.Now(), time.Since(start) })
+}
+
+// compareClock asks at every tick for the hour, and for the time that has passed since the start.
+func (m *Manager) compareClock(ticks <-chan time.Time, read func() (time.Time, time.Duration)) {
+	before, ran := read()
 	for {
 		select {
 		case <-m.stopChan:
 			return
-		case <-ticker.C:
+		case <-ticks:
 		}
-		now := time.Now()
-		if clockWasSet(before, now, now.Sub(before)) {
+		now, runs := read()
+		if clockWasSet(before, now, runs-ran) {
 			m.planAgain()
 		}
-		before = now
+		before, ran = now, runs
 	}
 }
 
