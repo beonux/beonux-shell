@@ -180,8 +180,9 @@ Singleton {
 
     readonly property string displayName: {
         switch (compositor) {
+        // The window manager of Beonux answers to the name niri, so that programs made for that one work
         case "niri":
-            return "niri";
+            return "makiniri";
         case "hyprland":
             return "Hyprland";
         case "mango":

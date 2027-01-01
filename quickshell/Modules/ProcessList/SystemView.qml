@@ -158,7 +158,7 @@ Item {
         };
     }
 
-    readonly property var aboutRows: [row("DMS", ShellVersionService.shellVersion), row("Quickshell", SystemInfo.version(f.qs)), row(I18n.tr("Compositor"), compositorText), row(I18n.tr("Distribution", "system info label"), DgopService.distribution), row(I18n.tr("Kernel", "system info label"), DgopService.kernelVersion), row(I18n.tr("CPU"), DgopService.cpuModel), row(I18n.tr("Memory"), memoryText), row(I18n.tr("GPU"), gpus.map(g => g.displayName).join(", ")), row(I18n.tr("Graphics driver", "GPU kernel driver and Mesa version"), graphicsDriver), row(I18n.tr("Display"), displays.map(d => d.value).join("; "))]
+    readonly property var aboutRows: [row("Beonux Shell", ShellVersionService.shellVersion), row("Quickshell", SystemInfo.version(f.qs)), row(I18n.tr("Compositor"), compositorText), row(I18n.tr("Distribution", "system info label"), DgopService.distribution), row(I18n.tr("Kernel", "system info label"), DgopService.kernelVersion), row(I18n.tr("CPU"), DgopService.cpuModel), row(I18n.tr("Memory"), memoryText), row(I18n.tr("GPU"), gpus.map(g => g.displayName).join(", ")), row(I18n.tr("Graphics driver", "GPU kernel driver and Mesa version"), graphicsDriver), row(I18n.tr("Display"), displays.map(d => d.value).join("; "))]
 
     readonly property var dmsRows: [row(I18n.tr("Shell"), ShellVersionService.shellVersion), row(I18n.tr("Codename", "DMS release codename"), ShellVersionService.shellCodename), row(I18n.tr("Backend", "noun, settings label for the backend service in use"), DMSService.cliVersion), row("API", DMSService.apiVersion > 0 ? DMSService.apiVersion : ""), row(I18n.tr("Capabilities"), (DMSService.capabilities ?? []).join(", "), (DMSService.capabilities ?? []).join("\n")), row(I18n.tr("Settings version", "version number of the settings file format"), SettingsData.settingsConfigVersion), row(I18n.tr("Plugins"), Object.keys(PluginService.loadedPlugins ?? {}).length || "", Object.keys(PluginService.loadedPlugins ?? {}).join("\n")), row(I18n.tr("System check"), doctorText, doctorIssues.map(r => r.name + ": " + r.message).join("\n"), false, facts.doctorRunning)]
 
@@ -242,7 +242,7 @@ Item {
     }
 
     function summaryText() {
-        return SystemInfo.summary([["DMS " + ShellVersionService.shellVersion, f.qs ? "Quickshell " + SystemInfo.version(f.qs) : "", compositorText].filter(x => x.trim() !== "" && x !== "DMS ").join(" · "), [DgopService.distribution, kernelText ? "Linux " + kernelText : "", f.session === "wayland" ? "Wayland" + (f.uwsm ? " (uwsm)" : "") : ""].filter(x => x).join(" · "), [DgopService.cpuModel, memoryText].filter(x => x).join(" · "), gpus.map(g => g.displayName).join(", ") + (graphicsDriver ? " (" + graphicsDriver + ")" : ""), displays.map(d => d.value).join("; "), doctorText && !facts.doctorRunning ? I18n.tr("System check") + ": " + doctorText : ""]);
+        return SystemInfo.summary([["Beonux Shell " + ShellVersionService.shellVersion, f.qs ? "Quickshell " + SystemInfo.version(f.qs) : "", compositorText].filter(x => x.trim() !== "" && x !== "Beonux Shell ").join(" · "), [DgopService.distribution, kernelText ? "Linux " + kernelText : "", f.session === "wayland" ? "Wayland" + (f.uwsm ? " (uwsm)" : "") : ""].filter(x => x).join(" · "), [DgopService.cpuModel, memoryText].filter(x => x).join(" · "), gpus.map(g => g.displayName).join(", ") + (graphicsDriver ? " (" + graphicsDriver + ")" : ""), displays.map(d => d.value).join("; "), doctorText && !facts.doctorRunning ? I18n.tr("System check") + ": " + doctorText : ""]);
     }
 
     DFlickable {

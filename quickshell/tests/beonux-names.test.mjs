@@ -45,3 +45,17 @@ test("no translated text about the shell shows its upstream name", () => {
 test("large titles are set in Beonux Display, which has every letter of the text font", () => {
     assert.equal(Beonux.tokens.typography.display, "Beonux Display");
 });
+
+test("the system monitor names what runs here, and a system that is always full is no fault", () => {
+    const read = name => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
+    assert.doesNotMatch(read("Modules/ProcessList/SystemView.qml"), /[(\[]"DMS[ "]/);
+    assert.match(read("Services/CompositorService.qml"), /displayName: \{[^}]*case "niri":\s+return "makiniri";/);
+    const disks = read("Modules/ProcessList/DisksView.qml");
+    const color = (fstype, usedRatio) => {
+        const alwaysFull = new Function("mount", `return ${disks.match(/bool alwaysFull: (.+)/)[1]}`)({ fstype });
+        return new Function("mountRow", "Theme", `return ${disks.match(/color: (mountRow\.alwaysFull.+)/)[1]}`)({ alwaysFull, usedRatio }, { primary: "calm", error: "red", warning: "yellow" });
+    };
+    assert.equal(color("erofs", 1), "calm");
+    assert.equal(color("btrfs", 1), "red");
+    assert.equal(color("btrfs", 0.9), "yellow");
+});
