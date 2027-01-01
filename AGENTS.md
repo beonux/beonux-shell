@@ -4,6 +4,7 @@ Until the owner says that 0.0.1 is ready and merges its pull request to `origin/
 
 Follows `sebastienrousseau/standards`:
 - First version is `0.0.1`, incremented by `0.0.1` (`0.0.999` -> `0.1.0`).
+- A release is titled `beonux-shell <version> (<Band>)`, such as `beonux-shell 0.0.1 (Prodigy)`. The tag and the branch keep the number alone. This is the owner's exception to the portfolio rule on titles, as AGENTS.md of beonux-core says.
 - All work lands on `feat/v<next-version>` (one PR to `main`).
 - All commits are signed-off (`-s`) and signed (`-S`).
 

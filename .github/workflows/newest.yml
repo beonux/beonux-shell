@@ -1,11 +1,7 @@
-# Dux Shell moves on several times a day. That turns this check red and no other: a release does not wait for it,
-# because what Dux Shell has done since says nothing about our own commit.
+# Dux Shell moves on several times a day. What it has done since says nothing about a commit of ours, so this asks once
+# a day and by hand, and not on each push. Red means: there is something new to bring in.
 name: Newest sources
 on:
-  push:
-    branches: [main, "night/*"]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '17 6 * * *'
