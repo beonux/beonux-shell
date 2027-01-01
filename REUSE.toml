@@ -1065,6 +1065,7 @@ path = [
     "core/internal/server/sysupdate/backend_beonux.go",
     "core/internal/server/sysupdate/backend_beonux_test.go",
     "core/internal/server/thememode/manager_clock_test.go",
+    "core/internal/server/wayland/clock.go",
     "core/internal/server/wayland/manager_clock_test.go",
     "core/internal/wayland/keymap/fuzz_test.go",
     "core/pkg/ipp/adapter_http_test.go",

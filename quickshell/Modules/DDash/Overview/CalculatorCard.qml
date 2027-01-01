@@ -76,6 +76,7 @@ Card {
     }
 
     Column {
+        id: rows
         anchors.left: parent.left
         anchors.right: open.left
         anchors.rightMargin: Theme.spacingS
@@ -149,7 +150,8 @@ Card {
     DActionButton {
         id: open
         anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
+        // On the line of the field. The answer below it has none.
+        y: rows.y + field.y + (field.height - height) / 2
         visible: root.app !== null
         buttonSize: Theme.minimumTouchTargetSize
         iconName: "open_in_new"

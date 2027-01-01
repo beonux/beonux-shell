@@ -7909,7 +7909,7 @@
   {
     "term": "Copied!",
     "context": "Copied!",
-    "reference": "Modules/Toast.qml:22, Modules/DDash/Overview/CalculatorCard.qml:136",
+    "reference": "Modules/Toast.qml:22, Modules/DDash/Overview/CalculatorCard.qml:137",
     "comment": "toast feedback after copying text to clipboard",
     "tags": [
       "shell"
@@ -7936,7 +7936,7 @@
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Modals/QRGeneratorModal.qml:245, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2220, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1180, Modules/DDash/Overview/CalculatorCard.qml:136, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
+    "reference": "Modals/QRGeneratorModal.qml:245, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2220, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1180, Modules/DDash/Overview/CalculatorCard.qml:137, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
     "comment": "Copy to clipboard | screenshot markup, copies the annotated image to the clipboard",
     "tags": [
       "settings",
@@ -11444,7 +11444,7 @@
   {
     "term": "Event",
     "context": "Event",
-    "reference": "Modules/DDash/Overview/AgendaCard.qml:186",
+    "reference": "Modules/DDash/Overview/AgendaCard.qml:189",
     "comment": "",
     "tags": [
       "shell"
@@ -21244,7 +21244,7 @@
   {
     "term": "No events in the next 7 days",
     "context": "No events in the next 7 days",
-    "reference": "Modules/DDash/Overview/AgendaCard.qml:196",
+    "reference": "Modules/DDash/Overview/AgendaCard.qml:199",
     "comment": "",
     "tags": [
       "shell"
@@ -22874,7 +22874,7 @@
   {
     "term": "Open Calculator",
     "context": "Open Calculator",
-    "reference": "Modules/DDash/Overview/CalculatorCard.qml:157",
+    "reference": "Modules/DDash/Overview/CalculatorCard.qml:159",
     "comment": "",
     "tags": [
       "shell"
@@ -34583,7 +34583,7 @@
   {
     "term": "Type a sum",
     "context": "Type a sum",
-    "reference": "Modules/DDash/Overview/CalculatorCard.qml:93",
+    "reference": "Modules/DDash/Overview/CalculatorCard.qml:94",
     "comment": "",
     "tags": [
       "shell"

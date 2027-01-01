@@ -9,6 +9,7 @@
 
 ## Changes
 
+- Under the clock the next events and the cities stand together, and the calculator's button is on the line of its field.
 - The colours of the night follow within a minute when the clock is set to another time.
 - In French every number keeps its space before the percent sign.
 - The launcher puts the line that searches all parts below the apps, settings and files with the same name.

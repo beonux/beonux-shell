@@ -171,8 +171,11 @@ Card {
         }
     }
 
+    // The events and the cities stay together in the middle, however few they are.
     Column {
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.spacingXS
 
         Repeater {
@@ -196,95 +199,93 @@ Card {
             title: I18n.tr("No events in the next 7 days")
             onOpened: root.openApp(root.calendar)
         }
-    }
 
-    Row {
-        id: world
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        spacing: Theme.spacingXS
-        visible: root.clock !== null
+        Row {
+            id: world
+            width: parent.width
+            spacing: Theme.spacingXS
+            visible: root.clock !== null
 
-        Repeater {
-            model: root.cities
+            Repeater {
+                model: root.cities
 
-            delegate: Rectangle {
-                id: city
+                delegate: Rectangle {
+                    id: city
 
-                required property var modelData
-                readonly property string time: root.timeOf(modelData.clock)
-                readonly property string day: modelData.day > 0 ? I18n.tr("Tomorrow") : modelData.day < 0 ? I18n.tr("Yesterday") : ""
+                    required property var modelData
+                    readonly property string time: root.timeOf(modelData.clock)
+                    readonly property string day: modelData.day > 0 ? I18n.tr("Tomorrow") : modelData.day < 0 ? I18n.tr("Yesterday") : ""
 
-                width: (world.width - world.spacing * (root.cities.length - 1)) / root.cities.length
-                height: root.rowHeight
-                radius: Theme.cornerRadiusS
-                color: Theme.foregroundColor(Theme.chipSurface, Theme.isFloatingWindow(root))
-                activeFocusOnTab: root.interactive
-                Accessible.role: Accessible.Button
-                Accessible.name: [modelData.name, time, day].filter(part => part).join(", ")
-                Accessible.onPressAction: root.openApp(root.clock, "--page=world")
+                    width: (world.width - world.spacing * (root.cities.length - 1)) / root.cities.length
+                    height: root.rowHeight
+                    radius: Theme.cornerRadiusS
+                    color: Theme.foregroundColor(Theme.chipSurface, Theme.isFloatingWindow(root))
+                    activeFocusOnTab: root.interactive
+                    Accessible.role: Accessible.Button
+                    Accessible.name: [modelData.name, time, day].filter(part => part).join(", ")
+                    Accessible.onPressAction: root.openApp(root.clock, "--page=world")
 
-                Keys.onPressed: event => {
-                    event.accepted = [Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space].includes(event.key);
-                    if (event.accepted)
-                        root.openApp(root.clock, "--page=world");
-                }
-
-                Column {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.margins: Theme.spacingS
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    StyledText {
-                        width: parent.width
-                        text: city.modelData.name
-                        font.pixelSize: Theme.fontSizeSmall
-                        color: Theme.onSurfaceVariant
-                        elide: Text.ElideRight
-                        maximumLineCount: 1
+                    Keys.onPressed: event => {
+                        event.accepted = [Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space].includes(event.key);
+                        if (event.accepted)
+                            root.openApp(root.clock, "--page=world");
                     }
 
-                    Row {
-                        width: parent.width
-                        spacing: Theme.spacingXS
+                    Column {
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.margins: Theme.spacingS
+                        anchors.verticalCenter: parent.verticalCenter
 
                         StyledText {
-                            id: hour
-                            text: city.time
-                            font.pixelSize: Theme.fontSizeMedium
-                            font.weight: Theme.fontWeightMedium
-                            color: Theme.surfaceText
-                        }
-
-                        StyledText {
-                            anchors.baseline: hour.baseline
-                            width: parent.width - hour.width - parent.spacing
-                            text: city.day
+                            width: parent.width
+                            text: city.modelData.name
                             font.pixelSize: Theme.fontSizeSmall
                             color: Theme.onSurfaceVariant
                             elide: Text.ElideRight
                             maximumLineCount: 1
                         }
+
+                        Row {
+                            width: parent.width
+                            spacing: Theme.spacingXS
+
+                            StyledText {
+                                id: hour
+                                text: city.time
+                                font.pixelSize: Theme.fontSizeMedium
+                                font.weight: Theme.fontWeightMedium
+                                color: Theme.surfaceText
+                            }
+
+                            StyledText {
+                                anchors.baseline: hour.baseline
+                                width: parent.width - hour.width - parent.spacing
+                                text: city.day
+                                font.pixelSize: Theme.fontSizeSmall
+                                color: Theme.onSurfaceVariant
+                                elide: Text.ElideRight
+                                maximumLineCount: 1
+                            }
+                        }
+                    }
+
+                    StateLayer {
+                        cornerRadius: city.radius
+                        focused: city.activeFocus
+                        disabled: !root.interactive
+                        onClicked: root.openApp(root.clock, "--page=world")
                     }
                 }
-
-                StateLayer {
-                    cornerRadius: city.radius
-                    focused: city.activeFocus
-                    disabled: !root.interactive
-                    onClicked: root.openApp(root.clock, "--page=world")
-                }
             }
-        }
 
-        AgendaRow {
-            width: parent.width
-            visible: root.cities.length === 0
-            symbol: "schedule"
-            title: I18n.tr("Add a city")
-            onOpened: root.openApp(root.clock, "--page=world")
+            AgendaRow {
+                width: parent.width
+                visible: root.cities.length === 0
+                symbol: "schedule"
+                title: I18n.tr("Add a city")
+                onOpened: root.openApp(root.clock, "--page=world")
+            }
         }
     }
 }
