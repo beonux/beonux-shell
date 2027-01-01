@@ -372,6 +372,8 @@ FocusScope {
 
             Row {
                 id: hintsRow
+                // With large letters or long words a hint goes, so that it never lies on a button
+                readonly property real room: footerBar.width - modeChips.width - Theme.spacingM * 3
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.spacingM
                 anchors.verticalCenter: parent.verticalCenter
@@ -379,6 +381,7 @@ FocusScope {
                 spacing: Theme.spacingM
 
                 StyledText {
+                    visible: implicitWidth + (actionPanel.hasActions ? actionsHint.implicitWidth + hintsRow.spacing : 0) <= hintsRow.room
                     anchors.verticalCenter: parent.verticalCenter
                     text: "↑↓ " + I18n.tr("nav", "launcher footer hint after arrow keys, short for navigate")
                     font.pixelSize: Theme.fontSizeSmall
@@ -386,11 +389,12 @@ FocusScope {
                 }
 
                 StyledText {
+                    id: actionsHint
                     anchors.verticalCenter: parent.verticalCenter
                     text: I18n.tr("Tab", "keyboard tab key name", true) + " " + I18n.tr("Actions", "noun, launcher footer hint after the tab key, also section label")
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.onSurfaceVariant
-                    visible: actionPanel.hasActions
+                    visible: actionPanel.hasActions && implicitWidth <= hintsRow.room
                 }
             }
         }

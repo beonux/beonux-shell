@@ -5,8 +5,8 @@ import Quickshell
 import qs.Common
 
 Singleton {
-    // Two lines of text need 37 points; a step of our series leaves 9 above and below them
-    readonly property real rowHeight: 55
+    // Two lines of text need 37 points, and more when the person wants larger letters; 9 stay above and below them
+    readonly property real rowHeight: Math.max(55, Math.ceil(37 * Theme.fontScale) + 18)
     readonly property real rowPadding: Theme.spacingL + Theme.densityStepS
     readonly property real rowGap: Theme.groupedListGap + Math.max(0, Theme.densityStepXS)
     readonly property real tileSize: Theme.launcherTileSize

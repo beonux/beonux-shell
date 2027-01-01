@@ -14,6 +14,7 @@
 - The launcher opens with Super and Space. What you type first comes first, whether it is an app or a page of System Settings.
 - Type a whole path, such as `~/Notes`, and it opens that file or folder, also when it may not search your files.
 - What the launcher does not find, you can ask Beonux AI, if you have turned that on.
+- With large letters the rows of the launcher grow, and no word at its lower edge lies on a button.
 - The dock shows all windows of an app side by side. Hold its icon, or press the right button of the mouse.
 - Notepad keeps the words that you have not saved, also after a restart. It asks before it opens a text above 512 kB.
 

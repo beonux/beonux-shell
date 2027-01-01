@@ -115,7 +115,7 @@ class ShellTests(unittest.TestCase):
             ("Common/settings/SettingsSpec.js", 'iconThemeDark: {\n        def: "beonux-dark",',
              'iconThemeLight: {\n        def: "beonux",', "iconThemePerMode: {\n        def: true,",
              "osdPosition: {\n        def: 4"),
-            ("Modals/DLauncherV2/Components/LauncherMetrics.qml", "rowHeight: 55", "iconSize: 28",
+            ("Modals/DLauncherV2/Components/LauncherMetrics.qml", "rowHeight: Math.max(55, ", "iconSize: 28",
              "spotlightTopFraction: 0.28"),
             ("Services/SessionService.qml", '"Lock"', '"Sleep"', '"Restart"', '"Shut down"', '"Sign out"'),
             ("Modules/Notifications/NotificationMetrics.qml", "popupWidth: 360"),

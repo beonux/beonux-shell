@@ -43,6 +43,22 @@ test("rows end below the sticky heading and are not drawn behind it", () => {
 });
 
 test("two lines of text leave room above and below them in a row", () => {
-    const high = Number(metrics.match(/rowHeight: (\d+)/)[1]);
-    assert.ok((high - 37) / 2 >= 8, `${high}`);
+    const high = new Function("Theme", `return ${metrics.match(/real rowHeight: (.+)/)[1]}`);
+    for (const fontScale of [0.85, 1, 1.15, 1.3, 1.5, 2])
+        assert.ok((high({ fontScale }) - 37 * fontScale) / 2 >= 8, `${fontScale}: ${high({ fontScale })}`);
+    assert.equal(high({ fontScale: 1 }), 55);
+});
+
+test("a hint at the lower edge goes before it lies on a button", () => {
+    const content = read("LauncherContent.qml");
+    const row = content.slice(content.indexOf("id: hintsRow"));
+    const [nav, actions] = [...row.matchAll(/visible: (.*hintsRow\.room)/g)].map(found => found[1]);
+    const shown = (rule, own, hasActions, room) => new Function("implicitWidth", "actionPanel", "actionsHint", "hintsRow",
+        `return ${rule}`)(own, { hasActions }, { implicitWidth: 100 }, { room, spacing: 13 });
+    assert.match(row, /room: footerBar\.width - modeChips\.width/);
+    // Both fit, then only the one that fewer people know, then none.
+    assert.deepEqual([shown(nav, 80, true, 200), shown(actions, 100, true, 200)], [true, true]);
+    assert.deepEqual([shown(nav, 80, true, 190), shown(actions, 100, true, 190)], [false, true]);
+    assert.deepEqual([shown(nav, 80, false, 90), shown(actions, 100, false, 200)], [true, false]);
+    assert.equal(shown(actions, 100, true, 90), false);
 });
