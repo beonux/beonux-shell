@@ -629,7 +629,7 @@ Singleton {
             if (vpnConnectRequest && (vpnConnectRequest === state.vpnErrorUuid || vpnConnectRequest === failedProfile?.name))
                 vpnConnectRequest = "";
             else
-                ToastService.showError(I18n.tr("%1: %2", "vpn error toast, %1 is the vpn name, %2 is the error").arg(failedName).arg(incomingVpnError));
+                ToastService.showError(I18n.tr("Failed to connect to %1", "wifi error toast, %1 is the network name").arg(failedName), incomingVpnError);
         }
         vpnError = incomingVpnError;
         vpnErrorUuid = state.vpnErrorUuid || "";

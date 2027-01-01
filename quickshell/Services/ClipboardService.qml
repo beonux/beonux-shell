@@ -109,7 +109,7 @@ Singleton {
             "shift": isTerminalFocused()
         }, function (response) {
             if (response.error) {
-                ToastService.showError(I18n.tr("Paste failed: %1", "clipboard error toast, %1 is the error message").arg(response.error));
+                ToastService.showError(I18n.tr("Nothing was pasted. Try again.", "toast"), String(response.error));
             }
         });
     }

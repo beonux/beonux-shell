@@ -2528,7 +2528,7 @@ Singleton {
                 var themeData = JSON.parse(customThemeFileView.text());
                 loadCustomTheme(themeData);
             } catch (e) {
-                ToastService.showError(I18n.tr("Invalid JSON format: %1", "custom theme file error toast, %1 is the error message").arg(e.message));
+                ToastService.showError(I18n.tr("This file has a mistake in it. Nothing was changed.", "toast, a file with settings cannot be used"), e.message);
             }
         }
 
@@ -2542,7 +2542,7 @@ Singleton {
 
         onLoadFailed: function (error) {
             if (typeof ToastService !== "undefined") {
-                ToastService.showError(I18n.tr("Failed to read theme file: %1", "error toast, %1 is the error message").arg(error));
+                ToastService.showError(I18n.tr("The file with your colours cannot be read.", "toast, custom theme file"), FileViewError.toString(error));
             }
         }
     }
@@ -2577,7 +2577,7 @@ Singleton {
                 log.error("Failed to parse dynamic colors:", e);
                 if (typeof ToastService !== "undefined") {
                     ToastService.wallpaperErrorStatus = "error";
-                    ToastService.showError(I18n.tr("Dynamic colors parse error: %1", "error toast, %1 is the error message").arg(e.message));
+                    ToastService.showError(I18n.tr("The colours of your wallpaper could not be used.", "toast"), e.message);
                 }
             }
         }

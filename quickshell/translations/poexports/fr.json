@@ -7578,6 +7578,9 @@
   "Nothing tracked yet": {
     "Nothing tracked yet": "Rien n’a encore été suivi"
   },
+  "Nothing was pasted. Try again.": {
+    "Nothing was pasted. Try again.": "Rien n’a été collé. Réessayez."
+  },
   "Notification": {
     "Notification": "Notification"
   },
@@ -11154,6 +11157,9 @@
   "The Island takes its place on this bar": {
     "The Island takes its place on this bar": "L’Island prend sa place sur cette barre"
   },
+  "The QR code was not made. Try again.": {
+    "The QR code was not made. Try again.": "Le code QR n’a pas été créé. Réessayez."
+  },
   "The Wi-Fi adapter could not start access point mode.": {
     "The Wi-Fi adapter could not start access point mode.": "L’adaptateur Wi-Fi n’a pas pu démarrer le mode point d’accès."
   },
@@ -11172,6 +11178,9 @@
   "The clock was not changed. Try again.": {
     "The clock was not changed. Try again.": "L’horloge n’a pas été changée. Réessayez."
   },
+  "The colours of your wallpaper could not be used.": {
+    "The colours of your wallpaper could not be used.": "Les couleurs de votre fond d’écran n’ont pas pu être utilisées."
+  },
   "The custom command used when attaching to sessions (receives the session name as the first argument)": {
     "The custom command used when attaching to sessions (receives the session name as the first argument)": "Commande personnalisée utilisée pour s’attacher aux sessions (reçoit le nom de la session en premier argument)"
   },
@@ -11180,6 +11189,9 @@
   },
   "The fcitx5 popup. The shell's OSD toggle is in the OSD settings.": {
     "The fcitx5 popup. The shell's OSD toggle is in the OSD settings.": "Le popup de fcitx5. L’option OSD du shell se trouve dans les paramètres OSD."
+  },
+  "The file with your colours cannot be read.": {
+    "The file with your colours cannot be read.": "Le fichier de vos couleurs est illisible."
   },
   "The fill shows relative humidity. The badge shows the dew point temperature.": {
     "The fill shows relative humidity. The badge shows the dew point temperature.": "Le remplissage indique l’humidité relative. Le badge indique la température du point de rosée."
@@ -11220,6 +11232,9 @@
   "The next enabled provider is used when one fails.": {
     "The next enabled provider is used when one fails.": "Le fournisseur activé suivant est utilisé en cas d’échec."
   },
+  "The picture of the QR code is still in %1.": {
+    "The picture of the QR code is still in %1.": "L’image du code QR se trouve encore dans %1."
+  },
   "The quick brown fox jumps over the lazy dog": {
     "The quick brown fox jumps over the lazy dog": "Portez ce vieux whisky au juge blond qui fume"
   },
@@ -11246,6 +11261,9 @@
   },
   "The time is up": {
     "The time is up": "C’est l’heure"
+  },
+  "The way of typing was not changed.": {
+    "The way of typing was not changed.": "Le mode de saisie n’a pas été modifié."
   },
   "The weather service does not answer. Beonux tries again by itself.": {
     "The weather service does not answer. Beonux tries again by itself.": "Le service météo ne répond pas. Beonux réessaie automatiquement."
@@ -11342,6 +11360,9 @@
   },
   "This display does not report VRR support": {
     "This display does not report VRR support": "Cet écran ne déclare pas prendre en charge le VRR"
+  },
+  "This file has a mistake in it. Nothing was changed.": {
+    "This file has a mistake in it. Nothing was changed.": "Ce fichier contient une erreur. Rien n’a été modifié."
   },
   "This file is not part of a config. Showing the last %1 config checked.": {
     "This file is not part of a config. Showing the last %1 config checked.": "Ce fichier ne fait partie d’aucune configuration. Voici la dernière configuration %1 vérifiée."
@@ -12644,6 +12665,9 @@
   },
   "You're all caught up": {
     "You're all caught up": "Aucune notification"
+  },
+  "Your command for the trash did not work.": {
+    "Your command for the trash did not work.": "Votre commande pour la corbeille n’a pas fonctionné."
   },
   "Your compositor does not support ext-background blur": {
     "Your compositor does not support ext-background blur": "Votre compositeur ne prend pas en charge le flou ext-background"

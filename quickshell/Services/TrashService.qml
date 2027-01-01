@@ -138,7 +138,7 @@ Singleton {
         }
         Proc.runCommand(null, ["sh", "-c", cmd], (output, exitCode) => {
             if (exitCode !== 0) {
-                ToastService.showError(I18n.tr("Trash command failed (exit %1)", "dock trash error toast, %1 is the exit code").arg(exitCode), I18n.tr("Check your custom command in Settings → Dock → Trash."));
+                ToastService.showError(I18n.tr("Your command for the trash did not work.", "toast"), I18n.tr("Check your custom command in Settings → Dock → Trash."));
             }
         }, 0, Proc.noTimeout);
     }

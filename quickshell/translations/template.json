@@ -819,13 +819,6 @@
     "comment": "air quality index scale abbreviation, then its category, e.g. EAQI · Good"
   },
   {
-    "term": "%1: %2",
-    "translation": "",
-    "context": "%1: %2",
-    "reference": "",
-    "comment": "vpn error toast, %1 is the vpn name, %2 is the error"
-  },
-  {
     "term": "%1d ago",
     "translation": "",
     "context": "%1d ago",
@@ -8526,13 +8519,6 @@
     "comment": ""
   },
   {
-    "term": "Dynamic colors parse error: %1",
-    "translation": "",
-    "context": "Dynamic colors parse error: %1",
-    "reference": "",
-    "comment": "error toast, %1 is the error message"
-  },
-  {
     "term": "E",
     "translation": "",
     "context": "E",
@@ -9548,25 +9534,11 @@
     "comment": "toast title, config profile archive"
   },
   {
-    "term": "Failed to fetch network QR code: %1",
-    "translation": "",
-    "context": "Failed to fetch network QR code: %1",
-    "reference": "",
-    "comment": "error toast, %1 is the error details"
-  },
-  {
     "term": "Failed to forget %1",
     "translation": "",
     "context": "Failed to forget %1",
     "reference": "",
     "comment": "toast title, %1 is a network connection name"
-  },
-  {
-    "term": "Failed to generate QR code: %1",
-    "translation": "",
-    "context": "Failed to generate QR code: %1",
-    "reference": "",
-    "comment": "error toast, %1 is the error details"
   },
   {
     "term": "Failed to generate key",
@@ -9674,13 +9646,6 @@
     "comment": ""
   },
   {
-    "term": "Failed to read theme file: %1",
-    "translation": "",
-    "context": "Failed to read theme file: %1",
-    "reference": "",
-    "comment": "error toast, %1 is the error message"
-  },
-  {
     "term": "Failed to reboot to firmware setup",
     "translation": "",
     "context": "Failed to reboot to firmware setup",
@@ -9693,13 +9658,6 @@
     "context": "Failed to reload plugin: %1",
     "reference": "",
     "comment": "plugin error message, %1 is the plugin name"
-  },
-  {
-    "term": "Failed to remove QR code at %1: %2",
-    "translation": "",
-    "context": "Failed to remove QR code at %1: %2",
-    "reference": "",
-    "comment": "error toast, %1 is the file path, %2 is the error"
   },
   {
     "term": "Failed to remove device",
@@ -13249,13 +13207,6 @@
     "context": "Interval",
     "reference": "",
     "comment": "wallpaper cycling mode tab"
-  },
-  {
-    "term": "Invalid JSON format: %1",
-    "translation": "",
-    "context": "Invalid JSON format: %1",
-    "reference": "",
-    "comment": "custom theme file error toast, %1 is the error message"
   },
   {
     "term": "Invalid configuration",
@@ -17626,6 +17577,13 @@
     "comment": "empty state of the screen time app list"
   },
   {
+    "term": "Nothing was pasted. Try again.",
+    "translation": "",
+    "context": "Nothing was pasted. Try again.",
+    "reference": "",
+    "comment": "toast"
+  },
+  {
     "term": "Notification",
     "translation": "",
     "context": "Notification",
@@ -19038,13 +18996,6 @@
     "context": "Paste",
     "reference": "",
     "comment": "verb, clipboard entry action"
-  },
-  {
-    "term": "Paste failed: %1",
-    "translation": "",
-    "context": "Paste failed: %1",
-    "reference": "",
-    "comment": "clipboard error toast, %1 is the error message"
   },
   {
     "term": "Path",
@@ -26068,6 +26019,13 @@
     "comment": "widgets settings: the island replaces the bar's center section"
   },
   {
+    "term": "The QR code was not made. Try again.",
+    "translation": "",
+    "context": "The QR code was not made. Try again.",
+    "reference": "",
+    "comment": "toast"
+  },
+  {
     "term": "The Wi-Fi adapter could not start access point mode.",
     "translation": "",
     "context": "The Wi-Fi adapter could not start access point mode.",
@@ -26103,6 +26061,13 @@
     "comment": "welcome window, the time zone could not be set"
   },
   {
+    "term": "The colours of your wallpaper could not be used.",
+    "translation": "",
+    "context": "The colours of your wallpaper could not be used.",
+    "reference": "",
+    "comment": "toast"
+  },
+  {
     "term": "The custom command used when attaching to sessions (receives the session name as the first argument)",
     "translation": "",
     "context": "The custom command used when attaching to sessions (receives the session name as the first argument)",
@@ -26122,6 +26087,13 @@
     "context": "The fcitx5 popup. The shell's OSD toggle is in the OSD settings.",
     "reference": "",
     "comment": "Description for an option on the fcitx5 config page."
+  },
+  {
+    "term": "The file with your colours cannot be read.",
+    "translation": "",
+    "context": "The file with your colours cannot be read.",
+    "reference": "",
+    "comment": "toast, custom theme file"
   },
   {
     "term": "The fill shows relative humidity. The badge shows the dew point temperature.",
@@ -26208,6 +26180,13 @@
     "comment": "weather providers fallback hint"
   },
   {
+    "term": "The picture of the QR code is still in %1.",
+    "translation": "",
+    "context": "The picture of the QR code is still in %1.",
+    "reference": "",
+    "comment": "toast, the file could not be removed, %1 is its path"
+  },
+  {
     "term": "The quick brown fox jumps over the lazy dog",
     "translation": "",
     "context": "The quick brown fox jumps over the lazy dog",
@@ -26262,6 +26241,13 @@
     "context": "The time is up",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "The way of typing was not changed.",
+    "translation": "",
+    "context": "The way of typing was not changed.",
+    "reference": "",
+    "comment": "toast, input method"
   },
   {
     "term": "The weather service does not answer. Beonux tries again by itself.",
@@ -26444,6 +26430,13 @@
     "context": "This display does not report VRR support",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "This file has a mistake in it. Nothing was changed.",
+    "translation": "",
+    "context": "This file has a mistake in it. Nothing was changed.",
+    "reference": "",
+    "comment": "toast, a file with settings cannot be used"
   },
   {
     "term": "This may take a few seconds",
@@ -27116,13 +27109,6 @@
     "context": "Trash",
     "reference": "",
     "comment": "noun, trash can dock button tooltip and widget name"
-  },
-  {
-    "term": "Trash command failed (exit %1)",
-    "translation": "",
-    "context": "Trash command failed (exit %1)",
-    "reference": "",
-    "comment": "dock trash error toast, %1 is the exit code"
   },
   {
     "term": "Tray icon fix",
@@ -29496,6 +29482,13 @@
     "context": "You're all caught up",
     "reference": "",
     "comment": "notification center empty state, no notifications left to read"
+  },
+  {
+    "term": "Your command for the trash did not work.",
+    "translation": "",
+    "context": "Your command for the trash did not work.",
+    "reference": "",
+    "comment": "toast"
   },
   {
     "term": "Your compositor does not support ext-background blur",

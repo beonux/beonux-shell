@@ -27,7 +27,7 @@ DDialog {
             ssid: ssid
         }, response => {
             if (response.error) {
-                ToastService.showError(I18n.tr("Failed to fetch network QR code: %1", "error toast, %1 is the error details").arg(JSON.stringify(response.error)));
+                ToastService.showError(I18n.tr("The QR code was not made. Try again.", "toast"), String(response.error));
                 failed();
             } else if (response.result) {
                 themedQrCodePath = response.result[0];
@@ -50,7 +50,7 @@ DDialog {
                 path: path
             }, response => {
                 if (response.error) {
-                    ToastService.showError(I18n.tr("Failed to remove QR code at %1: %2", "error toast, %1 is the file path, %2 is the error").arg(path).arg(JSON.stringify(response.error)));
+                    ToastService.showError(I18n.tr("The picture of the QR code is still in %1.", "toast, the file could not be removed, %1 is its path").arg(path), String(response.error));
                 }
             });
         }

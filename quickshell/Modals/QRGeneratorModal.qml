@@ -90,7 +90,7 @@ DModal {
         }, response => {
             root.generating = false;
             if (response.error) {
-                ToastService.showError(I18n.tr("Failed to generate QR code: %1", "error toast, %1 is the error details").arg(JSON.stringify(response.error)));
+                ToastService.showError(I18n.tr("The QR code was not made. Try again.", "toast"), String(response.error));
                 return;
             }
             if (!response.result)

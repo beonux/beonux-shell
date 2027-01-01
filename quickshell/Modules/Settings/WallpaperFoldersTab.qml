@@ -1102,7 +1102,7 @@ Item {
             try {
                 root.installLayout(JSON.parse(text()), Paths.strip(path).split("/").pop().replace(/\.json$/i, ""));
             } catch (error) {
-                ToastService.showError(I18n.tr("Invalid JSON format: %1", "custom theme file error toast, %1 is the error message").arg(error.message));
+                ToastService.showError(I18n.tr("This file has a mistake in it. Nothing was changed.", "toast, a file with settings cannot be used"), error.message);
             }
         }
         onLoadFailed: error => ToastService.showError(I18n.tr("Invalid wallpaper layout", "material wallpaper import error"))

@@ -72,7 +72,7 @@ Singleton {
         DMSService.sendRequest("fcitx5." + method, params, response => {
             const error = response?.error ?? "";
             if (error && !quiet)
-                ToastService.showError(error);
+                ToastService.showError(I18n.tr("The way of typing was not changed.", "toast, input method"), String(error));
             if (callback)
                 callback(response?.result ?? null, error);
         });

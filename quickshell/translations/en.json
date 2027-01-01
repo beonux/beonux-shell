@@ -1057,15 +1057,6 @@
     ]
   },
   {
-    "term": "%1: %2",
-    "context": "%1: %2",
-    "reference": "Services/DMSNetworkService.qml:632",
-    "comment": "vpn error toast, %1 is the vpn name, %2 is the error",
-    "tags": [
-      "shell"
-    ]
-  },
-  {
     "term": "%1d ago",
     "context": "%1d ago",
     "reference": "Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:59",
@@ -3733,7 +3724,7 @@
   {
     "term": "Authentication",
     "context": "Authentication",
-    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1499, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
+    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1501, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
     "comment": "noun, polkit dialog title and settings section title",
     "tags": [
       "settings",
@@ -7692,7 +7683,7 @@
   {
     "term": "Config validation failed",
     "context": "Config validation failed",
-    "reference": "Services/NiriService.qml:142, Modules/Settings/LockScreenTab.qml:245, Modules/Settings/LockScreenTab.qml:250, Modules/Settings/LockScreenTab.qml:285, Modules/Settings/LockScreenTab.qml:290, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1608, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1616",
+    "reference": "Services/NiriService.qml:143, Modules/Settings/LockScreenTab.qml:245, Modules/Settings/LockScreenTab.qml:250, Modules/Settings/LockScreenTab.qml:285, Modules/Settings/LockScreenTab.qml:290, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1608, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1616",
     "comment": "",
     "tags": [
       "settings",
@@ -7968,7 +7959,7 @@
   {
     "term": "Connection failed",
     "context": "Connection failed",
-    "reference": "Services/DMSNetworkService.qml:704, Services/DMSNetworkService.qml:1579, Modules/Settings/PrinterTab.qml:285",
+    "reference": "Services/DMSNetworkService.qml:704, Services/DMSNetworkService.qml:1579, Modules/Settings/PrinterTab.qml:285, Modules/ControlCenter/Details/VpnProfileDelegate.qml:78",
     "comment": "Status message when test connection to printer fails",
     "tags": [
       "settings",
@@ -11099,15 +11090,6 @@
     ]
   },
   {
-    "term": "Dynamic colors parse error: %1",
-    "context": "Dynamic colors parse error: %1",
-    "reference": "Common/Theme.qml:2580",
-    "comment": "error toast, %1 is the error message",
-    "tags": [
-      "shell"
-    ]
-  },
-  {
     "term": "E",
     "context": "E",
     "reference": "Modules/DDash/Weather/WeatherMetricCard.qml:123",
@@ -12251,7 +12233,7 @@
   {
     "term": "Failed to connect to %1",
     "context": "Failed to connect to %1",
-    "reference": "Services/DMSNetworkService.qml:665",
+    "reference": "Services/DMSNetworkService.qml:632, Services/DMSNetworkService.qml:665",
     "comment": "wifi error toast, %1 is the network name",
     "tags": [
       "shell"
@@ -12430,30 +12412,12 @@
     ]
   },
   {
-    "term": "Failed to fetch network QR code: %1",
-    "context": "Failed to fetch network QR code: %1",
-    "reference": "Modules/Network/WifiQRCodeDialog.qml:30",
-    "comment": "error toast, %1 is the error details",
-    "tags": [
-      "shell"
-    ]
-  },
-  {
     "term": "Failed to forget %1",
     "context": "Failed to forget %1",
     "reference": "Modules/Settings/NetworkConnectionsTab.qml:194",
     "comment": "toast title, %1 is a network connection name",
     "tags": [
       "settings"
-    ]
-  },
-  {
-    "term": "Failed to generate QR code: %1",
-    "context": "Failed to generate QR code: %1",
-    "reference": "Modals/QRGeneratorModal.qml:93",
-    "comment": "error toast, %1 is the error details",
-    "tags": [
-      "shell"
     ]
   },
   {
@@ -12593,15 +12557,6 @@
     ]
   },
   {
-    "term": "Failed to read theme file: %1",
-    "context": "Failed to read theme file: %1",
-    "reference": "Common/Theme.qml:2545",
-    "comment": "error toast, %1 is the error message",
-    "tags": [
-      "shell"
-    ]
-  },
-  {
     "term": "Failed to reboot to firmware setup",
     "context": "Failed to reboot to firmware setup",
     "reference": "Services/SessionService.qml:602",
@@ -12617,15 +12572,6 @@
     "comment": "plugin error message, %1 is the plugin name",
     "tags": [
       "settings"
-    ]
-  },
-  {
-    "term": "Failed to remove QR code at %1: %2",
-    "context": "Failed to remove QR code at %1: %2",
-    "reference": "Modules/Network/WifiQRCodeDialog.qml:53",
-    "comment": "error toast, %1 is the file path, %2 is the error",
-    "tags": [
-      "shell"
     ]
   },
   {
@@ -17231,16 +17177,6 @@
     "comment": "wallpaper cycling mode tab",
     "tags": [
       "settings"
-    ]
-  },
-  {
-    "term": "Invalid JSON format: %1",
-    "context": "Invalid JSON format: %1",
-    "reference": "Common/Theme.qml:2531, Modules/Settings/WallpaperFoldersTab.qml:1105, Modules/Settings/WallpaperColorsTab.qml:785",
-    "comment": "custom theme file error toast, %1 is the error message",
-    "tags": [
-      "settings",
-      "shell"
     ]
   },
   {
@@ -22935,6 +22871,15 @@
     ]
   },
   {
+    "term": "Nothing was pasted. Try again.",
+    "context": "Nothing was pasted. Try again.",
+    "reference": "Services/ClipboardService.qml:112",
+    "comment": "toast",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Notification",
     "context": "Notification",
     "reference": "Modules/Settings/BatteryTab.qml:312, Modules/Settings/BatteryTab.qml:351, Modules/Settings/BatteryTab.qml:398, Modules/DIsland/IslandNotificationSource.qml:88",
@@ -24771,15 +24716,6 @@
     "comment": "verb, clipboard entry action",
     "tags": [
       "settings",
-      "shell"
-    ]
-  },
-  {
-    "term": "Paste failed: %1",
-    "context": "Paste failed: %1",
-    "reference": "Services/ClipboardService.qml:112",
-    "comment": "clipboard error toast, %1 is the error message",
-    "tags": [
       "shell"
     ]
   },
@@ -33937,6 +33873,15 @@
     ]
   },
   {
+    "term": "The QR code was not made. Try again.",
+    "context": "The QR code was not made. Try again.",
+    "reference": "Modals/QRGeneratorModal.qml:93, Modules/Network/WifiQRCodeDialog.qml:30",
+    "comment": "toast",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "The Wi-Fi adapter could not start access point mode.",
     "context": "The Wi-Fi adapter could not start access point mode.",
     "reference": "Services/DMSNetworkService.qml:1687",
@@ -33982,6 +33927,15 @@
     ]
   },
   {
+    "term": "The colours of your wallpaper could not be used.",
+    "context": "The colours of your wallpaper could not be used.",
+    "reference": "Common/Theme.qml:2580",
+    "comment": "toast",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "The custom command used when attaching to sessions (receives the session name as the first argument)",
     "context": "The custom command used when attaching to sessions (receives the session name as the first argument)",
     "reference": "Modules/Settings/MuxTab.qml:57",
@@ -34006,6 +33960,15 @@
     "comment": "Description for an option on the fcitx5 config page.",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "The file with your colours cannot be read.",
+    "context": "The file with your colours cannot be read.",
+    "reference": "Common/Theme.qml:2545",
+    "comment": "toast, custom theme file",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -34117,6 +34080,15 @@
     ]
   },
   {
+    "term": "The picture of the QR code is still in %1.",
+    "context": "The picture of the QR code is still in %1.",
+    "reference": "Modules/Network/WifiQRCodeDialog.qml:53",
+    "comment": "toast, the file could not be removed, %1 is its path",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "The quick brown fox jumps over the lazy dog",
     "context": "The quick brown fox jumps over the lazy dog",
     "reference": "Modules/Settings/ThemeFontsTab.qml:44",
@@ -34189,6 +34161,15 @@
     ]
   },
   {
+    "term": "The way of typing was not changed.",
+    "context": "The way of typing was not changed.",
+    "reference": "Services/Fcitx5Service.qml:75",
+    "comment": "toast, input method",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "The weather service does not answer. Beonux tries again by itself.",
     "context": "The weather service does not answer. Beonux tries again by itself.",
     "reference": "Modules/DDash/WeatherTab.qml:346",
@@ -34200,7 +34181,7 @@
   {
     "term": "The window settings have an error",
     "context": "The window settings have an error",
-    "reference": "Services/NiriService.qml:257",
+    "reference": "Services/NiriService.qml:258",
     "comment": "",
     "tags": [
       "shell"
@@ -34422,6 +34403,16 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "This file has a mistake in it. Nothing was changed.",
+    "context": "This file has a mistake in it. Nothing was changed.",
+    "reference": "Common/Theme.qml:2531, Modules/Settings/WallpaperFoldersTab.qml:1105, Modules/Settings/WallpaperColorsTab.qml:785",
+    "comment": "toast, a file with settings cannot be used",
+    "tags": [
+      "settings",
+      "shell"
     ]
   },
   {
@@ -35295,15 +35286,6 @@
     "comment": "noun, trash can dock button tooltip and widget name",
     "tags": [
       "settings",
-      "shell"
-    ]
-  },
-  {
-    "term": "Trash command failed (exit %1)",
-    "context": "Trash command failed (exit %1)",
-    "reference": "Services/TrashService.qml:141",
-    "comment": "dock trash error toast, %1 is the exit code",
-    "tags": [
       "shell"
     ]
   },
@@ -37880,7 +37862,7 @@
   {
     "term": "Window settings reloaded",
     "context": "Window settings reloaded",
-    "reference": "Services/NiriService.qml:872",
+    "reference": "Services/NiriService.qml:874",
     "comment": "",
     "tags": [
       "shell"
@@ -38399,6 +38381,15 @@
     "context": "You're all caught up",
     "reference": "Modules/Notifications/Center/NotificationEmptyState.qml:26",
     "comment": "notification center empty state, no notifications left to read",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Your command for the trash did not work.",
+    "context": "Your command for the trash did not work.",
+    "reference": "Services/TrashService.qml:141",
+    "comment": "toast",
     "tags": [
       "shell"
     ]
