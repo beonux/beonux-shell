@@ -30,6 +30,7 @@ path = [
     "Makefile",
     "README.md",
     "UPSTREAM.md",
+    "docs/UPSTREAM-NOTES.md",
     "assets/dev.duxlabs.shell.desktop",
     "assets/dev.duxlabs.shell.notepad.desktop",
     "assets/dev.duxlabs.shell.svg",
