@@ -100,6 +100,7 @@ Singleton {
     property string pendingScreenshotPath: ""
 
     signal windowUrgentChanged
+    signal windowOpened(var id)
     signal configReloaded
 
     function setWorkspaces(newMap) {
@@ -791,6 +792,7 @@ Singleton {
         const existingIndex = windows.findIndex(w => w.id === window.id);
         if (existingIndex < 0) {
             windows = sortWindowsByLayout([...windows, window]);
+            windowOpened(window.id);
             return;
         }
 

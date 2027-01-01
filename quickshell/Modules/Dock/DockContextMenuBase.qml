@@ -90,6 +90,15 @@ PanelWindow {
         heldY = -1;
     }
 
+    // A new window takes the place of the menu, as a click beside it does.
+    Connections {
+        target: NiriService
+        enabled: root.visible
+        function onWindowOpened() {
+            root.close();
+        }
+    }
+
     WindowBlur {
         targetWindow: root
         surfaceColor: menuContainer.color
