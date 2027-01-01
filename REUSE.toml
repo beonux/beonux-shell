@@ -1215,6 +1215,7 @@ path = [
     "quickshell/tests/heard-keys.test.mjs",
     "quickshell/tests/kernel-threads.test.mjs",
     "quickshell/tests/keyboard-light.test.mjs",
+    "quickshell/tests/large-letters.test.mjs",
     "quickshell/tests/launcher-typed-path.test.mjs",
     "quickshell/tests/launcher-whole-rows.test.mjs",
     "quickshell/tests/leaving-buttons.test.mjs",

@@ -63,7 +63,8 @@ Singleton {
 
     readonly property bool dense: Theme.densityLevel < -1
     readonly property real touchTarget: Math.max(Theme.buttonHeightXS + Theme.spacingXS, Theme.minimumTouchTargetSize + Theme.densityStepM)
-    readonly property real tileHeight: baseTileHeight + Theme.densityStepM
+    // Large letters need a larger tile: a name may take two lines below its symbol
+    readonly property real tileHeight: Math.round(baseTileHeight * Math.max(1, Theme.fontScale)) + Theme.densityStepM
     // Dense floors the touch target, so one-row tiles give up padding instead.
     readonly property real tilePadding: (tileHeight - touchTarget) / 2
     readonly property real tallTilePadding: dense ? Theme.spacingS : Theme.spacingM

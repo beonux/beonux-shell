@@ -290,6 +290,7 @@ Item {
             color: root.contentColor
             font.pixelSize: Theme.fontSizeSmall
             font.weight: Theme.fontWeightMedium
+            maximumLineCount: 2
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignHCenter
             visible: root.named

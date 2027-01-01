@@ -1443,7 +1443,7 @@ Singleton {
     readonly property real launcherScreenMargin: 100
 
     readonly property real fieldDefaultWidth: 200
-    readonly property real fieldHeight: Math.max(34, smallestTarget)
+    readonly property real fieldHeight: Math.max(34, Math.round(34 * fontScale), smallestTarget)
     readonly property real fieldHeightLarge: fieldHeight
     readonly property real outlinedFieldLabelLineHeight: 16
     readonly property real textEditHeight: Math.round(fontSizeMedium * 8)
