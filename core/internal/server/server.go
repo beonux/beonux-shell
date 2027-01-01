@@ -193,7 +193,7 @@ func InitializeWaylandManager() error {
 	}
 
 	waylandManager = manager
-
+	go manager.WatchClock()
 	log.Info("Wayland gamma control initialized successfully")
 	return nil
 }

@@ -9,6 +9,7 @@
 
 ## Changes
 
+- The colours of the night follow within a minute when the clock is set to another time.
 - In French every number keeps its space before the percent sign.
 - The launcher puts the line that searches all parts below the apps, settings and files with the same name.
 - After a break you are back at the desktop, and no panel from before is still open.
