@@ -306,6 +306,8 @@ class ShellTests(unittest.TestCase):
         welcome = (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text()
         self.assertIn("visible: InstallService.entry !== null", welcome)
         self.assertEqual(re.findall(r"InstallService\.open\(\)", welcome), ["InstallService.open()"])
+        # It makes the French page longer than the window, so the symbol is smaller there.
+        self.assertIn("isLow: height < (InstallService.entry !== null ? 640 : 590)", welcome)
 
     def test_the_first_start_asks_for_the_clock(self):
         """The image starts in world time. The welcome asks where the computer is, and changes nothing by itself."""

@@ -41,8 +41,8 @@ Item {
         }
     ]
 
-    // On a small screen the parts stand closer, so that all of them are seen.
-    readonly property bool isLow: height < 590
+    // On a small screen the parts stand closer, so that all of them are seen. A USB stick has one part more.
+    readonly property bool isLow: height < (InstallService.entry !== null ? 640 : 590)
 
     DFlickable {
         anchors.fill: parent
