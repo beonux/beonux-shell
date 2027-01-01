@@ -17,7 +17,7 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 | See all windows | Super + Tab |
 | Go to the window on the left or right | Super + Alt + ← or → |
 | Change its width | Super + Alt + F |
-| Put it into the dock | Super + M |
+| Put it into the dock. A click on it there brings it back | Super + M |
 | Close it | Super + Q |
 | Fill the screen | Super + Ctrl + F |
 
@@ -25,7 +25,7 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 
 - The **b** on the left opens the launcher. The numbers beside it are your workspaces: a workspace is a desk of its own for one task.
 - The symbols on the right open the control centre: network, sound, brightness, light and dark. **Super + Alt + Space** does the same.
-- The clock opens the calendar with your next events and alarms, the weather, and a small calculator.
+- The clock opens the calendar with your next events and alarms, and a small calculator. It shows the weather too, once you turn that on in System Settings.
 
 ## The Wiser One
 
