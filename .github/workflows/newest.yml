@@ -1,0 +1,23 @@
+# Dux Shell moves on several times a day. That turns this check red and no other: a release does not wait for it,
+# because what Dux Shell has done since says nothing about our own commit.
+name: Newest sources
+on:
+  push:
+    branches: [main, "night/*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+permissions:
+  contents: read
+jobs:
+  latest:
+    name: Newest Dux Shell and icons
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make latest

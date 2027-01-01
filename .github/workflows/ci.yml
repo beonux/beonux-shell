@@ -1,7 +1,7 @@
 name: Shell
 on:
   push:
-    branches: ["night/*"]
+    branches: [main, "night/*"] # the release asks for a green run of the very commit on main that has the tag
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -27,17 +27,6 @@ jobs:
       - run: make check-docs
       - run: make test bench coverage
       - run: make -C core sync-shell
-
-  # Dux Shell moves on several times a day. That turns only this job red, and the others go on saying what is wrong here.
-  latest:
-    name: Newest Dux Shell and icons
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: make latest
 
   french:
     name: French

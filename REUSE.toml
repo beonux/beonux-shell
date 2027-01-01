@@ -994,6 +994,7 @@ path = [
     ".github/workflows/fuzz.yml",
     ".github/workflows/known-faults.yml",
     ".github/workflows/lean.yml",
+    ".github/workflows/newest.yml",
     ".github/workflows/scorecard.yml",
     ".standards-version",
     "CITATION.cff",

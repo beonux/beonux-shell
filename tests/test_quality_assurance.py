@@ -39,6 +39,14 @@ class TestQualityAssurance(unittest.TestCase):
         wf = (ROOT / ".github/workflows/lean.yml").read_text(encoding="utf-8")
         self.assertIn("leanprover/lean-action@", wf)
 
+    def test_a_release_waits_only_for_checks_that_run_on_main(self):
+        """The release asks for a green run of the tagged commit. Without a run on main every tag is refused."""
+        folder = ROOT / ".github/workflows"
+        self.assertIn("actions/workflows/ci.yml/runs?head_sha=", (folder / "release.yml").read_text(encoding="utf-8"))
+        checks = (folder / "ci.yml").read_text(encoding="utf-8")
+        self.assertRegex(checks.split("pull_request:")[0], r"(?m)^  push:\n    branches: \[main\b")
+        self.assertNotIn("make latest", checks)
+
     def test_github_workflows_sha_pinned_and_codeql_present(self):
         """Verify every GitHub Action in .github/workflows uses a 40-char commit SHA."""
         self.assertTrue((ROOT / ".github/workflows/codeql.yml").is_file())
