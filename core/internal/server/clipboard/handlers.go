@@ -677,7 +677,7 @@ func handleCopyFileContents(conn *ipc.ConnWriter, req ipc.Request, m *Manager) {
 
 	ctx, cancel := copyContext()
 	defer cancel()
-	if err := m.CopyFileContents(ctx, filePath, mimeType); err != nil {
+	if err := m.CopyFileContents(asRequested(ctx, req.Params), filePath, mimeType); err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}

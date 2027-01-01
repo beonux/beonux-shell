@@ -23,19 +23,9 @@ func FormatWiFiQRString(securityType, ssid, password string) string {
 	return qrcode.WiFiString(securityType, ssid, password, false)
 }
 
-func wifiQRCodePath(ssid string) string {
-	return filepath.Join(qrCodeDir(), fmt.Sprintf("wifi-%s.png", sanitizeSSIDForPath(ssid)))
-}
-
 func isValidQRCodePath(path string) bool {
 	clean := filepath.Clean(path)
 	return filepath.Dir(clean) == qrCodeDir() && strings.HasSuffix(clean, ".png")
-}
-
-var safePathChar = lazyregexp.New(`[^a-zA-Z0-9_-]`)
-
-func sanitizeSSIDForPath(ssid string) string {
-	return safePathChar().ReplaceAllString(ssid, "_")
 }
 
 var iwdVerbatimSSID = lazyregexp.New(`^[a-zA-Z0-9 _-]+$`)

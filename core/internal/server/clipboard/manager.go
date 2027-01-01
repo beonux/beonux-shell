@@ -1554,7 +1554,7 @@ func (m *Manager) CopyData(ctx context.Context, data []byte, mimeType string) er
 		return err
 	}
 
-	if m.db != nil && len(bytes.TrimSpace(data)) > 0 && !m.hasSensitiveMimeType([]string{mimeType}) {
+	if !isPrivate(ctx) && m.db != nil && len(bytes.TrimSpace(data)) > 0 && !m.hasSensitiveMimeType([]string{mimeType}) {
 		m.storeClipboardEntry(data, mimeType, nil, "")
 	}
 

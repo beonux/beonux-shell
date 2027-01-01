@@ -828,7 +828,7 @@ func (m *Manager) NetworkQRCode(ssid string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	path := wifiQRCodePath(ssid)
+	path := newQRCodePath()
 	if err := saveQRCodePNG(content, path); err != nil {
 		return "", fmt.Errorf("network `%s`: %w", ssid, err)
 	}

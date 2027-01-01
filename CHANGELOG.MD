@@ -11,7 +11,7 @@
 
 ### Find and open
 
-- A QR code comes from `qrc`, our own program. A text that is too long for a code is named, and no longer only refused.
+- A QR code comes from `qrc`, our own program. A text that is too long for a code is named, and no longer only refused. What goes into one, such as the password of a network, stays out of the histories of the clipboard and the launcher.
 - The launcher opens with Super and Space. What you type first comes first, whether it is an app or a page of System Settings.
 - Type a whole path, such as `~/Notes`, and it opens that file or folder, also when it may not search your files.
 - What the launcher does not find, you can ask Beonux AI, if you have turned that on.

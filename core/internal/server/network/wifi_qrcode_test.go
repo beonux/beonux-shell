@@ -36,6 +36,11 @@ func TestTextQRCodeIsPrivate(t *testing.T) {
 	assert.Equal(t, os.FileMode(0o700), info.Mode().Perm())
 }
 
+func TestTheNameOfAPictureSaysNothingAboutItsText(t *testing.T) {
+	t.Setenv("XDG_RUNTIME_DIR", t.TempDir())
+	assert.NotEqual(t, newQRCodePath(), newQRCodePath())
+}
+
 func TestARefusedTextLeavesNoPicture(t *testing.T) {
 	runtime := t.TempDir()
 	t.Setenv("XDG_RUNTIME_DIR", runtime)
@@ -51,7 +56,7 @@ func TestAPictureThatCannotGetItsNameIsRemoved(t *testing.T) {
 	runtime := t.TempDir()
 	t.Setenv("XDG_RUNTIME_DIR", runtime)
 	standIn(t, "printf picture")
-	path := wifiQRCodePath("home")
+	path := newQRCodePath()
 	require.NoError(t, os.MkdirAll(filepath.Join(path, "a folder in its place"), 0o700))
 
 	assert.Error(t, saveQRCodePNG("x", path))
@@ -63,7 +68,7 @@ func TestOnlyQRCodePathsInTheRuntimeFolderAreValid(t *testing.T) {
 	runtime := t.TempDir()
 	t.Setenv("XDG_RUNTIME_DIR", runtime)
 
-	assert.True(t, isValidQRCodePath(wifiQRCodePath("home")))
+	assert.True(t, isValidQRCodePath(newQRCodePath()))
 	for _, path := range []string{
 		"/tmp/dank-wifi-qrcode-home-themed.png",
 		filepath.Join(runtime, "dms", "qrcode", "..", "settings.png"),

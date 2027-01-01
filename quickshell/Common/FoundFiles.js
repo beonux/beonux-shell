@@ -38,6 +38,11 @@ function isQuestion(query, plugin, trigger) {
     return plugin === "beonuxAI" || !!trigger && query.trim().startsWith(trigger);
 }
 
+// Whether a search is the text of a QR code, which can hold the password of a network.
+function isCodeText(query, plugin, trigger) {
+    return plugin === "dms_qr_generator" || !!trigger && query.trim().startsWith(`${trigger} `);
+}
+
 // Whether an empty search should offer to look in files too. A word of one letter is not looked for.
 function offers(mode, query, available, allowed) {
     return available && !allowed && (mode === "all" || mode === "files") && query.trim().length > 1;

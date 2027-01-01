@@ -1220,7 +1220,7 @@ func serverCopyFileContents(filePath, mimeType string) bool {
 	resp, err := sendServerRequestWithin(ipc.Request{
 		ID:     1,
 		Method: "clipboard.copyFileContents",
-		Params: map[string]any{"filePath": filePath, "mimeType": mimeType},
+		Params: map[string]any{"filePath": filePath, "mimeType": mimeType, "private": privateCopy},
 	}, serverCopyReplyTimeout)
 	return err == nil && resp.Error == ""
 }

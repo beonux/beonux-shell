@@ -3097,9 +3097,9 @@ Item {
         executeItem(selectedItem, true, newInstance);
     }
 
-    // The history keeps what a person looked for. What they asked Beonux AI is nobody's to keep.
+    // The history keeps what a person looked for. What they asked Beonux AI, or put into a QR code, is nobody's to keep.
     function remember() {
-        if (!Found.isQuestion(searchQuery, activePluginId, PluginService.pluginTrigger("beonuxAI")))
+        if (!Found.isQuestion(searchQuery, activePluginId, PluginService.pluginTrigger("beonuxAI")) && !Found.isCodeText(searchQuery, activePluginId, AppSearchService.builtInPluginTrigger("dms_qr_generator")))
             SessionData.addLauncherHistory(searchQuery, explicitQuerySession);
     }
 

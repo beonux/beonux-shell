@@ -7169,7 +7169,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modals/MuxModal.qml:544, Modals/SwitchUserModal.qml:205, Modals/DisplayConfirmationModal.qml:207, Modals/QRGeneratorModal.qml:160, Modals/PowerProfileModal.qml:161, Modals/NetworkInfoModal.qml:84, Modals/NetworkInfoModal.qml:135, Modules/Toast.qml:190, Widgets/DSlideout.qml:400, Modals/Settings/SettingsModal.qml:602, Modals/Greeter/GreeterModal.qml:82, Modals/Changelog/ChangelogModal.qml:104, Modals/Clipboard/ClipboardEditor.qml:236, Modals/Clipboard/ClipboardKeyboardHints.qml:79, Modals/Clipboard/ClipboardActions.qml:68, Modules/DDash/WallpaperTab.qml:1125, Modules/Settings/PluginUpdatesDialog.qml:26, Modules/Settings/SoftwareUpdatesTab.qml:905, Modules/Settings/PluginBrowser.qml:1481, Modules/Network/WifiQRCodeDialog.qml:72, Modules/Markup/AnnotateOverlay.qml:148, Modules/SystemUpdate/SystemUpdatePanel.qml:441, Modules/Notifications/NotificationCard.qml:29, Modules/Notepad/NotepadSettings.qml:89, Modules/Notepad/NotepadSettings.qml:286, Modules/Notepad/NotepadTabs.qml:253, Modules/Notepad/NotepadTextEditor.qml:482, Modules/Dock/DockWindowPreview.qml:217, Modules/DDash/Overview/CalendarEventDetail.qml:193, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:242, Modules/DIsland/Activities/LiveActivityFace.qml:281, Modules/ControlCenter/Details/RunningAppsDetail.qml:89, Modules/ControlCenter/Components/CcDockedEditPanel.qml:309, Modules/ControlCenter/Components/CcDetailBand.qml:228, Modules/ControlCenter/Widgets/UserTile.qml:71, Modules/DBar/Widgets/RunningApps.qml:589, Modules/Notifications/Center/NotificationKeyboardHints.qml:92, Modules/Notifications/Center/NotificationKeyboardHints.qml:106",
+    "reference": "Modals/MuxModal.qml:544, Modals/SwitchUserModal.qml:205, Modals/DisplayConfirmationModal.qml:207, Modals/QRGeneratorModal.qml:171, Modals/PowerProfileModal.qml:161, Modals/NetworkInfoModal.qml:84, Modals/NetworkInfoModal.qml:135, Modules/Toast.qml:190, Widgets/DSlideout.qml:400, Modals/Settings/SettingsModal.qml:602, Modals/Greeter/GreeterModal.qml:82, Modals/Changelog/ChangelogModal.qml:104, Modals/Clipboard/ClipboardEditor.qml:236, Modals/Clipboard/ClipboardKeyboardHints.qml:79, Modals/Clipboard/ClipboardActions.qml:68, Modules/DDash/WallpaperTab.qml:1125, Modules/Settings/PluginUpdatesDialog.qml:26, Modules/Settings/SoftwareUpdatesTab.qml:905, Modules/Settings/PluginBrowser.qml:1481, Modules/Network/WifiQRCodeDialog.qml:72, Modules/Markup/AnnotateOverlay.qml:148, Modules/SystemUpdate/SystemUpdatePanel.qml:441, Modules/Notifications/NotificationCard.qml:29, Modules/Notepad/NotepadSettings.qml:89, Modules/Notepad/NotepadSettings.qml:286, Modules/Notepad/NotepadTabs.qml:253, Modules/Notepad/NotepadTextEditor.qml:482, Modules/Dock/DockWindowPreview.qml:217, Modules/DDash/Overview/CalendarEventDetail.qml:193, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:242, Modules/DIsland/Activities/LiveActivityFace.qml:281, Modules/ControlCenter/Details/RunningAppsDetail.qml:89, Modules/ControlCenter/Components/CcDockedEditPanel.qml:309, Modules/ControlCenter/Components/CcDetailBand.qml:228, Modules/ControlCenter/Widgets/UserTile.qml:71, Modules/DBar/Widgets/RunningApps.qml:589, Modules/Notifications/Center/NotificationKeyboardHints.qml:92, Modules/Notifications/Center/NotificationKeyboardHints.qml:106",
     "comment": "Close",
     "tags": [
       "settings",
@@ -8206,7 +8206,7 @@
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Modals/QRGeneratorModal.qml:237, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2222, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1196, Modules/DDash/Overview/CalculatorCard.qml:137, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
+    "reference": "Modals/QRGeneratorModal.qml:248, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2222, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1196, Modules/DDash/Overview/CalculatorCard.qml:137, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
     "comment": "Copy to clipboard | screenshot markup, copies the annotated image to the clipboard",
     "tags": [
       "settings",
@@ -11630,7 +11630,7 @@
   {
     "term": "Enter text to encode",
     "context": "Enter text to encode",
-    "reference": "Modals/QRGeneratorModal.qml:171, Services/AppSearchService.qml:472",
+    "reference": "Modals/QRGeneratorModal.qml:182, Services/AppSearchService.qml:472",
     "comment": "",
     "tags": [
       "shell"
@@ -26603,7 +26603,7 @@
   {
     "term": "QR Generator",
     "context": "QR Generator",
-    "reference": "Modals/QRGeneratorModal.qml:150, Services/AppSearchService.qml:280, Services/AppSearchService.qml:474",
+    "reference": "Modals/QRGeneratorModal.qml:161, Services/AppSearchService.qml:280, Services/AppSearchService.qml:474",
     "comment": "",
     "tags": [
       "shell"
@@ -28759,7 +28759,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modals/QRGeneratorModal.qml:224, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:331, Modals/Clipboard/ClipboardEditor.qml:301, Modals/Clipboard/ClipboardEditor.qml:308, Modals/Clipboard/ClipboardEditor.qml:320, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:744, Modules/Notepad/NotepadTextEditor.qml:884, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:250, Modules/Settings/BarWidgetOptions/ClockOptions.qml:266, Modules/Settings/BarWidgetOptions/ClockOptions.qml:267, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
+    "reference": "Modals/QRGeneratorModal.qml:235, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:331, Modals/Clipboard/ClipboardEditor.qml:301, Modals/Clipboard/ClipboardEditor.qml:308, Modals/Clipboard/ClipboardEditor.qml:320, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:744, Modules/Notepad/NotepadTextEditor.qml:884, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:250, Modules/Settings/BarWidgetOptions/ClockOptions.qml:266, Modules/Settings/BarWidgetOptions/ClockOptions.qml:267, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
     "comment": "save hotspot configuration action | screenshot markup, saves the annotated image to a file",
     "tags": [
       "settings",
@@ -28787,7 +28787,7 @@
   {
     "term": "Save QR Code",
     "context": "Save QR Code",
-    "reference": "Modals/QRGeneratorModal.qml:122, Modules/Network/WifiQRCodeDialog.qml:59, Modules/Network/WifiQRCodeDialog.qml:83",
+    "reference": "Modals/QRGeneratorModal.qml:133, Modules/Network/WifiQRCodeDialog.qml:59, Modules/Network/WifiQRCodeDialog.qml:83",
     "comment": "",
     "tags": [
       "shell"
@@ -33875,7 +33875,7 @@
   {
     "term": "The QR code was not made. Try again.",
     "context": "The QR code was not made. Try again.",
-    "reference": "Modals/QRGeneratorModal.qml:87, Modules/Network/WifiQRCodeDialog.qml:29",
+    "reference": "Modals/QRGeneratorModal.qml:98, Modules/Network/WifiQRCodeDialog.qml:29",
     "comment": "toast",
     "tags": [
       "shell"
@@ -34472,7 +34472,7 @@
   {
     "term": "This text is too long for a QR code. Use a shorter one.",
     "context": "This text is too long for a QR code. Use a shorter one.",
-    "reference": "Modals/QRGeneratorModal.qml:87",
+    "reference": "Modals/QRGeneratorModal.qml:98",
     "comment": "toast",
     "tags": [
       "shell"

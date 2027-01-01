@@ -1090,6 +1090,8 @@ path = [
     "core/internal/server/brightness/uevent_linux.go",
     "core/internal/server/brightness/uevent_linux_test.go",
     "core/internal/server/clipboard/fuzz_test.go",
+    "core/internal/server/clipboard/private.go",
+    "core/internal/server/clipboard/private_test.go",
     "core/internal/server/network/fuzz_test.go",
     "core/internal/server/sysupdate/backend_beonux.go",
     "core/internal/server/sysupdate/backend_beonux_test.go",

@@ -1,19 +1,18 @@
 package network
 
 import (
-	"crypto/sha256"
+	"crypto/rand"
 	"fmt"
 	"os"
 	"path/filepath"
 	"syscall"
-	"time"
 
 	"github.com/duxlabs-dev/dux-shell/core/internal/qrcode"
 	"github.com/duxlabs-dev/dux-shell/core/internal/utils"
 )
 
 func generateTextQRCode(text string) (string, error) {
-	path := textQRCodePath(text)
+	path := newQRCodePath()
 	return path, saveQRCodePNG(text, path)
 }
 
@@ -46,9 +45,8 @@ func saveQRCodePNG(text, path string) error {
 	return nil
 }
 
-// Paths are unique per generation, not per text: the window removes the
-// picture before last, which may be one of the same text.
-func textQRCodePath(text string) string {
-	hash := fmt.Sprintf("%x", sha256.Sum256([]byte(text)))[:8]
-	return filepath.Join(qrCodeDir(), fmt.Sprintf("text-%s-%d.png", hash, time.Now().UnixNano()))
+// newQRCodePath is another one for each picture, so a window never shows an old
+// one. It says nothing about the text, for it is an argument when a picture is saved.
+func newQRCodePath() string {
+	return filepath.Join(qrCodeDir(), rand.Text()+".png")
 }

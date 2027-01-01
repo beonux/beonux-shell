@@ -31,6 +31,9 @@ var (
 	qrWifiPassword string
 	qrWifiSecurity string
 	qrWifiHidden   bool
+
+	// privateCopy keeps what is copied out of the history of the clipboard.
+	privateCopy bool
 )
 
 var qrCmd = &cobra.Command{
@@ -62,8 +65,11 @@ Encoding & style:
   --logo icon.png                  # center logo (takes the --ecc it needs)
 
 WiFi:
-  dms qr wifi MySSID -p secret     # build from an explicit password
-  dms qr wifi MySSID               # pull the saved secret from the shell`,
+  dms qr wifi MySSID               # pull the saved secret from the shell
+  dms qr wifi MySSID -p -          # read the password from stdin
+
+A code can hold a password, so no copy of it stays in the clipboard history,
+and only you can read a file made with -o.`,
 	Args: cobra.ArbitraryArgs,
 	Run:  runQR,
 }
@@ -74,7 +80,10 @@ var qrWifiCmd = &cobra.Command{
 	Long: `Generate a QR code that joins a WiFi network when scanned.
 
 With --password the code is built entirely offline. Without it, the saved
-credentials are fetched from the running DMS shell (like the network panel).`,
+credentials are fetched from the running DMS shell (like the network panel).
+
+Use "--password -" and type or pipe the password: one that stands on the
+command line shows in the list of programs and stays in the history.`,
 	Args: cobra.ExactArgs(1),
 	Run:  runQRWifi,
 }
@@ -95,7 +104,7 @@ func init() {
 	qrCmd.PersistentFlags().StringVar(&qrShape, "shape", "square", "PNG module shape (square, circle)")
 	qrCmd.PersistentFlags().StringVar(&qrLogo, "logo", "", "Center a PNG/JPEG logo on the PNG output")
 
-	qrWifiCmd.Flags().StringVarP(&qrWifiPassword, "password", "p", "", "WiFi password (offline build)")
+	qrWifiCmd.Flags().StringVarP(&qrWifiPassword, "password", "p", "", "WiFi password (offline build), - reads it from stdin")
 	qrWifiCmd.Flags().StringVar(&qrWifiSecurity, "security", "WPA", "Security type (WPA, WEP, nopass)")
 	qrWifiCmd.Flags().BoolVar(&qrWifiHidden, "hidden", false, "Mark the network as hidden")
 
@@ -105,11 +114,7 @@ func init() {
 func runQR(cmd *cobra.Command, args []string) {
 	text := strings.Join(args, " ")
 	if text == "" || text == "-" {
-		data, err := io.ReadAll(os.Stdin)
-		if err != nil {
-			fatalf("Error reading stdin: %v", err)
-		}
-		text = strings.TrimRight(string(data), "\n")
+		text = stdinText()
 	}
 	if text == "" {
 		fatalf("Error: no input (provide text, pipe stdin, or use a subcommand)")
@@ -117,8 +122,19 @@ func runQR(cmd *cobra.Command, args []string) {
 	emitQR(text)
 }
 
+func stdinText() string {
+	data, err := io.ReadAll(os.Stdin)
+	if err != nil {
+		fatalf("Error reading stdin: %v", err)
+	}
+	return strings.TrimRight(string(data), "\n")
+}
+
 func runQRWifi(cmd *cobra.Command, args []string) {
 	ssid := args[0]
+	if qrWifiPassword == "-" {
+		qrWifiPassword = stdinText()
+	}
 	if qrWifiPassword != "" || strings.EqualFold(qrWifiSecurity, "nopass") {
 		emitQR(qrcode.WiFiString(qrWifiSecurity, ssid, qrWifiPassword, qrWifiHidden))
 		return
@@ -137,6 +153,7 @@ func runQRWifi(cmd *cobra.Command, args []string) {
 }
 
 func emitQR(text string) {
+	privateCopy = true
 	renderTerm := shouldRenderTerminal()
 	toStdout := pngToStdout(renderTerm)
 
@@ -177,7 +194,7 @@ func renderQR(text, format string) []byte {
 
 func emitPNG(png []byte, toStdout bool) {
 	if qrOutput != "" {
-		if err := os.WriteFile(qrOutput, png, 0o644); err != nil {
+		if err := os.WriteFile(qrOutput, png, 0o600); err != nil {
 			fatalf("Error writing file: %v", err)
 		}
 		fmt.Fprintln(os.Stderr, qrOutput)

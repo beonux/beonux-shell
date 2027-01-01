@@ -19,6 +19,7 @@ DModal {
     property string _pendingPayload: ""
     property string _generatingPayload: ""
     property string _displayedPayload: ""
+    property int _asked: 0
     modalWidth: 420
     modalHeight: 440
     onBackgroundClicked: hide()
@@ -41,6 +42,8 @@ DModal {
     }
 
     function show(text) {
+        deleteQrCodeFile(qrCodePath);
+        _asked++;
         generating = false;
         initialText = text || "";
         _pendingPayload = "";
@@ -51,6 +54,8 @@ DModal {
     }
 
     function hide() {
+        _asked++;
+        genTimer.stop();
         deleteQrCodeFile(qrCodePath);
         qrCodePath = "";
         close();
@@ -77,10 +82,16 @@ DModal {
 
         _generatingPayload = trimmed;
         generating = true;
+        const asked = _asked;
 
         DMSService.sendRequest("network.generate-qrcode", {
             text: trimmed
         }, response => {
+            // The window was closed meanwhile, so nobody else would delete the picture.
+            if (asked !== root._asked) {
+                root.deleteQrCodeFile(response.result || "");
+                return;
+            }
             root.generating = false;
             if (response.error) {
                 const tooLong = String(response.error).includes("data too long");
@@ -240,7 +251,8 @@ DModal {
                             if (root.qrCodePath.length > 0)
                                 DMSService.sendRequest("clipboard.copyFileContents", {
                                     filePath: root.qrCodePath,
-                                    mimeType: "image/png"
+                                    mimeType: "image/png",
+                                    private: true
                                 });
                         }
                     }

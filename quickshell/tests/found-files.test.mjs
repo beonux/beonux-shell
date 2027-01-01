@@ -59,7 +59,17 @@ test("a question to Beonux AI leaves nothing in the history of the launcher", ()
         assert.equal(Found.isQuestion(query, plugin, trigger), asked, `${query} ${plugin}`);
     const controller = readFileSync(new URL("../Modals/DLauncherV2/Controller.qml", import.meta.url), "utf8");
     assert.equal(controller.split("SessionData.addLauncherHistory(").length, 2, "one place writes the history");
-    assert.match(controller, /function remember\(\) \{\s+if \(!Found\.isQuestion\(searchQuery, activePluginId, PluginService\.pluginTrigger\("beonuxAI"\)\)\)\s+SessionData\.addLauncherHistory/);
+    assert.match(controller, /function remember\(\) \{\s+if \(!Found\.isQuestion\(searchQuery, activePluginId, PluginService\.pluginTrigger\("beonuxAI"\)\) && !Found\.isCodeText\(searchQuery, activePluginId, AppSearchService\.builtInPluginTrigger\("dms_qr_generator"\)\)\)\s+SessionData\.addLauncherHistory/);
+});
+
+test("the text of a QR code leaves nothing in the history of the launcher", () => {
+    for (const [query, plugin, trigger, code] of [
+        ["secret", "dms_qr_generator", "qr", true],
+        ["qr secret", "", "qr", true],
+        ["qrc", "", "qr", false],
+        ["qr secret", "", "", false]
+    ])
+        assert.equal(Found.isCodeText(query, plugin, trigger), code, `${query} ${plugin}`);
 });
 
 test("what the launcher does not find is asked with Enter or a touch", () => {
