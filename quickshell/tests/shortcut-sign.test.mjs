@@ -33,3 +33,17 @@ test("it is as wide as its keys, the gaps between them and its words", () => {
     assert.equal(Sign.width([57, 38, 25], 4, 120), 248);
     assert.equal(Sign.width([], 4, 0), 0);
 });
+
+test("the list of keys says each sentence in the language of the person", () => {
+    const source = readFileSync(new URL("../Modals/KeybindsContent.qml", import.meta.url), "utf8");
+    const body = source.match(/function bindLabel\(bind\) \{\n([\s\S]*?)\n    \}\n/)[1];
+    const french = JSON.parse(readFileSync(new URL("../translations/poexports/fr.json", import.meta.url), "utf8"));
+    const I18n = { tr: (text, context) => french[context]?.[text] ?? text };
+    const label = desc => new Function("bind", "ShortcutSign", "I18n", body)({ desc, action: "x" }, Sign, I18n);
+    String.prototype.arg ??= function (value) { return this.replace("%1", value); };
+    assert.equal(label("Close the window"), "Fermer la fenêtre");
+    assert.equal(label("Go to workspace 3"), "Aller à l’espace de travail 3");
+    assert.equal(label("Brighter keyboard light"), "Éclairer davantage le clavier");
+    assert.equal(label("My own key"), "My own key", "what a person wrote stays");
+    assert.equal(french.Execute.Execute, "Ouvrir");
+});

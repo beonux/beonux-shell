@@ -246,7 +246,7 @@ DFloatingWindow {
 
                 DNavigationBar {
                     id: viewNavigation
-                    Layout.preferredWidth: Theme.navigationRailWidth
+                    Layout.preferredWidth: Math.round(Theme.navigationRailWidth * Math.max(1, Theme.fontScale))
                     Layout.preferredHeight: implicitHeight
                     Layout.alignment: Qt.AlignTop
                     orientation: Qt.Vertical
@@ -283,13 +283,19 @@ DFloatingWindow {
                     Layout.bottomMargin: Theme.windowInset
                     spacing: Theme.spacingM
 
-                    RowLayout {
+                    GridLayout {
+                        id: processBar
+                        // In a narrow window, or with large letters, the filters stand in a row of their own
+                        readonly property bool narrow: width < Theme.fontSizeMedium * 12 + processFilterGroup.singleRowWidth + processCount.implicitWidth + Theme.iconButtonSize * 2 + columnSpacing * 4
                         Layout.fillWidth: true
-                        spacing: Theme.spacingM
+                        columnSpacing: Theme.spacingM
+                        rowSpacing: Theme.spacingS
                         visible: currentTab === 0
 
                         DSearchField {
                             id: searchField
+                            Layout.row: 0
+                            Layout.column: 0
                             Layout.fillWidth: true
                             Layout.maximumWidth: Theme.fontSizeMedium * 30
                             placeholderText: I18n.tr("Search processes...", "process search placeholder")
@@ -306,11 +312,18 @@ DFloatingWindow {
 
                         ProcessFilterChips {
                             id: processFilterGroup
+                            Layout.row: processBar.narrow ? 1 : 0
+                            Layout.column: processBar.narrow ? 0 : 1
+                            Layout.columnSpan: processBar.narrow ? 5 : 1
+                            Layout.fillWidth: processBar.narrow
                             Layout.preferredWidth: singleRowWidth
                         }
 
                         StyledText {
-                            Layout.fillWidth: true
+                            id: processCount
+                            Layout.row: 0
+                            Layout.column: 2
+                            Layout.fillWidth: !processBar.narrow
                             horizontalAlignment: Text.AlignRight
                             text: processesTabLoader.item?.processCountText ?? ""
                             font.pixelSize: Theme.fontSizeSmall
@@ -319,6 +332,8 @@ DFloatingWindow {
 
                         DIconButton {
                             id: lockButton
+                            Layout.row: 0
+                            Layout.column: 3
                             readonly property bool busy: DgopService.unlocking || DgopService.unlockLoading
                             iconName: busy ? "" : DgopService.unlocked ? "lock_open" : "lock"
                             variant: DgopService.unlocked ? "tonal" : "standard"
@@ -334,6 +349,8 @@ DFloatingWindow {
                         }
 
                         DIconButton {
+                            Layout.row: 0
+                            Layout.column: 4
                             iconName: "view_column"
                             tooltipText: I18n.tr("Columns")
                             onClicked: columnPicker.present()

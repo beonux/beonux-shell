@@ -862,11 +862,15 @@ ColumnLayout {
             height: Theme.buttonHeightXS
 
             // Long words, as in French, take the room at the sides of the first three buttons before anything goes over the edge.
+            // With large letters that is not enough: then "New" shows only its symbol.
             RowLayout {
+                id: buttonBar
+                readonly property real wanted: saveButton.Layout.minimumWidth + openButton.Layout.minimumWidth + newLabel.implicitWidth + Theme.iconSizeMedium + Theme.spacingS * 2 + 3 * Theme.buttonHeightXS + 6 * spacing
                 anchors.fill: parent
                 spacing: Theme.spacingXS
 
                 DButton {
+                    id: saveButton
                     Layout.alignment: Qt.AlignVCenter
                     Layout.fillWidth: true
                     Layout.minimumWidth: implicitWidth - horizontalPadding
@@ -884,6 +888,7 @@ ColumnLayout {
                 }
 
                 DButton {
+                    id: openButton
                     Layout.alignment: Qt.AlignVCenter
                     Layout.fillWidth: true
                     Layout.minimumWidth: implicitWidth - horizontalPadding
@@ -910,9 +915,18 @@ ColumnLayout {
                     iconName: "note_add"
                     iconSize: Theme.iconSizeMedium
                     iconColor: Theme.surfaceText
-                    text: I18n.tr("New")
+                    text: buttonBar.wanted <= buttonBar.width ? newLabel.text : ""
+                    tooltipText: text === "" ? newLabel.text : null
                     textColor: Theme.surfaceTextMedium
                     onClicked: root.newRequested()
+
+                    StyledText {
+                        id: newLabel
+                        visible: false
+                        text: I18n.tr("New")
+                        font.pixelSize: Theme.fontSizeMedium
+                        font.weight: Theme.fontWeightMedium
+                    }
                 }
 
                 Item {

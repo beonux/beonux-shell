@@ -9,6 +9,7 @@ import qs.Widgets
 import qs.DCommon.Widgets
 import "../Common/KeyUtils.js" as KeyUtils
 import "../Common/KeybindActions.js" as Actions
+import "../Modules/OSD/ShortcutSign.js" as ShortcutSign
 
 FocusScope {
     id: content
@@ -17,7 +18,11 @@ FocusScope {
     function bindLabel(bind) {
         if (!bind)
             return "";
-        var label = bind.desc || "";
+        // The sign for a used shortcut says the same sentences, so they have one place among the translations.
+        const words = ShortcutSign.words("", bind.desc || "");
+        var label = words.text ? I18n.tr(words.text, "shortcut") : "";
+        if (words.number)
+            label = label.arg(words.number);
         if (!label && bind.action) {
             label = Actions.actionLabelFor(bind.action, KeybindsService.currentProvider) || bind.action;
         }

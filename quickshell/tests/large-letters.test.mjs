@@ -27,3 +27,17 @@ test("a symbol and two lines of a name fit on a tile of the control centre with 
     assert.equal(tile(0.85), 64);
     assert.match(read("Modules/ControlCenter/Widgets/CcTile.qml"), /objectName: "tileName"[\s\S]{0,500}maximumLineCount: 2/);
 });
+
+test("the filters of the system monitor get a row of their own before they lie on other words", () => {
+    const window = read("Modals/ProcessListModal.qml");
+    const narrow = new Function("width", "Theme", "processFilterGroup", "processCount", "columnSpacing", `return ${window.match(/bool narrow: (.+)/)[1]}`);
+    const at = (width, scale) => narrow(width, { fontSizeMedium: 14 * scale, iconButtonSize: 40 }, { singleRowWidth: 330 * scale }, { implicitWidth: 90 * scale }, 13);
+    assert.equal(at(1000, 1), false, "one row, as before");
+    assert.equal(at(560, 1.5), true);
+    assert.match(window, /id: processFilterGroup\s+Layout\.row: processBar\.narrow \? 1 : 0/);
+});
+
+test("Notes gives up the word New before its last symbol goes over the edge", () => {
+    const notes = read("Modules/Notepad/NotepadTextEditor.qml");
+    assert.match(notes, /text: buttonBar\.wanted <= buttonBar\.width \? newLabel\.text : ""\s+tooltipText: text === "" \? newLabel\.text : null/);
+});

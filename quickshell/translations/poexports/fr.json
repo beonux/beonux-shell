@@ -3920,6 +3920,9 @@
   "Executable": {
     "Executable": "Exécutable"
   },
+  "Execute": {
+    "Execute": "Ouvrir"
+  },
   "Exit node": {
     "Exit node": "Nœud de sortie"
   },
@@ -13012,6 +13015,7 @@
     "Settings": "Paramètres système"
   },
   "shortcut": {
+    "Brighter keyboard light": "Éclairer davantage le clavier",
     "Change the width of the window": "Changer la largeur de la fenêtre",
     "Clipboard": "Presse-papiers",
     "Close": "Fermer",
@@ -13019,6 +13023,7 @@
     "Control centre": "Centre de contrôle",
     "Copy": "Copier",
     "Cut": "Couper",
+    "Darker keyboard light": "Éclairer moins le clavier",
     "Files": "Fichiers",
     "Fill the screen with the window": "Remplir l’écran avec la fenêtre",
     "Find": "Rechercher",
