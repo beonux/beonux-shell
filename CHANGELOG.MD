@@ -26,6 +26,7 @@
 
 ### The clock and The Wiser One
 
+- The battery in the bar goes on a computer that has none. It showed an empty one there.
 - The panel under the clock has the month, your next events, up to three cities and a calculator. `≈` stands before a rounded answer.
 - The weather is off at first. Turn it on, and it comes from Open-Meteo, for the city of your time zone or a place that you choose.
 - A small tree in the bar opens the quote of the day. Its break timer takes turns of 25 minutes of work and 5 of rest, with 15 after the fourth.

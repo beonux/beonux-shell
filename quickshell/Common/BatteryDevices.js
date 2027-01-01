@@ -90,6 +90,9 @@ function resolveBarEntries(saved, system, devices) {
         if (!entry.on)
             continue;
         if (entry.id === SYSTEM_ID) {
+            // Beonux shows this sign by default, so it goes where there is no battery.
+            if (system.absent === true)
+                continue;
             const unknown = system.unknown === true || !(system.percentage > 0);
             const low = system.low === true && !unknown;
             if (entry.lowOnly && !low)

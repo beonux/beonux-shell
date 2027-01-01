@@ -45,6 +45,13 @@ test("lowOnly hides entries above the threshold and treats a reading of 0 as unk
     assert.deepEqual(plain(devices.resolveBarEntries([{ id: "system", lowOnly: true }], zeroSystem, []).map(i => i.id)), []);
 });
 
+test("a computer without a battery shows no sign of one, and still that of its mouse", () => {
+    const none = { percentage: 0, charging: false, low: false, unknown: true, absent: true };
+    const live = keyed([device(MOUSE, "MX", 50)]);
+    const saved = [{ id: "system", on: true }, { id: "5:MX:0", on: true }];
+    assert.deepEqual(plain(devices.resolveBarEntries(saved, none, live).map(i => i.id)), ["5:MX:0"]);
+});
+
 test("editorRows keep absent saved devices and append unsaved live ones off", () => {
     const live = keyed([device(MOUSE, "MX", 50), device(KEYBOARD, "K1", 60)]);
     const saved = [{ id: "5:Gone:0", on: true, icon: false, name: "Old mouse", iconName: "mouse" }, { id: "system", on: true }, { id: "5:MX:0", on: true, percent: false }];

@@ -505,6 +505,7 @@ Singleton {
 
     function barDeviceEntries(entries) {
         const system = {
+            "absent": !batteryAvailable,
             "percentage": displayBatteryLevel,
             "charging": isCharging,
             "low": isLowBattery && !isCharging,
