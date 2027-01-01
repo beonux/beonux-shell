@@ -1,6 +1,9 @@
 name: Nix flake and NixOS tests
 
 on:
+  # The night before a release too: a fault that shows only in its pull request comes too late.
+  push:
+    branches: ["night/*"]
   # On every pull request, whatever it changes: main waits for this check.
   pull_request:
     branches: [master, main, "stable-*"]
