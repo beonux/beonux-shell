@@ -1949,7 +1949,9 @@ Item {
     }
 
     function _applyFileSearchResults(fileItems, effectiveType) {
-        var restoreSelection = preserveSelectionAfterUpdate(searchMode === "files");
+        // The line for the parts is there before the files are found: only a person who chose it keeps it.
+        var onParts = !keyboardNavigationActive && flatModel[selectedFlatIndex]?.sectionId === "parts";
+        var restoreSelection = preserveSelectionAfterUpdate(searchMode === "files" || onParts);
         _fileResultsQuery = searchMode === "all" ? searchQuery : "";
         var fileSections = [];
         var showType = effectiveType;

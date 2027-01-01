@@ -46,3 +46,26 @@ test("with the index the exact file stays on top and is there once", () => {
     assert.equal(launcher("/etc/hosts", "file\n", ["/etc/hosts"]).shown.length, 1);
     assert.deepEqual(launcher("hosts", "", ["/etc/hosts"]), { shown: [[["/etc/hosts"], "file"]], asked: ["hosts"], searching: false });
 });
+
+/// What is chosen once a found file joins the line for the parts.
+function chosen(sectionId, byHand) {
+    const line = { id: "line" };
+    const list = sections => sections.flatMap(section => [{ isHeader: true }, ...section.items.map((item, i) => ({ item, sectionId: section.id, indexInSection: i }))]);
+    const sections = [{ id: sectionId, priority: 4.5, items: [line] }];
+    const state = vm.createContext({
+        sections, flatModel: list(sections), selectedFlatIndex: 1, selectedItem: line, keyboardNavigationActive: byHand,
+        searchMode: "all", searchQuery: "report", collapsedSections: {}, SettingsData: {}, I18n: { tr: words => words },
+        Live: { isLive: () => false }, _applyHighlights: () => {}, updateSelectedItem: () => {}
+    });
+    state._setSections = next => state.flatModel = list(next);
+    state.firstItemIndex = () => state.flatModel.findIndex(entry => !entry.isHeader);
+    vm.runInContext(["_isFileSection", "_withFileSections", "preserveSelectionAfterUpdate", "_applyFileSearchResults"].map(body).join("\n"), state);
+    state._applyFileSearchResults([{ id: "report.txt", data: {} }], "all");
+    return state.flatModel[state.selectedFlatIndex].item.id;
+}
+
+test("Enter opens the file found, and not the line for the parts below it", () => {
+    assert.equal(chosen("parts", false), "report.txt");
+    assert.equal(chosen("parts", true), "line");
+    assert.equal(chosen("apps", false), "line");
+});
