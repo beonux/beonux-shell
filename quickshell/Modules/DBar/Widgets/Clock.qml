@@ -6,6 +6,7 @@ import qs.Modules.Plugins
 import qs.Services
 import qs.DCommon.Widgets
 import qs.Widgets
+import "../../../Common/ClockPlace.js" as ClockPlace
 import "../../../Common/TimezoneData.js" as TimezoneData
 
 BasePill {
@@ -74,7 +75,7 @@ BasePill {
             if (!info)
                 continue;
             entries.push({
-                "label": rawLabel || timeZone,
+                "label": rawLabel || ClockPlace.cityOf(timeZone, PlaceNames.names),
                 "time": TimezoneData.formatTimeAtOffset(date, info.offsetMins, formatOptions)
             });
         }

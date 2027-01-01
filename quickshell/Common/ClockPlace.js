@@ -9,20 +9,26 @@ const unset = ["", "UTC", "Etc/UTC"];
 const firstWeather = "London";
 
 // `America/Argentina/Buenos_Aires` as people read it, spelled as in System Settings: "Buenos Aires, Argentina, America".
-function nameOf(zone) {
-    return zone.replace(/_/g, " ").split("/").reverse().join(", ");
+// The names are those of PlaceNames, for a language that has its own.
+function nameOf(zone, names) {
+    return zone.replace(/_/g, " ").split("/").reverse().map(part => names?.[part] ?? part).join(", ");
+}
+
+// What a search looks through: a person may know the place by the name that the system has.
+function searchOf(zone, names) {
+    return [...new Set([nameOf(zone, names), nameOf(zone)])].join(" ");
 }
 
 // "Paris, Europe" is Paris in a sentence.
-function cityOf(zone) {
-    return nameOf(zone).split(",")[0];
+function cityOf(zone, names) {
+    return nameOf(zone, names).split(",")[0];
 }
 
 // Every place in the answer of `timedatectl list-timezones`. The answer also has old names, such as Brazil/Acre, and
 // zones that are no place, such as EST. The list of the system, zone.tab, has each place once.
-function placesIn(answer, table) {
+function placesIn(answer, table, names) {
     const known = new Set(table.split("\n").map(row => row.split("\t")[2]));
-    return answer.split("\n").map(line => line.trim()).filter(zone => known.has(zone)).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+    return answer.split("\n").map(line => line.trim()).filter(zone => known.has(zone)).sort((a, b) => nameOf(a, names).localeCompare(nameOf(b, names)));
 }
 
 // Degrees from `+4852` or `-0740023`: two or three digits, then minutes, then maybe seconds.

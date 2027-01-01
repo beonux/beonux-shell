@@ -686,6 +686,9 @@
   "Added in front of every app launch command": {
     "Added in front of every app launch command": "Ajouté devant chaque commande de lancement d’application"
   },
+  "Addis Ababa": {
+    "Addis Ababa": "Addis-Abeba"
+  },
   "Address generation": {
     "Address generation": "Génération d’adresse"
   },
@@ -703,6 +706,9 @@
   },
   "Adds them to the %1 group so they can use sudo": {
     "Adds them to the %1 group so they can use sudo": "Les ajoute au groupe %1 pour qu’ils puissent utiliser sudo"
+  },
+  "Adelaide": {
+    "Adelaide": "Adélaïde"
   },
   "Adjust the volume, silence notifications or switch to light mode in one place.": {
     "Adjust the volume, silence notifications or switch to light mode in one place.": "Réglez le volume, coupez les notifications ou passez au mode clair au même endroit."
@@ -727,6 +733,9 @@
   },
   "Advanced options": {
     "Advanced options": "Options avancées"
+  },
+  "Africa": {
+    "Africa": "Afrique"
   },
   "After %1": {
     "After %1": "Après %1"
@@ -757,6 +766,9 @@
   },
   "Alerts & suppression": {
     "Alerts & suppression": "Alertes et mise en attente"
+  },
+  "Algiers": {
+    "Algiers": "Alger"
   },
   "Alignment": {
     "Alignment": "Alignement"
@@ -905,6 +917,9 @@
   "Always use this app for %1": {
     "Always use this app for %1": "Toujours utiliser cette application pour %1"
   },
+  "America": {
+    "America": "Amérique"
+  },
   "Amount": {
     "Amount": "Quantité"
   },
@@ -955,6 +970,9 @@
   },
   "Anonymous Identity (optional)": {
     "Anonymous Identity (optional)": "Identité anonyme (facultatif)"
+  },
+  "Antarctica": {
+    "Antarctica": "Antarctique"
   },
   "Any window": {
     "Any window": "N’importe quelle fenêtre"
@@ -1094,8 +1112,14 @@
   "Archive manager": {
     "Archive manager": "Gestionnaire d’archives"
   },
+  "Arctic": {
+    "Arctic": "Arctique"
+  },
   "Are you sure you want to kill session \"%1\"?": {
     "Are you sure you want to kill session \"%1\"?": "Êtes-vous sûr de vouloir terminer la session « %1 » ?"
+  },
+  "Argentina": {
+    "Argentina": "Argentine"
   },
   "Arguments": {
     "Arguments": "Arguments"
@@ -1115,6 +1139,9 @@
   "Artwork": {
     "Artwork": "Illustration"
   },
+  "Asia": {
+    "Asia": "Asie"
+  },
   "Ask Beonux AI": {
     "Ask Beonux AI": "Demander à Beonux AI"
   },
@@ -1132,6 +1159,12 @@
   },
   "At startup": {
     "At startup": "Au démarrage"
+  },
+  "Athens": {
+    "Athens": "Athènes"
+  },
+  "Atlantic": {
+    "Atlantic": "Atlantique"
   },
   "Attach": {
     "Attach": "Attacher"
@@ -1171,6 +1204,9 @@
   },
   "Aurora": {
     "Aurora": "Aurore"
+  },
+  "Australia": {
+    "Australia": "Australie"
   },
   "Auth": {
     "Auth": "Authentification"
@@ -1358,6 +1394,9 @@
   "Avoid open popouts": {
     "Avoid open popouts": "Éviter les panneaux ouverts"
   },
+  "Azores": {
+    "Azores": "Açores"
+  },
   "Backend": {
     "Backend": "Backend"
   },
@@ -1390,6 +1429,15 @@
   },
   "Backlight device": {
     "Backlight device": "Périphérique de rétroéclairage"
+  },
+  "Baghdad": {
+    "Baghdad": "Bagdad"
+  },
+  "Bahrain": {
+    "Bahrain": "Bahreïn"
+  },
+  "Baku": {
+    "Baku": "Bakou"
   },
   "Balance": {
     "Balance": "Balance"
@@ -1433,6 +1481,9 @@
   "Bar xray": {
     "Bar xray": "Xray de la barre"
   },
+  "Barbados": {
+    "Barbados": "Barbade"
+  },
   "Bars": {
     "Bars": "Barres"
   },
@@ -1466,6 +1517,9 @@
   "Behavior": {
     "Behavior": "Comportement"
   },
+  "Beirut": {
+    "Beirut": "Beyrouth"
+  },
   "Below": {
     "Below": "En dessous"
   },
@@ -1477,6 +1531,9 @@
   },
   "Beonux Sans for reading, Beonux Sans Mono for the terminal.": {
     "Beonux Sans for reading, Beonux Sans Mono for the terminal.": "Beonux Sans pour la lecture, Beonux Sans Mono pour le terminal."
+  },
+  "Bermuda": {
+    "Bermuda": "Bermudes"
   },
   "Best match": {
     "Best match": "Meilleure correspondance"
@@ -1492,6 +1549,9 @@
   },
   "Binds include added": {
     "Binds include added": "Inclusion des raccourcis ajoutée"
+  },
+  "Bishkek": {
+    "Bishkek": "Bichkek"
   },
   "Bit Depth": {
     "Bit Depth": "Profondeur de bits"
@@ -1712,6 +1772,12 @@
   "Browsers": {
     "Browsers": "Navigateurs"
   },
+  "Brussels": {
+    "Brussels": "Bruxelles"
+  },
+  "Bucharest": {
+    "Bucharest": "Bucarest"
+  },
   "Built-in": {
     "Built-in": "Intégré"
   },
@@ -1772,6 +1838,9 @@
   "Cached": {
     "Cached": "En cache"
   },
+  "Cairo": {
+    "Cairo": "Le Caire"
+  },
   "Calculator": {
     "Calculator": "Calculatrice"
   },
@@ -1792,6 +1861,9 @@
   },
   "Can't check for updates": {
     "Can't check for updates": "Impossible de chercher des mises à jour"
+  },
+  "Canary": {
+    "Canary": "Îles Canaries"
   },
   "Cancel all jobs for \"%1\"?": {
     "Cancel all jobs for \"%1\"?": "Annuler tous les jobs pour « %1 » ?"
@@ -1832,6 +1904,9 @@
   "Capacity": {
     "Capacity": "Capacité"
   },
+  "Cape Verde": {
+    "Cape Verde": "Cap-Vert"
+  },
   "Caps Lock indicator": {
     "Caps Lock indicator": "Indicateur de verrouillage des majuscules"
   },
@@ -1867,6 +1942,9 @@
   },
   "Category": {
     "Category": "Catégorie"
+  },
+  "Cayman": {
+    "Cayman": "Îles Caïmans"
   },
   "Cellular": {
     "Cellular": "Cellulaire"
@@ -1982,6 +2060,9 @@
   "Chassis": {
     "Chassis": "Châssis"
   },
+  "Chatham": {
+    "Chatham": "Îles Chatham"
+  },
   "Cheatsheet": {
     "Cheatsheet": "Aide-mémoire"
   },
@@ -2080,6 +2161,9 @@
   },
   "Choose which displays show this widget": {
     "Choose which displays show this widget": "Choisir les écrans sur lesquels afficher ce widget"
+  },
+  "Christmas": {
+    "Christmas": "Île Christmas"
   },
   "Chrome comes from Flathub and needs 1.9 GB.": {
     "Chrome comes from Flathub and needs 1.9 GB.": "Chrome vient de Flathub et occupe 1,9 Go."
@@ -2273,6 +2357,9 @@
   "Clover": {
     "Clover": "Trèfle"
   },
+  "Cocos": {
+    "Cocos": "Îles Cocos"
+  },
   "Codec switched successfully": {
     "Codec switched successfully": "Codec changé avec succès"
   },
@@ -2383,6 +2470,9 @@
   },
   "Community favorites to get you started": {
     "Community favorites to get you started": "Les favoris de la communauté pour bien démarrer"
+  },
+  "Comoro": {
+    "Comoro": "Comores"
   },
   "Compact": {
     "Compact": "Compact"
@@ -2579,6 +2669,9 @@
   "Cooldown": {
     "Cooldown": "Délai"
   },
+  "Copenhagen": {
+    "Copenhagen": "Copenhague"
+  },
   "Copied to clipboard": {
     "Copied to clipboard": "Copié dans le presse-papiers"
   },
@@ -2719,6 +2812,9 @@
   },
   "Ctrl+%1 is used for password editing": {
     "Ctrl+%1 is used for password editing": "Ctrl+%1 est utilisé pour l’édition du mot de passe"
+  },
+  "Curacao": {
+    "Curacao": "Curaçao"
   },
   "Current": {
     "Current": "Actuel"
@@ -2905,6 +3001,9 @@
   },
   "Daily screen time limit reached": {
     "Daily screen time limit reached": "Limite quotidienne de temps d’écran atteinte"
+  },
+  "Damascus": {
+    "Damascus": "Damas"
   },
   "Dank": {
     "Dank": "Dank"
@@ -3133,6 +3232,9 @@
   },
   "Dew point %1": {
     "Dew point %1": "Point de rosée %1"
+  },
+  "Dhaka": {
+    "Dhaka": "Dacca"
   },
   "Did you mean": {
     "Did you mean": "Vouliez-vous dire"
@@ -3392,6 +3494,9 @@
   "Dominant": {
     "Dominant": "Dominante"
   },
+  "Dominica": {
+    "Dominica": "Dominique"
+  },
   "Don't Allow": {
     "Don't Allow": "Ne pas autoriser"
   },
@@ -3473,6 +3578,12 @@
   "Drops bar gaps and rounding while a window is maximized": {
     "Drops bar gaps and rounding while a window is maximized": "Supprime les espacements et l’arrondi de la barre quand une fenêtre est maximisée"
   },
+  "Dubai": {
+    "Dubai": "Dubaï"
+  },
+  "DumontDUrville": {
+    "DumontDUrville": "Dumont-d’Urville"
+  },
   "Dune": {
     "Dune": "Dune"
   },
@@ -3487,6 +3598,9 @@
   },
   "Duration": {
     "Duration": "Durée"
+  },
+  "Dushanbe": {
+    "Dushanbe": "Douchanbé"
   },
   "Dusk (Astronomical Twilight)": {
     "Dusk (Astronomical Twilight)": "Crépuscule (astronomique)"
@@ -3541,6 +3655,9 @@
   },
   "EAQI": {
     "EAQI": "IQA européen"
+  },
+  "Easter": {
+    "Easter": "Île de Pâques"
   },
   "Edge": {
     "Edge": "Bord"
@@ -4190,11 +4307,17 @@
   "Fair": {
     "Fair": "Moyen"
   },
+  "Famagusta": {
+    "Famagusta": "Famagouste"
+  },
   "Family": {
     "Family": "Famille"
   },
   "Fan": {
     "Fan": "Ventilateur"
+  },
+  "Faroe": {
+    "Faroe": "Îles Féroé"
   },
   "Featured plugin": {
     "Featured plugin": "Plugin à la une"
@@ -4207,6 +4330,9 @@
   },
   "Field": {
     "Field": "Champ"
+  },
+  "Fiji": {
+    "Fiji": "Fidji"
   },
   "File changed on disk": {
     "File changed on disk": "Fichier modifié sur le disque"
@@ -4646,6 +4772,12 @@
   "GTK, Qt, portal, matugen templates": {
     "GTK, Qt, portal, matugen templates": "Modèles GTK, Qt, portail, matugen"
   },
+  "Galapagos": {
+    "Galapagos": "Îles Galápagos"
+  },
+  "Gambier": {
+    "Gambier": "Îles Gambier"
+  },
   "Games": {
     "Games": "Jeux"
   },
@@ -4796,6 +4928,9 @@
   "Greeter sync complete": {
     "Greeter sync complete": "Synchronisation de l’écran de connexion terminée"
   },
+  "Grenada": {
+    "Grenada": "Grenade"
+  },
   "Grid": {
     "Grid": "Grille"
   },
@@ -4835,6 +4970,9 @@
   "Grows or shrinks the space windows keep clear": {
     "Grows or shrinks the space windows keep clear": "Agrandit ou réduit l’espace que les fenêtres laissent libre"
   },
+  "Guernsey": {
+    "Guernsey": "Guernesey"
+  },
   "H": {
     "H": "H"
   },
@@ -4852,6 +4990,9 @@
   },
   "Hardware": {
     "Hardware": "Matériel"
+  },
+  "Havana": {
+    "Havana": "La Havane"
   },
   "Hazardous": {
     "Hazardous": "Dangereux"
@@ -5035,6 +5176,9 @@
   },
   "History size, retention, paste behavior": {
     "History size, retention, paste behavior": "Taille de l’historique, conservation, comportement du collage"
+  },
+  "Ho Chi Minh": {
+    "Ho Chi Minh": "Hô-Chi-Minh-Ville"
   },
   "Hold Ctrl, Alt or Super and press a key. Esc cancels.": {
     "Hold Ctrl, Alt or Super and press a key. Esc cancels.": "Maintenez Ctrl, Alt ou Super et appuyez sur une touche. Échap pour annuler."
@@ -5334,6 +5478,9 @@
   "Index scale": {
     "Index scale": "Échelle de l’indice"
   },
+  "Indian": {
+    "Indian": "Océan Indien"
+  },
   "Indicator style": {
     "Indicator style": "Style de l’indicateur"
   },
@@ -5556,6 +5703,9 @@
   "Iris Bloom": {
     "Iris Bloom": "Floraison Iris"
   },
+  "Irkutsk": {
+    "Irkutsk": "Irkoutsk"
+  },
   "Island": {
     "Island": "Island"
   },
@@ -5570,6 +5720,9 @@
   },
   "Island widgets above the clock sit before it, the rest after it": {
     "Island widgets above the clock sit before it, the rest after it": "Les widgets de l’Island placés au-dessus de l’horloge se trouvent avant elle, les autres après"
+  },
+  "Isle of Man": {
+    "Isle of Man": "Île de Man"
   },
   "Isolate displays": {
     "Isolate displays": "Isoler les écrans"
@@ -5595,6 +5748,12 @@
   "JSON output path": {
     "JSON output path": "Chemin de sortie JSON"
   },
+  "Jamaica": {
+    "Jamaica": "Jamaïque"
+  },
+  "Jerusalem": {
+    "Jerusalem": "Jérusalem"
+  },
   "Jobs": {
     "Jobs": "Tâches"
   },
@@ -5603,6 +5762,15 @@
   },
   "Jump to page (1 - %1)": {
     "Jump to page (1 - %1)": "Aller à la page (1 à %1)"
+  },
+  "Kabul": {
+    "Kabul": "Kaboul"
+  },
+  "Kamchatka": {
+    "Kamchatka": "Kamtchatka"
+  },
+  "Kathmandu": {
+    "Kathmandu": "Katmandou"
   },
   "Keep Awake": {
     "Keep Awake": "Maintenir éveillé"
@@ -5652,6 +5820,9 @@
   "Kept for %1 days on this device": {
     "Kept for %1 days on this device": "Conservé %1 jours sur cet appareil"
   },
+  "Kerguelen": {
+    "Kerguelen": "Îles Kerguelen"
+  },
   "Kernel": {
     "Kernel": "Noyau"
   },
@@ -5687,6 +5858,12 @@
   },
   "Kill Session": {
     "Kill Session": "Tuer la session"
+  },
+  "Krasnoyarsk": {
+    "Krasnoyarsk": "Krasnoïarsk"
+  },
+  "Kuwait": {
+    "Kuwait": "Koweït"
   },
   "L1 cache": {
     "L1 cache": "Cache L1"
@@ -5958,6 +6135,9 @@
   "Linux": {
     "Linux": "Linux"
   },
+  "Lisbon": {
+    "Lisbon": "Lisbonne"
+  },
   "List": {
     "List": "Liste"
   },
@@ -6093,6 +6273,9 @@
   "Longitude": {
     "Longitude": "Longitude"
   },
+  "Lord Howe": {
+    "Lord Howe": "Île Lord Howe"
+  },
   "Low": {
     "Low": "Basse"
   },
@@ -6147,6 +6330,12 @@
   "Mac": {
     "Mac": "Mac"
   },
+  "Macau": {
+    "Macau": "Macao"
+  },
+  "Madeira": {
+    "Madeira": "Madère"
+  },
   "Magic packet": {
     "Magic packet": "Paquet magique"
   },
@@ -6170,6 +6359,9 @@
   },
   "Make it yours": {
     "Make it yours": "À votre goût"
+  },
+  "Malta": {
+    "Malta": "Malte"
   },
   "Manage Registries": {
     "Manage Registries": "Gérer les dépôts"
@@ -6200,6 +6392,9 @@
   },
   "Mango service not available": {
     "Mango service not available": "Service Mango indisponible"
+  },
+  "Manila": {
+    "Manila": "Manille"
   },
   "Manual": {
     "Manual": "Manuel"
@@ -6251,6 +6446,9 @@
   },
   "Marker Waste Full": {
     "Marker Waste Full": "Bac de récupération plein"
+  },
+  "Marquesas": {
+    "Marquesas": "Îles Marquises"
   },
   "Master": {
     "Master": "Master"
@@ -6311,6 +6509,9 @@
   },
   "Matugen templates": {
     "Matugen templates": "Modèles Matugen"
+  },
+  "Mauritius": {
+    "Mauritius": "Maurice"
   },
   "Max %1": {
     "Max %1": "Max %1"
@@ -6444,6 +6645,9 @@
   "Metrics": {
     "Metrics": "Métriques"
   },
+  "Mexico City": {
+    "Mexico City": "Mexico"
+  },
   "Microphone": {
     "Microphone": "Microphone"
   },
@@ -6534,6 +6738,9 @@
   "Modular widget bar": {
     "Modular widget bar": "Barre de widgets modulaire"
   },
+  "Mogadishu": {
+    "Mogadishu": "Mogadiscio"
+  },
   "Monitor": {
     "Monitor": "Moniteur"
   },
@@ -6593,6 +6800,9 @@
   },
   "Morning": {
     "Morning": "Matin"
+  },
+  "Moscow": {
+    "Moscow": "Moscou"
   },
   "Most Saturated": {
     "Most Saturated": "La plus saturée"
@@ -6690,6 +6900,9 @@
   "Multiplexers": {
     "Multiplexers": "Multiplexeurs"
   },
+  "Muscat": {
+    "Muscat": "Mascate"
+  },
   "Music player": {
     "Music player": "Lecteur de musique"
   },
@@ -6749,6 +6962,9 @@
   },
   "Navigate": {
     "Navigate": "Naviguer"
+  },
+  "Ndjamena": {
+    "Ndjamena": "N’Djaména"
   },
   "Near island": {
     "Near island": "Près de l’Island"
@@ -6857,6 +7073,9 @@
   },
   "Nice": {
     "Nice": "Nice"
+  },
+  "Nicosia": {
+    "Nicosia": "Nicosie"
   },
   "Night": {
     "Night": "Nuit"
@@ -7266,6 +7485,9 @@
   "None active": {
     "None active": "Aucun actif"
   },
+  "Norfolk": {
+    "Norfolk": "Île Norfolk"
+  },
   "Normal": {
     "Normal": "Normal"
   },
@@ -7274,6 +7496,9 @@
   },
   "Normal routing": {
     "Normal routing": "Routage normal"
+  },
+  "North Dakota": {
+    "North Dakota": "Dakota du Nord"
   },
   "Not active": {
     "Not active": "Inactif"
@@ -7391,6 +7616,12 @@
   },
   "Notify when limit is reached": {
     "Notify when limit is reached": "Notifier lorsque la limite est atteinte"
+  },
+  "Noumea": {
+    "Noumea": "Nouméa"
+  },
+  "Novosibirsk": {
+    "Novosibirsk": "Novossibirsk"
   },
   "Now playing": {
     "Now playing": "Lecture en cours"
@@ -7824,6 +8055,9 @@
   "PM2.5 %1 µg/m³": {
     "PM2.5 %1 µg/m³": "PM2,5 : %1 µg/m³"
   },
+  "Pacific": {
+    "Pacific": "Pacifique"
+  },
   "Package name (e.g., docker)": {
     "Package name (e.g., docker)": "Nom du paquet (ex. : docker)"
   },
@@ -7865,6 +8099,9 @@
   },
   "Pairing...": {
     "Pairing...": "Appairage en cours…"
+  },
+  "Palau": {
+    "Palau": "Palaos"
   },
   "Palette": {
     "Palette": "Palette"
@@ -8550,6 +8787,9 @@
   "Public key": {
     "Public key": "Clé publique"
   },
+  "Puerto Rico": {
+    "Puerto Rico": "Porto Rico"
+  },
   "Pulse": {
     "Pulse": "Pulsation"
   },
@@ -9060,6 +9300,9 @@
   "Retry": {
     "Retry": "Réessayer"
   },
+  "Reunion": {
+    "Reunion": "La Réunion"
+  },
   "Reuses the compiled interface from the last start": {
     "Reuses the compiled interface from the last start": "Réutilise l’interface compilée lors du dernier démarrage"
   },
@@ -9113,6 +9356,9 @@
   },
   "Ripple effects": {
     "Ripple effects": "Effets d’ondulation"
+  },
+  "Riyadh": {
+    "Riyadh": "Riyad"
   },
   "Root Filesystem": {
     "Root Filesystem": "Système de fichiers racine"
@@ -9252,11 +9498,20 @@
   "SW": {
     "SW": "SO"
   },
+  "Samarkand": {
+    "Samarkand": "Samarcande"
+  },
   "Same as workspace change": {
     "Same as workspace change": "Comme le changement d’espace de travail"
   },
   "Same keys as %1": {
     "Same keys as %1": "Mêmes touches que %1"
+  },
+  "San Marino": {
+    "San Marino": "Saint-Marin"
+  },
+  "Sao Tome": {
+    "Sao Tome": "Sao Tomé"
   },
   "Satellites": {
     "Satellites": "Satellites"
@@ -9629,6 +9884,9 @@
   },
   "Sent since boot": {
     "Sent since boot": "Envoyé depuis le démarrage"
+  },
+  "Seoul": {
+    "Seoul": "Séoul"
   },
   "Separate": {
     "Separate": "Séparé"
@@ -10137,6 +10395,9 @@
   "Silence notifications": {
     "Silence notifications": "Mettre les notifications en sourdine"
   },
+  "Singapore": {
+    "Singapore": "Singapour"
+  },
   "Single-line popup": {
     "Single-line popup": "Popup sur une ligne"
   },
@@ -10287,6 +10548,9 @@
   "Sources for plugins and themes. Registries are git repositories with a plugins/ or themes/ directory.": {
     "Sources for plugins and themes. Registries are git repositories with a plugins/ or themes/ directory.": "Sources des plugins et des thèmes. Les dépôts sont des dépôts git contenant un dossier plugins/ ou themes/."
   },
+  "South Georgia": {
+    "South Georgia": "Géorgie du Sud"
+  },
   "Space reserved for editing\nFinish to apply the selected height.": {
     "Space reserved for editing\nFinish to apply the selected height.": "Espace réservé pour l’édition\nTerminez pour appliquer la hauteur sélectionnée."
   },
@@ -10370,6 +10634,27 @@
   },
   "Squircle": {
     "Squircle": "Squircle"
+  },
+  "St Barthelemy": {
+    "St Barthelemy": "Saint-Barthélemy"
+  },
+  "St Helena": {
+    "St Helena": "Sainte-Hélène"
+  },
+  "St Johns": {
+    "St Johns": "Saint-Jean de Terre-Neuve"
+  },
+  "St Kitts": {
+    "St Kitts": "Saint-Christophe"
+  },
+  "St Lucia": {
+    "St Lucia": "Sainte-Lucie"
+  },
+  "St Thomas": {
+    "St Thomas": "Saint-Thomas"
+  },
+  "St Vincent": {
+    "St Vincent": "Saint-Vincent"
   },
   "Stable": {
     "Stable": "Stable"
@@ -10776,11 +11061,20 @@
   "Tap to play": {
     "Tap to play": "Toucher pour lire"
   },
+  "Tashkent": {
+    "Tashkent": "Tachkent"
+  },
   "Taskbar": {
     "Taskbar": "Barre des tâches"
   },
+  "Tbilisi": {
+    "Tbilisi": "Tbilissi"
+  },
   "Teal": {
     "Teal": "Bleu sarcelle"
+  },
+  "Tehran": {
+    "Tehran": "Téhéran"
   },
   "Temp": {
     "Temp": "Temp."
@@ -11007,6 +11301,9 @@
   "Thickness": {
     "Thickness": "Épaisseur"
   },
+  "Thimphu": {
+    "Thimphu": "Thimphou"
+  },
   "Third-Party Plugin Warning": {
     "Third-Party Plugin Warning": "Avertissement sur plugin tiers"
   },
@@ -11091,6 +11388,9 @@
   "Threads": {
     "Threads": "Threads"
   },
+  "Thule": {
+    "Thule": "Thulé"
+  },
   "Thunderstorm": {
     "Thunderstorm": "Orage"
   },
@@ -11159,6 +11459,9 @@
   },
   "Tinted cards and badges across the shell": {
     "Tinted cards and badges across the shell": "Cartes et badges teintés dans tout le shell"
+  },
+  "Tirane": {
+    "Tirane": "Tirana"
   },
   "Title": {
     "Title": "Titre"
@@ -11417,6 +11720,9 @@
   },
   "UV Index": {
     "UV Index": "Indice UV"
+  },
+  "Ulaanbaatar": {
+    "Ulaanbaatar": "Oulan-Bator"
   },
   "Unavailable": {
     "Unavailable": "Indisponible"
@@ -11769,6 +12075,9 @@
   "Uses your wallpaper, fonts and lock screen settings.": {
     "Uses your wallpaper, fonts and lock screen settings.": "Utilise votre fond d’écran, vos polices et les paramètres de votre écran de verrouillage."
   },
+  "Ushuaia": {
+    "Ushuaia": "Ushuaïa"
+  },
   "Using shared settings from Gamma Control": {
     "Using shared settings from Gamma Control": "Utiliser les réglages partagés de contrôle Gamma"
   },
@@ -11880,6 +12189,9 @@
   "Video wallpapers play once, then the next wallpaper is shown": {
     "Video wallpapers play once, then the next wallpaper is shown": "Les fonds d’écran vidéo sont lus une fois, puis le fond d’écran suivant s’affiche"
   },
+  "Vienna": {
+    "Vienna": "Vienne"
+  },
   "View Changes": {
     "View Changes": "Voir les modifications"
   },
@@ -11981,6 +12293,9 @@
   },
   "Warp on display change": {
     "Warp on display change": "Déplacer le curseur au changement d’écran"
+  },
+  "Warsaw": {
+    "Warsaw": "Varsovie"
   },
   "Water": {
     "Water": "Eau"
@@ -12288,11 +12603,20 @@
   "Xray options are in Compositor → Layout": {
     "Xray options are in Compositor → Layout": "Les options Xray se trouvent dans Compositeur → Disposition"
   },
+  "Yakutsk": {
+    "Yakutsk": "Iakoutsk"
+  },
   "Year": {
     "Year": "Année"
   },
+  "Yekaterinburg": {
+    "Yekaterinburg": "Ekaterinbourg"
+  },
   "Yellow": {
     "Yellow": "Jaune"
+  },
+  "Yerevan": {
+    "Yerevan": "Erevan"
   },
   "Yes": {
     "Yes": "Oui"

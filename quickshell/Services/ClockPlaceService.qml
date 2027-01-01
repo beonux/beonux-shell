@@ -16,7 +16,8 @@ Singleton {
 
     // Empty until someone has chosen: the image starts in world time.
     property string zone: ""
-    property var places: []
+    property string listed: ""
+    readonly property var places: ClockPlace.placesIn(listed, table.text(), PlaceNames.names)
     property bool failed: false
     // The city that the weather has from here and not from a person.
     property string ourWeather: ClockPlace.firstWeather
@@ -74,7 +75,7 @@ Singleton {
         running: true
         command: ["timedatectl", "list-timezones"]
         stdout: StdioCollector {
-            onStreamFinished: root.places = ClockPlace.placesIn(this.text, table.text())
+            onStreamFinished: root.listed = this.text
         }
     }
 

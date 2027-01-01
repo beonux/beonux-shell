@@ -1645,6 +1645,13 @@
     "comment": "launcher launch prefix field description"
   },
   {
+    "term": "Addis Ababa",
+    "translation": "",
+    "context": "Addis Ababa",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Address generation",
     "translation": "",
     "context": "Address generation",
@@ -1685,6 +1692,13 @@
     "context": "Adds them to the %1 group so they can use sudo",
     "reference": "",
     "comment": "create user admin toggle description, %1 is a group name"
+  },
+  {
+    "term": "Adelaide",
+    "translation": "",
+    "context": "Adelaide",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Adjust the volume, silence notifications or switch to light mode in one place.",
@@ -1741,6 +1755,13 @@
     "context": "Advanced options",
     "reference": "",
     "comment": "settings button at the bottom of a page that reveals rarely used options"
+  },
+  {
+    "term": "Africa",
+    "translation": "",
+    "context": "Africa",
+    "reference": "",
+    "comment": "part of the world"
   },
   {
     "term": "After %1",
@@ -1811,6 +1832,13 @@
     "context": "Alerts & suppression",
     "reference": "",
     "comment": "settings page title, break reminder sounds and when breaks are held back"
+  },
+  {
+    "term": "Algiers",
+    "translation": "",
+    "context": "Algiers",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Alignment",
@@ -2156,6 +2184,13 @@
     "comment": "app picker checkbox, %1 is a mime type"
   },
   {
+    "term": "America",
+    "translation": "",
+    "context": "America",
+    "reference": "",
+    "comment": "part of the world"
+  },
+  {
     "term": "Amount",
     "translation": "",
     "context": "Amount",
@@ -2266,6 +2301,13 @@
     "context": "Anonymous Identity (optional)",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Antarctica",
+    "translation": "",
+    "context": "Antarctica",
+    "reference": "",
+    "comment": "part of the world"
   },
   {
     "term": "Any window",
@@ -2583,11 +2625,25 @@
     "comment": "default app selector label for archive manager program for zip and tar files"
   },
   {
+    "term": "Arctic",
+    "translation": "",
+    "context": "Arctic",
+    "reference": "",
+    "comment": "part of the world"
+  },
+  {
     "term": "Are you sure you want to kill session \"%1\"?",
     "translation": "",
     "context": "Are you sure you want to kill session \"%1\"?",
     "reference": "",
     "comment": "kill session confirmation, %1 is the session name"
+  },
+  {
+    "term": "Argentina",
+    "translation": "",
+    "context": "Argentina",
+    "reference": "",
+    "comment": "part of the world"
   },
   {
     "term": "Arguments",
@@ -2639,6 +2695,13 @@
     "comment": "sort direction, smallest value first"
   },
   {
+    "term": "Asia",
+    "translation": "",
+    "context": "Asia",
+    "reference": "",
+    "comment": "part of the world"
+  },
+  {
     "term": "Ask Beonux AI",
     "translation": "",
     "context": "Ask Beonux AI",
@@ -2679,6 +2742,20 @@
     "context": "At startup",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Athens",
+    "translation": "",
+    "context": "Athens",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Atlantic",
+    "translation": "",
+    "context": "Atlantic",
+    "reference": "",
+    "comment": "part of the world"
   },
   {
     "term": "Attach",
@@ -2770,6 +2847,13 @@
     "context": "Aurora",
     "reference": "",
     "comment": "Hyprland blur variant"
+  },
+  {
+    "term": "Australia",
+    "translation": "",
+    "context": "Australia",
+    "reference": "",
+    "comment": "part of the world"
   },
   {
     "term": "Auth",
@@ -3206,6 +3290,13 @@
     "comment": "notification setting"
   },
   {
+    "term": "Azores",
+    "translation": "",
+    "context": "Azores",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Back",
     "translation": "",
     "context": "Back",
@@ -3281,6 +3372,27 @@
     "context": "Backlight device",
     "reference": "",
     "comment": "brightness device class label"
+  },
+  {
+    "term": "Baghdad",
+    "translation": "",
+    "context": "Baghdad",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Bahrain",
+    "translation": "",
+    "context": "Bahrain",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Baku",
+    "translation": "",
+    "context": "Baku",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Balance",
@@ -3381,6 +3493,13 @@
     "comment": ""
   },
   {
+    "term": "Barbados",
+    "translation": "",
+    "context": "Barbados",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Bars",
     "translation": "",
     "context": "Bars",
@@ -3472,6 +3591,13 @@
     "comment": "island settings: behavior card title | settings card title: config profile picker options"
   },
   {
+    "term": "Beirut",
+    "translation": "",
+    "context": "Beirut",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Below",
     "translation": "",
     "context": "Below",
@@ -3535,6 +3661,13 @@
     "comment": "link to the source code"
   },
   {
+    "term": "Bermuda",
+    "translation": "",
+    "context": "Bermuda",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Best match",
     "translation": "",
     "context": "Best match",
@@ -3568,6 +3701,13 @@
     "context": "Binds include added",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Bishkek",
+    "translation": "",
+    "context": "Bishkek",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Bit Depth",
@@ -4074,6 +4214,20 @@
     "comment": ""
   },
   {
+    "term": "Brussels",
+    "translation": "",
+    "context": "Brussels",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Bucharest",
+    "translation": "",
+    "context": "Bucharest",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Built-in",
     "translation": "",
     "context": "Built-in",
@@ -4207,6 +4361,13 @@
     "comment": "memory used as file cache"
   },
   {
+    "term": "Cairo",
+    "translation": "",
+    "context": "Cairo",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Calculator",
     "translation": "",
     "context": "Calculator",
@@ -4254,6 +4415,13 @@
     "context": "Can't check for updates",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Canary",
+    "translation": "",
+    "context": "Canary",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Cancel",
@@ -4354,6 +4522,13 @@
     "comment": "battery energy capacity stat label | total size of all drives"
   },
   {
+    "term": "Cape Verde",
+    "translation": "",
+    "context": "Cape Verde",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Caps Lock indicator",
     "translation": "",
     "context": "Caps Lock indicator",
@@ -4443,6 +4618,13 @@
     "context": "Category",
     "reference": "",
     "comment": "plugin browser sort option"
+  },
+  {
+    "term": "Cayman",
+    "translation": "",
+    "context": "Cayman",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Cellular",
@@ -4718,6 +4900,13 @@
     "comment": "computer chassis type"
   },
   {
+    "term": "Chatham",
+    "translation": "",
+    "context": "Chatham",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Cheatsheet",
     "translation": "",
     "context": "Cheatsheet",
@@ -4933,6 +5122,13 @@
     "context": "Choose which displays show this widget",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Christmas",
+    "translation": "",
+    "context": "Christmas",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Chrome comes from Flathub and needs 1.9 GB.",
@@ -5383,6 +5579,13 @@
     "comment": "icon shape, a square with rounded lobes at its corners"
   },
   {
+    "term": "Cocos",
+    "translation": "",
+    "context": "Cocos",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Codec switched successfully",
     "translation": "",
     "context": "Codec switched successfully",
@@ -5619,6 +5822,13 @@
     "context": "Community",
     "reference": "",
     "comment": "about page card title, chat and community links"
+  },
+  {
+    "term": "Comoro",
+    "translation": "",
+    "context": "Comoro",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Compact",
@@ -6069,6 +6279,13 @@
     "comment": "noun, niri keybind cooldown time field label"
   },
   {
+    "term": "Copenhagen",
+    "translation": "",
+    "context": "Copenhagen",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Copied to clipboard",
     "translation": "",
     "context": "Copied to clipboard",
@@ -6417,6 +6634,13 @@
     "context": "Ctrl+%1 is used for password editing",
     "reference": "",
     "comment": "lock screen security key shortcut reserved key warning"
+  },
+  {
+    "term": "Curacao",
+    "translation": "",
+    "context": "Curacao",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Current",
@@ -6809,6 +7033,13 @@
     "context": "Daily screen time limit reached",
     "reference": "",
     "comment": "screen time notification title"
+  },
+  {
+    "term": "Damascus",
+    "translation": "",
+    "context": "Damascus",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Dank",
@@ -7355,6 +7586,13 @@
     "context": "Dew point %1",
     "reference": "",
     "comment": "Weather dew point temperature"
+  },
+  {
+    "term": "Dhaka",
+    "translation": "",
+    "context": "Dhaka",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Did you mean",
@@ -7959,6 +8197,13 @@
     "comment": "matugen source color option"
   },
   {
+    "term": "Dominica",
+    "translation": "",
+    "context": "Dominica",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Don't Allow",
     "translation": "",
     "context": "Don't Allow",
@@ -8155,6 +8400,20 @@
     "comment": "bar maximize detection toggle description"
   },
   {
+    "term": "Dubai",
+    "translation": "",
+    "context": "Dubai",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "DumontDUrville",
+    "translation": "",
+    "context": "DumontDUrville",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Dune",
     "translation": "",
     "context": "Dune",
@@ -8188,6 +8447,13 @@
     "context": "Duration",
     "reference": "",
     "comment": "animation duration slider label, also idle inhibitor duration dropdown"
+  },
+  {
+    "term": "Dushanbe",
+    "translation": "",
+    "context": "Dushanbe",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Dusk (Astronomical Twilight)",
@@ -8279,6 +8545,13 @@
     "context": "EAQI",
     "reference": "",
     "comment": "European Air Quality Index abbreviation"
+  },
+  {
+    "term": "Easter",
+    "translation": "",
+    "context": "Easter",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Edge",
@@ -9751,6 +10024,13 @@
     "comment": "air quality category"
   },
   {
+    "term": "Famagusta",
+    "translation": "",
+    "context": "Famagusta",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Family",
     "translation": "",
     "context": "Family",
@@ -9763,6 +10043,13 @@
     "context": "Fan",
     "reference": "",
     "comment": "GPU fan speed"
+  },
+  {
+    "term": "Faroe",
+    "translation": "",
+    "context": "Faroe",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Featured plugin",
@@ -9791,6 +10078,13 @@
     "context": "Field",
     "reference": "",
     "comment": "notification rule dropdown label, which notification field to match"
+  },
+  {
+    "term": "Fiji",
+    "translation": "",
+    "context": "Fiji",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "File",
@@ -10850,6 +11144,20 @@
     "comment": ""
   },
   {
+    "term": "Galapagos",
+    "translation": "",
+    "context": "Galapagos",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Gambier",
+    "translation": "",
+    "context": "Gambier",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Games",
     "translation": "",
     "context": "Games",
@@ -11165,6 +11473,13 @@
     "comment": ""
   },
   {
+    "term": "Grenada",
+    "translation": "",
+    "context": "Grenada",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Grid",
     "translation": "",
     "context": "Grid",
@@ -11249,6 +11564,13 @@
     "comment": "bar and dock exclusive zone offset slider description"
   },
   {
+    "term": "Guernsey",
+    "translation": "",
+    "context": "Guernsey",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "H",
     "translation": "",
     "context": "H",
@@ -11296,6 +11618,13 @@
     "context": "Hardware",
     "reference": "",
     "comment": "system info section"
+  },
+  {
+    "term": "Havana",
+    "translation": "",
+    "context": "Havana",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Hazardous",
@@ -11723,6 +12052,13 @@
     "context": "History size, retention, paste behavior",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Ho Chi Minh",
+    "translation": "",
+    "context": "Ho Chi Minh",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Hold Ctrl, Alt or Super and press a key. Esc cancels.",
@@ -12446,6 +12782,13 @@
     "comment": "weather air quality widget option label for the air quality index scale"
   },
   {
+    "term": "Indian",
+    "translation": "",
+    "context": "Indian",
+    "reference": "",
+    "comment": "part of the world"
+  },
+  {
     "term": "Indicator",
     "translation": "",
     "context": "Indicator",
@@ -12964,6 +13307,13 @@
     "comment": "wallpaper transition option"
   },
   {
+    "term": "Irkutsk",
+    "translation": "",
+    "context": "Irkutsk",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Island",
     "translation": "",
     "context": "Island",
@@ -12997,6 +13347,13 @@
     "context": "Island widgets above the clock sit before it, the rest after it",
     "reference": "",
     "comment": "widgets settings: island widget order hint"
+  },
+  {
+    "term": "Isle of Man",
+    "translation": "",
+    "context": "Isle of Man",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Isolate displays",
@@ -13055,6 +13412,20 @@
     "comment": "injected palette field label, file the command writes its palette to"
   },
   {
+    "term": "Jamaica",
+    "translation": "",
+    "context": "Jamaica",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Jerusalem",
+    "translation": "",
+    "context": "Jerusalem",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Jobs",
     "translation": "",
     "context": "Jobs",
@@ -13074,6 +13445,27 @@
     "context": "Jump to page (1 - %1)",
     "reference": "",
     "comment": "wallpaper page jump prompt, %1 is the last page number"
+  },
+  {
+    "term": "Kabul",
+    "translation": "",
+    "context": "Kabul",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Kamchatka",
+    "translation": "",
+    "context": "Kamchatka",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Kathmandu",
+    "translation": "",
+    "context": "Kathmandu",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Keep Awake",
@@ -13181,6 +13573,13 @@
     "comment": "screen time history description, %1 is a number of days"
   },
   {
+    "term": "Kerguelen",
+    "translation": "",
+    "context": "Kerguelen",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Kernel",
     "translation": "",
     "context": "Kernel",
@@ -13270,6 +13669,20 @@
     "context": "Kill Session",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Krasnoyarsk",
+    "translation": "",
+    "context": "Krasnoyarsk",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Kuwait",
+    "translation": "",
+    "context": "Kuwait",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "L1 cache",
@@ -13916,6 +14329,13 @@
     "comment": "keyboard keycap style name"
   },
   {
+    "term": "Lisbon",
+    "translation": "",
+    "context": "Lisbon",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "List",
     "translation": "",
     "context": "List",
@@ -14186,7 +14606,7 @@
     "translation": "",
     "context": "London",
     "reference": "",
-    "comment": ""
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Long",
@@ -14243,6 +14663,13 @@
     "context": "Longitude",
     "reference": "",
     "comment": "weather location coordinate text field label"
+  },
+  {
+    "term": "Lord Howe",
+    "translation": "",
+    "context": "Lord Howe",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Low",
@@ -14371,6 +14798,20 @@
     "comment": "keyboard keycap style name"
   },
   {
+    "term": "Macau",
+    "translation": "",
+    "context": "Macau",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Madeira",
+    "translation": "",
+    "context": "Madeira",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Magic packet",
     "translation": "",
     "context": "Magic packet",
@@ -14425,6 +14866,13 @@
     "context": "Make it yours",
     "reference": "",
     "comment": "welcome window tip title"
+  },
+  {
+    "term": "Malta",
+    "translation": "",
+    "context": "Malta",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Manage Registries",
@@ -14488,6 +14936,13 @@
     "context": "Mango service not available",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Manila",
+    "translation": "",
+    "context": "Manila",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Manual",
@@ -14609,6 +15064,13 @@
     "comment": ""
   },
   {
+    "term": "Marquesas",
+    "translation": "",
+    "context": "Marquesas",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Master",
     "translation": "",
     "context": "Master",
@@ -14719,6 +15181,13 @@
     "context": "Matugen templates",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Mauritius",
+    "translation": "",
+    "context": "Mauritius",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Max %1",
@@ -15043,6 +15512,13 @@
     "comment": "system monitor settings section title for the shown devices"
   },
   {
+    "term": "Mexico City",
+    "translation": "",
+    "context": "Mexico City",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Microphone",
     "translation": "",
     "context": "Microphone",
@@ -15267,6 +15743,13 @@
     "comment": "Modified"
   },
   {
+    "term": "Mogadishu",
+    "translation": "",
+    "context": "Mogadishu",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Monitor",
     "translation": "",
     "context": "Monitor",
@@ -15405,6 +15888,13 @@
     "context": "Morning",
     "reference": "",
     "comment": "time of day period name in weather view"
+  },
+  {
+    "term": "Moscow",
+    "translation": "",
+    "context": "Moscow",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Most Saturated",
@@ -15617,6 +16107,13 @@
     "comment": "settings page name for terminal multiplexers like tmux"
   },
   {
+    "term": "Muscat",
+    "translation": "",
+    "context": "Muscat",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Music player",
     "translation": "",
     "context": "Music player",
@@ -15755,6 +16252,13 @@
     "context": "Navigate",
     "reference": "",
     "comment": "verb, keyboard shortcut hint for arrow keys"
+  },
+  {
+    "term": "Ndjamena",
+    "translation": "",
+    "context": "Ndjamena",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Near island",
@@ -15986,6 +16490,13 @@
     "context": "Nice",
     "reference": "",
     "comment": "process column: Linux nice value, scheduling priority"
+  },
+  {
+    "term": "Nicosia",
+    "translation": "",
+    "context": "Nicosia",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Night",
@@ -16891,6 +17402,13 @@
     "comment": ""
   },
   {
+    "term": "Norfolk",
+    "translation": "",
+    "context": "Norfolk",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Normal",
     "translation": "",
     "context": "Normal",
@@ -16917,6 +17435,13 @@
     "context": "Normal routing",
     "reference": "",
     "comment": "shared shortcuts option, shortcuts open where they normally would"
+  },
+  {
+    "term": "North Dakota",
+    "translation": "",
+    "context": "North Dakota",
+    "reference": "",
+    "comment": "part of the world"
   },
   {
     "term": "Not active",
@@ -17183,6 +17708,20 @@
     "context": "Notify when limit is reached",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Noumea",
+    "translation": "",
+    "context": "Noumea",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Novosibirsk",
+    "translation": "",
+    "context": "Novosibirsk",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Now playing",
@@ -18228,6 +18767,13 @@
     "comment": "fine particulate matter concentration"
   },
   {
+    "term": "Pacific",
+    "translation": "",
+    "context": "Pacific",
+    "reference": "",
+    "comment": "part of the world"
+  },
+  {
     "term": "Package name (e.g., docker)",
     "translation": "",
     "context": "Package name (e.g., docker)",
@@ -18324,6 +18870,13 @@
     "context": "Pairing...",
     "reference": "",
     "comment": "bluetooth device status while pairing is in progress"
+  },
+  {
+    "term": "Palau",
+    "translation": "",
+    "context": "Palau",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Palette",
@@ -19901,6 +20454,13 @@
     "comment": "WireGuard key field"
   },
   {
+    "term": "Puerto Rico",
+    "translation": "",
+    "context": "Puerto Rico",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Pulse",
     "translation": "",
     "context": "Pulse",
@@ -21084,6 +21644,13 @@
     "comment": "retry failed action button"
   },
   {
+    "term": "Reunion",
+    "translation": "",
+    "context": "Reunion",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Reuses the compiled interface from the last start",
     "translation": "",
     "context": "Reuses the compiled interface from the last start",
@@ -21208,6 +21775,13 @@
     "context": "Ripple effects",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Riyadh",
+    "translation": "",
+    "context": "Riyadh",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Root Filesystem",
@@ -21525,11 +22099,32 @@
     "comment": "Southwest compass direction"
   },
   {
+    "term": "Samarkand",
+    "translation": "",
+    "context": "Samarkand",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Same as workspace change",
     "translation": "",
     "context": "Same as workspace change",
     "reference": "",
     "comment": "Hyprland cursor warp option, follow the workspace change warp setting"
+  },
+  {
+    "term": "San Marino",
+    "translation": "",
+    "context": "San Marino",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "Sao Tome",
+    "translation": "",
+    "context": "Sao Tome",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Satellites",
@@ -22426,6 +23021,13 @@
     "context": "Sent since boot",
     "reference": "",
     "comment": "network data sent since the system started"
+  },
+  {
+    "term": "Seoul",
+    "translation": "",
+    "context": "Seoul",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Separate",
@@ -23625,6 +24227,13 @@
     "comment": ""
   },
   {
+    "term": "Singapore",
+    "translation": "",
+    "context": "Singapore",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Single-line popup",
     "translation": "",
     "context": "Single-line popup",
@@ -23968,6 +24577,13 @@
     "comment": ""
   },
   {
+    "term": "South Georgia",
+    "translation": "",
+    "context": "South Georgia",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Space reserved for editing\nFinish to apply the selected height.",
     "translation": "",
     "context": "Space reserved for editing\nFinish to apply the selected height.",
@@ -24169,6 +24785,55 @@
     "context": "Squircle",
     "reference": "",
     "comment": "icon shape"
+  },
+  {
+    "term": "St Barthelemy",
+    "translation": "",
+    "context": "St Barthelemy",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "St Helena",
+    "translation": "",
+    "context": "St Helena",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "St Johns",
+    "translation": "",
+    "context": "St Johns",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "St Kitts",
+    "translation": "",
+    "context": "St Kitts",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "St Lucia",
+    "translation": "",
+    "context": "St Lucia",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "St Thomas",
+    "translation": "",
+    "context": "St Thomas",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
+    "term": "St Vincent",
+    "translation": "",
+    "context": "St Vincent",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Stable",
@@ -25186,6 +25851,13 @@
     "comment": ""
   },
   {
+    "term": "Tashkent",
+    "translation": "",
+    "context": "Tashkent",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Taskbar",
     "translation": "",
     "context": "Taskbar",
@@ -25193,11 +25865,25 @@
     "comment": "dock style option, alternative to compact"
   },
   {
+    "term": "Tbilisi",
+    "translation": "",
+    "context": "Tbilisi",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Teal",
     "translation": "",
     "context": "Teal",
     "reference": "",
     "comment": "seed color hue"
+  },
+  {
+    "term": "Tehran",
+    "translation": "",
+    "context": "Tehran",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Temp",
@@ -25669,6 +26355,13 @@
     "comment": "slider label, border or outline width in pixels"
   },
   {
+    "term": "Thimphu",
+    "translation": "",
+    "context": "Thimphu",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Third-Party Plugin Warning",
     "translation": "",
     "context": "Third-Party Plugin Warning",
@@ -25851,6 +26544,13 @@
     "comment": "number of threads, CPU or process"
   },
   {
+    "term": "Thule",
+    "translation": "",
+    "context": "Thule",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Thunderstorm",
     "translation": "",
     "context": "Thunderstorm",
@@ -26010,6 +26710,13 @@
     "context": "Tinted cards and badges across the shell",
     "reference": "",
     "comment": "container saturation setting description"
+  },
+  {
+    "term": "Tirane",
+    "translation": "",
+    "context": "Tirane",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Title",
@@ -26633,6 +27340,13 @@
     "context": "UV Index",
     "reference": "",
     "comment": ""
+  },
+  {
+    "term": "Ulaanbaatar",
+    "translation": "",
+    "context": "Ulaanbaatar",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Unavailable",
@@ -27419,6 +28133,13 @@
     "comment": "login screen appearance"
   },
   {
+    "term": "Ushuaia",
+    "translation": "",
+    "context": "Ushuaia",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Using shared settings from Gamma Control",
     "translation": "",
     "context": "Using shared settings from Gamma Control",
@@ -27678,6 +28399,13 @@
     "comment": "wallpaper cycling toggle description"
   },
   {
+    "term": "Vienna",
+    "translation": "",
+    "context": "Vienna",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "View Changes",
     "translation": "",
     "context": "View Changes",
@@ -27928,6 +28656,13 @@
     "context": "Warp on display change",
     "reference": "",
     "comment": "Hyprland cursor option, move the pointer to the last focused window when focus moves to another display"
+  },
+  {
+    "term": "Warsaw",
+    "translation": "",
+    "context": "Warsaw",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Water",
@@ -28672,6 +29407,13 @@
     "comment": ""
   },
   {
+    "term": "Yakutsk",
+    "translation": "",
+    "context": "Yakutsk",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Year",
     "translation": "",
     "context": "Year",
@@ -28679,11 +29421,25 @@
     "comment": "date format legend, calendar year"
   },
   {
+    "term": "Yekaterinburg",
+    "translation": "",
+    "context": "Yekaterinburg",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
+  },
+  {
     "term": "Yellow",
     "translation": "",
     "context": "Yellow",
     "reference": "",
     "comment": "seed color hue"
+  },
+  {
+    "term": "Yerevan",
+    "translation": "",
+    "context": "Yerevan",
+    "reference": "",
+    "comment": "name of a place, for its time zone"
   },
   {
     "term": "Yes",

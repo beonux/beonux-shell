@@ -43,7 +43,7 @@ Row {
                     if (ClockPlaceService.failed)
                         return I18n.tr("The clock was not changed. Try again.", "welcome window, the time zone could not be set");
                     if (ClockPlaceService.zone)
-                        return I18n.tr("The time is now that of %1.", "welcome window, %1 is a city").arg(ClockPlace.cityOf(ClockPlaceService.zone));
+                        return I18n.tr("The time is now that of %1.", "welcome window, %1 is a city").arg(ClockPlace.cityOf(ClockPlaceService.zone, PlaceNames.names));
                     return I18n.tr("Choose a city in your time zone.", "welcome window question");
                 }
                 font.pixelSize: Theme.fontSizeMedium
@@ -60,7 +60,8 @@ Row {
             focusPolicy: Qt.StrongFocus
             Accessible.name: I18n.tr("Set your clock", "welcome window question title")
             emptyText: I18n.tr("Choose a city", "welcome window, before a city was chosen")
-            options: ClockPlaceService.places.map(ClockPlace.nameOf)
+            options: ClockPlaceService.places.map(zone => ClockPlace.nameOf(zone, PlaceNames.names))
+            optionSearchTexts: ClockPlaceService.places.map(zone => ClockPlace.searchOf(zone, PlaceNames.names))
             optionValues: ClockPlaceService.places
             onValueChanged: zone => ClockPlaceService.choose(zone)
         }

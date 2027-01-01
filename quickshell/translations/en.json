@@ -1794,7 +1794,7 @@
   {
     "term": "Add",
     "context": "Add",
-    "reference": "Modals/GlobalShortcutsModal.qml:145, Modules/Settings/MediaPlayerTab.qml:201, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkVpnTab.qml:125, Modules/Settings/Fcitx5AddonTab.qml:145, Modules/Settings/Fcitx5AddonTab.qml:160, Modules/Settings/DockHubHeader.qml:55, Modules/Settings/BarHubHeader.qml:102, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/GammaControlTab.qml:310, Modules/Settings/NetworkTailscaleAddTab.qml:78, Modules/Settings/Fcitx5Tab.qml:396, Modules/Settings/Fcitx5Tab.qml:444, Modules/Settings/NetworkFirewallTab.qml:302, Modules/Settings/NetworkFirewallTab.qml:459, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/WellbeingLimitsTab.qml:75, Modules/Settings/NetworkConnectionsTab.qml:258, Modules/Settings/PluginsManageTab.qml:183, Modules/Settings/DesktopWidgetsTab.qml:146, Modules/Plugins/ListSettingWithInput.qml:53, Modules/Settings/BarWidgetOptions/ClockOptions.qml:216, Modules/Settings/BarWidgetOptions/KeyboardLayoutOptions.qml:94, Modules/Settings/Widgets/SettingsMetricList.qml:158, Modules/Settings/Widgets/SettingsKeyList.qml:78, Modules/Settings/Widgets/SettingsKeyList.qml:100, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
+    "reference": "Modals/GlobalShortcutsModal.qml:145, Modules/Settings/MediaPlayerTab.qml:201, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkVpnTab.qml:125, Modules/Settings/Fcitx5AddonTab.qml:145, Modules/Settings/Fcitx5AddonTab.qml:160, Modules/Settings/DockHubHeader.qml:55, Modules/Settings/BarHubHeader.qml:102, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/GammaControlTab.qml:310, Modules/Settings/NetworkTailscaleAddTab.qml:78, Modules/Settings/Fcitx5Tab.qml:396, Modules/Settings/Fcitx5Tab.qml:444, Modules/Settings/NetworkFirewallTab.qml:302, Modules/Settings/NetworkFirewallTab.qml:459, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/WellbeingLimitsTab.qml:75, Modules/Settings/NetworkConnectionsTab.qml:258, Modules/Settings/PluginsManageTab.qml:183, Modules/Settings/DesktopWidgetsTab.qml:146, Modules/Plugins/ListSettingWithInput.qml:53, Modules/Settings/BarWidgetOptions/ClockOptions.qml:211, Modules/Settings/BarWidgetOptions/KeyboardLayoutOptions.qml:94, Modules/Settings/Widgets/SettingsMetricList.qml:158, Modules/Settings/Widgets/SettingsKeyList.qml:78, Modules/Settings/Widgets/SettingsKeyList.qml:100, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
     "comment": "verb, button that adds a new item to a list",
     "tags": [
       "settings",
@@ -2022,7 +2022,7 @@
   {
     "term": "Add time zone",
     "context": "Add time zone",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:302",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:297",
     "comment": "bottom sheet title for selecting a time zone",
     "tags": [
       "settings"
@@ -2131,6 +2131,15 @@
     ]
   },
   {
+    "term": "Addis Ababa",
+    "context": "Addis Ababa",
+    "reference": "Common/PlaceNames.qml:10",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Address generation",
     "context": "Address generation",
     "reference": "Modules/Settings/NetworkConnection/ConnectionIpSection.qml:305",
@@ -2182,6 +2191,15 @@
     "comment": "create user admin toggle description, %1 is a group name",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Adelaide",
+    "context": "Adelaide",
+    "reference": "Common/PlaceNames.qml:11",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -2255,6 +2273,15 @@
     "comment": "settings button at the bottom of a page that reveals rarely used options",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Africa",
+    "context": "Africa",
+    "reference": "Common/PlaceNames.qml:12",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -2344,6 +2371,15 @@
     "context": "Alerts & suppression",
     "reference": "Common/SettingsTabs.qml:360",
     "comment": "settings page title, break reminder sounds and when breaks are held back",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Algiers",
+    "context": "Algiers",
+    "reference": "Common/PlaceNames.qml:13",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -2794,6 +2830,15 @@
     ]
   },
   {
+    "term": "America",
+    "context": "America",
+    "reference": "Common/PlaceNames.qml:14",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Amount",
     "context": "Amount",
     "reference": "Modules/Settings/WindowRuleEditorDialog.qml:1369, Modules/Settings/WindowRuleEditorDialog.qml:1383, Modules/Settings/WindowRuleEditorDialog.qml:1469, Modules/Settings/WindowRuleEditorDialog.qml:1481, Modules/Settings/KeybindEditorDialog.qml:980, Modules/Settings/CompositorLayoutTab.qml:1405, Modules/Settings/BarWidgetOptions/WorkspaceSwitcherOptions.qml:169",
@@ -2935,6 +2980,15 @@
     "context": "Anonymous Identity (optional)",
     "reference": "Modules/Network/EnterpriseAuthForm.qml:344",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Antarctica",
+    "context": "Antarctica",
+    "reference": "Common/PlaceNames.qml:15",
+    "comment": "part of the world",
     "tags": [
       "shell"
     ]
@@ -3350,10 +3404,28 @@
     ]
   },
   {
+    "term": "Arctic",
+    "context": "Arctic",
+    "reference": "Common/PlaceNames.qml:16",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Are you sure you want to kill session \"%1\"?",
     "context": "Are you sure you want to kill session \"%1\"?",
     "reference": "Modals/MuxModal.qml:93",
     "comment": "kill session confirmation, %1 is the session name",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Argentina",
+    "context": "Argentina",
+    "reference": "Common/PlaceNames.qml:17",
+    "comment": "part of the world",
     "tags": [
       "shell"
     ]
@@ -3424,6 +3496,15 @@
     ]
   },
   {
+    "term": "Asia",
+    "context": "Asia",
+    "reference": "Common/PlaceNames.qml:18",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Ask Beonux AI",
     "context": "Ask Beonux AI",
     "reference": "Modals/DLauncherV2/ResultsList.qml:1625",
@@ -3475,6 +3556,24 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Athens",
+    "context": "Athens",
+    "reference": "Common/PlaceNames.qml:19",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Atlantic",
+    "context": "Atlantic",
+    "reference": "Common/PlaceNames.qml:20",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -3593,6 +3692,15 @@
     "comment": "Hyprland blur variant",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Australia",
+    "context": "Australia",
+    "reference": "Common/PlaceNames.qml:21",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -4161,6 +4269,15 @@
     ]
   },
   {
+    "term": "Azores",
+    "context": "Azores",
+    "reference": "Common/PlaceNames.qml:22",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Back",
     "context": "Back",
     "reference": "Modals/Settings/SettingsContent.qml:711, Modals/DLauncherV2/AppEditView.qml:106, Modals/Clipboard/ClipboardEditor.qml:218, Modules/ProcessList/ProcessContextMenu.qml:105, Modules/DDash/Media/MediaPlaybackSheet.qml:248, Modules/ControlCenter/Components/CcDockedEditPanel.qml:265, Modules/DBar/Widgets/TrayMenuContent.qml:137",
@@ -4258,6 +4375,33 @@
     "context": "Backlight device",
     "reference": "Services/BrightnessService.qml:700",
     "comment": "brightness device class label",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Baghdad",
+    "context": "Baghdad",
+    "reference": "Common/PlaceNames.qml:23",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Bahrain",
+    "context": "Bahrain",
+    "reference": "Common/PlaceNames.qml:24",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Baku",
+    "context": "Baku",
+    "reference": "Common/PlaceNames.qml:25",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -4393,6 +4537,15 @@
     ]
   },
   {
+    "term": "Barbados",
+    "context": "Barbados",
+    "reference": "Common/PlaceNames.qml:26",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Bars",
     "context": "Bars",
     "reference": "Modules/Settings/BarHubHeader.qml:98, Modules/Settings/ShadowsTab.qml:203",
@@ -4512,6 +4665,15 @@
     ]
   },
   {
+    "term": "Beirut",
+    "context": "Beirut",
+    "reference": "Common/PlaceNames.qml:27",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Below",
     "context": "Below",
     "reference": "Modules/Settings/DBarTab.qml:183",
@@ -4593,6 +4755,15 @@
     ]
   },
   {
+    "term": "Bermuda",
+    "context": "Bermuda",
+    "reference": "Common/PlaceNames.qml:28",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Best match",
     "context": "Best match",
     "reference": "Modules/Settings/ThemeIconsTab.qml:299",
@@ -4633,6 +4804,15 @@
     "context": "Binds include added",
     "reference": "Services/KeybindsService.qml:308",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Bishkek",
+    "context": "Bishkek",
+    "reference": "Common/PlaceNames.qml:29",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -5290,6 +5470,24 @@
     ]
   },
   {
+    "term": "Brussels",
+    "context": "Brussels",
+    "reference": "Common/PlaceNames.qml:30",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Bucharest",
+    "context": "Bucharest",
+    "reference": "Common/PlaceNames.qml:31",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Built-in",
     "context": "Built-in",
     "reference": "Modules/Settings/SoundsTab.qml:72, Modules/Settings/LauncherTab.qml:747, Modules/Settings/Widgets/MaterialWallpaperCarousel.qml:80",
@@ -5462,6 +5660,15 @@
     ]
   },
   {
+    "term": "Cairo",
+    "context": "Cairo",
+    "reference": "Common/PlaceNames.qml:32",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Calculator",
     "context": "Calculator",
     "reference": "Modules/DDash/DashRegistry.qml:316, Modules/DDash/Overview/CalculatorCard.qml:27",
@@ -5526,9 +5733,18 @@
     ]
   },
   {
+    "term": "Canary",
+    "context": "Canary",
+    "reference": "Common/PlaceNames.qml:33",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "DMSShell.qml:373, DMSShell.qml:397, Modals/BluetoothPairingModal.qml:269, Modals/WorkspaceRenameModal.qml:90, Modals/GlobalShortcutsModal.qml:138, Modals/PolkitAuthContent.qml:210, Modals/WifiPasswordModal.qml:87, Modules/ProfileCaptureBar.qml:74, Modals/Common/ConfirmModal.qml:14, Modals/Common/ConfirmModal.qml:32, Modals/Common/ConfirmDialogOverlay.qml:13, Modals/Common/ConfirmDialogOverlay.qml:36, Modals/Common/InputModal.qml:17, Modals/Common/InputModal.qml:28, Modals/Common/InputModal.qml:41, Modals/DLauncherV2/AppEditView.qml:325, Modals/Clipboard/ClipboardEditor.qml:290, Modules/ProcessList/ProcessActionDialog.qml:77, Modules/Settings/WindowRuleEditorDialog.qml:886, Modules/Settings/WeatherSettingsTab.qml:248, Modules/Settings/DockHubHeader.qml:121, Modules/Settings/BarHubHeader.qml:177, Modules/Settings/KeybindEditorDialog.qml:716, Modules/Settings/NetworkWifiConnectTab.qml:74, Modules/Settings/PluginUpdatesDialog.qml:156, Modules/Settings/NetworkHotspotTab.qml:365, Modules/Settings/NetworkTailscaleAddTab.qml:71, Modules/Settings/SoftwareUpdatesTab.qml:209, Modules/Settings/PluginBrowser.qml:799, Modules/Settings/PluginBrowser.qml:883, Modules/Settings/Fcitx5Tab.qml:229, Modules/Settings/WallpaperFoldersTab.qml:272, Modules/Settings/ThemeBrowser.qml:248, Modules/Settings/WallpaperColorsTab.qml:183, Modules/Settings/NotificationRuleEditorDialog.qml:109, Modules/Settings/GreeterTab.qml:37, Modules/Settings/GreeterTab.qml:49, Modules/Settings/GreeterTab.qml:167, Modules/Settings/PrinterTab.qml:177, Modules/Settings/PrinterTab.qml:692, Modules/Settings/NetworkConnectionsTab.qml:162, Modules/Settings/DisplayConfigTab.qml:228, Modules/Settings/DisplayConfigTab.qml:250, Modules/Settings/DisplayConfigTab.qml:298, Modules/Markup/MarkupOverlay.qml:613, Modules/SystemUpdate/SystemUpdatePanel.qml:431, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:244, Modules/Settings/BarWidgetOptions/ClockOptions.qml:280, Modules/Settings/Widgets/SettingsShortcutDialog.qml:112, Modules/Settings/Widgets/SettingsPositionDialog.qml:81, Modules/Settings/Widgets/ThemePackManager.qml:83, Modules/Settings/Widgets/ThemePackManager.qml:95, Modules/Settings/Widgets/SettingsRenameDialog.qml:79, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:142, Modules/ControlCenter/Details/VpnProfileDelegate.qml:94, Modules/ControlCenter/Details/VpnProfileDelegate.qml:95, Modules/Lock/Widgets/LockAuthWidget.qml:1195",
+    "reference": "DMSShell.qml:373, DMSShell.qml:397, Modals/BluetoothPairingModal.qml:269, Modals/WorkspaceRenameModal.qml:90, Modals/GlobalShortcutsModal.qml:138, Modals/PolkitAuthContent.qml:210, Modals/WifiPasswordModal.qml:87, Modules/ProfileCaptureBar.qml:74, Modals/Common/ConfirmModal.qml:14, Modals/Common/ConfirmModal.qml:32, Modals/Common/ConfirmDialogOverlay.qml:13, Modals/Common/ConfirmDialogOverlay.qml:36, Modals/Common/InputModal.qml:17, Modals/Common/InputModal.qml:28, Modals/Common/InputModal.qml:41, Modals/DLauncherV2/AppEditView.qml:325, Modals/Clipboard/ClipboardEditor.qml:290, Modules/ProcessList/ProcessActionDialog.qml:77, Modules/Settings/WindowRuleEditorDialog.qml:886, Modules/Settings/WeatherSettingsTab.qml:248, Modules/Settings/DockHubHeader.qml:121, Modules/Settings/BarHubHeader.qml:177, Modules/Settings/KeybindEditorDialog.qml:716, Modules/Settings/NetworkWifiConnectTab.qml:74, Modules/Settings/PluginUpdatesDialog.qml:156, Modules/Settings/NetworkHotspotTab.qml:365, Modules/Settings/NetworkTailscaleAddTab.qml:71, Modules/Settings/SoftwareUpdatesTab.qml:209, Modules/Settings/PluginBrowser.qml:799, Modules/Settings/PluginBrowser.qml:883, Modules/Settings/Fcitx5Tab.qml:229, Modules/Settings/WallpaperFoldersTab.qml:272, Modules/Settings/ThemeBrowser.qml:248, Modules/Settings/WallpaperColorsTab.qml:183, Modules/Settings/NotificationRuleEditorDialog.qml:109, Modules/Settings/GreeterTab.qml:37, Modules/Settings/GreeterTab.qml:49, Modules/Settings/GreeterTab.qml:167, Modules/Settings/PrinterTab.qml:177, Modules/Settings/PrinterTab.qml:692, Modules/Settings/NetworkConnectionsTab.qml:162, Modules/Settings/DisplayConfigTab.qml:228, Modules/Settings/DisplayConfigTab.qml:250, Modules/Settings/DisplayConfigTab.qml:298, Modules/Markup/MarkupOverlay.qml:613, Modules/SystemUpdate/SystemUpdatePanel.qml:431, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/DDash/Overview/CalendarEventEditor.qml:244, Modules/Settings/BarWidgetOptions/ClockOptions.qml:275, Modules/Settings/Widgets/SettingsShortcutDialog.qml:112, Modules/Settings/Widgets/SettingsPositionDialog.qml:81, Modules/Settings/Widgets/ThemePackManager.qml:83, Modules/Settings/Widgets/ThemePackManager.qml:95, Modules/Settings/Widgets/SettingsRenameDialog.qml:79, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:142, Modules/ControlCenter/Details/VpnProfileDelegate.qml:94, Modules/ControlCenter/Details/VpnProfileDelegate.qml:95, Modules/Lock/Widgets/LockAuthWidget.qml:1195",
     "comment": "cancel a pending VPN connection | cancel hotspot editing action | screenshot draw, closes without capturing",
     "tags": [
       "settings",
@@ -5656,6 +5872,15 @@
     ]
   },
   {
+    "term": "Cape Verde",
+    "context": "Cape Verde",
+    "reference": "Common/PlaceNames.qml:34",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Caps Lock indicator",
     "context": "Caps Lock indicator",
     "reference": "Common/BarWidgetCatalog.qml:150",
@@ -5773,6 +5998,15 @@
     "comment": "plugin browser sort option",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Cayman",
+    "context": "Cayman",
+    "reference": "Common/PlaceNames.qml:35",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -6131,6 +6365,15 @@
     ]
   },
   {
+    "term": "Chatham",
+    "context": "Chatham",
+    "reference": "Common/PlaceNames.qml:36",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Cheatsheet",
     "context": "Cheatsheet",
     "reference": "Modules/Settings/KeybindsTab.qml:543",
@@ -6414,6 +6657,15 @@
     ]
   },
   {
+    "term": "Christmas",
+    "context": "Christmas",
+    "reference": "Common/PlaceNames.qml:37",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Chrome comes from Flathub and needs 1.9 GB.",
     "context": "Chrome comes from Flathub and needs 1.9 GB.",
     "reference": "Modals/Greeter/GreeterWelcomePage.qml:13",
@@ -6525,7 +6777,7 @@
   {
     "term": "Clear",
     "context": "Clear",
-    "reference": "Modules/DDash/WallpaperTab.qml:1114, Modules/Settings/UserAccountsTab.qml:43, Modules/Settings/PrinterTab.qml:648, Modules/Settings/WellbeingLimitsTab.qml:136, Modules/Settings/WellbeingLimitsTab.qml:143, Modules/Settings/BarWidgetOptions/ClockOptions.qml:154, Modules/Settings/Widgets/SettingsShortcutDialog.qml:106, Modules/Settings/Widgets/SettingsWallpaperThumb.qml:406, Modules/Notifications/Center/NotificationKeyboardHints.qml:80",
+    "reference": "Modules/DDash/WallpaperTab.qml:1114, Modules/Settings/UserAccountsTab.qml:43, Modules/Settings/PrinterTab.qml:648, Modules/Settings/WellbeingLimitsTab.qml:136, Modules/Settings/WellbeingLimitsTab.qml:143, Modules/Settings/BarWidgetOptions/ClockOptions.qml:149, Modules/Settings/Widgets/SettingsShortcutDialog.qml:106, Modules/Settings/Widgets/SettingsWallpaperThumb.qml:406, Modules/Notifications/Center/NotificationKeyboardHints.qml:80",
     "comment": "verb, button clearing a search, image, job list or notification",
     "tags": [
       "settings",
@@ -6645,7 +6897,7 @@
   {
     "term": "Click action",
     "context": "Click action",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:184, Modules/Settings/Widgets/IslandActivitiesCard.qml:155",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:179, Modules/Settings/Widgets/IslandActivitiesCard.qml:155",
     "comment": "clock widget option: what clicking the clock opens | island activity settings",
     "tags": [
       "settings"
@@ -6871,7 +7123,7 @@
   {
     "term": "Clock format, calendar",
     "context": "Clock format, calendar",
-    "reference": "Common/SettingsTabs.qml:755, Modules/Settings/BarWidgetOptions/ClockOptions.qml:203",
+    "reference": "Common/SettingsTabs.qml:755, Modules/Settings/BarWidgetOptions/ClockOptions.qml:198",
     "comment": "",
     "tags": [
       "settings",
@@ -6995,6 +7247,15 @@
     "comment": "icon shape, a square with rounded lobes at its corners",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Cocos",
+    "context": "Cocos",
+    "reference": "Common/PlaceNames.qml:38",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -7309,6 +7570,15 @@
     ]
   },
   {
+    "term": "Comoro",
+    "context": "Comoro",
+    "reference": "Common/PlaceNames.qml:39",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Compact",
     "context": "Compact",
     "reference": "Modules/Settings/AccessibilityTab.qml:28, Modules/Settings/DockGeneralTab.qml:55, Modules/Settings/NotificationsTab.qml:185, Modules/Settings/BarWidgetOptions/WorkspaceSwitcherOptions.qml:68, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:93, Modules/Settings/Widgets/IslandHomeCard.qml:161",
@@ -7320,7 +7590,7 @@
   {
     "term": "Compact mode",
     "context": "Compact mode",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:110, Modules/Settings/BarWidgetOptions/RunningAppsOptions.qml:17, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:59, Modules/Settings/BarWidgetOptions/KeyboardLayoutOptions.qml:44, Modules/Settings/Widgets/SettingsMetricFields.qml:244",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:105, Modules/Settings/BarWidgetOptions/RunningAppsOptions.qml:17, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:59, Modules/Settings/BarWidgetOptions/KeyboardLayoutOptions.qml:44, Modules/Settings/Widgets/SettingsMetricFields.qml:244",
     "comment": "system monitor widget option",
     "tags": [
       "settings"
@@ -7897,6 +8167,15 @@
     ]
   },
   {
+    "term": "Copenhagen",
+    "context": "Copenhagen",
+    "reference": "Common/PlaceNames.qml:40",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Copied to clipboard",
     "context": "Copied to clipboard",
     "reference": "Modals/AppPickerModal.qml:202, Services/ClipboardService.qml:343, Modals/Settings/SettingsModal.qml:481, Modals/Settings/SettingsModal.qml:496, Modules/ProcessList/SystemView.qml:230, Modules/Settings/NetworkTailscaleTab.qml:115, Modules/Settings/DesktopWidgetTab.qml:169, Modules/Settings/SoftwareUpdatesTab.qml:508, Modules/Notifications/NotificationActions.qml:46, Modules/Notepad/NotepadTextEditor.qml:337, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:153, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:97",
@@ -8352,6 +8631,15 @@
     ]
   },
   {
+    "term": "Curacao",
+    "context": "Curacao",
+    "reference": "Common/PlaceNames.qml:41",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Current",
     "context": "Current",
     "reference": "Modules/Settings/Widgets/MaterialSeedPicker.qml:26, Modules/Notifications/Center/NotificationShortcutSlot.qml:46",
@@ -8546,7 +8834,7 @@
   {
     "term": "Custom command",
     "context": "Custom command",
-    "reference": "Modules/Settings/MuxTab.qml:55, Modules/Settings/BarWidgetOptions/ClockOptions.qml:185, Modules/Settings/BarWidgetOptions/ClockOptions.qml:193, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:266",
+    "reference": "Modules/Settings/MuxTab.qml:55, Modules/Settings/BarWidgetOptions/ClockOptions.qml:180, Modules/Settings/BarWidgetOptions/ClockOptions.qml:188, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:266",
     "comment": "",
     "tags": [
       "settings"
@@ -8862,6 +9150,15 @@
     ]
   },
   {
+    "term": "Damascus",
+    "context": "Damascus",
+    "reference": "Common/PlaceNames.qml:42",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Dank",
     "context": "Dank",
     "reference": "Modules/Settings/Widgets/MaterialWallpaperOptions.qml:8",
@@ -8956,7 +9253,7 @@
   {
     "term": "Dashboard",
     "context": "Dashboard",
-    "reference": "Common/SettingsTabs.qml:219, Services/ConfigProfileService.qml:62, Modules/DDash/DashPageTitle.qml:26, Modules/DDash/DashPageTitle.qml:49, Modules/Settings/MediaPlayerTab.qml:86, Modules/Settings/ProfilesTab.qml:37, Modules/Settings/WeatherSettingsTab.qml:231, Modules/Settings/BarWidgetOptions/ClockOptions.qml:185, Modules/Settings/Widgets/IslandBehaviorCard.qml:99, Modules/Settings/Widgets/IslandActivitiesCard.qml:157",
+    "reference": "Common/SettingsTabs.qml:219, Services/ConfigProfileService.qml:62, Modules/DDash/DashPageTitle.qml:26, Modules/DDash/DashPageTitle.qml:49, Modules/Settings/MediaPlayerTab.qml:86, Modules/Settings/ProfilesTab.qml:37, Modules/Settings/WeatherSettingsTab.qml:231, Modules/Settings/BarWidgetOptions/ClockOptions.qml:180, Modules/Settings/Widgets/IslandBehaviorCard.qml:99, Modules/Settings/Widgets/IslandActivitiesCard.qml:157",
     "comment": "config profile picker view: opens in the dashboard | island activity settings | settings page name for the dank dash popout",
     "tags": [
       "settings",
@@ -8994,7 +9291,7 @@
   {
     "term": "Date & time",
     "context": "Date & time",
-    "reference": "Common/SettingsTabs.qml:752, Services/ConfigProfileService.qml:67, Modules/Settings/BarWidgetOptions/ClockOptions.qml:185, Modules/Settings/BarWidgetOptions/ClockOptions.qml:202",
+    "reference": "Common/SettingsTabs.qml:752, Services/ConfigProfileService.qml:67, Modules/Settings/BarWidgetOptions/ClockOptions.qml:180, Modules/Settings/BarWidgetOptions/ClockOptions.qml:197",
     "comment": "",
     "tags": [
       "settings",
@@ -9004,7 +9301,7 @@
   {
     "term": "Date first",
     "context": "Date first",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:120",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:115",
     "comment": "",
     "tags": [
       "settings"
@@ -9149,7 +9446,7 @@
   {
     "term": "Default",
     "context": "Default",
-    "reference": "Common/Theme.qml:1289, Services/ConfigProfileService.qml:475, Modules/DDash/DashRegistry.qml:281, Modules/Settings/WindowRuleEditorDialog.qml:68, Modules/Settings/WindowRuleEditorDialog.qml:72, Modules/Settings/WindowRuleEditorDialog.qml:322, Modules/Settings/WindowRuleEditorDialog.qml:775, Modules/Settings/DBarAppearanceTab.qml:184, Modules/Settings/DBarAppearanceTab.qml:865, Modules/Settings/ProfileInspectTab.qml:54, Modules/Settings/MouseTouchpadTab.qml:133, Modules/Settings/MouseTouchpadTab.qml:157, Modules/Settings/MouseTouchpadTab.qml:265, Modules/Settings/MouseTouchpadTab.qml:289, Modules/Settings/MouseTouchpadTab.qml:307, Modules/Settings/MouseTouchpadTab.qml:369, Modules/Settings/MouseTouchpadTab.qml:371, Modules/Settings/DDotTab.qml:127, Modules/Settings/DDotTab.qml:267, Modules/Settings/Fcitx5Tab.qml:274, Modules/Settings/NotificationRulesTab.qml:66, Modules/Settings/NotificationRulesTab.qml:89, Modules/Settings/NetworkFirewallTab.qml:86, Modules/Settings/WallpaperFoldersTab.qml:962, Modules/Settings/WallpaperColorsTab.qml:729, Modules/Settings/WorkspaceAppearanceCard.qml:46, Modules/Settings/CompositorLayoutTab.qml:304, Modules/Settings/CompositorLayoutTab.qml:1187, Modules/Settings/DesktopWidgetSettings/ClockSettings.qml:39, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:343, Modules/Settings/NetworkConnection/ConnectionEthernetSection.qml:41, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:74, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:228, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:231, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:71, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:83, Modules/Settings/NetworkConnection/ConnectionClonedMacRows.qml:34, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:60, Modules/Settings/BarWidgetOptions/ClockOptions.qml:167, Modules/Settings/BarWidgetOptions/LauncherButtonOptions.qml:77, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:178, Modules/Settings/DisplayConfig/OutputCard.qml:314, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:125, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1562, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:64, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:66, Modules/Settings/Widgets/SurfaceColorRow.qml:10, Modules/Settings/Widgets/IslandAppearanceCard.qml:17, Modules/Settings/Widgets/SettingsColorPicker.qml:31, Modules/Settings/Widgets/WidgetTextStyleRow.qml:8, Modules/Settings/Widgets/WidgetBackgroundRow.qml:10, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:264",
+    "reference": "Common/Theme.qml:1289, Services/ConfigProfileService.qml:475, Modules/DDash/DashRegistry.qml:281, Modules/Settings/WindowRuleEditorDialog.qml:68, Modules/Settings/WindowRuleEditorDialog.qml:72, Modules/Settings/WindowRuleEditorDialog.qml:322, Modules/Settings/WindowRuleEditorDialog.qml:775, Modules/Settings/DBarAppearanceTab.qml:184, Modules/Settings/DBarAppearanceTab.qml:865, Modules/Settings/ProfileInspectTab.qml:54, Modules/Settings/MouseTouchpadTab.qml:133, Modules/Settings/MouseTouchpadTab.qml:157, Modules/Settings/MouseTouchpadTab.qml:265, Modules/Settings/MouseTouchpadTab.qml:289, Modules/Settings/MouseTouchpadTab.qml:307, Modules/Settings/MouseTouchpadTab.qml:369, Modules/Settings/MouseTouchpadTab.qml:371, Modules/Settings/DDotTab.qml:127, Modules/Settings/DDotTab.qml:267, Modules/Settings/Fcitx5Tab.qml:274, Modules/Settings/NotificationRulesTab.qml:66, Modules/Settings/NotificationRulesTab.qml:89, Modules/Settings/NetworkFirewallTab.qml:86, Modules/Settings/WallpaperFoldersTab.qml:962, Modules/Settings/WallpaperColorsTab.qml:729, Modules/Settings/WorkspaceAppearanceCard.qml:46, Modules/Settings/CompositorLayoutTab.qml:304, Modules/Settings/CompositorLayoutTab.qml:1187, Modules/Settings/DesktopWidgetSettings/ClockSettings.qml:39, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:343, Modules/Settings/NetworkConnection/ConnectionEthernetSection.qml:41, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:74, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:228, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:231, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:71, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:83, Modules/Settings/NetworkConnection/ConnectionClonedMacRows.qml:34, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:60, Modules/Settings/BarWidgetOptions/ClockOptions.qml:162, Modules/Settings/BarWidgetOptions/LauncherButtonOptions.qml:77, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:178, Modules/Settings/DisplayConfig/OutputCard.qml:314, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:125, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1562, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:64, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:66, Modules/Settings/Widgets/SurfaceColorRow.qml:10, Modules/Settings/Widgets/IslandAppearanceCard.qml:17, Modules/Settings/Widgets/SettingsColorPicker.qml:31, Modules/Settings/Widgets/WidgetTextStyleRow.qml:8, Modules/Settings/Widgets/WidgetBackgroundRow.qml:10, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:264",
     "comment": "Default | island settings: default surface tone | name of the first config profile | notification rule action option | notification rule urgency option | surface color option | widget background color option | widget style option | workspace color option",
     "tags": [
       "settings",
@@ -9576,6 +9873,15 @@
     "context": "Dew point %1",
     "reference": "Modules/DDash/Weather/WeatherMetricCard.qml:29",
     "comment": "Weather dew point temperature",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Dhaka",
+    "context": "Dhaka",
+    "reference": "Common/PlaceNames.qml:43",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -10366,6 +10672,15 @@
     ]
   },
   {
+    "term": "Dominica",
+    "context": "Dominica",
+    "reference": "Common/PlaceNames.qml:44",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Don't Allow",
     "context": "Don't Allow",
     "reference": "Modules/Agent/AgentQuestion.qml:149, Modules/Agent/ToolQuestion.qml:183",
@@ -10620,6 +10935,24 @@
     ]
   },
   {
+    "term": "Dubai",
+    "context": "Dubai",
+    "reference": "Common/PlaceNames.qml:45",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "DumontDUrville",
+    "context": "DumontDUrville",
+    "reference": "Common/PlaceNames.qml:46",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Dune",
     "context": "Dune",
     "reference": "Modules/Settings/Widgets/MaterialWallpaperOptions.qml:13",
@@ -10663,6 +10996,15 @@
     "comment": "animation duration slider label, also idle inhibitor duration dropdown",
     "tags": [
       "settings",
+      "shell"
+    ]
+  },
+  {
+    "term": "Dushanbe",
+    "context": "Dushanbe",
+    "reference": "Common/PlaceNames.qml:47",
+    "comment": "name of a place, for its time zone",
+    "tags": [
       "shell"
     ]
   },
@@ -10784,6 +11126,15 @@
     ]
   },
   {
+    "term": "Easter",
+    "context": "Easter",
+    "reference": "Common/PlaceNames.qml:48",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Edge",
     "context": "Edge",
     "reference": "Modules/Settings/MouseTouchpadTab.qml:289",
@@ -10849,7 +11200,7 @@
   {
     "term": "Edit",
     "context": "Edit",
-    "reference": "Modals/Clipboard/ClipboardEntry.qml:183, Modals/Clipboard/ClipboardKeyboardHints.qml:55, Modals/Clipboard/ClipboardContextMenu.qml:46, Modules/DDash/DashPageTitle.qml:26, Modules/DDash/DashSheetHandle.qml:25, Modules/Settings/NetworkWifiTab.qml:407, Modules/Settings/NetworkWifiTab.qml:600, Modules/Settings/KeybindRow.qml:76, Modules/Settings/NetworkCellularTab.qml:271, Modules/Settings/NetworkHotspotTab.qml:374, Modules/Settings/NetworkEthernetTab.qml:198, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:133, Modules/Settings/DDashTab.qml:209, Modules/Settings/GlobalShortcutRow.qml:47, Modules/Settings/ProfileCard.qml:145, Modules/DDash/Overview/CalendarEventDetail.qml:209, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/Settings/BarWidgetOptions/ClockOptions.qml:147, Modules/Settings/Widgets/SettingsKeyList.qml:52, Modules/ControlCenter/Details/VpnProfileDelegate.qml:107, Modules/ControlCenter/Details/VpnProfileDelegate.qml:108, Modules/ControlCenter/Details/NetworkDetail.qml:169, Modules/ControlCenter/Details/NetworkDetail.qml:205, Modules/ControlCenter/Models/WidgetModel.qml:263",
+    "reference": "Modals/Clipboard/ClipboardEntry.qml:183, Modals/Clipboard/ClipboardKeyboardHints.qml:55, Modals/Clipboard/ClipboardContextMenu.qml:46, Modules/DDash/DashPageTitle.qml:26, Modules/DDash/DashSheetHandle.qml:25, Modules/Settings/NetworkWifiTab.qml:407, Modules/Settings/NetworkWifiTab.qml:600, Modules/Settings/KeybindRow.qml:76, Modules/Settings/NetworkCellularTab.qml:271, Modules/Settings/NetworkHotspotTab.qml:374, Modules/Settings/NetworkEthernetTab.qml:198, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:133, Modules/Settings/DDashTab.qml:209, Modules/Settings/GlobalShortcutRow.qml:47, Modules/Settings/ProfileCard.qml:145, Modules/DDash/Overview/CalendarEventDetail.qml:209, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/Settings/BarWidgetOptions/ClockOptions.qml:142, Modules/Settings/Widgets/SettingsKeyList.qml:52, Modules/ControlCenter/Details/VpnProfileDelegate.qml:107, Modules/ControlCenter/Details/VpnProfileDelegate.qml:108, Modules/ControlCenter/Details/NetworkDetail.qml:169, Modules/ControlCenter/Details/NetworkDetail.qml:205, Modules/ControlCenter/Models/WidgetModel.qml:263",
     "comment": "edit hotspot action",
     "tags": [
       "settings",
@@ -12694,6 +13045,15 @@
     ]
   },
   {
+    "term": "Famagusta",
+    "context": "Famagusta",
+    "reference": "Common/PlaceNames.qml:49",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Family",
     "context": "Family",
     "reference": "Modules/Settings/ThemeFontsTab.qml:66",
@@ -12707,6 +13067,15 @@
     "context": "Fan",
     "reference": "Modules/ProcessList/GpuPane.qml:129",
     "comment": "GPU fan speed",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Faroe",
+    "context": "Faroe",
+    "reference": "Common/PlaceNames.qml:50",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -12745,6 +13114,15 @@
     "comment": "notification rule dropdown label, which notification field to match",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Fiji",
+    "context": "Fiji",
+    "reference": "Common/PlaceNames.qml:51",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -14116,6 +14494,24 @@
     ]
   },
   {
+    "term": "Galapagos",
+    "context": "Galapagos",
+    "reference": "Common/PlaceNames.qml:52",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Gambier",
+    "context": "Gambier",
+    "reference": "Common/PlaceNames.qml:53",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Games",
     "context": "Games",
     "reference": "Services/AppSearchService.qml:794",
@@ -14524,6 +14920,15 @@
     ]
   },
   {
+    "term": "Grenada",
+    "context": "Grenada",
+    "reference": "Common/PlaceNames.qml:54",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Grid",
     "context": "Grid",
     "reference": "Modals/AppPickerModal.qml:333, Modals/DLauncherV2/SectionHeader.qml:35, Modules/DDash/DashRegistry.qml:172, Modules/Settings/ProfilesTab.qml:37, Modules/DBar/Popouts/DWLLayoutPopout.qml:52",
@@ -14634,6 +15039,15 @@
     ]
   },
   {
+    "term": "Guernsey",
+    "context": "Guernsey",
+    "reference": "Common/PlaceNames.qml:55",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "H",
     "context": "H",
     "reference": "Modules/Settings/WindowRuleEditorDialog.qml:1572, Modules/Settings/WindowRulesTab.qml:171",
@@ -14692,6 +15106,15 @@
     "context": "Hardware",
     "reference": "Modules/ProcessList/SystemView.qml:202",
     "comment": "system info section",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Havana",
+    "context": "Havana",
+    "reference": "Common/PlaceNames.qml:56",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -15248,6 +15671,15 @@
     "context": "History size, retention, paste behavior",
     "reference": "Common/SettingsTabs.qml:800",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Ho Chi Minh",
+    "context": "Ho Chi Minh",
+    "reference": "Common/PlaceNames.qml:57",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -16191,6 +16623,15 @@
     ]
   },
   {
+    "term": "Indian",
+    "context": "Indian",
+    "reference": "Common/PlaceNames.qml:58",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Indicator",
     "context": "Indicator",
     "reference": "Modules/Settings/CompositorLayoutTab.qml:474",
@@ -16866,6 +17307,15 @@
     ]
   },
   {
+    "term": "Irkutsk",
+    "context": "Irkutsk",
+    "reference": "Common/PlaceNames.qml:59",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Island",
     "context": "Island",
     "reference": "Common/BarWidgetCatalog.qml:57, Modules/Settings/ProfilesTab.qml:37, Modules/Settings/LauncherTab.qml:89, Modules/Settings/BarHubHeader.qml:88, Modules/Settings/Widgets/SettingsLayoutPicker.qml:43",
@@ -16909,6 +17359,15 @@
     "comment": "widgets settings: island widget order hint",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Isle of Man",
+    "context": "Isle of Man",
+    "reference": "Common/PlaceNames.qml:60",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -16984,6 +17443,24 @@
     ]
   },
   {
+    "term": "Jamaica",
+    "context": "Jamaica",
+    "reference": "Common/PlaceNames.qml:61",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Jerusalem",
+    "context": "Jerusalem",
+    "reference": "Common/PlaceNames.qml:62",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Jobs",
     "context": "Jobs",
     "reference": "Modules/Settings/PrinterTab.qml:631, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:25, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:103, Modules/ControlCenter/BuiltinPlugins/CupsWidget.qml:112",
@@ -17007,6 +17484,33 @@
     "context": "Jump to page (1 - %1)",
     "reference": "Modules/DDash/WallpaperTab.qml:1203",
     "comment": "wallpaper page jump prompt, %1 is the last page number",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Kabul",
+    "context": "Kabul",
+    "reference": "Common/PlaceNames.qml:63",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Kamchatka",
+    "context": "Kamchatka",
+    "reference": "Common/PlaceNames.qml:64",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Kathmandu",
+    "context": "Kathmandu",
+    "reference": "Common/PlaceNames.qml:65",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -17148,6 +17652,15 @@
     ]
   },
   {
+    "term": "Kerguelen",
+    "context": "Kerguelen",
+    "reference": "Common/PlaceNames.qml:66",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Kernel",
     "context": "Kernel",
     "reference": "Modules/ProcessList/SystemView.qml:161, Modules/ProcessList/SystemView.qml:165",
@@ -17269,6 +17782,24 @@
     ]
   },
   {
+    "term": "Krasnoyarsk",
+    "context": "Krasnoyarsk",
+    "reference": "Common/PlaceNames.qml:67",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Kuwait",
+    "context": "Kuwait",
+    "reference": "Common/PlaceNames.qml:68",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "L1 cache",
     "context": "L1 cache",
     "reference": "Modules/ProcessList/CpuPane.qml:99",
@@ -17325,7 +17856,7 @@
   {
     "term": "Label",
     "context": "Label",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:256, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:71, Modules/Settings/Widgets/IslandActivitiesCard.qml:149",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:251, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:71, Modules/Settings/Widgets/IslandActivitiesCard.qml:149",
     "comment": "bar system monitor widget option: icon, name, both or none | island activity settings | tooltip time zone display label",
     "tags": [
       "settings"
@@ -17334,7 +17865,7 @@
   {
     "term": "Label (optional)",
     "context": "Label (optional)",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:164, Modules/Settings/BarWidgetOptions/ClockOptions.qml:322",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:159, Modules/Settings/BarWidgetOptions/ClockOptions.qml:317",
     "comment": "optional short label for a tooltip time zone | optional short label for the inline secondary time zone",
     "tags": [
       "settings"
@@ -18104,6 +18635,15 @@
     ]
   },
   {
+    "term": "Lisbon",
+    "context": "Lisbon",
+    "reference": "Common/PlaceNames.qml:69",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "List",
     "context": "List",
     "reference": "Modals/AppPickerModal.qml:320, Services/SysmonService.qml:327, Modals/DLauncherV2/SectionHeader.qml:30, Modules/Settings/Widgets/SettingsMonitorConfig.qml:125",
@@ -18454,8 +18994,8 @@
   {
     "term": "London",
     "context": "London",
-    "reference": "Services/WeatherService.qml:571, Modules/Settings/WeatherSettingsTab.qml:94",
-    "comment": "",
+    "reference": "Common/PlaceNames.qml:70, Modules/Settings/WeatherSettingsTab.qml:94",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "settings",
       "shell"
@@ -18531,6 +19071,15 @@
     "comment": "weather location coordinate text field label",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Lord Howe",
+    "context": "Lord Howe",
+    "reference": "Common/PlaceNames.qml:71",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -18700,6 +19249,24 @@
     ]
   },
   {
+    "term": "Macau",
+    "context": "Macau",
+    "reference": "Common/PlaceNames.qml:72",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Madeira",
+    "context": "Madeira",
+    "reference": "Common/PlaceNames.qml:73",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Magic packet",
     "context": "Magic packet",
     "reference": "Modules/Settings/NetworkConnection/ConnectionEthernetSection.qml:49",
@@ -18767,6 +19334,15 @@
     "context": "Make it yours",
     "reference": "Modals/Greeter/GreeterWelcomePage.qml:39",
     "comment": "welcome window tip title",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Malta",
+    "context": "Malta",
+    "reference": "Common/PlaceNames.qml:74",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -18850,6 +19426,15 @@
     "context": "Mango service not available",
     "reference": "Common/BarWidgetCatalog.qml:291",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Manila",
+    "context": "Manila",
+    "reference": "Common/PlaceNames.qml:75",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -19008,6 +19593,15 @@
     ]
   },
   {
+    "term": "Marquesas",
+    "context": "Marquesas",
+    "reference": "Common/PlaceNames.qml:76",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Master",
     "context": "Master",
     "reference": "Modules/Settings/CompositorLayoutTab.qml:379, Modules/Settings/CompositorLayoutTab.qml:837, Modules/Settings/CompositorLayoutTab.qml:940",
@@ -19150,6 +19744,15 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Mauritius",
+    "context": "Mauritius",
+    "reference": "Common/PlaceNames.qml:77",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -19571,6 +20174,15 @@
     ]
   },
   {
+    "term": "Mexico City",
+    "context": "Mexico City",
+    "reference": "Common/PlaceNames.qml:78",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Microphone",
     "context": "Microphone",
     "reference": "Modules/DIsland/IslandSystemSource.qml:78, Modules/Settings/BarWidgetOptions/PrivacyOptions.qml:19, Modules/Settings/BarWidgetOptions/ControlCenterOptions.qml:42",
@@ -19863,6 +20475,15 @@
     ]
   },
   {
+    "term": "Mogadishu",
+    "context": "Mogadishu",
+    "reference": "Common/PlaceNames.qml:79",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Monitor",
     "context": "Monitor",
     "reference": "Modules/Settings/WindowRuleEditorDialog.qml:1581, Modules/Settings/WindowRuleEditorDialog.qml:1721, Modules/Settings/WindowRulesTab.qml:174",
@@ -20040,6 +20661,15 @@
     "context": "Morning",
     "reference": "Services/WeatherService.qml:357",
     "comment": "time of day period name in weather view",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Moscow",
+    "context": "Moscow",
+    "reference": "Common/PlaceNames.qml:80",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -20317,6 +20947,15 @@
     ]
   },
   {
+    "term": "Muscat",
+    "context": "Muscat",
+    "reference": "Common/PlaceNames.qml:81",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Music player",
     "context": "Music player",
     "reference": "Modules/Settings/DefaultAppsTab.qml:331",
@@ -20495,6 +21134,15 @@
     "context": "Navigate",
     "reference": "Modals/MuxModal.qml:528, Modals/Clipboard/ClipboardKeyboardHints.qml:42, Modules/Notifications/Center/NotificationKeyboardHints.qml:75",
     "comment": "verb, keyboard shortcut hint for arrow keys",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Ndjamena",
+    "context": "Ndjamena",
+    "reference": "Common/PlaceNames.qml:82",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -20798,6 +21446,15 @@
     "context": "Nice",
     "reference": "Modules/ProcessList/ProcessDetailStrip.qml:475",
     "comment": "process column: Linux nice value, scheduling priority",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Nicosia",
+    "context": "Nicosia",
+    "reference": "Common/PlaceNames.qml:83",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -21775,7 +22432,7 @@
   {
     "term": "No tooltip time zones",
     "context": "No tooltip time zones",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:294",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:289",
     "comment": "empty state, clock tooltip time zones list",
     "tags": [
       "settings"
@@ -21968,7 +22625,7 @@
   {
     "term": "None",
     "context": "None",
-    "reference": "Common/SessionData.qml:229, Services/CupsService.qml:670, Modals/DLauncherV2/AppEditView.qml:16, Modules/ProcessList/DriveCard.qml:118, Modules/Settings/NetworkTailscaleTab.qml:32, Modules/Settings/WindowRuleEditorDialog.qml:72, Modules/Settings/WindowRuleEditorDialog.qml:314, Modules/Settings/DBarAppearanceTab.qml:901, Modules/Settings/DesktopWidgetTab.qml:30, Modules/Settings/DesktopWidgetTab.qml:80, Modules/Settings/WindowRulesTab.qml:658, Modules/Settings/UserAccountsTab.qml:55, Modules/Settings/WorkspaceAppearanceCard.qml:33, Modules/Settings/ThemeIconsTab.qml:27, Modules/Settings/CompositorLayoutTab.qml:82, Modules/Settings/DBarTab.qml:576, Modules/Settings/DBarTab.qml:851, Modules/Network/EnterpriseAuthForm.qml:98, Modules/Settings/DesktopWidgetSettings/DesktopWidgetInstanceSettings.qml:54, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:246, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:88, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:97, Modules/Settings/BarWidgetOptions/ClockOptions.qml:141, Modules/Settings/BarWidgetOptions/ClockOptions.qml:185, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:72, Modules/Settings/BarWidgetOptions/SystemTrayOptions.qml:71, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:48, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:54, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:58, Modules/Settings/Widgets/IslandAppearanceCard.qml:119, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:63, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:307",
+    "reference": "Common/SessionData.qml:229, Services/CupsService.qml:670, Modals/DLauncherV2/AppEditView.qml:16, Modules/ProcessList/DriveCard.qml:118, Modules/Settings/NetworkTailscaleTab.qml:32, Modules/Settings/WindowRuleEditorDialog.qml:72, Modules/Settings/WindowRuleEditorDialog.qml:314, Modules/Settings/DBarAppearanceTab.qml:901, Modules/Settings/DesktopWidgetTab.qml:30, Modules/Settings/DesktopWidgetTab.qml:80, Modules/Settings/WindowRulesTab.qml:658, Modules/Settings/UserAccountsTab.qml:55, Modules/Settings/WorkspaceAppearanceCard.qml:33, Modules/Settings/ThemeIconsTab.qml:27, Modules/Settings/CompositorLayoutTab.qml:82, Modules/Settings/DBarTab.qml:576, Modules/Settings/DBarTab.qml:851, Modules/Network/EnterpriseAuthForm.qml:98, Modules/Settings/DesktopWidgetSettings/DesktopWidgetInstanceSettings.qml:54, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:246, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:88, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:97, Modules/Settings/BarWidgetOptions/ClockOptions.qml:136, Modules/Settings/BarWidgetOptions/ClockOptions.qml:180, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:72, Modules/Settings/BarWidgetOptions/SystemTrayOptions.qml:71, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:48, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:54, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:58, Modules/Settings/Widgets/IslandAppearanceCard.qml:119, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:63, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:307",
     "comment": "Tailscale exit node: none selected | bar click action | bar system monitor widget label: nothing | desktop widget background option | icon shape, app icons drawn without a tile | island activity settings | no secondary time zone selected | wallpaper transition option | workspace color option",
     "tags": [
       "settings",
@@ -21980,6 +22637,15 @@
     "context": "None active",
     "reference": "Modules/ControlCenter/BuiltinPlugins/ConfigProfilesWidget.qml:18, Modules/ControlCenter/BuiltinPlugins/DisplayProfilesWidget.qml:36",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Norfolk",
+    "context": "Norfolk",
+    "reference": "Common/PlaceNames.qml:84",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -22019,6 +22685,15 @@
     "comment": "shared shortcuts option, shortcuts open where they normally would",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "North Dakota",
+    "context": "North Dakota",
+    "reference": "Common/PlaceNames.qml:85",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -22282,7 +22957,7 @@
   {
     "term": "Notification badge",
     "context": "Notification badge",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:174",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:169",
     "comment": "clock widget option: unread notification count next to the time",
     "tags": [
       "settings"
@@ -22368,6 +23043,24 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Noumea",
+    "context": "Noumea",
+    "reference": "Common/PlaceNames.qml:86",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Novosibirsk",
+    "context": "Novosibirsk",
+    "reference": "Common/PlaceNames.qml:87",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -23257,7 +23950,7 @@
   {
     "term": "Order",
     "context": "Order",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:118",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:113",
     "comment": "noun, clock widget option for time and date order",
     "tags": [
       "settings"
@@ -23727,6 +24420,15 @@
     ]
   },
   {
+    "term": "Pacific",
+    "context": "Pacific",
+    "reference": "Common/PlaceNames.qml:88",
+    "comment": "part of the world",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Package name (e.g., docker)",
     "context": "Package name (e.g., docker)",
     "reference": "Modules/Settings/SoftwareUpdatesTab.qml:560",
@@ -23849,6 +24551,15 @@
     "context": "Pairing...",
     "reference": "Modules/ControlCenter/Details/BluetoothDetail.qml:336, Modules/ControlCenter/Details/BluetoothDetail.qml:344",
     "comment": "bluetooth device status while pairing is in progress",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Palau",
+    "context": "Palau",
+    "reference": "Common/PlaceNames.qml:89",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -25909,6 +26620,15 @@
     ]
   },
   {
+    "term": "Puerto Rico",
+    "context": "Puerto Rico",
+    "reference": "Common/PlaceNames.qml:90",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Pulse",
     "context": "Pulse",
     "reference": "Modules/Settings/Widgets/IslandAppearanceCard.qml:119",
@@ -26748,7 +27468,7 @@
   {
     "term": "Remove",
     "context": "Remove",
-    "reference": "Widgets/DGridEditChrome.qml:143, Modules/Settings/WidgetsTabSection.qml:233, Modules/Settings/NetworkTailscaleTab.qml:298, Modules/Settings/MediaPlayerTab.qml:227, Modules/Settings/PaletteInjectTab.qml:99, Modules/Settings/LauncherTab.qml:952, Modules/Settings/UsersTab.qml:114, Modules/Settings/UsersTab.qml:141, Modules/Settings/Fcitx5AddonTab.qml:136, Modules/Settings/AutoStartTab.qml:573, Modules/Settings/GammaControlTab.qml:336, Modules/Settings/GlobalShortcutsTab.qml:34, Modules/Settings/RunningAppsTab.qml:52, Modules/Settings/Fcitx5Tab.qml:489, Modules/Settings/PowerSleepTab.qml:370, Modules/Settings/WallpaperFoldersTab.qml:765, Modules/Settings/WorkspaceAppearanceCard.qml:248, Modules/Settings/WellbeingLimitsTab.qml:113, Modules/Settings/NotificationsTab.qml:316, Modules/Settings/PluginsManageTab.qml:155, Modules/Settings/KeybindsTab.qml:161, Modules/Plugins/ListSettingRemoveButton.qml:20, Modules/SurfaceWidgets/SurfaceStrip.qml:566, Modules/DBar/BarEditor.qml:233, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:298, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:381, Modules/Settings/BarWidgetOptions/ClockOptions.qml:286, Modules/Settings/BarWidgetOptions/KeyboardLayoutOptions.qml:138, Modules/Settings/DisplayConfig/OutputCard.qml:296, Modules/Settings/Widgets/SettingsMetricList.qml:136, Modules/Settings/Widgets/ThemePackManager.qml:94, Modules/Settings/Widgets/BatteryDeviceEditor.qml:115, Modules/Settings/Widgets/ThemePackPicker.qml:229, Modules/ControlCenter/Components/CcDockedEditPanel.qml:505, Modules/ControlCenter/Components/CcDockedEditPanel.qml:569, Modules/ControlCenter/Components/CcEditActions.qml:184, Modules/Notifications/Center/NotificationShortcutSheet.qml:90",
+    "reference": "Widgets/DGridEditChrome.qml:143, Modules/Settings/WidgetsTabSection.qml:233, Modules/Settings/NetworkTailscaleTab.qml:298, Modules/Settings/MediaPlayerTab.qml:227, Modules/Settings/PaletteInjectTab.qml:99, Modules/Settings/LauncherTab.qml:952, Modules/Settings/UsersTab.qml:114, Modules/Settings/UsersTab.qml:141, Modules/Settings/Fcitx5AddonTab.qml:136, Modules/Settings/AutoStartTab.qml:573, Modules/Settings/GammaControlTab.qml:336, Modules/Settings/GlobalShortcutsTab.qml:34, Modules/Settings/RunningAppsTab.qml:52, Modules/Settings/Fcitx5Tab.qml:489, Modules/Settings/PowerSleepTab.qml:370, Modules/Settings/WallpaperFoldersTab.qml:765, Modules/Settings/WorkspaceAppearanceCard.qml:248, Modules/Settings/WellbeingLimitsTab.qml:113, Modules/Settings/NotificationsTab.qml:316, Modules/Settings/PluginsManageTab.qml:155, Modules/Settings/KeybindsTab.qml:161, Modules/Plugins/ListSettingRemoveButton.qml:20, Modules/SurfaceWidgets/SurfaceStrip.qml:566, Modules/DBar/BarEditor.qml:233, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:298, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:381, Modules/Settings/BarWidgetOptions/ClockOptions.qml:281, Modules/Settings/BarWidgetOptions/KeyboardLayoutOptions.qml:138, Modules/Settings/DisplayConfig/OutputCard.qml:296, Modules/Settings/Widgets/SettingsMetricList.qml:136, Modules/Settings/Widgets/ThemePackManager.qml:94, Modules/Settings/Widgets/BatteryDeviceEditor.qml:115, Modules/Settings/Widgets/ThemePackPicker.qml:229, Modules/ControlCenter/Components/CcDockedEditPanel.qml:505, Modules/ControlCenter/Components/CcDockedEditPanel.qml:569, Modules/ControlCenter/Components/CcEditActions.qml:184, Modules/Notifications/Center/NotificationShortcutSheet.qml:90",
     "comment": "battery bar widget: forget a saved device | remove wallpaper folder tooltip | verb, button that removes an item from a list",
     "tags": [
       "settings",
@@ -26947,7 +27667,7 @@
   {
     "term": "Rename",
     "context": "Rename",
-    "reference": "Modals/MuxModal.qml:430, Modals/MuxModal.qml:550, Modals/WorkspaceRenameModal.qml:97, Modals/DLauncherV2/LauncherContextMenu.qml:228, Modules/Settings/NetworkFirewallRuleTab.qml:115, Modules/Settings/Fcitx5Tab.qml:375, Modules/Settings/Fcitx5Tab.qml:422, Modules/Settings/NetworkFirewallTab.qml:179, Modules/Settings/NetworkFirewallTab.qml:421, Modules/Settings/DesktopWidgetsTab.qml:166, Modules/Dock/DockFolderMenu.qml:162, Modules/Dock/DockFolderMenu.qml:317, Modules/Dock/DockFolderMenu.qml:347, Modules/Settings/BarWidgetOptions/ClockOptions.qml:280, Modules/Settings/Widgets/SettingsInstanceRow.qml:52, Modules/Settings/Widgets/SettingsRenameDialog.qml:9",
+    "reference": "Modals/MuxModal.qml:430, Modals/MuxModal.qml:550, Modals/WorkspaceRenameModal.qml:97, Modals/DLauncherV2/LauncherContextMenu.qml:228, Modules/Settings/NetworkFirewallRuleTab.qml:115, Modules/Settings/Fcitx5Tab.qml:375, Modules/Settings/Fcitx5Tab.qml:422, Modules/Settings/NetworkFirewallTab.qml:179, Modules/Settings/NetworkFirewallTab.qml:421, Modules/Settings/DesktopWidgetsTab.qml:166, Modules/Dock/DockFolderMenu.qml:162, Modules/Dock/DockFolderMenu.qml:317, Modules/Dock/DockFolderMenu.qml:347, Modules/Settings/BarWidgetOptions/ClockOptions.qml:275, Modules/Settings/Widgets/SettingsInstanceRow.qml:52, Modules/Settings/Widgets/SettingsRenameDialog.qml:9",
     "comment": "verb, rename button",
     "tags": [
       "settings",
@@ -27449,6 +28169,15 @@
     ]
   },
   {
+    "term": "Reunion",
+    "context": "Reunion",
+    "reference": "Common/PlaceNames.qml:91",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Reuses the compiled interface from the last start",
     "context": "Reuses the compiled interface from the last start",
     "reference": "Modules/Settings/WallpaperColorsTab.qml:767",
@@ -27613,6 +28342,15 @@
     "comment": "",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Riyadh",
+    "context": "Riyadh",
+    "reference": "Common/PlaceNames.qml:92",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -28029,12 +28767,39 @@
     ]
   },
   {
+    "term": "Samarkand",
+    "context": "Samarkand",
+    "reference": "Common/PlaceNames.qml:93",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Same as workspace change",
     "context": "Same as workspace change",
     "reference": "Modules/Settings/ThemeCursorTab.qml:221",
     "comment": "Hyprland cursor warp option, follow the workspace change warp setting",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "San Marino",
+    "context": "San Marino",
+    "reference": "Common/PlaceNames.qml:94",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Sao Tome",
+    "context": "Sao Tome",
+    "reference": "Common/PlaceNames.qml:95",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -28058,7 +28823,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:331, Modals/Clipboard/ClipboardEditor.qml:301, Modals/Clipboard/ClipboardEditor.qml:308, Modals/Clipboard/ClipboardEditor.qml:320, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:744, Modules/Notepad/NotepadTextEditor.qml:880, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:250, Modules/Settings/BarWidgetOptions/ClockOptions.qml:271, Modules/Settings/BarWidgetOptions/ClockOptions.qml:272, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
+    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:331, Modals/Clipboard/ClipboardEditor.qml:301, Modals/Clipboard/ClipboardEditor.qml:308, Modals/Clipboard/ClipboardEditor.qml:320, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:744, Modules/Notepad/NotepadTextEditor.qml:880, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:250, Modules/Settings/BarWidgetOptions/ClockOptions.qml:266, Modules/Settings/BarWidgetOptions/ClockOptions.qml:267, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
     "comment": "save hotspot configuration action | screenshot markup, saves the annotated image to a file",
     "tags": [
       "settings",
@@ -28647,7 +29412,7 @@
   {
     "term": "Search city or time zone...",
     "context": "Search city or time zone...",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:314",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:309",
     "comment": "search field placeholder in time zone picker",
     "tags": [
       "settings"
@@ -28794,7 +29559,7 @@
   {
     "term": "Secondary time zone",
     "context": "Secondary time zone",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:138, Modules/Settings/BarWidgetOptions/ClockOptions.qml:302",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:133, Modules/Settings/BarWidgetOptions/ClockOptions.qml:297",
     "comment": "bottom sheet title for selecting an inline secondary time zone | clock widget option: show a second time zone inline next to the local time",
     "tags": [
       "settings"
@@ -28968,7 +29733,7 @@
   {
     "term": "Select",
     "context": "Select",
-    "reference": "Modals/DLauncherV2/Controller.qml:2587, Modules/Settings/KeybindEditorDialog.qml:43, Modules/Settings/PowerSleepTab.qml:337, Modules/Settings/BarWidgetOptions/ClockOptions.qml:147, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:88, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:90, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:107",
+    "reference": "Modals/DLauncherV2/Controller.qml:2587, Modules/Settings/KeybindEditorDialog.qml:43, Modules/Settings/PowerSleepTab.qml:337, Modules/Settings/BarWidgetOptions/ClockOptions.qml:142, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:88, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:90, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:107",
     "comment": "verb, dropdown placeholder or option that opens a picker | verb, primary action label for a launcher plugin item",
     "tags": [
       "settings",
@@ -29209,6 +29974,15 @@
     "context": "Sent since boot",
     "reference": "Modules/ProcessList/NetworkPane.qml:106",
     "comment": "network data sent since the system started",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Seoul",
+    "context": "Seoul",
+    "reference": "Common/PlaceNames.qml:96",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -29944,7 +30718,7 @@
   {
     "term": "Show additional time zones when hovering the clock, e.g. \"UTC\" or \"Asia/Tokyo\"",
     "context": "Show additional time zones when hovering the clock, e.g. \"UTC\" or \"Asia/Tokyo\"",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:223",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:218",
     "comment": "explains the clock tooltip time zones list",
     "tags": [
       "settings"
@@ -30523,7 +31297,7 @@
   {
     "term": "Show time zone",
     "context": "Show time zone",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:130",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:125",
     "comment": "clock widget option: show the local time zone abbreviation next to the time",
     "tags": [
       "settings"
@@ -30762,6 +31536,15 @@
     "context": "Silence notifications",
     "reference": "Modules/ControlCenter/Details/DoNotDisturbDetail.qml:13",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Singapore",
+    "context": "Singapore",
+    "reference": "Common/PlaceNames.qml:97",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -31213,6 +31996,15 @@
     ]
   },
   {
+    "term": "South Georgia",
+    "context": "South Georgia",
+    "reference": "Common/PlaceNames.qml:98",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Space reserved for editing\nFinish to apply the selected height.",
     "context": "Space reserved for editing\nFinish to apply the selected height.",
     "reference": "Modules/ControlCenter/ControlCenterContent.qml:1088, Modules/ControlCenter/ControlCenterContent.qml:1196",
@@ -31473,6 +32265,69 @@
     "comment": "icon shape",
     "tags": [
       "settings",
+      "shell"
+    ]
+  },
+  {
+    "term": "St Barthelemy",
+    "context": "St Barthelemy",
+    "reference": "Common/PlaceNames.qml:99",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "St Helena",
+    "context": "St Helena",
+    "reference": "Common/PlaceNames.qml:100",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "St Johns",
+    "context": "St Johns",
+    "reference": "Common/PlaceNames.qml:101",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "St Kitts",
+    "context": "St Kitts",
+    "reference": "Common/PlaceNames.qml:102",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "St Lucia",
+    "context": "St Lucia",
+    "reference": "Common/PlaceNames.qml:103",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "St Thomas",
+    "context": "St Thomas",
+    "reference": "Common/PlaceNames.qml:104",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "St Vincent",
+    "context": "St Vincent",
+    "reference": "Common/PlaceNames.qml:105",
+    "comment": "name of a place, for its time zone",
+    "tags": [
       "shell"
     ]
   },
@@ -32800,6 +33655,15 @@
     ]
   },
   {
+    "term": "Tashkent",
+    "context": "Tashkent",
+    "reference": "Common/PlaceNames.qml:106",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Taskbar",
     "context": "Taskbar",
     "reference": "Modules/Settings/DockGeneralTab.qml:55",
@@ -32809,12 +33673,30 @@
     ]
   },
   {
+    "term": "Tbilisi",
+    "context": "Tbilisi",
+    "reference": "Common/PlaceNames.qml:107",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Teal",
     "context": "Teal",
     "reference": "Modules/Settings/Widgets/MaterialWallpaperOptions.qml:34",
     "comment": "seed color hue",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Tehran",
+    "context": "Tehran",
+    "reference": "Common/PlaceNames.qml:108",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -33425,6 +34307,15 @@
     ]
   },
   {
+    "term": "Thimphu",
+    "context": "Thimphu",
+    "reference": "Common/PlaceNames.qml:109",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Third-Party Plugin Warning",
     "context": "Third-Party Plugin Warning",
     "reference": "Modules/Settings/PluginBrowser.qml:796",
@@ -33661,6 +34552,15 @@
     ]
   },
   {
+    "term": "Thule",
+    "context": "Thule",
+    "reference": "Common/PlaceNames.qml:110",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Thunderstorm",
     "context": "Thunderstorm",
     "reference": "Services/WeatherService.qml:231",
@@ -33802,7 +34702,7 @@
   {
     "term": "Time first",
     "context": "Time first",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:120",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:115",
     "comment": "",
     "tags": [
       "settings"
@@ -33869,6 +34769,15 @@
     "comment": "container saturation setting description",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Tirane",
+    "context": "Tirane",
+    "reference": "Common/PlaceNames.qml:111",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -34209,7 +35118,7 @@
   {
     "term": "Tooltip time zones",
     "context": "Tooltip time zones",
-    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:212",
+    "reference": "Modules/Settings/BarWidgetOptions/ClockOptions.qml:207",
     "comment": "card title, clock widget hover tooltip time zones",
     "tags": [
       "settings"
@@ -34676,6 +35585,15 @@
     "context": "UV Index",
     "reference": "Modules/DDash/WeatherTab.qml:264, Modules/DDash/Weather/WeatherMetricCard.qml:64",
     "comment": "",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "Ulaanbaatar",
+    "context": "Ulaanbaatar",
+    "reference": "Common/PlaceNames.qml:112",
+    "comment": "name of a place, for its time zone",
     "tags": [
       "shell"
     ]
@@ -35708,6 +36626,15 @@
     ]
   },
   {
+    "term": "Ushuaia",
+    "context": "Ushuaia",
+    "reference": "Common/PlaceNames.qml:113",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Using shared settings from Gamma Control",
     "context": "Using shared settings from Gamma Control",
     "reference": "Modules/Settings/ThemeScheduleTab.qml:146",
@@ -36046,6 +36973,15 @@
     ]
   },
   {
+    "term": "Vienna",
+    "context": "Vienna",
+    "reference": "Common/PlaceNames.qml:114",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "View Changes",
     "context": "View Changes",
     "reference": "Modules/Settings/PluginUpdatesDialog.qml:134",
@@ -36373,6 +37309,15 @@
     "comment": "Hyprland cursor option, move the pointer to the last focused window when focus moves to another display",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Warsaw",
+    "context": "Warsaw",
+    "reference": "Common/PlaceNames.qml:115",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {
@@ -37340,6 +38285,15 @@
     ]
   },
   {
+    "term": "Yakutsk",
+    "context": "Yakutsk",
+    "reference": "Common/PlaceNames.qml:116",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Year",
     "context": "Year",
     "reference": "Modules/Settings/DateTimeTab.qml:323",
@@ -37349,12 +38303,30 @@
     ]
   },
   {
+    "term": "Yekaterinburg",
+    "context": "Yekaterinburg",
+    "reference": "Common/PlaceNames.qml:117",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
     "term": "Yellow",
     "context": "Yellow",
     "reference": "Modules/Settings/Widgets/MaterialWallpaperOptions.qml:26",
     "comment": "seed color hue",
     "tags": [
       "settings"
+    ]
+  },
+  {
+    "term": "Yerevan",
+    "context": "Yerevan",
+    "reference": "Common/PlaceNames.qml:118",
+    "comment": "name of a place, for its time zone",
+    "tags": [
+      "shell"
     ]
   },
   {

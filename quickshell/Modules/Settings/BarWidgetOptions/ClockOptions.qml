@@ -16,12 +16,7 @@ Column {
     readonly property string secondaryTimezone: (root.page?.value("clockSecondaryTimezone") ?? "").trim()
     readonly property string secondaryTimezoneLabel: (root.page?.value("clockSecondaryTimezoneLabel") ?? "").trim()
     readonly property var tooltipTimezones: root.page?.value("clockTooltipTimezones") ?? []
-    readonly property var filteredTimezones: {
-        const q = searchQuery.trim().toLowerCase();
-        if (!q)
-            return TimezoneData.TIMEZONES;
-        return TimezoneData.TIMEZONES.filter(entry => entry.label.toLowerCase().includes(q) || entry.id.toLowerCase().includes(q));
-    }
+    readonly property var filteredTimezones: TimezoneData.zonesFor(searchQuery, PlaceNames.names)
 
     width: parent?.width ?? 0
     spacing: Theme.spacingL
