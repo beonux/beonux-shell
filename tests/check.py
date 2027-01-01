@@ -309,6 +309,14 @@ class ShellTests(unittest.TestCase):
         # It makes the French page longer than the window, so the symbol is smaller there.
         self.assertIn("isLow: height < (InstallService.entry !== null ? 640 : 590)", welcome)
 
+    def test_a_french_person_reads_where_the_language_is(self):
+        """Only the stick starts in English for everybody. The line leaves with its reason, and no list translates it."""
+        welcome = (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text()
+        line = 'text: "En français\\u00a0: System Settings, General, Language."'
+        self.assertIn('visible: InstallService.entry !== null && I18n._lang !== "fr"\n                    ' + line, welcome)
+        for path in (shell / "translations").rglob("*.json"):
+            self.assertNotIn("En français", path.read_text(encoding="utf-8"), str(path))
+
     def test_the_first_start_asks_for_the_clock(self):
         """The image starts in world time. The welcome asks where the computer is, and changes nothing by itself."""
         self.assertIn("GreeterClock {", (shell / "Modals/Greeter/GreeterWelcomePage.qml").read_text())

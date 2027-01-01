@@ -84,6 +84,18 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
                 }
+
+                // The USB stick starts in English. This is for people who do not read it, so it is not translated.
+                // The names are the ones that they will see there.
+                StyledText {
+                    width: parent.width
+                    visible: InstallService.entry !== null && I18n._lang !== "fr"
+                    text: "En français\u00a0: System Settings, General, Language."
+                    font.pixelSize: Theme.fontSizeMedium
+                    color: Theme.surfaceVariantText
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                }
             }
 
             GreeterClock {
