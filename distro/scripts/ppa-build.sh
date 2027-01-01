@@ -206,7 +206,7 @@ if [ "$CHANGELOG_SERIES" != "$UBUNTU_SERIES" ] && [ "$CHANGELOG_SERIES" != "UNRE
 fi
 
 info "Copying package to working directory..."
-cp -r "$PACKAGE_DIR" "$TEMP_WORK_DIR/"
+cp -R "$PACKAGE_DIR" "$TEMP_WORK_DIR/"
 WORK_PACKAGE_DIR="$TEMP_WORK_DIR/$PACKAGE_NAME"
 
 if [ -f "$WORK_PACKAGE_DIR/debian/files" ]; then
@@ -482,7 +482,7 @@ EOF
         # Note: No longer writing back to repository (changelog stays as template)
 
         rm -rf "$SOURCE_DIR"
-        cp -r "$TEMP_CLONE" "$SOURCE_DIR"
+        cp -R "$TEMP_CLONE" "$SOURCE_DIR"
 
         if [ "$PACKAGE_NAME" = "dms-git" ]; then
             info "Saving version info to .dms-version for build process..."

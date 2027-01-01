@@ -42,11 +42,11 @@ tracking_issue() {
 
 already_ported() {
   local sha="$1"
-  if git log "origin/${TARGET}" --grep="cherry picked from commit ${sha}" --format=%H | grep -q .; then
+  if grep -q . < <(git log "origin/${TARGET}" --grep="cherry picked from commit ${sha}" --format=%H); then
     return 0
   fi
   # git cherry prints "- <sha>" when a patch-equivalent commit exists upstream
-  if git cherry "origin/${TARGET}" "$sha" "${sha}~1" 2>/dev/null | grep -q "^- "; then
+  if grep -q "^- " < <(git cherry "origin/${TARGET}" "$sha" "${sha}~1" 2>/dev/null); then
     return 0
   fi
   return 1

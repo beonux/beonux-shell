@@ -34,8 +34,7 @@ for n in $refs; do
   [ "$(jq -r .state <<<"$info")" = "open" ] || { echo "skip #${n}: closed"; continue; }
 
   # don't double-post if a comment for this tag already exists
-  if gh api "repos/${REPO}/issues/${n}/comments" --paginate \
-      --jq ".[].body" 2>/dev/null | grep -q "$TAG"; then
+  if grep -q "$TAG" < <(gh api "repos/${REPO}/issues/${n}/comments" --paginate --jq ".[].body" 2>/dev/null); then
     echo "skip #${n}: already notified for ${TAG}"
     continue
   fi

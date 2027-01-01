@@ -552,7 +552,7 @@ if [[ "$UPLOAD_OPENSUSE" == true ]] && [[ "$UPLOAD_DEBIAN" == false ]] && [[ -f 
             esac
 
             echo "    Creating $SOURCE0 (directory: $EXPECTED_DIR)"
-            cp -r "$SOURCE_DIR" "$EXPECTED_DIR"
+            cp -R "$SOURCE_DIR" "$EXPECTED_DIR"
             tar -czhf "$WORK_DIR/$SOURCE0" "$EXPECTED_DIR"
             rm -rf "$EXPECTED_DIR"
             echo "    Created $SOURCE0 ($(stat -c%s "$WORK_DIR/$SOURCE0" 2>/dev/null || echo 0) bytes)"
@@ -756,7 +756,7 @@ if [[ "$UPLOAD_DEBIAN" == true ]] && [[ -d "distro/debian/$PACKAGE/debian" ]]; t
                     DMS_VERSION=$(grep "^Version:" "$REPO_ROOT/distro/opensuse/$PACKAGE.spec" | sed 's/^Version:[[:space:]]*//' | head -1)
                     EXPECTED_DIR="DankMaterialShell-${DMS_VERSION}"
                     echo "    Creating $SOURCE0 (directory: $EXPECTED_DIR)"
-                    cp -r "$SOURCE_DIR" "$EXPECTED_DIR"
+                    cp -R "$SOURCE_DIR" "$EXPECTED_DIR"
                     if [[ "$SOURCE0" == *.tar.xz ]]; then
                         tar --sort=name --mtime='2000-01-01 00:00:00' --owner=0 --group=0 -cJhf "$WORK_DIR/$SOURCE0" "$EXPECTED_DIR"
                     elif [[ "$SOURCE0" == *.tar.bz2 ]]; then
@@ -770,7 +770,7 @@ if [[ "$UPLOAD_DEBIAN" == true ]] && [[ -d "distro/debian/$PACKAGE/debian" ]]; t
                 dms-git)
                     EXPECTED_DIR="dms-git-source"
                     echo "    Creating $SOURCE0 (directory: $EXPECTED_DIR)"
-                    cp -r "$SOURCE_DIR" "$EXPECTED_DIR"
+                    cp -R "$SOURCE_DIR" "$EXPECTED_DIR"
                     if [[ "$SOURCE0" == *.tar.xz ]]; then
                         tar --sort=name --mtime='2000-01-01 00:00:00' --owner=0 --group=0 -cJhf "$WORK_DIR/$SOURCE0" "$EXPECTED_DIR"
                     elif [[ "$SOURCE0" == *.tar.bz2 ]]; then
@@ -784,7 +784,7 @@ if [[ "$UPLOAD_DEBIAN" == true ]] && [[ -d "distro/debian/$PACKAGE/debian" ]]; t
                 *)
                     DIR_NAME=$(basename "$SOURCE_DIR")
                     echo "    Creating $SOURCE0 (directory: $DIR_NAME)"
-                    cp -r "$SOURCE_DIR" "$DIR_NAME"
+                    cp -R "$SOURCE_DIR" "$DIR_NAME"
                     if [[ "$SOURCE0" == *.tar.xz ]]; then
                         tar --sort=name --mtime='2000-01-01 00:00:00' --owner=0 --group=0 -cJhf "$WORK_DIR/$SOURCE0" "$DIR_NAME"
                     elif [[ "$SOURCE0" == *.tar.bz2 ]]; then
@@ -816,7 +816,7 @@ if [[ "$UPLOAD_DEBIAN" == true ]] && [[ -d "distro/debian/$PACKAGE/debian" ]]; t
 
         if [[ "$UPLOAD_DEBIAN" == true ]]; then
             echo "    Copying debian/ directory into source"
-            cp -r "distro/debian/$PACKAGE/debian" "$SOURCE_DIR/"
+            cp -R "distro/debian/$PACKAGE/debian" "$SOURCE_DIR/"
 
             # Update changelog with the correct version (for -git packages, use dynamically generated version)
             if [[ -n "$CHANGELOG_VERSION" ]] && [[ -f "$SOURCE_DIR/debian/changelog" ]]; then

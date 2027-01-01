@@ -29,7 +29,7 @@ On macOS the checks need the GNU tools `find` and `sed` ahead of the system's ow
 | Go CI: no Go function of ours gets harder to read, and the tests reach as much as before | `make verify-upstream go-gates`, on Linux |
 | Go CI: FreeBSD | `cd core && GOOS=freebsd CGO_ENABLED=0 go build ./...` with the `GOFLAGS` of the workflow |
 | Fuzzing | `make fuzz SECONDS_EACH=20` |
-| Pre-commit: format, shellcheck, golangci-lint, index of settings | `prek run --all-files` |
+| Pre-commit: format, shellcheck, golangci-lint, index of settings | `make hooks`, which `make check` runs too. It needs prek |
 | Release: the files of a release, tried on Arch, Debian and Fedora | `scripts/release.sh source`, `program` and `sums`, then `scripts/try-package.sh` in a container |
 | Dev container: built from nothing, then `make fetch check build` in it | `docker build .devcontainer`, or your editor |
 | Python lint | `ruff check .` |

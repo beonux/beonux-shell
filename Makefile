@@ -226,7 +226,7 @@ help:
 
 
 ICONS ?= build/icons
-.PHONY: beonux-shell fetch check latest
+.PHONY: beonux-shell fetch check hooks latest
 beonux-shell:
 	python3 scripts/build.py
 
@@ -241,6 +241,12 @@ check: beonux-shell
 	python3 tests/check.py "$(ICONS)"
 	python3 quickshell/tests/run-qml.py logic
 	QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software $(or $(QMLTESTRUNNER),qmltestrunner) -input tests
+	@$(MAKE) --no-print-directory hooks
+
+# The hooks that GitHub runs as "Pre-commit Checks". The logic tests have run above, and the hash for Nix needs the network.
+hooks:
+	@tool=$$(command -v prek || command -v pre-commit) || { echo "The hooks did not run: install prek. GitHub runs them in any case."; exit 0; }; \
+	SKIP=qml-tests,nix-vendor-hash "$$tool" run --all-files
 
 # Let Qt load every file of the built shell. Needs quickshell and Xvfb.
 .PHONY: load-shell
