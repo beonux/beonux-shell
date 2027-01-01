@@ -15,8 +15,9 @@ const literal = /"((?:[^"\\]|\\.)*)"/g;
 function texts(source) {
     return [...source.matchAll(/I18n\.(tr|trContext|ntr)\(\s*((?:"(?:[^"\\]|\\.)*"\s*,?\s*)+)/g)].map(([, call, words]) => {
         const found = [...words.matchAll(literal)].map(match => JSON.parse(`"${match[1].replaceAll("\\'", "'")}"`));
-        return call === "trContext" && found.length > 1 ? found[1] : found[0];
-    });
+        // The first word of trContext is the context; its text may be known only when it runs.
+        return call === "trContext" ? found[1] : found[0];
+    }).filter(text => text !== undefined);
 }
 
 test("every text of the shell has a French one", () => {

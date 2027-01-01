@@ -24,7 +24,7 @@ FocusScope {
         if (words.number)
             label = label.arg(words.number);
         if (!label && bind.action) {
-            label = Actions.actionLabelFor(bind.action, KeybindsService.currentProvider) || bind.action;
+            label = I18n.tr(Actions.actionLabelFor(bind.action, KeybindsService.currentProvider) || bind.action);
         }
         if (!label)
             return "";
@@ -62,7 +62,7 @@ FocusScope {
 
             Layout.fillWidth: true
             Layout.preferredHeight: implicitHeight
-            implicitHeight: Math.max(Theme.menuItemHeight, keycapsCol.implicitHeight + Theme.spacingS * 2)
+            implicitHeight: Math.max(Theme.menuItemHeight, keycapsCol.implicitHeight + Theme.spacingS * 2, sentence.implicitHeight + Theme.spacingXS * 2)
             firstInGroup: true
             lastInGroup: true
             radius: Theme.groupedListOuterRadius
@@ -84,13 +84,15 @@ FocusScope {
 
                 // Description / Action (Leading)
                 StyledText {
+                    id: sentence
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignVCenter
                     text: keybindRow.modelData.label || content.bindLabel(keybindRow.modelData)
                     font.pixelSize: Theme.fontSizeSmall
                     color: keybindRow.contentColor
                     elide: Text.ElideRight
-                    wrapMode: Text.NoWrap
+                    wrapMode: Text.WordWrap
+                    maximumLineCount: 2
                 }
 
                 Loader {
@@ -122,7 +124,7 @@ FocusScope {
                                 model: modelData
 
                                 DKeycap {
-                                    text: modelData
+                                    text: I18n.trContext("name on a key", modelData)
                                     textColor: Theme.primary
                                 }
                             }

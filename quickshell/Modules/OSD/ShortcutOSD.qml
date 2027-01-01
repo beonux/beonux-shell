@@ -74,7 +74,7 @@ DOSD {
                 DKeycap {
                     required property string modelData
 
-                    text: modelData
+                    text: I18n.trContext("name on a key", modelData)
                 }
             }
         }

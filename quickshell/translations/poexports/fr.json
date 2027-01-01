@@ -1727,8 +1727,14 @@
   "Brightness": {
     "Brightness": "Luminosité"
   },
+  "Brightness Down (5%)": {
+    "Brightness Down (5%)": "Baisser la luminosité (5 %)"
+  },
   "Brightness Slider": {
     "Brightness Slider": "Curseur de luminosité"
+  },
+  "Brightness Up (5%)": {
+    "Brightness Up (5%)": "Augmenter la luminosité (5 %)"
   },
   "Brightness control not available": {
     "Brightness control not available": "Contrôle de la luminosité non disponible"
@@ -12252,8 +12258,17 @@
   "Volume": {
     "Volume": "Volume"
   },
+  "Volume Down (5%)": {
+    "Volume Down (5%)": "Baisser le volume (5 %)"
+  },
+  "Volume Mute Toggle": {
+    "Volume Mute Toggle": "Couper ou rétablir le son"
+  },
   "Volume Slider": {
     "Volume Slider": "Curseur de volume"
+  },
+  "Volume Up (5%)": {
+    "Volume Up (5%)": "Augmenter le volume (5 %)"
   },
   "Volume changed": {
     "Volume changed": "Volume modifié"
@@ -12902,6 +12917,20 @@
   },
   "ms": {
     "ms": "ms"
+  },
+  "name on a key": {
+    "Keyboard +": "Clavier +",
+    "Keyboard -": "Clavier -",
+    "Mute": "Muet",
+    "Next": "Suivant",
+    "Play": "Lecture",
+    "Previous": "Précédent",
+    "Screen +": "Écran +",
+    "Screen -": "Écran -",
+    "Wheel ←": "Molette ←",
+    "Wheel ↑": "Molette ↑",
+    "Wheel →": "Molette →",
+    "Wheel ↓": "Molette ↓"
   },
   "nav": {
     "nav": "Choisir"

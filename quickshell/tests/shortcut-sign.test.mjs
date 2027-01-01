@@ -47,3 +47,22 @@ test("the list of keys says each sentence in the language of the person", () => 
     assert.equal(label("My own key"), "My own key", "what a person wrote stays");
     assert.equal(french.Execute.Execute, "Ouvrir");
 });
+
+test("no key is drawn as a sign that our letters do not have", () => {
+    const source = readFileSync(new URL("../Common/KeyUtils.js", import.meta.url), "utf8");
+    assert.deepEqual([...source].filter(sign => sign.codePointAt(0) >= 0xE000), []);
+    const Keys = loadScript(new URL("../Common/KeyUtils.js", import.meta.url));
+    const shown = key => Keys.formatKeyTokens(key, "Super", "Mod", "windows")[0];
+    assert.equal(shown("XF86AudioMute"), "Mute");
+    assert.equal(shown("XF86AudioRaiseVolume"), "Volume +");
+    assert.equal(shown("XF86MonBrightnessDown"), "Screen -");
+    const key = JSON.parse(readFileSync(new URL("../translations/poexports/fr.json", import.meta.url), "utf8"))["name on a key"];
+    for (const name of ["XF86AudioMute", "XF86AudioPlay", "XF86AudioNext", "XF86AudioPrev", "XF86MonBrightnessUp", "XF86KbdBrightnessDown"])
+        assert.ok(key[shown(name)], name);
+});
+
+test("two sentences that begin alike can be told apart in the list of keys", () => {
+    const source = readFileSync(new URL("../Modals/KeybindsContent.qml", import.meta.url), "utf8");
+    assert.match(source, /id: sentence[\s\S]{0,500}wrapMode: Text\.WordWrap\s+maximumLineCount: 2/);
+    assert.match(source, /implicitHeight: Math\.max\([^\n]*sentence\.implicitHeight/);
+});
