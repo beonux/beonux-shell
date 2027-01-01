@@ -313,6 +313,8 @@ check-docs:
 	@# Pages that Dux Shell writes stay as they are, and so do its notes at the end of our changelog.
 	@python3 -I scripts/check_form.py $(addprefix --except ,.agents core quickshell UPSTREAM.md CHANGELOG.MD)
 	@python3 -I scripts/check_dependencies.py
+	@# Every name of a function or a test follows section 18 of the standards.
+	@python3 -I scripts/check_names.py
 
 .PHONY: sbom
 sbom:
