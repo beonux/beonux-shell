@@ -11,8 +11,8 @@ Item {
     clip: false
     property var dockApps: null
     property bool isVertical: root.options.position === SettingsData.Position.Left || root.options.position === SettingsData.Position.Right
-    property bool isHovered: mouseArea.containsMouse
-    property bool showTooltip: mouseArea.containsMouse
+    property bool isHovered: pointer.hovered
+    property bool showTooltip: pointer.hovered
     property real actualIconSize: 40
     readonly property real iconLoadScale: DockConfig.iconLoadScale(dockApps?.surfaceContext?.config, options)
 
@@ -24,6 +24,11 @@ Item {
 
     function secondaryActivate() {
         CompositorService.toggleOverview(root.dockApps?.surfaceContext?.screen?.name);
+    }
+
+    DockPointer {
+        id: pointer
+        area: mouseArea
     }
 
     MouseArea {

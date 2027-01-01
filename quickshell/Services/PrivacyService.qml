@@ -42,7 +42,7 @@ Singleton {
 
         for (let i = 0; i < AudioService.pipewireNodes.length; i++) {
             const node = AudioService.pipewireNodes[i];
-            if (!node || !node.ready || node.properties?.["media.role"] === "Screen") {
+            if (!node || !node.ready || node.properties?.["media.role"] === "Screen" || readsScreencast(node.properties)) {
                 continue;
             }
 
@@ -123,6 +123,12 @@ Singleton {
             const peer = node?.properties;
             return peer?.["media.class"] === "Audio/Source" && peer["client.id"] === client && peer["node.link-group"] === group;
         });
+    }
+
+    // Who receives a shared screen reads moving pictures too, but of the screen: the node it names tells that.
+    function readsScreencast(props) {
+        const target = props?.["target.object"] ?? props?.["node.target"];
+        return target !== undefined && AudioService.pipewireNodes.some(node => node.properties?.["media.role"] !== "Camera" && looksLikeScreencast(node) && [node.id, node.name, node.properties?.["object.serial"]].some(name => String(name) === String(target)));
     }
 
     function looksLikeScreencast(node) {

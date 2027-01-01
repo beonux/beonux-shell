@@ -28,14 +28,19 @@ Item {
         distance: root.actualIconSize
     }
 
-    readonly property bool isHovered: mouseArea.containsMouse
-    readonly property bool showTooltip: mouseArea.containsMouse
+    readonly property bool isHovered: pointer.hovered
+    readonly property bool showTooltip: pointer.hovered
     readonly property string tooltipText: TrashService.isEmpty ? I18n.tr("Trash", "noun, trash can dock button tooltip and widget name") : (I18n.tr("Trash") + " (" + TrashService.count + ")")
 
     readonly property bool isVertical: root.options.position === SettingsData.Position.Left || root.options.position === SettingsData.Position.Right
 
     function activate() {
         TrashService.openTrash(root.options);
+    }
+
+    DockPointer {
+        id: pointer
+        area: mouseArea
     }
 
     MouseArea {

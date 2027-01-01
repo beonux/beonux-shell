@@ -35,8 +35,8 @@ Item {
     property bool isVertical: root.options.position === SettingsData.Position.Left || root.options.position === SettingsData.Position.Right
     property bool showWindowTitle: false
     property string windowTitle: ""
-    property bool isHovered: mouseArea.containsMouse && !dragging
-    property bool showTooltip: mouseArea.containsMouse && !dragging
+    property bool isHovered: pointer.hovered && !dragging
+    property bool showTooltip: pointer.hovered && !dragging
     property var cachedDesktopEntry: dockApps?.desktopEntries[appData?.appId] ?? null
     property real actualIconSize: 40
     readonly property real iconLoadScale: DockConfig.iconLoadScale(dockApps?.surfaceContext?.config, options)
@@ -259,6 +259,11 @@ Item {
             return;
         dockApps.draggedIndex = -1;
         dockApps.dropTargetIndex = -1;
+    }
+
+    DockPointer {
+        id: pointer
+        area: mouseArea
     }
 
     MouseArea {

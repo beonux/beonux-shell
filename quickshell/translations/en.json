@@ -5427,7 +5427,7 @@
   {
     "term": "Browse the web",
     "context": "Browse the web",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:201",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:213",
     "comment": "welcome window tip title",
     "tags": [
       "shell"
@@ -16845,7 +16845,7 @@
   {
     "term": "Install Beonux",
     "context": "Install Beonux",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:177",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:189",
     "comment": "",
     "tags": [
       "shell"
@@ -16854,7 +16854,7 @@
   {
     "term": "Install Chrome",
     "context": "Install Chrome",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:223, Modals/Greeter/GreeterWelcomePage.qml:224",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:235, Modals/Greeter/GreeterWelcomePage.qml:236",
     "comment": "",
     "tags": [
       "shell"
@@ -17463,7 +17463,7 @@
   {
     "term": "Keep Beonux",
     "context": "Keep Beonux",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:157",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:169",
     "comment": "welcome window tip title, on a USB stick",
     "tags": [
       "shell"
@@ -23530,7 +23530,7 @@
   {
     "term": "Open Chrome",
     "context": "Open Chrome",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:223",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:235",
     "comment": "",
     "tags": [
       "shell"
@@ -32831,7 +32831,7 @@
   {
     "term": "Super is the Windows key, or Command on a Mac.",
     "context": "Super is the Windows key, or Command on a Mac.",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:231",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:243",
     "comment": "welcome window note about the Super key",
     "tags": [
       "shell"
@@ -38334,7 +38334,7 @@
   {
     "term": "You are using a USB stick. What you save on it is not encrypted.",
     "context": "You are using a USB stick. What you save on it is not encrypted.",
-    "reference": "Modals/Greeter/GreeterWelcomePage.qml:166",
+    "reference": "Modals/Greeter/GreeterWelcomePage.qml:178",
     "comment": "welcome window, about the button that installs Beonux on a disk",
     "tags": [
       "shell"
