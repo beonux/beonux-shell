@@ -1,5 +1,5 @@
 {
-  "core/go.mod": 75,
+  "core/go.mod": 69,
   ".github/ruff.txt": 1,
   ".github/workflows": 12
 }

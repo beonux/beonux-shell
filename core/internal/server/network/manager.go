@@ -9,8 +9,6 @@ import (
 
 	"github.com/duxlabs-dev/dux-shell/core/internal/log"
 	"github.com/duxlabs-dev/dux-shell/core/internal/server/pubsub"
-	"github.com/yeqown/go-qrcode/v2"
-	"github.com/yeqown/go-qrcode/writer/standard"
 )
 
 // ErrNoNetworkBackend is returned when no supported network management daemon
@@ -825,26 +823,16 @@ func (m *Manager) WiFiQRContent(ssid string) (string, error) {
 	return m.backend.WiFiQRCodeContent(ssid)
 }
 
-func (m *Manager) NetworkQRCode(ssid string) ([2]string, error) {
+func (m *Manager) NetworkQRCode(ssid string) (string, error) {
 	content, err := m.backend.WiFiQRCodeContent(ssid)
 	if err != nil {
-		return [2]string{}, err
+		return "", err
 	}
-
-	qrc, err := qrcode.New(content)
-	if err != nil {
-		return [2]string{}, fmt.Errorf("failed to create QR code for `%s`: %w", ssid, err)
+	path := wifiQRCodePath(ssid)
+	if err := saveQRCodePNG(content, path); err != nil {
+		return "", fmt.Errorf("network `%s`: %w", ssid, err)
 	}
-
-	pathThemed, pathNormal := qrCodePaths(ssid)
-	if err := saveQRCodePNG(qrc, pathThemed, standard.WithBgTransparent(), standard.WithFgColorRGBHex("#ffffff")); err != nil {
-		return [2]string{}, fmt.Errorf("failed to save QR code for `%s`: %w", ssid, err)
-	}
-	if err := saveQRCodePNG(qrc, pathNormal); err != nil {
-		return [2]string{}, fmt.Errorf("failed to save QR code for `%s`: %w", ssid, err)
-	}
-
-	return [2]string{pathThemed, pathNormal}, nil
+	return path, nil
 }
 
 func (m *Manager) ToggleWiFi() error {

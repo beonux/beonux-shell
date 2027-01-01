@@ -23,11 +23,8 @@ func FormatWiFiQRString(securityType, ssid, password string) string {
 	return qrcode.WiFiString(securityType, ssid, password, false)
 }
 
-func qrCodePaths(ssid string) (themed, normal string) {
-	safe := sanitizeSSIDForPath(ssid)
-	themed = filepath.Join(qrCodeDir(), fmt.Sprintf("wifi-%s-themed.png", safe))
-	normal = filepath.Join(qrCodeDir(), fmt.Sprintf("wifi-%s-normal.png", safe))
-	return
+func wifiQRCodePath(ssid string) string {
+	return filepath.Join(qrCodeDir(), fmt.Sprintf("wifi-%s.png", sanitizeSSIDForPath(ssid)))
 }
 
 func isValidQRCodePath(path string) bool {

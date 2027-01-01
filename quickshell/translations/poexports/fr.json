@@ -990,7 +990,7 @@
     "App ID regex": "Regex d’ID d’application"
   },
   "App ID regex (e.g. ^firefox$)": {
-    "App ID regex (e.g. ^firefox$)": "Regex de l’ID d’appli (e.g. ^firefox$)"
+    "App ID regex (e.g. ^firefox$)": "Regex de l’ID d’application (ex. : ^firefox$)"
   },
   "App ID substitutions": {
     "App ID substitutions": "Substitutions d’ID d’application"
@@ -2199,7 +2199,7 @@
     "Class": "Classe"
   },
   "Class regex (e.g. ^firefox$)": {
-    "Class regex (e.g. ^firefox$)": "Classe regex (e.g. firefox$)"
+    "Class regex (e.g. ^firefox$)": "Classe, en regex (ex. : ^firefox$)"
   },
   "Classes": {
     "Classes": "Classes"
@@ -3690,13 +3690,13 @@
     "Edit %1": "Modifier %1"
   },
   "Edit App": {
-    "Edit App": "Editer appli"
+    "Edit App": "Modifier l’application"
   },
   "Edit Clipboard": {
     "Edit Clipboard": "Modifier le presse-papiers"
   },
   "Edit Window Rule": {
-    "Edit Window Rule": "Editer règle de fenêtre"
+    "Edit Window Rule": "Modifier la règle de fenêtre"
   },
   "Edit clipboard text": {
     "Edit clipboard text": "Modifier le texte du presse-papiers"
@@ -6067,7 +6067,7 @@
     "Library": "Bibliothèque"
   },
   "Light": {
-    "Light": "Light"
+    "Light": "Clair"
   },
   "Light Rain": {
     "Light Rain": "Pluie légère"
@@ -11169,6 +11169,9 @@
   "The QR code was not made. Try again.": {
     "The QR code was not made. Try again.": "Le code QR n’a pas été créé. Réessayez."
   },
+  "This text is too long for a QR code. Use a shorter one.": {
+    "This text is too long for a QR code. Use a shorter one.": "Ce texte est trop long pour un code QR. Raccourcissez-le."
+  },
   "The Wi-Fi adapter could not start access point mode.": {
     "The Wi-Fi adapter could not start access point mode.": "L’adaptateur Wi-Fi n’a pas pu démarrer le mode point d’accès."
   },
@@ -12825,16 +12828,16 @@
     "e.g. alice": "ex. : alice"
   },
   "e.g., firefox, kitty --title foo": {
-    "e.g., firefox, kitty --title foo": "i.e., firefox, kitty --title foo"
+    "e.g., firefox, kitty --title foo": "ex. : firefox, kitty --title foo"
   },
   "e.g., focus-workspace 3, resize-column -10": {
-    "e.g., focus-workspace 3, resize-column -10": "i.e., focus-workspace 3, resize-column -10"
+    "e.g., focus-workspace 3, resize-column -10": "ex. : focus-workspace 3, resize-column -10"
   },
   "e.g., hl.dsp.focus({ workspace = \"3\" })": {
     "e.g., hl.dsp.focus({ workspace = \"3\" })": "ex. : hl.dsp.focus({ workspace = \"3\" })"
   },
   "e.g., notify-send 'Hello' && sleep 1": {
-    "e.g., notify-send 'Hello' && sleep 1": "ex. notify-send « Bonjour » && sleep 1"
+    "e.g., notify-send 'Hello' && sleep 1": "ex. : notify-send Bonjour && sleep 1"
   },
   "e.g., scratch, /^tmp_.*/, build": {
     "e.g., scratch, /^tmp_.*/, build": "ex. : scratch, /^tmp_.*/, build"

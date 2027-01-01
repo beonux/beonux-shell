@@ -21,16 +21,12 @@ var (
 	qrCopyText    bool
 	qrRender      bool
 	qrNoRender    bool
-	qrInvert      bool
-	qrQuietZone   int
-	qrModuleSize  int
+	qrSize        int
 	qrFg          string
 	qrBg          string
 	qrTransparent bool
-	qrBorder      int
 	qrShape       string
 	qrLogo        string
-	qrLogoScale   int
 
 	qrWifiPassword string
 	qrWifiSecurity string
@@ -60,11 +56,10 @@ Output (combine freely):
 
 Encoding & style:
   --ecc L|M|Q|H                    # error correction (default M)
-  --qr-version 10                  # force symbol version (1-40)
-  --module-size 12 --fg '#000' ... # PNG sizing and colors
+  --qr-version 10                  # no smaller symbol than this (1-40)
+  --size 800 --fg '#000' ...       # width of the PNG in pixels, and colors
   --shape circle                   # round modules
-  --logo icon.png                  # center logo (bumps --ecc to H)
-  --invert                         # flip colors for light terminals
+  --logo icon.png                  # center logo (takes the --ecc it needs)
 
 WiFi:
   dms qr wifi MySSID -p secret     # build from an explicit password
@@ -85,24 +80,20 @@ credentials are fetched from the running DMS shell (like the network panel).`,
 }
 
 func init() {
-	qrCmd.PersistentFlags().StringVar(&qrEcc, "ecc", "", "Error correction level: L, M, Q, H (default M, or H with --logo)")
-	qrCmd.PersistentFlags().IntVar(&qrVersion, "qr-version", 0, "Force QR symbol version 1-40 (0 = auto)")
+	qrCmd.PersistentFlags().StringVar(&qrEcc, "ecc", "", "Error correction level: L, M, Q, H (default M, or what --logo needs)")
+	qrCmd.PersistentFlags().IntVar(&qrVersion, "qr-version", 0, "No smaller QR symbol than this version, 1-40 (0 = auto)")
 	qrCmd.PersistentFlags().StringVarP(&qrOutput, "output", "o", "", "Write a PNG to this file")
 	qrCmd.PersistentFlags().BoolVar(&qrStdout, "stdout", false, "Write PNG bytes to stdout")
 	qrCmd.PersistentFlags().BoolVar(&qrClipboard, "clipboard", false, "Copy the PNG image to the clipboard")
 	qrCmd.PersistentFlags().BoolVar(&qrCopyText, "copy-text", false, "Copy the source text to the clipboard")
 	qrCmd.PersistentFlags().BoolVar(&qrRender, "render", false, "Force terminal rendering")
 	qrCmd.PersistentFlags().BoolVar(&qrNoRender, "no-render", false, "Never render to the terminal")
-	qrCmd.PersistentFlags().BoolVar(&qrInvert, "invert", false, "Swap colors (for light terminals)")
-	qrCmd.PersistentFlags().IntVar(&qrQuietZone, "quiet-zone", 2, "Terminal margin in modules")
-	qrCmd.PersistentFlags().IntVar(&qrModuleSize, "module-size", 0, "PNG pixels per module (0 = auto)")
+	qrCmd.PersistentFlags().IntVar(&qrSize, "size", 0, "Width of the PNG in pixels, 1-4096 (0 = 512)")
 	qrCmd.PersistentFlags().StringVar(&qrFg, "fg", "", "Dark module color (#RGB or #RRGGBB)")
 	qrCmd.PersistentFlags().StringVar(&qrBg, "bg", "", "Light module color (#RGB or #RRGGBB)")
 	qrCmd.PersistentFlags().BoolVar(&qrTransparent, "transparent", false, "Transparent PNG background")
-	qrCmd.PersistentFlags().IntVar(&qrBorder, "border", -1, "PNG border in pixels (-1 = auto)")
 	qrCmd.PersistentFlags().StringVar(&qrShape, "shape", "square", "PNG module shape (square, circle)")
 	qrCmd.PersistentFlags().StringVar(&qrLogo, "logo", "", "Center a PNG/JPEG logo on the PNG output")
-	qrCmd.PersistentFlags().IntVar(&qrLogoScale, "logo-scale", 0, "Max logo size as 1/N of the code (0 = library default of 5)")
 
 	qrWifiCmd.Flags().StringVarP(&qrWifiPassword, "password", "p", "", "WiFi password (offline build)")
 	qrWifiCmd.Flags().StringVar(&qrWifiSecurity, "security", "WPA", "Security type (WPA, WEP, nopass)")
@@ -147,52 +138,41 @@ func runQRWifi(cmd *cobra.Command, args []string) {
 
 func emitQR(text string) {
 	renderTerm := shouldRenderTerminal()
-	pngToStdout := qrStdout || (!renderTerm && qrOutput == "" && !qrClipboard && !qrCopyText)
+	toStdout := pngToStdout(renderTerm)
 
-	if pngToStdout || qrOutput != "" || qrClipboard {
-		png, err := qrcode.RenderPNG(text, qrcode.ImageOptions{
-			ECC:         effectiveEcc(),
-			Version:     qrVersion,
-			ModuleSize:  qrModuleSize,
-			Fg:          qrFg,
-			Bg:          qrBg,
-			Transparent: qrTransparent,
-			Border:      qrBorder,
-			Shape:       qrShape,
-			Logo:        qrLogo,
-			LogoScale:   qrLogoScale,
-		})
-		if err != nil {
-			fatalf("Error encoding QR: %v", err)
-		}
-		emitPNG(png, pngToStdout)
+	if toStdout || qrOutput != "" || qrClipboard {
+		emitPNG(renderQR(text, "png"), toStdout)
 	}
-
 	if qrCopyText {
-		if err := copyDataToClipboard([]byte(text), "text/plain;charset=utf-8"); err != nil {
-			fatalf("Error copying text: %v", err)
-		}
+		copyQRText(text)
 	}
-
 	if !renderTerm {
 		return
 	}
-	out, err := qrcode.RenderTerminal(text, qrcode.TermOptions{
-		ECC:       effectiveEcc(),
-		Version:   qrVersion,
-		QuietZone: qrQuietZone,
-		Invert:    qrInvert,
-		Fg:        qrFg,
-		Bg:        qrBg,
-	})
-	if err != nil {
-		fatalf("Error rendering QR: %v", err)
-	}
 	dst := os.Stdout
-	if pngToStdout {
+	if toStdout {
 		dst = os.Stderr
 	}
-	fmt.Fprint(dst, out)
+	dst.Write(renderQR(text, "terminal"))
+}
+
+// Nobody has named a place for the code, so the picture goes where the output goes.
+func pngToStdout(renderTerm bool) bool {
+	return qrStdout || (!renderTerm && qrOutput == "" && !qrClipboard && !qrCopyText)
+}
+
+func copyQRText(text string) {
+	if err := copyDataToClipboard([]byte(text), "text/plain;charset=utf-8"); err != nil {
+		fatalf("Error copying text: %v", err)
+	}
+}
+
+func renderQR(text, format string) []byte {
+	out, err := qrcode.Render(text, qrOptions(format))
+	if err != nil {
+		fatalf("Error encoding QR: %v", err)
+	}
+	return out
 }
 
 func emitPNG(png []byte, toStdout bool) {
@@ -225,15 +205,16 @@ func shouldRenderTerminal() bool {
 	}
 }
 
-func effectiveEcc() string {
-	switch {
-	case qrEcc != "":
-		return qrEcc
-	case qrLogo != "":
-		return "H"
-	default:
-		return "M"
+func qrOptions(format string) qrcode.Options {
+	o := qrcode.Options{Format: format, Level: qrEcc, LeastVersion: qrVersion, Ink: qrFg, Paper: qrBg}
+	if format == "terminal" {
+		return o
 	}
+	o.Size, o.Shape, o.Logo = qrSize, qrShape, qrLogo
+	if qrTransparent {
+		o.Paper = "none"
+	}
+	return o
 }
 
 func fatalf(format string, args ...any) {

@@ -511,13 +511,13 @@ func handleGetNetworkQRCode(conn *ipc.ConnWriter, req ipc.Request, manager *Mana
 		return
 	}
 
-	content, err := manager.NetworkQRCode(ssid)
+	path, err := manager.NetworkQRCode(ssid)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
 
-	conn.Respond(req.ID, content)
+	conn.Respond(req.ID, path)
 }
 
 func handleGetNetworkQRCodeContent(conn *ipc.ConnWriter, req ipc.Request, manager *Manager) {
@@ -543,13 +543,13 @@ func handleGenerateQRCode(conn *ipc.ConnWriter, req ipc.Request) {
 		return
 	}
 
-	paths, err := generateTextQRCode(text)
+	path, err := generateTextQRCode(text)
 	if err != nil {
 		conn.RespondError(req.ID, err.Error())
 		return
 	}
 
-	conn.Respond(req.ID, paths)
+	conn.Respond(req.ID, path)
 }
 
 func handleDeleteQRCode(conn *ipc.ConnWriter, req ipc.Request, _ *Manager) {

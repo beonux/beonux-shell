@@ -29,9 +29,6 @@ SAYS = (
     ("MIT", r"Permission is hereby granted, free of charge"),
 )
 
-# This version came without the text. Its author added it to the repository in March 2026.
-ELSEWHERE = {"github.com/yeqown/reedsolomon@v1.0.0": "MIT"}
-
 
 def licence(folder: Path) -> str:
     """The licence that the texts in the folder of a library give."""
@@ -54,7 +51,7 @@ def package(line: str) -> dict[str, object]:
         "downloadLocation": f"https://proxy.golang.org/{re.sub('[A-Z]', lambda big: '!' + big[0].lower(), name)}/@v/{version}.zip",
         "filesAnalyzed": False,
         "licenseConcluded": "NOASSERTION",
-        "licenseDeclared": ELSEWHERE.get(f"{name}@{version}") or licence(Path(folder)),
+        "licenseDeclared": licence(Path(folder)),
         "copyrightText": "NOASSERTION",
         "externalRefs": [
             {
@@ -94,8 +91,9 @@ def texts(core: Path) -> str:
         place = Path(folder) if folder else core / "vendor" / name
         files = sorted(path for path in place.iterdir() if path.is_file() and TEXT.match(path.name))
         said = [path.read_text(encoding="utf-8", errors="replace").strip() for path in files]
-        text = "\n\n".join(said) or f"No text came with it. Its licence is {ELSEWHERE[f'{name}@{version}']}."
-        parts.append(f"{name} {version}\n\n{text}")
+        if not said:
+            raise SystemExit(f"go_libraries.py: {name} {version} came without the text of its licence")
+        parts.append("\n\n".join([f"{name} {version}", *said]))
     return f"\n\n{'=' * 78}\n\n".join(parts) + "\n"
 
 

@@ -31,8 +31,6 @@ Each library, action and tool that we ask for ourselves, with the reason for it.
 | `github.com/srwiley/oksvg` | Draws the symbol of an app to find its main colour |
 | `github.com/srwiley/rasterx` | The drawing part of `oksvg` |
 | `github.com/stretchr/testify` | Comparisons in tests. Not in the program |
-| `github.com/yeqown/go-qrcode/v2` | QR codes: a Wi-Fi network, copied text |
-| `github.com/yeqown/go-qrcode/writer/standard` | Draws these codes |
 | `github.com/yuin/goldmark` | Shows Markdown in Notepad |
 | `go.etcd.io/bbolt` | Keeps the clipboard and the time spent in apps, in one file each |
 | `golang.org/x/crypto` | Checks the key of a server when a plugin is fetched by SSH |
@@ -64,10 +62,13 @@ Each library, action and tool that we ask for ourselves, with the reason for it.
 - **Dux Shell**, the source of most files here, at the revision in `upstream.lock`.
 - **dux-qml-common** and **dux-qt-runtime**, two submodules by the same authors: the shared controls, and Qt with what the interface needs.
 - **beonux-icons**, ours, at the revision in `icons.lock`.
+- **qrc**, ours, from [beonux-qr](https://github.com/beonux/beonux-qr): the program draws the code of a Wi-Fi network and of copied text. It reads the text on standard input, so no other program sees it.
 - **rust-code-analysis-cli** measures how hard a function is to read, and **govulncheck** looks for known faults. CI installs both at a fixed version.
 - **Xvfb**, a screen without a monitor, lets Qt load every file of the shell in a test. It and Quickshell come from Arch Linux.
 - The hooks of **pre-commit-hooks**, at the version in `.pre-commit-config.yaml`.
 
 ## What left
+
+The Go library for QR codes, on 2027-01-01, and five more with it. `qrc` does its work.
 
 The installer of Dux Shell, on 2026-12-31. It would have installed Dux Shell and not this one. Seven libraries went with it.

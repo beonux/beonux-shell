@@ -26481,6 +26481,13 @@
     "comment": "reason EFI boot entries cannot be listed"
   },
   {
+    "term": "This text is too long for a QR code. Use a shorter one.",
+    "translation": "",
+    "context": "This text is too long for a QR code. Use a shorter one.",
+    "reference": "",
+    "comment": "toast"
+  },
+  {
     "term": "This theme comes in %1 px",
     "translation": "",
     "context": "This theme comes in %1 px",

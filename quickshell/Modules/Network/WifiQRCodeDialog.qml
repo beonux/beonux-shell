@@ -11,8 +11,7 @@ DDialog {
     id: root
 
     property string wifiSSID: ""
-    property string themedQrCodePath: ""
-    property string normalQrCodePath: ""
+    property string qrCodePath: ""
 
     signal ready
     signal failed
@@ -30,8 +29,7 @@ DDialog {
                 ToastService.showError(I18n.tr("The QR code was not made. Try again.", "toast"), String(response.error));
                 failed();
             } else if (response.result) {
-                themedQrCodePath = response.result[0];
-                normalQrCodePath = response.result[1];
+                qrCodePath = response.result;
                 ready();
             } else {
                 failed();
@@ -40,20 +38,17 @@ DDialog {
     }
 
     function cleanup() {
-        const paths = [themedQrCodePath, normalQrCodePath];
-        themedQrCodePath = "";
-        normalQrCodePath = "";
-        for (const path of paths) {
-            if (path === "")
-                continue;
-            DMSService.sendRequest("network.delete-qrcode", {
-                path: path
-            }, response => {
-                if (response.error) {
-                    ToastService.showError(I18n.tr("The picture of the QR code is still in %1.", "toast, the file could not be removed, %1 is its path").arg(path), String(response.error));
-                }
-            });
-        }
+        const path = qrCodePath;
+        qrCodePath = "";
+        if (path === "")
+            return;
+        DMSService.sendRequest("network.delete-qrcode", {
+            path: path
+        }, response => {
+            if (response.error) {
+                ToastService.showError(I18n.tr("The picture of the QR code is still in %1.", "toast, the file could not be removed, %1 is its path").arg(path), String(response.error));
+            }
+        });
     }
 
     Component.onDestruction: cleanup()
@@ -90,7 +85,7 @@ DDialog {
             filters: ["*.png"]
             mode: "save"
             defaultName: `${root.wifiSSID ?? "wifi-qrcode"}.png`
-            onAccepted: paths => Quickshell.execDetached(["cp", "-f", root.normalQrCodePath, paths[0]])
+            onAccepted: paths => Quickshell.execDetached(["cp", "-f", root.qrCodePath, paths[0]])
         }
     }
 
@@ -102,7 +97,7 @@ DDialog {
 
         Image {
             anchors.fill: parent
-            source: root.normalQrCodePath
+            source: root.qrCodePath
         }
     }
 }

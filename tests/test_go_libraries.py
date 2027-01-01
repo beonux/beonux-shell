@@ -43,16 +43,13 @@ class GoLibraries(unittest.TestCase):
         return mock.patch.object(go_libraries.subprocess, "run", return_value=answer)
 
     def test_a_package_gets_the_text_of_each_library(self) -> None:
-        """Also from a vendor folder, for which Go names no place, and from the one that came without a text."""
+        """Also from a vendor folder, for which Go names no place."""
         (self.place / "vendor/example.org").mkdir(parents=True)
         (self.place / "two").rename(self.place / "vendor/example.org/two")
-        (self.place / "none").mkdir()
-        bare = f"github.com/yeqown/reedsolomon\tv1.0.0\t{self.place}/none"
-        with self.said(f"example.org/one\tv1.0.0\t{self.place}/one", "example.org/two\tv2.1.0\t", bare):
+        with self.said(f"example.org/one\tv1.0.0\t{self.place}/one", "example.org/two\tv2.1.0\t"):
             text = go_libraries.texts(self.place)
         self.assertIn(f"example.org/one v1.0.0\n\n{MIT}\n", text)
         self.assertIn(f"example.org/two v2.1.0\n\n{BSD}\n", text)
-        self.assertIn("reedsolomon v1.0.0\n\nNo text came with it. Its licence is MIT.\n", text)
         self.assertNotIn("Apache License", text)
         shown = io.StringIO()
         with self.said(f"example.org/one\tv1.0.0\t{self.place}/one"), redirect_stdout(shown):
@@ -76,13 +73,11 @@ class GoLibraries(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "no licence that we know in .*one"):
             go_libraries.licence(self.place / "one")
 
-    def test_a_text_that_was_added_later_counts_for_its_version_only(self) -> None:
-        """The next version brings its own."""
+    def test_a_library_without_a_licence_text_stops_the_release(self) -> None:
+        """We would pass on a work of others without the words that they ask for."""
         (self.place / "none").mkdir()
-        line = f"github.com/yeqown/reedsolomon\tv1.0.0\t{self.place}/none"
-        self.assertEqual(go_libraries.package(line)["licenseDeclared"], "MIT")
-        with self.assertRaises(SystemExit):
-            go_libraries.package(line.replace("v1.0.0", "v1.0.1"))
+        with self.said(f"example.org/none\tv1.0.0\t{self.place}/none"), self.assertRaisesRegex(SystemExit, "example.org/none v1.0.0 came without"):
+            go_libraries.texts(self.place)
 
     def test_the_list_says_that_the_program_needs_each_library(self) -> None:
         """The files stay in the list, and the program and its libraries stand beside them."""

@@ -14,8 +14,7 @@ DModal {
 
     property bool disablePopupTransparency: true
     property bool generating: false
-    property string themedQrCodePath: ""
-    property string normalQrCodePath: ""
+    property string qrCodePath: ""
     property string initialText: ""
     property string _pendingPayload: ""
     property string _generatingPayload: ""
@@ -47,26 +46,20 @@ DModal {
         _pendingPayload = "";
         _generatingPayload = "";
         _displayedPayload = "";
-        themedQrCodePath = "";
-        normalQrCodePath = "";
+        qrCodePath = "";
         open();
     }
 
     function hide() {
-        deleteQrCodeFiles(themedQrCodePath, normalQrCodePath);
-        themedQrCodePath = "";
-        normalQrCodePath = "";
+        deleteQrCodeFile(qrCodePath);
+        qrCodePath = "";
         close();
     }
 
-    function deleteQrCodeFiles(themed, normal) {
-        if (themed.length > 0)
+    function deleteQrCodeFile(path) {
+        if (path.length > 0)
             DMSService.sendRequest("network.delete-qrcode", {
-                path: themed
-            });
-        if (normal.length > 0)
-            DMSService.sendRequest("network.delete-qrcode", {
-                path: normal
+                path: path
             });
     }
 
@@ -90,23 +83,22 @@ DModal {
         }, response => {
             root.generating = false;
             if (response.error) {
-                ToastService.showError(I18n.tr("The QR code was not made. Try again.", "toast"), String(response.error));
+                const tooLong = String(response.error).includes("data too long");
+                ToastService.showError(tooLong ? I18n.tr("This text is too long for a QR code. Use a shorter one.", "toast") : I18n.tr("The QR code was not made. Try again.", "toast"), tooLong ? "" : String(response.error));
                 return;
             }
             if (!response.result)
                 return;
             if (root._generatingPayload !== root._pendingPayload.trim()) {
-                root.deleteQrCodeFiles(response.result[0], response.result[1]);
+                root.deleteQrCodeFile(response.result);
                 genTimer.restart();
                 return;
             }
 
-            const oldThemed = root.themedQrCodePath;
-            const oldNormal = root.normalQrCodePath;
+            const old = root.qrCodePath;
             root._displayedPayload = root._generatingPayload;
-            root.themedQrCodePath = response.result[0];
-            root.normalQrCodePath = response.result[1];
-            root.deleteQrCodeFiles(oldThemed, oldNormal);
+            root.qrCodePath = response.result;
+            root.deleteQrCodeFile(old);
         });
     }
 
@@ -132,7 +124,7 @@ DModal {
             filters: ["*.png"]
             mode: "save"
             defaultName: "qrcode.png"
-            onAccepted: paths => Quickshell.execDetached(["cp", "-f", root.normalQrCodePath, paths[0]])
+            onAccepted: paths => Quickshell.execDetached(["cp", "-f", root.qrCodePath, paths[0]])
         }
     }
 
@@ -206,7 +198,7 @@ DModal {
                     Image {
                         id: qrCodeImg
                         anchors.fill: parent
-                        source: root.normalQrCodePath
+                        source: root.qrCodePath
                         fillMode: Image.PreserveAspectFit
                         asynchronous: true
                         cache: false
@@ -221,7 +213,7 @@ DModal {
 
                 RowLayout {
                     width: parent.width
-                    visible: root.themedQrCodePath.length > 0
+                    visible: root.qrCodePath.length > 0
                     Layout.alignment: Qt.AlignHCenter
 
                     Item {
@@ -245,9 +237,9 @@ DModal {
                         text: I18n.tr("Copy")
                         iconName: "content_copy"
                         onClicked: {
-                            if (root.normalQrCodePath.length > 0)
+                            if (root.qrCodePath.length > 0)
                                 DMSService.sendRequest("clipboard.copyFileContents", {
-                                    filePath: root.normalQrCodePath,
+                                    filePath: root.qrCodePath,
                                     mimeType: "image/png"
                                 });
                         }
