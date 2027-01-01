@@ -1248,7 +1248,7 @@
     "Authorize": "Autoriser"
   },
   "Authorize pairing with %1": {
-    "Authorize pairing with %1": "Autoriser l’appairage avec %1"
+    "Authorize pairing with %1": "Autoriser le jumelage avec %1"
   },
   "Authorize service for %1": {
     "Authorize service for %1": "Autoriser le service pour %1"
@@ -1899,7 +1899,7 @@
     "Cannot open trash: no custom command set": "Impossible d’ouvrir la corbeille : aucune commande personnalisée définie"
   },
   "Cannot pair": {
-    "Cannot pair": "Impossible d’appairer"
+    "Cannot pair": "Impossible de jumeler"
   },
   "Cannot remove the only administrator": {
     "Cannot remove the only administrator": "Impossible de retirer le seul administrateur"
@@ -2052,7 +2052,7 @@
     "Charge limit not supported on this hardware": "Limite de charge non prise en charge par ce matériel"
   },
   "Charge limit, alerts, power profiles": {
-    "Charge limit, alerts, power profiles": "Limite de charge, alertes, profils d’alimentation"
+    "Charge limit, alerts, power profiles": "Limite de charge, alertes, modes d’énergie"
   },
   "Charging": {
     "Charging": "En charge"
@@ -2139,7 +2139,7 @@
     "Choose a clear area of the background. Drag the clock to place it yourself.": "Choisit une zone dégagée de l’arrière-plan. Faites glisser l’horloge pour la placer vous-même."
   },
   "Choose a power profile": {
-    "Choose a power profile": "Choisir un profil d’alimentation"
+    "Choose a power profile": "Choisir un mode d’énergie"
   },
   "Choose animation styles for niri, Hyprland, or mangowm. Use a scratchpad on niri.": {
     "Choose animation styles for niri, Hyprland, or mangowm. Use a scratchpad on niri.": "Choisissez des styles d’animation pour niri, Hyprland ou mangowm. Utilisez un scratchpad sur niri."
@@ -2910,7 +2910,7 @@
     "Custom name": "Nom personnalisé"
   },
   "Custom power profile": {
-    "Custom power profile": "Profil d’alimentation personnalisé"
+    "Custom power profile": "Mode d’énergie personnalisé"
   },
   "Custom radius": {
     "Custom radius": "Rayon personnalisé"
@@ -3228,7 +3228,7 @@
     "Device names updated": "Noms des appareils mis à jour"
   },
   "Device paired": {
-    "Device paired": "Périphérique appairé"
+    "Device paired": "Périphérique jumelé"
   },
   "Devices": {
     "Devices": "Appareils"
@@ -4074,7 +4074,7 @@
     "Failed to disable job acceptance": "Échec de la désactivation de l’acceptation des tâches"
   },
   "Failed to disable night mode": {
-    "Failed to disable night mode": "Échec de la désactivation du mode nuit"
+    "Failed to disable night mode": "Échec de la désactivation de l’éclairage nocturne"
   },
   "Failed to disable plugin: %1": {
     "Failed to disable plugin: %1": "Échec de la désactivation du plugin : %1"
@@ -4098,7 +4098,7 @@
     "Failed to enable job acceptance": "Échec de l’activation de l’acceptation des tâches"
   },
   "Failed to enable night mode": {
-    "Failed to enable night mode": "Échec de l’activation du mode nuit"
+    "Failed to enable night mode": "Échec de l’activation de l’éclairage nocturne"
   },
   "Failed to enable plugin: %1": {
     "Failed to enable plugin: %1": "Échec de l’activation du plugin : %1"
@@ -4239,16 +4239,16 @@
     "Failed to set next boot entry": "Échec de la définition de la prochaine entrée de démarrage"
   },
   "Failed to set night mode location": {
-    "Failed to set night mode location": "Échec du réglage de l’emplacement du mode nuit"
+    "Failed to set night mode location": "Échec du réglage de l’emplacement de l’éclairage nocturne"
   },
   "Failed to set night mode schedule": {
-    "Failed to set night mode schedule": "Échec du réglage de la planification du mode nuit"
+    "Failed to set night mode schedule": "Échec du réglage de la planification de l’éclairage nocturne"
   },
   "Failed to set night mode temperature": {
-    "Failed to set night mode temperature": "Échec du réglage de la température du mode nuit"
+    "Failed to set night mode temperature": "Échec du réglage de la température de l’éclairage nocturne"
   },
   "Failed to set power profile": {
-    "Failed to set power profile": "Échec lors de l’édition du profil d’alimentation"
+    "Failed to set power profile": "Échec du changement de mode d’énergie"
   },
   "Failed to set profile image": {
     "Failed to set profile image": "Échec de la définition de l’image de profil"
@@ -6013,7 +6013,7 @@
     "Layout, position, appearance": "Disposition, position, apparence"
   },
   "Layout, scale, night mode": {
-    "Layout, scale, night mode": "Disposition, échelle, mode nuit"
+    "Layout, scale, night mode": "Disposition, échelle, éclairage nocturne"
   },
   "Layouts": {
     "Layouts": "Dispositions"
@@ -7090,19 +7090,19 @@
     "Night": "Nuit"
   },
   "Night mode": {
-    "Night mode": "Mode nuit"
+    "Night mode": "Éclairage nocturne"
   },
   "Night mode & gamma": {
-    "Night mode & gamma": "Mode nuit et gamma"
+    "Night mode & gamma": "Éclairage nocturne et gamma"
   },
   "Night mode exceptions": {
-    "Night mode exceptions": "Exceptions du mode nuit"
+    "Night mode exceptions": "Exceptions de l’éclairage nocturne"
   },
   "Night mode failed: DMS gamma control not available": {
-    "Night mode failed: DMS gamma control not available": "Échec du mode nuit : contrôle gamma de DMS indisponible"
+    "Night mode failed: DMS gamma control not available": "Échec de l’éclairage nocturne : contrôle gamma de DMS indisponible"
   },
   "Night mode, gamma, contrast": {
-    "Night mode, gamma, contrast": "Mode nuit, gamma, contraste"
+    "Night mode, gamma, contrast": "Éclairage nocturne, gamma, contraste"
   },
   "Night temperature": {
     "Night temperature": "Température de nuit"
@@ -7309,7 +7309,7 @@
     "No label overrides": "Aucun remplacement de libellé"
   },
   "No launcher plugins installed.": {
-    "No launcher plugins installed.": "Aucun plugins de Lanceur installé."
+    "No launcher plugins installed.": "Aucun plugin de lanceur installé."
   },
   "No match criteria": {
     "No match criteria": "Aucun critère correspondant"
@@ -8101,16 +8101,16 @@
     "Pair": "Jumeler"
   },
   "Pair Bluetooth Device": {
-    "Pair Bluetooth Device": "Appairer un périphérique Bluetooth"
+    "Pair Bluetooth Device": "Jumeler un périphérique Bluetooth"
   },
   "Paired": {
-    "Paired": "Appairé"
+    "Paired": "Jumelé"
   },
   "Pairing failed": {
-    "Pairing failed": "Échec de l’appairage"
+    "Pairing failed": "Échec du jumelage"
   },
   "Pairing...": {
-    "Pairing...": "Appairage en cours…"
+    "Pairing...": "Jumelage en cours…"
   },
   "Palau": {
     "Palau": "Palaos"
@@ -8203,10 +8203,10 @@
     "Pause media during breaks": "Mettre en pause les médias pendant les pauses"
   },
   "Pause night mode while a fullscreen window has focus": {
-    "Pause night mode while a fullscreen window has focus": "Suspendre le mode nuit lorsqu’une fenêtre en plein écran est active"
+    "Pause night mode while a fullscreen window has focus": "Suspendre l’éclairage nocturne lorsqu’une fenêtre en plein écran est active"
   },
   "Pause night mode while one of these apps has focus": {
-    "Pause night mode while one of these apps has focus": "Suspendre le mode nuit lorsque l’une de ces applications est active"
+    "Pause night mode while one of these apps has focus": "Suspendre l’éclairage nocturne lorsque l’une de ces applications est active"
   },
   "Pause video wallpaper on battery": {
     "Pause video wallpaper on battery": "Mettre en pause le fond d’écran vidéo sur batterie"
@@ -8542,10 +8542,10 @@
     "Power & sleep": "Alimentation et veille"
   },
   "Power Mode": {
-    "Power Mode": "Mode d’alimentation"
+    "Power Mode": "Mode d’énergie"
   },
   "Power Profile Degradation": {
-    "Power Profile Degradation": "Dégradation du profil d’alimentation"
+    "Power Profile Degradation": "Dégradation du mode d’énergie"
   },
   "Power Saver": {
     "Power Saver": "Économie d’énergie"
@@ -8563,10 +8563,10 @@
     "Power off displays on lock": "Éteindre les écrans au verrouillage"
   },
   "Power profile": {
-    "Power profile": "Profil d’alimentation"
+    "Power profile": "Mode d’énergie"
   },
   "Power profiles": {
-    "Power profiles": "Profils d’alimentation"
+    "Power profiles": "Modes d’énergie"
   },
   "Power saving": {
     "Power saving": "Économie d’énergie"
@@ -9229,7 +9229,7 @@
     "Requires MangoWC compositor": "Nécessite le compositeur MangoWC"
   },
   "Requires night mode support": {
-    "Requires night mode support": "Nécessite le support du mode nuit"
+    "Requires night mode support": "Nécessite le support de l’éclairage nocturne"
   },
   "Requires remembering the last user and session. Enable those options first.": {
     "Requires remembering the last user and session. Enable those options first.": "Nécessite de mémoriser le dernier utilisateur et la dernière session. Activez d’abord ces options."
@@ -9523,7 +9523,7 @@
     "San Marino": "Saint-Marin"
   },
   "Sao Tome": {
-    "Sao Tome": "Sao Tomé"
+    "Sao Tome": "São Tomé"
   },
   "Satellites": {
     "Satellites": "Satellites"
@@ -9691,7 +9691,7 @@
     "Scroll shadows": "Ombres de défilement"
   },
   "Scroll song title": {
-    "Scroll song title": "Faire défiler le titre de la chanson"
+    "Scroll song title": "Faire défiler le titre du morceau"
   },
   "Scroll speed": {
     "Scroll speed": "Vitesse de défilement"
