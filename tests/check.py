@@ -171,6 +171,15 @@ class ShellTests(unittest.TestCase):
         for rest in asked:
             self.assertRegex(rest, r'^" \+ placeLanguage\(\)')
 
+    def test_nobody_is_asked_for_the_weather_at_first(self):
+        """The privacy text says so: the weather is off until a person turns it on."""
+        spec = (shell / "DCommon/Common/settings/SharedSettingsSpec.js").read_text()
+        self.assertRegex(spec, r"weatherEnabled: \{\s*def: false\n")
+        service = (shell / "Services/WeatherService.qml").read_text()
+        for name in ("addRef", "fetchWeather", "receiveWeather"):
+            body = service.split(f"    function {name}(")[1].split("\n    }\n")[0]
+            self.assertIn("SettingsData.weatherEnabled", body, name)
+
     def test_weather_starts_in_london(self):
         """The defaults come from the shared submodule, which starts in New York."""
         spec = (shell / "DCommon/Common/settings/SharedSessionSpec.js").read_text()

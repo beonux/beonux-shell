@@ -150,8 +150,14 @@
              "slowEffects": [800, 56.6]
 --- a/DCommon/Common/settings/SharedSettingsSpec.js
 +++ b/DCommon/Common/settings/SharedSettingsSpec.js
-@@ -197,13 +197,13 @@ var SPEC = {
-         def: true
+@@ -193,17 +193,18 @@
+     useAutoLocation: {
+         def: false
+     },
++    // It tells a service where the computer is, so a person turns it on.
+     weatherEnabled: {
+-        def: true
++        def: false
      },
      fontFamily: {
 -        def: "Google Sans Flex"
