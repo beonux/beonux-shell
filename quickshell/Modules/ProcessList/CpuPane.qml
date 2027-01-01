@@ -41,7 +41,7 @@ DevicePane {
     subtitle2: info?.physicalCores > 0 && threads > 0 ? I18n.tr("%1 cores, %2 threads", "CPU core and thread count").arg(info.physicalCores).arg(threads) : ""
     showChart: !perThread
     chartLabel: I18n.tr("Usage", "chart legend: CPU or GPU utilization")
-    chartValue: DgopService.cpuSampleCount === 0 ? "—" : DgopService.cpuUsage.toFixed(0) + "%"
+    chartValue: DgopService.cpuSampleCount === 0 ? "—" : DgopService.cpuUsage.toFixed(0) + I18n.percent
     values: DgopService.history("cpu", "usage")
     maximum: 100
     maximumText: "100%"
@@ -183,7 +183,7 @@ DevicePane {
                     required property int index
                     readonly property real usage: DgopService.perCoreCpuUsage[index] ?? 0
                     readonly property real mhz: root.freqs[index] ?? 0
-                    readonly property string usageText: Math.round(usage) + "%"
+                    readonly property string usageText: Math.round(usage) + I18n.percent
 
                     width: threadGrid.cellWidth
                     height: threadGrid.cellHeight

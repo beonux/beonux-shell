@@ -55,7 +55,7 @@ DevicePane {
         {
             tile: true,
             label: I18n.tr("Signal"),
-            value: root.wifi?.signal > 0 ? root.wifi.signal + "%" : null
+            value: root.wifi?.signal > 0 ? root.wifi.signal + I18n.percent : null
         },
         {
             advanced: true,

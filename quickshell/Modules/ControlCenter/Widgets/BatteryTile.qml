@@ -31,16 +31,16 @@ CcTile {
             return Theme.powerProfileLabel(PowerProfileWatcher.currentProfile);
         const dev = BatteryService.lowestPeripheral;
         if (!available && dev)
-            return `${dev.name} • ` + (dev.unknown ? I18n.tr("Unknown", "battery status") : `${dev.percentage}%`);
+            return `${dev.name} • ` + (dev.unknown ? I18n.tr("Unknown", "battery status") : `${dev.percentage}${I18n.percent}`);
         if (!available)
             return I18n.tr("Not available");
         if (BatteryService.isCharging)
-            return `${BatteryService.displayBatteryLevelText}% • ` + I18n.tr("Charging");
+            return `${BatteryService.displayBatteryLevelText}${I18n.percent} • ` + I18n.tr("Charging");
         if (BatteryService.isPluggedIn)
-            return `${BatteryService.displayBatteryLevelText}% • ` + I18n.tr("Plugged in");
-        return `${BatteryService.displayBatteryLevelText}%`;
+            return `${BatteryService.displayBatteryLevelText}${I18n.percent} • ` + I18n.tr("Plugged in");
+        return `${BatteryService.displayBatteryLevelText}${I18n.percent}`;
     }
-    denseTitle: available && !showsMeter ? I18n.tr("Battery") + ` • ${BatteryService.displayBatteryLevelText}%` : ""
+    denseTitle: available && !showsMeter ? I18n.tr("Battery") + ` • ${BatteryService.displayBatteryLevelText}${I18n.percent}` : ""
 
     function syncBatteryRef(wanted) {
         if (wanted === batteryRefHeld)

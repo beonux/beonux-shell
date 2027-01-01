@@ -42,7 +42,7 @@ DevicePane {
     maximumText: Format.formatRate(axisMax, 1)
 
     typeKey: "disk"
-    mainValue: space ? Math.round(space.percent) + "%" : "—"
+    mainValue: space ? Math.round(space.percent) + I18n.percent : "—"
     mainLabel: I18n.tr("Used", "disk space in use")
     mainFraction: space ? space.percent / 100 : -1
     mainDetail: space ? Format.formatBytes(space.used, true) + " / " + Format.formatBytes(space.total, true) : ""
@@ -51,7 +51,7 @@ DevicePane {
     leftStats: [
         {
             label: I18n.tr("Busy", "share of time a disk is busy"),
-            value: root.rates?.busy != null ? Math.round(root.rates.busy) + "%" : root.rates ? "—" : null
+            value: root.rates?.busy != null ? Math.round(root.rates.busy) + I18n.percent : root.rates ? "—" : null
         },
         {
             advanced: true,

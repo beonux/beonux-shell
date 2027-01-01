@@ -28,11 +28,11 @@ CcTile {
 
     function deviceBattery(device) {
         if (device.batteryAvailable)
-            return `${Math.round(device.battery * 100)}%`;
+            return `${Math.round(device.battery * 100)}${I18n.percent}`;
         const name = deviceName(device);
         const lowered = name.toLowerCase();
         const btBattery = BatteryService.bluetoothDevices.find(dev => dev.name === name || dev.name.toLowerCase().includes(lowered) || lowered.includes(dev.name.toLowerCase()));
-        return btBattery ? `${btBattery.percentage}%` : "";
+        return btBattery ? `${btBattery.percentage}${I18n.percent}` : "";
     }
 
     function deviceLabel(device) {

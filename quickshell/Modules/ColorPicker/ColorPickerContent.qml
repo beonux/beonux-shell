@@ -282,7 +282,7 @@ DDialog {
                 }
 
                 NumericText {
-                    text: Math.round(root.alpha * 100) + "%"
+                    text: Math.round(root.alpha * 100) + I18n.percent
                     color: Theme.onSurface
                     font.pixelSize: Theme.fontSizeSmall
                 }

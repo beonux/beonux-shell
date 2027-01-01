@@ -612,7 +612,7 @@ Item {
             bucket: "notepad_save"
             mode: "save"
             defaultName: {
-                if (currentTab && currentTab.title && currentTab.title !== "Untitled") {
+                if (currentTab && currentTab.title) {
                     return currentTab.title;
                 } else if (currentTab && !currentTab.isTemporary && currentTab.filePath) {
                     return currentTab.filePath.split('/').pop();

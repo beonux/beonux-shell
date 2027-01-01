@@ -31,7 +31,7 @@ CcTile {
         const volume = AudioService.nodeVolume(root.node);
         if (typeof volume !== "number" || isNaN(volume))
             return "0%";
-        return Math.round(volume * 100) + "%";
+        return Math.round(volume * 100) + I18n.percent;
     }
     active: !!audio && !audio.muted
     showExpand: true
@@ -48,7 +48,7 @@ CcTile {
 
                 StyledText {
                     anchors.centerIn: parent
-                    text: root.audio ? Math.round(AudioService.nodeVolume(root.node) * 100) + "%" : "--"
+                    text: root.audio ? Math.round(AudioService.nodeVolume(root.node) * 100) + I18n.percent : "--"
                     font.pixelSize: Theme.fontSizeSmall
                     font.weight: Theme.fontWeightMedium
                     color: root.contentColor

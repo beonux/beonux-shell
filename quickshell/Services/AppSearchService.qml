@@ -514,7 +514,7 @@ Singleton {
             {
                 name: I18n.tr("Find “%1” in all parts", "launcher line, %1 is what was typed; parts are the programs and libraries of the system").arg(words),
                 type: "setting",
-                section: "settings",
+                section: "parts",
                 icon: "material:inventory_2",
                 comment: I18n.tr("What it is, its licence and where it comes from"),
                 action: "parts:" + words,

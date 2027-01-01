@@ -514,7 +514,7 @@ Singleton {
         switch (e.type) {
         case "cpu":
             return {
-                value: DgopService.cpuSampleCount === 0 ? "—" : DgopService.cpuUsage.toFixed(0) + "%",
+                value: DgopService.cpuSampleCount === 0 ? "—" : DgopService.cpuUsage.toFixed(0) + I18n.percent,
                 values: DgopService.history("cpu", "usage"),
                 maximum: 100
             };
@@ -530,7 +530,7 @@ Singleton {
                 const suspended = g.state === "suspended";
                 const off = !Devices.gpuMonitored(DgopService.gpuPciIds, g.pciId, g.busId);
                 return {
-                    value: off ? I18n.tr("Monitoring off", "GPU monitoring is turned off in settings") : suspended ? I18n.tr("Idle", "device state") : (g.usage != null ? Math.round(g.usage) + "%" : "—"),
+                    value: off ? I18n.tr("Monitoring off", "GPU monitoring is turned off in settings") : suspended ? I18n.tr("Idle", "device state") : (g.usage != null ? Math.round(g.usage) + I18n.percent : "—"),
                     values: suspended || off ? [] : DgopService.history(e.key, "usage"),
                     maximum: 100
                 };

@@ -71,7 +71,7 @@ Item {
                         active: modelData.mount === root.currentMountPath
                         title: modelData.mount === "/" ? I18n.tr("Root Filesystem") : modelData.mount
                         subtitle: `${modelData.used || "?"} / ${modelData.size || "?"}` + (modelData.mount === "/" ? "" : " • " + modelData.mount)
-                        trailingBadge: usage.toFixed(0) + "%"
+                        trailingBadge: usage.toFixed(0) + I18n.percent
                         clickable: true
                         onClicked: {
                             root.currentMountPath = modelData.mount;

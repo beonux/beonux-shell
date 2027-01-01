@@ -127,7 +127,7 @@ BasePill {
         const parts = [];
         const percent = sidePercentShown;
         if (percent) {
-            parts.push(`${BatteryService.displayBatteryLevelText}%`);
+            parts.push(`${BatteryService.displayBatteryLevelText}${I18n.percent}`);
         }
         if (showTime && batteryTimeText) {
             parts.push(percent ? `(${batteryTimeText})` : batteryTimeText);
@@ -244,7 +244,7 @@ BasePill {
                                 return "";
                             if (modelData.unknown)
                                 return "–";
-                            return battery.isVerticalOrientation ? String(modelData.percentage) : `${modelData.percentage}%`;
+                            return battery.isVerticalOrientation ? String(modelData.percentage) : `${modelData.percentage}${I18n.percent}`;
                         }
                         readonly property color textColor: isSystem && battery.critical ? battery.contentColor : ((battery.colorMode === "primary" || battery.colorMode === "lowcharging") && modelData.low ? Theme.error : battery.contentColor)
                         readonly property string shownText: {

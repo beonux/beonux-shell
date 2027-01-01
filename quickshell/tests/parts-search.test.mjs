@@ -77,3 +77,12 @@ test("the line about parts opens the list in System Settings with the same words
     opens.openParts("a: b");
     assert.deepEqual(calls[1], ["beonux-system-settings", "about", "Attributions", "find=a: b"]);
 });
+
+test("the line that searches all parts stands below the apps, settings and files that have the same name", () => {
+    const controller = read("Modals/DLauncherV2/Controller.qml");
+    const priority = id => Number(controller.match(new RegExp(`id: "${id}",[\\s\\S]*?priority: ([\\d.]+)`))[1]);
+    for (const other of ["apps", "settings", "files"])
+        assert.ok(priority("parts") > priority(other), other);
+    assert.ok(priority("parts") < priority("fallback"));
+    assert.match(read("Services/AppSearchService.qml"), /in all parts[^\n]*\n\s+type: "setting",\n\s+section: "parts"/);
+});

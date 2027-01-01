@@ -188,10 +188,10 @@ QtObject {
                 icon: id === "usage" || id === "used" || id === "space" ? icon : SysmonService.valueIcon(type, id),
                 kind: kind,
                 value: value,
-                text: Catalog.formatValue(kind, value),
-                shortText: Catalog.formatValue(kind, value, {
+                text: I18n.withPercent(Catalog.formatValue(kind, value)),
+                shortText: I18n.withPercent(Catalog.formatValue(kind, value, {
                     short: true
-                }),
+                })),
                 fraction: value !== null && max > 0 ? Math.max(0, Math.min(1, value / max)) : 0,
                 level: Catalog.level(type, id, value),
                 history: history,

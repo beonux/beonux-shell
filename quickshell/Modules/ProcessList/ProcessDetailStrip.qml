@@ -89,7 +89,7 @@ Rectangle {
     }
 
     function cell(id) {
-        return ProcessColumns.formatCell(id, live ?? ({})) ?? "—";
+        return I18n.withPercent(ProcessColumns.formatCell(id, live ?? ({})) ?? "—");
     }
 
     function bytes(v) {
@@ -499,7 +499,7 @@ Rectangle {
                 Layout.alignment: Qt.AlignTop
                 title: I18n.tr("GPU")
                 iconName: "gpu"
-                rows: [root.row(I18n.tr("Usage", "chart legend: CPU or GPU utilization"), ProcessColumns.formatCell("gpu", root.live ?? ({}))), root.row(ProcessListMetrics.columnLabel("gpuVideo"), ProcessColumns.formatCell("gpuVideo", root.live ?? ({}))), root.row(I18n.tr("VRAM", "GPU video memory"), ProcessColumns.formatCell("vram", root.live ?? ({}))), root.row(I18n.tr("Shared memory", "GPU memory borrowed from system RAM (GTT)"), root.live?.gpuGttKB != null ? root.kb(root.live.gpuGttKB) : null)]
+                rows: [root.row(I18n.tr("Usage", "chart legend: CPU or GPU utilization"), I18n.withPercent(ProcessColumns.formatCell("gpu", root.live ?? ({})))), root.row(ProcessListMetrics.columnLabel("gpuVideo"), I18n.withPercent(ProcessColumns.formatCell("gpuVideo", root.live ?? ({})))), root.row(I18n.tr("VRAM", "GPU video memory"), ProcessColumns.formatCell("vram", root.live ?? ({}))), root.row(I18n.tr("Shared memory", "GPU memory borrowed from system RAM (GTT)"), root.live?.gpuGttKB != null ? root.kb(root.live.gpuGttKB) : null)]
             }
 
             Section {
@@ -574,7 +574,7 @@ Rectangle {
                 Layout.fillWidth: true
                 title: I18n.tr("Audio")
                 iconName: "volume_up"
-                rows: root.audioNodes.map(n => root.row(n.properties?.["media.name"] || n.properties?.["application.name"] || n.name, n.audio?.muted ? I18n.tr("Muted") : Math.round((n.audio?.volume ?? 0) * 100) + "%"))
+                rows: root.audioNodes.map(n => root.row(n.properties?.["media.name"] || n.properties?.["application.name"] || n.name, n.audio?.muted ? I18n.tr("Muted") : Math.round((n.audio?.volume ?? 0) * 100) + I18n.percent))
             }
 
             Column {

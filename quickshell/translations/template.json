@@ -1869,6 +1869,13 @@
     "comment": "system monitor device picker: every network interface combined"
   },
   {
+    "term": "All parts of Beonux",
+    "translation": "",
+    "context": "All parts of Beonux",
+    "reference": "",
+    "comment": "launcher section title over the line that leads to the list of parts"
+  },
+  {
     "term": "All plugins",
     "translation": "",
     "context": "All plugins",

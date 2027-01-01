@@ -861,12 +861,16 @@ ColumnLayout {
             width: parent.width
             height: Theme.buttonHeightXS
 
+            // Long words, as in French, take the room at the sides of the first three buttons before anything goes over the edge.
             RowLayout {
                 anchors.fill: parent
                 spacing: Theme.spacingXS
 
                 DButton {
                     Layout.alignment: Qt.AlignVCenter
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: implicitWidth - horizontalPadding
+                    Layout.maximumWidth: implicitWidth
                     variant: "text"
                     buttonHeight: Theme.buttonHeightXS
                     horizontalPadding: Theme.spacingS
@@ -881,6 +885,9 @@ ColumnLayout {
 
                 DButton {
                     Layout.alignment: Qt.AlignVCenter
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: implicitWidth - horizontalPadding
+                    Layout.maximumWidth: implicitWidth
                     variant: "text"
                     buttonHeight: Theme.buttonHeightXS
                     horizontalPadding: Theme.spacingS
@@ -894,6 +901,9 @@ ColumnLayout {
 
                 DButton {
                     Layout.alignment: Qt.AlignVCenter
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: implicitWidth - horizontalPadding
+                    Layout.maximumWidth: implicitWidth
                     variant: "text"
                     buttonHeight: Theme.buttonHeightXS
                     horizontalPadding: Theme.spacingS

@@ -116,7 +116,7 @@ DCard {
                         const date = new Date(point[0] * 1000);
                         const time = `${date.toLocaleDateString(I18n.locale(), "MMM d")} ${date.toLocaleTimeString(I18n.locale(), root.timeFormat)}`;
                         const state = BatteryService.translateBatteryState(point[2]);
-                        return point[2] === 0 ? `${time} · ${state}` : `${time} · ${Math.round(point[1])}% · ${state}`;
+                        return point[2] === 0 ? `${time} · ${state}` : `${time} · ${Math.round(point[1])}${I18n.percent} · ${state}`;
                     }
                     const start = new Date(root.viewStart * 1000).toLocaleDateString(I18n.locale(), "MMM d");
                     const end = new Date(root.viewEnd * 1000).toLocaleDateString(I18n.locale(), "MMM d");
@@ -327,7 +327,7 @@ DCard {
                     required property int modelData
                     anchors.right: parent.right
                     y: Theme.spacingXS + (1 - modelData / 100) * (chart.height - Theme.spacingXS * 2) - height / 2
-                    text: modelData + "%"
+                    text: modelData + I18n.percent
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.onSurfaceVariant
                 }

@@ -94,7 +94,7 @@ Singleton {
     }
 
     function reserveFor(kind, abbreviated, extra) {
-        return (extra && abbreviated ? extraValueSamples[kind] : undefined) ?? (abbreviated ? shortValueSamples : valueSamples)[kind] ?? "";
+        return I18n.withPercent((extra && abbreviated ? extraValueSamples[kind] : undefined) ?? (abbreviated ? shortValueSamples : valueSamples)[kind] ?? "");
     }
 
     function shownEntries(row) {

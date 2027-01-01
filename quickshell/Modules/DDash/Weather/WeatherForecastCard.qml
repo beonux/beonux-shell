@@ -51,7 +51,7 @@ Rectangle {
             },
             {
                 "icon": "rainy",
-                "text": (root.forecastData?.precipitationProbability ?? 0) + "%"
+                "text": (root.forecastData?.precipitationProbability ?? 0) + I18n.percent
             }
         ];
     }

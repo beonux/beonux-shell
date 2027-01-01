@@ -186,7 +186,7 @@ Column {
                                             if (hasUnsavedChangesForTab(modelData)) {
                                                 prefix = "● ";
                                             }
-                                            return prefix + (modelData.title || "Untitled");
+                                            return prefix + NotepadStorageService.nameOf(modelData);
                                         }
                                         font.pixelSize: Theme.fontSizeSmall
                                         color: isActive ? Theme.onSelectedContainer : Theme.surfaceText
@@ -219,7 +219,7 @@ Column {
                                             id: renameKeyHandler
 
                                             Keys.onEscapePressed: event => {
-                                                renameField.text = modelData.title || "Untitled";
+                                                renameField.text = NotepadStorageService.nameOf(modelData);
                                                 root.editingIndex = -1;
                                                 event.accepted = true;
                                             }
@@ -240,7 +240,7 @@ Column {
                                         function armRenameFocus() {
                                             if (!visible)
                                                 return;
-                                            text = modelData.title || "Untitled";
+                                            text = NotepadStorageService.nameOf(modelData);
                                             renameFocusTimer.restart();
                                         }
 
@@ -367,7 +367,7 @@ Column {
                         }
 
                         DTooltipHost {
-                            text: tabText.truncated ? (delegateItem.modelData.title || "Untitled") : ""
+                            text: tabText.truncated ? NotepadStorageService.nameOf(delegateItem.modelData) : ""
                             target: delegateItem
                             hoverArea: tabMouseArea
                         }

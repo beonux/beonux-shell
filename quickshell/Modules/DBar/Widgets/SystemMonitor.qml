@@ -274,7 +274,7 @@ BasePill {
     }
 
     readonly property var twoDigitSamples: ({
-            "pct": "88%",
+            "pct": "88" + I18n.percent,
             "temp": "88°",
             "rate": "88.8 MB/s"
         })
@@ -298,7 +298,7 @@ BasePill {
         const sample = MonitorMetrics.reserveFor(kind, narrow);
         if (!narrow)
             return twoDigitReserve(m, kind) ? twoDigitSamples[kind] : sample;
-        return kind === "pct" ? sample.replace("%", "") : kind === "power" ? sample.replace(/\s+/g, "") : sample;
+        return kind === "pct" ? sample.replace(/\s*%/, "") : kind === "power" ? sample.replace(/\s+/g, "") : sample;
     }
 
     function buildItems(m, r) {

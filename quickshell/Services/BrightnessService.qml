@@ -626,8 +626,8 @@ Singleton {
 
     function brightnessUnit(deviceInfo) {
         if (!deviceInfo || SessionData.brightnessExponential(deviceInfo.id))
-            return "%";
-        return deviceInfo.class === "ddc" ? "" : "%";
+            return I18n.percent;
+        return deviceInfo.class === "ddc" ? "" : I18n.percent;
     }
 
     function deviceTail(device) {

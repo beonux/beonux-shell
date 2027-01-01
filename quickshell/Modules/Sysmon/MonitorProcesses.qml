@@ -110,7 +110,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 width: root.meterValueWidth
                 horizontalAlignment: Text.AlignRight
-                text: !root.meter ? "" : root.sortBy === "gpu" ? root.meterValue(row.modelData).toFixed(1) + "%" : ProcessColumns.formatCell(root.sortBy, row.modelData) ?? "—"
+                text: !root.meter ? "" : root.sortBy === "gpu" ? root.meterValue(row.modelData).toFixed(1) + I18n.percent : I18n.withPercent(ProcessColumns.formatCell(root.sortBy, row.modelData) ?? "—")
                 font.pixelSize: root.zoomed.fontSizeSmall
                 font.weight: Theme.fontWeightMedium
                 font.features: {
@@ -127,7 +127,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 width: root.cpuWidth
                 horizontalAlignment: Text.AlignRight
-                text: (row.modelData.cpu ?? 0).toFixed(1) + "%"
+                text: (row.modelData.cpu ?? 0).toFixed(1) + I18n.percent
                 font.pixelSize: root.zoomed.fontSizeSmall
                 font.weight: root.sortBy === "cpu" ? Theme.fontWeightMedium : Font.Normal
                 font.features: {

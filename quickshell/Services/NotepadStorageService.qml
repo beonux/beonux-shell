@@ -187,7 +187,7 @@ Singleton {
             root.tabs = [
                 {
                     id: id,
-                    title: I18n.tr("Untitled", "default title of a new notepad tab or untitled window"),
+                    title: "",
                     filePath: filePath,
                     isTemporary: true,
                     lastModified: new Date().toISOString(),
@@ -206,6 +206,11 @@ Singleton {
         });
     }
 
+    // A note without a name of its own is saved without one, so that it always speaks the language of the desktop.
+    function nameOf(tab) {
+        return tab.title || I18n.tr("Untitled", "default title of a new notepad tab or untitled window");
+    }
+
     function noteId(name) {
         return parseInt(name.slice("untitled-".length));
     }
@@ -219,7 +224,7 @@ Singleton {
                 return;
             tabs = tabs.concat(found.map(name => ({
                         id: noteId(name),
-                        title: I18n.tr("Untitled", "default title of a new notepad tab or untitled window"),
+                        title: "",
                         filePath: "notepad-files/" + name,
                         isTemporary: true,
                         lastModified: new Date().toISOString(),
@@ -330,7 +335,7 @@ Singleton {
 
         var newTab = {
             id: id,
-            title: I18n.tr("Untitled"),
+            title: "",
             filePath: filePath,
             isTemporary: true,
             lastModified: new Date().toISOString(),
@@ -385,7 +390,7 @@ Singleton {
 
     // The empty note that Notepad starts with makes room for the first file that a person opens.
     function closeIfUnused(tab) {
-        if (!tab.isTemporary || tab.title !== I18n.tr("Untitled"))
+        if (!tab.isTemporary || tab.title)
             return;
         readFileSize(tabFullPath(tab), size => {
             const at = tabs.findIndex(other => other.id === tab.id);
@@ -482,7 +487,7 @@ Singleton {
             return;
         var trimmed = (newTitle || "").trim();
         var tab = tabs[tabIndex];
-        if (trimmed.length === 0 || trimmed === tab.title)
+        if (trimmed.length === 0 || trimmed === nameOf(tab))
             return;
         if (tab.isTemporary) {
             updateTabMetadata(tabIndex, {

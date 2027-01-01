@@ -46,6 +46,8 @@ PanelWindow {
     }
 
     Component.onCompleted: {
+        // Whoever comes back from a break finds the desktop, not the panel that was open before.
+        PopoutManager.closeAllPopouts();
         speaks = Quickshell.screens.length < 2 || (CompositorService.currentFocusedScreen() ?? Quickshell.screens[0]) === screen;
         updateRemaining();
         keyScope.forceActiveFocus();

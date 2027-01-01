@@ -493,7 +493,7 @@ Singleton {
             return null;
         }
         const value = percent;
-        const unit = "%";
+        const unit = I18n.percent;
         return includeUnits ? value + unit : value;
     }
 

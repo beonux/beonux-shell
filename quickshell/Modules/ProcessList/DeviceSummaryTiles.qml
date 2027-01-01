@@ -59,7 +59,7 @@ RowLayout {
             readonly property string type: root.types[index]
             readonly property var entry: type === "gpu" ? root.gpuEntry : SysmonService.device(type)
             readonly property var summary: SysmonService.summary(entry)
-            readonly property string value: type === "memory" && DgopService.memoryInfo !== null ? Math.round(DgopService.memoryUsage) + "%" : summary.value ?? ""
+            readonly property string value: type === "memory" && DgopService.memoryInfo !== null ? Math.round(DgopService.memoryUsage) + I18n.percent : summary.value ?? ""
             readonly property string detail: type === "memory" ? summary.value : summary.valueTooltip ?? ""
             readonly property bool blocked: type === "gpu" && (entry?.gpu?.state === "suspended" || !Devices.gpuMonitored(DgopService.gpuPciIds, entry?.gpu?.pciId, entry?.gpu?.busId))
 

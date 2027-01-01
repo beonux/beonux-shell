@@ -47,7 +47,7 @@ Item {
     }
 
     function percentText(device) {
-        return device.unknown ? "–" : device.percentage + "%";
+        return device.unknown ? "–" : device.percentage + I18n.percent;
     }
 
     function accessibleName(device) {

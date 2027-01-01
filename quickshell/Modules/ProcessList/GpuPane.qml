@@ -45,7 +45,7 @@ DevicePane {
     }
 
     function pct(v) {
-        return v === null || v === undefined ? null : Math.round(v) + "%";
+        return v === null || v === undefined ? null : Math.round(v) + I18n.percent;
     }
 
     function temp(v) {
@@ -68,7 +68,7 @@ DevicePane {
     chartLabel: I18n.tr("Usage", "chart legend: CPU or GPU utilization")
     chartValue: pct(stat?.usage) ?? "—"
     chartSecondaryLabel: historyB.length > 0 ? I18n.tr("VRAM", "GPU video memory") : ""
-    chartSecondaryValue: stat?.memoryTotal > 0 && stat?.memoryUsed != null ? Math.round(stat.memoryUsed / stat.memoryTotal * 100) + "%" : ""
+    chartSecondaryValue: stat?.memoryTotal > 0 && stat?.memoryUsed != null ? Math.round(stat.memoryUsed / stat.memoryTotal * 100) + I18n.percent : ""
     values: live ? historyA : []
     secondaryValues: live ? historyB : []
     maximum: 100
@@ -132,7 +132,7 @@ DevicePane {
         {
             label: I18n.tr("Top process", "process using the most of a resource, e.g. GPU memory"),
             value: root.topProcess ? root.topProcess.command : null,
-            tooltip: root.topProcess ? Math.round(root.topProcess.gpu) + "%" : ""
+            tooltip: root.topProcess ? Math.round(root.topProcess.gpu) + I18n.percent : ""
         },
         {
             advanced: true,

@@ -29,13 +29,13 @@ CcTile {
             return I18n.tr("%1 not available", "%1 is a tool or environment variable name").arg("DMS_SOCKET");
         if (!selectedMount)
             return I18n.tr("No disk data available");
-        return `${selectedMount.used} / ${selectedMount.size} (${usagePercent.toFixed(0)}%)`;
+        return `${selectedMount.used} / ${selectedMount.size} (${usagePercent.toFixed(0)}${I18n.percent})`;
     }
     denseTitle: {
         if (!selectedMount)
             return "";
         const name = showMountPath && selectedMount.mount !== "/" ? selectedMount.mount : I18n.tr("Disk usage");
-        return `${name} • ${usagePercent.toFixed(0)}%`;
+        return `${name} • ${usagePercent.toFixed(0)}${I18n.percent}`;
     }
     active: false
     opensPage: true
@@ -56,7 +56,7 @@ CcTile {
 
                 StyledText {
                     anchors.centerIn: parent
-                    text: root.selectedMount ? Math.round(root.usagePercent) + "%" : "--"
+                    text: root.selectedMount ? Math.round(root.usagePercent) + I18n.percent : "--"
                     font.pixelSize: Theme.fontSizeSmall
                     font.weight: Theme.fontWeightMedium
                     color: root.contentColor
@@ -85,7 +85,7 @@ CcTile {
 
                 StyledText {
                     anchors.centerIn: parent
-                    text: root.selectedMount ? Math.round(root.usagePercent) + "%" : "--"
+                    text: root.selectedMount ? Math.round(root.usagePercent) + I18n.percent : "--"
                     font.pixelSize: Theme.fontSizeXXLarge
                     font.weight: Theme.fontWeightMedium
                     color: root.contentColor

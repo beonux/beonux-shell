@@ -29,7 +29,7 @@ Item {
     // At or above the limit the gauges show the plain level.
     readonly property bool limited: root.limit > 0 && root.limit < 100 && root.level < root.limit
     readonly property bool towardLimit: root.charging && root.limited
-    readonly property string status: root.towardLimit ? I18n.tr("Charging to %1", "battery popout title while charging toward the charge limit, %1 is the limit like 80%").arg(Math.round(root.limit) + "%") : (root.source.status ?? "")
+    readonly property string status: root.towardLimit ? I18n.tr("Charging to %1", "battery popout title while charging toward the charge limit, %1 is the limit like 80%").arg(Math.round(root.limit) + I18n.percent) : (root.source.status ?? "")
     readonly property string time: root.source.time ?? ""
     readonly property string timeLine: [root.time, root.source.rate ?? ""].filter(part => part !== "").join(" · ")
 
@@ -47,7 +47,7 @@ Item {
 
     implicitHeight: body.implicitHeight
     Accessible.role: Accessible.ProgressBar
-    Accessible.name: [root.status, root.value >= 0 ? Math.round(root.value) + "%" : "–"].filter(part => part !== "").join(": ")
+    Accessible.name: [root.status, root.value >= 0 ? Math.round(root.value) + I18n.percent : "–"].filter(part => part !== "").join(": ")
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
 

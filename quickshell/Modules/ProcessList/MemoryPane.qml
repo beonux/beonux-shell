@@ -47,7 +47,7 @@ DevicePane {
     maximumText: DgopService.totalMemoryKB > 0 ? bytes(DgopService.totalMemoryKB) : ""
 
     typeKey: "memory"
-    mainValue: info ? Math.round(DgopService.memoryUsage) + "%" : "—"
+    mainValue: info ? Math.round(DgopService.memoryUsage) + I18n.percent : "—"
     mainFraction: info ? DgopService.memoryUsage / 100 : -1
     mainDetail: of(DgopService.usedMemoryKB, DgopService.totalMemoryKB) ?? ""
     briefSubtitle: [subtitle, speedMT > 0 ? speedMT + " MT/s" : ""].filter(s => s).join(" · ")

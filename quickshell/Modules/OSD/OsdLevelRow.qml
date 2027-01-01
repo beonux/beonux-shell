@@ -23,7 +23,7 @@ Item {
     property int value: 0
     property int minimum: 0
     property int maximum: 100
-    property string unit: "%"
+    property string unit: I18n.percent
     property string displayText: ""
     property bool sliderEnabled: true
     property string sliderSize: "xs"

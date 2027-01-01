@@ -25,6 +25,14 @@ Singleton {
     readonly property var _rtlLanguages: ["ar", "he", "iw", "fa", "ur", "ps", "sd", "dv", "yi", "ku"]
     readonly property bool isRtl: _rtlLanguages.includes(_lang)
 
+    // French sets a space before the sign, one at which no line breaks.
+    readonly property string percent: _lang === "fr" ? "\u00a0%" : "%"
+
+    // For a text that a script without a language has made.
+    function withPercent(text) {
+        return typeof text === "string" ? text.replace("%", percent) : text;
+    }
+
     readonly property url translationsFolder: Qt.resolvedUrl("../translations/poexports")
     readonly property url commonTranslationsFolder: Qt.resolvedUrl("../DCommon/translations/poexports")
 

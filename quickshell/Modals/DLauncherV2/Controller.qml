@@ -456,6 +456,14 @@ Item {
             priority: 4,
             defaultViewMode: "list"
         },
+        // Below apps, settings and files: who types the name of one of those means it.
+        {
+            id: "parts",
+            title: I18n.tr("All parts of Beonux", "launcher section title over the line that leads to the list of parts"),
+            icon: "inventory_2",
+            priority: 4.5,
+            defaultViewMode: "list"
+        },
         {
             id: "fallback",
             title: I18n.tr("Commands", "noun, launcher results section title"),
@@ -2247,7 +2255,6 @@ Item {
             settingsItems[i]._preScored = 890 - i;
             items.push(transformBuiltInSearchItem(settingsItems[i], "dms_settings_search"));
         }
-        // Below every setting: who types the name of a page means the page.
         AppSearchService.partsItems(query).forEach(function (item) {
             item._preScored = 881;
             items.push(transformBuiltInSearchItem(item, "dms_settings_search"));

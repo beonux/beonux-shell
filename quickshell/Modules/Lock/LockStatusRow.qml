@@ -377,7 +377,7 @@ Row {
         }
 
         StyledText {
-            text: BatteryService.displayBatteryLevelText + "%"
+            text: BatteryService.displayBatteryLevelText + I18n.percent
             font.pixelSize: Theme.fontSizeLarge
             font.weight: Theme.fontWeight
             color: root.contentColor

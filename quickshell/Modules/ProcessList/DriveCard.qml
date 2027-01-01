@@ -49,11 +49,11 @@ Rectangle {
             });
         // An idle disk has no response time; keeping the rows stops the list from moving.
         if (rates) {
-            add(I18n.tr("Busy", "share of time a disk is busy"), !asleep && rates.busy != null ? Math.round(rates.busy) + "%" : "—");
+            add(I18n.tr("Busy", "share of time a disk is busy"), !asleep && rates.busy != null ? Math.round(rates.busy) + I18n.percent : "—");
             add(I18n.tr("Response time", "average time a disk takes per request"), !asleep && rates.responseTime != null ? rates.responseTime.toFixed(2) + " ms" : "—");
         }
         if (wear !== null)
-            add(I18n.tr("Wear", "SSD wear level, percent of rated endurance used"), wear + "%");
+            add(I18n.tr("Wear", "SSD wear level, percent of rated endurance used"), wear + I18n.percent);
         if (powerOn !== null)
             add(I18n.tr("Power-on time", "total time a drive has been powered on"), rowValue(powerOn));
         if (drive?.nvme?.dataWritten != null)
@@ -118,7 +118,7 @@ Rectangle {
             return I18n.tr("None");
         if (r.id === "selftest")
             return r.value === "ok" ? I18n.tr("OK") : r.value === "running" ? I18n.tr("Running") : I18n.tr("Error");
-        return r.value;
+        return I18n.withPercent(r.value);
     }
 
     function spaceText(fs) {

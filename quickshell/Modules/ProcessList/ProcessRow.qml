@@ -150,7 +150,7 @@ DListItem {
 
                 required property string modelData
                 readonly property var col: ProcessColumns.COLUMNS.find(c => c.id === modelData) ?? ({})
-                readonly property var raw: ProcessColumns.formatCell(modelData, root.process ?? ({}))
+                readonly property var raw: I18n.withPercent(ProcessColumns.formatCell(modelData, root.process ?? ({})))
                 readonly property bool absent: raw === null
                 readonly property bool waiting: absent && DgopService.unlockLoading
                 readonly property bool zero: !cell.absent && ProcessSort.rawValue(cell.modelData, root.process ?? ({})) === 0

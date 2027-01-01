@@ -633,7 +633,7 @@ Item {
                                 parts.push(modelData.secured ? I18n.tr("Secured") : I18n.tr("Open", "network security type", true));
                             if (modelData.saved)
                                 parts.push(I18n.tr("Saved", "wifi network status, network has a saved profile", true));
-                            parts.push(signalStrength + "%");
+                            parts.push(signalStrength + I18n.percent);
                             return parts.join(" • ");
                         }
                         subtitleColor: isConnecting ? Theme.warning : Theme.surfaceVariantText

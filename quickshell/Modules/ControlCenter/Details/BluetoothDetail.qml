@@ -241,10 +241,10 @@ Item {
                         readonly property string deviceName: modelData.name || modelData.deviceName || I18n.tr("Unknown Device")
                         readonly property string batteryText: {
                             if (modelData.batteryAvailable)
-                                return Math.round(modelData.battery * 100) + "%";
+                                return Math.round(modelData.battery * 100) + I18n.percent;
                             const lowered = deviceName.toLowerCase();
                             const btBattery = BatteryService.bluetoothDevices.find(dev => dev.name === deviceName || dev.name.toLowerCase().includes(lowered) || lowered.includes(dev.name.toLowerCase()));
-                            return btBattery ? btBattery.percentage + "%" : "";
+                            return btBattery ? btBattery.percentage + I18n.percent : "";
                         }
 
                         Component.onCompleted: {
@@ -270,7 +270,7 @@ Item {
                             if (batteryText)
                                 parts.push(batteryText);
                             if (modelData.signalStrength > 0)
-                                parts.push(modelData.signalStrength + "%");
+                                parts.push(modelData.signalStrength + I18n.percent);
                             return parts.join(" • ");
                         }
                         subtitleColor: isConnecting ? Theme.warning : Theme.surfaceVariantText
@@ -337,7 +337,7 @@ Item {
                             if (modelData.blocked)
                                 return I18n.tr("Blocked", "adjective, bluetooth device status");
                             const signal = BluetoothService.signalStrengthFor(modelData);
-                            return modelData.signalStrength > 0 ? signal + " • " + modelData.signalStrength + "%" : signal;
+                            return modelData.signalStrength > 0 ? signal + " • " + modelData.signalStrength + I18n.percent : signal;
                         }
                         trailingBadge: {
                             if (isBusy)

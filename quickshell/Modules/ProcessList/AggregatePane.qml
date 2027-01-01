@@ -30,7 +30,7 @@ DevicePane {
     maximum: axisMax
     maximumText: Format.formatRate(axisMax, 1)
 
-    mainValue: isDisk ? (space ? Math.round(space.percent) + "%" : "—") : chartValue
+    mainValue: isDisk ? (space ? Math.round(space.percent) + I18n.percent : "—") : chartValue
     mainLabel: isDisk ? I18n.tr("Used", "disk space in use") : chartLabel
     mainFraction: space ? space.percent / 100 : -1
     extraLabel: isDisk ? "" : chartSecondaryLabel
@@ -54,7 +54,7 @@ DevicePane {
                 value: capacity > 0 ? Format.formatBytes(capacity, true) : null
             }, {
                 label: I18n.tr("Used", "disk space in use"),
-                value: space ? Math.round(space.percent) + "%" : null
+                value: space ? Math.round(space.percent) + I18n.percent : null
             });
         }
         return stats;

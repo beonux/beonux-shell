@@ -164,7 +164,7 @@ Item {
     }
 
     function formatPercent(value) {
-        return Math.round(value) + "%";
+        return Math.round(value) + I18n.percent;
     }
 
     function powerRate() {

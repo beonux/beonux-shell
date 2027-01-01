@@ -533,7 +533,7 @@ BasePill {
                         NumericText {
                             id: audioPercentV
                             visible: verticalGroupItem.modelData.id === "audio" && root.showAudioPercent && isFinite(AudioService.sink?.audio?.volume)
-                            text: AudioService.sinkVolumePercent + "%"
+                            text: AudioService.sinkVolumePercent + I18n.percent
                             reserveText: "100%"
                             font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                             color: Theme.widgetTextColor
@@ -555,7 +555,7 @@ BasePill {
                         NumericText {
                             id: micPercentV
                             visible: verticalGroupItem.modelData.id === "microphone" && root.showMicPercent && isFinite(AudioService.source?.audio?.volume)
-                            text: Math.round((AudioService.source?.audio?.volume ?? 0) * 100) + "%"
+                            text: Math.round((AudioService.source?.audio?.volume ?? 0) * 100) + I18n.percent
                             reserveText: "100%"
                             font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                             color: Theme.widgetTextColor
@@ -577,7 +577,7 @@ BasePill {
                         NumericText {
                             id: brightnessPercentV
                             visible: verticalGroupItem.modelData.id === "brightness" && root.showBrightnessPercent && isFinite(brightnessShare())
-                            text: Math.round(brightnessShare() * 100) + "%"
+                            text: Math.round(brightnessShare() * 100) + I18n.percent
                             reserveText: "100%"
                             font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                             color: Theme.widgetTextColor
@@ -711,7 +711,7 @@ BasePill {
                                 NumericText {
                                     id: audioPercent
                                     visible: root.showAudioPercent && isFinite(AudioService.sink?.audio?.volume)
-                                    text: AudioService.sinkVolumePercent + "%"
+                                    text: AudioService.sinkVolumePercent + I18n.percent
                                     reserveText: "100%"
                                     font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                                     color: Theme.widgetTextColor
@@ -748,7 +748,7 @@ BasePill {
                                 NumericText {
                                     id: micPercent
                                     visible: root.showMicPercent && isFinite(AudioService.source?.audio?.volume)
-                                    text: Math.round((AudioService.source?.audio?.volume ?? 0) * 100) + "%"
+                                    text: Math.round((AudioService.source?.audio?.volume ?? 0) * 100) + I18n.percent
                                     reserveText: "100%"
                                     font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                                     color: Theme.widgetTextColor
@@ -785,7 +785,7 @@ BasePill {
                                 NumericText {
                                     id: brightnessPercent
                                     visible: root.showBrightnessPercent && isFinite(brightnessShare())
-                                    text: Math.round(brightnessShare() * 100) + "%"
+                                    text: Math.round(brightnessShare() * 100) + I18n.percent
                                     reserveText: "100%"
                                     font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
                                     color: Theme.widgetTextColor

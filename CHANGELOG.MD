@@ -9,6 +9,11 @@
 
 ## Changes
 
+- In French every number keeps its space before the percent sign.
+- The launcher puts the line that searches all parts below the apps, settings and files with the same name.
+- After a break you are back at the desktop, and no panel from before is still open.
+- A new note has its name in the language of the desktop, also when you change the language later, and the buttons at the
+  foot of Notepad stay inside the window in every language.
 - The question about a tool keeps a gap between the parts of what the tool is given, so that the end of a long one does not
   look like the next.
 - The rows of the launcher have room above and below their two lines of text. The line that searches all parts has no

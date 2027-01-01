@@ -107,7 +107,7 @@ QtObject {
         }
         return "";
     }
-    readonly property string unit: brightnessActivity ? BrightnessService.brightnessUnit(brightnessDevice) : "%"
+    readonly property string unit: brightnessActivity ? BrightnessService.brightnessUnit(brightnessDevice) : I18n.percent
     readonly property string displayValue: {
         switch (kind) {
         case "capslock":
@@ -191,7 +191,7 @@ QtObject {
     property string _audioOutputIcon: "speaker"
 
     function chargingValue() {
-        const level = Math.round(BatteryService.displayBatteryLevel) + "%";
+        const level = Math.round(BatteryService.displayBatteryLevel) + I18n.percent;
         const seconds = BatteryService.estimatedSeconds();
         if (!seconds)
             return level;

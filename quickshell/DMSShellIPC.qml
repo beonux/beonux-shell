@@ -550,6 +550,8 @@ Item {
 
         // A file from another program comes in a window of its own. The notes stay where the person has them.
         function editFile(path: string): string {
+            if (!path)
+                return open();
             if (!path.startsWith("/"))
                 return "NOTEPAD_EDIT_FILE_FAILED";
             PopoutService.openNotepadPopoutWithFile(path);

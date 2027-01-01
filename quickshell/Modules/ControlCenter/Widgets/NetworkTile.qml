@@ -61,7 +61,7 @@ CcTile {
             return I18n.tr("Please wait...", "network status");
         if (wifiConnecting)
             return I18n.tr("Connecting...", "network status");
-        const signal = NetworkService.wifiSignalStrength > 0 ? NetworkService.wifiSignalStrength + "%" : I18n.tr("Connected", "network status");
+        const signal = NetworkService.wifiSignalStrength > 0 ? NetworkService.wifiSignalStrength + I18n.percent : I18n.tr("Connected", "network status");
         switch (status) {
         case "ethernet":
             return I18n.tr("Connected", "network status");

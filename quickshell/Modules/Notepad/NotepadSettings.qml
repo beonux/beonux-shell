@@ -200,7 +200,7 @@ Item {
                         minimum: 0
                         maximum: 100
                         step: 1
-                        unit: "%"
+                        unit: I18n.percent
                         onToggled: checked => {
                             SettingsData.notepadTransparencyOverride = checked ? SettingsData.notepadLastCustomTransparency : -1;
                         }

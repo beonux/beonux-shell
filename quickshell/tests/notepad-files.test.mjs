@@ -8,10 +8,10 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8"
 test("a file from another program opens in a window, and only by its whole path", () => {
     const [, body] = read("DMSShellIPC.qml").match(/function editFile\(path: string\): string \{([\s\S]*?)\n        \}/);
     const opened = [];
-    const edit = path => new Function("path", "PopoutService", body)(path, { openNotepadPopoutWithFile: file => opened.push(file) });
+    const edit = path => new Function("path", "PopoutService", "open", body)(path, { openNotepadPopoutWithFile: file => opened.push(file) }, () => "opened without a file");
     assert.equal(edit("/home/me/list.txt"), "NOTEPAD_EDIT_FILE_SUCCESS");
     assert.equal(edit("list.txt"), "NOTEPAD_EDIT_FILE_FAILED");
-    assert.equal(edit(""), "NOTEPAD_EDIT_FILE_FAILED");
+    assert.equal(edit(""), "opened without a file");
     assert.deepEqual(opened, ["/home/me/list.txt"]);
 });
 
@@ -138,7 +138,7 @@ const opening = (tab, size, buffers = {}) => {
 };
 
 test("the empty note makes room for the first file, and a used one stays", () => {
-    const empty = { id: 1, title: "Untitled", filePath: "untitled-1.txt", isTemporary: true };
+    const empty = { id: 1, title: "", filePath: "untitled-1.txt", isTemporary: true };
     assert.deepEqual(opening(empty, 0), [0]);
     assert.deepEqual(opening(empty, 5), []);
     assert.deepEqual(opening(empty, -1), []);
@@ -172,4 +172,14 @@ test("in a narrow window the number of lines goes before the state of the file",
     assert.equal(shows(480, 80), true);
     assert.equal(shows(360, 80), false, "a quarter of the screen in French");
     assert.equal(row.split("id: infoButton")[0].match(/^            \w+ \{/gm).length, 8, "a new part of the row belongs in `wanted`");
+});
+
+test("a note without a name speaks the language of the desktop, and keeps a name that a person gave", () => {
+    const service = read("Services/NotepadStorageService.qml");
+    const [, body] = service.match(/function nameOf\(tab\) \{([\s\S]*?)\n    \}/);
+    const nameOf = tab => new Function("tab", "I18n", body)(tab, { tr: () => "Sans titre" });
+    assert.equal(nameOf({ title: "" }), "Sans titre");
+    assert.equal(nameOf({ title: "Shopping" }), "Shopping");
+    assert.doesNotMatch(service, /title: I18n/);
+    assert.doesNotMatch(read("Modules/Notepad/NotepadTabs.qml"), /"Untitled"/);
 });
