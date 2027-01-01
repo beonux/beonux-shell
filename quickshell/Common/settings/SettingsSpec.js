@@ -1938,6 +1938,9 @@ var LOCAL_SPEC = {
     screenPreferences: {
         def: {}
     },
+    mainScreen: {
+        def: ""
+    },
     showOnLastDisplay: {
         def: {}
     },

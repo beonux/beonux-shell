@@ -352,3 +352,20 @@ test("a top bar avoiding the notch reserves at least the notch height wherever i
     const framed = resolve([bar("top")], { ...notch, effectiveFrameEnabled: true, effectiveConnected: true });
     assert.deepEqual(plain([framed.instances[0].kind, framed.edges.top.reservation, framed.edges.top.frameReservation]), ["frame", 64, 64]);
 });
+
+test("one screen is the main one, and the dock stands there", () => {
+    const at = (name, x, y = 0) => ({ name, x, y });
+    const outputs = {
+        "DP-1": { make: "Dell", model: "U2723", serial: "A1" }, "DP-2": { make: "Dell", model: "U2723", serial: "A2" },
+        "HDMI-A-1": { make: "LG", model: "Unknown", serial: null }
+    };
+    const main = (chosen, ...list) => resolver.mainScreen(list, outputs, chosen);
+    assert.equal(main("", at("DP-1", 0), at("eDP-1", 2560)), "eDP-1", "the built-in one comes first");
+    assert.equal(main("", at("DP-1", 2560), at("DP-2", 0, 500), at("HDMI-A-1", 0)), "HDMI-A-1", "then left, then up");
+    assert.equal(main("Dell U2723 A2", at("DP-1", 0), at("DP-2", 2560), at("eDP-1", 5120)), "DP-2", "a choice counts more");
+    assert.equal(main("Dell U2723 A2", at("DP-1", 0), at("eDP-1", 5120)), "eDP-1", "a screen that is off is none");
+    assert.equal(main("HDMI-A-1", at("DP-1", 0), at("HDMI-A-1", 2560)), "HDMI-A-1", "without a serial number the socket counts");
+    assert.equal(main("DP-1"), "");
+    assert.match(readFileSync(new URL("../Common/SettingsData.qml", import.meta.url), "utf8"),
+        /prefs\.includes\("main"\) && screen\.name === LayoutResolver\.mainScreen\(ShellLayout\.realScreens, NiriService\.outputs, mainScreen\)/);
+});

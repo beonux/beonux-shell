@@ -10547,7 +10547,7 @@
   {
     "term": "Dock",
     "context": "Dock",
-    "reference": "Common/SettingsData.qml:2995, Common/SettingsTabs.qml:239, Services/ConfigProfileService.qml:59, Modals/Changelog/ChangelogContent.qml:64, Modules/Settings/LauncherTab.qml:89, Modules/Notepad/NotepadTextEditor.qml:970",
+    "reference": "Common/SettingsData.qml:2996, Common/SettingsTabs.qml:239, Services/ConfigProfileService.qml:59, Modals/Changelog/ChangelogContent.qml:64, Modules/Settings/LauncherTab.qml:89, Modules/Notepad/NotepadTextEditor.qml:970",
     "comment": "",
     "tags": [
       "settings",
@@ -10557,7 +10557,7 @@
   {
     "term": "Dock %1",
     "context": "Dock %1",
-    "reference": "Common/SettingsData.qml:2998",
+    "reference": "Common/SettingsData.qml:2999",
     "comment": "generated dock name, %1 is a number",
     "tags": [
       "shell"
@@ -10719,7 +10719,7 @@
   {
     "term": "Dot",
     "context": "Dot",
-    "reference": "Common/SettingsData.qml:3544, Common/SettingsTabs.qml:193, Modules/Settings/BarHubHeader.qml:228, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:47, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:85",
+    "reference": "Common/SettingsData.qml:3547, Common/SettingsTabs.qml:193, Modules/Settings/BarHubHeader.qml:228, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:47, Modules/Settings/BarWidgetOptions/BatteryOptions.qml:85",
     "comment": "bar layout: free-floating dot that opens island activities | bar system monitor widget separator option | battery bar widget separator: small dot",
     "tags": [
       "settings",
@@ -12514,7 +12514,7 @@
   {
     "term": "Failed to parse %1",
     "context": "Failed to parse %1",
-    "reference": "Common/SettingsData.qml:2515, Common/SettingsData.qml:4586, Services/ToastService.qml:182, Services/ConfigProfileService.qml:307",
+    "reference": "Common/SettingsData.qml:2516, Common/SettingsData.qml:4589, Services/ToastService.qml:182, Services/ConfigProfileService.qml:307",
     "comment": "",
     "tags": [
       "shell"
@@ -16124,7 +16124,7 @@
   {
     "term": "Icon theme changed outside DMS; switched to System Default",
     "context": "Icon theme changed outside DMS; switched to System Default",
-    "reference": "Common/SettingsData.qml:1931",
+    "reference": "Common/SettingsData.qml:1932",
     "comment": "shown when an external tool overrides the icon theme DMS applied",
     "tags": [
       "shell"

@@ -120,6 +120,19 @@ function screenMatches(screen, preferences, screens, displayNameMode) {
     });
 }
 
+// What a person calls the main screen: the one that they chose, by its maker, model and serial number, or by its
+// connector where one of these is unknown. Without a choice, or while that one is off, the built-in screen,
+// else the one furthest left, then furthest up.
+function mainScreen(screens, outputs, chosen) {
+    const named = name => {
+        const parts = ["make", "model", "serial"].map(key => outputs?.[name]?.[key]);
+        return parts.every(part => part && part !== "Unknown") ? parts.join(" ") : name;
+    };
+    const builtIn = screen => /^(eDP|LVDS|DSI)/.test(screen.name);
+    const inOrder = Array.from(screens).filter(Boolean).sort((a, b) => builtIn(b) - builtIn(a) || a.x - b.x || a.y - b.y);
+    return (inOrder.find(screen => chosen && named(screen.name) === chosen) ?? inOrder[0])?.name ?? "";
+}
+
 function coversScreen(config, screen, screens, displayNameMode) {
     if ((config?.hideOnLastDisplay ?? false) && screens.length === 1)
         return false;

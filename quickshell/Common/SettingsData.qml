@@ -1388,6 +1388,7 @@ Singleton {
     property bool updaterUpgradeInWindow: Spec.SPEC.updaterUpgradeInWindow.def
     property var updaterIgnoredPackages: Spec.SPEC.updaterIgnoredPackages.def
 
+    property string mainScreen: Spec.SPEC.mainScreen.def
     property string displayNameMode: Spec.SPEC.displayNameMode.def
     onDisplayNameModeChanged: {
         if (!_loading)
@@ -3400,6 +3401,8 @@ Singleton {
     }
 
     function isScreenInPreferences(screen, prefs) {
+        if (screen && prefs.includes("main") && screen.name === LayoutResolver.mainScreen(ShellLayout.realScreens, NiriService.outputs, mainScreen))
+            return true;
         return LayoutResolver.screenMatches(ShellLayout.screenIdentity(screen), prefs, ShellLayout.screens, displayNameMode);
     }
 
