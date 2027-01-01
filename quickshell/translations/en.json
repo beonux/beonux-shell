@@ -497,7 +497,7 @@
   {
     "term": "%1 is quiet for 1 hour",
     "context": "%1 is quiet for 1 hour",
-    "reference": "Modules/Notifications/NotificationCard.qml:85",
+    "reference": "Modules/Notifications/NotificationCard.qml:86",
     "comment": "said after the bell on a message was pressed, %1 is the app name",
     "tags": [
       "shell"
@@ -697,7 +697,7 @@
   {
     "term": "%1 notifications",
     "context": "%1 notifications",
-    "reference": "Modules/DIsland/DIslandSurface.qml:1007, Modules/Lock/Widgets/LockNotificationsWidget.qml:261",
+    "reference": "Modules/DIsland/DIslandSurface.qml:1007, Modules/Lock/Widgets/LockNotificationsWidget.qml:262",
     "comment": "island compact face: unread notification count",
     "tags": [
       "shell"
@@ -1150,7 +1150,7 @@
   {
     "term": "+ %1 more",
     "context": "+ %1 more",
-    "reference": "Modules/ProcessList/ProcessDetailStrip.qml:152, Modules/Lock/Widgets/LockNotificationsWidget.qml:125, Modules/Lock/Widgets/LockNotificationsWidget.qml:218, Modules/Lock/Widgets/LockNotificationsWidget.qml:321",
+    "reference": "Modules/ProcessList/ProcessDetailStrip.qml:152, Modules/Lock/Widgets/LockNotificationsWidget.qml:126, Modules/Lock/Widgets/LockNotificationsWidget.qml:219, Modules/Lock/Widgets/LockNotificationsWidget.qml:322",
     "comment": "lock screen notification list overflow, %1 is a count of hidden apps",
     "tags": [
       "shell"
@@ -1195,7 +1195,7 @@
   {
     "term": "1 notification",
     "context": "1 notification",
-    "reference": "Modules/Lock/Widgets/LockNotificationsWidget.qml:261",
+    "reference": "Modules/Lock/Widgets/LockNotificationsWidget.qml:262",
     "comment": "",
     "tags": [
       "shell"
@@ -6852,7 +6852,7 @@
   {
     "term": "Clear from history",
     "context": "Clear from history",
-    "reference": "Modules/Notifications/NotificationMuteMenu.qml:70, Modules/Notifications/NotificationCard.qml:393",
+    "reference": "Modules/Notifications/NotificationMuteMenu.qml:70, Modules/Notifications/NotificationCard.qml:394",
     "comment": "notification clear action, removes it from history",
     "tags": [
       "shell"
@@ -7169,7 +7169,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modals/MuxModal.qml:544, Modals/SwitchUserModal.qml:205, Modals/DisplayConfirmationModal.qml:207, Modals/QRGeneratorModal.qml:168, Modals/PowerProfileModal.qml:161, Modals/NetworkInfoModal.qml:84, Modals/NetworkInfoModal.qml:135, Modules/Toast.qml:190, Widgets/DSlideout.qml:400, Modals/Settings/SettingsModal.qml:602, Modals/Greeter/GreeterModal.qml:82, Modals/Changelog/ChangelogModal.qml:104, Modals/Clipboard/ClipboardEditor.qml:236, Modals/Clipboard/ClipboardKeyboardHints.qml:79, Modals/Clipboard/ClipboardActions.qml:68, Modules/DDash/WallpaperTab.qml:1125, Modules/Settings/PluginUpdatesDialog.qml:26, Modules/Settings/SoftwareUpdatesTab.qml:905, Modules/Settings/PluginBrowser.qml:1481, Modules/Network/WifiQRCodeDialog.qml:77, Modules/Markup/AnnotateOverlay.qml:148, Modules/SystemUpdate/SystemUpdatePanel.qml:441, Modules/Notifications/NotificationCard.qml:28, Modules/Notepad/NotepadSettings.qml:89, Modules/Notepad/NotepadSettings.qml:286, Modules/Notepad/NotepadTabs.qml:253, Modules/Notepad/NotepadTextEditor.qml:482, Modules/Dock/DockWindowPreview.qml:217, Modules/DDash/Overview/CalendarEventDetail.qml:193, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:242, Modules/DIsland/Activities/LiveActivityFace.qml:281, Modules/ControlCenter/Details/RunningAppsDetail.qml:89, Modules/ControlCenter/Components/CcDockedEditPanel.qml:309, Modules/ControlCenter/Components/CcDetailBand.qml:228, Modules/ControlCenter/Widgets/UserTile.qml:71, Modules/DBar/Widgets/RunningApps.qml:589, Modules/Notifications/Center/NotificationKeyboardHints.qml:92, Modules/Notifications/Center/NotificationKeyboardHints.qml:106",
+    "reference": "Modals/MuxModal.qml:544, Modals/SwitchUserModal.qml:205, Modals/DisplayConfirmationModal.qml:207, Modals/QRGeneratorModal.qml:168, Modals/PowerProfileModal.qml:161, Modals/NetworkInfoModal.qml:84, Modals/NetworkInfoModal.qml:135, Modules/Toast.qml:190, Widgets/DSlideout.qml:400, Modals/Settings/SettingsModal.qml:602, Modals/Greeter/GreeterModal.qml:82, Modals/Changelog/ChangelogModal.qml:104, Modals/Clipboard/ClipboardEditor.qml:236, Modals/Clipboard/ClipboardKeyboardHints.qml:79, Modals/Clipboard/ClipboardActions.qml:68, Modules/DDash/WallpaperTab.qml:1125, Modules/Settings/PluginUpdatesDialog.qml:26, Modules/Settings/SoftwareUpdatesTab.qml:905, Modules/Settings/PluginBrowser.qml:1481, Modules/Network/WifiQRCodeDialog.qml:77, Modules/Markup/AnnotateOverlay.qml:148, Modules/SystemUpdate/SystemUpdatePanel.qml:441, Modules/Notifications/NotificationCard.qml:29, Modules/Notepad/NotepadSettings.qml:89, Modules/Notepad/NotepadSettings.qml:286, Modules/Notepad/NotepadTabs.qml:253, Modules/Notepad/NotepadTextEditor.qml:482, Modules/Dock/DockWindowPreview.qml:217, Modules/DDash/Overview/CalendarEventDetail.qml:193, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:242, Modules/DIsland/Activities/LiveActivityFace.qml:281, Modules/ControlCenter/Details/RunningAppsDetail.qml:89, Modules/ControlCenter/Components/CcDockedEditPanel.qml:309, Modules/ControlCenter/Components/CcDetailBand.qml:228, Modules/ControlCenter/Widgets/UserTile.qml:71, Modules/DBar/Widgets/RunningApps.qml:589, Modules/Notifications/Center/NotificationKeyboardHints.qml:92, Modules/Notifications/Center/NotificationKeyboardHints.qml:106",
     "comment": "Close",
     "tags": [
       "settings",
@@ -7279,7 +7279,7 @@
   {
     "term": "Collapse",
     "context": "Collapse",
-    "reference": "Modules/Toast.qml:168, Widgets/DSlideout.qml:384, Modals/DLauncherV2/SectionHeader.qml:178, Modules/ProcessList/DriveCard.qml:313, Modules/ProcessList/CollapsibleHeader.qml:45, Modules/ProcessList/ProcessRow.qml:92, Modules/Settings/NetworkWifiTab.qml:392, Modules/Settings/NetworkWifiTab.qml:587, Modules/Settings/ProfileEditTab.qml:213, Modules/Settings/NetworkEthernetTab.qml:182, Modules/Settings/PrinterTab.qml:509, Modules/Notifications/NotificationCard.qml:340, Modules/Notifications/NotificationCard.qml:353, Modules/ControlCenter/Details/VpnProfileDelegate.qml:119, Modules/Notifications/Center/NotificationCard.qml:201",
+    "reference": "Modules/Toast.qml:168, Widgets/DSlideout.qml:384, Modals/DLauncherV2/SectionHeader.qml:179, Modules/ProcessList/DriveCard.qml:313, Modules/ProcessList/CollapsibleHeader.qml:45, Modules/ProcessList/ProcessRow.qml:92, Modules/Settings/NetworkWifiTab.qml:392, Modules/Settings/NetworkWifiTab.qml:587, Modules/Settings/ProfileEditTab.qml:213, Modules/Settings/NetworkEthernetTab.qml:182, Modules/Settings/PrinterTab.qml:509, Modules/Notifications/NotificationCard.qml:341, Modules/Notifications/NotificationCard.qml:354, Modules/ControlCenter/Details/VpnProfileDelegate.qml:119, Modules/Notifications/Center/NotificationCard.qml:201",
     "comment": "verb, button that collapses an expanded item or section",
     "tags": [
       "settings",
@@ -11914,7 +11914,7 @@
   {
     "term": "Expand",
     "context": "Expand",
-    "reference": "Modules/Toast.qml:168, Widgets/DSlideout.qml:384, Modals/DLauncherV2/SectionHeader.qml:178, Modules/ProcessList/DriveCard.qml:313, Modules/ProcessList/CollapsibleHeader.qml:45, Modules/ProcessList/ProcessRow.qml:92, Modules/Settings/NetworkWifiTab.qml:392, Modules/Settings/NetworkWifiTab.qml:587, Modules/Settings/ProfileEditTab.qml:213, Modules/Settings/NetworkEthernetTab.qml:182, Modules/Settings/PrinterTab.qml:509, Modules/Notifications/NotificationCard.qml:340, Modules/Notifications/NotificationCard.qml:353, Modules/ControlCenter/Details/VpnProfileDelegate.qml:119, Modules/Notifications/Center/NotificationKeyboardHints.qml:53",
+    "reference": "Modules/Toast.qml:168, Widgets/DSlideout.qml:384, Modals/DLauncherV2/SectionHeader.qml:179, Modules/ProcessList/DriveCard.qml:313, Modules/ProcessList/CollapsibleHeader.qml:45, Modules/ProcessList/ProcessRow.qml:92, Modules/Settings/NetworkWifiTab.qml:392, Modules/Settings/NetworkWifiTab.qml:587, Modules/Settings/ProfileEditTab.qml:213, Modules/Settings/NetworkEthernetTab.qml:182, Modules/Settings/PrinterTab.qml:509, Modules/Notifications/NotificationCard.qml:341, Modules/Notifications/NotificationCard.qml:354, Modules/ControlCenter/Details/VpnProfileDelegate.qml:119, Modules/Notifications/Center/NotificationKeyboardHints.qml:53",
     "comment": "verb, button that expands a collapsed item or section",
     "tags": [
       "settings",
@@ -14877,7 +14877,7 @@
   {
     "term": "Grid",
     "context": "Grid",
-    "reference": "Modals/AppPickerModal.qml:333, Modals/DLauncherV2/SectionHeader.qml:35, Modules/DDash/DashRegistry.qml:172, Modules/Settings/ProfilesTab.qml:37, Modules/DBar/Popouts/DWLLayoutPopout.qml:52",
+    "reference": "Modals/AppPickerModal.qml:333, Modals/DLauncherV2/SectionHeader.qml:36, Modules/DDash/DashRegistry.qml:172, Modules/Settings/ProfilesTab.qml:37, Modules/DBar/Popouts/DWLLayoutPopout.qml:52",
     "comment": "config profile picker view | noun, grid view mode and layout option",
     "tags": [
       "settings",
@@ -16142,7 +16142,7 @@
   {
     "term": "Icons",
     "context": "Icons",
-    "reference": "Common/SettingsTabs.qml:66, Services/ConfigProfileService.qml:65, Modals/Changelog/ChangelogContent.qml:74, Modals/DLauncherV2/SectionHeader.qml:40, Modules/ProcessList/SystemView.qml:174, Modules/Settings/DBarAppearanceTab.qml:860, Modules/Settings/WorkspaceAppearanceCard.qml:202, Modules/Settings/ThemeIconsTab.qml:148",
+    "reference": "Common/SettingsTabs.qml:66, Services/ConfigProfileService.qml:65, Modals/Changelog/ChangelogContent.qml:74, Modals/DLauncherV2/SectionHeader.qml:41, Modules/ProcessList/SystemView.qml:174, Modules/Settings/DBarAppearanceTab.qml:860, Modules/Settings/WorkspaceAppearanceCard.qml:202, Modules/Settings/ThemeIconsTab.qml:148",
     "comment": "icon theme | settings card title for icon theme and icon options | settings page for the icon theme and icon options",
     "tags": [
       "settings",
@@ -18582,7 +18582,7 @@
   {
     "term": "List",
     "context": "List",
-    "reference": "Modals/AppPickerModal.qml:320, Services/SysmonService.qml:327, Modals/DLauncherV2/SectionHeader.qml:30, Modules/Settings/Widgets/SettingsMonitorConfig.qml:125",
+    "reference": "Modals/AppPickerModal.qml:320, Services/SysmonService.qml:327, Modals/DLauncherV2/SectionHeader.qml:31, Modules/Settings/Widgets/SettingsMonitorConfig.qml:125",
     "comment": "noun, list view mode option",
     "tags": [
       "settings",
@@ -20058,7 +20058,7 @@
   {
     "term": "Message Content",
     "context": "Message Content",
-    "reference": "Modules/Notifications/NotificationCard.qml:160, Modules/Notifications/NotificationCard.qml:477",
+    "reference": "Modules/Notifications/NotificationCard.qml:161, Modules/Notifications/NotificationCard.qml:478",
     "comment": "notification privacy mode placeholder",
     "tags": [
       "shell"
@@ -20550,7 +20550,7 @@
   {
     "term": "More",
     "context": "More",
-    "reference": "Modules/ProcessList/ProcessDetailStrip.qml:689, Modules/Notifications/NotificationCard.qml:380, Modules/ControlCenter/Components/CcEditMenuButton.qml:31, Modules/Notifications/Center/NotificationKeyboardHints.qml:69, Modules/Notifications/Center/NotificationCard.qml:210",
+    "reference": "Modules/ProcessList/ProcessDetailStrip.qml:689, Modules/Notifications/NotificationCard.qml:381, Modules/ControlCenter/Components/CcEditMenuButton.qml:31, Modules/Notifications/Center/NotificationKeyboardHints.qml:69, Modules/Notifications/Center/NotificationCard.qml:210",
     "comment": "tooltip on a button that opens more options",
     "tags": [
       "shell"
@@ -22947,7 +22947,7 @@
   {
     "term": "Notifications",
     "context": "Notifications",
-    "reference": "Modals/NotificationModalContent.qml:40, Common/BarWidgetCatalog.qml:408, Common/SettingsTabs.qml:311, Services/DesktopWidgetRegistry.qml:123, Services/ConfigProfileService.qml:71, Modules/DDash/DashRegistry.qml:229, Modules/Settings/CompositorLayoutTab.qml:808, Modules/Settings/ShadowsTab.qml:193, Modules/DIsland/DIslandSurface.qml:1007, Modules/DDash/Overview/NotificationsOverviewCard.qml:19, Modules/Settings/Widgets/IslandActivitiesCard.qml:157, Modules/Settings/Widgets/IslandNotificationsCard.qml:14, Modules/Lock/Widgets/LockNotificationsWidget.qml:261",
+    "reference": "Modals/NotificationModalContent.qml:40, Common/BarWidgetCatalog.qml:408, Common/SettingsTabs.qml:311, Services/DesktopWidgetRegistry.qml:123, Services/ConfigProfileService.qml:71, Modules/DDash/DashRegistry.qml:229, Modules/Settings/CompositorLayoutTab.qml:808, Modules/Settings/ShadowsTab.qml:193, Modules/DIsland/DIslandSurface.qml:1007, Modules/DDash/Overview/NotificationsOverviewCard.qml:19, Modules/Settings/Widgets/IslandActivitiesCard.qml:157, Modules/Settings/Widgets/IslandNotificationsCard.qml:14, Modules/Lock/Widgets/LockNotificationsWidget.qml:262",
     "comment": "island activity settings | island compact face: notification center label | island settings: notification badge slot row | island settings: notifications card title",
     "tags": [
       "settings",
@@ -23484,7 +23484,7 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:222, Modals/DLauncherV2/Controller.qml:2034, Modals/DLauncherV2/Controller.qml:2200, Modals/DLauncherV2/Controller.qml:2204, Modals/DLauncherV2/Controller.qml:2218, Modules/DIsland/IslandNotificationSource.qml:108, Modules/Notifications/NotificationCard.qml:536, Modules/Notepad/NotepadSettings.qml:254, Modules/Notepad/Notepad.qml:295, Modules/Notepad/NotepadTextEditor.qml:902, Modules/Notifications/Center/NotificationKeyboardHints.qml:57",
+    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:222, Modals/DLauncherV2/Controller.qml:2034, Modals/DLauncherV2/Controller.qml:2200, Modals/DLauncherV2/Controller.qml:2204, Modals/DLauncherV2/Controller.qml:2218, Modules/DIsland/IslandNotificationSource.qml:108, Modules/Notifications/NotificationCard.qml:537, Modules/Notepad/NotepadSettings.qml:254, Modules/Notepad/Notepad.qml:295, Modules/Notepad/NotepadTextEditor.qml:902, Modules/Notifications/Center/NotificationKeyboardHints.qml:57",
     "comment": "island notification face: default action button",
     "tags": [
       "shell"
@@ -26711,7 +26711,7 @@
   {
     "term": "Quiet for 1 hour",
     "context": "Quiet for 1 hour",
-    "reference": "Modules/Notifications/NotificationCard.qml:366",
+    "reference": "Modules/Notifications/NotificationCard.qml:367",
     "comment": "button on a message, no more messages of this app for a while",
     "tags": [
       "shell"
@@ -34572,7 +34572,7 @@
   {
     "term": "Tile",
     "context": "Tile",
-    "reference": "Modals/DLauncherV2/SectionHeader.qml:45, Modules/Settings/WindowRuleEditorDialog.qml:162, Modules/Settings/WindowRulesTab.qml:160, Modules/Settings/WallpaperFoldersTab.qml:829",
+    "reference": "Modals/DLauncherV2/SectionHeader.qml:46, Modules/Settings/WindowRuleEditorDialog.qml:162, Modules/Settings/WindowRulesTab.qml:160, Modules/Settings/WallpaperFoldersTab.qml:829",
     "comment": "wallpaper fill mode",
     "tags": [
       "settings",
@@ -35725,7 +35725,7 @@
   {
     "term": "Unknown",
     "context": "Unknown",
-    "reference": "Common/Theme.qml:1875, Services/WeatherService.qml:235, Services/WeatherService.qml:806, Services/WeatherService.qml:896, Services/WeatherService.qml:897, Services/WeatherService.qml:938, Services/WeatherService.qml:939, Services/WeatherService.qml:974, Services/WeatherService.qml:975, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
+    "reference": "Common/Theme.qml:1875, Services/WeatherService.qml:235, Services/WeatherService.qml:806, Services/WeatherService.qml:896, Services/WeatherService.qml:897, Services/WeatherService.qml:938, Services/WeatherService.qml:939, Services/WeatherService.qml:974, Services/WeatherService.qml:975, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:40, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
     "comment": "battery status | power profile option | process network value that could not be measured | unknown author",
     "tags": [
       "settings",
@@ -39017,7 +39017,7 @@
   {
     "term": "this app",
     "context": "this app",
-    "reference": "Modules/Notifications/NotificationMuteMenu.qml:30, Modules/Notifications/NotificationCard.qml:85",
+    "reference": "Modules/Notifications/NotificationMuteMenu.qml:30, Modules/Notifications/NotificationCard.qml:86",
     "comment": "",
     "tags": [
       "shell"

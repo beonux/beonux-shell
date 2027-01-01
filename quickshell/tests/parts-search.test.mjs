@@ -72,10 +72,10 @@ test("the line about parts opens the list in System Settings with the same words
     assert.match(read("Modals/DLauncherV2/Components/LauncherRow.qml"), /visible: [^\n]*root\.item\.hasBadge !== false/);
     assert.equal(state.executeBuiltInLauncherItem(line), true);
     assert.deepEqual(calls, ["a: b"]);
-    const opens = vm.createContext({ app: "beonux-system-settings", Quickshell: { execDetached: words => calls.push(Array.from(words)) } });
+    const opens = vm.createContext({ start: place => calls.push(Array.from(place)) });
     vm.runInContext(body("Services/SystemSettings.qml", "openParts"), opens);
     opens.openParts("a: b");
-    assert.deepEqual(calls[1], ["beonux-system-settings", "about", "Attributions", "find=a: b"]);
+    assert.deepEqual(calls[1], ["about", "Attributions", "find=a: b"]);
 });
 
 test("the line that searches all parts stands below the apps, settings and files that have the same name", () => {

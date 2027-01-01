@@ -15,19 +15,27 @@ Singleton {
     readonly property string app: "beonux-system-settings"
     property var catalogue: []
 
+    // An app that is started on its own says nothing to the log. This one does, so that a start that fails can be explained.
+    function start(place: var) {
+        Quickshell.execDetached({
+            command: [app, ...place],
+            unbindStdout: false
+        });
+    }
+
     // Without a name it opens where it was. The app keeps one window and brings it to the front.
     function open(name: string) {
-        Quickshell.execDetached(name ? [app, SettingsPages.pageFor(name)] : [app]);
+        start(name ? [SettingsPages.pageFor(name)] : []);
     }
 
     // `found` is what the launcher kept of a result: the page, and the setting of it that was meant.
     function openFound(found: string) {
-        Quickshell.execDetached([app, ...SettingsPages.placeOf(found)]);
+        start(SettingsPages.placeOf(found));
     }
 
     // The list of everything Beonux is made of, with these words in its search field.
     function openParts(words: string) {
-        Quickshell.execDetached([app, "about", "Attributions", "find=" + words]);
+        start(["about", "Attributions", "find=" + words]);
     }
 
     function search(query: string): var {

@@ -68,3 +68,14 @@ test("the menu of the desktop calls System Settings by its name", () => {
     const french = JSON.parse(readFileSync(new URL("../translations/poexports/fr.json", import.meta.url), "utf8"));
     assert.equal(french["System Settings"]["System Settings"], "Paramètres système");
 });
+
+test("what the app says when it fails to start reaches the log", () => {
+    const service = read("Services/SystemSettings.qml");
+    const started = [];
+    const body = service.match(/function start\(place: var\) \{([\s\S]*?)\n    \}/);
+    assert.ok(body, "one function starts the app");
+    vm.runInNewContext(`(place => {${body[1]}})`, { app: "beonux-system-settings", Quickshell: { execDetached: context => started.push(context) } })(["wifi"]);
+    assert.deepEqual(Array.from(started[0].command), ["beonux-system-settings", "wifi"]);
+    assert.equal(started[0].unbindStdout, false);
+    assert.equal(service.match(/execDetached/g).length, 1);
+});
