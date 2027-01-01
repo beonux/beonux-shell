@@ -227,7 +227,7 @@ func runDoctor(cmd *cobra.Command, args []string) {
 	qsFeatures, qsMissingFeatures := checkQuickshellFeatures()
 
 	versions, qsVersion := checkVersions(qsMissingFeatures)
-	results := slices.Concat(
+	results := judgedHere(slices.Concat(
 		checkSystemInfo(),
 		versions,
 		checkDMSInstallation(),
@@ -244,7 +244,7 @@ func runDoctor(cmd *cobra.Command, args []string) {
 		checkHyprlandGlobalShortcuts(),
 		checkEnvironmentVars(),
 		checkFonts(),
-	)
+	))
 
 	switch {
 	case doctorCopy:

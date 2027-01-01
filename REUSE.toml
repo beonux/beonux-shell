@@ -1051,6 +1051,8 @@ path = [
     "SECURITY.md",
     "SUPPORT.md",
     "complexity-baseline.txt",
+    "core/cmd/dms/commands_doctor_beonux.go",
+    "core/cmd/dms/commands_doctor_beonux_test.go",
     "core/complexity-baseline.txt",
     "core/coverage-floor.txt",
     "core/internal/geolocation/client_zone.go",
