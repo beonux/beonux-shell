@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "Plugin em destaque"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Sensação Térmica %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Sensação Térmica %1°"
   },
   "Fidelity": {
     "Fidelity": "Fidelidade"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Sem Histórico"
   },
-  "No Media": {
-    "No Media": "Sem Mídia"
+  "No media": {
+    "No media": "Sem Mídia"
   },
   "No Rounding": {
     "No Rounding": "Sem Arredondamento"

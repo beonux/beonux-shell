@@ -423,7 +423,7 @@ Item {
         },
         {
             id: "apps",
-            title: I18n.tr("Applications", "launcher section title and settings page name"),
+            title: I18n.tr("Apps", "launcher mode tab, short for applications"),
             icon: "apps",
             priority: 2,
             defaultViewMode: "list"

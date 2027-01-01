@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "Kiemelt bővítmény"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Hőérzet: %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Hőérzet: %1°"
   },
   "Fidelity": {
     "Fidelity": "Hűség"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Nincs előzmény"
   },
-  "No Media": {
-    "No Media": "Nincs média"
+  "No media": {
+    "No media": "Nincs média"
   },
   "No Rounding": {
     "No Rounding": "Nincs kerekítés"

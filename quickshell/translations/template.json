@@ -2440,7 +2440,7 @@
     "translation": "",
     "context": "Applications",
     "reference": "",
-    "comment": "launcher section title and settings page name"
+    "comment": ""
   },
   {
     "term": "Applies the saved profile that matches the connected displays",
@@ -10017,9 +10017,9 @@
     "comment": "plugin recommendation reason"
   },
   {
-    "term": "Feels Like %1°",
+    "term": "Feels like %1°",
     "translation": "",
-    "context": "Feels Like %1°",
+    "context": "Feels like %1°",
     "reference": "",
     "comment": "weather feels like temperature"
   },
@@ -16520,13 +16520,6 @@
     "comment": "notification rule action option"
   },
   {
-    "term": "No Media",
-    "translation": "",
-    "context": "No Media",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "No Rounding",
     "translation": "",
     "context": "No Rounding",
@@ -16959,6 +16952,13 @@
     "context": "No matching processes",
     "reference": "",
     "comment": "empty state in process list"
+  },
+  {
+    "term": "No media",
+    "translation": "",
+    "context": "No media",
+    "reference": "",
+    "comment": ""
   },
   {
     "term": "No media found.",

@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "Öne çıkan eklenti"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Hissedilen %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Hissedilen %1°"
   },
   "Fidelity": {
     "Fidelity": "Sadakat"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Geçmiş Yok"
   },
-  "No Media": {
-    "No Media": "Medya Yok"
+  "No media": {
+    "No media": "Medya Yok"
   },
   "No Rounding": {
     "No Rounding": "Yuvarlama Yok"

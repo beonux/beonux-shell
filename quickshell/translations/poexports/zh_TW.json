@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": ""
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "體感溫度 %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "體感溫度 %1°"
   },
   "Fidelity": {
     "Fidelity": "傳真度"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "無歷史記錄"
   },
-  "No Media": {
-    "No Media": "無媒體"
+  "No media": {
+    "No media": "無媒體"
   },
   "No Rounding": {
     "No Rounding": "無圓角"

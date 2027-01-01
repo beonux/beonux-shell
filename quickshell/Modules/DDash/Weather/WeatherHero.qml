@@ -64,7 +64,7 @@ Rectangle {
 
         StyledText {
             width: parent.width
-            text: I18n.tr("Feels Like %1°").arg(WeatherService.formatTempPair(root.weather.feelsLike ?? root.weather.temp, root.weather.feelsLikeF ?? root.weather.tempF, false) ?? "--")
+            text: I18n.tr("Feels like %1°").arg(WeatherService.formatTempPair(root.weather.feelsLike ?? root.weather.temp, root.weather.feelsLikeF ?? root.weather.tempF, false) ?? "--")
             color: toneColors.contentColor
             font.pixelSize: Theme.fontSizeSmall
             wrapMode: Text.WordWrap

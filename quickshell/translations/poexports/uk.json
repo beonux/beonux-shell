@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "Вибране розширення"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Відчувається як %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Відчувається як %1°"
   },
   "Fidelity": {
     "Fidelity": "Точність"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Немає історії"
   },
-  "No Media": {
-    "No Media": "Немає медіа"
+  "No media": {
+    "No media": "Немає медіа"
   },
   "No Rounding": {
     "No Rounding": "Без заокруглення"

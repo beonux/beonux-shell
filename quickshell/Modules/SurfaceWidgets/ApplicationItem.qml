@@ -19,7 +19,7 @@ Item {
     required property int index
 
     activeFocusOnTab: (!isInOverflow || strip.overflowExpanded) && itemData.type !== "separator"
-    Accessible.name: dockButton?.tooltipText ?? I18n.tr("Applications")
+    Accessible.name: dockButton?.tooltipText ?? I18n.tr("Apps", "launcher mode tab, short for applications")
     Accessible.role: Accessible.Button
     onActiveFocusChanged: if (activeFocus)
         strip.surfaceContext.ensureVisible(delegateItem)

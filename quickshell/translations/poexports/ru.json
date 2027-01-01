@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "Рекомендуемое дополнение"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Ощущается как %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Ощущается как %1°"
   },
   "Fidelity": {
     "Fidelity": "Точный"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Без истории"
   },
-  "No Media": {
-    "No Media": "Нет активного плеера"
+  "No media": {
+    "No media": "Нет активного плеера"
   },
   "No Rounding": {
     "No Rounding": "Без скругления"

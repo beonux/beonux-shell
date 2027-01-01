@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "注目のプラグイン"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "体感温度 %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "体感温度 %1°"
   },
   "Fidelity": {
     "Fidelity": "忠実度"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "履歴なし"
   },
-  "No Media": {
-    "No Media": "メディアなし"
+  "No media": {
+    "No media": "メディアなし"
   },
   "No Rounding": {
     "No Rounding": "角丸なし"

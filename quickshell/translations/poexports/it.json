@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "Plugin in evidenza"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Percepiti %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Percepiti %1°"
   },
   "Fidelity": {
     "Fidelity": "Fedeltà"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Nessuna cronologia"
   },
-  "No Media": {
-    "No Media": "Nessun media"
+  "No media": {
+    "No media": "Nessun media"
   },
   "No Rounding": {
     "No Rounding": "Squadrato"

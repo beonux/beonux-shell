@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "官方精选插件"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "体感 %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "体感 %1°"
   },
   "Fidelity": {
     "Fidelity": "保真"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "无历史记录"
   },
-  "No Media": {
-    "No Media": "当前无播放内容"
+  "No media": {
+    "No media": "当前无播放内容"
   },
   "No Rounding": {
     "No Rounding": "无圆角"

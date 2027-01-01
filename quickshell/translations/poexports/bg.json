@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": ""
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Усеща се като %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Усеща се като %1°"
   },
   "Fidelity": {
     "Fidelity": "Висока точност"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Няма история"
   },
-  "No Media": {
-    "No Media": "Няма мултимедия"
+  "No media": {
+    "No media": "Няма мултимедия"
   },
   "No Rounding": {
     "No Rounding": "Без заобляне"

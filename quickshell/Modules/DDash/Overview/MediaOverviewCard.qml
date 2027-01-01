@@ -76,7 +76,7 @@ Card {
 
         StyledText {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: I18n.tr("No Media")
+            text: I18n.tr("No media")
             font.pixelSize: Theme.fontSizeSmall
             color: root.mutedColor
         }

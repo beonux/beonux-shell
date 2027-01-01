@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": ""
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Känns som %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Känns som %1°"
   },
   "Fidelity": {
     "Fidelity": "Trohet"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Ingen historik"
   },
-  "No Media": {
-    "No Media": "Inga medier"
+  "No media": {
+    "No media": "Inga medier"
   },
   "No Rounding": {
     "No Rounding": "Ingen avrundning"

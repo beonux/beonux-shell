@@ -1071,7 +1071,7 @@
     "Approve": "Approuver"
   },
   "Apps": {
-    "Apps": "Applications"
+    "Apps": "Apps"
   },
   "Apps & widgets": {
     "Apps & widgets": "Applications et widgets"
@@ -4331,8 +4331,8 @@
   "Featured plugin": {
     "Featured plugin": "Plugin à la une"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Ressenti %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Ressenti %1°"
   },
   "Fidelity": {
     "Fidelity": "Fidelité"
@@ -7122,8 +7122,8 @@
   "No History": {
     "No History": "Pas d’historique"
   },
-  "No Media": {
-    "No Media": "Aucun média"
+  "No media": {
+    "No media": "Aucun média"
   },
   "No Rounding": {
     "No Rounding": "Pas d’arrondi"

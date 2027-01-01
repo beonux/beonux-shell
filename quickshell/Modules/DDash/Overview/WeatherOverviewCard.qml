@@ -36,7 +36,7 @@ Card {
         if (!available)
             return "";
         const feelsLike = SettingsData.useFahrenheit ? (WeatherService.weather.feelsLikeF ?? WeatherService.weather.tempF) : (WeatherService.weather.feelsLike ?? WeatherService.weather.temp);
-        return I18n.tr("Feels Like %1°", "weather feels like temperature").arg(feelsLike);
+        return I18n.tr("Feels like %1°", "weather feels like temperature").arg(feelsLike);
     }
     readonly property string readingsText: {
         if (!available)

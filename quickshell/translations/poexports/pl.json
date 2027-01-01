@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": ""
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Odczuwalna %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Odczuwalna %1°"
   },
   "Fidelity": {
     "Fidelity": ""
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Brak historii"
   },
-  "No Media": {
-    "No Media": "Brak mediów"
+  "No media": {
+    "No media": "Brak mediów"
   },
   "No Rounding": {
     "No Rounding": "Brak zaokrąglania"

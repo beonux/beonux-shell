@@ -32,6 +32,11 @@ test("every launcher size holds whole rows", () => {
             assert.equal(height(size, footer) - 60 - (footer ? 34 : 13) - 32, rows * 57, `${size}, footer ${footer}`);
 });
 
+test("the chips at the foot have as much room below them as beside them", () => {
+    assert.match(metrics, /real footerHeight: modeChipHeight \+ Theme\.spacingM \* 2\n/);
+    assert.match(readFileSync(new URL("../Modals/DLauncherV2/LauncherContent.qml", import.meta.url), "utf8"), /id: modeChips\s+anchors\.left: parent\.left\s+anchors\.leftMargin: Theme\.spacingM\s/);
+});
+
 test("no list height leaves room for a part of a row", () => {
     for (const [name, source] of [["metrics", metrics], ["list", list], ["spotlight", spotlight]])
         assert.doesNotMatch(source, /fadeLength/, name);

@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": "Plugin nổi bật"
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "Cảm giác như %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "Cảm giác như %1°"
   },
   "Fidelity": {
     "Fidelity": "Độ trung thực"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "Không có lịch sử"
   },
-  "No Media": {
-    "No Media": "Không có phương tiện đang phát"
+  "No media": {
+    "No media": "Không có phương tiện đang phát"
   },
   "No Rounding": {
     "No Rounding": "Không bo góc"

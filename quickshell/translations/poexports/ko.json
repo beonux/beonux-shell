@@ -4022,8 +4022,8 @@
   "Featured plugin": {
     "Featured plugin": ""
   },
-  "Feels Like %1°": {
-    "Feels Like %1°": "체감 온도 %1°"
+  "Feels like %1°": {
+    "Feels like %1°": "체감 온도 %1°"
   },
   "Fidelity": {
     "Fidelity": "충실도"
@@ -6621,8 +6621,8 @@
   "No History": {
     "No History": "기록 없음"
   },
-  "No Media": {
-    "No Media": "미디어 없음"
+  "No media": {
+    "No media": "미디어 없음"
   },
   "No Rounding": {
     "No Rounding": "둥글게 처리 없음"

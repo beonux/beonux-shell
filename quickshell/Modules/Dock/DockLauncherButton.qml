@@ -16,7 +16,7 @@ Item {
     property real actualIconSize: 40
     readonly property real iconLoadScale: DockConfig.iconLoadScale(dockApps?.surfaceContext?.config, options)
 
-    readonly property string tooltipText: I18n.tr("Applications")
+    readonly property string tooltipText: I18n.tr("Apps", "launcher mode tab, short for applications")
 
     function activate() {
         PopoutService.toggleDankLauncherV2();

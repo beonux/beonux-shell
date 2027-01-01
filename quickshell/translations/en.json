@@ -3161,8 +3161,8 @@
   {
     "term": "Applications",
     "context": "Applications",
-    "reference": "Common/SettingsTabs.qml:708, Modals/DLauncherV2/Controller.qml:426, Modules/SurfaceWidgets/ApplicationItem.qml:22, Modules/Dock/DockLauncherButton.qml:19",
-    "comment": "launcher section title and settings page name",
+    "reference": "Common/SettingsTabs.qml:708",
+    "comment": "",
     "tags": [
       "shell"
     ]
@@ -3270,7 +3270,7 @@
   {
     "term": "Apps",
     "context": "Apps",
-    "reference": "Modals/DLauncherV2/LauncherContent.qml:318, Modals/DLauncherV2/Components/LauncherSearchField.qml:20, Modules/Settings/LauncherTab.qml:47, Modules/Settings/DockWidgetsTab.qml:85",
+    "reference": "Modals/DLauncherV2/Controller.qml:426, Modals/DLauncherV2/LauncherContent.qml:318, Modals/DLauncherV2/Components/LauncherSearchField.qml:20, Modules/Settings/LauncherTab.qml:47, Modules/Settings/DockWidgetsTab.qml:85, Modules/SurfaceWidgets/ApplicationItem.qml:22, Modules/Dock/DockLauncherButton.qml:19",
     "comment": "launcher mode tab, short for applications",
     "tags": [
       "settings",
@@ -13036,8 +13036,8 @@
     ]
   },
   {
-    "term": "Feels Like %1°",
-    "context": "Feels Like %1°",
+    "term": "Feels like %1°",
+    "context": "Feels like %1°",
     "reference": "Modules/DDash/Weather/WeatherHero.qml:67, Modules/DDash/Overview/WeatherOverviewCard.qml:39",
     "comment": "weather feels like temperature",
     "tags": [
@@ -21489,15 +21489,6 @@
     ]
   },
   {
-    "term": "No Media",
-    "context": "No Media",
-    "reference": "Modules/DDash/Overview/MediaOverviewCard.qml:79",
-    "comment": "",
-    "tags": [
-      "shell"
-    ]
-  },
-  {
     "term": "No Rounding",
     "context": "No Rounding",
     "reference": "Modules/Settings/WindowRuleEditorDialog.qml:190, Modules/Settings/WindowRuleEditorDialog.qml:216",
@@ -22059,6 +22050,15 @@
     "context": "No matching processes",
     "reference": "Modules/ProcessList/ProcessesView.qml:680, Modules/ProcessList/SysmonDeviceContent.qml:191",
     "comment": "empty state in process list",
+    "tags": [
+      "shell"
+    ]
+  },
+  {
+    "term": "No media",
+    "context": "No media",
+    "reference": "Modules/DDash/Overview/MediaOverviewCard.qml:79",
+    "comment": "",
     "tags": [
       "shell"
     ]
