@@ -48,6 +48,12 @@ Item {
         }
     }
 
+    AppPlate {
+        id: plate
+        icon: image.source.toString()
+        visible: used && image.visible
+    }
+
     IconImage {
         id: image
 
@@ -56,6 +62,7 @@ Item {
         readonly property bool showsFrame: status === Image.Ready || (holdsCurrentIcon && status === Image.Loading)
 
         anchors.fill: parent
+        anchors.margins: plate.inset
         source: {
             if (root._rendererOverride !== "" || !root.appId)
                 return "";

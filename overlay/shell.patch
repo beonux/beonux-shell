@@ -1247,3 +1247,14 @@
 +    // Somebody else sees this screen, in a call or a recording.
 +    property bool screenShared: false
  }
+--- a/DCommon/Widgets/AppIconRenderer.qml
++++ b/DCommon/Widgets/AppIconRenderer.qml
+@@ -24,2 +24,3 @@
+     property real iconMargins: 0
++    property real iconInset: 0
+     property real fallbackLeftMargin: 0
+@@ -148,3 +149,3 @@
+         anchors.fill: parent
+-        anchors.margins: root.iconMargins
++        anchors.margins: root.iconMargins + root.iconInset
+     }

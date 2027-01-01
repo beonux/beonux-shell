@@ -3724,7 +3724,7 @@
   {
     "term": "Authentication",
     "context": "Authentication",
-    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1504, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
+    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1514, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
     "comment": "noun, polkit dialog title and settings section title",
     "tags": [
       "settings",
@@ -34181,7 +34181,7 @@
   {
     "term": "The window settings have an error",
     "context": "The window settings have an error",
-    "reference": "Services/NiriService.qml:258",
+    "reference": "Services/NiriService.qml:268",
     "comment": "",
     "tags": [
       "shell"
@@ -37862,7 +37862,7 @@
   {
     "term": "Window settings reloaded",
     "context": "Window settings reloaded",
-    "reference": "Services/NiriService.qml:877",
+    "reference": "Services/NiriService.qml:887",
     "comment": "",
     "tags": [
       "shell"

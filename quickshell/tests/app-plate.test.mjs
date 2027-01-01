@@ -1,0 +1,28 @@
+// Every app has the same width and height, also one that brings its own picture.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const pattern = read("Common/Paths.qml").match(/function needsPlate[\s\S]*?return \/(.*)\/\.test\(url\);/)[1];
+const needsPlate = url => new RegExp(pattern).test(url);
+
+test("only the picture of an app from elsewhere stands on a tile", () => {
+    for (const url of ["file:///var/lib/flatpak/exports/share/icons/hicolor/256x256/apps/com.google.Chrome.png", "file:///usr/share/pixmaps/old.png",
+        "file:///home/ada/.local/share/icons/hicolor/scalable/apps/a.svg", "file:///usr/share/icons/Adwaita/apps/scalable/a.svg"])
+        assert.equal(needsPlate(url), true, url);
+    for (const url of ["file:///usr/share/icons/beonux/scalable/apps/beonux-clock.svg", "file:///usr/share/icons/beonux-dark/scalable/apps/nvim.svg",
+        "file:///usr/share/icons/hicolor/scalable/mimetypes/text.svg", "file:///home/ada/Pictures/apps/me.png", "image://icon/firefox", ""])
+        assert.equal(needsPlate(url), false, url);
+});
+
+test("the tile is as in the apps of the image, and every list of apps has it", () => {
+    assert.match(read("Widgets/AppPlate.qml"), /0\.618034 \* 108 \/ 128/);
+    assert.match(read("Widgets/AppIconRenderer.qml"), /iconInset: plate\.inset[\s\S]*AppPlate \{[\s\S]*icon: root\.iconPath/);
+    assert.match(read("Widgets/AppIcon.qml"), /AppPlate \{[\s\S]*anchors\.margins: plate\.inset/);
+    assert.match(read("Modules/Dock/DockAppButton.qml"), /AppPlate \{[\s\S]*actualIconSize \* plate\.share/);
+});
+
+test("a screen that is plugged in later brings a new list of screens", () => {
+    assert.match(read("Services/NiriService.qml"), /target: Quickshell\s+enabled: CompositorService\.isNiri\s+function onScreensChanged\(\) \{\s+root\.fetchOutputs\(\);/);
+});

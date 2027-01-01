@@ -151,6 +151,16 @@ Singleton {
         generateNiriColorConfig();
     }
 
+    // A screen that is plugged in later has its maker, model and serial number only in a new list.
+    Connections {
+        target: Quickshell
+        enabled: CompositorService.isNiri
+
+        function onScreensChanged() {
+            root.fetchOutputs();
+        }
+    }
+
     Connections {
         target: Theme
         enabled: CompositorService.isNiri

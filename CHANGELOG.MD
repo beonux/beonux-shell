@@ -18,6 +18,8 @@
 - The system monitor names Beonux Shell and makiniri, and shows no red bar for the system that is always full, and neither does the control centre. Its system check no longer warns about parts that Beonux leaves out on purpose.
 - The list of keys speaks French on a French computer. A media key shows its name, and a long sentence takes two lines.
 - With two screens the dock stands on the main one: the built-in screen, or the one that you choose in System Settings. The bar is on both.
+- Every app has an icon of the same size. One from the store stands on the tile of Beonux.
+- A main screen that is plugged in later gets the dock.
 - The dock shows all windows of an app side by side. Hold its icon, or press the right button of the mouse.
 - Notepad keeps the words that you have not saved, also after a restart. It asks before it opens a text above 512 kB.
 

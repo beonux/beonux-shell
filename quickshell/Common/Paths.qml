@@ -102,6 +102,11 @@ Singleton {
         return Quickshell.iconPath(name, true);
     }
 
+    // Whether the picture of an app came from elsewhere than our themes. Only then it has another size than ours.
+    function needsPlate(url: string): bool {
+        return /^file:\/\/.*\/(icons\/(?!beonux)[^\/]+\/(.*\/)?apps\/([^\/]+\/)?|pixmaps\/)[^\/]+$/.test(url);
+    }
+
     function resolveIconPath(iconName: string): string {
         if (!iconName)
             return "";

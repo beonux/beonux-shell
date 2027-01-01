@@ -542,10 +542,18 @@ Item {
                 }
             }
 
+            Widgets.AppPlate {
+                id: plate
+                size: root.actualIconSize
+                icon: root.options.bareIcons ? "" : iconImg.source.toString()
+                visible: used && iconImg.visible
+                opacity: iconImg.opacity
+            }
+
             Image {
                 id: iconImg
 
-                readonly property real displaySize: appData && Paths.isDmsAppId(appData.appId) ? actualIconSize * 0.85 : actualIconSize
+                readonly property real displaySize: appData && Paths.isDmsAppId(appData.appId) ? actualIconSize * 0.85 : actualIconSize * plate.share
                 // A theme change swaps the file; the old picture stays up until the new one is decoded.
                 property bool drawn: false
 
