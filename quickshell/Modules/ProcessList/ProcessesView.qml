@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import "ProcessColumns.js" as ProcessColumns
+import "../../Services/ProcessSort.js" as ProcessSort
 
 Rectangle {
     id: root
@@ -22,7 +23,7 @@ Rectangle {
     readonly property var processFilterTypes: CacheData.processFilterTypes
     readonly property bool onlineOnly: ProcessListMetrics.onlineOnly
     readonly property bool filtered: searchText.length > 0 || processFilterTypes.length === 1 || onlineOnly
-    readonly property int processCount: filtered ? cachedProcesses.filter(p => p.memberOf === undefined).length : Math.max(DgopService.processCount, cachedProcesses.length)
+    readonly property int processCount: filtered ? cachedProcesses.filter(p => p.memberOf === undefined).length : Math.max(DgopService.processCount - DgopService.allProcesses.filter(ProcessSort.isKernelThread).length, cachedProcesses.length)
     readonly property string processCountText: processCount === 1 ? I18n.tr("%1 process", "process count, singular, %1 is 1").arg(1) : I18n.tr("%1 processes", "process count, plural, %1 is a number").arg(processCount)
     readonly property real rowHeight: ProcessListMetrics.rowHeight
     property bool active: visible
@@ -104,6 +105,9 @@ Rectangle {
                     "appName": ProcessListMetrics.appEntry(p)?.name ?? ""
                 }));
 
+        // Hundreds of names such as kworker/0:1 mean nothing to most people; "System" and a search still find them.
+        if (!filtered)
+            procs = procs.filter(p => !ProcessSort.isKernelThread(p));
         if (processFilterTypes.length === 1)
             procs = procs.filter(p => processFilterTypes.includes(p.username === UserInfoService.username ? "user" : "system"));
         if (onlineOnly)

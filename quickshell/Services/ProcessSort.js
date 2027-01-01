@@ -35,6 +35,11 @@ function rawValue(key, row) {
     return null;
 }
 
+// A thread of the kernel: PID 2 and its children. Nobody can end or pause one.
+function isKernelThread(row) {
+    return row?.pid === 2 || row?.ppid === 2;
+}
+
 // Absent values sort last in both directions; ties fall back to PID ascending.
 function compare(key, ascending) {
     return (a, b) => {

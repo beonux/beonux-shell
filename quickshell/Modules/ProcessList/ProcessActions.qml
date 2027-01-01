@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import qs.Common
 import qs.Services
+import "../../Services/ProcessSort.js" as ProcessSort
 
 Singleton {
     id: root
@@ -109,9 +110,7 @@ Singleton {
 
     // The root helper is a "dms" of another user; stopping it would hang sampling.
     function canPause(process) {
-        // Kernel threads (PID 2 and its children) ignore SIGSTOP.
-        const kernel = process?.pid === 2 || process?.ppid === 2;
-        return canEnd(process) && !kernel && (process?.status ?? "") !== "" && !isDms(process) && !treeSkipNames.includes(name(process));
+        return canEnd(process) && !ProcessSort.isKernelThread(process) && (process?.status ?? "") !== "" && !isDms(process) && !treeSkipNames.includes(name(process));
     }
 
     function canSetPriority(process) {
