@@ -86,7 +86,7 @@ BasePill {
                             return "mic";
                         }
                         size: Theme.iconSizeSmall
-                        color: PrivacyService.microphoneActive ? Theme.error : Theme.widgetIconColor
+                        color: PrivacyService.microphoneActive ? Theme.warning : Theme.widgetIconColor
                         filled: PrivacyService.microphoneActive
                         anchors.centerIn: parent
                     }
@@ -101,7 +101,7 @@ BasePill {
                     DIcon {
                         name: "camera_video"
                         size: Theme.iconSizeSmall
-                        color: PrivacyService.cameraActive ? Theme.error : Theme.widgetIconColor
+                        color: PrivacyService.cameraActive ? Theme.success : Theme.widgetIconColor
                         filled: PrivacyService.cameraActive
                         anchors.centerIn: parent
                     }
@@ -110,7 +110,7 @@ BasePill {
                         width: BarMetrics.indicatorDot
                         height: BarMetrics.indicatorDot
                         radius: Theme.cornerRadiusFull
-                        color: Theme.error
+                        color: Theme.success
                         anchors.right: parent.right
                         anchors.top: parent.top
                         anchors.rightMargin: -Theme.spacingXXS
@@ -155,7 +155,7 @@ BasePill {
                             return "mic";
                         }
                         size: Theme.iconSizeSmall
-                        color: PrivacyService.microphoneActive ? Theme.error : Theme.widgetIconColor
+                        color: PrivacyService.microphoneActive ? Theme.warning : Theme.widgetIconColor
                         filled: PrivacyService.microphoneActive
                         anchors.centerIn: parent
                     }
@@ -170,7 +170,7 @@ BasePill {
                     DIcon {
                         name: "camera_video"
                         size: Theme.iconSizeSmall
-                        color: PrivacyService.cameraActive ? Theme.error : Theme.widgetIconColor
+                        color: PrivacyService.cameraActive ? Theme.success : Theme.widgetIconColor
                         filled: PrivacyService.cameraActive
                         anchors.centerIn: parent
                     }
@@ -179,7 +179,7 @@ BasePill {
                         width: BarMetrics.indicatorDot
                         height: BarMetrics.indicatorDot
                         radius: Theme.cornerRadiusFull
-                        color: Theme.error
+                        color: Theme.success
                         anchors.right: parent.right
                         anchors.top: parent.top
                         anchors.rightMargin: -Theme.spacingXXS

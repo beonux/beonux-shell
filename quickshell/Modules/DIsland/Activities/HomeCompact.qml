@@ -491,7 +491,6 @@ Item {
 
         visible: active
         size: root.statusIconSize
-        color: Theme.error
         filled: true
     }
 
@@ -748,16 +747,19 @@ Item {
                         return muted ? "mic_off" : "mic";
                     }
                     active: PrivacyService.microphoneActive
+                    color: Theme.warning
                 }
 
                 PrivacyIcon {
                     name: "camera_video"
                     active: PrivacyService.cameraActive
+                    color: Theme.success
                 }
 
                 PrivacyIcon {
                     name: "screen_share"
                     active: PrivacyService.screensharingActive
+                    color: Theme.warning
                 }
             }
 
