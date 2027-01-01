@@ -21,3 +21,10 @@ func TestAPrivateCopyOfAFileStaysOutOfHistory(t *testing.T) {
 	require.NoError(t, m.CopyFileContents(t.Context(), path, "image/png"))
 	assert.Len(t, m.History(), 1)
 }
+
+func TestOnlyACopyThatAsksForItIsPrivate(t *testing.T) {
+	assert.True(t, isPrivate(asRequested(t.Context(), map[string]any{"private": true})))
+	for _, asked := range []map[string]any{nil, {}, {"private": false}} {
+		assert.False(t, isPrivate(asRequested(t.Context(), asked)))
+	}
+}
