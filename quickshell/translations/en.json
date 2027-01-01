@@ -218,7 +218,7 @@
   {
     "term": "%1 character",
     "context": "%1 character",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:996",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1010",
     "comment": "singular, notepad status bar character count, %1 is 1",
     "tags": [
       "shell"
@@ -227,7 +227,7 @@
   {
     "term": "%1 characters",
     "context": "%1 characters",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:996",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1010",
     "comment": "plural, notepad status bar character count, %1 is a count",
     "tags": [
       "shell"
@@ -650,7 +650,7 @@
   {
     "term": "%1 not available",
     "context": "%1 not available",
-    "reference": "Modals/ProcessListModal.qml:219, Modules/Settings/WallpaperFolderTab.qml:101, Modules/Settings/WallpaperFoldersTab.qml:546, Modules/Settings/WallpaperFoldersTab.qml:673, Modules/ControlCenter/Details/DiskUsageDetail.qml:49, Modules/ControlCenter/Widgets/DiskUsageTile.qml:29",
+    "reference": "Modals/ProcessListModal.qml:219, Modules/Settings/WallpaperFolderTab.qml:101, Modules/Settings/WallpaperFoldersTab.qml:546, Modules/Settings/WallpaperFoldersTab.qml:673, Modules/ControlCenter/Details/DiskUsageDetail.qml:50, Modules/ControlCenter/Widgets/DiskUsageTile.qml:30",
     "comment": "%1 is a folder name | %1 is a tool or environment variable name",
     "tags": [
       "settings",
@@ -1567,7 +1567,7 @@
   {
     "term": "Actions",
     "context": "Actions",
-    "reference": "Modals/DLauncherV2/LauncherContent.qml:390, Modules/Settings/WindowRulesTab.qml:647, Modules/Settings/WellbeingAlertsTab.qml:47, Modules/Settings/NotificationRuleEditorDialog.qml:231, Modules/DDash/Overview/DashEditControls.qml:185, Modules/Notifications/Center/NotificationKeyboardHints.qml:65",
+    "reference": "Modals/DLauncherV2/LauncherContent.qml:394, Modules/Settings/WindowRulesTab.qml:647, Modules/Settings/WellbeingAlertsTab.qml:47, Modules/Settings/NotificationRuleEditorDialog.qml:231, Modules/DDash/Overview/DashEditControls.qml:185, Modules/Notifications/Center/NotificationKeyboardHints.qml:65",
     "comment": "Dashboard page actions supplied by a plugin or built-in page | noun, launcher footer hint after the tab key, also section label",
     "tags": [
       "settings",
@@ -2387,7 +2387,7 @@
   {
     "term": "All",
     "context": "All",
-    "reference": "Modals/KeybindsContent.qml:639, Modals/KeybindsContent.qml:655, Services/AppSearchService.qml:854, Services/AppSearchService.qml:871, Modals/DLauncherV2/Controller.qml:1533, Modals/DLauncherV2/LauncherContent.qml:314, Modals/DLauncherV2/LauncherContent.qml:617, Modals/DLauncherV2/LauncherContent.qml:620, Modals/Clipboard/ClipboardContent.qml:32, Modals/DLauncherV2/Components/LauncherSearchField.qml:16, Modules/DDash/WallpaperTab.qml:250, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/Settings/LauncherTab.qml:46, Modules/Settings/PluginsHubHeader.qml:39, Modules/Settings/PluginBrowser.qml:347, Modules/Settings/WallpaperFoldersTab.qml:704, Modules/Settings/ThemeBrowser.qml:325, Modules/Settings/KeybindsTab.qml:65, Modules/Settings/BarWidgetOptions/RunningAppsOptions.qml:34, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:101, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:112, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:87, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:90, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:102, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:190, Modules/Notifications/Center/HistoryNotificationList.qml:99",
+    "reference": "Modals/KeybindsContent.qml:646, Modals/KeybindsContent.qml:662, Services/AppSearchService.qml:854, Services/AppSearchService.qml:871, Modals/DLauncherV2/Controller.qml:1533, Modals/DLauncherV2/LauncherContent.qml:314, Modals/DLauncherV2/LauncherContent.qml:621, Modals/DLauncherV2/LauncherContent.qml:624, Modals/Clipboard/ClipboardContent.qml:32, Modals/DLauncherV2/Components/LauncherSearchField.qml:16, Modules/DDash/WallpaperTab.qml:250, Modules/ProcessList/ProcessFilterChips.qml:9, Modules/Settings/LauncherTab.qml:46, Modules/Settings/PluginsHubHeader.qml:39, Modules/Settings/PluginBrowser.qml:347, Modules/Settings/WallpaperFoldersTab.qml:704, Modules/Settings/ThemeBrowser.qml:325, Modules/Settings/KeybindsTab.qml:65, Modules/Settings/BarWidgetOptions/RunningAppsOptions.qml:34, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:101, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:112, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:87, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:90, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:102, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:190, Modules/Notifications/Center/HistoryNotificationList.qml:99",
     "comment": "Running apps workspace filter: show apps from all workspaces | Tailscale filter: all devices | notification history filter | plugin browser category filter | wallpaper folder menu option | wallpaper folder used in both light and dark mode",
     "tags": [
       "settings",
@@ -3724,7 +3724,7 @@
   {
     "term": "Authentication",
     "context": "Authentication",
-    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1501, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
+    "reference": "Modals/PolkitAuthModal.qml:38, Common/SettingsTabs.qml:696, Services/NiriService.qml:1504, Modules/Settings/GreeterTab.qml:302, Modules/Settings/LockScreenTab.qml:610, Modules/Network/EnterpriseAuthForm.qml:283",
     "comment": "noun, polkit dialog title and settings section title",
     "tags": [
       "settings",
@@ -3961,7 +3961,7 @@
   {
     "term": "Auto saved",
     "context": "Auto saved",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1035",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1049",
     "comment": "",
     "tags": [
       "shell"
@@ -6969,7 +6969,7 @@
   {
     "term": "Click to run",
     "context": "Click to run",
-    "reference": "Modals/KeybindsContent.qml:138",
+    "reference": "Modals/KeybindsContent.qml:145",
     "comment": "cheatsheet action tooltip suffix",
     "tags": [
       "shell"
@@ -7463,7 +7463,7 @@
   {
     "term": "Columns",
     "context": "Columns",
-    "reference": "Modals/ProcessListModal.qml:338, Modules/DDash/DashRegistry.qml:182, Modules/ProcessList/ColumnPickerSheet.qml:22",
+    "reference": "Modals/ProcessListModal.qml:355, Modules/DDash/DashRegistry.qml:182, Modules/ProcessList/ColumnPickerSheet.qml:22",
     "comment": "number of columns in the wallpaper grid option",
     "tags": [
       "shell"
@@ -8206,7 +8206,7 @@
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Modals/QRGeneratorModal.qml:245, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2220, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1182, Modules/DDash/Overview/CalculatorCard.qml:137, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
+    "reference": "Modals/QRGeneratorModal.qml:245, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2220, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1196, Modules/DDash/Overview/CalculatorCard.qml:137, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
     "comment": "Copy to clipboard | screenshot markup, copies the annotated image to the clipboard",
     "tags": [
       "settings",
@@ -8306,7 +8306,7 @@
   {
     "term": "Copy path",
     "context": "Copy path",
-    "reference": "Modals/DLauncherV2/Controller.qml:2216, Modules/Settings/KeybindEditorDialog.qml:350, Modules/Notepad/NotepadTextEditor.qml:1272",
+    "reference": "Modals/DLauncherV2/Controller.qml:2216, Modules/Settings/KeybindEditorDialog.qml:350, Modules/Notepad/NotepadTextEditor.qml:1286",
     "comment": "",
     "tags": [
       "settings",
@@ -8942,7 +8942,7 @@
   {
     "term": "Cut",
     "context": "Cut",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1175",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1189",
     "comment": "verb, clipboard cut action",
     "tags": [
       "shell"
@@ -9537,7 +9537,7 @@
   {
     "term": "Delete",
     "context": "Delete",
-    "reference": "Modals/MuxModal.qml:456, Modals/Clipboard/ClipboardEntry.qml:200, Modals/Clipboard/ClipboardKeyboardHints.qml:63, Modals/Clipboard/ClipboardContextMenu.qml:52, Modules/Settings/Fcitx5StructItemRow.qml:67, Modules/Settings/ProfileDeleteConfirm.qml:15, Modules/Settings/NetworkVpnTab.qml:108, Modules/Settings/UsersTab.qml:167, Modules/Settings/KeybindRow.qml:92, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:154, Modules/Settings/WallpaperFoldersTab.qml:269, Modules/Settings/WallpaperFoldersTab.qml:271, Modules/Settings/PrinterTab.qml:515, Modules/Settings/PrinterTab.qml:520, Modules/Settings/PrinterTab.qml:740, Modules/Settings/PrinterTab.qml:745, Modules/Settings/DisplayConfigTab.qml:241, Modules/Settings/DesktopWidgetsTab.qml:173, Modules/Notepad/NotepadTextEditor.qml:1196, Modules/DDash/Overview/CalendarEventDetail.qml:199, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/Settings/DisplayConfig/OutputCard.qml:71, Modules/Settings/Widgets/SettingsSwatchGrid.qml:165, Modules/Settings/Widgets/SettingsDeleteButton.qml:14, Modules/Settings/Widgets/MaterialWallpaperPresets.qml:118, Modules/Settings/Widgets/SettingsKeyList.qml:62, Modules/ControlCenter/Details/VpnDetailContent.qml:63, Modules/ControlCenter/Details/VpnProfileDelegate.qml:131",
+    "reference": "Modals/MuxModal.qml:456, Modals/Clipboard/ClipboardEntry.qml:200, Modals/Clipboard/ClipboardKeyboardHints.qml:63, Modals/Clipboard/ClipboardContextMenu.qml:52, Modules/Settings/Fcitx5StructItemRow.qml:67, Modules/Settings/ProfileDeleteConfirm.qml:15, Modules/Settings/NetworkVpnTab.qml:108, Modules/Settings/UsersTab.qml:167, Modules/Settings/KeybindRow.qml:92, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:154, Modules/Settings/WallpaperFoldersTab.qml:269, Modules/Settings/WallpaperFoldersTab.qml:271, Modules/Settings/PrinterTab.qml:515, Modules/Settings/PrinterTab.qml:520, Modules/Settings/PrinterTab.qml:740, Modules/Settings/PrinterTab.qml:745, Modules/Settings/DisplayConfigTab.qml:241, Modules/Settings/DesktopWidgetsTab.qml:173, Modules/Notepad/NotepadTextEditor.qml:1210, Modules/DDash/Overview/CalendarEventDetail.qml:199, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/Settings/DisplayConfig/OutputCard.qml:71, Modules/Settings/Widgets/SettingsSwatchGrid.qml:165, Modules/Settings/Widgets/SettingsDeleteButton.qml:14, Modules/Settings/Widgets/MaterialWallpaperPresets.qml:118, Modules/Settings/Widgets/SettingsKeyList.qml:62, Modules/ControlCenter/Details/VpnDetailContent.qml:63, Modules/ControlCenter/Details/VpnProfileDelegate.qml:131",
     "comment": "verb, delete button and confirm action",
     "tags": [
       "settings",
@@ -10274,7 +10274,7 @@
   {
     "term": "Disk usage",
     "context": "Disk usage",
-    "reference": "Modules/ControlCenter/Details/DiskUsageDetail.qml:20, Modules/ControlCenter/Models/WidgetModel.qml:425, Modules/ControlCenter/Widgets/DiskUsageTile.qml:24, Modules/ControlCenter/Widgets/DiskUsageTile.qml:37",
+    "reference": "Modules/ControlCenter/Details/DiskUsageDetail.qml:21, Modules/ControlCenter/Models/WidgetModel.qml:425, Modules/ControlCenter/Widgets/DiskUsageTile.qml:25, Modules/ControlCenter/Widgets/DiskUsageTile.qml:38",
     "comment": "",
     "tags": [
       "shell"
@@ -10547,7 +10547,7 @@
   {
     "term": "Dock",
     "context": "Dock",
-    "reference": "Common/SettingsData.qml:2995, Common/SettingsTabs.qml:239, Services/ConfigProfileService.qml:59, Modals/Changelog/ChangelogContent.qml:64, Modules/Settings/LauncherTab.qml:89, Modules/Notepad/NotepadTextEditor.qml:956",
+    "reference": "Common/SettingsData.qml:2995, Common/SettingsTabs.qml:239, Services/ConfigProfileService.qml:59, Modals/Changelog/ChangelogContent.qml:64, Modules/Settings/LauncherTab.qml:89, Modules/Notepad/NotepadTextEditor.qml:970",
     "comment": "",
     "tags": [
       "settings",
@@ -10584,7 +10584,7 @@
   {
     "term": "Dock window",
     "context": "Dock window",
-    "reference": "Modals/KeybindsContent.qml:602, Modals/KeybindsModalWindow.qml:71",
+    "reference": "Modals/KeybindsContent.qml:609, Modals/KeybindsModalWindow.qml:71",
     "comment": "",
     "tags": [
       "shell"
@@ -11358,7 +11358,7 @@
   {
     "term": "Empty",
     "context": "Empty",
-    "reference": "DMSShell.qml:372, Services/BatteryService.qml:841, Modules/Notepad/NotepadTextEditor.qml:995",
+    "reference": "DMSShell.qml:372, Services/BatteryService.qml:841, Modules/Notepad/NotepadTextEditor.qml:1009",
     "comment": "battery status",
     "tags": [
       "shell"
@@ -13092,7 +13092,7 @@
   {
     "term": "File info",
     "context": "File info",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1082",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1096",
     "comment": "",
     "tags": [
       "shell"
@@ -13137,7 +13137,7 @@
   {
     "term": "Files",
     "context": "Files",
-    "reference": "Modals/DLauncherV2/Controller.qml:454, Modals/DLauncherV2/Controller.qml:1974, Modals/DLauncherV2/Controller.qml:1995, Modals/DLauncherV2/LauncherContent.qml:322, Modals/DLauncherV2/LauncherContent.qml:613, Modals/DLauncherV2/LauncherContent.qml:620, Modals/DLauncherV2/LauncherContent.qml:624, Modals/DLauncherV2/Components/LauncherSearchField.qml:24, Modules/Settings/LauncherTab.qml:48, Modules/Settings/LauncherTab.qml:669, Modules/DBar/Widgets/RunningApps.qml:228",
+    "reference": "Modals/DLauncherV2/Controller.qml:454, Modals/DLauncherV2/Controller.qml:1974, Modals/DLauncherV2/Controller.qml:1995, Modals/DLauncherV2/LauncherContent.qml:322, Modals/DLauncherV2/LauncherContent.qml:617, Modals/DLauncherV2/LauncherContent.qml:624, Modals/DLauncherV2/LauncherContent.qml:628, Modals/DLauncherV2/Components/LauncherSearchField.qml:24, Modules/Settings/LauncherTab.qml:48, Modules/Settings/LauncherTab.qml:669, Modules/DBar/Widgets/RunningApps.qml:228",
     "comment": "Placeholder running app label while editing the bar | launcher file search section title and filter option",
     "tags": [
       "settings",
@@ -13869,7 +13869,7 @@
   {
     "term": "Folders",
     "context": "Folders",
-    "reference": "Common/SettingsTabs.qml:53, Modals/DLauncherV2/Controller.qml:1985, Modals/DLauncherV2/Controller.qml:1995, Modals/DLauncherV2/LauncherContent.qml:615, Modals/DLauncherV2/LauncherContent.qml:620, Modals/DLauncherV2/LauncherContent.qml:627, Modules/Settings/LauncherTab.qml:680, Modules/Settings/WallpaperFoldersTab.qml:655",
+    "reference": "Common/SettingsTabs.qml:53, Modals/DLauncherV2/Controller.qml:1985, Modals/DLauncherV2/Controller.qml:1995, Modals/DLauncherV2/LauncherContent.qml:619, Modals/DLauncherV2/LauncherContent.qml:624, Modals/DLauncherV2/LauncherContent.qml:631, Modules/Settings/LauncherTab.qml:680, Modules/Settings/WallpaperFoldersTab.qml:655",
     "comment": "launcher file search section title and filter option | wallpaper folders card title | wallpaper folders settings tab hint",
     "tags": [
       "settings",
@@ -17627,7 +17627,7 @@
   {
     "term": "Key style",
     "context": "Key style",
-    "reference": "Modals/KeybindsContent.qml:762",
+    "reference": "Modals/KeybindsContent.qml:769",
     "comment": "modifier icon style toggle label",
     "tags": [
       "shell"
@@ -18474,7 +18474,7 @@
   {
     "term": "Line: %1",
     "context": "Line: %1",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1009",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1023",
     "comment": "singular, notepad status bar line count, %1 is 1",
     "tags": [
       "shell"
@@ -18492,7 +18492,7 @@
   {
     "term": "Lines: %1",
     "context": "Lines: %1",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1009",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1023",
     "comment": "plural, notepad status bar line count, %1 is a count",
     "tags": [
       "shell"
@@ -18564,7 +18564,7 @@
   {
     "term": "Linux",
     "context": "Linux",
-    "reference": "Modals/KeybindsContent.qml:774",
+    "reference": "Modals/KeybindsContent.qml:781",
     "comment": "keyboard keycap style name",
     "tags": [
       "shell"
@@ -18791,7 +18791,7 @@
   {
     "term": "Lock",
     "context": "Lock",
-    "reference": "Modals/ProcessListModal.qml:326, Services/SessionService.qml:731, Modules/Settings/PowerSleepTab.qml:214, Modules/Settings/PowerSleepTab.qml:434, Modules/ControlCenter/Models/WidgetModel.qml:245",
+    "reference": "Modals/ProcessListModal.qml:341, Services/SessionService.qml:731, Modules/Settings/PowerSleepTab.qml:214, Modules/Settings/PowerSleepTab.qml:434, Modules/ControlCenter/Models/WidgetModel.qml:245",
     "comment": "verb, power menu action that locks the screen",
     "tags": [
       "settings",
@@ -19178,7 +19178,7 @@
   {
     "term": "Mac",
     "context": "Mac",
-    "reference": "Modals/KeybindsContent.qml:774",
+    "reference": "Modals/KeybindsContent.qml:781",
     "comment": "keyboard keycap style name",
     "tags": [
       "shell"
@@ -20403,7 +20403,7 @@
   {
     "term": "Modified",
     "context": "Modified",
-    "reference": "Modals/DLauncherV2/LauncherContent.qml:656, Modals/DLauncherV2/LauncherContent.qml:663, Modals/DLauncherV2/LauncherContent.qml:669, Modules/DDash/WallpaperTab.qml:60, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:106, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1538, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1540",
+    "reference": "Modals/DLauncherV2/LauncherContent.qml:660, Modals/DLauncherV2/LauncherContent.qml:667, Modals/DLauncherV2/LauncherContent.qml:673, Modules/DDash/WallpaperTab.qml:60, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:106, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1538, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1540",
     "comment": "Modified",
     "tags": [
       "settings",
@@ -21013,7 +21013,7 @@
   {
     "term": "Name",
     "context": "Name",
-    "reference": "Modals/DLauncherV2/AppEditView.qml:182, Modals/DLauncherV2/LauncherContent.qml:654, Modals/DLauncherV2/LauncherContent.qml:663, Modals/DLauncherV2/LauncherContent.qml:668, Modules/DDash/WallpaperTab.qml:60, Modules/ProcessList/ProcessesView.qml:582, Modules/Settings/MediaPlayerTab.qml:192, Modules/Settings/PaletteInjectTab.qml:108, Modules/Settings/DockHubHeader.qml:97, Modules/Settings/DockHubHeader.qml:133, Modules/Settings/BarHubHeader.qml:153, Modules/Settings/BarHubHeader.qml:189, Modules/Settings/DesktopWidgetTab.qml:69, Modules/Settings/AutoStartTab.qml:465, Modules/Settings/PluginsHubHeader.qml:38, Modules/Settings/NetworkFirewallRuleTab.qml:107, Modules/Settings/SoftwareUpdatesTab.qml:552, Modules/Settings/PluginBrowser.qml:145, Modules/Settings/DisplayWidgetsTab.qml:137, Modules/Settings/PrinterTab.qml:377, Modules/Settings/DisplayConfigTab.qml:329, Modules/Settings/PluginsManageTab.qml:173, Modules/Settings/DesktopWidgetsTab.qml:141, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:165, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:72, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1509, Modules/Settings/Widgets/SettingsRenameDialog.qml:11",
+    "reference": "Modals/DLauncherV2/AppEditView.qml:182, Modals/DLauncherV2/LauncherContent.qml:658, Modals/DLauncherV2/LauncherContent.qml:667, Modals/DLauncherV2/LauncherContent.qml:672, Modules/DDash/WallpaperTab.qml:60, Modules/ProcessList/ProcessesView.qml:582, Modules/Settings/MediaPlayerTab.qml:192, Modules/Settings/PaletteInjectTab.qml:108, Modules/Settings/DockHubHeader.qml:97, Modules/Settings/DockHubHeader.qml:133, Modules/Settings/BarHubHeader.qml:153, Modules/Settings/BarHubHeader.qml:189, Modules/Settings/DesktopWidgetTab.qml:69, Modules/Settings/AutoStartTab.qml:465, Modules/Settings/PluginsHubHeader.qml:38, Modules/Settings/NetworkFirewallRuleTab.qml:107, Modules/Settings/SoftwareUpdatesTab.qml:552, Modules/Settings/PluginBrowser.qml:145, Modules/Settings/DisplayWidgetsTab.qml:137, Modules/Settings/PrinterTab.qml:377, Modules/Settings/DisplayConfigTab.qml:329, Modules/Settings/PluginsManageTab.qml:173, Modules/Settings/DesktopWidgetsTab.qml:141, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:165, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:72, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1509, Modules/Settings/Widgets/SettingsRenameDialog.qml:11",
     "comment": "bar system monitor widget label: the device name | plugin browser sort option",
     "tags": [
       "settings",
@@ -21187,7 +21187,7 @@
   {
     "term": "New",
     "context": "New",
-    "reference": "Modals/MuxModal.qml:536, Modules/Settings/PluginBrowser.qml:191, Modules/Settings/PluginBrowser.qml:245, Modules/Notepad/NotepadSettings.qml:258, Modules/Notepad/NotepadTextEditor.qml:913",
+    "reference": "Modals/MuxModal.qml:536, Modules/Settings/PluginBrowser.qml:191, Modules/Settings/PluginBrowser.qml:245, Modules/Notepad/NotepadSettings.qml:258, Modules/Notepad/NotepadTextEditor.qml:926",
     "comment": "adjective, shortcut or button that creates a new session or note | plugin browser shelf, recently published | plugin recommendation reason, recently published",
     "tags": [
       "settings",
@@ -21774,7 +21774,7 @@
   {
     "term": "No disk data",
     "context": "No disk data",
-    "reference": "Modules/ControlCenter/Widgets/DiskUsageTile.qml:25",
+    "reference": "Modules/ControlCenter/Widgets/DiskUsageTile.qml:26",
     "comment": "",
     "tags": [
       "shell"
@@ -21783,7 +21783,7 @@
   {
     "term": "No disk data available",
     "context": "No disk data available",
-    "reference": "Modules/ControlCenter/Details/DiskUsageDetail.qml:49, Modules/ControlCenter/Widgets/DiskUsageTile.qml:31",
+    "reference": "Modules/ControlCenter/Details/DiskUsageDetail.qml:50, Modules/ControlCenter/Widgets/DiskUsageTile.qml:32",
     "comment": "",
     "tags": [
       "shell"
@@ -22001,7 +22001,7 @@
   {
     "term": "No keybinds found",
     "context": "No keybinds found",
-    "reference": "Modals/KeybindsContent.qml:922, Modules/Settings/KeybindsTab.qml:534",
+    "reference": "Modals/KeybindsContent.qml:929, Modules/Settings/KeybindsTab.qml:534",
     "comment": "",
     "tags": [
       "settings",
@@ -22084,7 +22084,7 @@
   {
     "term": "No mount points found",
     "context": "No mount points found",
-    "reference": "Modules/ProcessList/DisksView.qml:158",
+    "reference": "Modules/ProcessList/DisksView.qml:159",
     "comment": "empty state in disk mounts list",
     "tags": [
       "shell"
@@ -22241,7 +22241,7 @@
   {
     "term": "No results found",
     "context": "No results found",
-    "reference": "Modals/KeybindsContent.qml:922, Modals/DLauncherV2/ResultsList.qml:1587, Modals/DLauncherV2/ResultsList.qml:1610, Modals/DLauncherV2/ResultsList.qml:1617, Modules/DDash/WallpaperTab.qml:956",
+    "reference": "Modals/KeybindsContent.qml:929, Modals/DLauncherV2/ResultsList.qml:1587, Modals/DLauncherV2/ResultsList.qml:1610, Modals/DLauncherV2/ResultsList.qml:1617, Modules/DDash/WallpaperTab.qml:956",
     "comment": "",
     "tags": [
       "shell"
@@ -23484,7 +23484,7 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:222, Modals/DLauncherV2/Controller.qml:2032, Modals/DLauncherV2/Controller.qml:2198, Modals/DLauncherV2/Controller.qml:2202, Modals/DLauncherV2/Controller.qml:2216, Modules/DIsland/IslandNotificationSource.qml:108, Modules/Notifications/NotificationCard.qml:536, Modules/Notepad/NotepadSettings.qml:254, Modules/Notepad/Notepad.qml:295, Modules/Notepad/NotepadTextEditor.qml:897, Modules/Notifications/Center/NotificationKeyboardHints.qml:57",
+    "reference": "Modals/DLauncherV2/LauncherContextMenu.qml:222, Modals/DLauncherV2/Controller.qml:2032, Modals/DLauncherV2/Controller.qml:2198, Modals/DLauncherV2/Controller.qml:2202, Modals/DLauncherV2/Controller.qml:2216, Modules/DIsland/IslandNotificationSource.qml:108, Modules/Notifications/NotificationCard.qml:536, Modules/Notepad/NotepadSettings.qml:254, Modules/Notepad/Notepad.qml:295, Modules/Notepad/NotepadTextEditor.qml:902, Modules/Notifications/Center/NotificationKeyboardHints.qml:57",
     "comment": "island notification face: default action button",
     "tags": [
       "shell"
@@ -23611,7 +23611,7 @@
   {
     "term": "Open as window",
     "context": "Open as window",
-    "reference": "Modals/KeybindsContent.qml:602, Modules/Notepad/NotepadTextEditor.qml:946",
+    "reference": "Modals/KeybindsContent.qml:609, Modules/Notepad/NotepadTextEditor.qml:960",
     "comment": "",
     "tags": [
       "shell"
@@ -24712,7 +24712,7 @@
   {
     "term": "Paste",
     "context": "Paste",
-    "reference": "Modals/DLauncherV2/Controller.qml:2221, Modals/Clipboard/ClipboardEntry.qml:152, Modals/Clipboard/ClipboardKeyboardHints.qml:36, Modals/Clipboard/ClipboardContextMenu.qml:59, Modules/Settings/ClipboardTab.qml:156, Modules/Notepad/NotepadTextEditor.qml:1189",
+    "reference": "Modals/DLauncherV2/Controller.qml:2221, Modals/Clipboard/ClipboardEntry.qml:152, Modals/Clipboard/ClipboardKeyboardHints.qml:36, Modals/Clipboard/ClipboardContextMenu.qml:59, Modules/Settings/ClipboardTab.qml:156, Modules/Notepad/NotepadTextEditor.qml:1203",
     "comment": "verb, clipboard entry action",
     "tags": [
       "settings",
@@ -26030,7 +26030,7 @@
   {
     "term": "Preview",
     "context": "Preview",
-    "reference": "Modals/Clipboard/ClipboardImagePreview.qml:106, Modules/Settings/NotificationsTab.qml:103, Modules/Notepad/NotepadSettings.qml:274, Modules/Notepad/NotepadTextEditor.qml:935",
+    "reference": "Modals/Clipboard/ClipboardImagePreview.qml:106, Modules/Settings/NotificationsTab.qml:103, Modules/Notepad/NotepadSettings.qml:274, Modules/Notepad/NotepadTextEditor.qml:949",
     "comment": "notepad keyboard shortcut hint | notepad toolbar button tooltip | noun, clipboard image preview window title",
     "tags": [
       "settings",
@@ -27113,7 +27113,7 @@
   {
     "term": "Redo",
     "context": "Redo",
-    "reference": "Modules/Markup/MarkupToolbar.qml:149, Modules/Notepad/NotepadTextEditor.qml:1070",
+    "reference": "Modules/Markup/MarkupToolbar.qml:149, Modules/Notepad/NotepadTextEditor.qml:1084",
     "comment": "screenshot markup, reapplies the last undone edit",
     "tags": [
       "shell"
@@ -27240,7 +27240,7 @@
   {
     "term": "Release",
     "context": "Release",
-    "reference": "Modals/KeybindsContent.qml:47, Modals/KeybindsContent.qml:96, Modules/Settings/KeybindRow.qml:28, Modules/Settings/KeybindRow.qml:62, Modules/Settings/KeybindEditorDialog.qml:508, Modules/Settings/KeybindEditorDialog.qml:553, Modules/Settings/KeybindEditorDialog.qml:1112",
+    "reference": "Modals/KeybindsContent.qml:52, Modals/KeybindsContent.qml:103, Modules/Settings/KeybindRow.qml:28, Modules/Settings/KeybindRow.qml:62, Modules/Settings/KeybindEditorDialog.qml:508, Modules/Settings/KeybindEditorDialog.qml:553, Modules/Settings/KeybindEditorDialog.qml:1112",
     "comment": "noun, hyprland bind flag toggle, trigger on key release",
     "tags": [
       "settings",
@@ -28292,7 +28292,7 @@
   {
     "term": "Root Filesystem",
     "context": "Root Filesystem",
-    "reference": "Modules/ProcessList/SystemView.qml:178, Modules/ControlCenter/Details/DiskUsageDetail.qml:72",
+    "reference": "Modules/ProcessList/SystemView.qml:178, Modules/ControlCenter/Details/DiskUsageDetail.qml:75",
     "comment": "the filesystem mounted at /",
     "tags": [
       "shell"
@@ -28759,7 +28759,7 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:331, Modals/Clipboard/ClipboardEditor.qml:301, Modals/Clipboard/ClipboardEditor.qml:308, Modals/Clipboard/ClipboardEditor.qml:320, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:744, Modules/Notepad/NotepadTextEditor.qml:880, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:250, Modules/Settings/BarWidgetOptions/ClockOptions.qml:266, Modules/Settings/BarWidgetOptions/ClockOptions.qml:267, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
+    "reference": "Modals/QRGeneratorModal.qml:232, Modals/GlobalShortcutsModal.qml:145, Modals/DLauncherV2/AppEditView.qml:331, Modals/Clipboard/ClipboardEditor.qml:301, Modals/Clipboard/ClipboardEditor.qml:308, Modals/Clipboard/ClipboardEditor.qml:320, Modules/Settings/WindowRuleEditorDialog.qml:900, Modules/Settings/NetworkConnectionTab.qml:411, Modules/Settings/DockHubHeader.qml:115, Modules/Settings/BarHubHeader.qml:171, Modules/Settings/KeybindEditorDialog.qml:346, Modules/Settings/KeybindEditorDialog.qml:460, Modules/Settings/KeybindEditorDialog.qml:722, Modules/Settings/ProfileEditTab.qml:367, Modules/Settings/NetworkHotspotTab.qml:385, Modules/Settings/NetworkFirewallRuleTab.qml:194, Modules/Settings/NotificationRuleEditorDialog.qml:114, Modules/Settings/DisplayConfigTab.qml:288, Modules/Markup/MarkupOverlay.qml:575, Modules/ColorPicker/ColorPickerContent.qml:439, Modules/Notepad/NotepadSettings.qml:250, Modules/Notepad/Notepad.qml:744, Modules/Notepad/NotepadTextEditor.qml:884, Modules/DDash/Overview/CalendarOverviewCard.qml:1029, Modules/DDash/Overview/CalendarEventEditor.qml:250, Modules/Settings/BarWidgetOptions/ClockOptions.qml:266, Modules/Settings/BarWidgetOptions/ClockOptions.qml:267, Modules/Settings/Widgets/SettingsShortcutDialog.qml:16, Modules/Settings/Widgets/SettingsRenameDialog.qml:84, Modules/Settings/Widgets/SettingsKeyListDialog.qml:17",
     "comment": "save hotspot configuration action | screenshot markup, saves the annotated image to a file",
     "tags": [
       "settings",
@@ -28888,7 +28888,7 @@
   {
     "term": "Saved",
     "context": "notepad status, file has no unsaved changes",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1036",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1050",
     "comment": "",
     "tags": [
       "shell"
@@ -28972,7 +28972,7 @@
   {
     "term": "Saving...",
     "context": "Saving...",
-    "reference": "Modules/Settings/NetworkHotspotTab.qml:385, Modules/Notepad/NotepadTextEditor.qml:1033, Modules/DDash/Overview/CalendarEventEditor.qml:250",
+    "reference": "Modules/Settings/NetworkHotspotTab.qml:385, Modules/Notepad/NotepadTextEditor.qml:1047, Modules/DDash/Overview/CalendarEventEditor.qml:250",
     "comment": "hotspot configuration saving status",
     "tags": [
       "settings",
@@ -29074,7 +29074,7 @@
   {
     "term": "Score",
     "context": "Score",
-    "reference": "Modals/DLauncherV2/LauncherContent.qml:652, Modals/DLauncherV2/LauncherContent.qml:660, Modals/DLauncherV2/LauncherContent.qml:663, Modals/DLauncherV2/LauncherContent.qml:667",
+    "reference": "Modals/DLauncherV2/LauncherContent.qml:656, Modals/DLauncherV2/LauncherContent.qml:664, Modals/DLauncherV2/LauncherContent.qml:667, Modals/DLauncherV2/LauncherContent.qml:671",
     "comment": "noun, launcher file search sort option, match relevance",
     "tags": [
       "shell"
@@ -29311,7 +29311,7 @@
   {
     "term": "Search",
     "context": "Search",
-    "reference": "Modals/KeybindsContent.qml:580, Modals/DLauncherV2/LauncherContent.qml:417, Modals/Clipboard/ClipboardContent.qml:238, Modules/DDash/WallpaperTab.qml:1092, Modules/DDash/WallpaperTab.qml:1105, Modules/ProcessList/ProcessListPopout.qml:275, Modules/Settings/Fcitx5Tab.qml:351, Modules/Notepad/NotepadSettings.qml:262, Modules/Notepad/NotepadTextEditor.qml:925",
+    "reference": "Modals/KeybindsContent.qml:587, Modals/DLauncherV2/LauncherContent.qml:421, Modals/Clipboard/ClipboardContent.qml:238, Modules/DDash/WallpaperTab.qml:1092, Modules/DDash/WallpaperTab.qml:1105, Modules/ProcessList/ProcessListPopout.qml:275, Modules/Settings/Fcitx5Tab.qml:351, Modules/Notepad/NotepadSettings.qml:262, Modules/Notepad/NotepadTextEditor.qml:939",
     "comment": "search field placeholder",
     "tags": [
       "settings",
@@ -29393,7 +29393,7 @@
   {
     "term": "Search processes...",
     "context": "Search processes...",
-    "reference": "Modals/ProcessListModal.qml:295",
+    "reference": "Modals/ProcessListModal.qml:301",
     "comment": "process search placeholder",
     "tags": [
       "shell"
@@ -29688,7 +29688,7 @@
   {
     "term": "Select All",
     "context": "Select All",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1206",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1220",
     "comment": "",
     "tags": [
       "shell"
@@ -30217,7 +30217,7 @@
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Services/SystemUpdateService.qml:232, Services/SystemUpdateService.qml:437, Services/AppSearchService.qml:498, Services/AppSearchService.qml:523, Services/AppSearchService.qml:805, Modals/Settings/SettingsModal.qml:244, Modals/DLauncherV2/Controller.qml:433, Modals/Clipboard/ClipboardActions.qml:50, Modules/DDash/WeatherTab.qml:32, Modules/DDash/WeatherTab.qml:361, Modules/DDash/WallpaperTab.qml:226, Modules/DDash/DDashPopout.qml:723, Modules/DDash/DashRegistry.qml:254, Modules/DDash/WellbeingTab.qml:23, Modules/Settings/NetworkTailscaleTab.qml:367, Modules/Settings/ThemeSurfacesTab.qml:463, Modules/Settings/PluginSettingsPage.qml:249, Modules/Settings/PluginsHubHeader.qml:837, Modules/Settings/DockWidgetsTab.qml:231, Modules/OSD/OsdDetailSheet.qml:61, Modules/Notepad/NotepadTextEditor.qml:965, Modules/Dock/DockEditChrome.qml:65, Modules/Dock/DockTrashContextMenu.qml:43, Modules/ControlCenter/Details/VpnDetailContent.qml:136, Modules/ControlCenter/Models/WidgetModel.qml:236, Modules/ControlCenter/Widgets/CcSettingsButton.qml:15, Modules/DBar/Popouts/BatteryPopoutContent.qml:451, Modules/DBar/Popouts/BatteryHero.qml:125, Modules/Notifications/Center/NotificationShortcutSlot.qml:50, Modules/Notifications/Center/NotificationShortcutSheet.qml:88",
+    "reference": "Services/SystemUpdateService.qml:232, Services/SystemUpdateService.qml:437, Services/AppSearchService.qml:498, Services/AppSearchService.qml:523, Services/AppSearchService.qml:805, Modals/Settings/SettingsModal.qml:244, Modals/DLauncherV2/Controller.qml:433, Modals/Clipboard/ClipboardActions.qml:50, Modules/DDash/WeatherTab.qml:32, Modules/DDash/WeatherTab.qml:361, Modules/DDash/WallpaperTab.qml:226, Modules/DDash/DDashPopout.qml:723, Modules/DDash/DashRegistry.qml:254, Modules/DDash/WellbeingTab.qml:23, Modules/Settings/NetworkTailscaleTab.qml:367, Modules/Settings/ThemeSurfacesTab.qml:463, Modules/Settings/PluginSettingsPage.qml:249, Modules/Settings/PluginsHubHeader.qml:837, Modules/Settings/DockWidgetsTab.qml:231, Modules/OSD/OsdDetailSheet.qml:61, Modules/Notepad/NotepadTextEditor.qml:979, Modules/Dock/DockEditChrome.qml:65, Modules/Dock/DockTrashContextMenu.qml:43, Modules/ControlCenter/Details/VpnDetailContent.qml:136, Modules/ControlCenter/Models/WidgetModel.qml:236, Modules/ControlCenter/Widgets/CcSettingsButton.qml:15, Modules/DBar/Popouts/BatteryPopoutContent.qml:451, Modules/DBar/Popouts/BatteryHero.qml:125, Modules/Notifications/Center/NotificationShortcutSlot.qml:50, Modules/Notifications/Center/NotificationShortcutSheet.qml:88",
     "comment": "battery popout button that opens the battery settings page | settings window title | wallpaper folder menu option",
     "tags": [
       "settings",
@@ -31497,7 +31497,7 @@
   {
     "term": "Size",
     "context": "Size",
-    "reference": "Modals/DLauncherV2/LauncherContent.qml:658, Modals/DLauncherV2/LauncherContent.qml:663, Modals/DLauncherV2/LauncherContent.qml:670, Modules/DDash/WallpaperTab.qml:60, Modules/Settings/WindowRuleEditorDialog.qml:1731, Modules/Settings/DBarAppearanceTab.qml:395, Modules/Settings/LauncherTab.qml:188, Modules/Settings/DDotTab.qml:61, Modules/Settings/ClipboardTab.qml:474, Modules/Settings/DockWidgetsTab.qml:215, Modules/Settings/ThemeCursorTab.qml:137, Modules/Settings/CompositorLayoutTab.qml:241, Modules/Settings/CompositorLayoutTab.qml:351, Modules/Settings/CompositorLayoutTab.qml:1100, Modules/Settings/CompositorLayoutTab.qml:1115, Modules/Settings/CompositorLayoutTab.qml:1315, Modules/Settings/CompositorLayoutTab.qml:1592, Modules/Settings/Fcitx5FontControls.qml:79, Modules/Settings/DockAppearanceTab.qml:66, Modules/Settings/BarWidgetOptions/MusicOptions.qml:37, Modules/Settings/BarWidgetOptions/FocusedWindowOptions.qml:43, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:102, Modules/Settings/Widgets/IslandHomeCard.qml:160",
+    "reference": "Modals/DLauncherV2/LauncherContent.qml:662, Modals/DLauncherV2/LauncherContent.qml:667, Modals/DLauncherV2/LauncherContent.qml:674, Modules/DDash/WallpaperTab.qml:60, Modules/Settings/WindowRuleEditorDialog.qml:1731, Modules/Settings/DBarAppearanceTab.qml:395, Modules/Settings/LauncherTab.qml:188, Modules/Settings/DDotTab.qml:61, Modules/Settings/ClipboardTab.qml:474, Modules/Settings/DockWidgetsTab.qml:215, Modules/Settings/ThemeCursorTab.qml:137, Modules/Settings/CompositorLayoutTab.qml:241, Modules/Settings/CompositorLayoutTab.qml:351, Modules/Settings/CompositorLayoutTab.qml:1100, Modules/Settings/CompositorLayoutTab.qml:1115, Modules/Settings/CompositorLayoutTab.qml:1315, Modules/Settings/CompositorLayoutTab.qml:1592, Modules/Settings/Fcitx5FontControls.qml:79, Modules/Settings/DockAppearanceTab.qml:66, Modules/Settings/BarWidgetOptions/MusicOptions.qml:37, Modules/Settings/BarWidgetOptions/FocusedWindowOptions.qml:43, Modules/Settings/DisplayConfig/ICCProfileInfoModal.qml:102, Modules/Settings/Widgets/IslandHomeCard.qml:160",
     "comment": "Size | font size",
     "tags": [
       "settings",
@@ -33410,7 +33410,7 @@
   {
     "term": "Tab",
     "context": "keyboard tab key name",
-    "reference": "Modals/DLauncherV2/ActionPanel.qml:201, Modals/DLauncherV2/LauncherContent.qml:390",
+    "reference": "Modals/DLauncherV2/ActionPanel.qml:201, Modals/DLauncherV2/LauncherContent.qml:394",
     "comment": "",
     "tags": [
       "shell"
@@ -35392,7 +35392,7 @@
   {
     "term": "Try a different search",
     "context": "Try a different search",
-    "reference": "Modals/MuxModal.qml:508, Modals/KeybindsContent.qml:930",
+    "reference": "Modals/MuxModal.qml:508, Modals/KeybindsContent.qml:937",
     "comment": "",
     "tags": [
       "shell"
@@ -35611,7 +35611,7 @@
   {
     "term": "Undo",
     "context": "Undo",
-    "reference": "Modules/Settings/PluginsHubHeader.qml:500, Modules/Markup/MarkupToolbar.qml:140, Modules/Notepad/NotepadTextEditor.qml:1060, Modules/Settings/Widgets/SettingsWallpaperThumb.qml:359, Modules/ControlCenter/Components/CcDockedEditPanel.qml:518, Modules/ControlCenter/Components/CcEditMenuButton.qml:63",
+    "reference": "Modules/Settings/PluginsHubHeader.qml:500, Modules/Markup/MarkupToolbar.qml:140, Modules/Notepad/NotepadTextEditor.qml:1074, Modules/Settings/Widgets/SettingsWallpaperThumb.qml:359, Modules/ControlCenter/Components/CcDockedEditPanel.qml:518, Modules/ControlCenter/Components/CcEditMenuButton.qml:63",
     "comment": "reinstall the plugin that was just uninstalled | revert last wallpaper position change | screenshot markup, reverts the last edit",
     "tags": [
       "settings",
@@ -35843,7 +35843,7 @@
   {
     "term": "Unlock",
     "context": "Unlock",
-    "reference": "Modals/ProcessListModal.qml:326, Modules/Settings/NetworkFirewallTab.qml:226, Modules/Lock/Widgets/LockAuthWidget.qml:1195",
+    "reference": "Modals/ProcessListModal.qml:341, Modules/Settings/NetworkFirewallTab.qml:226, Modules/Lock/Widgets/LockAuthWidget.qml:1195",
     "comment": "reveal firewall rules after entering a password | verb, lock screen submit button",
     "tags": [
       "settings",
@@ -35918,7 +35918,7 @@
   {
     "term": "Unsaved changes",
     "context": "Unsaved changes",
-    "reference": "Modules/Settings/ProfileEditTab.qml:173, Modules/Settings/ProfileEditTab.qml:310, Modules/Notepad/Notepad.qml:742, Modules/Notepad/NotepadTextEditor.qml:1036",
+    "reference": "Modules/Settings/ProfileEditTab.qml:173, Modules/Settings/ProfileEditTab.qml:310, Modules/Notepad/Notepad.qml:742, Modules/Notepad/NotepadTextEditor.qml:1050",
     "comment": "",
     "tags": [
       "settings",
@@ -37862,7 +37862,7 @@
   {
     "term": "Window settings reloaded",
     "context": "Window settings reloaded",
-    "reference": "Services/NiriService.qml:874",
+    "reference": "Services/NiriService.qml:877",
     "comment": "",
     "tags": [
       "shell"
@@ -38736,7 +38736,7 @@
   {
     "term": "ext",
     "context": "ext",
-    "reference": "Modals/DLauncherV2/LauncherContent.qml:683",
+    "reference": "Modals/DLauncherV2/LauncherContent.qml:687",
     "comment": "launcher file search placeholder, short for file extension",
     "tags": [
       "shell"
@@ -38872,7 +38872,7 @@
   {
     "term": "nav",
     "context": "nav",
-    "reference": "Modals/DLauncherV2/LauncherContent.qml:383",
+    "reference": "Modals/DLauncherV2/LauncherContent.qml:386",
     "comment": "launcher footer hint after arrow keys, short for navigate",
     "tags": [
       "shell"

@@ -766,8 +766,11 @@ Singleton {
             windows = updatedWindows;
     }
 
+    // makiniri answers every change with the whole list, so a new window is one that was not on it before.
     function handleWindowsChanged(data) {
+        const known = windows.map(w => w.id);
         windows = sortWindowsByLayout(data.windows);
+        data.windows.filter(w => !known.includes(w.id)).forEach(w => windowOpened(w.id));
     }
 
     function handleWindowClosed(data) {
