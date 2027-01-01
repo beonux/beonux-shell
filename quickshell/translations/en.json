@@ -218,7 +218,7 @@
   {
     "term": "%1 character",
     "context": "%1 character",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:994",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:996",
     "comment": "singular, notepad status bar character count, %1 is 1",
     "tags": [
       "shell"
@@ -227,7 +227,7 @@
   {
     "term": "%1 characters",
     "context": "%1 characters",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:994",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:996",
     "comment": "plural, notepad status bar character count, %1 is a count",
     "tags": [
       "shell"
@@ -669,7 +669,7 @@
   {
     "term": "%1 not available or disabled - cannot apply %2 colors",
     "context": "%1 not available or disabled - cannot apply %2 colors",
-    "reference": "Common/Theme.qml:2293, Common/Theme.qml:2316",
+    "reference": "Common/Theme.qml:2290, Common/Theme.qml:2313",
     "comment": "error toast, %1 is matugen, %2 is GTK or Qt",
     "tags": [
       "shell"
@@ -678,7 +678,7 @@
   {
     "term": "%1 not found",
     "context": "%1 not found",
-    "reference": "Common/Theme.qml:1563, Services/KeybindsService.qml:671, Modules/Settings/PluginBrowser.qml:1738, Modules/Settings/KeybindsTab.qml:462, Modules/Settings/Widgets/IncludeSetupBanner.qml:14, Modules/Settings/Widgets/ConfigInclude.qml:67",
+    "reference": "Common/Theme.qml:1560, Services/KeybindsService.qml:671, Modules/Settings/PluginBrowser.qml:1738, Modules/Settings/KeybindsTab.qml:462, Modules/Settings/Widgets/IncludeSetupBanner.qml:14, Modules/Settings/Widgets/ConfigInclude.qml:67",
     "comment": "missing program, %1 is a program name | plugin dependency missing, %1 is a program name",
     "tags": [
       "settings",
@@ -796,7 +796,7 @@
   {
     "term": "%1 process",
     "context": "%1 process",
-    "reference": "Modules/ProcessList/ProcessesView.qml:26",
+    "reference": "Modules/ProcessList/ProcessesView.qml:27",
     "comment": "process count, singular, %1 is 1",
     "tags": [
       "shell"
@@ -805,7 +805,7 @@
   {
     "term": "%1 processes",
     "context": "%1 processes",
-    "reference": "Modules/ProcessList/ProcessesView.qml:26, Modules/ProcessList/ProcessDetailStrip.qml:378",
+    "reference": "Modules/ProcessList/ProcessesView.qml:27, Modules/ProcessList/ProcessDetailStrip.qml:378",
     "comment": "process count, plural, %1 is a number",
     "tags": [
       "shell"
@@ -3479,7 +3479,7 @@
   {
     "term": "Ascending",
     "context": "Ascending",
-    "reference": "Modules/DDash/WallpaperTab.qml:1026, Modules/DDash/WallpaperTab.qml:1050, Modules/ProcessList/ProcessesView.qml:150, Modules/Settings/PluginsHubHeader.qml:620, Modules/Settings/PluginsHubHeader.qml:634",
+    "reference": "Modules/DDash/WallpaperTab.qml:1026, Modules/DDash/WallpaperTab.qml:1050, Modules/ProcessList/ProcessesView.qml:154, Modules/Settings/PluginsHubHeader.qml:620, Modules/Settings/PluginsHubHeader.qml:634",
     "comment": "sort direction, smallest value first",
     "tags": [
       "settings",
@@ -3961,7 +3961,7 @@
   {
     "term": "Auto saved",
     "context": "Auto saved",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1033",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1035",
     "comment": "",
     "tags": [
       "shell"
@@ -4418,7 +4418,7 @@
   {
     "term": "Balanced",
     "context": "Balanced",
-    "reference": "Common/Theme.qml:1874, Modules/ProcessList/SystemView.qml:101, Modules/Settings/WellbeingBreaksTab.qml:14, Modules/Settings/MotionTab.qml:126, Modules/Settings/Widgets/IslandMotionCard.qml:28",
+    "reference": "Common/Theme.qml:1871, Modules/ProcessList/SystemView.qml:101, Modules/Settings/WellbeingBreaksTab.qml:14, Modules/Settings/MotionTab.qml:126, Modules/Settings/Widgets/IslandMotionCard.qml:28",
     "comment": "power profile option",
     "tags": [
       "settings",
@@ -8206,7 +8206,7 @@
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Modals/QRGeneratorModal.qml:245, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2220, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1180, Modules/DDash/Overview/CalculatorCard.qml:137, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
+    "reference": "Modals/QRGeneratorModal.qml:245, Modules/Toast.qml:250, Modals/DLauncherV2/Controller.qml:2220, Modals/Clipboard/ClipboardEntry.qml:142, Modals/Clipboard/ClipboardKeyboardHints.qml:46, Modals/Clipboard/ClipboardContextMenu.qml:25, Modules/ProcessList/DriveCard.qml:306, Modules/Settings/NetworkTailscaleTab.qml:149, Modules/Settings/NetworkTailscaleTab.qml:159, Modules/Settings/NetworkTailscaleTab.qml:203, Modules/Settings/NetworkTailscaleTab.qml:204, Modules/Settings/DesktopWidgetTab.qml:166, Modules/Settings/ClipboardTab.qml:156, Modules/Markup/MarkupOverlay.qml:567, Modules/ColorPicker/ColorPickerContent.qml:251, Modules/ColorPicker/ColorPickerContent.qml:325, Modules/ColorPicker/ColorPickerContent.qml:338, Modules/Notifications/NotificationActions.qml:26, Modules/Notepad/NotepadTextEditor.qml:1182, Modules/DDash/Overview/CalculatorCard.qml:137, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:246, Modules/ControlCenter/BuiltinPlugins/TailscaleWidget.qml:275",
     "comment": "Copy to clipboard | screenshot markup, copies the annotated image to the clipboard",
     "tags": [
       "settings",
@@ -8306,7 +8306,7 @@
   {
     "term": "Copy path",
     "context": "Copy path",
-    "reference": "Modals/DLauncherV2/Controller.qml:2216, Modules/Settings/KeybindEditorDialog.qml:350, Modules/Notepad/NotepadTextEditor.qml:1270",
+    "reference": "Modals/DLauncherV2/Controller.qml:2216, Modules/Settings/KeybindEditorDialog.qml:350, Modules/Notepad/NotepadTextEditor.qml:1272",
     "comment": "",
     "tags": [
       "settings",
@@ -8942,7 +8942,7 @@
   {
     "term": "Cut",
     "context": "Cut",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1173",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1175",
     "comment": "verb, clipboard cut action",
     "tags": [
       "shell"
@@ -9437,7 +9437,7 @@
   {
     "term": "Default",
     "context": "Default",
-    "reference": "Common/Theme.qml:1289, Services/ConfigProfileService.qml:475, Modules/DDash/DashRegistry.qml:281, Modules/Settings/WindowRuleEditorDialog.qml:68, Modules/Settings/WindowRuleEditorDialog.qml:72, Modules/Settings/WindowRuleEditorDialog.qml:322, Modules/Settings/WindowRuleEditorDialog.qml:775, Modules/Settings/DBarAppearanceTab.qml:184, Modules/Settings/DBarAppearanceTab.qml:865, Modules/Settings/ProfileInspectTab.qml:54, Modules/Settings/MouseTouchpadTab.qml:133, Modules/Settings/MouseTouchpadTab.qml:157, Modules/Settings/MouseTouchpadTab.qml:265, Modules/Settings/MouseTouchpadTab.qml:289, Modules/Settings/MouseTouchpadTab.qml:307, Modules/Settings/MouseTouchpadTab.qml:369, Modules/Settings/MouseTouchpadTab.qml:371, Modules/Settings/DDotTab.qml:127, Modules/Settings/DDotTab.qml:267, Modules/Settings/Fcitx5Tab.qml:274, Modules/Settings/NotificationRulesTab.qml:66, Modules/Settings/NotificationRulesTab.qml:89, Modules/Settings/NetworkFirewallTab.qml:86, Modules/Settings/WallpaperFoldersTab.qml:962, Modules/Settings/WallpaperColorsTab.qml:729, Modules/Settings/WorkspaceAppearanceCard.qml:46, Modules/Settings/CompositorLayoutTab.qml:304, Modules/Settings/CompositorLayoutTab.qml:1187, Modules/Settings/DesktopWidgetSettings/ClockSettings.qml:39, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:343, Modules/Settings/NetworkConnection/ConnectionEthernetSection.qml:41, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:74, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:228, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:231, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:71, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:83, Modules/Settings/NetworkConnection/ConnectionClonedMacRows.qml:34, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:60, Modules/Settings/BarWidgetOptions/ClockOptions.qml:162, Modules/Settings/BarWidgetOptions/LauncherButtonOptions.qml:77, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:178, Modules/Settings/DisplayConfig/OutputCard.qml:314, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:125, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1562, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:64, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:66, Modules/Settings/Widgets/SurfaceColorRow.qml:10, Modules/Settings/Widgets/IslandAppearanceCard.qml:17, Modules/Settings/Widgets/SettingsColorPicker.qml:31, Modules/Settings/Widgets/WidgetTextStyleRow.qml:8, Modules/Settings/Widgets/WidgetBackgroundRow.qml:10, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:264",
+    "reference": "Common/Theme.qml:1286, Services/ConfigProfileService.qml:475, Modules/DDash/DashRegistry.qml:281, Modules/Settings/WindowRuleEditorDialog.qml:68, Modules/Settings/WindowRuleEditorDialog.qml:72, Modules/Settings/WindowRuleEditorDialog.qml:322, Modules/Settings/WindowRuleEditorDialog.qml:775, Modules/Settings/DBarAppearanceTab.qml:184, Modules/Settings/DBarAppearanceTab.qml:865, Modules/Settings/ProfileInspectTab.qml:54, Modules/Settings/MouseTouchpadTab.qml:133, Modules/Settings/MouseTouchpadTab.qml:157, Modules/Settings/MouseTouchpadTab.qml:265, Modules/Settings/MouseTouchpadTab.qml:289, Modules/Settings/MouseTouchpadTab.qml:307, Modules/Settings/MouseTouchpadTab.qml:369, Modules/Settings/MouseTouchpadTab.qml:371, Modules/Settings/DDotTab.qml:127, Modules/Settings/DDotTab.qml:267, Modules/Settings/Fcitx5Tab.qml:274, Modules/Settings/NotificationRulesTab.qml:66, Modules/Settings/NotificationRulesTab.qml:89, Modules/Settings/NetworkFirewallTab.qml:86, Modules/Settings/WallpaperFoldersTab.qml:962, Modules/Settings/WallpaperColorsTab.qml:729, Modules/Settings/WorkspaceAppearanceCard.qml:46, Modules/Settings/CompositorLayoutTab.qml:304, Modules/Settings/CompositorLayoutTab.qml:1187, Modules/Settings/DesktopWidgetSettings/ClockSettings.qml:39, Modules/Settings/NetworkConnection/ConnectionWireGuardSection.qml:343, Modules/Settings/NetworkConnection/ConnectionEthernetSection.qml:41, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:74, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:228, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:231, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:71, Modules/Settings/NetworkConnection/ConnectionIpSection.qml:83, Modules/Settings/NetworkConnection/ConnectionClonedMacRows.qml:34, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:60, Modules/Settings/BarWidgetOptions/ClockOptions.qml:162, Modules/Settings/BarWidgetOptions/LauncherButtonOptions.qml:77, Modules/Settings/BarWidgetOptions/AppsDockOptions.qml:178, Modules/Settings/DisplayConfig/OutputCard.qml:314, Modules/Settings/DisplayConfig/HyprlandOutputSettings.qml:125, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1562, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:64, Modules/Settings/DisplayConfig/NiriOutputSettings.qml:66, Modules/Settings/Widgets/SurfaceColorRow.qml:10, Modules/Settings/Widgets/IslandAppearanceCard.qml:17, Modules/Settings/Widgets/SettingsColorPicker.qml:31, Modules/Settings/Widgets/WidgetTextStyleRow.qml:8, Modules/Settings/Widgets/WidgetBackgroundRow.qml:10, Modules/ControlCenter/Components/WidgetConfigOverlay.qml:264",
     "comment": "Default | island settings: default surface tone | name of the first config profile | notification rule action option | notification rule urgency option | surface color option | widget background color option | widget style option | workspace color option",
     "tags": [
       "settings",
@@ -9537,7 +9537,7 @@
   {
     "term": "Delete",
     "context": "Delete",
-    "reference": "Modals/MuxModal.qml:456, Modals/Clipboard/ClipboardEntry.qml:200, Modals/Clipboard/ClipboardKeyboardHints.qml:63, Modals/Clipboard/ClipboardContextMenu.qml:52, Modules/Settings/Fcitx5StructItemRow.qml:67, Modules/Settings/ProfileDeleteConfirm.qml:15, Modules/Settings/NetworkVpnTab.qml:108, Modules/Settings/UsersTab.qml:167, Modules/Settings/KeybindRow.qml:92, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:154, Modules/Settings/WallpaperFoldersTab.qml:269, Modules/Settings/WallpaperFoldersTab.qml:271, Modules/Settings/PrinterTab.qml:515, Modules/Settings/PrinterTab.qml:520, Modules/Settings/PrinterTab.qml:740, Modules/Settings/PrinterTab.qml:745, Modules/Settings/DisplayConfigTab.qml:241, Modules/Settings/DesktopWidgetsTab.qml:173, Modules/Notepad/NotepadTextEditor.qml:1194, Modules/DDash/Overview/CalendarEventDetail.qml:199, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/Settings/DisplayConfig/OutputCard.qml:71, Modules/Settings/Widgets/SettingsSwatchGrid.qml:165, Modules/Settings/Widgets/SettingsDeleteButton.qml:14, Modules/Settings/Widgets/MaterialWallpaperPresets.qml:118, Modules/Settings/Widgets/SettingsKeyList.qml:62, Modules/ControlCenter/Details/VpnDetailContent.qml:63, Modules/ControlCenter/Details/VpnProfileDelegate.qml:131",
+    "reference": "Modals/MuxModal.qml:456, Modals/Clipboard/ClipboardEntry.qml:200, Modals/Clipboard/ClipboardKeyboardHints.qml:63, Modals/Clipboard/ClipboardContextMenu.qml:52, Modules/Settings/Fcitx5StructItemRow.qml:67, Modules/Settings/ProfileDeleteConfirm.qml:15, Modules/Settings/NetworkVpnTab.qml:108, Modules/Settings/UsersTab.qml:167, Modules/Settings/KeybindRow.qml:92, Modules/Settings/ClipboardTab.qml:156, Modules/Settings/ProfileGrid.qml:154, Modules/Settings/WallpaperFoldersTab.qml:269, Modules/Settings/WallpaperFoldersTab.qml:271, Modules/Settings/PrinterTab.qml:515, Modules/Settings/PrinterTab.qml:520, Modules/Settings/PrinterTab.qml:740, Modules/Settings/PrinterTab.qml:745, Modules/Settings/DisplayConfigTab.qml:241, Modules/Settings/DesktopWidgetsTab.qml:173, Modules/Notepad/NotepadTextEditor.qml:1196, Modules/DDash/Overview/CalendarEventDetail.qml:199, Modules/DDash/Overview/CalendarOverviewCard.qml:1009, Modules/Settings/DisplayConfig/OutputCard.qml:71, Modules/Settings/Widgets/SettingsSwatchGrid.qml:165, Modules/Settings/Widgets/SettingsDeleteButton.qml:14, Modules/Settings/Widgets/MaterialWallpaperPresets.qml:118, Modules/Settings/Widgets/SettingsKeyList.qml:62, Modules/ControlCenter/Details/VpnDetailContent.qml:63, Modules/ControlCenter/Details/VpnProfileDelegate.qml:131",
     "comment": "verb, delete button and confirm action",
     "tags": [
       "settings",
@@ -9702,7 +9702,7 @@
   {
     "term": "Descending",
     "context": "Descending",
-    "reference": "Modules/DDash/WallpaperTab.qml:1026, Modules/DDash/WallpaperTab.qml:1050, Modules/ProcessList/ProcessesView.qml:150, Modules/Settings/PluginsHubHeader.qml:620, Modules/Settings/PluginsHubHeader.qml:634",
+    "reference": "Modules/DDash/WallpaperTab.qml:1026, Modules/DDash/WallpaperTab.qml:1050, Modules/ProcessList/ProcessesView.qml:154, Modules/Settings/PluginsHubHeader.qml:620, Modules/Settings/PluginsHubHeader.qml:634",
     "comment": "sort direction, largest value first",
     "tags": [
       "settings",
@@ -10319,7 +10319,7 @@
   {
     "term": "Display",
     "context": "Display",
-    "reference": "Common/Theme.qml:1293, Modules/ProcessList/SystemView.qml:161, Modules/ProcessList/SystemView.qml:176, Modules/Settings/WeatherSettingsTab.qml:212, Modules/Settings/WindowRulesTab.qml:150, Modules/Settings/WallpaperCyclingTab.qml:150, Modules/Settings/WallpaperFoldersTab.qml:494, Modules/Settings/WallpaperColorsTab.qml:217, Modules/ControlCenter/BuiltinPlugins/DisplayProfilesWidget.qml:40, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:18",
+    "reference": "Common/Theme.qml:1290, Modules/ProcessList/SystemView.qml:161, Modules/ProcessList/SystemView.qml:176, Modules/Settings/WeatherSettingsTab.qml:212, Modules/Settings/WindowRulesTab.qml:150, Modules/Settings/WallpaperCyclingTab.qml:150, Modules/Settings/WallpaperFoldersTab.qml:494, Modules/Settings/WallpaperColorsTab.qml:217, Modules/ControlCenter/BuiltinPlugins/DisplayProfilesWidget.qml:40, Modules/ControlCenter/Widgets/CcWidgetCategories.qml:18",
     "comment": "Display font role option",
     "tags": [
       "settings",
@@ -11358,7 +11358,7 @@
   {
     "term": "Empty",
     "context": "Empty",
-    "reference": "DMSShell.qml:372, Services/BatteryService.qml:841, Modules/Notepad/NotepadTextEditor.qml:993",
+    "reference": "DMSShell.qml:372, Services/BatteryService.qml:841, Modules/Notepad/NotepadTextEditor.qml:995",
     "comment": "battery status",
     "tags": [
       "shell"
@@ -11495,7 +11495,7 @@
   {
     "term": "End process tree",
     "context": "End process tree",
-    "reference": "Modules/ProcessList/ProcessActions.qml:146, Modules/ProcessList/ProcessDetailStrip.qml:703, Modules/ProcessList/ProcessContextMenu.qml:135",
+    "reference": "Modules/ProcessList/ProcessActions.qml:145, Modules/ProcessList/ProcessDetailStrip.qml:703, Modules/ProcessList/ProcessContextMenu.qml:135",
     "comment": "process action: quit the process and every process it started",
     "tags": [
       "shell"
@@ -12142,7 +12142,7 @@
   {
     "term": "Failed to apply %1 colors",
     "context": "Failed to apply %1 colors",
-    "reference": "Common/Theme.qml:2307, Common/Theme.qml:2336",
+    "reference": "Common/Theme.qml:2304, Common/Theme.qml:2333",
     "comment": "error toast, %1 is GTK or Qt",
     "tags": [
       "shell"
@@ -12197,7 +12197,7 @@
   {
     "term": "Failed to change priority of %1",
     "context": "Failed to change priority of %1",
-    "reference": "Modules/ProcessList/ProcessActions.qml:225",
+    "reference": "Modules/ProcessList/ProcessActions.qml:224",
     "comment": "toast title, %1 is a process name",
     "tags": [
       "shell"
@@ -12523,7 +12523,7 @@
   {
     "term": "Failed to pause %1",
     "context": "Failed to pause %1",
-    "reference": "Modules/ProcessList/ProcessActions.qml:199",
+    "reference": "Modules/ProcessList/ProcessActions.qml:198",
     "comment": "toast title, %1 is a process name",
     "tags": [
       "shell"
@@ -12595,7 +12595,7 @@
   {
     "term": "Failed to restart %1",
     "context": "Failed to restart %1",
-    "reference": "Modules/ProcessList/ProcessActions.qml:154",
+    "reference": "Modules/ProcessList/ProcessActions.qml:153",
     "comment": "toast title, %1 is a process name",
     "tags": [
       "shell"
@@ -12622,7 +12622,7 @@
   {
     "term": "Failed to resume %1",
     "context": "Failed to resume %1",
-    "reference": "Modules/ProcessList/ProcessActions.qml:199",
+    "reference": "Modules/ProcessList/ProcessActions.qml:198",
     "comment": "toast title, %1 is a process name",
     "tags": [
       "shell"
@@ -13092,7 +13092,7 @@
   {
     "term": "File info",
     "context": "File info",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1080",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1082",
     "comment": "",
     "tags": [
       "shell"
@@ -14060,7 +14060,7 @@
   {
     "term": "Force quit",
     "context": "Force quit",
-    "reference": "Modules/ProcessList/ProcessActions.qml:144, Modules/ProcessList/ProcessDetailStrip.qml:703, Modules/ProcessList/ProcessContextMenu.qml:127",
+    "reference": "Modules/ProcessList/ProcessActions.qml:143, Modules/ProcessList/ProcessDetailStrip.qml:703, Modules/ProcessList/ProcessContextMenu.qml:127",
     "comment": "process action: kill the process immediately (SIGKILL)",
     "tags": [
       "shell"
@@ -14415,7 +14415,7 @@
   {
     "term": "GTK colors applied successfully",
     "context": "GTK colors applied successfully",
-    "reference": "Common/Theme.qml:2303",
+    "reference": "Common/Theme.qml:2300",
     "comment": "",
     "tags": [
       "shell"
@@ -15496,7 +15496,7 @@
   {
     "term": "High",
     "context": "High",
-    "reference": "Modules/ProcessList/ProcessActions.qml:45, Modules/Settings/ThemeAppsTab.qml:222, Modules/Settings/WallpaperColorsTab.qml:729, Modules/DDash/Weather/WeatherMetricCard.qml:83",
+    "reference": "Modules/ProcessList/ProcessActions.qml:46, Modules/Settings/ThemeAppsTab.qml:222, Modules/Settings/WallpaperColorsTab.qml:729, Modules/DDash/Weather/WeatherMetricCard.qml:83",
     "comment": "process priority preset | quality level option",
     "tags": [
       "settings",
@@ -15551,7 +15551,7 @@
   {
     "term": "Highest",
     "context": "Highest",
-    "reference": "Modules/ProcessList/ProcessActions.qml:37",
+    "reference": "Modules/ProcessList/ProcessActions.qml:38",
     "comment": "process priority preset",
     "tags": [
       "shell"
@@ -16945,7 +16945,7 @@
   {
     "term": "Install the %1 package for dynamic theming",
     "context": "Install the %1 package for dynamic theming",
-    "reference": "Common/Theme.qml:1563",
+    "reference": "Common/Theme.qml:1560",
     "comment": "matugen installation hint, %1 is the package name",
     "tags": [
       "shell"
@@ -17327,7 +17327,7 @@
   {
     "term": "It runs in a terminal; restart it from there.",
     "context": "It runs in a terminal; restart it from there.",
-    "reference": "Modules/ProcessList/ProcessActions.qml:266",
+    "reference": "Modules/ProcessList/ProcessActions.qml:265",
     "comment": "toast body when restarting a terminal program",
     "tags": [
       "shell"
@@ -18474,7 +18474,7 @@
   {
     "term": "Line: %1",
     "context": "Line: %1",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1007",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1009",
     "comment": "singular, notepad status bar line count, %1 is 1",
     "tags": [
       "shell"
@@ -18492,7 +18492,7 @@
   {
     "term": "Lines: %1",
     "context": "Lines: %1",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1007",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1009",
     "comment": "plural, notepad status bar line count, %1 is a count",
     "tags": [
       "shell"
@@ -19021,7 +19021,7 @@
   {
     "term": "Low",
     "context": "Low",
-    "reference": "Modules/ProcessList/ProcessActions.qml:53, Modules/Settings/ThemeAppsTab.qml:222, Modules/Settings/WallpaperColorsTab.qml:729, Modules/Settings/NotificationsTab.qml:217, Modules/Settings/NotificationsTab.qml:424, Modules/DDash/Weather/WeatherMetricCard.qml:83",
+    "reference": "Modules/ProcessList/ProcessActions.qml:54, Modules/Settings/ThemeAppsTab.qml:222, Modules/Settings/WallpaperColorsTab.qml:729, Modules/Settings/NotificationsTab.qml:217, Modules/Settings/NotificationsTab.qml:424, Modules/DDash/Weather/WeatherMetricCard.qml:83",
     "comment": "process priority preset | quality level option",
     "tags": [
       "settings",
@@ -19112,7 +19112,7 @@
   {
     "term": "Lowest",
     "context": "Lowest",
-    "reference": "Modules/ProcessList/ProcessActions.qml:57",
+    "reference": "Modules/ProcessList/ProcessActions.qml:58",
     "comment": "process priority preset",
     "tags": [
       "shell"
@@ -19847,7 +19847,7 @@
   {
     "term": "Maximum",
     "context": "Maximum",
-    "reference": "Modules/ProcessList/ProcessActions.qml:32",
+    "reference": "Modules/ProcessList/ProcessActions.qml:33",
     "comment": "process priority preset",
     "tags": [
       "shell"
@@ -21013,7 +21013,7 @@
   {
     "term": "Name",
     "context": "Name",
-    "reference": "Modals/DLauncherV2/AppEditView.qml:182, Modals/DLauncherV2/LauncherContent.qml:654, Modals/DLauncherV2/LauncherContent.qml:663, Modals/DLauncherV2/LauncherContent.qml:668, Modules/DDash/WallpaperTab.qml:60, Modules/ProcessList/ProcessesView.qml:578, Modules/Settings/MediaPlayerTab.qml:192, Modules/Settings/PaletteInjectTab.qml:108, Modules/Settings/DockHubHeader.qml:97, Modules/Settings/DockHubHeader.qml:133, Modules/Settings/BarHubHeader.qml:153, Modules/Settings/BarHubHeader.qml:189, Modules/Settings/DesktopWidgetTab.qml:69, Modules/Settings/AutoStartTab.qml:465, Modules/Settings/PluginsHubHeader.qml:38, Modules/Settings/NetworkFirewallRuleTab.qml:107, Modules/Settings/SoftwareUpdatesTab.qml:552, Modules/Settings/PluginBrowser.qml:145, Modules/Settings/DisplayWidgetsTab.qml:137, Modules/Settings/PrinterTab.qml:377, Modules/Settings/DisplayConfigTab.qml:329, Modules/Settings/PluginsManageTab.qml:173, Modules/Settings/DesktopWidgetsTab.qml:141, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:165, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:72, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1509, Modules/Settings/Widgets/SettingsRenameDialog.qml:11",
+    "reference": "Modals/DLauncherV2/AppEditView.qml:182, Modals/DLauncherV2/LauncherContent.qml:654, Modals/DLauncherV2/LauncherContent.qml:663, Modals/DLauncherV2/LauncherContent.qml:668, Modules/DDash/WallpaperTab.qml:60, Modules/ProcessList/ProcessesView.qml:582, Modules/Settings/MediaPlayerTab.qml:192, Modules/Settings/PaletteInjectTab.qml:108, Modules/Settings/DockHubHeader.qml:97, Modules/Settings/DockHubHeader.qml:133, Modules/Settings/BarHubHeader.qml:153, Modules/Settings/BarHubHeader.qml:189, Modules/Settings/DesktopWidgetTab.qml:69, Modules/Settings/AutoStartTab.qml:465, Modules/Settings/PluginsHubHeader.qml:38, Modules/Settings/NetworkFirewallRuleTab.qml:107, Modules/Settings/SoftwareUpdatesTab.qml:552, Modules/Settings/PluginBrowser.qml:145, Modules/Settings/DisplayWidgetsTab.qml:137, Modules/Settings/PrinterTab.qml:377, Modules/Settings/DisplayConfigTab.qml:329, Modules/Settings/PluginsManageTab.qml:173, Modules/Settings/DesktopWidgetsTab.qml:141, Modules/Settings/NetworkConnection/ConnectionGeneralSection.qml:165, Modules/Settings/BarWidgetOptions/SystemMonitorOptions.qml:72, Modules/Settings/DisplayConfig/DisplayConfigState.qml:1509, Modules/Settings/Widgets/SettingsRenameDialog.qml:11",
     "comment": "bar system monitor widget label: the device name | plugin browser sort option",
     "tags": [
       "settings",
@@ -22057,7 +22057,7 @@
   {
     "term": "No matching processes",
     "context": "No matching processes",
-    "reference": "Modules/ProcessList/ProcessesView.qml:676, Modules/ProcessList/SysmonDeviceContent.qml:191",
+    "reference": "Modules/ProcessList/ProcessesView.qml:680, Modules/ProcessList/SysmonDeviceContent.qml:191",
     "comment": "empty state in process list",
     "tags": [
       "shell"
@@ -22589,7 +22589,7 @@
   {
     "term": "Normal",
     "context": "Normal",
-    "reference": "Modules/ProcessList/ProcessActions.qml:49, Modules/Settings/WindowRuleEditorDialog.qml:318, Modules/Settings/WallpaperColorsTab.qml:729, Modules/Settings/NotificationsTab.qml:226, Modules/Settings/NotificationsTab.qml:432, Modules/Settings/Widgets/IslandHomeCard.qml:161",
+    "reference": "Modules/ProcessList/ProcessActions.qml:50, Modules/Settings/WindowRuleEditorDialog.qml:318, Modules/Settings/WallpaperColorsTab.qml:729, Modules/Settings/NotificationsTab.qml:226, Modules/Settings/NotificationsTab.qml:432, Modules/Settings/Widgets/IslandHomeCard.qml:161",
     "comment": "process priority preset | quality level option",
     "tags": [
       "settings",
@@ -23420,7 +23420,7 @@
   {
     "term": "Only the main process of a system service can be restarted.",
     "context": "Only the main process of a system service can be restarted.",
-    "reference": "Modules/ProcessList/ProcessActions.qml:278, Modules/ProcessList/ProcessActions.qml:284",
+    "reference": "Modules/ProcessList/ProcessActions.qml:277, Modules/ProcessList/ProcessActions.qml:283",
     "comment": "toast body when restarting another user's process",
     "tags": [
       "shell"
@@ -24712,7 +24712,7 @@
   {
     "term": "Paste",
     "context": "Paste",
-    "reference": "Modals/DLauncherV2/Controller.qml:2221, Modals/Clipboard/ClipboardEntry.qml:152, Modals/Clipboard/ClipboardKeyboardHints.qml:36, Modals/Clipboard/ClipboardContextMenu.qml:59, Modules/Settings/ClipboardTab.qml:156, Modules/Notepad/NotepadTextEditor.qml:1187",
+    "reference": "Modals/DLauncherV2/Controller.qml:2221, Modals/Clipboard/ClipboardEntry.qml:152, Modals/Clipboard/ClipboardKeyboardHints.qml:36, Modals/Clipboard/ClipboardContextMenu.qml:59, Modules/Settings/ClipboardTab.qml:156, Modules/Notepad/NotepadTextEditor.qml:1189",
     "comment": "verb, clipboard entry action",
     "tags": [
       "settings",
@@ -24921,7 +24921,7 @@
   {
     "term": "Performance",
     "context": "Performance",
-    "reference": "Modals/ProcessListModal.qml:262, Common/Theme.qml:1876, Modules/ProcessList/SystemView.qml:99, Modules/Settings/WallpaperColorsTab.qml:743",
+    "reference": "Modals/ProcessListModal.qml:262, Common/Theme.qml:1873, Modules/ProcessList/SystemView.qml:99, Modules/Settings/WallpaperColorsTab.qml:743",
     "comment": "power profile option",
     "tags": [
       "settings",
@@ -25749,7 +25749,7 @@
   {
     "term": "Power Saver",
     "context": "Power Saver",
-    "reference": "Common/Theme.qml:1872, Modules/ProcessList/SystemView.qml:97",
+    "reference": "Common/Theme.qml:1869, Modules/ProcessList/SystemView.qml:97",
     "comment": "power profile option",
     "tags": [
       "shell"
@@ -26612,7 +26612,7 @@
   {
     "term": "Qt colors applied successfully",
     "context": "Qt colors applied successfully",
-    "reference": "Common/Theme.qml:2334",
+    "reference": "Common/Theme.qml:2331",
     "comment": "",
     "tags": [
       "shell"
@@ -26720,7 +26720,7 @@
   {
     "term": "Quit",
     "context": "Quit",
-    "reference": "Modules/ProcessList/ProcessActions.qml:150, Modules/ProcessList/ProcessDetailStrip.qml:683, Modules/ProcessList/ProcessContextMenu.qml:119",
+    "reference": "Modules/ProcessList/ProcessActions.qml:149, Modules/ProcessList/ProcessDetailStrip.qml:683, Modules/ProcessList/ProcessContextMenu.qml:119",
     "comment": "process action: ask the process to exit (SIGTERM)",
     "tags": [
       "shell"
@@ -27113,7 +27113,7 @@
   {
     "term": "Redo",
     "context": "Redo",
-    "reference": "Modules/Markup/MarkupToolbar.qml:149, Modules/Notepad/NotepadTextEditor.qml:1068",
+    "reference": "Modules/Markup/MarkupToolbar.qml:149, Modules/Notepad/NotepadTextEditor.qml:1070",
     "comment": "screenshot markup, reapplies the last undone edit",
     "tags": [
       "shell"
@@ -27278,7 +27278,7 @@
   {
     "term": "Reload",
     "context": "Reload",
-    "reference": "Modules/ProcessList/ProcessActions.qml:148, Modules/ProcessList/ProcessDetailStrip.qml:672",
+    "reference": "Modules/ProcessList/ProcessActions.qml:147, Modules/ProcessList/ProcessDetailStrip.qml:672",
     "comment": "process action: reload a compositor's configuration",
     "tags": [
       "shell"
@@ -28013,7 +28013,7 @@
   {
     "term": "Restart",
     "context": "Restart",
-    "reference": "Services/SessionService.qml:701, Modules/ProcessList/ProcessActions.qml:148, Modules/ProcessList/ProcessDetailStrip.qml:672, Modules/Settings/Fcitx5Tab.qml:603",
+    "reference": "Services/SessionService.qml:701, Modules/ProcessList/ProcessActions.qml:147, Modules/ProcessList/ProcessDetailStrip.qml:672, Modules/Settings/Fcitx5Tab.qml:603",
     "comment": "fcitx5 settings: restart fcitx5 to apply addon changes | process action: start the process again | verb, power menu action",
     "tags": [
       "settings",
@@ -28888,7 +28888,7 @@
   {
     "term": "Saved",
     "context": "notepad status, file has no unsaved changes",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1034",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1036",
     "comment": "",
     "tags": [
       "shell"
@@ -28972,7 +28972,7 @@
   {
     "term": "Saving...",
     "context": "Saving...",
-    "reference": "Modules/Settings/NetworkHotspotTab.qml:385, Modules/Notepad/NotepadTextEditor.qml:1031, Modules/DDash/Overview/CalendarEventEditor.qml:250",
+    "reference": "Modules/Settings/NetworkHotspotTab.qml:385, Modules/Notepad/NotepadTextEditor.qml:1033, Modules/DDash/Overview/CalendarEventEditor.qml:250",
     "comment": "hotspot configuration saving status",
     "tags": [
       "settings",
@@ -29688,7 +29688,7 @@
   {
     "term": "Select All",
     "context": "Select All",
-    "reference": "Modules/Notepad/NotepadTextEditor.qml:1204",
+    "reference": "Modules/Notepad/NotepadTextEditor.qml:1206",
     "comment": "",
     "tags": [
       "shell"
@@ -33929,7 +33929,7 @@
   {
     "term": "The colours of your wallpaper could not be used.",
     "context": "The colours of your wallpaper could not be used.",
-    "reference": "Common/Theme.qml:2580",
+    "reference": "Common/Theme.qml:2577",
     "comment": "toast",
     "tags": [
       "shell"
@@ -33965,7 +33965,7 @@
   {
     "term": "The file with your colours cannot be read.",
     "context": "The file with your colours cannot be read.",
-    "reference": "Common/Theme.qml:2545",
+    "reference": "Common/Theme.qml:2542",
     "comment": "toast, custom theme file",
     "tags": [
       "shell"
@@ -34236,7 +34236,7 @@
   {
     "term": "Theme worker failed (%1)",
     "context": "Theme worker failed (%1)",
-    "reference": "Common/Theme.qml:2499",
+    "reference": "Common/Theme.qml:2496",
     "comment": "error toast, %1 is a process exit code",
     "tags": [
       "shell"
@@ -34245,7 +34245,7 @@
   {
     "term": "Theme worker failed to start",
     "context": "Theme worker failed to start",
-    "reference": "Common/Theme.qml:2095",
+    "reference": "Common/Theme.qml:2092",
     "comment": "error toast, the dms binary could not be launched",
     "tags": [
       "shell"
@@ -34408,7 +34408,7 @@
   {
     "term": "This file has a mistake in it. Nothing was changed.",
     "context": "This file has a mistake in it. Nothing was changed.",
-    "reference": "Common/Theme.qml:2531, Modules/Settings/WallpaperFoldersTab.qml:1105, Modules/Settings/WallpaperColorsTab.qml:785",
+    "reference": "Common/Theme.qml:2528, Modules/Settings/WallpaperFoldersTab.qml:1105, Modules/Settings/WallpaperColorsTab.qml:785",
     "comment": "toast, a file with settings cannot be used",
     "tags": [
       "settings",
@@ -35611,7 +35611,7 @@
   {
     "term": "Undo",
     "context": "Undo",
-    "reference": "Modules/Settings/PluginsHubHeader.qml:500, Modules/Markup/MarkupToolbar.qml:140, Modules/Notepad/NotepadTextEditor.qml:1058, Modules/Settings/Widgets/SettingsWallpaperThumb.qml:359, Modules/ControlCenter/Components/CcDockedEditPanel.qml:518, Modules/ControlCenter/Components/CcEditMenuButton.qml:63",
+    "reference": "Modules/Settings/PluginsHubHeader.qml:500, Modules/Markup/MarkupToolbar.qml:140, Modules/Notepad/NotepadTextEditor.qml:1060, Modules/Settings/Widgets/SettingsWallpaperThumb.qml:359, Modules/ControlCenter/Components/CcDockedEditPanel.qml:518, Modules/ControlCenter/Components/CcEditMenuButton.qml:63",
     "comment": "reinstall the plugin that was just uninstalled | revert last wallpaper position change | screenshot markup, reverts the last edit",
     "tags": [
       "settings",
@@ -35725,7 +35725,7 @@
   {
     "term": "Unknown",
     "context": "Unknown",
-    "reference": "Common/Theme.qml:1878, Services/WeatherService.qml:235, Services/WeatherService.qml:806, Services/WeatherService.qml:896, Services/WeatherService.qml:897, Services/WeatherService.qml:938, Services/WeatherService.qml:939, Services/WeatherService.qml:974, Services/WeatherService.qml:975, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
+    "reference": "Common/Theme.qml:1875, Services/WeatherService.qml:235, Services/WeatherService.qml:806, Services/WeatherService.qml:896, Services/WeatherService.qml:897, Services/WeatherService.qml:938, Services/WeatherService.qml:939, Services/WeatherService.qml:974, Services/WeatherService.qml:975, Services/BatteryService.qml:849, Services/BluetoothService.qml:741, Services/BluetoothService.qml:825, Services/BluetoothService.qml:868, Services/DMSNetworkService.qml:1151, Modules/ProcessList/ProcessListMetrics.qml:18, Modules/Settings/NetworkStatusTab.qml:54, Modules/Settings/NetworkStatusTab.qml:99, Modules/Settings/NetworkStatusTab.qml:149, Modules/Settings/PluginDiscover.qml:125, Modules/Settings/WidgetsTab.qml:472, Modules/Settings/NetworkWifiTab.qml:344, Modules/Settings/NetworkWifiTab.qml:537, Modules/Settings/NetworkCellularTab.qml:127, Modules/Settings/NetworkCellularTab.qml:138, Modules/Settings/NetworkCellularTab.qml:246, Modules/Settings/PluginCard.qml:202, Modules/Settings/NetworkEthernetTab.qml:124, Modules/Settings/NetworkEthernetTab.qml:147, Modules/Settings/NetworkEthernetTab.qml:277, Modules/Settings/NetworkEthernetTab.qml:356, Modules/Settings/PluginsHubHeader.qml:775, Modules/Settings/SoftwareUpdatesTab.qml:160, Modules/Settings/PluginBrowser.qml:680, Modules/Settings/PluginBrowser.qml:872, Modules/Settings/NotificationRulesTab.qml:287, Modules/Settings/NotificationRulesTab.qml:318, Modules/Settings/PrinterTab.qml:735, Modules/Settings/NotificationsTab.qml:310, Modules/Settings/NetworkConnection/ConnectionWifiSection.qml:91, Modules/ControlCenter/Details/NetworkDetail.qml:536, Modules/ControlCenter/Details/NetworkDetail.qml:564, Modules/ControlCenter/Widgets/BatteryTile.qml:34, Modules/Lock/Widgets/LockNotificationsWidget.qml:39, Modules/DBar/Popouts/BatteryPopoutContent.qml:178, Modules/DBar/Popouts/BatteryPopoutContent.qml:192, Modules/DBar/Popouts/BatteryPopoutContent.qml:211, Modules/DBar/Widgets/TrayMenuContent.qml:117, Modules/DBar/Widgets/FocusedWindowContextMenu.qml:19",
     "comment": "battery status | power profile option | process network value that could not be measured | unknown author",
     "tags": [
       "settings",
@@ -35918,7 +35918,7 @@
   {
     "term": "Unsaved changes",
     "context": "Unsaved changes",
-    "reference": "Modules/Settings/ProfileEditTab.qml:173, Modules/Settings/ProfileEditTab.qml:310, Modules/Notepad/Notepad.qml:742, Modules/Notepad/NotepadTextEditor.qml:1034",
+    "reference": "Modules/Settings/ProfileEditTab.qml:173, Modules/Settings/ProfileEditTab.qml:310, Modules/Notepad/Notepad.qml:742, Modules/Notepad/NotepadTextEditor.qml:1036",
     "comment": "",
     "tags": [
       "settings",
@@ -36847,7 +36847,7 @@
   {
     "term": "Very High",
     "context": "Very High",
-    "reference": "Modules/ProcessList/ProcessActions.qml:41, Modules/Settings/WallpaperColorsTab.qml:729, Modules/DDash/Weather/WeatherMetricCard.qml:83",
+    "reference": "Modules/ProcessList/ProcessActions.qml:42, Modules/Settings/WallpaperColorsTab.qml:729, Modules/DDash/Weather/WeatherMetricCard.qml:83",
     "comment": "process priority preset | quality level option",
     "tags": [
       "settings",
@@ -37241,7 +37241,7 @@
   {
     "term": "Wallpaper processing failed - check wallpaper path",
     "context": "Wallpaper processing failed - check wallpaper path",
-    "reference": "Common/Theme.qml:1567",
+    "reference": "Common/Theme.qml:1564",
     "comment": "wallpaper error",
     "tags": [
       "shell"

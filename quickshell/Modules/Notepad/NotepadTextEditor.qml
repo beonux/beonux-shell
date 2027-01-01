@@ -977,12 +977,14 @@ ColumnLayout {
             spacing: Theme.spacingM
 
             // What the row needs with everything in it: seven parts with six spaces between them. In a narrow
-            // window the number of lines goes first, so that the state of the file can be read.
+            // window the number of lines goes first and the number of characters next, so that the state of the
+            // file can be read.
             readonly property real wanted: characters.implicitWidth + lines.implicitWidth + fileState.implicitWidth + stateDivider.width + 3 * infoButton.implicitWidth + 6 * spacing
 
             StyledText {
                 id: characters
                 Layout.alignment: Qt.AlignVCenter
+                visible: textArea.text.length === 0 || statusRow.wanted - lines.implicitWidth - statusRow.spacing <= statusRow.width
                 verticalAlignment: Text.AlignVCenter
                 font.features: ({
                         "tnum": 1
