@@ -410,6 +410,11 @@ class ShellTests(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertNotIn("Binding loop", done.stdout + done.stderr)
 
+    def test_no_line_of_the_patch_ends_in_a_space(self):
+        """git diff writes an empty line as a space. The hook on GitHub takes it away, and is red because it had to."""
+        patch = Path("overlay/shell.patch").read_text().splitlines()
+        self.assertEqual([number for number, line in enumerate(patch, 1) if line != line.rstrip()], [])
+
     def test_each_patched_file_is_valid_qml(self):
         """Each QML file that the patch changes can be read."""
         patch = Path("overlay/shell.patch").read_text().splitlines()

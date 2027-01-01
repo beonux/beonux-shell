@@ -90,17 +90,17 @@
 +++ b/DCommon/Common/Style.qml
 @@ -160,8 +160,8 @@
      readonly property color surfaceVariantAlpha: theme?.surfaceVariantAlpha ?? withAlpha(surfaceText, 0.06)
- 
+
      readonly property color surfaceTextHover: theme?.surfaceTextHover ?? withAlpha(surfaceText, 0.08)
 -    readonly property color surfaceTextSecondary: theme?.surfaceTextSecondary ?? withAlpha(surfaceText, 0.6)
 -    readonly property color surfaceTextMedium: theme?.surfaceTextMedium ?? withAlpha(surfaceText, 0.7)
 +    readonly property color surfaceTextSecondary: theme?.surfaceTextSecondary ?? onSurfaceVariant
 +    readonly property color surfaceTextMedium: theme?.surfaceTextMedium ?? onSurfaceVariant
- 
+
      readonly property color outlineButton: theme?.outlineButton ?? withAlpha(outline, 0.5)
      readonly property real layerOutlineOpacity: theme?.layerOutlineOpacity ?? 0
 @@ -264,7 +264,7 @@
- 
+
      readonly property int densityLevel: theme?.densityLevel ?? 0
      readonly property real menuItemIconSize: densityLevel < -1 ? iconSizeSmall : iconSizeMedium
 -    readonly property real menuRowHeight: Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS
@@ -126,7 +126,7 @@
              "expressiveEffects": [0.34, 0.8, 0.34, 1, 1, 1],
              "expressiveSlowEffects": [0.34, 0.88, 0.34, 1, 1, 1]
          })
- 
+
      readonly property var expressiveDurations: theme?.expressiveDurations ?? ({
 -            "expressiveFastSpatial": 350,
 -            "expressiveDefaultSpatial": 500,
@@ -137,7 +137,7 @@
              "expressiveEffects": 200,
              "expressiveSlowEffects": 300
 @@ -544,9 +542,8 @@
- 
+
      // [stiffness, damping] at unit mass, Compose ExpressiveMotionTokens with the damping ratio converted
      readonly property var springSpecs: theme?.springSpecs ?? ({
 -            "fastSpatial": [800, 33.9],
