@@ -35,6 +35,13 @@ test("no list draws an app past the tile", () => {
     assert.deepEqual(bare.filter(name => !own.includes(name) && !name.startsWith("Modules/Settings/")), []);
 });
 
+test("the dock comes when every app has its picture, and no later than after five seconds", () => {
+    const dock = read("Modules/Dock/DockBody.qml");
+    assert.match(dock, /readonly property bool iconsKnown: IconThemeService\.ready \|\| iconsLate\n/);
+    assert.match(dock, /property bool reveal: \{[^}]*!iconsKnown \|\|/);
+    assert.match(dock, /Timer \{\s+interval: 5000\s+running: !IconThemeService\.ready\s+onTriggered: dock\.iconsLate = true\s+\}/);
+});
+
 test("a screen that is plugged in later brings a new list of screens", () => {
     assert.match(read("Services/NiriService.qml"), /target: Quickshell\s+enabled: CompositorService\.isNiri\s+function onScreensChanged\(\) \{\s+root\.fetchOutputs\(\);/);
 });

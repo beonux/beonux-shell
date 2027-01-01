@@ -528,6 +528,17 @@ FocusScope {
         onTriggered: dock.startupRevealDone = true
     }
 
+    // Before the list of icons is read, an app shows the picture of its maker, in another size.
+    readonly property bool iconsKnown: IconThemeService.ready || iconsLate
+    property bool iconsLate: false
+
+    // If that list never comes, the dock does.
+    Timer {
+        interval: 5000
+        running: !IconThemeService.ready
+        onTriggered: dock.iconsLate = true
+    }
+
     readonly property bool overviewReveal: dock.config.openOnOverview && CompositorService.overviewActiveForScreen(dock._dockScreenName)
     readonly property bool windowPreviewOpen: appProvider.item?.stripItem?.previewOpen ?? false
     property var _activePopout: null
@@ -550,7 +561,7 @@ FocusScope {
     onOverviewRevealChanged: _overviewSnapPending = overviewReveal && usesConnectedFrameChrome && !reveal && !_modalRetractActive
 
     property bool reveal: {
-        if ((!startupRevealDone && !overviewReveal) || !dock.geometryReady || !(hostWindow?.visible ?? true))
+        if (!iconsKnown || (!startupRevealDone && !overviewReveal) || !dock.geometryReady || !(hostWindow?.visible ?? true))
             return false;
 
         if (_modalRetractActive)
