@@ -81,7 +81,7 @@ DListItem {
     height: LauncherMetrics.rowHeight
     opacity: (root.item?.type === "dmenu" && root.item?.data?.nonSelectable) ? 0.5 : 1.0
 
-    AppIconRenderer {
+    Widgets.AppIconRenderer {
         id: iconRenderer
         width: root.iconSize
         height: root.iconSize

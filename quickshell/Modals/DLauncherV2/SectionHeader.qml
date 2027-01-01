@@ -4,6 +4,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
+import qs.Widgets as Widgets
 import qs.Widgets
 import qs.Modals.DLauncherV2.Components
 
@@ -87,7 +88,7 @@ Item {
                 visible: active
                 width: active ? Theme.iconSizeSmall : 0
                 height: Theme.iconSizeSmall
-                sourceComponent: AppIconRenderer {
+                sourceComponent: Widgets.AppIconRenderer {
                     width: Theme.iconSizeSmall
                     height: Theme.iconSizeSmall
                     iconValue: root.section?.icon ?? ""

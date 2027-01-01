@@ -4,6 +4,7 @@ import QtQuick
 import qs.Common
 import qs.DCommon.Common as DCommon
 import qs.DCommon.Widgets
+import qs.Widgets as Widgets
 
 Item {
     id: root
@@ -30,9 +31,15 @@ Item {
     implicitWidth: iconSize
     implicitHeight: iconSize
 
+    AppPlate {
+        id: plate
+        icon: root.member?.iconSource?.toString() ?? ""
+    }
+
     Loader {
         id: resolvedIcon
         anchors.fill: parent
+        anchors.margins: plate.inset
         active: !!root.member?.iconSource
 
         // Dock icons already hold resolved URLs; do not resolve them again.
@@ -51,7 +58,7 @@ Item {
     Loader {
         anchors.fill: parent
         active: !resolvedIcon.active || (resolvedIcon.item as Image)?.status === Image.Error
-        sourceComponent: AppIconRenderer {
+        sourceComponent: Widgets.AppIconRenderer {
             visible: true
             iconValue: root.iconValue
             iconSize: root.iconSize

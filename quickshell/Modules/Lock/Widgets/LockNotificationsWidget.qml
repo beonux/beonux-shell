@@ -7,6 +7,7 @@ import qs.Modules.Notifications as Notifications
 import qs.Services
 import qs.DCommon.Common as DCommon
 import qs.DCommon.Widgets
+import qs.Widgets as Widgets
 import qs.DCommon.Session
 
 Item {
@@ -168,7 +169,7 @@ Item {
                                 visible: status === Image.Ready
                             }
 
-                            AppIconRenderer {
+                            Widgets.AppIconRenderer {
                                 anchors.fill: parent
                                 visible: !appImage.visible
                                 iconValue: NotificationService.notificationFallbackIcon("", chip.appIcon)

@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Common as DCommon
 import qs.DCommon.Widgets
+import qs.Widgets as Widgets
 import "../../Common/HtmlSanitize.js" as HtmlSanitize
 
 Rectangle {
@@ -239,7 +240,7 @@ Rectangle {
             visible: status === Image.Ready
         }
 
-        AppIconRenderer {
+        Widgets.AppIconRenderer {
             anchors.fill: parent
             visible: !appImage.visible
             iconValue: root.dmsIcon ? "svg:" + Theme.symbolPath : IconThemeService.bareIconValue(NotificationService.notificationFallbackIcon(root.notificationData?.image || "", root.appIcon))

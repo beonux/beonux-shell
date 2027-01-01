@@ -79,7 +79,7 @@ LauncherTile {
                 }
             }
 
-            AppIconRenderer {
+            Widgets.AppIconRenderer {
                 anchors.fill: parent
                 iconValue: root.isFolder ? "" : root.imageIconValue
                 iconSize: Math.min(parent.width, parent.height)

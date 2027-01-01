@@ -174,7 +174,7 @@ Rectangle {
                     Component {
                         id: appIconComponent
 
-                        AppIconRenderer {
+                        Widgets.AppIconRenderer {
                             fallbackRadius: Theme.fullRadius(width, height)
                             fallbackBackgroundColor: Theme.primaryContainer
                             fallbackTextColor: Theme.onPrimaryContainer
