@@ -1082,7 +1082,6 @@ Singleton {
         return {
             "expressiveFastSpatial": _smoothMotion ? fastEffects : [0.42, 1.67, 0.21, 0.9, 1, 1],
             "expressiveDefaultSpatial": _smoothMotion ? effects : [0.38, 1.21, 0.22, 1, 1, 1],
-            "expressiveSlowSpatial": _smoothMotion ? slowEffects : [0.39, 1.29, 0.35, 0.98, 1, 1],
             "expressiveFastEffects": fastEffects,
             "expressiveEffects": effects,
             "expressiveSlowEffects": slowEffects
@@ -1116,9 +1115,8 @@ Singleton {
     }
 
     readonly property var expressiveDurations: ({
-            "expressiveFastSpatial": motionMs(350),
-            "expressiveDefaultSpatial": motionMs(500),
-            "expressiveSlowSpatial": motionMs(650),
+            "expressiveFastSpatial": motionMs(236),
+            "expressiveDefaultSpatial": motionMs(300),
             "expressiveFastEffects": motionMs(150),
             "expressiveEffects": motionMs(200),
             "expressiveSlowEffects": motionMs(300)
@@ -1127,10 +1125,9 @@ Singleton {
     readonly property real morphLayerEpsilon: 0.002
 
     readonly property var springSpecs: ({
-            "fastSpatial": [800, 2 * 0.6 * Math.sqrt(800)],
-            "defaultSpatial": [380, 2 * 0.8 * Math.sqrt(380)],
-            "slowSpatial": [200, 2 * 0.8 * Math.sqrt(200)],
-            "standardDefaultSpatial": [700, 2 * 0.9 * Math.sqrt(700)],
+            "fastSpatial": [900, 2 * 0.6 * Math.sqrt(900)],
+            "defaultSpatial": [500, 2 * 0.8 * Math.sqrt(500)],
+            "standardDefaultSpatial": [720, 2 * 0.9 * Math.sqrt(720)],
             "fastEffects": [3800, 2 * Math.sqrt(3800)],
             "defaultEffects": [1600, 2 * Math.sqrt(1600)],
             "slowEffects": [800, 2 * Math.sqrt(800)]

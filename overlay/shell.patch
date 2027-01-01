@@ -88,23 +88,27 @@
  }
 --- a/DCommon/Common/Style.qml
 +++ b/DCommon/Common/Style.qml
-@@ -160,8 +160,8 @@ Singleton {
+@@ -160,8 +160,8 @@
      readonly property color surfaceVariantAlpha: theme?.surfaceVariantAlpha ?? withAlpha(surfaceText, 0.06)
-
+ 
      readonly property color surfaceTextHover: theme?.surfaceTextHover ?? withAlpha(surfaceText, 0.08)
 -    readonly property color surfaceTextSecondary: theme?.surfaceTextSecondary ?? withAlpha(surfaceText, 0.6)
 -    readonly property color surfaceTextMedium: theme?.surfaceTextMedium ?? withAlpha(surfaceText, 0.7)
 +    readonly property color surfaceTextSecondary: theme?.surfaceTextSecondary ?? onSurfaceVariant
 +    readonly property color surfaceTextMedium: theme?.surfaceTextMedium ?? onSurfaceVariant
-
+ 
      readonly property color outlineButton: theme?.outlineButton ?? withAlpha(outline, 0.5)
      readonly property real layerOutlineOpacity: theme?.layerOutlineOpacity ?? 0
-@@ -266,3 +266,3 @@ Singleton {
+@@ -264,7 +264,7 @@
+ 
+     readonly property int densityLevel: theme?.densityLevel ?? 0
      readonly property real menuItemIconSize: densityLevel < -1 ? iconSizeSmall : iconSizeMedium
 -    readonly property real menuRowHeight: Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS
 +    readonly property real menuRowHeight: Math.max(Math.max(menuItemIconSize, Math.round(fontSizeMedium * 1.4)) + spacingL + densityLevel * spacingXXS, theme?.smallestTarget ?? 0)
      readonly property real menuPadding: spacingS + densityLevel * spacingXXS
-@@ -297,7 +297,7 @@ Singleton {
+     readonly property real menuWidth: spacingXL * 9
+     readonly property real menuDividerHeight: Math.max(spacingXS, spacingS + densityLevel * spacingXXS)
+@@ -297,7 +297,7 @@
      readonly property real fontSizeXXLarge: theme?.fontSizeXXLarge ?? 28
      readonly property real fontSizeDisplay: theme?.fontSizeDisplay ?? 36
      readonly property real fontSizeDisplayLarge: theme?.fontSizeDisplayLarge ?? 57
@@ -113,6 +117,37 @@
      readonly property real iconSize: theme?.iconSize ?? 24
      readonly property real iconSizeSmall: theme?.iconSizeSmall ?? 16
      readonly property real iconSizeMedium: theme?.iconSizeMedium ?? 20
+@@ -483,16 +483,14 @@
+     readonly property var expressiveCurves: theme?.expressiveCurves ?? ({
+             "expressiveFastSpatial": [0.42, 1.67, 0.21, 0.9, 1, 1],
+             "expressiveDefaultSpatial": [0.38, 1.21, 0.22, 1, 1, 1],
+-            "expressiveSlowSpatial": [0.39, 1.29, 0.35, 0.98, 1, 1],
+             "expressiveFastEffects": [0.31, 0.94, 0.34, 1, 1, 1],
+             "expressiveEffects": [0.34, 0.8, 0.34, 1, 1, 1],
+             "expressiveSlowEffects": [0.34, 0.88, 0.34, 1, 1, 1]
+         })
+ 
+     readonly property var expressiveDurations: theme?.expressiveDurations ?? ({
+-            "expressiveFastSpatial": 350,
+-            "expressiveDefaultSpatial": 500,
+-            "expressiveSlowSpatial": 650,
++            "expressiveFastSpatial": 236,
++            "expressiveDefaultSpatial": 300,
+             "expressiveFastEffects": 150,
+             "expressiveEffects": 200,
+             "expressiveSlowEffects": 300
+@@ -544,9 +542,8 @@
+ 
+     // [stiffness, damping] at unit mass, Compose ExpressiveMotionTokens with the damping ratio converted
+     readonly property var springSpecs: theme?.springSpecs ?? ({
+-            "fastSpatial": [800, 33.9],
+-            "defaultSpatial": [380, 31.2],
+-            "slowSpatial": [200, 22.6],
++            "fastSpatial": [900, 36],
++            "defaultSpatial": [500, 35.8],
+             "fastEffects": [3800, 123.3],
+             "defaultEffects": [1600, 80],
+             "slowEffects": [800, 56.6]
 --- a/DCommon/Common/settings/SharedSettingsSpec.js
 +++ b/DCommon/Common/settings/SharedSettingsSpec.js
 @@ -197,13 +197,13 @@ var SPEC = {

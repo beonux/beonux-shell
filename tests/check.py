@@ -408,6 +408,19 @@ class ShellTests(unittest.TestCase):
         for path in files + [shell / "Modules/Settings" / name for name in ("Finish.qml",)]:
             subprocess.run(["qmlformat", path], stdout=subprocess.DEVNULL, check=True)
 
+    def test_shared_controls_move_as_long_as_the_shell(self):
+        """The overlay gives the shared controls the lengths of the shell, and a timer that waits reads them."""
+        def lengths(path):
+            """The table of lengths in one file, in milliseconds."""
+            table = (shell / path).read_text().split("property var expressiveDurations:")[1].split("})")[0]
+            return dict(re.findall(r'"(\w+)": \D*(\d+)', table))
+
+        shared = lengths("DCommon/Common/Style.qml")
+        self.assertEqual(shared, lengths("Common/Theme.qml"))
+        self.assertLessEqual(max(map(int, shared.values())), 300)
+        self.assertIn("interval: Style.reduceMotion ? 0 : Style.expressiveDurations.expressiveFastSpatial",
+                      (shell / "DCommon/Widgets/DButtonGroup.qml").read_text())
+
     def test_the_bar_blurs_by_the_colour_it_is_painted_with(self):
         """Test the bar asks for blur by the colour it is painted with."""
         body = Path("quickshell/Modules/DBar/DBarBody.qml").read_text()
