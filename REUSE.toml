@@ -921,6 +921,7 @@ path = [
     "quickshell/Services/WlrOutputService.qml",
     "quickshell/ShellCore.qml",
     "quickshell/VERSION",
+    "quickshell/Widgets/AppFolderIcon.qml",
     "quickshell/Widgets/AppFolderMemberIcon.qml",
     "quickshell/Widgets/AppIcon.qml",
     "quickshell/Widgets/AppIconRenderer.qml",

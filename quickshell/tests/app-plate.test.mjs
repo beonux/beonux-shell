@@ -18,6 +18,7 @@ test("only the picture of an app from elsewhere stands on a tile", () => {
 
 test("the tile is as in the apps of the image, and every list of apps has it", () => {
     assert.match(read("Widgets/AppPlate.qml"), /0\.618034 \* 108 \/ 128/);
+    assert.match(read("Widgets/AppFolderIcon.qml"), /Math\.min\(width, height\) \* 108 \/ 128/, "a folder is as large as an app");
     assert.match(read("Widgets/AppIconRenderer.qml"), /iconInset: plate\.inset[\s\S]*AppPlate \{[\s\S]*icon: root\.iconPath/);
     assert.match(read("Widgets/AppIcon.qml"), /AppPlate \{[\s\S]*anchors\.margins: plate\.inset/);
     assert.match(read("Widgets/AppFolderMemberIcon.qml"), /AppPlate \{[\s\S]*anchors\.margins: plate\.inset/);

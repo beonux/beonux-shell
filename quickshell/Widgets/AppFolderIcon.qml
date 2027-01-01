@@ -16,7 +16,8 @@ Item {
     property bool receiving: false
     property real loadScale: 1
 
-    readonly property real space: Math.min(width, height)
+    // As large as the tile of an app, which takes 108 of the 128 points of its picture.
+    readonly property real space: Math.min(width, height) * 108 / 128
     readonly property bool neutral: IconThemeService.neutralTiles
     readonly property color fill: Theme.foregroundColor(neutral ? Theme.chipSurface : Theme.primaryContainer, Theme.isFloatingWindow(root))
     // Folders take the outline Dux Icons draws app tiles in; the circle keeps the ring.
