@@ -6,6 +6,7 @@ import qs.Modules.ControlCenter
 import qs.Modules.ControlCenter.Widgets
 import qs.Services
 import qs.DCommon.Widgets
+import "../../../Services/Drives.js" as Drives
 
 Item {
     id: root
@@ -62,6 +63,8 @@ Item {
 
                         iconName: "storage"
                         iconColor: {
+                            if (Drives.alwaysFull(modelData))
+                                return contentColor;
                             if (usage > CcMetrics.diskCriticalPercent)
                                 return Theme.error;
                             if (usage > CcMetrics.diskWarnPercent)

@@ -86,8 +86,7 @@ Item {
 
                             required property int index
                             readonly property var mount: root.looseMounts[index] ?? ({})
-                            // Nothing is ever written to these, so they have no room left from the first day: that is no fault
-                            readonly property bool alwaysFull: ["erofs", "squashfs", "iso9660"].includes(mount.fstype)
+                            readonly property bool alwaysFull: Drives.alwaysFull(mount)
                             readonly property real usedRatio: (parseFloat(mount.percent) || 0) / 100
 
                             width: parent?.width ?? 0

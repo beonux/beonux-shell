@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { loadScript } from "./qml-script.mjs";
 
+const Drives = loadScript(new URL("../Services/Drives.js", import.meta.url));
 const Beonux = loadScript(new URL("../Common/Beonux.js", import.meta.url));
 const folder = new URL("../translations/poexports/", import.meta.url);
 
@@ -52,9 +53,13 @@ test("the system monitor names what runs here, and a system that is always full 
     assert.match(read("Services/CompositorService.qml"), /displayName: \{[^}]*case "niri":\s+return "makiniri";/);
     const disks = read("Modules/ProcessList/DisksView.qml");
     const color = (fstype, usedRatio) => {
-        const alwaysFull = new Function("mount", `return ${disks.match(/bool alwaysFull: (.+)/)[1]}`)({ fstype });
+        const alwaysFull = Drives.alwaysFull({ fstype });
         return new Function("mountRow", "Theme", `return ${disks.match(/color: (mountRow\.alwaysFull.+)/)[1]}`)({ alwaysFull, usedRatio }, { primary: "calm", error: "red", warning: "yellow" });
     };
+    assert.match(disks, /bool alwaysFull: Drives\.alwaysFull\(mount\)/);
+    assert.equal(Drives.alwaysFull(null), false);
+    for (const [name, found] of [["Details/DiskUsageDetail", /iconColor: \{\s+if \(Drives\.alwaysFull\(modelData\)\)\s+return contentColor/], ["Widgets/DiskUsageTile", /ringColor: \{\s+if \(Drives\.alwaysFull\(root\.selectedMount\)\)\s+return Theme\.primary/]])
+        assert.match(read(`Modules/ControlCenter/${name}.qml`), found, name);
     assert.equal(color("erofs", 1), "calm");
     assert.equal(color("btrfs", 1), "red");
     assert.equal(color("btrfs", 0.9), "yellow");

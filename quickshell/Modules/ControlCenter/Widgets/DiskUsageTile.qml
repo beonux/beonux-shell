@@ -3,6 +3,7 @@ import qs.Common
 import qs.Modules.ControlCenter
 import qs.Services
 import qs.DCommon.Widgets
+import "../../../Services/Drives.js" as Drives
 
 CcTile {
     id: root
@@ -49,6 +50,8 @@ CcTile {
                 height: width
                 value: root.selectedMount ? root.usagePercent / 100 : -1
                 ringColor: {
+                    if (Drives.alwaysFull(root.selectedMount))
+                        return Theme.primary;
                     if (root.usagePercent >= CcMetrics.diskCriticalPercent)
                         return Theme.error;
                     return root.usagePercent >= CcMetrics.diskWarnPercent ? Theme.warning : Theme.primary;

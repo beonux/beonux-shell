@@ -15,7 +15,7 @@
 - Type a whole path, such as `~/Notes`, and it opens that file or folder, also when it may not search your files.
 - What the launcher does not find, you can ask Beonux AI, if you have turned that on.
 - With large letters the rows of the launcher grow, and no word at its lower edge lies on a button. Fields and the tiles of the control centre grow as well. The system monitor and Notes keep each word and symbol in its place.
-- The system monitor names Beonux Shell and makiniri, and shows no red bar for the system that is always full. Its system check no longer warns about parts that Beonux leaves out on purpose.
+- The system monitor names Beonux Shell and makiniri, and shows no red bar for the system that is always full, and neither does the control centre. Its system check no longer warns about parts that Beonux leaves out on purpose.
 - The list of keys speaks French on a French computer. A media key shows its name, and a long sentence takes two lines.
 - The dock shows all windows of an app side by side. Hold its icon, or press the right button of the mouse.
 - Notepad keeps the words that you have not saved, also after a restart. It asks before it opens a text above 512 kB.

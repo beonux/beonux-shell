@@ -873,6 +873,7 @@ path = [
     "quickshell/Services/DesktopWidgetRegistry.qml",
     "quickshell/Services/DgopService.qml",
     "quickshell/Services/DisplayService.qml",
+    "quickshell/Services/Drives.js",
     "quickshell/Services/Fcitx5Service.qml",
     "quickshell/Services/FirstLaunchService.qml",
     "quickshell/Services/GlobalShortcutsService.qml",

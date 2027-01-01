@@ -121,6 +121,11 @@ function warnRows(drive) {
     return summaryRows(drive).filter(r => r.warn);
 }
 
+// Nothing is ever written to these, so they have no room left from the first day: that is no fault.
+function alwaysFull(mount) {
+    return ["erofs", "squashfs", "iso9660"].includes(mount?.fstype);
+}
+
 function mountPercent(mounts, mountPoint) {
     if (!mountPoint)
         return null;
