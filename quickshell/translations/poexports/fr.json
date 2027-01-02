@@ -54,10 +54,10 @@
     "%1 already holds this screen edge": "%1 occupe déjà ce bord de l’écran"
   },
   "%1 app": {
-    "%1 app": "%1 application"
+    "%1 app": "%1 app"
   },
   "%1 apps": {
-    "%1 apps": "%1 applications"
+    "%1 apps": "%1 apps"
   },
   "%1 before": {
     "%1 before": "%1 avant"
@@ -684,7 +684,7 @@
     "Add, reorder, configure": "Ajouter, réordonner, configurer"
   },
   "Added in front of every app launch command": {
-    "Added in front of every app launch command": "Ajouté devant chaque commande de lancement d’application"
+    "Added in front of every app launch command": "Ajouté devant chaque commande de lancement d’app"
   },
   "Addis Ababa": {
     "Addis Ababa": "Addis-Abeba"
@@ -891,7 +891,7 @@
     "Alt + Shift": "Alt + Maj"
   },
   "Alt + Shift shortcuts in apps and keybinds stop working.": {
-    "Alt + Shift shortcuts in apps and keybinds stop working.": "Les raccourcis Alt + Maj dans les applications et les raccourcis clavier cessent de fonctionner."
+    "Alt + Shift shortcuts in apps and keybinds stop working.": "Les raccourcis Alt + Maj dans les apps et les raccourcis clavier cessent de fonctionner."
   },
   "Alternative (OR)": {
     "Alternative (OR)": "Alternatif (OR)"
@@ -915,7 +915,7 @@
     "Always show percentage": "Toujours afficher le pourcentage"
   },
   "Always use this app for %1": {
-    "Always use this app for %1": "Toujours utiliser cette application pour %1"
+    "Always use this app for %1": "Toujours utiliser cette app pour %1"
   },
   "America": {
     "America": "Amérique"
@@ -978,52 +978,52 @@
     "Any window": "N’importe quelle fenêtre"
   },
   "App": {
-    "App": "Application"
+    "App": "App"
   },
   "App ID": {
-    "App ID": "ID d’application"
+    "App ID": "ID d’app"
   },
   "App ID (e.g. firefox)": {
-    "App ID (e.g. firefox)": "ID d’application (ex. : firefox)"
+    "App ID (e.g. firefox)": "ID d’app (ex. : firefox)"
   },
   "App ID regex": {
-    "App ID regex": "Regex d’ID d’application"
+    "App ID regex": "Regex d’ID d’app"
   },
   "App ID regex (e.g. ^firefox$)": {
-    "App ID regex (e.g. ^firefox$)": "Regex de l’ID d’application (ex. : ^firefox$)"
+    "App ID regex (e.g. ^firefox$)": "Regex de l’ID d’app (ex. : ^firefox$)"
   },
   "App ID substitutions": {
-    "App ID substitutions": "Substitutions d’ID d’application"
+    "App ID substitutions": "Substitutions d’ID d’app"
   },
   "App actions": {
-    "App actions": "Actions des applications"
+    "App actions": "Actions des apps"
   },
   "App color": {
-    "App color": "Couleur de l’application"
+    "App color": "Couleur de l’app"
   },
   "App customizations": {
-    "App customizations": "Personnalisations des applications"
+    "App customizations": "Personnalisations des apps"
   },
   "App icon style": {
-    "App icon style": "Style des icônes d’application"
+    "App icon style": "Style des icônes d’app"
   },
   "App launcher": {
-    "App launcher": "Lanceur d’applications"
+    "App launcher": "Lanceur d’apps"
   },
   "App limits": {
-    "App limits": "Limites par application"
+    "App limits": "Limites par app"
   },
   "App name": {
-    "App name": "Nom de l’application"
+    "App name": "Nom de l’app"
   },
   "App name or identity (e.g., firefox)": {
-    "App name or identity (e.g., firefox)": "Nom ou identité de l’application (ex. : firefox)"
+    "App name or identity (e.g., firefox)": "Nom ou identité de l’app (ex. : firefox)"
   },
   "App names": {
-    "App names": "Noms des applications"
+    "App names": "Noms des apps"
   },
   "App theming": {
-    "App theming": "Thèmes des applications"
+    "App theming": "Thèmes des apps"
   },
   "Appearance": {
     "Appearance": "Apparence"
@@ -1032,7 +1032,7 @@
     "Apple Music animated covers": "Pochettes animées d’Apple Music"
   },
   "Applications": {
-    "Applications": "Applications"
+    "Applications": "Apps"
   },
   "Applies the saved profile that matches the connected displays": {
     "Applies the saved profile that matches the connected displays": "Applique le profil enregistré correspondant aux écrans connectés"
@@ -1071,34 +1071,34 @@
     "Approve": "Approuver"
   },
   "Apps": {
-    "Apps": "Applications"
+    "Apps": "Apps"
   },
   "Apps & widgets": {
-    "Apps & widgets": "Applications et widgets"
+    "Apps & widgets": "Apps et widgets"
   },
   "Apps Icon": {
-    "Apps Icon": "Icône des applis"
+    "Apps Icon": "Icône des apps"
   },
   "Apps and commands started with the session": {
-    "Apps and commands started with the session": "Applications et commandes lancées avec la session"
+    "Apps and commands started with the session": "Apps et commandes lancées avec la session"
   },
   "Apps are ordered by usage frequency, then last used, then alphabetically.": {
-    "Apps are ordered by usage frequency, then last used, then alphabetically.": "Les applications sont classées par fréquence d’utilisation, puis par dernière utilisation, puis par ordre alphabétique."
+    "Apps are ordered by usage frequency, then last used, then alphabetically.": "Les apps sont classées par fréquence d’utilisation, puis par dernière utilisation, puis par ordre alphabétique."
   },
   "Apps dock": {
-    "Apps dock": "Dock d’applications"
+    "Apps dock": "Dock d’apps"
   },
   "Apps that capture the keyboard can block it": {
-    "Apps that capture the keyboard can block it": "Les applications qui capturent le clavier peuvent le bloquer"
+    "Apps that capture the keyboard can block it": "Les apps qui capturent le clavier peuvent le bloquer"
   },
   "Apps that register global shortcuts appear here.": {
-    "Apps that register global shortcuts appear here.": "Les applications qui enregistrent des raccourcis globaux apparaissent ici."
+    "Apps that register global shortcuts appear here.": "Les apps qui enregistrent des raccourcis globaux apparaissent ici."
   },
   "Apps whose notifications are dropped entirely. Unblock to remove.": {
-    "Apps whose notifications are dropped entirely. Unblock to remove.": "Applications dont les notifications sont toutes ignorées. Débloquez-les pour les retirer."
+    "Apps whose notifications are dropped entirely. Unblock to remove.": "Apps dont les notifications sont toutes ignorées. Débloquez-les pour les retirer."
   },
   "Apps with notification popups muted. Unmute or delete to remove.": {
-    "Apps with notification popups muted. Unmute or delete to remove.": "Applications dont les popups de notification sont en sourdine. Réactivez-les ou supprimez-les pour les retirer de la liste."
+    "Apps with notification popups muted. Unmute or delete to remove.": "Apps dont les popups de notification sont en sourdine. Réactivez-les ou supprimez-les pour les retirer de la liste."
   },
   "Arc extender": {
     "Arc extender": "Prolongateur d’arc"
@@ -1362,7 +1362,7 @@
     "Automatically picks the scheme variant based on the wallpaper.": "Choisit automatiquement la variante de palette selon le fond d’écran."
   },
   "Autostart apps": {
-    "Autostart apps": "Applications au démarrage"
+    "Autostart apps": "Apps au démarrage"
   },
   "Autostart entries will not run at login because %1 is not active.": {
     "Autostart entries will not run at login because %1 is not active.": "Les entrées de démarrage automatique ne s’exécuteront pas à la connexion car %1 n’est pas actif."
@@ -1581,7 +1581,7 @@
     "Blocked": "Bloqué"
   },
   "Blocked apps": {
-    "Blocked apps": "Applications bloquées"
+    "Blocked apps": "Apps bloquées"
   },
   "Bloom": {
     "Bloom": "Éclosion"
@@ -1620,7 +1620,7 @@
     "Blur on overview": "Flou dans la vue d’ensemble"
   },
   "Blur wallpaper on inactive monitors": {
-    "Blur wallpaper on inactive monitors": "Flouter le fond d’écran sur les moniteurs inactifs"
+    "Blur wallpaper on inactive monitors": "Flouter le fond d’écran sur les écrans inactifs"
   },
   "Blur, shadows, corners": {
     "Blur, shadows, corners": "Flou, ombres, coins"
@@ -1788,7 +1788,7 @@
     "Built-in": "Intégré"
   },
   "Built-in apps": {
-    "Built-in apps": "Applications intégrées"
+    "Built-in apps": "Apps intégrées"
   },
   "Built-in display": {
     "Built-in display": "Écran intégré"
@@ -2694,7 +2694,7 @@
     "Copy %1": "Copier %1"
   },
   "Copy App ID": {
-    "Copy App ID": "Copier l’ID d’application"
+    "Copy App ID": "Copier l’ID d’app"
   },
   "Copy Full Command": {
     "Copy Full Command": "Copier commande complète"
@@ -2769,7 +2769,7 @@
     "Count only": "Nombre uniquement"
   },
   "Counts time in the focused app while the session is active. Stays on this device.": {
-    "Counts time in the focused app while the session is active. Stays on this device.": "Compte le temps passé dans l’application active pendant la session. Les données restent sur cet appareil."
+    "Counts time in the focused app while the session is active. Stays on this device.": "Compte le temps passé dans l’app active pendant la session. Les données restent sur cet appareil."
   },
   "Cover Open": {
     "Cover Open": "Capot ouvert"
@@ -2940,7 +2940,7 @@
     "D": "J"
   },
   "DDC/CI monitor": {
-    "DDC/CI monitor": "Moniteur DDC/CI"
+    "DDC/CI monitor": "Écran DDC/CI"
   },
   "DMS %1 available": {
     "DMS %1 available": "DMS %1 disponible"
@@ -3003,7 +3003,7 @@
     "Daily limit": "Limite quotidienne"
   },
   "Daily limit, app limits, history": {
-    "Daily limit, app limits, history": "Limite quotidienne, limites par application, historique"
+    "Daily limit, app limits, history": "Limite quotidienne, limites par app, historique"
   },
   "Daily screen time limit reached": {
     "Daily screen time limit reached": "Limite quotidienne de temps d’écran atteinte"
@@ -3114,7 +3114,7 @@
     "Default action": "Action par défaut"
   },
   "Default apps": {
-    "Default apps": "Applications par défaut"
+    "Default apps": "Apps par défaut"
   },
   "Default leaves it to niri, which floats dialogs and fixed-size windows and tiles the rest": {
     "Default leaves it to niri, which floats dialogs and fixed-size windows and tiles the rest": "Par défaut laisse niri décider : il rend flottants les dialogues et les fenêtres de taille fixe, et pave le reste"
@@ -3204,7 +3204,7 @@
     "Desktop Entry": "Entrée de bureau"
   },
   "Desktop app": {
-    "Desktop app": "Application de bureau"
+    "Desktop app": "App de bureau"
   },
   "Desktop widget plugins are configured per widget instance": {
     "Desktop widget plugins are configured per widget instance": "Les plugins de widgets de bureau se configurent par instance de widget"
@@ -3411,7 +3411,7 @@
     "Display configuration is not available. WLR output management protocol not supported.": "La configuration d’affichage n’est pas disponible. Le protocole de gestion de sortie WLR n’est pas pris en charge."
   },
   "Display currently focused application title": {
-    "Display currently focused application title": "Afficher le titre de l’application actuellement active"
+    "Display currently focused application title": "Afficher le titre de l’app actuellement active"
   },
   "Display edges": {
     "Display edges": "Bords de l’écran"
@@ -3513,7 +3513,7 @@
     "Don't change": "Ne pas modifier"
   },
   "Don't dim unfocused apps": {
-    "Don't dim unfocused apps": "Ne pas atténuer les applications inactives"
+    "Don't dim unfocused apps": "Ne pas atténuer les apps inactives"
   },
   "Door Open": {
     "Door Open": "Porte ouverte"
@@ -3690,7 +3690,7 @@
     "Edit %1": "Modifier %1"
   },
   "Edit App": {
-    "Edit App": "Modifier l’application"
+    "Edit App": "Modifier l’app"
   },
   "Edit Clipboard": {
     "Edit Clipboard": "Modifier le presse-papiers"
@@ -3915,7 +3915,7 @@
     "Exact": "Exact"
   },
   "Excluded apps": {
-    "Excluded apps": "Applications exclues"
+    "Excluded apps": "Apps exclues"
   },
   "Excluded players": {
     "Excluded players": "Lecteurs exclus"
@@ -3999,7 +3999,7 @@
     "Fade": "Fondu"
   },
   "Fade in and out of the lock screen. Show blurred wallpaper on inactive monitors.": {
-    "Fade in and out of the lock screen. Show blurred wallpaper on inactive monitors.": "Fondu à l’entrée et à la sortie de l’écran de verrouillage. Fond d’écran flouté sur les moniteurs inactifs."
+    "Fade in and out of the lock screen. Show blurred wallpaper on inactive monitors.": "Fondu à l’entrée et à la sortie de l’écran de verrouillage. Fond d’écran flouté sur les écrans inactifs."
   },
   "Fade to display off": {
     "Fade to display off": "Atténuer jusqu’à l’extinction de l’écran"
@@ -4434,7 +4434,7 @@
     "Firefox and Zen profiles": "Profils Firefox et Zen"
   },
   "Fires even when an app inhibits shortcuts": {
-    "Fires even when an app inhibits shortcuts": "Se déclenche même quand une application inhibe les raccourcis"
+    "Fires even when an app inhibits shortcuts": "Se déclenche même quand une app inhibe les raccourcis"
   },
   "Fires even while an input capture session is active": {
     "Fires even while an input capture session is active": "Se déclenche même pendant une session de capture des entrées"
@@ -4518,7 +4518,7 @@
     "Floating windows": "Fenêtres flottantes"
   },
   "Floating, opacity and placement rules per app": {
-    "Floating, opacity and placement rules per app": "Règles de flottement, d’opacité et de placement par application"
+    "Floating, opacity and placement rules per app": "Règles de flottement, d’opacité et de placement par app"
   },
   "Fluid": {
     "Fluid": "Fluide"
@@ -4539,7 +4539,7 @@
     "Focus follows mouse": "Le focus suit la souris"
   },
   "Focus moves between monitors, not between windows": {
-    "Focus moves between monitors, not between windows": "Le focus passe d’un moniteur à l’autre, pas d’une fenêtre à l’autre"
+    "Focus moves between monitors, not between windows": "Le focus passe d’un écran à l’autre, pas d’une fenêtre à l’autre"
   },
   "Focus on activate": {
     "Focus on activate": "Focus à l’activation"
@@ -4860,7 +4860,7 @@
     "Glass": "Verre"
   },
   "Glass app tiles keep their own sheen and rim": {
-    "Glass app tiles keep their own sheen and rim": "Les tuiles d’applications en verre gardent leur reflet et leur bord"
+    "Glass app tiles keep their own sheen and rim": "Les tuiles d’apps en verre gardent leur reflet et leur bord"
   },
   "Global shortcuts": {
     "Global shortcuts": "Raccourcis globaux"
@@ -4959,13 +4959,13 @@
     "Group": "Groupe"
   },
   "Group apps": {
-    "Group apps": "Grouper les applications"
+    "Group apps": "Grouper les apps"
   },
   "Group apps in folders. Browse the icons view and see thumbnails for media files.": {
-    "Group apps in folders. Browse the icons view and see thumbnails for media files.": "Regroupez les applications dans des dossiers. Parcourez la vue en icônes et voyez les miniatures des fichiers multimédias."
+    "Group apps in folders. Browse the icons view and see thumbnails for media files.": "Regroupez les apps dans des dossiers. Parcourez la vue en icônes et voyez les miniatures des fichiers multimédias."
   },
   "Group by app": {
-    "Group by app": "Grouper par application"
+    "Group by app": "Grouper par app"
   },
   "Group on active workspace": {
     "Group on active workspace": "Grouper sur l’espace de travail actif"
@@ -5058,7 +5058,7 @@
     "Hidden activity sources": "Sources d’activités masquées"
   },
   "Hidden apps": {
-    "Hidden apps": "Applications masquées"
+    "Hidden apps": "Apps masquées"
   },
   "Hidden icons expand in place instead of in a popup": {
     "Hidden icons expand in place instead of in a popup": "Les icônes masquées se déploient sur place au lieu de s’ouvrir dans un popup"
@@ -5073,7 +5073,7 @@
     "Hide": "Masquer"
   },
   "Hide App": {
-    "Hide App": "Masquer l’appli"
+    "Hide App": "Masquer l’app"
   },
   "Hide all": {
     "Hide all": "Tout masquer"
@@ -5169,7 +5169,7 @@
     "Highlight": "Surlignage"
   },
   "Highlight focused app": {
-    "Highlight focused app": "Mettre en évidence l’application active"
+    "Highlight focused app": "Mettre en évidence l’app active"
   },
   "Highlight weekends": {
     "Highlight weekends": "Mettre en évidence les week-ends"
@@ -5259,7 +5259,7 @@
     "How long the title stays after a track change": "Durée d’affichage du titre après un changement de morceau"
   },
   "How much of the wallpaper's color backgrounds take, in the shell and themed apps": {
-    "How much of the wallpaper's color backgrounds take, in the shell and themed apps": "Part de la couleur du fond d’écran dans les arrière-plans, dans le shell et les applications à thème"
+    "How much of the wallpaper's color backgrounds take, in the shell and themed apps": "Part de la couleur du fond d’écran dans les arrière-plans, dans le shell et les apps à thème"
   },
   "Hue": {
     "Hue": "Teinte"
@@ -5383,7 +5383,7 @@
     "Idle timeouts, power menu, custom actions": "Délais d’inactivité, menu d’alimentation, actions personnalisées"
   },
   "If autostart app icons don't appear in the system tray, generate a systemd override to ensure DMS starts before autostart apps": {
-    "If autostart app icons don't appear in the system tray, generate a systemd override to ensure DMS starts before autostart apps": "Si les icônes des applications lancées au démarrage n’apparaissent pas dans la zone de notification, générez une surcharge systemd pour que DMS démarre avant elles"
+    "If autostart app icons don't appear in the system tray, generate a systemd override to ensure DMS starts before autostart apps": "Si les icônes des apps lancées au démarrage n’apparaissent pas dans la zone de notification, générez une surcharge systemd pour que DMS démarre avant elles"
   },
   "Ignore": {
     "Ignore": "Ignorer"
@@ -5392,7 +5392,7 @@
     "Ignore Completely": "Ignorer complètement"
   },
   "Ignore app-requested timeout": {
-    "Ignore app-requested timeout": "Ignorer le délai demandé par l’application"
+    "Ignore app-requested timeout": "Ignorer le délai demandé par l’app"
   },
   "Ignore mods": {
     "Ignore mods": "Ignorer les modificateurs"
@@ -5587,7 +5587,7 @@
     "Install Plugin": "Installer le plugin"
   },
   "Install and preview cursor themes, see fonts as you pick them, and theme KDE apps outside Plasma.": {
-    "Install and preview cursor themes, see fonts as you pick them, and theme KDE apps outside Plasma.": "Installez et prévisualisez des thèmes de curseur, voyez les polices en les choisissant et appliquez un thème aux applications KDE hors de Plasma."
+    "Install and preview cursor themes, see fonts as you pick them, and theme KDE apps outside Plasma.": "Installez et prévisualisez des thèmes de curseur, voyez les polices en les choisissant et appliquez un thème aux apps KDE hors de Plasma."
   },
   "Install color themes from the DMS theme registry": {
     "Install color themes from the DMS theme registry": "Installer des thèmes de couleurs depuis le registre de thèmes DMS"
@@ -5809,7 +5809,7 @@
     "Keep in view": "Garder visible"
   },
   "Keep your favourite apps at the bottom of the screen.": {
-    "Keep your favourite apps at the bottom of the screen.": "Gardez vos applications préférées en bas de l’écran."
+    "Keep your favourite apps at the bottom of the screen.": "Gardez vos apps préférées en bas de l’écran."
   },
   "Keeping Awake": {
     "Keeping Awake": "Maintien éveillé"
@@ -6028,7 +6028,7 @@
     "Least Saturated": "La moins saturée"
   },
   "Leaves the overview when DMS launches an app or focuses a window": {
-    "Leaves the overview when DMS launches an app or focuses a window": "Quitte la vue d’ensemble quand DMS lance une application ou active une fenêtre"
+    "Leaves the overview when DMS launches an app or focuses a window": "Quitte la vue d’ensemble quand DMS lance une app ou active une fenêtre"
   },
   "Left": {
     "Left": "Gauche"
@@ -6481,7 +6481,7 @@
     "Match Criteria": "Critères de correspondance"
   },
   "Match app, folder, and file icons to your Material colors.": {
-    "Match app, folder, and file icons to your Material colors.": "Accordez les icônes des applications, des dossiers et des fichiers à vos couleurs Material."
+    "Match app, folder, and file icons to your Material colors.": "Accordez les icônes des apps, des dossiers et des fichiers à vos couleurs Material."
   },
   "Match compositor screen-edge gaps": {
     "Match compositor screen-edge gaps": "Reprendre les marges d’écran du gestionnaire de fenêtres"
@@ -6544,10 +6544,10 @@
     "Max edges": "Maximiser jusqu’aux bords"
   },
   "Max pinned apps": {
-    "Max pinned apps": "Applications épinglées max."
+    "Max pinned apps": "Apps épinglées max."
   },
   "Max running apps": {
-    "Max running apps": "Applications ouvertes max."
+    "Max running apps": "Apps ouvertes max."
   },
   "Max visible": {
     "Max visible": "Visibles max."
@@ -6751,7 +6751,7 @@
     "Mogadishu": "Mogadiscio"
   },
   "Monitor": {
-    "Monitor": "Moniteur"
+    "Monitor": "Écran"
   },
   "Monitoring can keep it from sleeping": {
     "Monitoring can keep it from sleeping": "La surveillance peut l’empêcher de se mettre en veille"
@@ -6760,7 +6760,7 @@
     "Monitoring off": "Surveillance désactivée"
   },
   "Monitors only": {
-    "Monitors only": "Moniteurs seulement"
+    "Monitors only": "Écrans seulement"
   },
   "Mono Audio": {
     "Mono Audio": "Audio mono"
@@ -6823,7 +6823,7 @@
     "Most common": "La plus fréquente"
   },
   "Most used apps": {
-    "Most used apps": "Applications les plus utilisées"
+    "Most used apps": "Apps les plus utilisées"
   },
   "Motion": {
     "Motion": "Mouvement"
@@ -6928,16 +6928,16 @@
     "Mute popups for %1": "Popup en sourdine pour %1"
   },
   "Mute, block and priority rules per app": {
-    "Mute, block and priority rules per app": "Règles de silence, de blocage et de priorité par application"
+    "Mute, block and priority rules per app": "Règles de silence, de blocage et de priorité par app"
   },
   "Mute, ignore and priority rules per app": {
-    "Mute, ignore and priority rules per app": "Règles de sourdine, d’ignorance et de priorité par application"
+    "Mute, ignore and priority rules per app": "Règles de sourdine, d’ignorance et de priorité par app"
   },
   "Muted": {
     "Muted": "Muet"
   },
   "Muted apps": {
-    "Muted apps": "Applications en sourdine"
+    "Muted apps": "Apps en sourdine"
   },
   "Muted palette with subdued, calming tones.": {
     "Muted palette with subdued, calming tones.": "Palette atténuée aux tons doux et apaisants."
@@ -7156,28 +7156,28 @@
     "No anim": "Sans animation"
   },
   "No app customizations.": {
-    "No app customizations.": "Aucune personnalisation des applis."
+    "No app customizations.": "Aucune personnalisation des apps."
   },
   "No app limits": {
-    "No app limits": "Aucune limite par application"
+    "No app limits": "Aucune limite par app"
   },
   "No application selected": {
-    "No application selected": "Aucune application sélectionnée"
+    "No application selected": "Aucune app sélectionnée"
   },
   "No apps blocked. Use Block in a notification's ⋯ menu to add one here.": {
-    "No apps blocked. Use Block in a notification's ⋯ menu to add one here.": "Aucune application bloquée."
+    "No apps blocked. Use Block in a notification's ⋯ menu to add one here.": "Aucune app bloquée."
   },
   "No apps found": {
-    "No apps found": "Aucune appli trouvée"
+    "No apps found": "Aucune app trouvée"
   },
   "No apps have been launched yet.": {
-    "No apps have been launched yet.": "Aucune appli n’a été lancée pour le moment."
+    "No apps have been launched yet.": "Aucune app n’a été lancée pour le moment."
   },
   "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.": {
-    "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.": "Aucune application en sourdine. Faites un clic droit sur une notification et choisissez « Mettre les popups en sourdine » pour en ajouter une ici."
+    "No apps muted. Right-click a notification and choose \"Mute popups\" to add one here.": "Aucune app en sourdine. Faites un clic droit sur une notification et choisissez « Mettre les popups en sourdine » pour en ajouter une ici."
   },
   "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.": {
-    "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.": "Aucune application en silence. Pour en ajouter une, utilisez le menu ⋯ d’une notification."
+    "No apps muted. Use Mute Popups in a notification's ⋯ menu to add one here.": "Aucune app en silence. Pour en ajouter une, utilisez le menu ⋯ d’une notification."
   },
   "No auto HDR": {
     "No auto HDR": "Pas de HDR auto"
@@ -7252,7 +7252,7 @@
     "No events in the next 7 days": "Aucun événement dans les 7 prochains jours"
   },
   "No excluded apps configured": {
-    "No excluded apps configured": "Aucune application exclue configurée"
+    "No excluded apps configured": "Aucune app exclue configurée"
   },
   "No excluded players configured": {
     "No excluded players configured": "Aucun lecteur exclu configuré"
@@ -7273,7 +7273,7 @@
     "No glow": "Sans lueur"
   },
   "No hidden apps.": {
-    "No hidden apps.": "Aucune appli masquée."
+    "No hidden apps.": "Aucune app masquée."
   },
   "No human user accounts found.": {
     "No human user accounts found.": "Aucun compte d’utilisateur humain trouvé."
@@ -7324,7 +7324,7 @@
     "No media found.": "Aucun média trouvé."
   },
   "No monitors": {
-    "No monitors": "Aucun moniteur"
+    "No monitors": "Aucun écran"
   },
   "No mount points found": {
     "No mount points found": "Aucun point de montage trouvé"
@@ -7618,7 +7618,7 @@
     "Notifies when today's screen time passes the limit": "Notifie lorsque le temps d’écran du jour dépasse la limite"
   },
   "Notifies when today's use of this app passes the limit": {
-    "Notifies when today's use of this app passes the limit": "Notifie lorsque l’utilisation de cette application aujourd’hui dépasse la limite"
+    "Notifies when today's use of this app passes the limit": "Notifie lorsque l’utilisation de cette app aujourd’hui dépasse la limite"
   },
   "Notify at most": {
     "Notify at most": "Notifier au plus"
@@ -7681,7 +7681,7 @@
     "Off switches show an X, on switches keep their check": "Les interrupteurs désactivés affichent un X, les activés gardent leur coche"
   },
   "Offers this monitor to VR apps instead of using it as a desktop display. Only needed when the headset isn't detected automatically.": {
-    "Offers this monitor to VR apps instead of using it as a desktop display. Only needed when the headset isn't detected automatically.": "Propose ce moniteur aux applications de réalité virtuelle au lieu de l’utiliser comme écran de bureau. Nécessaire seulement si le casque n’est pas détecté automatiquement."
+    "Offers this monitor to VR apps instead of using it as a desktop display. Only needed when the headset isn't detected automatically.": "Propose cet écran aux apps de réalité virtuelle au lieu d’y afficher le bureau. Nécessaire seulement si le casque n’est pas détecté automatiquement."
   },
   "Office": {
     "Office": "Bureau"
@@ -7816,7 +7816,7 @@
     "Open a niri, Hyprland or Mango config. It is checked when you open it and every time you save.": "Ouvrez une configuration niri, Hyprland ou Mango. Elle est vérifiée à l’ouverture et à chaque enregistrement."
   },
   "Open an app": {
-    "Open an app": "Ouvrir une application"
+    "Open an app": "Ouvrir une app"
   },
   "Open and close": {
     "Open and close": "Ouverture et fermeture"
@@ -8206,7 +8206,7 @@
     "Pause night mode while a fullscreen window has focus": "Suspendre l’éclairage nocturne lorsqu’une fenêtre en plein écran est active"
   },
   "Pause night mode while one of these apps has focus": {
-    "Pause night mode while one of these apps has focus": "Suspendre l’éclairage nocturne lorsque l’une de ces applications est active"
+    "Pause night mode while one of these apps has focus": "Suspendre l’éclairage nocturne lorsque l’une de ces apps est active"
   },
   "Pause video wallpaper on battery": {
     "Pause video wallpaper on battery": "Mettre en pause le fond d’écran vidéo sur batterie"
@@ -8332,7 +8332,7 @@
     "Pinned": "Épinglé"
   },
   "Pinned and running apps with drag-and-drop": {
-    "Pinned and running apps with drag-and-drop": "Applications épinglées et ouvertes, avec glisser-déposer"
+    "Pinned and running apps with drag-and-drop": "Apps épinglées et ouvertes, avec glisser-déposer"
   },
   "Pixelate": {
     "Pixelate": "Pixelliser"
@@ -8518,16 +8518,16 @@
     "Position, displays, auto-hide, behavior": "Position, écrans, masquage automatique, comportement"
   },
   "Position, pinned apps": {
-    "Position, pinned apps": "Position, applications épinglées"
+    "Position, pinned apps": "Position, apps épinglées"
   },
   "Position, pinned apps, trash": {
-    "Position, pinned apps, trash": "Position, applications épinglées, corbeille"
+    "Position, pinned apps, trash": "Position, apps épinglées, corbeille"
   },
   "Possible override conflicts": {
     "Possible override conflicts": "Conflits de remplacement possibles"
   },
   "Postpones breaks while an app is fullscreen": {
-    "Postpones breaks while an app is fullscreen": "Reporte les pauses lorsqu’une application est en plein écran"
+    "Postpones breaks while an app is fullscreen": "Reporte les pauses lorsqu’une app est en plein écran"
   },
   "Postpones breaks while the microphone is in use": {
     "Postpones breaks while the microphone is in use": "Reporte les pauses lorsque le micro est utilisé"
@@ -8839,7 +8839,7 @@
     "Queue depth": "Profondeur de file"
   },
   "Quick access to application launcher": {
-    "Quick access to application launcher": "Accès rapide au lanceur d’applications"
+    "Quick access to application launcher": "Accès rapide au lanceur d’apps"
   },
   "Quick access to color picker": {
     "Quick access to color picker": "Accès rapide au sélecteur de couleurs"
@@ -8962,7 +8962,7 @@
     "Recent Colors": "Couleurs récentes"
   },
   "Recently used apps": {
-    "Recently used apps": "Applications récemment utilisées"
+    "Recently used apps": "Apps récemment utilisées"
   },
   "Recommended available": {
     "Recommended available": "Recommandé disponible"
@@ -8971,7 +8971,7 @@
     "Record": "Enregistrer"
   },
   "Record app usage and past queries. Turning this off clears what is stored.": {
-    "Record app usage and past queries. Turning this off clears what is stored.": "Enregistrer l’utilisation des applications et les recherches passées. Désactiver efface les données enregistrées."
+    "Record app usage and past queries. Turning this off clears what is stored.": "Enregistrer l’utilisation des apps et les recherches passées. Désactiver efface les données enregistrées."
   },
   "Rectangle": {
     "Rectangle": "Rectangle"
@@ -9343,13 +9343,13 @@
     "Right section": "Section droite"
   },
   "Right-click a notification and choose \"Allow in Do Not Disturb\" to add an app": {
-    "Right-click a notification and choose \"Allow in Do Not Disturb\" to add an app": "Faites un clic droit sur une notification et choisissez « Autoriser en mode Ne pas déranger » pour ajouter une application"
+    "Right-click a notification and choose \"Allow in Do Not Disturb\" to add an app": "Faites un clic droit sur une notification et choisissez « Autoriser en mode Ne pas déranger » pour ajouter une app"
   },
   "Right-click an app in the launcher and choose 'Edit App'": {
-    "Right-click an app in the launcher and choose 'Edit App'": "Faites un clic droit sur une application dans le lanceur et choisissez « Modifier l’application »"
+    "Right-click an app in the launcher and choose 'Edit App'": "Faites un clic droit sur une app dans le lanceur et choisissez « Modifier l’app »"
   },
   "Right-click an app in the launcher and choose 'Hide App'": {
-    "Right-click an app in the launcher and choose 'Hide App'": "Faites un clic droit sur une application dans le lanceur et choisissez « Masquer l’application »"
+    "Right-click an app in the launcher and choose 'Hide App'": "Faites un clic droit sur une app dans le lanceur et choisissez « Masquer l’app »"
   },
   "Right-click bar widget to cycle": {
     "Right-click bar widget to cycle": "Clic droit sur le widget de la barre pour faire défiler"
@@ -9466,7 +9466,7 @@
     "Running": "Actif"
   },
   "Running apps": {
-    "Running apps": "Applications ouvertes"
+    "Running apps": "Apps ouvertes"
   },
   "Running for": {
     "Running for": "En cours depuis"
@@ -9571,7 +9571,7 @@
     "Save to file": "Enregistrer dans un fichier"
   },
   "Save your work first. Open apps will close.": {
-    "Save your work first. Open apps will close.": "Enregistrez d’abord votre travail. Les applications ouvertes seront fermées."
+    "Save your work first. Open apps will close.": "Enregistrez d’abord votre travail. Les apps ouvertes seront fermées."
   },
   "Saved": {
     "Saved": "Enregistré"
@@ -9646,7 +9646,7 @@
     "Screen time & limits": "Temps d’écran et limites"
   },
   "Screen time and app limits": {
-    "Screen time and app limits": "Temps d’écran et limites par application"
+    "Screen time and app limits": "Temps d’écran et limites par app"
   },
   "Screen time history": {
     "Screen time history": "Historique du temps d’écran"
@@ -9667,7 +9667,7 @@
     "Scroll GitHub": "GitHub de Scroll"
   },
   "Scroll between apps, and pick a numbered workspace from the bar.": {
-    "Scroll between apps, and pick a numbered workspace from the bar.": "Faites défiler les applications et choisissez un espace de travail numéroté dans la barre."
+    "Scroll between apps, and pick a numbered workspace from the bar.": "Faites défiler les apps et choisissez un espace de travail numéroté dans la barre."
   },
   "Scroll capture interval": {
     "Scroll capture interval": "Intervalle de capture défilante"
@@ -9712,10 +9712,10 @@
     "Search": "Rechercher"
   },
   "Search also matches actions apps provide, like New Window": {
-    "Search also matches actions apps provide, like New Window": "La recherche inclut aussi les actions fournies par les applications, comme Nouvelle fenêtre"
+    "Search also matches actions apps provide, like New Window": "La recherche inclut aussi les actions fournies par les apps, comme Nouvelle fenêtre"
   },
   "Search applications...": {
-    "Search applications...": "Rechercher des applications…"
+    "Search applications...": "Rechercher des apps…"
   },
   "Search city or time zone...": {
     "Search city or time zone...": "Chercher une ville ou un fuseau horaire…"
@@ -9826,7 +9826,7 @@
     "Select All": "Tout sélectionner"
   },
   "Select Application": {
-    "Select Application": "Sélectionner une application"
+    "Select Application": "Sélectionner une app"
   },
   "Select Custom Theme": {
     "Select Custom Theme": "Choisir un thème personnalisé"
@@ -9919,7 +9919,7 @@
     "Separate per display": "Distinct pour chaque écran"
   },
   "Separate pinned and running apps": {
-    "Separate pinned and running apps": "Séparer les applications épinglées et ouvertes"
+    "Separate pinned and running apps": "Séparer les apps épinglées et ouvertes"
   },
   "Separator": {
     "Separator": "Séparateur"
@@ -10096,7 +10096,7 @@
     "Shortcuts (%1)": "Raccourcis (%1)"
   },
   "Shortcuts apps use from any window": {
-    "Shortcuts apps use from any window": "Raccourcis utilisés par les applications depuis n’importe quelle fenêtre"
+    "Shortcuts apps use from any window": "Raccourcis utilisés par les apps depuis n’importe quelle fenêtre"
   },
   "Shortcuts, keyboard, mouse": {
     "Shortcuts, keyboard, mouse": "Raccourcis, clavier, souris"
@@ -10123,7 +10123,7 @@
     "Show All Windows": "Afficher toutes les fenêtres"
   },
   "Show Edit widgets in app context menu": {
-    "Show Edit widgets in app context menu": "Afficher Modifier les widgets dans le menu contextuel des applications"
+    "Show Edit widgets in app context menu": "Afficher Modifier les widgets dans le menu contextuel des apps"
   },
   "Show Line Numbers": {
     "Show Line Numbers": "Afficher les numéros de ligne"
@@ -10156,16 +10156,16 @@
     "Show an icon and title in the island; keep the original notification in the notification center": "Afficher une icône et un titre dans l’Island ; conserver la notification d’origine dans le centre de notifications"
   },
   "Show app descriptions": {
-    "Show app descriptions": "Afficher les descriptions des applications"
+    "Show app descriptions": "Afficher les descriptions des apps"
   },
   "Show app icons": {
-    "Show app icons": "Afficher les icônes des applications"
+    "Show app icons": "Afficher les icônes des apps"
   },
   "Show app name": {
-    "Show app name": "Afficher le nom de l’application"
+    "Show app name": "Afficher le nom de l’app"
   },
   "Show apps": {
-    "Show apps": "Afficher les applications"
+    "Show apps": "Afficher les apps"
   },
   "Show badge": {
     "Show badge": "Afficher le badge"
@@ -10288,7 +10288,7 @@
     "Show power off": "Afficher Éteindre"
   },
   "Show preedit in application": {
-    "Show preedit in application": "Afficher la pré-édition dans l’application"
+    "Show preedit in application": "Afficher la pré-édition dans l’app"
   },
   "Show readings": {
     "Show readings": "Afficher les relevés"
@@ -10303,7 +10303,7 @@
     "Show restart DMS": "Afficher Redémarrer DMS"
   },
   "Show running apps": {
-    "Show running apps": "Afficher les applications ouvertes"
+    "Show running apps": "Afficher les apps ouvertes"
   },
   "Show scratchpads": {
     "Show scratchpads": "Afficher les scratchpads"
@@ -10327,7 +10327,7 @@
     "Show the battery briefly when power is connected or removed": "Afficher brièvement la batterie lors du branchement ou du débranchement"
   },
   "Show the text being composed inside the app instead of the candidate window": {
-    "Show the text being composed inside the app instead of the candidate window": "Afficher le texte en cours de composition dans l’application plutôt que dans la fenêtre des candidats"
+    "Show the text being composed inside the app instead of the candidate window": "Afficher le texte en cours de composition dans l’app plutôt que dans la fenêtre des candidats"
   },
   "Show time zone": {
     "Show time zone": "Afficher le fuseau horaire"
@@ -10360,7 +10360,7 @@
     "Shown only while the microphone, camera or screen sharing is in use": "Affiché uniquement pendant l’utilisation du micro, de la caméra ou du partage d’écran"
   },
   "Shows all running applications with focus indication": {
-    "Shows all running applications with focus indication": "Afficher toutes les applications en cours avec indication de focus"
+    "Shows all running applications with focus indication": "Afficher toutes les apps en cours avec indication de focus"
   },
   "Shows current workspace and allows switching": {
     "Shows current workspace and allows switching": "Afficher l’espace de travail actuel et permettre de changer"
@@ -10450,7 +10450,7 @@
     "Sleeping": "En sommeil"
   },
   "Slide the bar away over fullscreen applications. Move the pointer to the screen edge to reveal it.": {
-    "Slide the bar away over fullscreen applications. Move the pointer to the screen edge to reveal it.": "Faire glisser la barre hors de l’écran au-dessus des applications en plein écran. Amenez le pointeur au bord de l’écran pour l’afficher."
+    "Slide the bar away over fullscreen applications. Move the pointer to the screen edge to reveal it.": "Faire glisser la barre hors de l’écran au-dessus des apps en plein écran. Amenez le pointeur au bord de l’écran pour l’afficher."
   },
   "Slideout": {
     "Slideout": "Volet latéral"
@@ -10801,7 +10801,7 @@
     "Style": "Style"
   },
   "Style, search, hidden apps": {
-    "Style, search, hidden apps": "Style, recherche, applications masquées"
+    "Style, search, hidden apps": "Style, recherche, apps masquées"
   },
   "Style, speed, bounce": {
     "Style, speed, bounce": "Style, vitesse, rebond"
@@ -11185,7 +11185,7 @@
     "The check failed with exit code %1.": "La vérification a échoué avec le code de sortie %1."
   },
   "The click that focuses a window does not reach the app": {
-    "The click that focuses a window does not reach the app": "Le clic qui active une fenêtre n’est pas transmis à l’application"
+    "The click that focuses a window does not reach the app": "Le clic qui active une fenêtre n’est pas transmis à l’app"
   },
   "The clock was not changed. Try again.": {
     "The clock was not changed. Try again.": "L’horloge n’a pas été changée. Réessayez."
@@ -11266,7 +11266,7 @@
     "The shell palette is built from this color. Shapes take their colors from that palette.": "La palette du shell est construite à partir de cette couleur. Les formes prennent leurs couleurs dans cette palette."
   },
   "The state the app believes it is in": {
-    "The state the app believes it is in": "L’état dans lequel l’application pense se trouver"
+    "The state the app believes it is in": "L’état dans lequel l’app pense se trouver"
   },
   "The time is now that of %1.": {
     "The time is now that of %1.": "L’heure est maintenant réglée sur %1."
@@ -11560,7 +11560,7 @@
     "Toggle input method": "Activer/désactiver la méthode de saisie"
   },
   "Toggle preedit in application": {
-    "Toggle preedit in application": "Activer/désactiver la pré-édition dans l’application"
+    "Toggle preedit in application": "Activer/désactiver la pré-édition dans l’app"
   },
   "Toggling...": {
     "Toggling...": "Basculage…"
@@ -11728,7 +11728,7 @@
     "Type at least 2 characters": "Tapez au moins 2 caractères"
   },
   "Type part of an app's name and press Enter to open it.": {
-    "Type part of an app's name and press Enter to open it.": "Tapez une partie du nom d’une application et appuyez sur Entrée pour l’ouvrir."
+    "Type part of an app's name and press Enter to open it.": "Tapez une partie du nom d’une app et appuyez sur Entrée pour l’ouvrir."
   },
   "Type to search files": {
     "Type to search files": "Taper pour chercher des fichiers"
@@ -11806,7 +11806,7 @@
     "Unknown": "Inconnu"
   },
   "Unknown App": {
-    "Unknown App": "Application inconnue"
+    "Unknown App": "App inconnue"
   },
   "Unknown Artist": {
     "Unknown Artist": "Artiste inconnu"
@@ -12610,7 +12610,7 @@
     "Wrap around": "Autour de l’encoche"
   },
   "Wrap the app command. %command% is replaced with the actual executable": {
-    "Wrap the app command. %command% is replaced with the actual executable": "Englobe la commande de l’application. %command% est remplacé par l’exécutable réel"
+    "Wrap the app command. %command% is replaced with the actual executable": "Englobe la commande de l’app. %command% est remplacé par l’exécutable réel"
   },
   "Write": {
     "Write": "Écriture"
@@ -13114,7 +13114,7 @@
     "Terminal": "Terminal",
     "Undo": "Annuler",
     "Widen the window into the free space": "Élargir la fenêtre dans l’espace libre",
-    "Windows of this app": "Fenêtres de cette application"
+    "Windows of this app": "Fenêtres de cette app"
   },
   "source": {
     "source": "code source"
@@ -13132,7 +13132,7 @@
     "the Qt 6 Multimedia QML module": "le module QML Qt 6 Multimedia"
   },
   "this app": {
-    "this app": "cette appli"
+    "this app": "cette app"
   },
   "tmux, zellij, and herdr sessions": {
     "tmux, zellij, and herdr sessions": "Sessions tmux, zellij et herdr"
