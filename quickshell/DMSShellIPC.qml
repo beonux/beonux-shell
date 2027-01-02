@@ -1085,6 +1085,30 @@ Item {
             });
             return enabled ? "BAR_AUTO_HIDE_SUCCESS" : "BAR_MANUAL_HIDE_SUCCESS";
         }
+        // Apps, our store, offers to keep a new app in the dock. An app is named as its desktop file, without the end.
+        function pin(appId: string): string {
+            const config = root.dockConfigFor("");
+            if (!config)
+                return "DOCK_NOT_FOUND";
+            if (!DesktopEntries.byId(appId))
+                return "DOCK_APP_NOT_FOUND";
+            SettingsData.ensureDockApps(config.id);
+            SessionData.setDockAppPinned(config.id, appId, true);
+            return "DOCK_PIN_SUCCESS";
+        }
+        function unpin(appId: string): string {
+            const config = root.dockConfigFor("");
+            if (!config)
+                return "DOCK_NOT_FOUND";
+            SessionData.setDockAppPinned(config.id, appId, false);
+            return "DOCK_UNPIN_SUCCESS";
+        }
+        function isPinned(appId: string): string {
+            const config = root.dockConfigFor("");
+            if (!config)
+                return "DOCK_NOT_FOUND";
+            return SessionData.isDockAppPinned(config.id, appId) ? "pinned" : "unpinned";
+        }
     }
 
     IpcHandler {
